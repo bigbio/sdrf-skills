@@ -1,0 +1,37 @@
+$ sdrf-tools reconcile PXD051541.sdrf.tsv --record scratchpad/PXD051541/record.json --accession PXD051541
+PXD051541: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; the annotation may have matched the enzyme in another role
+[exit 1]
+
+$ sdrf-tools structure PXD051541.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ parse_sdrf validate-sdrf -s PXD051541.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: plant cell in column 'characteristics[cell type]', is not found in the given ontology list cl;bto;clo
+WARNING: Label 'hcd' / accession 'ms:1000422' in column 'comment[dissociation method]': agreement could not be verified (no live ontology lookup)
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools check PXD051541.sdrf.tsv --offline
+Hallucination Report: PXD051541.sdrf.tsv
+  Terms checked:     9
+  Verified:          4
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Status:            CLEAN
+[exit 0]
+
+$ sdrf-tools score PXD051541.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+[exit 0]
