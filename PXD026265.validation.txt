@@ -1,0 +1,35 @@
+$ sdrf-tools reconcile PXD026265.sdrf.tsv --record scratchpad/PXD026265/record.json --accession PXD026265
+PXD026265: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ sdrf-tools structure PXD026265.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ parse_sdrf validate-sdrf -s PXD026265.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: nitrogen treatment in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: no nitrogen treatment in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools check PXD026265.sdrf.tsv --offline
+Hallucination Report: PXD026265.sdrf.tsv
+  Terms checked:     3
+  Verified:          0
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Status:            CLEAN
+[exit 0]
+
+$ sdrf-tools score PXD026265.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+[exit 0]
