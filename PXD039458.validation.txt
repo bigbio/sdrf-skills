@@ -1,0 +1,38 @@
+$ sdrf-tools reconcile PXD039458.sdrf.tsv --record scratchpad/PXD039458/record.json --accession PXD039458
+PXD039458: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ sdrf-tools structure PXD039458.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ parse_sdrf validate-sdrf -s PXD039458.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: DPSC cell in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: SHED cell in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools check PXD039458.sdrf.tsv --offline
+Hallucination Report: PXD039458.sdrf.tsv
+  Terms checked:     4
+  Verified:          1
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Status:            CLEAN
+[exit 0]
+
+$ sdrf-tools score PXD039458.sdrf.tsv
+Quality Score: 99/100 (Excellent)
+
+  Completeness:  97/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cellosaurus name]
+[exit 0]
