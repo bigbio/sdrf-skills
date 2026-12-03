@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD051629.sdrf.tsv",
+  "dataset": "PXD051629",
+  "sources": [
+    {"id": "iprox_api", "kind": "repository", "location": "scratchpad/PXD051629/record.json (iProX subproject IPX0008634001 protocols)"},
+    {"id": "iprox_files", "kind": "repository", "location": "scratchpad/PXD051629/iprox_all.json and files.json"},
+    {"id": "cellosaurus", "kind": "database", "location": "Cellosaurus CVCL_0027 (Hep-G2), via `sdrf-tools cellline lookup HepG2`"},
+    {"id": "sdrf_spec", "kind": "standard", "location": "spec/sdrf-proteomics/README.adoc (Version v1.1.0) and templates.yaml"}
+  ],
+  "claims": [
+    {"location": "source name, assay name, comment[data file] rows 1-6", "value": "NC_1-3 and SI_1-3", "source_ids": ["iprox_files"], "evidence": "The six .d.rar archives are named YAS202305250002_2_<NC|SI>_BAZ2A_<1-3>_Slot...; comment[data file] uses the .d name inside each archive."},
+    {"location": "comment[sdrf version] rows 1-6", "value": "v1.1.0", "source_ids": ["sdrf_spec"], "evidence": "README.adoc states Version v1.1.0."},
+    {"location": "comment[sdrf template] rows 1-6", "value": "ms-proteomics v1.1.0; human v1.1.0; cell-lines v1.1.0", "source_ids": ["sdrf_spec"], "evidence": "templates.yaml latest versions."},
+    {"location": "comment[sdrf annotation tool] rows 1-6", "value": "manual curation", "source_ids": ["sdrf_spec"], "evidence": "Authored with sdrf-tools build."},
+    {"location": "technology type rows 1-6", "value": "proteomic profiling by mass spectrometry", "source_ids": ["iprox_api"], "evidence": "LC-MS/MS proteomics of HepG2 cells."},
+    {"location": "characteristics[sample type] rows 1-6", "value": "study sample", "source_ids": ["iprox_api"], "evidence": "All rows are HepG2 samples from the BAZ2A experiment."},
+    {"location": "characteristics[organism] rows 1-6", "value": "Homo sapiens", "source_ids": ["cellosaurus", "iprox_api"], "evidence": "HepG2 is a human hepatoma line."},
+    {"location": "characteristics[organism part] rows 1-6", "value": "liver", "source_ids": ["cellosaurus"], "evidence": "Cellosaurus CVCL_0027 tissue: liver."},
+    {"location": "characteristics[cell line] rows 1-6", "value": "HepG2 cell", "source_ids": ["cellosaurus", "iprox_api"], "evidence": "The dataset is HepG2-based; Cellosaurus CVCL_0027 is Hep-G2."},
+    {"location": "characteristics[cellosaurus accession] rows 1-6", "value": "CVCL_0027", "source_ids": ["cellosaurus"], "evidence": "Cellosaurus CVCL_0027."},
+    {"location": "characteristics[cellosaurus name] rows 1-6", "value": "Hep G2", "source_ids": ["cellosaurus"], "evidence": "Cellosaurus CVCL_0027 primary name Hep-G2."},
+    {"location": "characteristics[biological replicate] rows 1-6", "value": "1-3 per condition", "source_ids": ["iprox_files"], "evidence": "The run names end _1/_2/_3 within each condition."},
+    {"location": "characteristics[disease] rows 1-6", "value": "hepatoblastoma", "source_ids": ["cellosaurus"], "evidence": "Cellosaurus CVCL_0027 disease: hepatoblastoma. The project title says hepatocellular carcinoma, but the cell-line record (used for cell-line metadata) gives hepatoblastoma."},
+    {"location": "characteristics[material type] rows 1-6", "value": "cell line", "source_ids": ["cellosaurus"], "evidence": "Cultured HepG2 line."},
+    {"location": "characteristics[developmental stage] rows 1-6", "value": "not available", "source_ids": ["cellosaurus"], "evidence": "The record does not state donor age; no stage is asserted."},
+    {"location": "characteristics[sex] rows 1-6", "value": "male", "source_ids": ["cellosaurus"], "evidence": "Cellosaurus CVCL_0027 donor sex: male."},
+    {"location": "characteristics[genotype] and factor value[genotype] rows 1-6", "value": "negative control (NC); BAZ2A knockdown (SI)", "source_ids": ["iprox_files", "iprox_api"], "evidence": "The NC/SI tokens in the file names are the negative-control and siRNA arms of the BAZ2A experiment."},
+    {"location": "comment[instrument] rows 1-6", "value": "NT=timsTOF Pro;AC=MS:1003005", "source_ids": ["iprox_api"], "evidence": "The iProX subproject names a timsTOF Pro."},
+    {"location": "comment[proteomics data acquisition method] rows 1-6", "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627", "source_ids": ["iprox_api"], "evidence": "MaxQuant identification/quantitation of LC-MS/MS data; DDA is the described acquisition."},
+    {"location": "comment[cleavage agent details] rows 1-6", "value": "NT=Trypsin;AC=MS:1001251", "source_ids": ["iprox_api"], "evidence": "The protocol states in-gel FASP digestion with trypsin overnight; the search used trypsin with two missed cleavages."},
+    {"location": "comment[modification parameters] rows 1-6", "value": "Carbamidomethyl C fixed; Oxidation M variable", "source_ids": ["iprox_api"], "evidence": "The search parameters list carbamidomethylation fixed and oxidation variable."},
+    {"location": "comment[label] rows 1-6", "value": "label free sample", "source_ids": ["iprox_api"], "evidence": "MaxQuant label-free quantitation."},
+    {"location": "comment[fraction identifier] and comment[fractionation method] rows 1-6", "value": "1 and not applicable", "source_ids": ["iprox_api"], "evidence": "Single-shot LC-MS/MS runs."},
+    {"location": "comment[precursor mass tolerance] and comment[fragment mass tolerance] rows 1-6", "value": "6 ppm and 20 ppm", "source_ids": ["iprox_api"], "evidence": "Main search 6 ppm, first search 20 ppm, MS/MS 20 ppm; the main-search value is recorded as the precursor tolerance."},
+    {"location": "comment[dissociation method] and comment[collision energy] rows 1-6", "value": "not available", "source_ids": ["iprox_api"], "evidence": "Not reported."},
+    {"location": "comment[technical replicate] rows 1-6", "value": "1", "source_ids": ["iprox_files"], "evidence": "One run per biological replicate."}
+  ],
+  "limitations": [
+    "The disease label follows Cellosaurus (hepatoblastoma) for the HepG2 cell line, while the project title describes hepatocellular carcinoma.",
+    "Donor age is not reported; developmental stage is not available.",
+    "The .d runs are inside .d.rar archives; comment[data file] uses the .d name.",
+    "Dissociation method and collision energy are not reported.",
+    "The NC/SI arms are decoded from the file-name tokens; the record does not spell out the siRNA target."
+  ]
+}
