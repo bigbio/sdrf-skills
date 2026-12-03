@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD061960.sdrf.tsv",
+  "dataset": "PXD061960",
+  "sources": [
+    {"id": "iprox_api", "kind": "repository", "location": "scratchpad/PXD061960/record.json (iProX subproject IPX0011404001 protocols)"},
+    {"id": "iprox_files", "kind": "repository", "location": "scratchpad/PXD061960/iprox_all.json and files.json"},
+    {"id": "sdrf_spec", "kind": "standard", "location": "spec/sdrf-proteomics/README.adoc (Version v1.1.0) and templates.yaml"}
+  ],
+  "claims": [
+    {"location": "source name, assay name, comment[data file] rows 1-15", "value": "M0-M4 x 3 replicates", "source_ids": ["iprox_files"], "evidence": "The fifteen RAW files are named M0_1 ... M_4_3.raw, i.e. five storage time points with three replicates each."},
+    {"location": "comment[sdrf version] rows 1-15", "value": "v1.1.0", "source_ids": ["sdrf_spec"], "evidence": "README.adoc states Version v1.1.0."},
+    {"location": "comment[sdrf template] rows 1-15", "value": "ms-proteomics v1.1.0; metaproteomics v1.0.0", "source_ids": ["sdrf_spec"], "evidence": "templates.yaml latest versions; daqu is a fermented microbial community analysed with a metagenomic database."},
+    {"location": "comment[sdrf annotation tool] rows 1-15", "value": "manual curation", "source_ids": ["sdrf_spec"], "evidence": "Authored with sdrf-tools build."},
+    {"location": "technology type rows 1-15", "value": "proteomic profiling by mass spectrometry", "source_ids": ["iprox_api"], "evidence": "DIA LC-MS/MS of daqu samples."},
+    {"location": "characteristics[sample type] rows 1-15", "value": "environmental sample", "source_ids": ["iprox_api"], "evidence": "Daqu is a fermented solid substrate community."},
+    {"location": "characteristics[organism] rows 1-15", "value": "metagenome", "source_ids": ["iprox_api"], "evidence": "The record processes the data against a metagenomic database reconstructed from the same samples, i.e. a community rather than a single organism."},
+    {"location": "characteristics[organism part] rows 1-15", "value": "not available", "source_ids": ["iprox_api"], "evidence": "No anatomy applies to the fermented substrate."},
+    {"location": "characteristics[sample name] rows 1-15", "value": "M0_1 ... M4_3", "source_ids": ["iprox_files"], "evidence": "Sample names mirror the deposited file stems."},
+    {"location": "characteristics[environmental medium] rows 1-15", "value": "daqu", "source_ids": ["iprox_api"], "evidence": "The samples are Nongxiangx daqu during storage; daqu is not in the ENVO list, producing a validator warning."},
+    {"location": "characteristics[microbiome source] rows 1-15", "value": "Nongxiangx daqu", "source_ids": ["iprox_api"], "evidence": "The project title names Nongxiangx daqu during the storage period."},
+    {"location": "characteristics[biological replicate] rows 1-15", "value": "1-3", "source_ids": ["iprox_files"], "evidence": "Each time point has three numbered runs."},
+    {"location": "characteristics[disease] rows 1-15", "value": "not applicable", "source_ids": ["iprox_api"], "evidence": "An environmental/fermentation community has no disease axis."},
+    {"location": "characteristics[material type] rows 1-15", "value": "organism part", "source_ids": ["iprox_api"], "evidence": "The daqu biomass is the sampled material."},
+    {"location": "characteristics[sampling time] and factor value[sampling time] rows 1-15", "value": "0-4 month", "source_ids": ["iprox_files"], "evidence": "The M0..M4 tokens are the storage time points; the unit (month) is not printed in the deposit and is recorded as month, which should be confirmed."},
+    {"location": "comment[instrument] rows 1-15", "value": "NT=Orbitrap Astral;AC=MS:1003378", "source_ids": ["iprox_api"], "evidence": "The iProX subproject names an Orbitrap Astral."},
+    {"location": "comment[proteomics data acquisition method] rows 1-15", "value": "NT=Data-independent acquisition;AC=PRIDE:0000450", "source_ids": ["iprox_api"], "evidence": "The protocol states individual-sample DIA mass spectrometry."},
+    {"location": "comment[cleavage agent details] rows 1-15", "value": "NT=Trypsin;AC=MS:1001251", "source_ids": ["iprox_api"], "evidence": "The protocol states proteins were digested with trypsin."},
+    {"location": "comment[modification parameters] rows 1-15", "value": "not available", "source_ids": ["iprox_api"], "evidence": "The record does not print the search modification table."},
+    {"location": "comment[label] rows 1-15", "value": "label free sample", "source_ids": ["iprox_api"], "evidence": "DIA of individual samples; no isobaric labelling."},
+    {"location": "comment[fraction identifier] and comment[fractionation method] rows 1-15", "value": "1 and not applicable", "source_ids": ["iprox_api"], "evidence": "Single-shot DIA runs."},
+    {"location": "comment[technical replicate] rows 1-15", "value": "1", "source_ids": ["iprox_files"], "evidence": "One run per biological replicate."},
+    {"location": "comment[expected organism list] and comment[organism count] rows 1-15", "value": "not available", "source_ids": ["iprox_api"], "evidence": "No community composition is deposited."}
+  ],
+  "limitations": [
+    "The iProX species field says Triticum aestivum (the wheat substrate); the analysis is of the daqu microbial community with a metagenomic database, so organism is recorded as metagenome. This conflict is disclosed.",
+    "The M0..M4 tokens are decoded as storage months; the unit is not printed in the deposit.",
+    "Daqu is not an ENVO term; environmental medium carries the bare label with a validator warning.",
+    "Modifications and search tolerances are not reported; community composition is not deposited."
+  ]
+}
