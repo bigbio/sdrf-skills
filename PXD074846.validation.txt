@@ -1,0 +1,81 @@
+$ sdrf-tools reconcile PXD074846.sdrf.tsv --record scratchpad/PXD074846/evidence/record.json --accession PXD074846
+PXD074846: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'timsTOF Pro', the annotation says 'Q Exactive HF'  [timsTOF Pro]
+[exit 0]
+
+$ sdrf-tools structure PXD074846.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ parse_sdrf validate-sdrf -s PXD074846.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools check PXD074846.sdrf.tsv --offline
+Hallucination Report: PXD074846.sdrf.tsv
+  Terms checked:     6
+  Verified:          3
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Status:            CLEAN
+[exit 0]
+
+$ sdrf-tools score PXD074846.sdrf.tsv
+Quality Score: 99/100 (Excellent)
+
+  Completeness:  96/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+[exit 0]
+
+$ parse_sdrf convert-openms -s PXD074846.sdrf.tsv -t2  (cwd scratchpad/PXD074846/openms)
+PROCESSING: E:\Project\sdrf-skills\PXD074846.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[sex]', 'characteristics[developmental stage]']
+Traceback (most recent call last):
+  File "E:\Project\sdrf-skills\.venv\Lib\site-packages\sdrf_pipelines\parse_sdrf.py", line 92, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "E:\Project\sdrf-skills\.venv\Lib\site-packages\sdrf_pipelines\converters\openms\openms.py", line 137, in openms_convert
+    self._process_tolerances(row, f2c, raw)
+  File "E:\Project\sdrf-skills\.venv\Lib\site-packages\sdrf_pipelines\converters\openms\openms.py", line 196, in _process_tolerances
+    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+ValueError: Cannot read precursor mass tolerance: not available
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\Project\sdrf-skills\.venv\Scripts\parse_sdrf.exe\__main__.py", line 5, in <module>
+  File "E:\Project\sdrf-skills\.venv\Lib\site-packages\sdrf_pipelines\parse_sdrf.py", line 850, in main
+    cli()
+  File "E:\Project\sdrf-skills\.venv\Lib\site-packages\click\core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Project\sdrf-skills\.venv\Lib\site-packages\click\core.py", line 1560, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "E:\Project\sdrf-skills\.venv\Lib\site-packages\click\core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Project\sdrf-skills\.venv\Lib\site-packages\click\core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Project\sdrf-skills\.venv\Lib\site-packages\click\core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Project\sdrf-skills\.venv\Lib\site-packages\click\decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Project\sdrf-skills\.venv\Lib\site-packages\sdrf_pipelines\parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+[exit 1]

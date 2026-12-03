@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD074846.sdrf.tsv",
+  "dataset": "PXD074846",
+  "sources": [
+    {
+      "id": "iprox_page",
+      "kind": "repository",
+      "location": "https://www.iprox.cn/page/project.html?id=IPX0014632000"
+    },
+    {
+      "id": "iprox_api",
+      "kind": "repository",
+      "location": "scratchpad/PXD074846/subproject.json (iProX findBySubProjectId.jsonp for IPX0014632001)"
+    },
+    {
+      "id": "iprox_files",
+      "kind": "repository",
+      "location": "scratchpad/PXD074846/iprox_all.json (iProX file list) and scratchpad/PXD074846/evidence/files.json"
+    },
+    {
+      "id": "px_xml",
+      "kind": "repository",
+      "location": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD074846&outputMode=XML (saved as scratchpad/PXD074846/evidence/px.xml)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC13247975 / doi:10.1021/acs.jproteome.5c01158 (text saved as scratchpad/PXD074846/evidence/manuscript.txt)"
+    },
+    {
+      "id": "ref28",
+      "kind": "publication",
+      "location": "doi:10.1021/acsomega.5c00418 (Yu M. et al., ACS Omega 2025, cited as ref 28 for the DIA method paragraph)"
+    },
+    {
+      "id": "raw_header",
+      "kind": "raw-file",
+      "location": "https://download.iprox.cn/IPX0014632000/IPX0014632001/DIA_T-2.raw byte range 0-131071, saved as scratchpad/PXD074846/raw_head.bin; all 45 headers in scratchpad/PXD074846/heads/"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "standard",
+      "location": "spec/sdrf-proteomics/README.adoc (Version v1.1.0) and spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, assay name, comment[data file] rows 1-45",
+      "value": "T-2..T-194 and DIA_T-*.raw",
+      "source_ids": ["iprox_files", "px_xml"],
+      "evidence": "The iProX file list and PX XML list exactly 45 RAW files named DIA_T-<id>.raw; source name is the file stem with the DIA_ prefix removed, assay name is the file stem."
+    },
+    {
+      "location": "comment[sdrf version] rows 1-45",
+      "value": "v1.1.0",
+      "source_ids": ["sdrf_spec"],
+      "evidence": "spec/sdrf-proteomics/README.adoc states Version v1.1.0."
+    },
+    {
+      "location": "comment[sdrf template] rows 1-45",
+      "value": "ms-proteomics v1.1.0; human v1.1.0; dia-acquisition v1.1.0; clinical-metadata v1.0.0",
+      "source_ids": ["sdrf_spec"],
+      "evidence": "templates.yaml latest versions for the four templates used."
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-45",
+      "value": "manual curation",
+      "source_ids": ["sdrf_spec"],
+      "evidence": "The file was authored manually with sdrf-tools build; no automated annotator wrote the values."
+    },
+    {
+      "location": "technology type rows 1-45",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["px_xml", "paper"],
+      "evidence": "Mass-spectrometry proteomics dataset; PX XML and paper both describe LC-MS/MS of saliva."
+    },
+    {
+      "location": "characteristics[sample type] rows 1-45",
+      "value": "study sample",
+      "source_ids": ["paper", "iprox_page"],
+      "evidence": "All rows are participant saliva samples from the study cohort, not instrument controls or reference material."
+    },
+    {
+      "location": "characteristics[organism] rows 1-45",
+      "value": "Homo sapiens",
+      "source_ids": ["px_xml", "iprox_api"],
+      "evidence": "PX XML SpeciesList gives Homo sapiens (NCBITaxon:9606) and the iProX subproject gives Homo sapiens."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-45",
+      "value": "saliva",
+      "source_ids": ["iprox_api", "paper"],
+      "evidence": "iProX subProjectDetailInfo objectValue 'saliva' (BTO:0001202); the paper's DIA Proteomics section states saliva samples were collected."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-45",
+      "value": "1",
+      "source_ids": ["iprox_files"],
+      "evidence": "Each deposited raw file carries a distinct T-number and is the only run listed for that sample; no repeated base identifier is present."
+    },
+    {
+      "location": "comment[technical replicate] rows 1-45",
+      "value": "1",
+      "source_ids": ["iprox_files", "raw_header"],
+      "evidence": "One deposited acquisition per file; the _2/_3 suffixes are part of the deposited file names and no matching unsuffixed run is present, so no replicate pair can be inferred."
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-45",
+      "value": "adult",
+      "source_ids": ["paper"],
+      "evidence": "Study Participants states OSA inclusion age >18y; cohort means are 38.6 (control), 34.7/43.2/42.5 (mild/moderate/severe) years."
+    },
+    {
+      "location": "characteristics[sex] rows 1-45",
+      "value": "male",
+      "source_ids": ["paper"],
+      "evidence": "Study Participants inclusion criterion (1) states 'age >18y, male, diagnosed with OSA'; controls were matched to the OSA group in age and sex."
+    },
+    {
+      "location": "characteristics[age] rows 1-45",
+      "value": "not available",
+      "source_ids": ["paper"],
+      "evidence": "Only group means and ranges are published; no per-participant age or file-to-participant key exists."
+    },
+    {
+      "location": "characteristics[ancestry category] rows 1-45",
+      "value": "not available",
+      "source_ids": ["paper", "iprox_api"],
+      "evidence": "Neither the deposit nor the paper reports per-participant ancestry."
+    },
+    {
+      "location": "characteristics[disease] and factor value[disease] rows 1-45",
+      "value": "not available",
+      "source_ids": ["paper", "iprox_files", "iprox_api"],
+      "evidence": "The cohort contains non-snoring controls and mild/moderate/severe OSA, but no deposited per-file group key maps the 45 T-IDs to those groups; assigning a disease or group would be invention."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-45",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["iprox_api", "paper", "iprox_files"],
+      "evidence": "iProX experiment type is 'SWATH MS (Data-independent acquisition)'; all raw files are prefixed DIA_; the paper describes DIA proteomics."
+    },
+    {
+      "location": "comment[instrument] rows 1-45",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": ["raw_header"],
+      "evidence": "Byte-range read of DIA_T-2.raw header decodes UTF-16LE strings 'Q Exactive HF - Orbitrap MS', 'Thermo Scientific SII for Xcalibur' and the method path 'DIA_human_THERMO_70min_6UL_400.meth'; all 45 headers share the same method/date strings. This contradicts the deposit protocol's timsTOF Pro sentence."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-45",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["paper", "iprox_api"],
+      "evidence": "Both the paper's DIA Proteomics section and the iProX experiment protocol state protein digestion with trypsin (FASP)."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-45",
+      "value": "Carbamidomethyl C fixed; Oxidation M variable; Acetyl protein N-term variable",
+      "source_ids": ["paper", "iprox_api"],
+      "evidence": "Paper Methods and iProX informatics protocol both give fixed carbamidomethyl (C), variable oxidation (M) and acetyl (N-term), searched in Spectronaut v14.4."
+    },
+    {
+      "location": "comment[label] rows 1-45",
+      "value": "label free sample",
+      "source_ids": ["paper", "iprox_api"],
+      "evidence": "The protocol describes label-free DIA on individual saliva digests; no TMT/iTRAQ/SILAC labelling is described and no channel labels exist in the file names."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-45",
+      "value": "1",
+      "source_ids": ["paper", "iprox_files"],
+      "evidence": "One raw file per sample and no sample-level fractionation is described; the 10-component high-pH fractionation in the Methods is applied to a pooled peptide library, not to the individual DIA samples."
+    },
+    {
+      "location": "comment[fractionation method] rows 1-45",
+      "value": "not applicable",
+      "source_ids": ["paper"],
+      "evidence": "No peptide fractionation of the individual samples is described; the pooled library fractionation does not apply to these DIA runs."
+    },
+    {
+      "location": "comment[acquisition date] rows 1-45",
+      "value": "2019-02-18",
+      "source_ids": ["raw_header"],
+      "evidence": "All 45 raw headers contain the date string 20190218 and the path segment D:/DATA/LOU Yaxin/20190218/. For 44 files the internal path is DIA_T-<id>.raw; DIA_T-168.raw records the internal path D:/DATA/LOU Yaxin/20190218/DIA_T-1168.raw, while its deposited file name and header date are unchanged. The acquisition date is 2019-02-18."
+    },
+    {
+      "location": "comment[dissociation method] rows 1-45",
+      "value": "not available",
+      "source_ids": ["paper", "raw_header"],
+      "evidence": "The paper's collision-energy paragraph describes the prior timsTOF method and is contradicted by the Q Exactive HF raw header; no HCD/CID setting is recorded for this deposit."
+    },
+    {
+      "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] rows 1-45",
+      "value": "not available",
+      "source_ids": ["paper", "iprox_api"],
+      "evidence": "Neither the paper nor the iProX record reports Spectronaut search tolerances and no search parameter file is deposited (only a .elib library), so no tolerance can be stated."
+    },
+    {
+      "location": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width] rows 1-45",
+      "value": "not available",
+      "source_ids": ["paper", "raw_header"],
+      "evidence": "No DIA isolation-window or scan-range values are recorded in the deposit, paper or readable raw header; the timsTOF TIMS-window text does not apply to the Q Exactive HF data."
+    }
+  ],
+  "limitations": [
+    "No per-file clinical group key (non-snoring control / mild / moderate / severe OSA) exists in the iProX record, PX XML, file list or paper; 45 raw T-IDs cannot be mapped to the 40 subjects analysed, so characteristics[disease] and factor value[disease] are 'not available'.",
+    "Deposit protocol and paper Methods describe timsTOF Pro 4D-DIA, but every raw header identifies Q Exactive HF / Thermo and the method file is THERMO; the timsTOF paragraph is nearly identical to ref 28 (catathrenia, doi:10.1021/acsomega.5c00418) and appears copied. Instrument annotated from raw data.",
+    "No deposited search-output/parameter file (mqpar.xml, parameters.txt, .msf, .pdResult) exists; modifications come from the paper and iProX protocol, tolerances are unrecorded. parse_sdrf convert-openms therefore stops on 'not available' precursor tolerance.",
+    "The deposit contains 45 DIA raw files but the paper analyses 40 participants; the identity of the 5 additional runs and the 5 excluded participants is not documented.",
+    "The _2/_3 suffixes in 12 deposited file names have no deposited key; because no matching unsuffixed run is present, the suffix semantics (technical rerun vs second collection) cannot be established and technical replicate is left at 1.",
+    "One .elib spectral library file (FMQ-T-FASTA.elib) is present in the deposit but is not a raw run and is not represented as an SDRF row.",
+    "Other non-raw deposit files are also not SDRF rows: IPX0014632001.xml, the saliva workbook 唾液DIA检测数据.xlsx (protein-level Accession/Description/NumPeptides/PeptideSequences, 460 rows, no group column), the gingival-crevicular-fluid workbook 龈沟液DIA检测数据.xlsx (URL returned 404 at review time), and 'FMQ-T-FASTA.elib.proteins - PROTEIN NAME.txt'.",
+    "The 5 extra deposited runs cannot be mapped to the 40 analysed participants, and no per-file group key exists in the paper, SI Tables S1-S4, iProX sampleVal/replicateVal, or the deposited saliva workbook.",
+    "Raw instrument identification used a 128 KB byte-range read of each file header; full scan-level parameters were not downloaded."
+  ]
+}
