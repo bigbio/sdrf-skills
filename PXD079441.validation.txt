@@ -1,0 +1,35 @@
+$ sdrf-tools reconcile PXD079441.sdrf.tsv --record scratchpad/PXD079441/record.json --accession PXD079441
+PXD079441: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ sdrf-tools structure PXD079441.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ parse_sdrf validate-sdrf -s PXD079441.sdrf.tsv -t ms-proteomics -t metaproteomics -t water --use_ols_cache_only
+WARNING: Term: activated sludge in column 'characteristics[organism part]', is not found in the given ontology list uberon;bto
+WARNING: Term: free nitrous acid in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: free nitrous acid + quorum sensing quencher in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools check PXD079441.sdrf.tsv --offline
+Hallucination Report: PXD079441.sdrf.tsv
+  Terms checked:     3
+  Verified:          0
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Status:            CLEAN
+[exit 0]
+
+$ sdrf-tools score PXD079441.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+[exit 0]
