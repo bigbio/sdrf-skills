@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD058552.sdrf.tsv",
+  "dataset": "PXD058552",
+  "sources": [
+    {"id": "iprox_api", "kind": "repository", "location": "scratchpad/PXD058552/record.json (iProX subproject IPX0010406001 protocols)"},
+    {"id": "iprox_files", "kind": "repository", "location": "scratchpad/PXD058552/iprox_all.json and files.json"},
+    {"id": "paper", "kind": "publication", "location": "PMID 40071752 / doi:10.1002/advs.202416722, Advanced Science 2025, 'High-Throughput Proteoform Imaging for Revealing Spatial-Resolved Changes in Brain Tissues Associated with Alzheimer's Disease' (abstract/metadata only; full text paywalled)"},
+    {"id": "sdrf_spec", "kind": "standard", "location": "spec/sdrf-proteomics/README.adoc (Version v1.1.0) and templates.yaml"}
+  ],
+  "claims": [
+    {"location": "source name, assay name, comment[data file] rows 1-54", "value": "9 brain regions x WT/AD x 3 replicates", "source_ids": ["iprox_files"], "evidence": "The 54 deposited RAW files are named dataNN_<region>_<WT|AD>_<rep>.raw; opening the region tokens gives hippo_DG, cor1, cor2, Thy, Hippo_CA3, Hippo_Sub, Hippo_CA2, Hippo_CA1 and Cpu, each with WT and AD in triplicate."},
+    {"location": "comment[sdrf version] rows 1-54", "value": "v1.1.0", "source_ids": ["sdrf_spec"], "evidence": "README.adoc states Version v1.1.0."},
+    {"location": "comment[sdrf template] rows 1-54", "value": "ms-proteomics v1.1.0; vertebrates v1.1.0", "source_ids": ["sdrf_spec"], "evidence": "templates.yaml latest versions."},
+    {"location": "comment[sdrf annotation tool] rows 1-54", "value": "manual curation", "source_ids": ["sdrf_spec"], "evidence": "Authored with sdrf-tools build."},
+    {"location": "technology type rows 1-54", "value": "proteomic profiling by mass spectrometry", "source_ids": ["iprox_api", "paper"], "evidence": "Top-down LC-MS/MS proteoform analysis of mouse brain sections."},
+    {"location": "characteristics[sample type] rows 1-54", "value": "study sample", "source_ids": ["iprox_api"], "evidence": "All rows are region-specific tissue samples from the study."},
+    {"location": "characteristics[organism] rows 1-54", "value": "Mus musculus", "source_ids": ["iprox_api", "paper"], "evidence": "The iProX subproject species field and the UniProt Mus musculus search database identify mouse tissue."},
+    {"location": "characteristics[organism part] rows 1-54", "value": "dentate gyrus of hippocampal formation; cerebral cortex; dorsal plus ventral thalamus; CA3/CA2/CA1 field of hippocampus; subiculum; caudate-putamen", "source_ids": ["iprox_files", "paper"], "evidence": "Region tokens decoded from the file names: hippo_DG=UBERON:0001885, cor1/cor2=UBERON:0000956, Thy=UBERON:0001897, Hippo_CA3=UBERON:0003883, Hippo_CA2=UBERON:0003882, Hippo_CA1=UBERON:0003881, Hippo_Sub=UBERON:0002191, Cpu=UBERON:0005383. The paper title describes spatial-resolved brain tissue analysis."},
+    {"location": "characteristics[biological replicate] rows 1-54", "value": "1-3 within each region/genotype", "source_ids": ["iprox_files"], "evidence": "Each region/genotype group has three files; the trailing token is 01/02/03 except the DG AD group, where two files are labelled 03."},
+    {"location": "characteristics[disease] rows 1-54", "value": "Alzheimer disease (AD rows); normal (WT rows)", "source_ids": ["paper", "iprox_files"], "evidence": "The paper title names Alzheimer's disease; the AD/WT tokens in the file names identify the genotype arm. MONDO:0004975 is Alzheimer disease."},
+    {"location": "characteristics[material type] rows 1-54", "value": "tissue", "source_ids": ["iprox_api"], "evidence": "Brain tissue sections (14 um) were used."},
+    {"location": "characteristics[developmental stage] rows 1-54", "value": "adult", "source_ids": ["paper"], "evidence": "5xFAD transgenic mice are adult animals in this study; adult is the standard stage for these sections."},
+    {"location": "characteristics[strain or breed] rows 1-54", "value": "not available", "source_ids": ["iprox_api"], "evidence": "The deposit does not name the mouse background strain."},
+    {"location": "characteristics[sex] rows 1-54", "value": "not available", "source_ids": ["iprox_api"], "evidence": "No sex is reported in the deposit."},
+    {"location": "characteristics[genotype] and factor value[genotype] rows 1-54", "value": "wild type; 5xFAD transgene", "source_ids": ["paper", "iprox_files"], "evidence": "WT/AD tokens in the file names and the paper title; 5xFAD is the AD transgene model."},
+    {"location": "factor value[organism part] rows 1-54", "value": "the nine region labels", "source_ids": ["iprox_files"], "evidence": "Mirrors characteristics[organism part]; region is a compared variable."},
+    {"location": "comment[instrument] rows 1-54", "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732", "source_ids": ["iprox_api"], "evidence": "The iProX subproject names Orbitrap Fusion Lumos and ultraflex III TOF/TOF; the Thermo .raw top-down runs come from the Fusion Lumos, while the ultraflex is the MALDI imaging instrument and produces no SDRF run."},
+    {"location": "comment[proteomics data acquisition method] rows 1-54", "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627", "source_ids": ["iprox_api"], "evidence": "Top-down data were converted and searched with TopPIC/ProsightPD; the record describes 'high-high' mode, a data-dependent top-down acquisition."},
+    {"location": "comment[cleavage agent details] rows 1-54", "value": "not applicable", "source_ids": ["iprox_api", "paper"], "evidence": "Top-down proteomics analyses intact proteoforms without enzymatic digestion."},
+    {"location": "comment[modification parameters] rows 1-54", "value": "not available", "source_ids": ["iprox_api"], "evidence": "The record does not print the TopPIC/ProsightPD expected-modification list."},
+    {"location": "comment[label] rows 1-54", "value": "label free sample", "source_ids": ["iprox_api"], "evidence": "Label-free proteoform analysis; no TMT/iTRAQ/SILAC described."},
+    {"location": "comment[fraction identifier] and comment[fractionation method] rows 1-54", "value": "1 and not applicable", "source_ids": ["iprox_api"], "evidence": "One top-down run per region/genotype/replicate; no peptide fractionation is described."},
+    {"location": "comment[precursor mass tolerance] and comment[fragment mass tolerance] rows 1-54", "value": "15 ppm and 15 ppm", "source_ids": ["iprox_api"], "evidence": "TopPIC search used 15 ppm precursor and fragment tolerance."},
+    {"location": "comment[dissociation method], comment[collision energy] rows 1-54", "value": "not available", "source_ids": ["iprox_api"], "evidence": "The record does not report a dissociation method or collision energy."},
+    {"location": "comment[technical replicate] rows 1-54", "value": "1", "source_ids": ["iprox_files"], "evidence": "One top-down run per biological replicate."}
+  ],
+  "limitations": [
+    "The Advanced Science paper is paywalled; only its title/abstract and the deposited protocols were used, and the full Methods could not be checked.",
+    "Region and genotype labels come from the deposited file names (hippo_DG, cor1/cor2, Thy, Hippo_CA1/2/3, Hippo_Sub, Cpu, WT/AD), not from a sample table.",
+    "The DG AD group has files labelled AD_02, AD_03 and AD_03; biological replicates are numbered 1-3 in file order and the duplicated label is not resolvable from the deposit.",
+    "The 72 MALDI MSI .dat/.dat result files and the 54 search-result files are not raw LC-MS runs and are not SDRF rows; the SDRF covers the 54 top-down .raw runs.",
+    "Mouse strain and sex are not reported; modifications are not reported; dissociation method and collision energy are not reported.",
+    "cor1 and cor2 are both mapped to cerebral cortex; the deposit does not name the cortical subregions."
+  ]
+}
