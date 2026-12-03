@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD042355.sdrf.tsv",
+  "dataset": "PXD042355",
+  "sources": [
+    {
+      "id": "iprox_page",
+      "kind": "repository",
+      "location": "https://www.iprox.cn/page/project.html?id=IPX0006379000"
+    },
+    {
+      "id": "iprox_api",
+      "kind": "repository",
+      "location": "scratchpad/PXD042355/record.json (iProX findBySubProjectId.jsonp for IPX0006379002)"
+    },
+    {
+      "id": "iprox_files",
+      "kind": "repository",
+      "location": "scratchpad/PXD042355/iprox_all.json and scratchpad/PXD042355/files.json"
+    },
+    {
+      "id": "px_xml",
+      "kind": "repository",
+      "location": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD042355&outputMode=XML (saved as scratchpad/PXD042355/px.xml)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC10345619 / doi:10.3892/mmr.2023.13044 (saved as scratchpad/PXD042355/fulltext.xml)"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "standard",
+      "location": "spec/sdrf-proteomics/README.adoc (Version v1.1.0) and templates.yaml"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, assay name, comment[data file] rows 1-16",
+      "value": "HSPN_1..HSPN_8 and NORMAL_1..NORMAL_8",
+      "source_ids": ["iprox_files", "paper"],
+      "evidence": "The iProX file list contains 8 P20210401789_HSPN_<n>_*.d.zip and 8 P20210401789_NORMAL_<n>_*.d.zip files. comment[data file] uses the .d directory name inside the deposited .d.zip archive (consistent with the repository's Bruker convention). The paper's proteomics experiment uses 8 IgAVN and 8 healthy children."
+    },
+    {
+      "location": "comment[sdrf version] rows 1-16",
+      "value": "v1.1.0",
+      "source_ids": ["sdrf_spec"],
+      "evidence": "spec/sdrf-proteomics/README.adoc states Version v1.1.0."
+    },
+    {
+      "location": "comment[sdrf template] rows 1-16",
+      "value": "ms-proteomics v1.1.0; human v1.1.0; dia-acquisition v1.1.0",
+      "source_ids": ["sdrf_spec"],
+      "evidence": "templates.yaml latest versions."
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-16",
+      "value": "manual curation",
+      "source_ids": ["sdrf_spec"],
+      "evidence": "Authored with sdrf-tools build; no automated annotator wrote the values."
+    },
+    {
+      "location": "technology type rows 1-16",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["paper", "px_xml"],
+      "evidence": "The paper describes diaPASEF urine proteomics; PX XML is an MS dataset."
+    },
+    {
+      "location": "characteristics[sample type] rows 1-16",
+      "value": "study sample",
+      "source_ids": ["paper"],
+      "evidence": "All rows are participant urine samples from the study."
+    },
+    {
+      "location": "characteristics[organism] rows 1-16",
+      "value": "Homo sapiens",
+      "source_ids": ["px_xml", "paper"],
+      "evidence": "PX XML SpeciesList gives Homo sapiens (NCBITaxon:9606); the paper studies children."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-16",
+      "value": "urine",
+      "source_ids": ["paper", "iprox_api"],
+      "evidence": "The paper and iProX title describe urinary proteomics; UBERON:0001088 is urine."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-16",
+      "value": "1..8 within each group",
+      "source_ids": ["iprox_files"],
+      "evidence": "The file names enumerate HSPN_1..HSPN_8 and NORMAL_1..NORMAL_8."
+    },
+    {
+      "location": "characteristics[disease] rows 1-8 / rows 9-16",
+      "value": "immunoglobulin A vasculitis / normal",
+      "source_ids": ["paper", "iprox_files"],
+      "evidence": "HSPN (Henoch-Schonlein purpura nephritis) is the file-name label for the IgAVN group; NORMAL labels the healthy children. MONDO:0019167 is immunoglobulin A vasculitis; PATO:0000461 is normal."
+    },
+    {
+      "location": "characteristics[material type] rows 1-16",
+      "value": "organism part",
+      "source_ids": ["paper"],
+      "evidence": "Urine is a biofluid/organism part, not a tissue or cultured cell."
+    },
+    {
+      "location": "characteristics[developmental stage], [age], [sex] rows 1-16",
+      "value": "not available",
+      "source_ids": ["paper"],
+      "evidence": "The paper reports only group-level age means (IgAVN 11.5 years, healthy 10.4 years) and no per-participant age or sex table; the participants are children. No EFO developmental-stage term for child was available in the validator, so the per-sample values are not available."
+    },
+    {
+      "location": "factor value[disease] rows 1-16",
+      "value": "immunoglobulin A vasculitis / normal",
+      "source_ids": ["paper", "iprox_files"],
+      "evidence": "Mirrors characteristics[disease]; the study compares IgAVN children with healthy children."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-16",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["paper", "iprox_api"],
+      "evidence": "The paper and iProX protocol describe diaPASEF, a DIA method."
+    },
+    {
+      "location": "comment[instrument] rows 1-16",
+      "value": "NT=timsTOF Pro;AC=MS:1003005",
+      "source_ids": ["px_xml", "paper", "iprox_api"],
+      "evidence": "PX XML InstrumentList, iProX subproject and paper name timsTOF Pro (Bruker)."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-16",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["paper", "iprox_api"],
+      "evidence": "The iProX dataProcessingProtocol states enzyme trypsin, maximum 1 miscleavage."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-16",
+      "value": "Carbamidomethyl C fixed; Oxidation M variable; Acetyl protein N-term variable",
+      "source_ids": ["iprox_api", "paper"],
+      "evidence": "The iProX dataProcessingProtocol gives fixed carbamidomethyl (C) and dynamic oxidation (M) and acetyl (Protein N-term)."
+    },
+    {
+      "location": "comment[label] rows 1-16",
+      "value": "label free sample",
+      "source_ids": ["paper", "iprox_api"],
+      "evidence": "Label-free diaPASEF; no TMT/iTRAQ/SILAC labelling is described."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-16",
+      "value": "1",
+      "source_ids": ["paper", "iprox_files"],
+      "evidence": "One raw file per participant and no sample-level fractionation is described for the 16 study samples."
+    },
+    {
+      "location": "comment[fractionation method] rows 1-16",
+      "value": "not applicable",
+      "source_ids": ["paper"],
+      "evidence": "The individual urine samples were analysed single-shot; the 10 F1-F10 files are a separate pooled/library fractionation, not these samples."
+    },
+    {
+      "location": "comment[technical replicate] rows 1-16",
+      "value": "1",
+      "source_ids": ["iprox_files"],
+      "evidence": "One deposited DIA acquisition per participant; no technical replicate numbering is recorded."
+    },
+    {
+      "location": "comment[scan window lower limit] and comment[scan window upper limit] rows 1-16",
+      "value": "100 and 1700",
+      "source_ids": ["iprox_api", "paper"],
+      "evidence": "The iProX sampleProcessingProtocol states the mass spectrometer collected ion mobility MS spectra over m/z 100-1700."
+    },
+    {
+      "location": "comment[isolation window width], comment[dissociation method], comment[collision energy], comment[precursor mass tolerance], comment[fragment mass tolerance] rows 1-16",
+      "value": "not available",
+      "source_ids": ["paper", "iprox_api"],
+      "evidence": "The diaPASEF method defines up to 8 TIMS windows per 100 ms scan with a 20-59 eV collision-energy ramp; no single isolation width, dissociation term or ppm tolerance is reported."
+    }
+  ],
+  "limitations": [
+    "The 10 P20210401789_F1..F10 files are a pooled/sample fractionation (each .d.zip); the paper does not describe them and they are not one of the 16 IgAVN/healthy study samples. They are intentionally not SDRF rows.",
+    "The deposited files are .d.zip archives; comment[data file] uses the .d directory name inside each archive (the repository's Bruker convention) rather than the .zip container name.",
+    "No per-participant age or sex is published; only group means (11.5 vs 10.4 years). Age and sex are not available.",
+    "No EFO child developmental-stage term resolved in the validator; developmental stage is not available even though the cohort is paediatric.",
+    "sdrf-tools reconcile reports disease_on_control_runs because it sees 8 NORMAL run names and the IgAVN disease value; the SDRF itself assigns 'normal' to the NORMAL rows and 'immunoglobulin A vasculitis' to the HSPN rows.",
+    "sdrf-tools reconcile reports cleavage_agent_unsupported because the structured record does not describe the digest; the paper/iProX dataProcessingProtocol name trypsin.",
+    "The F1-F10 pooled fractionation may have been used for spectral-library generation; its sample identity is not documented."
+  ]
+}
