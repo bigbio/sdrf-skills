@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD085574-proteome.sdrf.tsv",
+  "dataset": "PXD085574",
+  "sources": [
+    {
+      "id": "iprox_page",
+      "kind": "repository",
+      "location": "https://www.iprox.cn/page/project.html?id=IPX0020045000"
+    },
+    {
+      "id": "iprox_api",
+      "kind": "repository",
+      "location": "scratchpad/PXD085574/record.json (iProX findBySubProjectId.jsonp for IPX0020045004)"
+    },
+    {
+      "id": "iprox_files",
+      "kind": "repository",
+      "location": "scratchpad/PXD085574/iprox_all.json; proteomics zip central directory from https://download.iprox.cn/IPX0020045000/IPX0020045004/raw%20proteomics%20data.zip"
+    },
+    {
+      "id": "px_xml",
+      "kind": "repository",
+      "location": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD085574&outputMode=XML (saved as scratchpad/PXD085574/px.xml)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC13789718 / doi:10.3389/fonc.2026.1922036 (saved as scratchpad/PXD085574/fulltext.xml)"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "standard",
+      "location": "spec/sdrf-proteomics/README.adoc (Version v1.1.0) and templates.yaml"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, assay name, comment[data file] rows 1-9",
+      "value": "A1-A3, B1-B3, N1-N3; XC07661DA_<sample>_1_1_<id>.d",
+      "source_ids": [
+        "iprox_files",
+        "paper"
+      ],
+      "evidence": "The proteomics zip central directory lists nine .d folders: XC07661DA_A1/A2/A3, B1/B2/B3 and N1/N2/N3. Table 1 assigns A1-A3 to PD-L1-positive DLBCL, B1-B3 to PD-L1-negative DLBCL and N1-N3 to RH controls."
+    },
+    {
+      "location": "comment[sdrf version] rows 1-9",
+      "value": "v1.1.0",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "spec/sdrf-proteomics/README.adoc states Version v1.1.0."
+    },
+    {
+      "location": "comment[sdrf template] rows 1-9",
+      "value": "ms-proteomics v1.1.0; human v1.1.0; dia-acquisition v1.1.0",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "templates.yaml latest versions."
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-9",
+      "value": "manual curation",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "Authored with sdrf-tools build."
+    },
+    {
+      "location": "technology type rows 1-9",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "paper",
+        "px_xml"
+      ],
+      "evidence": "The paper describes DIA proteomics/phosphoproteomics; PX XML is an MS dataset."
+    },
+    {
+      "location": "characteristics[sample type] rows 1-9",
+      "value": "study sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "All rows are FFPE DLBCL/RH samples from the study."
+    },
+    {
+      "location": "characteristics[organism] rows 1-9",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "px_xml",
+        "paper"
+      ],
+      "evidence": "PX XML SpeciesList gives Homo sapiens (NCBITaxon:9606)."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-9",
+      "value": "A1 small intestine; A2 spleen; A3 mandible; B1/B3 stomach; B2 thyroid gland; N1-N3 lymph node",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Table 1 gives biopsy locations (A1 small intestine, A2 spleen, A3 right mandible, B1/B3 stomach, B2 left thyroid lobe); the paper states N1-N3 are reactive-hyperplasia lymph node controls, so all N rows use lymph node (UBERON:0000029) rather than the biopsy site. Other ontology labels: UBERON:0002108, 0002106, 0001684, 0000945, 0002046."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-9",
+      "value": "1,2,3 within each group",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Table 1 and the Methods use three representative samples per group (A1-A3, B1-B3, N1-N3)."
+    },
+    {
+      "location": "characteristics[disease] rows 1-9",
+      "value": "diffuse large B-cell lymphoma (A,B); normal (N)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "A/B are DLBCL; N are reactive hyperplasia lymph-node controls. MONDO:0018905 is diffuse large B-cell lymphoma; the control is recorded as normal (PATO:0000461) rather than a malignancy."
+    },
+    {
+      "location": "characteristics[phenotype] and factor value[phenotype] rows 1-9",
+      "value": "PD-L1 positive (A); PD-L1 negative (B); reactive hyperplasia (N)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Table 1/Methods define Group A as PD-L1-positive DLBCL, Group B as PD-L1-negative DLBCL and Group N as reactive hyperplasia controls. This is the compared variable."
+    },
+    {
+      "location": "characteristics[material type] rows 1-9",
+      "value": "tissue",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The samples are FFPE tissue sections."
+    },
+    {
+      "location": "characteristics[age] rows 1-9",
+      "value": "76Y,32Y,73Y,55Y,50Y,71Y,53Y,56Y,16Y",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Table 1 gives per-sample age: A1 76, A2 32, A3 73, B1 55, B2 50, B3 71, N1 53, N2 56, N3 16 years."
+    },
+    {
+      "location": "characteristics[sex] rows 1-9",
+      "value": "male,female,female,male,male,male,male,male,male",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Table 1 gives per-sample gender: A1 male, A2 female, A3 female, B1-B3 male, N1-N3 male."
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-9",
+      "value": "adult (8 rows); not available (N3, 16Y)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Table 1 ages are 32-76 except N3 at 16Y; no EFO adolescent/child term resolved, so N3 is not available."
+    },
+    {
+      "location": "characteristics[ancestry category] rows 1-9",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper does not report ancestry."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-9",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "paper",
+        "iprox_api"
+      ],
+      "evidence": "The Methods and iProX record describe dia-PASEF DIA acquisition."
+    },
+    {
+      "location": "comment[instrument] rows 1-9",
+      "value": "NT=timsTOF HT;AC=MS:1003404",
+      "source_ids": [
+        "px_xml",
+        "paper",
+        "iprox_api"
+      ],
+      "evidence": "PX XML, iProX subproject and paper name the timsTOF HT."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-9",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "iprox_api"
+      ],
+      "evidence": "The Methods specify Trypsin/P with up to 2 cleavage omissions; the iProX record/paper prose is parsed as trypsin, so the generic trypsin term is used."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-9",
+      "value": "Carbamidomethyl C fixed; Oxidation M variable; Acetyl protein N-term variable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The Methods specify carbamoylmethylation on Cys fixed, protein N-terminal acetylation and Met oxidation variable."
+    },
+    {
+      "location": "comment[label] rows 1-9",
+      "value": "label free sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Label-free DIA proteomics; no TMT/iTRAQ/SILAC is described."
+    },
+    {
+      "location": "comment[fraction identifier] and comment[fractionation method] rows 1-9",
+      "value": "1 and not applicable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Single-shot dia-PASEF runs per sample; no offline peptide fractionation of these samples is described."
+    },
+    {
+      "location": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width], comment[ms2 scan range] rows 1-9",
+      "value": "300, 1500, 15, 395m/z-1080m/z",
+      "source_ids": [
+        "paper",
+        "iprox_api"
+      ],
+      "evidence": "The Methods state a 300-1500 m/z full MS scan, 12 PASEF MS/MS scans per cycle, an MS/MS scan range of 395-1080 m/z and a 15 m/z isolation window."
+    },
+    {
+      "location": "comment[dissociation method], comment[collision energy], comment[precursor mass tolerance], comment[fragment mass tolerance] rows 1-9",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "No dissociation term, collision energy or ppm tolerance is reported for the Spectronaut search."
+    },
+    {
+      "location": "comment[technical replicate] rows 1-9",
+      "value": "1",
+      "source_ids": [
+        "iprox_files"
+      ],
+      "evidence": "One proteomics .d acquisition per sample; the paper's three samples per group are biological replicates."
+    }
+  ],
+  "limitations": [
+    "The raw proteomics runs are stored inside the 20.9 GB 'raw proteomics data.zip'; the run names were obtained from the zip central directory. comment[data file] uses the .d folder names inside that archive.",
+    "The dataset has two omics layers (proteome and phosphoproteome); this artifact covers the 9 proteomics runs. The 9 phosphoproteomics runs are a separate SDRF (PXD085574-phospho.sdrf.tsv).",
+    "N3 is 16 years old; no EFO adolescent/child developmental-stage term resolved in the validator, so its developmental stage is not available while the other eight are adult.",
+    "Group N is reactive hyperplasia, not healthy tissue; it is recorded as disease 'normal' (PATO:0000461) so the control arm is not mislabelled as DLBCL.",
+    "PD-L1 status is a free-text phenotype value (PD-L1 positive/negative/reactive hyperplasia), because no ontology term for PD-L1 IHC status was used.",
+    "No search-parameter file is deposited; modifications and acquisition settings come from the paper Methods and iProX record."
+  ]
+}
