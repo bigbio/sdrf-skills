@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD016354.sdrf.tsv",
+  "dataset": "PXD016354",
+  "sources": [
+    {"id": "iprox_api", "kind": "repository", "location": "scratchpad/PXD016354/record.json (iProX subproject IPX0001874001 protocols)"},
+    {"id": "iprox_files", "kind": "repository", "location": "scratchpad/PXD016354/iprox_all.json and files.json"},
+    {"id": "sdrf_spec", "kind": "standard", "location": "spec/sdrf-proteomics/README.adoc (Version v1.1.0) and templates.yaml"}
+  ],
+  "claims": [
+    {"location": "source name, assay name, comment[data file] rows 1-16", "value": "AO/AY/CO/CY x 4 replicates", "source_ids": ["iprox_files"], "evidence": "The 16 RAW files are named YCW_20181020_<A|C><O|Y>-<rep>.raw, giving alkali/control (A/C), old/young leaf (O/Y) and four replicates each."},
+    {"location": "comment[sdrf version] rows 1-16", "value": "v1.1.0", "source_ids": ["sdrf_spec"], "evidence": "README.adoc states Version v1.1.0."},
+    {"location": "comment[sdrf template] rows 1-16", "value": "ms-proteomics v1.1.0; plants v1.1.0", "source_ids": ["sdrf_spec"], "evidence": "templates.yaml latest versions."},
+    {"location": "comment[sdrf annotation tool] rows 1-16", "value": "manual curation", "source_ids": ["sdrf_spec"], "evidence": "Authored with sdrf-tools build."},
+    {"location": "technology type rows 1-16", "value": "proteomic profiling by mass spectrometry", "source_ids": ["iprox_api"], "evidence": "Label-free LC-MS/MS proteomics of wheat leaves."},
+    {"location": "characteristics[sample type] rows 1-16", "value": "study sample", "source_ids": ["iprox_api"], "evidence": "All rows are leaf samples from the alkali-stress experiment."},
+    {"location": "characteristics[organism] rows 1-16", "value": "Triticum aestivum", "source_ids": ["iprox_api"], "evidence": "The title and protocol name hexaploid wheat (NCBITaxon:4565)."},
+    {"location": "characteristics[organism part] rows 1-16", "value": "leaf", "source_ids": ["iprox_api"], "evidence": "Old and young leaves were sampled; the library record uses the leaf organ without subdividing old/young."},
+    {"location": "characteristics[biological replicate] rows 1-16", "value": "1-4", "source_ids": ["iprox_api", "iprox_files"], "evidence": "The protocol states four biological replicates per treatment; the file names end -1..-4."},
+    {"location": "characteristics[disease] rows 1-16", "value": "not available", "source_ids": ["iprox_api"], "evidence": "No disease state; the stress is abiotic."},
+    {"location": "characteristics[material type] rows 1-16", "value": "tissue", "source_ids": ["iprox_api"], "evidence": "Leaf tissue."},
+    {"location": "characteristics[developmental stage] rows 1-16", "value": "not available", "source_ids": ["iprox_api"], "evidence": "No growth stage is reported."},
+    {"location": "characteristics[strain or breed] rows 1-16", "value": "not available", "source_ids": ["iprox_api"], "evidence": "No cultivar is named."},
+    {"location": "characteristics[treatment] and factor value[treatment] rows 1-16", "value": "alkali stress; control", "source_ids": ["iprox_api", "iprox_files"], "evidence": "The study compares alkali-stressed and control leaves; the A/C tokens in the file names encode the arms."},
+    {"location": "factor value[organism part] rows 1-16", "value": "leaf", "source_ids": ["iprox_api"], "evidence": "Mirrors characteristics[organism part]. The old/young leaf distinction is encoded in the source name (O/Y) but the deposit gives no ontology label for the two leaf positions, so it is not a separate column."},
+    {"location": "comment[instrument] rows 1-16", "value": "NT=Q Exactive;AC=MS:1001911", "source_ids": ["iprox_api"], "evidence": "The protocol names a Q-Exactive mass spectrometer."},
+    {"location": "comment[proteomics data acquisition method] rows 1-16", "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627", "source_ids": ["iprox_api"], "evidence": "Proteome Discoverer 2.2 label-free processing of DDA data."},
+    {"location": "comment[cleavage agent details] rows 1-16", "value": "NT=Trypsin;AC=MS:1001251", "source_ids": ["iprox_api"], "evidence": "The protocol states trypsin (1 ug) digested 40 ug protein for 16 h at 37 C."},
+    {"location": "comment[modification parameters] rows 1-16", "value": "not available", "source_ids": ["iprox_api"], "evidence": "The record does not list the search modifications."},
+    {"location": "comment[label] rows 1-16", "value": "label free sample", "source_ids": ["iprox_api"], "evidence": "Label-free quantification; no isobaric labelling."},
+    {"location": "comment[fraction identifier] and comment[fractionation method] rows 1-16", "value": "1 and not applicable", "source_ids": ["iprox_api"], "evidence": "Single-shot LC-MS/MS runs."},
+    {"location": "comment[technical replicate] rows 1-16", "value": "1", "source_ids": ["iprox_files"], "evidence": "One run per biological replicate."}
+  ],
+  "limitations": [
+    "Old and young leaves are distinguished only in the source name (O/Y); the deposit gives no ontology term for leaf position, so characteristics[organism part] is 'leaf' for all rows.",
+    "Modifications, tolerances, collision energy and dissociation method are not reported.",
+    "No wheat cultivar and no growth stage are reported.",
+    "The paper referenced by the deposit (Han et al. 2019) carries the acquisition parameters; it is not linked as a publication in the record and was not available."
+  ]
+}
