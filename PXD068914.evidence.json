@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD068914.sdrf.tsv",
+  "dataset": "PXD068914",
+  "sources": [
+    {"id": "iprox_api", "kind": "repository", "location": "scratchpad/PXD068914/record.json (iProX subprojects IPX0013565001-004 protocols)"},
+    {"id": "iprox_files", "kind": "repository", "location": "scratchpad/PXD068914/iprox_all.json and files.json (tar members read from the archives)"},
+    {"id": "sdrf_spec", "kind": "standard", "location": "spec/sdrf-proteomics/README.adoc (Version v1.1.0) and templates.yaml"}
+  ],
+  "claims": [
+    {"location": "source name, assay name, comment[data file] rows 1-4", "value": "one run per subproject: DMSO proteome, PFOA/PFOS proteome, DMSO phosphoproteome, PFOA/PFOS phosphoproteome", "source_ids": ["iprox_files", "iprox_api"], "evidence": "Each of the four subprojects holds a single .tar whose first tar member is one .d run: 82014-3_... (DMSO proteomics), 82014-9_... (PFOS.PFOA proteomics), 82015-p-2_... (DMSO phosphoproteomics), 82015-p-10_... (PFOS.PFOA phosphoproteomics). comment[data file] uses the .d name inside the tar."},
+    {"location": "comment[sdrf version] rows 1-4", "value": "v1.1.0", "source_ids": ["sdrf_spec"], "evidence": "README.adoc states Version v1.1.0."},
+    {"location": "comment[sdrf template] rows 1-4", "value": "ms-proteomics v1.1.0; human v1.1.0; dia-acquisition v1.1.0", "source_ids": ["sdrf_spec"], "evidence": "templates.yaml latest versions."},
+    {"location": "comment[sdrf annotation tool] rows 1-4", "value": "manual curation", "source_ids": ["sdrf_spec"], "evidence": "Authored with sdrf-tools build."},
+    {"location": "technology type rows 1-4", "value": "proteomic profiling by mass spectrometry", "source_ids": ["iprox_api"], "evidence": "DIA LC-MS/MS of human sperm."},
+    {"location": "characteristics[sample type] rows 1-4", "value": "study sample", "source_ids": ["iprox_api"], "evidence": "All rows are human sperm samples from the exposure experiment."},
+    {"location": "characteristics[organism] rows 1-4", "value": "Homo sapiens", "source_ids": ["iprox_api"], "evidence": "The project describes human sperm and searches the UniProt human database."},
+    {"location": "characteristics[organism part] rows 1-4", "value": "semen", "source_ids": ["iprox_api"], "evidence": "Sperm samples were collected after capacitation; semen (UBERON:0001968) is the source material."},
+    {"location": "characteristics[cell type] rows 1-4", "value": "sperm", "source_ids": ["iprox_api"], "evidence": "The analysed cells are spermatozoa (CL:0000019)."},
+    {"location": "characteristics[biological replicate] rows 1-4", "value": "1", "source_ids": ["iprox_files"], "evidence": "One .d run per subproject is deposited; the paper states five biological replicates but only one per group is present."},
+    {"location": "characteristics[disease] rows 1-4", "value": "not available", "source_ids": ["iprox_api"], "evidence": "No disease state is described."},
+    {"location": "characteristics[material type] rows 1-4", "value": "cell", "source_ids": ["iprox_api"], "evidence": "Sperm cells."},
+    {"location": "characteristics[developmental stage] rows 1-4", "value": "adult", "source_ids": ["iprox_api"], "evidence": "Human sperm donors are adults; the record does not give per-donor demographics."},
+    {"location": "characteristics[treatment] and factor value[treatment] rows 1-4", "value": "0.1% v/v DMSO (control); PFOS and PFOA", "source_ids": ["iprox_api"], "evidence": "The protocol describes 0.1% v/v DMSO incubation and PFOS/PFOA exposure during capacitation."},
+    {"location": "characteristics[enrichment process] rows 1-4", "value": "not applicable (proteome); titanium dioxide phosphopeptide enrichment (phosphoproteome)", "source_ids": ["iprox_api"], "evidence": "The phosphoproteomic samples were enriched with TiO2 beads; the proteomic samples were not enriched."},
+    {"location": "comment[instrument] rows 1-4", "value": "NT=timsTOF Pro;AC=MS:1003005", "source_ids": ["iprox_api"], "evidence": "All four subprojects name a timsTOF Pro."},
+    {"location": "comment[proteomics data acquisition method] rows 1-4", "value": "NT=Data-independent acquisition;AC=PRIDE:0000450", "source_ids": ["iprox_api"], "evidence": "The protocol states LC-MS/MS was conducted in DIA mode."},
+    {"location": "comment[cleavage agent details] rows 1-4", "value": "NT=Trypsin;AC=MS:1001251", "source_ids": ["iprox_api"], "evidence": "The protocol states proteins were digested with trypsin."},
+    {"location": "comment[modification parameters] rows 1-4", "value": "not available", "source_ids": ["iprox_api"], "evidence": "The record does not print the search modification table."},
+    {"location": "comment[label] rows 1-4", "value": "label free sample", "source_ids": ["iprox_api"], "evidence": "DIA label-free profiling; no isobaric labelling."},
+    {"location": "comment[fraction identifier] and comment[fractionation method] rows 1-4", "value": "1 and not applicable", "source_ids": ["iprox_api"], "evidence": "Single-shot DIA runs."},
+    {"location": "comment[technical replicate] rows 1-4", "value": "1", "source_ids": ["iprox_files"], "evidence": "One run per sample."},
+    {"location": "comment[dissociation method], comment[collision energy], comment[precursor mass tolerance], comment[fragment mass tolerance] rows 1-4", "value": "not available", "source_ids": ["iprox_api"], "evidence": "The record does not report these parameters."}
+  ],
+  "limitations": [
+    "Only one .d run per subproject is deposited although the paper states five biological replicates per group; replicate structure cannot be encoded.",
+    "The raw runs are inside per-subproject .tar archives; comment[data file] uses the .d member name.",
+    "The proteome and phosphoproteome layers are combined in one SDRF and distinguished only by characteristics[enrichment process]; the search software differs (PASER vs Spectronaut Pulsar) and is not a column here.",
+    "DMSO/PFOS/PFOA treatment labels are free text; no ontology term resolved for the mixture.",
+    "Modifications, tolerances, collision energy and dissociation method are not reported."
+  ]
+}
