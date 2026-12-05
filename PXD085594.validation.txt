@@ -1,0 +1,35 @@
+$ sdrf-tools reconcile PXD085594.sdrf.tsv --record scratchpad/PXD085594/record.json --accession PXD085594
+PXD085594: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ sdrf-tools structure PXD085594.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ parse_sdrf validate-sdrf -s PXD085594.sdrf.tsv -t ms-proteomics -t dia-acquisition --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: arsenic stress in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]' is not under parent term 'PRIDE:0000659'
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools check PXD085594.sdrf.tsv --offline
+Hallucination Report: PXD085594.sdrf.tsv
+  Terms checked:     9
+  Verified:          3
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Status:            CLEAN
+[exit 0]
+
+$ sdrf-tools score PXD085594.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+[exit 0]
