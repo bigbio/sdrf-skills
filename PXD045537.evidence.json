@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD045537.sdrf.tsv",
+  "dataset": "PXD045537",
+  "sources": [
+    {
+      "id": "iprox_api",
+      "kind": "repository",
+      "location": "scratchpad/PXD045537/record.json (iProX IPX0006975001)"
+    },
+    {
+      "id": "iprox_files",
+      "kind": "repository",
+      "location": "scratchpad/PXD045537/files.txt and files.json"
+    },
+    {
+      "id": "mqpar",
+      "kind": "repository",
+      "location": "scratchpad/PXD045537/mqpar.xml parsed with sdrf-tools search-params (Trypsin, 4.5 ppm, carbamidomethyl/oxidation/acetyl; FS-45/FS-65 fraction map)"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "standard",
+      "location": "spec/sdrf-proteomics/README.adoc (Version v1.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name and comment[data file] rows 1-18",
+      "value": "0Gy/200Gy/2000Gy x reps 1-3, each with FS-45 and FS-65 files",
+      "source_ids": [
+        "iprox_files",
+        "mqpar"
+      ],
+      "evidence": "Run names encode dose, replicate and FAIMS CV; mqpar groups the two CV files as fractions 1 and 2 of each experiment."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-18",
+      "value": "1 and 2 (FS-45 and FS-65)",
+      "source_ids": [
+        "mqpar"
+      ],
+      "evidence": "mqpar file map assigns fraction=1 to FS-45 and fraction=2 to FS-65 for every experiment."
+    },
+    {
+      "location": "characteristics[sample type] rows 1-18",
+      "value": "study sample",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "Irradiated tardigrade samples."
+    },
+    {
+      "location": "characteristics[organism] rows 1-18",
+      "value": "Hypsibius henanensis",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "The record and title name Hypsibius henanensis sp. nov."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-18",
+      "value": "not available",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "Whole organisms; no part specified."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-18",
+      "value": "1-3 per dose",
+      "source_ids": [
+        "iprox_api",
+        "iprox_files"
+      ],
+      "evidence": "Each dose contains three repetitions."
+    },
+    {
+      "location": "characteristics[disease] rows 1-18",
+      "value": "not available",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "Radiation study, not a disease."
+    },
+    {
+      "location": "characteristics[material type] rows 1-18",
+      "value": "organism",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "Whole tardigrades."
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-18",
+      "value": "not available",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "Not reported."
+    },
+    {
+      "location": "characteristics[treatment] and factor value[treatment] rows 1-18",
+      "value": "0 Gy control / 200 Gy / 2000 Gy heavy-ion radiation",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "The project description states 0, 200 and 2000 Gy 12C6+ irradiation."
+    },
+    {
+      "location": "comment[technical replicate] rows 1-18",
+      "value": "1",
+      "source_ids": [
+        "mqpar"
+      ],
+      "evidence": "The two CV acquisitions are modelled as fractions 1-2 of one sample, not as technical replicates."
+    },
+    {
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] rows 1-18",
+      "value": "v1.1.0; ms-proteomics; sdrf-tools",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "Template versions and build provenance."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-18",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "MaxQuant analysis of Q Exactive HF-X data; the record describes fractionated nLC-MS/MS."
+    },
+    {
+      "location": "comment[instrument] rows 1-18",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "The protocol names an Orbitrap Exploris 480."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-18",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "mqpar"
+      ],
+      "evidence": "The deposited mqpar.xml specifies Trypsin; the record prose does not name the enzyme, which is why reconcile raises a cleavage_agent_unsupported BLOCKER against the prose only."
+    },
+    {
+      "location": "comment[label] rows 1-18",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "Label-free iBAQ quantification."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-18",
+      "value": "Carbamidomethyl C fixed; Oxidation M and Acetyl protein N-term variable",
+      "source_ids": [
+        "mqpar"
+      ],
+      "evidence": "MaxQuant parameters in the deposited mqpar.xml."
+    },
+    {
+      "location": "comment[precursor mass tolerance] and comment[fragment mass tolerance] rows 1-18",
+      "value": "4.5 ppm and 20 ppm",
+      "source_ids": [
+        "mqpar"
+      ],
+      "evidence": "mqpar precursor tolerance 4.5 ppm; FTMS MS2 20 ppm."
+    },
+    {
+      "location": "comment[reduction reagent], comment[alkylation reagent], comment[dissociation method], comment[collision energy], comment[fractionation method] rows 1-18",
+      "value": "not available",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "Not stated in the record or mqpar."
+    }
+  ],
+  "limitations": [
+    "Trypsin comes from the deposited mqpar.xml, not the record prose, so reconcile reports a cleavage_agent_unsupported BLOCKER against the prose; the search settings themselves are deposited evidence.",
+    "The protocol mentions three fractions per sample but the deposit has two FAIMS CV acquisitions per sample (FS-45/FS-65), modelled as fractions 1-2.",
+    "Reduction/alkylation reagents, dissociation method, collision energy and fractionation chemistry are not reported."
+  ]
+}
