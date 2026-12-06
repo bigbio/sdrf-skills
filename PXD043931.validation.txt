@@ -1,0 +1,40 @@
+$ sdrf-tools reconcile PXD043931.sdrf.tsv --record scratchpad/PXD043931/record.json --accession PXD043931
+PXD043931: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ sdrf-tools structure PXD043931.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ parse_sdrf validate-sdrf -s PXD043931.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools check PXD043931.sdrf.tsv --offline
+Hallucination Report: PXD043931.sdrf.tsv
+  Terms checked:     9
+  Verified:          3
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Status:            CLEAN
+[exit 0]
+
+$ sdrf-tools score PXD043931.sdrf.tsv
+Quality Score: 94/100 (Excellent)
+
+  Completeness:  91/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        75/100 ███████░░░
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[ancestry category]
+
+  Design issues:
+    - Factor value 'factor value[target protein]' has no matching characteristics or comment column
+[exit 0]
