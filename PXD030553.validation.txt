@@ -1,0 +1,48 @@
+$ sdrf-tools reconcile PXD030553.sdrf.tsv --record scratchpad/PXD030553/record.json --accession PXD030553
+PXD030553: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Mus musculus and never Homo sapiens  [declared 'Homo sapiens']
+  BLOCKER  cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; the annotation may have matched the enzyme in another role
+[exit 1]
+
+$ sdrf-tools structure PXD030553.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ parse_sdrf validate-sdrf -s PXD030553.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: native K562 control in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: adriamycin resistance phase 1 (0.1 µM) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: adriamycin resistance phase 2 (0.4 µM) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: adriamycin resistance phase 3 (0.8 µM) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: imatinib resistance phase 1 (0.1 µM) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: imatinib resistance phase 2 (0.8 µM) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: imatinib resistance phase 3 (1.6 µM) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]' is not under parent term 'PRIDE:0000659'
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools check PXD030553.sdrf.tsv --offline
+Hallucination Report: PXD030553.sdrf.tsv
+  Terms checked:     5
+  Verified:          0
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Status:            CLEAN
+[exit 0]
+
+$ sdrf-tools score PXD030553.sdrf.tsv
+Quality Score: 97/100 (Excellent)
+
+  Completeness:  91/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[ancestry category]
+[exit 0]

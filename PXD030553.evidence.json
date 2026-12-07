@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD030553.sdrf.tsv",
+  "dataset": "PXD030553",
+  "sources": [
+    {
+      "id": "iprox_api",
+      "kind": "repository",
+      "location": "scratchpad/PXD030553/record.json (iProX IPX0002882001)"
+    },
+    {
+      "id": "iprox_files",
+      "kind": "repository",
+      "location": "scratchpad/PXD030553/files.txt and files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC8800142: Establishment of Drug-Resistant K562 Cell Models; PCT-Based Peptide Extraction; PulseDIA-MS (PMID 34922009)"
+    },
+    {
+      "id": "matrix",
+      "kind": "repository",
+      "location": "scratchpad/PXD030553/spec_matrix.txt (26 sample columns; b8_KA absent)"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "standard",
+      "location": "spec/sdrf-proteomics/README.adoc (Version v1.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-104",
+      "value": "b1_K_1..3, b2_A1_1..3, b3_A2_1..3, b4_A3_1..3, b5_I1_1..3, b6_I2_1..3, b7_I3_1..3",
+      "source_ids": [
+        "iprox_files",
+        "paper"
+      ],
+      "evidence": "Run names encode batch b1-b7, group token (K/A1/A2/A3/I1/I2/I3) and biological replicate; the paper defines the groups."
+    },
+    {
+      "location": "comment[data file] rows 1-104",
+      "value": "the 104 deposited study .raw files",
+      "source_ids": [
+        "iprox_files"
+      ],
+      "evidence": "files.json lists the 104 runs after excluding the twelve b8_KA runs, which are absent from the paper's 26-sample quantification matrix."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-104",
+      "value": "1-4 (four PulseDIA parts)",
+      "source_ids": [
+        "paper",
+        "iprox_files"
+      ],
+      "evidence": "Each sample was acquired as four injections with different MS2 ranges (part1-part4)."
+    },
+    {
+      "location": "characteristics[sample type] rows 1-104",
+      "value": "study sample",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "K562 cell-line samples."
+    },
+    {
+      "location": "characteristics[organism] rows 1-104",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "paper",
+        "iprox_api"
+      ],
+      "evidence": "K562 is a human CML cell line. reconcile flags Mus musculus only because the record mentions a mouse-liver digest used for instrument QC, which is not a study sample."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-104",
+      "value": "not available",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "Cell line."
+    },
+    {
+      "location": "characteristics[cell line] rows 1-104",
+      "value": "K-562 (CVCL_0004)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Parental K562 cells; Cellosaurus lookup."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-104",
+      "value": "1-3 per group",
+      "source_ids": [
+        "iprox_api",
+        "iprox_files"
+      ],
+      "evidence": "Three individually cultured cell samples per cell line."
+    },
+    {
+      "location": "characteristics[disease] rows 1-104",
+      "value": "chronic myeloid leukemia (MONDO:0011996)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "K562 is a CML line."
+    },
+    {
+      "location": "characteristics[material type] rows 1-104",
+      "value": "cell",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "Cultured cells."
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-104",
+      "value": "not available",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "Not reported."
+    },
+    {
+      "location": "characteristics[treatment] and factor value[treatment] rows 1-104",
+      "value": "native K562 control; ADR resistance phases 1-3 (0.1/0.4/0.8 uM); IMA resistance phases 1-3 (0.1/0.8/1.6 uM)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper defines K native, A1-A3 ADR phases and I1-I3 IMA phases with those concentrations."
+    },
+    {
+      "location": "comment[technical replicate] rows 1-104",
+      "value": "1; 2 for the five duplicate injections",
+      "source_ids": [
+        "iprox_api",
+        "iprox_files"
+      ],
+      "evidence": "Five samples were injected twice; their _repB files are technical replicate 2."
+    },
+    {
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] rows 1-104",
+      "value": "v1.1.0; ms-proteomics, human, dia-acquisition; sdrf-tools",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "Template versions and build provenance."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-104",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "PulseDIA acquisition, four injections per sample."
+    },
+    {
+      "location": "comment[instrument] rows 1-104",
+      "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+      "source_ids": [
+        "paper",
+        "iprox_api"
+      ],
+      "evidence": "QE HF-X named in the paper and subproject metadata."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-104",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "PCT digestion with Lys-C then trypsin; the single-valued column records trypsin, the final/search enzyme. The record prose does not name the enzyme, which is why reconcile raises a BLOCKER."
+    },
+    {
+      "location": "comment[label] rows 1-104",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Label-free DIA quantification."
+    },
+    {
+      "location": "comment[reduction reagent] and comment[alkylation reagent] rows 1-104",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609 and NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "10 mM TCEP and 40 mM iodoacetamide in the PCT extraction."
+    },
+    {
+      "location": "comment[fractionation method] rows 1-104",
+      "value": "not applicable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Four PulseDIA parts are separate injections with different MS2 ranges, not chromatographic fractions."
+    },
+    {
+      "location": "comment[modification parameters], comment[dissociation method], comment[collision energy], tolerances rows 1-104",
+      "value": "not available",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "The four DIA search tools were run; no single modification or tolerance set is deposited."
+    }
+  ],
+  "limitations": [
+    "The twelve b8_KA runs are excluded: they are absent from the paper's 26-sample quantification matrix and the record does not define the KA token.",
+    "reconcile raises organism_contradicted against Homo sapiens because the record mentions a mouse-liver QC digest; all study samples are human K562.",
+    "reconcile raises cleavage_agent_unsupported because the record prose omits the enzyme; the paper states Lys-C then trypsin.",
+    "Lys-C pre-digestion cannot be encoded in the single-valued cleavage-agent column.",
+    "Search modifications, dissociation method, collision energy and tolerances are not reported."
+  ]
+}
