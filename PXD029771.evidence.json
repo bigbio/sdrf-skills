@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD029771.sdrf.tsv",
+  "dataset": "PXD029771",
+  "sources": [
+    {
+      "id": "iprox_api",
+      "kind": "repository",
+      "location": "scratchpad/PXD029771/record.json (iProX IPX0003724000)"
+    },
+    {
+      "id": "iprox_files",
+      "kind": "repository",
+      "location": "scratchpad/PXD029771/files.txt and files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC8971676, proteomics and methods (PMID 35370712)"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "standard",
+      "location": "spec/sdrf-proteomics/README.adoc (Version v1.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name and comment[data file] rows 1-12",
+      "value": "C1-C3 and D1-D3, two runs each",
+      "source_ids": [
+        "iprox_files"
+      ],
+      "evidence": "Run names C<n>-<rep>.raw and D<n>-<rep>.raw."
+    },
+    {
+      "location": "characteristics[sample type] rows 1-12",
+      "value": "study sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Patient serum samples from the BYHW trial."
+    },
+    {
+      "location": "characteristics[organism] rows 1-12",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Human trial participants."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-12",
+      "value": "blood serum",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper analyses serum samples, not plasma."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-12",
+      "value": "1-3 per arm",
+      "source_ids": [
+        "iprox_files"
+      ],
+      "evidence": "Three subject tokens per arm; two runs each."
+    },
+    {
+      "location": "characteristics[disease] rows 1-12",
+      "value": "ischemic heart failure",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "All participants had IHF; the control arm is placebo, not healthy. reconcile's disease_with_control_arm_in_record MAJOR is therefore a heuristic false positive."
+    },
+    {
+      "location": "characteristics[material type] rows 1-12",
+      "value": "organism part",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Serum annotated as organism part."
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-12",
+      "value": "not available",
+      "source_ids": [
+        "iprox_api"
+      ],
+      "evidence": "Not deposited per sample."
+    },
+    {
+      "location": "characteristics[treatment] and factor value[treatment] rows 1-12",
+      "value": "control (C) / Buyang Huanwu Decoction (D)",
+      "source_ids": [
+        "paper",
+        "iprox_files"
+      ],
+      "evidence": "The paper has exactly two arms (placebo/control and BYHW); the run tokens are C/D. C is assigned to control and D to BYHW by elimination; the deposit does not expand the letters."
+    },
+    {
+      "location": "comment[technical replicate] rows 1-12",
+      "value": "1-2",
+      "source_ids": [
+        "iprox_files"
+      ],
+      "evidence": "Two runs per subject (C1-1/C1-2 etc.)."
+    },
+    {
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] rows 1-12",
+      "value": "v1.1.0; ms-proteomics, human; sdrf-tools",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "Template versions and build provenance."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-12",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Label-free LC-MS/MS proteomics."
+    },
+    {
+      "location": "comment[instrument] rows 1-12",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper lists Q Exactive Plus (QE Plus)."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-12",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper states trypsin at 1:50 for 16 h; the record prose omits it, hence reconcile's MINOR."
+    },
+    {
+      "location": "comment[label] rows 1-12",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Label-free quantification."
+    },
+    {
+      "location": "comment[reduction reagent] and comment[alkylation reagent] rows 1-12",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608 and NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "DTT and IAA are listed in the paper's materials and methods."
+    },
+    {
+      "location": "comment[fraction identifier] and comment[fractionation method] rows 1-12",
+      "value": "1 and not applicable",
+      "source_ids": [
+        "iprox_files"
+      ],
+      "evidence": "Two single-shot runs per subject."
+    },
+    {
+      "location": "comment[collision energy] rows 1-12",
+      "value": "27 NCE",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper states the impact energy was 27 NCE."
+    },
+    {
+      "location": "comment[precursor mass tolerance] and comment[fragment mass tolerance] rows 1-12",
+      "value": "10 ppm and 0.02 Da",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Proteome Discoverer identification used +/-10 precursor and 0.02 Da fragment; the MaxQuant quantitation alternative used +/-20 ppm, noted in limitations."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-12",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper sets cysteine iodoacetamide as fixed and methionine oxidation plus N-acetylation as variable."
+    }
+  ],
+  "limitations": [
+    "The C/D token expansion to control/BYHW is an elimination inference from the paper's two arms; the deposit does not expand the letters.",
+    "reconcile reports a MAJOR disease_with_control_arm_in_record because both arms are IHF patients (control is placebo), and a MINOR cleavage_agent_unsupported because the record prose omits trypsin.",
+    "The paper reports both PD (+/-10 ppm) and MaxQuant (+/-20 ppm) precursor tolerances; the SDRF records the PD identification value.",
+    "Dissociation method is not stated explicitly."
+  ]
+}
