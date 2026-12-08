@@ -1,0 +1,20 @@
+## parse_sdrf validate-sdrf -s PXD078571-dia.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: unlabeled α-syn PFFs + free RB in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: RB-PFFs in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]' is not under parent term 'PRIDE:0000659'
+WARNING: Label 'hcd' / accession 'ms:1000422' in column 'comment[dissociation method]': agreement could not be verified (no live ontology lookup)
+Most seems to be fine. There were only warnings.
+exit=0
+## sdrf-tools structure PXD078571-dia.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+## parse_sdrf convert-openms -s PXD078571-dia.sdrf.tsv -t2
+PROCESSING: ../../../PXD078571-dia.sdrf.tsv
+Factor columns: ['factor value[time point]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (5): dict_keys(['control', '10min', '30min', '1h', '3h'])
+Files per condition: dict_values([3, 3, 3, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 15 times.
+SUCCESS (WARNINGS=1): ../../../PXD078571-dia.sdrf.tsv
+exit=0
