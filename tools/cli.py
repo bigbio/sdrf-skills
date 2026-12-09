@@ -52,6 +52,13 @@ def cmd_check(args: argparse.Namespace) -> int:
         for m in report.mismatched:
             print(f"  Row(s) {m.rows}: expected '{m.expected_label}', got '{m.actual_label}'")
 
+    for title, notes in (("Cellosaurus only (no ontology term)", report.cellosaurus_only),
+                         ("Unverified", report.unverified)):
+        if notes:
+            print(f"\n{title}:")
+            for n in notes:
+                print(f"  Row(s) {n.rows}: '{n.label}' in {n.column} - {n.reason}")
+
     return 0 if report.is_clean else 1
 
 

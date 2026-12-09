@@ -68,7 +68,14 @@ class OLSClient:
             return self._cache[cache_key]
         self._rate_limit()
         url = f"{self.base_url}/{endpoint.lstrip('/')}"
-        resp = self._session.get(url, params=params, timeout=self.timeout)
+        try:
+            resp = self._session.get(url, params=params, timeout=self.timeout)
+        except (requests.Timeout, requests.ConnectionError):
+            # An exact /search for a common word ("adult") can take OLS well over 18 s; one
+            # retry with a longer read timeout clears most of these (#113). A second failure
+            # propagates, and callers report the value as unverified.
+            self._rate_limit()
+            resp = self._session.get(url, params=params, timeout=self.timeout * 3)
         resp.raise_for_status()
         data = resp.json()
         self._cache[cache_key] = data

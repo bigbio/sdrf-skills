@@ -129,6 +129,24 @@ class CellosaurusClient(_BaseClient):
         info.category = item.get("category", "")
         return info
 
+    def names(self, accession: str) -> list[str] | None:
+        """The recommended name and every synonym of a Cellosaurus accession.
+
+        Returns ``[]`` for an accession Cellosaurus does not know and None when the API cannot
+        be reached, so a caller can tell "not a name of this line" from "could not check".
+        """
+        try:
+            data = self._get(f"/cell-line/{accession}", {"format": "json", "fields": "id,sy"})
+        except requests.HTTPError as exc:
+            if exc.response is not None and exc.response.status_code in (400, 404):
+                return []
+            return None
+        except (requests.RequestException, ValueError):
+            return None
+        lines = data.get("Cellosaurus", {}).get("cell-line-list", []) if isinstance(data, dict) else []
+        return [n.get("value", "") for line in lines for n in line.get("name-list", [])
+                if n.get("value")]
+
 
 # ---------------------------------------------------------------------------
 # UniProt client

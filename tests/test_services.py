@@ -115,3 +115,35 @@ class TestPRIDEClient:
         assert proj.title == ""
         assert proj.organism == []
         assert proj.sample_count == 0
+
+
+class TestCellosaurusNames:
+    """CellosaurusClient.names reads the current API's name-list (#113)."""
+
+    def test_reads_identifier_and_synonyms(self, monkeypatch):
+        client = CellosaurusClient()
+        payload = {"Cellosaurus": {"cell-line-list": [{"name-list": [
+            {"type": "synonym", "value": "eHAPE9"}, {"type": "synonym", "value": "eHAP"},
+            {"type": "identifier", "value": "eHAP E9"}]}]}}
+        monkeypatch.setattr(client, "_get", lambda endpoint, params=None: payload)
+        assert client.names("CVCL_5J33") == ["eHAPE9", "eHAP", "eHAP E9"]
+
+    def test_network_error_is_none(self, monkeypatch):
+        import requests
+        client = CellosaurusClient()
+
+        def boom(endpoint, params=None):
+            raise requests.ConnectionError("down")
+        monkeypatch.setattr(client, "_get", boom)
+        assert client.names("CVCL_5J33") is None
+
+    def test_unknown_accession_is_empty(self, monkeypatch):
+        import requests
+        client = CellosaurusClient()
+
+        def not_found(endpoint, params=None):
+            resp = requests.Response()
+            resp.status_code = 404
+            raise requests.HTTPError(response=resp)
+        monkeypatch.setattr(client, "_get", not_found)
+        assert client.names("CVCL_ZZZZ") == []

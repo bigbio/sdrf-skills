@@ -603,3 +603,77 @@ class TestCellLineLabels:
         content = "source name\tcharacteristics[cell type]\ns1\tfibroblast\n"
         report = detect_hallucinations(content, ols_client=mock_client, verify_online=True)
         assert len(report.hallucinated) == 1
+
+
+class TestOLSAndCellosaurusFallbacks:
+    """#113: an OLS outage is not a hallucination, nor is a line only Cellosaurus names."""
+
+    HEADER = "source name\tcharacteristics[cell line]\tcharacteristics[cellosaurus accession]\n"
+
+    @staticmethod
+    def _cellosaurus(names):
+        from tools.services import CellosaurusClient
+        client = MagicMock(spec=CellosaurusClient)
+        client.names.side_effect = lambda acc: names.get(acc)
+        return client
+
+    def test_ols_timeout_is_unverified_not_a_crash(self):
+        """PXD068487: a slow exact /search raised ReadTimeout out of check."""
+        import requests
+        ols = MagicMock(spec=OLSClient)
+        ols.search_term.side_effect = requests.ReadTimeout("slow")
+        content = "source name\tcharacteristics[developmental stage]\ns1\tadult\n"
+        report = detect_hallucinations(content, ols_client=ols, verify_online=True,
+                                       cellosaurus_client=self._cellosaurus({}))
+        assert report.is_clean
+        assert [n.label for n in report.unverified] == ["adult"]
+        assert "ReadTimeout" in report.unverified[0].reason
+
+    def test_instrument_ols_error_is_unverified(self):
+        import requests
+        ols = MagicMock(spec=OLSClient)
+        ols.verify_accession.side_effect = requests.ConnectionError("down")
+        content = "source name\tcomment[instrument]\ns1\tNT=Q Exactive;AC=MS:1001911\n"
+        report = detect_hallucinations(content, ols_client=ols, verify_online=True,
+                                       cellosaurus_client=self._cellosaurus({}))
+        assert report.is_clean and len(report.unverified) == 1
+
+    def test_cellosaurus_synonym_is_not_hallucinated(self):
+        """PXD068487: eHAP (CVCL_5J33) has no CLO/BTO/EFO term; Cellosaurus lists it as a synonym."""
+        ols = MagicMock(spec=OLSClient)
+        ols.search_term.return_value = []
+        cello = self._cellosaurus({"CVCL_5J33": ["eHAP E9", "eHAPE9", "eHAP"]})
+        content = self.HEADER + "s1\teHAP\tCVCL_5J33\ns2\teHAP\tCVCL_5J33\n"
+        report = detect_hallucinations(content, ols_client=ols, verify_online=True,
+                                       cellosaurus_client=cello)
+        assert report.is_clean
+        assert [(n.label, n.rows) for n in report.cellosaurus_only] == [("eHAP", [1, 2])]
+        cello.names.assert_called_once_with("CVCL_5J33")
+
+    def test_name_of_another_line_is_still_hallucinated(self):
+        """The label must name the row's own accession, not merely some Cellosaurus line."""
+        ols = MagicMock(spec=OLSClient)
+        ols.search_term.return_value = []
+        cello = self._cellosaurus({"CVCL_C0JY": ["CBIGi001-A", "AIW002-02", "AIW-002-02"]})
+        content = self.HEADER + "s1\tAIW002-02/PRKN-KO\tCVCL_C0JY\n"
+        report = detect_hallucinations(content, ols_client=ols, verify_online=True,
+                                       cellosaurus_client=cello)
+        assert [h.label for h in report.hallucinated] == ["AIW002-02/PRKN-KO"]
+
+    def test_cellosaurus_unreachable_is_unverified(self):
+        ols = MagicMock(spec=OLSClient)
+        ols.search_term.return_value = []
+        content = self.HEADER + "s1\teHAP\tCVCL_5J33\n"
+        report = detect_hallucinations(content, ols_client=ols, verify_online=True,
+                                       cellosaurus_client=self._cellosaurus({}))
+        assert report.is_clean and [n.label for n in report.unverified] == ["eHAP"]
+
+    def test_without_an_accession_column_it_is_still_hallucinated(self):
+        ols = MagicMock(spec=OLSClient)
+        ols.search_term.return_value = []
+        cello = self._cellosaurus({})
+        content = "source name\tcharacteristics[cell line]\ns1\teHAP\n"
+        report = detect_hallucinations(content, ols_client=ols, verify_online=True,
+                                       cellosaurus_client=cello)
+        assert len(report.hallucinated) == 1
+        cello.names.assert_not_called()
