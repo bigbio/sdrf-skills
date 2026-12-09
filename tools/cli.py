@@ -88,7 +88,8 @@ def cmd_contract(args: argparse.Namespace) -> int:
 def cmd_build(args: argparse.Namespace) -> int:
     from tools.build import BuildError, build
     try:
-        return build(args.samples, args.technical, args.files, args.templates, args.output)
+        return build(args.samples, args.technical, args.files, args.templates, args.output,
+                     args.runs)
     except (BuildError, ValueError) as e:
         print(f"build refused: {e}")
         return 2
@@ -543,6 +544,9 @@ def main() -> None:
     )
     p.add_argument("--samples", required=True, help="One row per source: source name, files, label, characteristics...")
     p.add_argument("--technical", default=None, help="Two columns 'column','value'; '|' separates multiple values")
+    p.add_argument("--runs", default=None,
+                   help="Optional per-data-file overrides: a 'data file' column plus comment[...] columns "
+                        "whose non-empty cells replace that run's value (e.g. collision energy per run)")
     p.add_argument("--files", required=True, help="files.json: the raw file names in scope")
     p.add_argument("-t", "--template", dest="templates", action="append", required=True)
     p.add_argument("-o", "--output", required=True)

@@ -150,7 +150,7 @@ caller may give other names; then use those everywhere below.
 | `<PXD>.evidence.json` | the evidence manifest (Step 9.5); schema: `sdrf-tools schema-check --print-schema evidence-manifest` |
 | `<PXD>.report.md` | the final report (Step 10); written also when no SDRF could be built |
 
-`samples.tsv` and `technical.tsv` (Steps 3-5) are working files, not outputs. Keep them until the
+`samples.tsv`, `technical.tsv` and an optional `runs.tsv` (Steps 3-5) are working files, not outputs. Keep them until the
 review passes, because every fix edits them and rebuilds. `evidence/` holds the project record
 (`pride.json`, `files.json`, `manuscript.txt`) that the manifest cites. In offline mode it is
 input: do not change it.
@@ -268,6 +268,22 @@ refused rather than truncated.
 `comment[sdrf template]` and `technology type` are filled by `build` from the templates you
 pass; do not add them.
 
+### 3.4 Optional `runs.tsv` — values that differ between runs of one source
+
+When a comment value differs between the data files of one source (collision energy per
+acquisition method, a second digest only on some runs), write it per run instead of editing
+the built SDRF. Use a `data file` column naming the file as in `files`, plus the `comment[...]`
+columns that vary. A non-empty cell replaces the `samples.tsv` and `technical.tsv` value for that
+file only, and for every channel of a multiplexed run. An empty cell keeps the inherited value.
+Repeated columns take `|` here too. `build` refuses a file no `samples.tsv` row lists, a column
+outside the templates, sample properties (`characteristics[...]`, `factor value[...]`) and the
+structural columns: fractions go in `samples.tsv`'s `fraction identifier`.
+
+```text
+data file	comment[collision energy]
+S1_IP_1.raw	25 NCE;30 NCE;35 NCE
+```
+
 Steps 4 and 5 tell you how to find the *values* for these two tables. Step 6 builds.
 
 ## Step 4: Find the sample values → `samples.tsv`
@@ -301,11 +317,11 @@ files with `techsdrf`.
 ```bash
 sdrf-tools build \
   --samples samples.tsv --technical technical.tsv --files evidence/files.json \
-  -t <template1> [-t <template2> ...] -o <PXD>.sdrf.tsv
+  [--runs runs.tsv] -t <template1> [-t <template2> ...] -o <PXD>.sdrf.tsv
 ```
 
-`build` assigns one row per (source, file); `comment[fraction identifier]` from the position
-in `files` (1 for a single file); `comment[technical replicate]` from the column or 1;
+`build` assigns one row per (source, file); `comment[fraction identifier]` from the
+`fraction identifier` column, else the position in `files` (1 for a single file); `comment[technical replicate]` from the column or 1;
 `assay name` from the file stem unless you set it; the contract's column order with factor
 values last. Every file in `files.json` should be claimed by exactly one source (or, when
 multiplexed, by one row per channel).
@@ -379,7 +395,7 @@ quantms performs rejects files that validate cleanly (see
 exit code to `<PXD>.validation.txt`, every round.
 
 If it reports errors:
-1. Change the offending **value in `samples.tsv` or `technical.tsv`** — never `Edit`
+1. Change the offending **value in `samples.tsv`, `technical.tsv` or `runs.tsv`** — never `Edit`
    `<PXD>.sdrf.tsv`, and do not read it back; the tables are the source, the SDRF is output.
 2. Run `build` again (Step 6), then validate again.
 3. **Stop after the second validation.** If errors remain, list them verbatim in the report
