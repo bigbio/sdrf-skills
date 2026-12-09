@@ -1,0 +1,19 @@
+## parse_sdrf validate-sdrf -s PXD021121-dia.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]' is not under parent term 'PRIDE:0000659'
+Most seems to be fine. There were only warnings.
+exit=0
+## sdrf-tools structure PXD021121-dia.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+## parse_sdrf convert-openms -s PXD021121-dia.sdrf.tsv -t2
+PROCESSING: ../../../PXD021121-dia.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (2): dict_keys(['breast intraductal papilloma', 'control'])
+Files per condition: dict_values([3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 6 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 6 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 6 times.
+SUCCESS (WARNINGS=3): ../../../PXD021121-dia.sdrf.tsv
+exit=0
