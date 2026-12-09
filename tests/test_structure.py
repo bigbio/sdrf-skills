@@ -264,6 +264,28 @@ class TestRowCoordinateUnique:
             "duplicate-row-coordinate"
         ]
 
+    def test_dynamic_silac_light_and_heavy_share_a_coordinate(self):
+        """#102, PXD023218: light and heavy of one pulsed culture share source, replicates, fraction."""
+        rows = [["dSILAC_HeLa_rep1_pSILAC_6h_Whole_6", "1", "1", "6", lb]
+                for lb in ("SILAC light", "SILAC heavy")]
+        assert check_row_coordinate_unique(parse_sdrf(build([SRC, BIO, TECH, FRAC, LABEL], rows))) == []
+
+    def test_three_silac_states_share_a_coordinate(self):
+        rows = [["s1", "1", "1", "1", lb] for lb in ("SILAC light", "SILAC medium", "SILAC heavy")]
+        assert check_row_coordinate_unique(parse_sdrf(build([SRC, BIO, TECH, FRAC, LABEL], rows))) == []
+
+    def test_same_label_channel_twice_is_still_a_duplicate(self):
+        rows = [["s1", "1", "1", "1", "SILAC heavy"], ["s1", "1", "1", "1", "SILAC heavy"],
+                ["s1", "1", "1", "1", "SILAC light"]]
+        found = check_row_coordinate_unique(parse_sdrf(build([SRC, BIO, TECH, FRAC, LABEL], rows)))
+        assert [f.rule for f in found] == ["duplicate-row-coordinate"]
+        assert "label silac heavy" in found[0].message
+
+    def test_label_free_duplicate_is_still_reported(self):
+        rows = [["s1", "1", "1", "1", "label free sample"]] * 2
+        assert [f.rule for f in check_row_coordinate_unique(
+            parse_sdrf(build([SRC, BIO, TECH, FRAC, LABEL], rows)))] == ["duplicate-row-coordinate"]
+
 
 class TestTechnicalReplicatesHaveDistinctFiles:
     def test_replicates_in_separate_files_are_fine(self):

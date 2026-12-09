@@ -257,7 +257,8 @@ reimplementing merge semantics.
 9. **Vendor RAW only in `comment[data file]`** — `.raw`/`.d`/`.wiff`/`.wiff2`, never peak lists
    (`.mgf`/`.mzML`/`.mzXML`). A peak-list reference validates structurally but breaks reprocessing.
 10. **Row-uniqueness coordinate**: (`source name`, `characteristics[biological replicate]`,
-    `comment[technical replicate]`, `comment[fraction identifier]`) must be unique; the spec MUST-unique
+    `comment[technical replicate]`, `comment[fraction identifier]`, `comment[label]`) must be unique
+    (the label lets dynamic-SILAC light/heavy rows share the rest, as the gate does); the spec MUST-unique
     key is `source name`+`assay name`+`comment[label]`. The `sdrf-annotated-datasets` review gate rejects
     collisions, so annotate/fix/contribute must produce it.
 11. **Value encoding by column type**: `characteristics[...]` = the bare ontology label (never

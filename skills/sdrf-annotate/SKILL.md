@@ -239,7 +239,7 @@ the evidence:
 **Replicates are separate rows, not a longer `files` list.** A source measured in three
 runs is three rows that differ in `characteristics[biological replicate]` or
 `technical replicate`; a comma list means fractions of a single injection. `build` refuses
-two rows that share (source, biological replicate, technical replicate, fraction) — that is
+two rows that share (source, biological replicate, technical replicate, fraction, label) — that is
 the row coordinate the community review gate checks — rather than renumber them for you.
 
 Multiplexed runs: one row per (source, channel), each listing the run file(s) in `files`. A
