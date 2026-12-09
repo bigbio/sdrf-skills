@@ -1,0 +1,18 @@
+## parse_sdrf validate-sdrf -s PXD084457-proteome.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+Most seems to be fine. There were only warnings.
+exit=0
+## sdrf-tools structure PXD084457-proteome.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+## parse_sdrf convert-openms -s PXD084457-proteome.sdrf.tsv -t2
+PROCESSING: ../../../PXD084457-proteome.sdrf.tsv
+Factor columns: ['factor value[sample group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cell line]']
+Conditions (4): dict_keys(['CGA', 'H1N1', 'H1N1_CGA', 'NC'])
+Files per condition: dict_values([3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 12 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 12 times.
+SUCCESS (WARNINGS=3): ../../../PXD084457-proteome.sdrf.tsv
+exit=0
