@@ -31,6 +31,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 BLOCKER = "blocker"   # the annotation contradicts the deposit
 MAJOR = "major"       # the deposit supports something more specific or more complete
@@ -91,11 +92,44 @@ _SPECIES = [
 # "bovine serum albumin" and "goat anti-rabbit IgG" are the common offenders.
 _SPECIES_AS_REAGENT = re.compile(
     r"(porcine|bovine|rabbit|goat|sheep|horse|mouse|murine|human)\s+"
-    r"(trypsin|serum albumin|BSA|serum|IgG|anti-|antibod|albumin|insulin|"
-    r"gelatin|collagen|fibronectin|thrombin)", re.IGNORECASE)
+    r"(trypsin|serum albumin|BSA|serum|IgG|(?=anti-)|antibod|albumin|insulin|"
+    r"gelatin|collagen|fibronectin|thrombin|mAb|pAb|monoclonal|polyclonal)|"
+    # a secondary antibody's target species: "goat anti-mouse IgG", "anti-rabbit HRP". A primary
+    # such as "anti-human CD45" names the sample's species and is left in place.
+    r"\banti-?\s*(rabbit|goat|sheep|mouse|murine|rat|human)[\s-]*"
+    r"(IgG|IgM|Ig\b|HRP|secondary|Alexa|DyLight|IRDye|antibod)", re.IGNORECASE)
 
 
-def check_organism(record: dict, declared: str) -> Finding | None:
+@lru_cache(maxsize=1)
+def _cell_line_db():
+    """The bundled curated cell-line DB, or None when it cannot be read."""
+    from tools.cellline_db import CellLineDatabase
+    db = CellLineDatabase()
+    try:
+        db.load()
+    except (OSError, ValueError):
+        return None
+    return db
+
+
+def _cell_line_vouches_for(record: dict, declared: str, cell_line: str) -> bool:
+    """The record names the declared cell line, and the line is of the declared species.
+
+    A cell-line deposit's organism is the line's, so a species word elsewhere in the prose
+    (an in-vivo experiment in mice that is not in the MS runs) says nothing about the samples.
+    """
+    if not _declared(cell_line):
+        return False
+    db = _cell_line_db()
+    entry = db.find(cell_line).entry if db else None
+    if entry is None or entry.organism.strip().lower() != declared.strip().lower():
+        return False
+    text = prose(record)
+    return any(re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text, re.IGNORECASE)
+               for name in entry.all_names() if len(name) > 2)
+
+
+def check_organism(record: dict, declared: str, cell_line: str = "") -> Finding | None:
     """Flag a declared organism the prose never mentions while naming exactly one other.
 
     Deliberately conservative, and silent wherever it cannot judge:
@@ -106,6 +140,8 @@ def check_organism(record: dict, declared: str) -> Finding | None:
     * the prose names several species, or none;
     * the only species named appears in a reagent (``modified porcine trypsin``) rather than
       as the material under study.
+    * a declared cell line of the declared species is named in the record: the line, not a
+      species word from another experiment of the study, says what was measured.
 
     A species is mentioned in passing in almost every study — a human ortholog, a human
     search database, human disease context — so a contradiction is only reported when the
@@ -123,6 +159,8 @@ def check_organism(record: dict, declared: str) -> Finding | None:
     if only == declared or declared.startswith(only.split()[0]):
         return None
     if re.search(declared_pat, text, re.IGNORECASE):
+        return None
+    if _cell_line_vouches_for(record, declared, cell_line):
         return None
     return Finding("organism_contradicted", BLOCKER, "characteristics[organism]",
                    f"the record names only {only} and never {declared}",
@@ -380,16 +418,22 @@ def check_acquisition(declared_per_row: Sequence[str],
 
 
 # --------------------------------------------------------------------------- cleavage agent
-_DIGEST_CUE = re.compile(
+_DIGEST_CUE_STRONG = (
     r"digest\w*|proteolytic|in-?gel|in-?solution|FASP|SP3|1\s*:\s*\d+\s*\(?w/w|"
-    r"enzyme[- ]to[- ]protein|overnight at 37|incubated with|treat(ed|ment)\s+with|"
+    r"enzyme[- ]to[- ]protein|overnight at 37|"
     # an explicit 37 C incubation of a stated duration -- "at 37 C for 16 hours".
     # "overnight at 37" alone missed every record that gives the time in hours.
     r"at\s*37\s*\u00b0?\s*C\s*(for|,)\s*\d+|"
     r"enzyme\s+(specificity|was|used)|specificity\s+(was|of)|enzymes?\s+such as|"
     r"as the (proteolytic )?enzyme|cleav\w+\s+(agent|specificity)|"
     # "Tryptic peptides were desalted" names the digest product, so it is evidence on its own
-    r"\btryptic\s+(peptides?|digests?|fragments?)", re.IGNORECASE)
+    r"\btryptic\s+(peptides?|digests?|fragments?)")
+# "Cells were treated with 10 uM drug" describes no digest. These cues count only in a sentence
+# that also names a protease, which proteases_in_record requires anyway; they never make a
+# record "describe a digest" on their own (issue #111: PXD068487, PXD011848, PXD033152).
+_DIGEST_CUE_GENERIC = r"incubated with|treat(ed|ment)\s+with"
+_DIGEST_CUE = re.compile(f"{_DIGEST_CUE_STRONG}|{_DIGEST_CUE_GENERIC}", re.IGNORECASE)
+_DESCRIBES_DIGEST = re.compile(_DIGEST_CUE_STRONG, re.IGNORECASE)
 # The record says nothing was digested. Only then is a declared protease a contradiction
 # rather than a value the record is merely silent about.
 _NO_DIGEST = re.compile(
@@ -410,6 +454,10 @@ _PROTEASES = [
     (r"\barg\s*-?\s*c\b", "Arg-C"),
     (r"lysargin[ae]se", "LysargiNase"),
 ]
+# Enzymes used as a pre-digest before trypsin. A record that names only the trypsin step of a
+# Lys-C + trypsin digest is incomplete rather than contradicting the annotation (issue #114:
+# PXD017607, PXD026103), so an extra pre-digest enzyme is a note, not a BLOCKER.
+_PRE_DIGEST = {"lys-c"}
 
 
 def proteases_in_record(record: dict) -> list[str]:
@@ -430,12 +478,30 @@ def proteases_in_record(record: dict) -> list[str]:
     return found
 
 
+def _named_in_another_role(record: dict, enzyme: str) -> bool:
+    """The record names ``enzyme`` only in a non-digest role: an inhibitor, an activity, a level."""
+    pat = next((p for p, label in _PROTEASES if label.lower() == enzyme.lower()), None)
+    if pat is None:
+        return False
+    return any(re.search(pat, s, re.IGNORECASE) and _PROTEASE_ROLE_EXCLUDE.search(s)
+               for s in sentences(prose(record)))
+
+
 def check_cleavage_agent(record: dict, declared: Iterable[str]) -> list[Finding]:
     """Flag a protease the record does not support, or a co-digest reduced to one enzyme.
 
     The CLI joins a repeated column with ``|`` (one cell per enzyme), so each declared
     value is split before reading its NT= name; otherwise only the first enzyme of a
     Lys-C/trypsin co-digest is seen and the second is reported as missing.
+
+    Severity follows what the record says against the annotation, not what it leaves out:
+
+    * BLOCKER when the record says nothing was digested, names the declared enzyme only in
+      another role (an inhibitor, an activity), or names a digest none of whose enzymes was
+      declared;
+    * MINOR when the record does not name the enzyme of its digest, or names only the trypsin
+      step of a declared Lys-C + trypsin digest: the paper or the search output is the evidence;
+    * MAJOR when the record names an enzyme the annotation left out.
     """
     raw = [term_name(p) for d in declared for p in d.split("|")]
     # a reserved word in a repeated column (e.g. no second digest on some runs) names no enzyme,
@@ -443,23 +509,39 @@ def check_cleavage_agent(record: dict, declared: Iterable[str]) -> list[Finding]
     written = [w for w in raw if _declared(w)]
     declared_any = any(w.strip() for w in raw)
     supported = proteases_in_record(record)
+    supported_lc = {s.lower() for s in supported}
     out: list[Finding] = []
     if not supported:
         if written:
             text = prose(record)
-            silent = not _DIGEST_CUE.search(text) and not _NO_DIGEST.search(text)
-            # a record that never describes sample preparation is no evidence against the
-            # paper's or the search output's enzyme; one that describes a digest without it is
-            out.append(Finding("cleavage_agent_unsupported", MINOR if silent else BLOCKER,
+            other_role = [w for w in written if _named_in_another_role(record, w)]
+            if _NO_DIGEST.search(text):
+                severity, why = BLOCKER, "it says the samples were not digested"
+            elif other_role:
+                severity, why = BLOCKER, (f"it names {', '.join(other_role)} only in another role "
+                                          "(an inhibitor, an activity or a level)")
+            elif _DESCRIBES_DIGEST.search(text):
+                severity, why = MINOR, ("it describes a digest without naming the enzyme, so cite "
+                                        "the paper or the search output")
+            else:
+                severity, why = MINOR, ("it does not describe the digest at all, so cite the paper "
+                                        "or the search output")
+            out.append(Finding("cleavage_agent_unsupported", severity,
                                "comment[cleavage agent details]",
                                f"the record never names {', '.join(written)} as a digest "
-                               f"reagent; " + ("it does not describe the digest at all, so "
-                                               "cite the paper or the search output" if silent
-                                               else "the annotation may have matched the enzyme "
-                                                    "in another role")))
+                               f"reagent; {why}"))
         return out
+    matched = [w for w in written if w.lower() in supported_lc]
     for w in written:
-        if w.lower() not in {s.lower() for s in supported}:
+        if w.lower() in supported_lc:
+            continue
+        if matched and w.lower() in _PRE_DIGEST:
+            out.append(Finding("cleavage_agent_unsupported", MINOR,
+                               "comment[cleavage agent details]",
+                               f"the record's digest names {', '.join(supported)} but not {w}; a "
+                               f"{w} pre-digest is often left out of the record, so cite the paper "
+                               f"or the search output"))
+        else:
             out.append(Finding("cleavage_agent_contradicted", BLOCKER,
                                "comment[cleavage agent details]",
                                f"the annotation says {w!r} but the record's digest names "
@@ -551,13 +633,13 @@ def reconcile(record: dict, rows: Sequence[dict], accession: str = "") -> Reconc
     runs = [r.get("assay name") or r.get("comment[data file]") or "" for r in rows]
     files = col("comment[data file]")
 
+    cell_line = next((v for v in col("characteristics[cell line]") if _declared(v)), "")
     organism = next((v for v in col("characteristics[organism]") if v), "")
     if organism:
-        found = check_organism(record, organism)
+        found = check_organism(record, organism, cell_line)
         if found:
             report.findings.append(found)
 
-    cell_line = next((v for v in col("characteristics[cell line]") if _declared(v)), "")
     part = next((v for v in col("characteristics[organism part]") if v), "")
     report.findings += check_organism_part(record, part, runs, cell_line)
 

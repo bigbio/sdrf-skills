@@ -173,6 +173,46 @@ class TestCleavageAgent:
         assert check_cleavage_agent(
             r, ["NT=Trypsin;AC=MS:1001251|NT=Lys-C;AC=MS:1001309"]) == []
 
+    def test_lys_c_pre_digest_missing_from_the_record_is_minor(self):
+        """#114, PXD017607: the record says 'tryptic digestion', the paper Lys-C then trypsin."""
+        r = rec(sampleProcessingProtocol="Proteins were reduced, alkylated and subjected to "
+                                         "tryptic digestion.")
+        f = check_cleavage_agent(r, ["NT=Trypsin;AC=MS:1001251|NT=Lys-C;AC=MS:1001309"])
+        assert [(x.code, x.severity) for x in f] == [("cleavage_agent_unsupported", MINOR)]
+
+    def test_lys_c_alone_against_a_trypsin_record_stays_a_blocker(self):
+        """#114: no declared enzyme matches the record, so this is still a contradiction."""
+        r = rec(sampleProcessingProtocol="Proteins were digested with trypsin overnight.")
+        f = check_cleavage_agent(r, ["NT=Lys-C;AC=MS:1001309"])
+        assert ("cleavage_agent_contradicted", BLOCKER) in [(x.code, x.severity) for x in f]
+        assert "cleavage_agent_incomplete" in {x.code for x in f}
+
+    def test_extra_non_pre_digest_enzyme_stays_a_blocker(self):
+        r = rec(sampleProcessingProtocol="Proteins were digested with trypsin overnight.")
+        f = check_cleavage_agent(r, ["NT=Trypsin;AC=MS:1001251", "NT=Chymotrypsin;AC=MS:1001306"])
+        assert [(x.code, x.severity) for x in f] == [("cleavage_agent_contradicted", BLOCKER)]
+
+    def test_drug_treatment_is_not_a_digest(self):
+        """#111, PXD068487: 'treated with' a drug made a silent record look like a digest."""
+        r = rec(sampleProcessingProtocol="Cells were treated with 10 uM inhibitor for 6 h and "
+                                         "lysed. Peptides were analysed by LC-MS/MS.")
+        f = check_cleavage_agent(r, ["NT=Trypsin;AC=MS:1001251"])
+        assert [(x.code, x.severity) for x in f] == [("cleavage_agent_unsupported", MINOR)]
+
+    def test_digest_without_an_enzyme_is_minor(self):
+        """#111, PXD032169: the record describes the digest but never names the enzyme."""
+        r = rec(sampleProcessingProtocol="Proteins were digested overnight on S-Trap columns.")
+        f = check_cleavage_agent(r, ["NT=Trypsin;AC=MS:1001251"])
+        assert [(x.code, x.severity) for x in f] == [("cleavage_agent_unsupported", MINOR)]
+        assert "without naming the enzyme" in f[0].summary
+
+    def test_enzyme_named_only_as_an_inhibitor_stays_a_blocker(self):
+        r = rec(sampleProcessingProtocol="Lysates were treated with a trypsin inhibitor. "
+                                         "Proteins were digested overnight.")
+        f = check_cleavage_agent(r, ["NT=Trypsin;AC=MS:1001251"])
+        assert [(x.code, x.severity) for x in f] == [("cleavage_agent_unsupported", BLOCKER)]
+        assert "another role" in f[0].summary
+
 
 class TestOrganism:
     def test_declared_species_absent_from_the_record(self):
@@ -206,6 +246,31 @@ class TestOrganism:
         r = rec(title="Proteome analysis",
                 sampleProcessingProtocol="Digested with modified porcine trypsin overnight.")
         assert check_organism(r, "Mus musculus") is None
+
+    def test_antibody_host_is_a_reagent(self):
+        """#111, PXD066447: 'Rabbit mAb' in a MOLM-14 (human) phosphoproteome."""
+        r = rec(title="MOLM-14 phosphotyrosine proteome",
+                sampleProcessingProtocol="pTyr peptides were enriched with P-Tyr-1000 Rabbit mAb "
+                                         "beads; blots used goat anti-mouse HRP.")
+        assert check_organism(r, "Homo sapiens") is None
+
+    def test_primary_antibody_target_still_names_the_species(self):
+        """'anti-human CD45' points at the sample, unlike a secondary 'anti-mouse IgG'."""
+        r = rec(title="Immune cell proteome",
+                sampleProcessingProtocol="Cells were sorted with anti-human CD45 beads.")
+        assert check_organism(r, "Mus musculus") is not None
+
+    def test_declared_cell_line_outweighs_a_species_from_another_experiment(self):
+        """#111, PXD064455: HeLa SILAC; 'mice' appears only in an in-vivo experiment."""
+        r = rec(title="SILAC proteomics of HeLa cells",
+                projectDescription="In vivo experiments in mice confirmed the phenotype.")
+        assert check_organism(r, "Homo sapiens") is not None
+        assert check_organism(r, "Homo sapiens", "HeLa") is None
+
+    def test_cell_line_of_another_species_does_not_excuse_it(self):
+        """The line only vouches for its own species, and only when the record names it."""
+        r = rec(title="SILAC proteomics", projectDescription="Mice were treated.")
+        assert check_organism(r, "Homo sapiens", "HeLa") is not None
 
 
 class TestOrganismPart:
