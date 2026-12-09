@@ -1,0 +1,17 @@
+## parse_sdrf validate-sdrf -s PXD040298-spac.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Label 'hcd' / accession 'ms:1000422' in column 'comment[dissociation method]': agreement could not be verified (no live ontology lookup)
+Most seems to be fine. There were only warnings.
+exit=0
+## sdrf-tools structure PXD040298-spac.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+## parse_sdrf convert-openms -s PXD040298-spac.sdrf.tsv -t2
+PROCESSING: ../../../PXD040298-spac.sdrf.tsv
+Factor columns: ['factor value[sample group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[strain or breed]']
+Conditions (2): dict_keys(['SILAC light', 'SILAC heavy'])
+Files per condition: dict_values([12, 12])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=1): ../../../PXD040298-spac.sdrf.tsv
+exit=0
