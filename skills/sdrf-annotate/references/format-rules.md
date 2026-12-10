@@ -13,7 +13,7 @@ template union; this file is the reasoning behind them.
 - Column names are **case-sensitive** and follow the patterns above
 - First column is always `source name` (unique biological sample identifier)
 - Row identity: (`source name`, `assay name`, `comment[label]`) MUST be unique (error); (`source name`, `assay name`) SHOULD be unique (warning). In multiplexed (TMT/iTRAQ) data the same `assay name` deliberately repeats across label channels, so `source name`+`assay name` alone is NOT unique.
-- De-duplication coordinate: (`source name`, `characteristics[biological replicate]`, `comment[technical replicate]`, `comment[fraction identifier]`) must be unique across rows — never use `technical replicate` or `fraction identifier` as a row counter
+- De-duplication coordinate: (`source name`, `characteristics[biological replicate]`, `comment[technical replicate]`, `comment[fraction identifier]`, `comment[label]`) must be unique across rows — never use `technical replicate` or `fraction identifier` as a row counter. The label is part of it: the light and heavy populations of one pulsed (dynamic) SILAC culture, or the channels of one multiplexed run, legitimately share the other four, so do not split the sample or invent technical replicates to tell them apart
 - No trailing whitespace in any cell or column name
 - No empty cells in required columns
 - **Data files are vendor RAW** (`.raw`/`.d`/`.wiff`/`.wiff2`) in `comment[data file]` — never peak lists (`.mgf`/`.mzML`/`.mzXML`); a peak-list reference validates structurally but breaks reprocessing

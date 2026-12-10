@@ -8,7 +8,8 @@ from pathlib import Path
 import pytest
 
 from tools.build import (BuildError, Sample, build, check_channels, check_coordinates, check_files,
-                         expand, is_channel, parse_samples, parse_technical, read_table, write_sdrf)
+                         check_runs, expand, is_channel, parse_runs, parse_samples, parse_technical,
+                         read_table, write_sdrf)
 from tools.contract import template_contract
 
 FIX = Path(__file__).parent / "fixtures" / "references"
@@ -405,3 +406,87 @@ def test_sample_value_alone_sets_the_number_of_repeated_columns():
     header, rows = expand(s, {}, template_contract(["ms-proteomics"]))
     idx = [i for i, h in enumerate(header) if h == "comment[cleavage agent details]"]
     assert [rows[0][i] for i in idx] == ["NT=Lys-C;AC=MS:1001309", "NT=Trypsin;AC=MS:1001251"]
+
+
+# ---------- runs.tsv: per-data-file values (#112) ----------
+
+CE = "comment[collision energy]"
+
+
+def test_run_values_override_technical_per_data_file():
+    """PXD066447: one source, runs at 30 NCE and at stepped 25/30/35 NCE."""
+    s = [Sample("S1", ["S1_IP_1.raw", "S1_IMAC_1.raw", "S1_TiO2_1.raw"], "SILAC light", None, 1, {}),
+         Sample("S1H", ["S1_IP_1.raw", "S1_IMAC_1.raw", "S1_TiO2_1.raw"], "SILAC heavy", None, 1, {})]
+    runs = {"S1_IP_1.raw": {CE: "25 NCE;30 NCE;35 NCE"}}
+    header, rows = expand(s, {CE: ["30 NCE"]}, template_contract(["ms-proteomics"]), runs)
+    col = {h: i for i, h in enumerate(header)}
+    got = {(r[col["comment[data file]"]], r[col["comment[label]"]]): r[col[CE]] for r in rows}
+    assert got[("S1_IP_1.raw", "SILAC light")] == got[("S1_IP_1.raw", "SILAC heavy")] == "25 NCE;30 NCE;35 NCE"
+    assert got[("S1_IMAC_1.raw", "SILAC light")] == got[("S1_TiO2_1.raw", "SILAC heavy")] == "30 NCE"
+
+
+def test_run_value_overrides_the_sample_value_and_fills_repeated_columns():
+    s = [Sample("S1", ["a.raw", "b.raw"], "label free sample", None, 1,
+                {"comment[cleavage agent details]": "NT=Trypsin;AC=MS:1001251|not applicable"})]
+    runs = {"b.raw": {"comment[cleavage agent details]": "NT=Trypsin;AC=MS:1001251|NT=Lys-C;AC=MS:1001309"}}
+    header, rows = expand(s, {}, template_contract(["ms-proteomics"]), runs)
+    idx = [i for i, h in enumerate(header) if h == "comment[cleavage agent details]"]
+    assert [rows[0][i] for i in idx] == ["NT=Trypsin;AC=MS:1001251", "not applicable"]
+    assert [rows[1][i] for i in idx] == ["NT=Trypsin;AC=MS:1001251", "NT=Lys-C;AC=MS:1001309"]
+
+
+def test_run_only_column_is_emitted_and_empty_elsewhere():
+    s = [Sample("S1", ["a.raw", "b.raw"], "label free sample", None, 1, {})]
+    header, rows = expand(s, {}, template_contract(["ms-proteomics"]), {"a.raw": {CE: "30 NCE"}})
+    assert [r[header.index(CE)] for r in rows] == ["30 NCE", ""]
+
+
+def test_parse_runs_refuses_sample_properties_and_structural_columns():
+    with pytest.raises(BuildError, match="characteristics"):
+        parse_runs(["data file", "characteristics[organism]"], [])
+    with pytest.raises(BuildError, match="fraction identifier"):
+        parse_runs(["data file", "comment[fraction identifier]"], [])
+    with pytest.raises(BuildError, match="data file"):
+        parse_runs([CE], [])
+
+
+def test_parse_runs_refuses_a_repeated_file_and_keeps_only_filled_cells():
+    with pytest.raises(BuildError, match="twice"):
+        parse_runs(["data file", CE], [{"data file": "a.raw", CE: "30"}, {"data file": "a.raw", CE: "35"}])
+    assert parse_runs(["data file", CE], [{"data file": "a.raw", CE: ""}]) == {"a.raw": {}}
+
+
+def test_check_runs_refuses_a_file_no_sample_lists():
+    s = [Sample("S1", ["a.raw"], "label free sample", None, 1, {})]
+    check_runs(s, {"a.raw": {CE: "30"}})
+    with pytest.raises(BuildError, match="b.raw"):
+        check_runs(s, {"b.raw": {CE: "30"}})
+
+
+def test_run_column_outside_the_templates_is_refused():
+    s = [Sample("S1", ["a.raw"], "label free sample", None, 1, {})]
+    with pytest.raises(BuildError, match="comment\\[made up\\]"):
+        expand(s, {}, template_contract(["ms-proteomics"]), {"a.raw": {"comment[made up]": "x"}})
+
+
+def test_cli_build_with_runs(tmp_path, capsys):
+    import sys
+
+    from tools.cli import main
+    s, t, f = tables_from_reference("PXD000878", tmp_path)
+    first = read_table(s)[1][0]["files"].split(",")[0].strip()
+    runs = _tsv(tmp_path / "runs.tsv", ["data file", CE], [[first, "42 NCE"]])
+    out = tmp_path / "o.sdrf.tsv"
+    argv = sys.argv
+    sys.argv = ["tools", "build", "--samples", str(s), "--technical", str(t), "--files", str(f),
+                "--runs", str(runs), "-t", "ms-proteomics", "-o", str(out)]
+    try:
+        with pytest.raises(SystemExit) as e:
+            main()
+        assert e.value.code == 0
+    finally:
+        sys.argv = argv
+    _, rows = read_table(out)
+    assert [r[CE] for r in rows if r["comment[data file]"] == first] == ["42 NCE"] * sum(
+        1 for r in rows if r["comment[data file]"] == first)
+    assert any(r[CE] != "42 NCE" for r in rows)

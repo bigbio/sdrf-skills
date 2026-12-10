@@ -53,5 +53,13 @@ because a downstream consumer has no way to tell it is wrong.
 organism part is the line's tissue of origin (the spec's own example: `cervix` for HeLa) and the
 disease is a property of the line, so the empty-vector or scrambled-shRNA control is still the
 line's disease. The tool skips those checks for a declared cell line; iPSC/ES-derived material
-is still flagged. A record that never describes the digest yields only a MINOR
-`cleavage_agent_unsupported` — take the enzyme from the paper or the search output.
+is still flagged. Likewise a species word elsewhere in the record (an in-vivo experiment in
+mice, a `Rabbit mAb`) does not contradict the organism of a declared cell line the record names.
+
+`cleavage_agent_unsupported` is MINOR when the record does not name the enzyme of its digest
+(it never describes the digest, describes it without an enzyme, or names only the trypsin step
+of a declared Lys-C + trypsin digest): take the enzyme from the paper or the search output and
+cite it. It is a BLOCKER only when the record says nothing was digested or names the declared
+enzyme in another role (an inhibitor, an activity). A drug "treated with" or "incubated with"
+is not a digest. `cleavage_agent_contradicted` stays a BLOCKER when no declared enzyme is the
+one the record names.

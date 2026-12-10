@@ -154,7 +154,7 @@ helpers a skill can call (TSV parsing, OLS client, hallucination detection, qual
 cell-line enrichment, MassIVE fallback, and the review gate). Run them via the unified CLI:
 
 ```bash
-sdrf-tools check  file.sdrf.tsv          # hallucinated terms / UNIMOD swaps
+sdrf-tools check  file.sdrf.tsv          # hallucinated terms / UNIMOD swaps; OLS errors and Cellosaurus-only cell lines are notes, not failures
 sdrf-tools score  file.sdrf.tsv          # quality score (0-100, 5 dimensions)
 sdrf-tools fix    file.sdrf.tsv -o out.tsv
 sdrf-tools verify UNIMOD:1 --label Acetyl

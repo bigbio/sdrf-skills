@@ -11,6 +11,8 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import requests
+
 from tools.column_ontology_map import (
     COLUMN_ONTOLOGY_MAP,
     UNIMOD_BY_NAME,
@@ -19,6 +21,7 @@ from tools.column_ontology_map import (
     try_load_terms_tsv,
 )
 from tools.ols_client import OLSClient, _labels_match
+from tools.services import CellosaurusClient
 from tools.sdrf_parser import (
     SDRFFile,
     parse_modification,
@@ -94,6 +97,15 @@ class UnimodSwap:
 
 
 @dataclass
+class NotedTerm:
+    """A value that is neither verified nor an issue: OLS was unreachable, or it has no term."""
+    column: str
+    label: str
+    rows: list[int]
+    reason: str = ""
+
+
+@dataclass
 class HallucinationReport:
     """Full report from hallucination detection."""
     file_path: str | None
@@ -103,6 +115,9 @@ class HallucinationReport:
     mismatched: list[MismatchedTerm] = field(default_factory=list)
     wrong_ontology: list[WrongOntologyTerm] = field(default_factory=list)
     unimod_swaps: list[UnimodSwap] = field(default_factory=list)
+    # not issues: values that could not be checked, and cell lines Cellosaurus alone names
+    unverified: list[NotedTerm] = field(default_factory=list)
+    cellosaurus_only: list[NotedTerm] = field(default_factory=list)
 
     @property
     def total_issues(self) -> int:
@@ -122,6 +137,8 @@ class HallucinationReport:
             f"  Label mismatches:  {len(self.mismatched)}",
             f"  Wrong ontology:    {len(self.wrong_ontology)}",
             f"  UNIMOD swaps:      {len(self.unimod_swaps)}",
+            f"  Cellosaurus only:  {len(self.cellosaurus_only)}",
+            f"  Unverified:        {len(self.unverified)}",
             f"  Status:            {'CLEAN' if self.is_clean else 'ISSUES FOUND'}",
         ]
         return "\n".join(lines)
@@ -264,6 +281,7 @@ def detect_hallucinations(
     ols_client: OLSClient | None = None,
     verify_online: bool = True,
     spec_path: str | Path | None = None,
+    cellosaurus_client: CellosaurusClient | None = None,
 ) -> HallucinationReport:
     """Detect ontology hallucinations in an SDRF file.
 
@@ -272,6 +290,8 @@ def detect_hallucinations(
         ols_client: OLS client instance (created if None and verify_online=True).
         verify_online: Whether to verify accessions against OLS API.
         spec_path: Path to TERMS.tsv for column-ontology mappings.
+        cellosaurus_client: Cellosaurus client for cell lines OLS has no term for (created if
+            None and verify_online=True).
 
     Returns:
         HallucinationReport with all findings.
@@ -290,6 +310,8 @@ def detect_hallucinations(
 
     if verify_online and ols_client is None:
         ols_client = OLSClient()
+    if verify_online and cellosaurus_client is None:
+        cellosaurus_client = CellosaurusClient()
 
     # Process each column (use disambiguated col_keys for row access)
     for i, col in enumerate(sdrf.columns):
@@ -305,7 +327,7 @@ def detect_hallucinations(
                                      report, ols_client, verify_online)
         elif expected_onts:
             _check_ontology_column(sdrf, col_key, inner, expected_onts,
-                                   report, ols_client, verify_online)
+                                   report, ols_client, verify_online, cellosaurus_client)
 
     return report
 
@@ -367,7 +389,13 @@ def _check_modification_column(
         if not mod.ac or any(v.accession == mod.ac for v in verified):
             continue
 
-        term = ols_client.resolve_accession(mod.ac)
+        try:
+            term = ols_client.resolve_accession(mod.ac)
+        except requests.RequestException as exc:
+            report.unverified.append(NotedTerm(
+                column=col_name, label=value, rows=rows,
+                reason=f"OLS error ({type(exc).__name__}); not verified"))
+            continue
         if term is None:
             report.hallucinated.append(HallucinatedTerm(
                 column=col_name, accession=mod.ac, label=mod.nt, rows=rows,
@@ -477,7 +505,13 @@ def _check_structured_column(
         if not verify_online or not ols_client:
             continue
 
-        result = ols_client.verify_accession(inst.ac, inst.nt)
+        try:
+            result = ols_client.verify_accession(inst.ac, inst.nt)
+        except requests.RequestException as exc:
+            report.unverified.append(NotedTerm(
+                column=col_name, label=value, rows=rows,
+                reason=f"OLS error ({type(exc).__name__}); not verified"))
+            continue
         if not result.exists:
             report.hallucinated.append(HallucinatedTerm(
                 column=col_name,
@@ -525,6 +559,128 @@ def _label_matches(value: str, term, cell_line: bool) -> bool:
     return cell_line and _labels_match(f"{value} cell", term.label, term.synonyms)
 
 
+def _find_in_ols(
+    value: str,
+    rows: list[int],
+    col_name: str,
+    expected_onts: list[str],
+    report: HallucinationReport,
+    ols_client: OLSClient,
+    cell_line: bool,
+) -> bool:
+    """Look ``value`` up in OLS and record it as verified or wrong-ontology; True if found.
+
+    Raises ``requests.RequestException`` when OLS cannot be reached, which the caller reports as
+    unverified rather than hallucinated.
+    """
+    # Search in expected ontologies — use exact search for precision
+    found = False
+    for ont in expected_onts:
+        terms = ols_client.search_term(value, ontology_id=ont, exact=True, rows=10)
+        for term in terms:
+            if _label_matches(value, term, cell_line):
+                report.verified.append(VerifiedTerm(
+                    column=col_name,
+                    accession=term.short_form,
+                    label=value,
+                    ontology=ont,
+                ))
+                found = True
+                break
+        if found:
+            break
+
+    if not found:
+        # Try broad exact search across all ontologies
+        terms = ols_client.search_term(value, exact=True, rows=10)
+        for term in terms:
+            if _label_matches(value, term, cell_line):
+                prefix = term.short_form.split(":")[0].upper() if ":" in term.short_form else ""
+                if prefix and prefix not in [o.upper() for o in expected_onts]:
+                    report.wrong_ontology.append(WrongOntologyTerm(
+                        column=col_name,
+                        accession=term.short_form,
+                        label=value,
+                        expected_ontologies=expected_onts,
+                        actual_ontology=prefix,
+                        rows=rows,
+                    ))
+                else:
+                    report.verified.append(VerifiedTerm(
+                        column=col_name,
+                        accession=term.short_form,
+                        label=value,
+                        ontology=term.ontology_name,
+                    ))
+                found = True
+                break
+
+    if not found:
+        # Final fallback: fuzzy search to avoid false positives on terms
+        # that exist in OLS but aren't caught by exact matching
+        terms = ols_client.search_term(value, rows=10)
+        for term in terms:
+            if _label_matches(value, term, cell_line):
+                prefix = term.short_form.split(":")[0].upper() if ":" in term.short_form else ""
+                if prefix and prefix not in [o.upper() for o in expected_onts]:
+                    report.wrong_ontology.append(WrongOntologyTerm(
+                        column=col_name,
+                        accession=term.short_form,
+                        label=value,
+                        expected_ontologies=expected_onts,
+                        actual_ontology=prefix,
+                        rows=rows,
+                    ))
+                else:
+                    report.verified.append(VerifiedTerm(
+                        column=col_name,
+                        accession=term.short_form,
+                        label=value,
+                        ontology=term.ontology_name,
+                    ))
+                found = True
+                break
+    return found
+
+
+_CELLOSAURUS_ACCESSION = "cellosaurus accession"
+
+
+def _row_cellosaurus_accessions(sdrf: SDRFFile) -> dict[int, str]:
+    """1-based row -> the CVCL_ accession in that row's characteristics[cellosaurus accession]."""
+    keys = [sdrf.key_for_column(i) for i, c in enumerate(sdrf.columns)
+            if c.inner_name.lower() == _CELLOSAURUS_ACCESSION]
+    out: dict[int, str] = {}
+    for n, row in enumerate(sdrf.rows, start=1):
+        for k in keys:
+            m = re.search(r"CVCL_[A-Z0-9]{4}", row.get(k, ""), re.IGNORECASE)
+            if m:
+                out[n] = m.group(0).upper()
+                break
+    return out
+
+
+def _cellosaurus_names_match(value: str, accessions: list[str],
+                             client: CellosaurusClient | None) -> list[str] | None:
+    """The accessions whose Cellosaurus name or synonym is ``value``.
+
+    None when nothing matched and at least one accession could not be looked up, so the
+    caller reports the value as unverified rather than hallucinated.
+    """
+    if client is None:
+        return None
+    matched, failed = [], False
+    for acc in accessions:
+        names = client.names(acc)
+        if names is None:
+            failed = True
+        elif any(_labels_match(value, n, []) for n in names):
+            matched.append(acc)
+    if not matched and failed:
+        return None
+    return matched
+
+
 def _check_ontology_column(
     sdrf: SDRFFile,
     col_name: str,
@@ -533,6 +689,7 @@ def _check_ontology_column(
     report: HallucinationReport,
     ols_client: OLSClient | None,
     verify_online: bool,
+    cellosaurus_client: CellosaurusClient | None = None,
 ) -> None:
     """Check a standard ontology-controlled column (label-only values).
 
@@ -549,87 +706,47 @@ def _check_ontology_column(
 
     if not verify_online or not ols_client:
         return
+    accessions = _row_cellosaurus_accessions(sdrf) if cell_line else {}
 
     for value, rows in value_rows.items():
         report.total_terms_checked += 1
+        try:
+            found = _find_in_ols(value, rows, col_name, expected_onts, report, ols_client,
+                                 cell_line)
+        except requests.RequestException as exc:
+            report.unverified.append(NotedTerm(
+                column=col_name, label=value, rows=rows,
+                reason=f"OLS error ({type(exc).__name__}); not verified"))
+            continue
 
-        # Search in expected ontologies — use exact search for precision
-        found = False
-        for ont in expected_onts:
-            terms = ols_client.search_term(value, ontology_id=ont, exact=True, rows=10)
-            for term in terms:
-                if _label_matches(value, term, cell_line):
-                    report.verified.append(VerifiedTerm(
-                        column=col_name,
-                        accession=term.short_form,
-                        label=value,
-                        ontology=ont,
-                    ))
-                    found = True
-                    break
-            if found:
-                break
+        if not found and cell_line:
+            # Many cell lines have no CLO/BTO/EFO term at all. A value that is the Cellosaurus
+            # name or a synonym of the row's own accession is real, not hallucinated (#113).
+            accs = sorted({accessions[r] for r in rows if accessions.get(r)})
+            if accs:
+                outcome = _cellosaurus_names_match(value, accs, cellosaurus_client)
+                if outcome is None:
+                    report.unverified.append(NotedTerm(
+                        column=col_name, label=value, rows=rows,
+                        reason=f"no ontology term; Cellosaurus could not be reached for "
+                               f"{', '.join(accs)}"))
+                    continue
+                if outcome:
+                    report.cellosaurus_only.append(NotedTerm(
+                        column=col_name, label=value, rows=rows,
+                        reason=f"no ontology term (Cellosaurus name or synonym of "
+                               f"{', '.join(outcome)})"))
+                    continue
 
+        # If still not found after all search strategies, it may be hallucinated
         if not found:
-            # Try broad exact search across all ontologies
-            terms = ols_client.search_term(value, exact=True, rows=10)
-            for term in terms:
-                if _label_matches(value, term, cell_line):
-                    prefix = term.short_form.split(":")[0].upper() if ":" in term.short_form else ""
-                    if prefix and prefix not in [o.upper() for o in expected_onts]:
-                        report.wrong_ontology.append(WrongOntologyTerm(
-                            column=col_name,
-                            accession=term.short_form,
-                            label=value,
-                            expected_ontologies=expected_onts,
-                            actual_ontology=prefix,
-                            rows=rows,
-                        ))
-                    else:
-                        report.verified.append(VerifiedTerm(
-                            column=col_name,
-                            accession=term.short_form,
-                            label=value,
-                            ontology=term.ontology_name,
-                        ))
-                    found = True
-                    break
-
-        if not found:
-            # Final fallback: fuzzy search to avoid false positives on terms
-            # that exist in OLS but aren't caught by exact matching
-            terms = ols_client.search_term(value, rows=10)
-            for term in terms:
-                if _label_matches(value, term, cell_line):
-                    prefix = term.short_form.split(":")[0].upper() if ":" in term.short_form else ""
-                    if prefix and prefix not in [o.upper() for o in expected_onts]:
-                        report.wrong_ontology.append(WrongOntologyTerm(
-                            column=col_name,
-                            accession=term.short_form,
-                            label=value,
-                            expected_ontologies=expected_onts,
-                            actual_ontology=prefix,
-                            rows=rows,
-                        ))
-                    else:
-                        report.verified.append(VerifiedTerm(
-                            column=col_name,
-                            accession=term.short_form,
-                            label=value,
-                            ontology=term.ontology_name,
-                        ))
-                    found = True
-                    break
-
-            # If still not found after all search strategies, it may be hallucinated
-            if not found:
-                report.hallucinated.append(HallucinatedTerm(
-                    column=col_name,
-                    accession="(label-only)",
-                    label=value,
-                    rows=rows,
-                    message=f"Label '{value}' not found in {', '.join(expected_onts)}",
-                ))
+            report.hallucinated.append(HallucinatedTerm(
+                column=col_name,
+                accession="(label-only)",
+                label=value,
+                rows=rows,
+                message=f"Label '{value}' not found in {', '.join(expected_onts)}",
+            ))
 
 
 # ---------------------------------------------------------------------------
@@ -679,6 +796,13 @@ def main(argv: list[str] | None = None) -> None:
         for m in report.mismatched:
             print(f"  Row(s) {m.rows}: {m.column}")
             print(f"    Expected: '{m.expected_label}', OLS says: '{m.actual_label}'")
+
+    for title, notes in (("Cellosaurus only (no ontology term)", report.cellosaurus_only),
+                         ("Unverified", report.unverified)):
+        if notes:
+            print(f"\n{title}:")
+            for n in notes:
+                print(f"  Row(s) {n.rows}: '{n.label}' in {n.column} - {n.reason}")
 
     if not report.is_clean:
         sys.exit(1)

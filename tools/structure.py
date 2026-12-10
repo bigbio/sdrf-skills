@@ -39,6 +39,7 @@ SOURCE_COLUMN = "source name"
 REPLICATE_COLUMN = "comment[technical replicate]"
 BIO_REPLICATE_COLUMN = "characteristics[biological replicate]"
 FRACTION_COLUMN = "comment[fraction identifier]"
+LABEL_COLUMN = "comment[label]"
 DATA_FILE_COLUMN = "comment[data file]"
 TECHNOLOGY_COLUMN = "technology type"
 #: NT=/AC= key-value form. Belongs to comment[...]; sample properties are bare.
@@ -332,11 +333,16 @@ def check_one_technical_replicate_per_file(sdrf: SDRFFile) -> list[Finding]:
 
 
 def check_row_coordinate_unique(sdrf: SDRFFile) -> list[Finding]:
-    """(source name, biological replicate, technical replicate, fraction identifier) is unique.
+    """(source name, biological replicate, technical replicate, fraction identifier, label) is unique.
 
-    Two rows sharing all four describe the same measurement of the same material twice, so one of
-    the four is carrying the wrong value. Missing columns default to '1', which is what a file that
-    omits them means.
+    Two rows sharing all five describe the same measurement of the same material twice, so one of
+    the five is carrying the wrong value. Missing columns default to '1' (label: empty), which is
+    what a file that omits them means.
+
+    The label is part of the identity, as in the community review gate: the light and heavy
+    populations of one pulsed (dynamic) SILAC culture, or the channels of one multiplexed run,
+    share source, replicates and fraction legitimately (#102). Two rows of one label channel at
+    the same coordinate are still a repeated measurement, as are label-free duplicates.
     """
     if not sdrf.all_keys_for_name(SOURCE_COLUMN):
         return []
@@ -347,11 +353,13 @@ def check_row_coordinate_unique(sdrf: SDRFFile) -> list[Finding]:
             _row_value(sdrf, row, BIO_REPLICATE_COLUMN, "1") or "1",
             _row_value(sdrf, row, REPLICATE_COLUMN, "1") or "1",
             _row_value(sdrf, row, FRACTION_COLUMN, "1") or "1",
+            _row_value(sdrf, row, LABEL_COLUMN, "").strip().lower(),
         )] += 1
     collisions = {k: n for k, n in seen.items() if n > 1}
     if not collisions:
         return []
-    shown = "; ".join(f"{k[0]!r} (bio {k[1]}, tech {k[2]}, fraction {k[3]}) x{n}"
+    shown = "; ".join(f"{k[0]!r} (bio {k[1]}, tech {k[2]}, fraction {k[3]}"
+                      f"{f', label {k[4]}' if k[4] else ''}) x{n}"
                       for k, n in list(collisions.items())[:2])
     return [
         Finding(

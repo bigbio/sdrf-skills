@@ -92,6 +92,49 @@ def parse_technical(rows: list[dict[str, str]]) -> dict[str, list[str]]:
     return out
 
 
+# runs.tsv: per-data-file overrides. The structural comment columns are set from samples.tsv
+# (fraction identifier there, label and technical replicate per row) and are refused here.
+RUN_KEY = "data file"
+RUN_STRUCTURAL = {"comment[data file]", "comment[label]", "comment[fraction identifier]",
+                  "comment[technical replicate]"}
+
+
+def parse_runs(header: list[str], rows: list[dict[str, str]]) -> dict[str, dict[str, str]]:
+    """runs.tsv -> {data file: {column: value}}: values that differ between the runs of one source.
+
+    One row per data file that needs them, keyed by 'data file'; every other column is a
+    comment[...] column whose non-empty cell replaces the samples.tsv or technical.tsv value for
+    that file only (collision energy per run, a second digest only on some runs). An empty cell
+    keeps the inherited value. Sample properties (characteristics, factor values) belong to the
+    source and are refused.
+    """
+    if RUN_KEY not in header:
+        raise BuildError(f"runs.tsv: missing required column '{RUN_KEY}'")
+    bad = [h for h in header if h != RUN_KEY and (not h.startswith("comment[") or h in RUN_STRUCTURAL)]
+    if bad:
+        raise BuildError(f"runs.tsv: only per-run comment[...] columns can vary by data file, got "
+                         f"{', '.join(repr(b) for b in bad)}; sample properties go in samples.tsv, "
+                         f"fractions in its 'fraction identifier' column")
+    out: dict[str, dict[str, str]] = {}
+    for n, r in enumerate(rows, start=2):
+        f = r.get(RUN_KEY, "")
+        if not f:
+            raise BuildError(f"runs.tsv row {n}: '{RUN_KEY}' is empty")
+        if f in out:
+            raise BuildError(f"runs.tsv row {n}: data file '{f}' is listed twice")
+        out[f] = {k: v for k, v in r.items() if k != RUN_KEY and k and v}
+    return out
+
+
+def check_runs(samples: list[Sample], runs: dict[str, dict[str, str]]) -> None:
+    """Every runs.tsv data file is one samples.tsv lists, so no override is silently unused."""
+    listed = {f for s in samples if s.source for f in s.files}
+    unknown = sorted(set(runs) - listed)
+    if unknown:
+        raise BuildError(f"runs.tsv: data file(s) not in any samples.tsv row: {', '.join(unknown[:5])}"
+                         f"{' ...' if len(unknown) > 5 else ''}")
+
+
 def _split_multi(value: str) -> list[str]:
     return [v.strip() for v in value.split(MULTI_SEP) if v.strip()] or [""]
 
@@ -169,15 +212,21 @@ def _stem(name: str) -> str:
     return re.sub(r"\.(raw|d|wiff2?|mzml|mzxml|mgf|zip|gz)$", "", name, flags=re.I)
 
 
-def expand(samples: list[Sample], technical: dict[str, list[str]], contract: Contract
-           ) -> tuple[list[str], list[list[str]]]:
+def expand(samples: list[Sample], technical: dict[str, list[str]], contract: Contract,
+           runs: dict[str, dict[str, str]] | None = None) -> tuple[list[str], list[list[str]]]:
+    runs = runs or {}
     spec = {c.name: c for c in contract.columns}
     contract_names = [c.name for c in contract.columns]
     extra_char = sorted({k for s in samples for k in s.values
                          if k.startswith("characteristics[") and k not in spec})
     extra_fv = sorted({k for s in samples for k in s.values if k.startswith("factor value[")})
     used = ({k for s in samples for k, v in s.values.items() if v}
-            | {k for k, v in technical.items() if any(v)})
+            | {k for k, v in technical.items() if any(v)}
+            | {k for r in runs.values() for k in r})
+    unknown_run_cols = sorted({k for r in runs.values() for k in r} - set(spec))
+    if unknown_run_cols:
+        raise BuildError(f"runs.tsv: {', '.join(unknown_run_cols)} is not a column of the "
+                         f"declared templates")
     # header: contract order; optional columns only when something fills them; extra characteristics
     # after the contract's; factor values last; 'multiple' columns repeated per value
     header: list[str] = []
@@ -195,7 +244,8 @@ def expand(samples: list[Sample], technical: dict[str, list[str]], contract: Con
         if col.multiple or name in REPEATABLE:
             # one column per value: as many as technical.tsv or any samples.tsv row ('|'-separated) gives
             n = max([len(technical.get(name, []))]
-                    + [len(_split_multi(s.values[name])) for s in samples if s.values.get(name)])
+                    + [len(_split_multi(s.values[name])) for s in samples if s.values.get(name)]
+                    + [len(_split_multi(r[name])) for r in runs.values() if r.get(name)])
             repeat.add(name)
             header += [name] * max(n, 1)
         else:
@@ -209,6 +259,8 @@ def expand(samples: list[Sample], technical: dict[str, list[str]], contract: Con
         if not s.source:  # explicitly unused channel
             continue
         for k, f in zip(s.fraction_ids(), s.files):
+            # a runs.tsv value for this data file wins over the source's own and technical.tsv
+            values = {**s.values, **runs.get(f, {})}
             fixed = {
                 "source name": s.source,
                 # one assay per data file: the channels of a multiplexed run share it, and
@@ -219,7 +271,7 @@ def expand(samples: list[Sample], technical: dict[str, list[str]], contract: Con
                 "comment[fraction identifier]": str(k),
                 "comment[technical replicate]": str(s.technical_replicate),
             }
-            if contract.technology_type and not s.values.get("technology type") \
+            if contract.technology_type and not values.get("technology type") \
                     and not technical.get("technology type", [""])[0]:
                 fixed["technology type"] = contract.technology_type
             row: list[str] = []
@@ -231,15 +283,15 @@ def expand(samples: list[Sample], technical: dict[str, list[str]], contract: Con
                     tmpl_i += 1
                 elif h in fixed:
                     row.append(fixed[h])
-                elif h in repeat and (s.values.get(h) or h in technical):
-                    # a row's own value wins over technical.tsv; its '|' parts fill the repeated
+                elif h in repeat and (values.get(h) or h in technical):
+                    # a row's (or run's) own value wins over technical.tsv; its '|' parts fill the repeated
                     # columns in order, and a column past its last part stays empty (never invented)
                     i = multi_i.get(h, 0)
                     multi_i[h] = i + 1
-                    vals = _split_multi(s.values[h]) if s.values.get(h) else technical[h]
+                    vals = _split_multi(values[h]) if values.get(h) else technical[h]
                     row.append(_repeat_cell(vals, i, spec.get(h), h, s.source))
-                elif s.values.get(h):
-                    row.append(s.values[h])
+                elif values.get(h):
+                    row.append(values[h])
                 elif h in technical:
                     i = multi_i.get(h, 0)
                     multi_i[h] = i + 1
@@ -260,18 +312,21 @@ def write_sdrf(header: list[str], rows: list[list[str]], path: str | Path) -> No
         w.writerows(rows)
 
 
-def build(samples_path, technical_path, files_path, templates: list[str], out_path) -> int:
+def build(samples_path, technical_path, files_path, templates: list[str], out_path,
+          runs_path=None) -> int:
     contract = template_contract(templates)
     header, rows = read_table(samples_path)
     samples = parse_samples(header, rows)
     technical = parse_technical(read_table(technical_path)[1]) if technical_path else {}
+    runs = parse_runs(*read_table(runs_path)) if runs_path else {}
     files = json.loads(Path(files_path).read_text())
     if isinstance(files, dict):
         files = files.get("files", [])
     check_files(samples, list(files))
     check_channels(samples)
     check_coordinates(samples)
-    h, r = expand(samples, technical, contract)
+    check_runs(samples, runs)
+    h, r = expand(samples, technical, contract, runs)
     write_sdrf(h, r, out_path)
     print(f"wrote {out_path}: {len(r)} rows x {len(h)} columns")
     return 0

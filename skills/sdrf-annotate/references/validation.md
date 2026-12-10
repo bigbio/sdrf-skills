@@ -74,7 +74,7 @@ declared `dia-acquisition` template contradicted by a DDA acquisition value, fac
 that are not last, `not available` / `not applicable` in a column whose TERMS.tsv row forbids it
 (omit the column instead), and the row-coordinate rules: technical replicates numbered 1..n within
 a sample, a sample having as many data files as it claims replicates, and
-(`source name`, biological replicate, technical replicate, fraction identifier) unique across rows.
+(`source name`, biological replicate, technical replicate, fraction identifier, label) unique across rows.
 It also flags `characteristics[...]` values written as an `NT=<label>;AC=<accession>` pair: a sample
 property is the bare label (`colon`), or the identifier alone where the column is an accession
 (`CVCL_0030`). The NT/AC form belongs to `comment[...]`. Structured sample properties keep their own
@@ -82,7 +82,7 @@ keys (`SN=` pooled sample, `CT=`/`QY=` spiked compound) and are not affected.
 Fix every line it reports before working through the list below.
 
 - [ ] All rows have the same number of columns (no ragged rows)
-- [ ] Uniqueness: (`source name` + `assay name` + `comment[label]`) is unique (ERROR); (`source name` + `assay name`) unique (WARN); coordinate (`source name`, `characteristics[biological replicate]`, `comment[technical replicate]`, `comment[fraction identifier]`) unique across rows — no duplicate coordinates
+- [ ] Uniqueness: (`source name` + `assay name` + `comment[label]`) is unique (ERROR); (`source name` + `assay name`) unique (WARN); coordinate (`source name`, `characteristics[biological replicate]`, `comment[technical replicate]`, `comment[fraction identifier]`, `comment[label]`) unique across rows — no duplicate coordinates
 - [ ] Value encoding by column type: `characteristics[...]` ontology values are the BARE label (flag a pure `NT=;AC=` pair); `comment[...]` CV values are `NT=<label>;AC=<accession>`; structured characteristics (`spiked compound` CT=/QY=, `pooled sample` SN=) keep key-value
 - [ ] `comment[proteomics data acquisition method]` resolves to a descendant of `PRIDE:0000659`; reject `MS:1000206`/`MS:1003221`/`NCIT:C161786` and any `comment[dia method]` column
 - [ ] NT/AC agreement: for each `NT=…;AC=…`, the accession's OLS label matches NT= (catches label/accession swaps beyond UNIMOD)
