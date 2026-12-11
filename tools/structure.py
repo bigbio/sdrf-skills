@@ -44,6 +44,11 @@ DATA_FILE_COLUMN = "comment[data file]"
 TECHNOLOGY_COLUMN = "technology type"
 #: NT=/AC= key-value form. Belongs to comment[...]; sample properties are bare.
 NT_AC_RE = re.compile(r"\b(NT|AC)=", re.I)
+#: Trailing technical-replicate / re-injection token mistakenly baked into `source name`.
+TECH_REP_SOURCE_RE = re.compile(
+    r"^(?P<stem>.+?)[_-](?:tech(?:[_-]?rep)?|inj(?:ection)?|tr)[_-]?(?P<idx>\d+)$",
+    re.I,
+)
 
 
 @dataclass(frozen=True)
@@ -402,6 +407,133 @@ def check_characteristics_are_bare(sdrf: SDRFFile) -> list[Finding]:
     return findings
 
 
+def check_one_biological_replicate_per_source(sdrf: SDRFFile) -> list[Finding]:
+    """One source name identifies one biological sample, so its biological replicate is constant.
+
+    Independent biological replicates are distinct biological samples and need distinct source
+    names; technical replicates and fractions of one biological sample share its source name and
+    differ in `comment[technical replicate]` or `comment[fraction identifier]`. Rows with an empty
+    source name (unused multiplex channels) are ignored.
+    """
+    if not sdrf.all_keys_for_name(SOURCE_COLUMN) or not sdrf.all_keys_for_name(BIO_REPLICATE_COLUMN):
+        return []
+    by_source: dict[str, set[str]] = defaultdict(set)
+    for row in sdrf.rows:
+        source = _row_value(sdrf, row, SOURCE_COLUMN)
+        bio_rep = _row_value(sdrf, row, BIO_REPLICATE_COLUMN)
+        if source and bio_rep:
+            by_source[source].add(bio_rep)
+    offenders = sorted((s, sorted(v)) for s, v in by_source.items() if len(v) > 1)
+    if not offenders:
+        return []
+    shown = "; ".join(f"{s!r} has biological replicates {v}" for s, v in offenders[:3])
+    return [
+        Finding(
+            "source-spans-biological-replicates",
+            f"{len(offenders)} source name(s) carry more than one biological replicate value "
+            f"({shown}{'; ...' if len(offenders) > 3 else ''}); give independent biological "
+            "replicates distinct source names, or keep one biological replicate if the runs are "
+            "technical repeats of the same sample",
+            SOURCE_COLUMN,
+        )
+    ]
+
+
+def check_technical_replicates_share_source(sdrf: SDRFFile) -> list[Finding]:
+    """Technical re-injections of one biological sample share a single source name.
+
+    Minting a fresh source name per LC-MS technical replicate (`Sample1_techrep1`,
+    `Sample1_techrep2`, `Sample1_inj1`, `Sample1_inj2`) while leaving `comment[technical replicate]`
+    at 1 hides repeated measurements from downstream quantitative models (SDRF-Proteomics §Sample
+    technical and biological replicates). Consolidate them under one `source name` and distinguish
+    runs via `assay name`, `comment[technical replicate]` 1..n, and `comment[data file]`.
+    """
+    if not sdrf.all_keys_for_name(SOURCE_COLUMN):
+        return []
+    has_tech_col = bool(sdrf.all_keys_for_name(REPLICATE_COLUMN))
+    grouped: dict[tuple[str, str], set[str]] = defaultdict(set)
+    stem_display: dict[str, str] = {}
+    for row in sdrf.rows:
+        source = _row_value(sdrf, row, SOURCE_COLUMN)
+        if not source:
+            continue
+        match = TECH_REP_SOURCE_RE.match(source)
+        if not match:
+            continue
+        tech_rep = _row_value(sdrf, row, REPLICATE_COLUMN, "1") or "1" if has_tech_col else "1"
+        if tech_rep != "1":
+            continue
+        stem = match.group("stem")
+        stem_key = stem.lower()
+        stem_display.setdefault(stem_key, stem)
+        bio_rep = (_row_value(sdrf, row, BIO_REPLICATE_COLUMN, "1") or "1").lower()
+        grouped[(stem_key, bio_rep)].add(source)
+    offenders = [
+        (stem_display[stem_key], sorted(sources))
+        for (stem_key, _bio), sources in sorted(grouped.items())
+        if len(sources) > 1
+    ]
+    if not offenders:
+        return []
+    shown = "; ".join(f"{stem!r} split into {srcs[:3]}" for stem, srcs in offenders[:2])
+    return [
+        Finding(
+            "technical-replicates-split-across-sources",
+            f"{len(offenders)} biological sample(s) split technical replicates across separate "
+            f"source names ({shown}{'; ...' if len(offenders) > 2 else ''}); share one source name "
+            f"and number {REPLICATE_COLUMN} 1..n instead",
+            SOURCE_COLUMN,
+        )
+    ]
+
+
+def check_factor_values_informative(sdrf: SDRFFile) -> list[Finding]:
+    """A declared factor value[...] column must distinguish compared conditions, not carry a constant or placeholder.
+
+    A factor column filled exclusively with reserved words (`not available` / `not applicable`), or
+    carrying the exact same value across every sample of a multi-sample study, defines no contrast:
+    either omit the factor column on a single-condition dataset or encode the actual compared groups.
+    """
+    distinct_sources = {
+        _row_value(sdrf, row, SOURCE_COLUMN)
+        for row in sdrf.rows
+        if _row_value(sdrf, row, SOURCE_COLUMN)
+    }
+    findings: list[Finding] = []
+    reserved = {w.lower() for w in RESERVED_WORDS}
+    for index, column in enumerate(sdrf.columns):
+        if not column.raw_name.strip().lower().startswith("factor value["):
+            continue
+        key = sdrf.key_for_column(index)
+        values = [
+            row.get(key, "").strip()
+            for row in sdrf.rows
+            if (not distinct_sources or _row_value(sdrf, row, SOURCE_COLUMN)) and row.get(key, "").strip()
+        ]
+        if not values:
+            continue
+        distinct = sorted(set(values))
+        if all(v.lower() in reserved for v in distinct):
+            findings.append(
+                Finding(
+                    "reserved-only-factor-value",
+                    f"carries only reserved word(s) ({', '.join(repr(v) for v in distinct)}); "
+                    "a factor value column must encode the compared experimental groups or be omitted",
+                    column.raw_name,
+                )
+            )
+        elif len(distinct_sources) >= 2 and len(distinct) == 1:
+            findings.append(
+                Finding(
+                    "constant-factor-value",
+                    f"every sample carries the same value ({distinct[0]!r}); a factor value column "
+                    "must vary across compared groups (omit it on a single-condition study)",
+                    column.raw_name,
+                )
+            )
+    return findings
+
+
 CHECKS = (
     check_single_acquisition_method,
     check_template_declaration_constant,
@@ -409,11 +541,14 @@ CHECKS = (
     check_template_matches_acquisition,
     check_factor_values_last,
     check_reserved_words_allowed,
+    check_one_biological_replicate_per_source,
+    check_technical_replicates_share_source,
     check_technical_replicate_indices,
     check_technical_replicates_have_distinct_files,
     check_one_technical_replicate_per_file,
     check_row_coordinate_unique,
     check_characteristics_are_bare,
+    check_factor_values_informative,
 )
 
 
