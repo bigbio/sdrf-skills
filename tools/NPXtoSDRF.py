@@ -44,7 +44,7 @@ TEMPLATES_DIR = REPO_ROOT / "spec" / "sdrf-proteomics" / "sdrf-templates"
 
 TECHNOLOGY_TYPE = "protein expression profiling by antibody array"
 QUANTIFICATION_UNIT = "NPX"
-SDRF_VERSION = "v1.1.0"
+SDRF_VERSION = "v2.0.0"
 ANNOTATION_TOOL = "NT=NPXtoSDRF;VV=v0.2.0"
 DEFAULT_BATCH_SIZE = 131_072
 

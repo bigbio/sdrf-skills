@@ -24,6 +24,7 @@ MULTI_SEP = "|"
 # Single-cardinality in the template YAML, but repeated once per agent by convention when a
 # digest combines enzymes (Lys-C + trypsin): parse_sdrf accepts it and the curated corpus uses it.
 REPEATABLE = {"comment[cleavage agent details]"}
+TECH_REP = "comment[technical replicate]"
 STRUCTURAL = {"source name", "files", "label", "assay name", "technical replicate", "fraction identifier"}
 BIO_REP = "characteristics[biological replicate]"
 
@@ -43,6 +44,9 @@ class Sample:
     # explicit comment[fraction identifier] per file (optional 'fraction identifier' column,
     # comma-separated, parallel to 'files'); default is the position in 'files'
     fractions: list[int] | None = None
+    # True when samples.tsv gave a technical replicate; SDRF 2.0.0 forbids a placeholder 1, so the
+    # column is written only when every sample row gave one
+    technical_given: bool = False
 
     def fraction_ids(self) -> list[int]:
         return self.fractions or list(range(1, len(self.files) + 1))
@@ -67,7 +71,8 @@ def parse_samples(header: list[str], rows: list[dict[str, str]]) -> list[Sample]
             raise BuildError(f"samples.tsv row {n} ('{r['source name']}'): 'files' is empty")
         if not r["label"]:
             raise BuildError(f"samples.tsv row {n} ('{r['source name']}'): 'label' is empty")
-        tr = r.get("technical replicate") or "1"
+        given = bool(r.get("technical replicate"))
+        tr = r.get("technical replicate") or "1"  # '1' only keys the uniqueness check below; it is not written unless given
         if not tr.isdigit():
             raise BuildError(f"samples.tsv row {n}: 'technical replicate' must be an integer, got '{tr}'")
         values = {k: v for k, v in r.items() if k not in STRUCTURAL and k}
@@ -78,7 +83,7 @@ def parse_samples(header: list[str], rows: list[dict[str, str]]) -> list[Sample]
                 raise BuildError(f"samples.tsv row {n} ('{r['source name']}'): 'fraction identifier' must list one "
                                  f"positive integer per file in 'files' ({len(files)}), got '{r['fraction identifier']}'")
             fractions = [int(x) for x in raw]
-        out.append(Sample(r["source name"], files, r["label"], r.get("assay name") or None, int(tr), values, fractions))
+        out.append(Sample(r["source name"], files, r["label"], r.get("assay name") or None, int(tr), values, fractions, given))
     return out
 
 
@@ -235,13 +240,18 @@ def expand(samples: list[Sample], technical: dict[str, list[str]], contract: Con
     # Structural columns populated directly by expand() (fixed) are always in use when the
     # active contract includes them, even if a newer sdrf-pipelines template marks them
     # recommended/optional rather than required (e.g. comment[technical replicate]).
-    always_filled = {"source name", "assay name", *RUN_STRUCTURAL} | (
+    # The technical replicate is the exception: SDRF 2.0.0 forbids a placeholder 1, so it is in use only when given.
+    always_filled = {"source name", "assay name", *(RUN_STRUCTURAL - {TECH_REP})} | (
         {"technology type"} if contract.technology_type else set()
     )
     used = (always_filled
             | {k for s in samples for k, v in s.values.items() if v}
             | {k for k, v in technical.items() if any(v)}
-            | {k for r in runs.values() for k in r})
+            | {k for r in runs.values() for k in r}
+            | ({TECH_REP} if any(s.technical_given for s in samples) else set()))
+    if any(s.technical_given for s in samples) and not all(s.technical_given for s in samples if s.source):
+        raise BuildError("samples.tsv: some rows give a 'technical replicate' and others do not; SDRF 2.0.0 needs a value on "
+                         "every row once the column is present, and a placeholder 1 is not allowed. Fill it on every row or on none.")
     unknown_run_cols = sorted({k for r in runs.values() for k in r} - set(spec))
     if unknown_run_cols:
         raise BuildError(f"runs.tsv: {', '.join(unknown_run_cols)} is not a column of the "
@@ -289,7 +299,7 @@ def expand(samples: list[Sample], technical: dict[str, list[str]], contract: Con
                 "comment[data file]": f,
                 "comment[label]": s.label,
                 "comment[fraction identifier]": str(k),
-                "comment[technical replicate]": str(s.technical_replicate),
+                TECH_REP: str(s.technical_replicate) if s.technical_given else "",
             }
             if contract.technology_type and not values.get("technology type") \
                     and not technical.get("technology type", [""])[0]:
