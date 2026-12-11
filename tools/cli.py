@@ -648,7 +648,7 @@ def main() -> None:
     )
     p.add_argument("accession", help="PXD accession")
     p.add_argument("--out", default="evidence", help="Output directory (default: evidence)")
-    p.add_argument("--model", help="Gateway model id that answers (key in LITELLM_API_KEY), e.g. embl-ebi/deepseek-v4.1-flash")
+    p.add_argument("--model", help="Model id on an OpenAI-compatible gateway (URL in SDRF_LLM_BASE_URL, https; key in LITELLM_API_KEY)")
     p.add_argument("--answer", help="JSON answer an agent wrote from channel_bundle.txt; verified instead of calling a model")
 
     # cellline

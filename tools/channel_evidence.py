@@ -32,11 +32,12 @@ EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 SUPPLEMENT_SUFFIXES = (".txt", ".tsv", ".csv", ".xml")
 DESIGN_NAME = re.compile(r"(mqpar|experimentaldesign|summary|design|layout|sample|annotation|metadata|\.sdrf)", re.I)
 MAX_FILE = 400_000  # bytes read from one supplementary or deposit file
+CHUNK = 65_536  # bytes per streamed read
 MAX_TEXT = 120_000  # characters kept per source before excerpting
 CHANNEL = re.compile(
     r"(TMT|iTRAQ|SILAC|channel|reporter|label(?:l?ed|ing)?|plex|\b1[23]\d[NC]?\b|\bpool|bridge|reference|"
     r"replicate|fraction|control|treated|mixture|experiment)", re.I)
-STRONG = re.compile(r"(TMT|iTRAQ|SILAC|reporter|channel|plex|\\b1[23]\\d[NC]?\\b)", re.I)
+STRONG = re.compile(r"(TMT|iTRAQ|SILAC|reporter|channel|plex|\b1[23]\d[NC]?\b)", re.I)
 WINDOW = 3  # lines of context on each side of a match
 # characters one source may add to the bundle: tables the paper's authors wrote come first and get the most room,
 # a long machine-written parameter file the least
@@ -51,17 +52,34 @@ ANSWER_SHAPE = {
 }
 
 
-def _fetch_supplements(pmcid: str, get: Callable[[str], requests.Response]) -> dict[str, str]:
-    """Text-like files of the paper's Europe PMC supplementary zip, named ``supp/<file>``."""
+def _bounded(r: requests.Response) -> bytes:
+    """At most ``MAX_FILE`` bytes of a streamed response; the rest is never downloaded."""
+    data = bytearray()
+    try:
+        for chunk in r.iter_content(CHUNK):
+            data += chunk
+            if len(data) >= MAX_FILE:
+                break
+    finally:
+        r.close()
+    return bytes(data[:MAX_FILE])
+
+
+def _get(url: str) -> requests.Response:
+    return requests.get(url, timeout=60, stream=True)
+
+
+def _fetch_supplements(pmcid: str, get: Callable[[str], requests.Response], prefix: str = "supp/") -> dict[str, str]:
+    """Text-like files of the paper's Europe PMC supplementary zip, named ``<prefix><file>``."""
     r = get(f"{EPMC}/{pmcid}/supplementaryFiles")
-    if r.status_code != 200 or not r.content:
+    if r.status_code != 200 or not r.content:  # a zip has to be read whole
         return {}
     out: dict[str, str] = {}
     with zipfile.ZipFile(io.BytesIO(r.content)) as z:
         for info in z.infolist():
             name = info.filename.rsplit("/", 1)[-1]
             if name.lower().endswith(SUPPLEMENT_SUFFIXES) and info.file_size <= MAX_FILE * 5:
-                out[f"supp/{name}"] = z.read(info)[:MAX_FILE].decode("utf-8", "replace")
+                out[f"{prefix}{name}"] = z.read(info)[:MAX_FILE].decode("utf-8", "replace")
     return out
 
 
@@ -72,27 +90,28 @@ def _fetch_design_files(files: dict, get: Callable[[str], requests.Response]) ->
         if url and name.lower().endswith(SUPPLEMENT_SUFFIXES) and DESIGN_NAME.search(name) and not name.endswith(".sdrf.tsv"):
             r = get(url)
             if r.status_code == 200:
-                out[f"deposit/{name}"] = r.content[:MAX_FILE].decode("utf-8", "replace")
+                out[f"deposit/{name}"] = _bounded(r).decode("utf-8", "replace")
+            else:
+                r.close()
     return out
 
 
 def gather(accession: str, pmcid: str | None = None, get: Callable[[str], requests.Response] | None = None,
            fetch: Callable[[str], dict[str, str]] | None = None) -> dict[str, str]:
     """{source id: text}. ``get`` and ``fetch`` are injectable for tests; the network is used otherwise."""
-    get = get or (lambda url: requests.get(url, timeout=60))
+    get = get or _get
     evidence = (fetch or fetch_record.fetch)(accession)
     sources = {"record": evidence.get("pride.json", ""), "paper": evidence.get("manuscript.txt", "")}
-    pmcid = pmcid or _pmcid(sources["paper"])
-    if pmcid:
-        sources.update(_fetch_supplements(pmcid, get))
+    pmcids = [pmcid] if pmcid else _pmcids(sources["paper"])
+    for p in pmcids:  # every linked paper; with several, file names are kept apart by paper
+        sources.update(_fetch_supplements(p, get, "supp/" if len(pmcids) == 1 else f"supp/{p}/"))
     if evidence.get("files.json"):
         sources.update(_fetch_design_files(json.loads(evidence["files.json"]), get))
     return {k: v[:MAX_TEXT * 4] for k, v in sources.items() if v}
 
 
-def _pmcid(paper: str) -> str | None:
-    m = re.search(r"\bPMC\d{5,9}\b", paper)
-    return m.group(0) if m else None
+def _pmcids(paper: str) -> list[str]:
+    return list(dict.fromkeys(re.findall(r"\bPMC\d{5,9}\b", paper)))
 
 
 def _best_windows(lines: list[str], cap: int) -> set[int]:
@@ -159,22 +178,50 @@ def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+def _alnum(text: str) -> str:
+    return re.sub(r"[^0-9a-z]", "", str(text or "").lower())
+
+
+def _channel_core(channel: str) -> str:
+    """``TMT127N`` -> ``127n``, ``TMTpro 134C`` -> ``134c``, ``SILAC heavy`` -> ``heavy``."""
+    c = _alnum(channel)
+    m = re.search(r"1[123]\d[nc]?", c)
+    if m:
+        return m.group(0)
+    return next((w for w in ("light", "medium", "heavy") if w in c), c)
+
+
+def _supports(entry: dict, quote: str) -> bool:
+    """The quote names the channel and the sample (or its condition), so it can back this entry."""
+    q = _alnum(quote)
+    core = _channel_core(entry.get("channel", ""))
+    names = [_alnum(entry.get(k)) for k in ("sample", "condition")]
+    return bool(core) and core in q and any(n and n in q for n in names)
+
+
 def verify(answer: dict, sources: dict[str, str]) -> dict:
-    """Keep the map entries whose quote occurs in the source they name; report the rest."""
+    """Keep the map entries whose quote occurs in the source they name and names both the channel and the sample
+    (or condition) the entry assigns to it; report the rest. A kept entry is a checked candidate, not proof: the
+    annotator still reads the quote."""
     kept, dropped = [], []
     normed = {sid: _norm(t) for sid, t in sources.items()}
     for entry in answer.get("map") or []:
         quote, sid = _norm(str(entry.get("quote", ""))), entry.get("source")
-        if len(quote) >= 6 and sid in normed and quote in normed[sid]:
+        if len(quote) >= 6 and sid in normed and quote in normed[sid] and _supports(entry, quote):
             kept.append(entry)
         else:
             dropped.append(entry)
     return {**answer, "map": kept, "dropped": dropped}
 
 
-def ask(text: str, model: str, key: str, base: str = "http://poc-ai-gateway.ebi.ac.uk/v1",
+def ask(text: str, model: str, key: str, base: str,
         post: Callable[..., requests.Response] | None = None) -> dict:
-    """One chat call to an OpenAI-compatible gateway; returns the parsed JSON object of the reply."""
+    """One chat call to an OpenAI-compatible gateway; returns the parsed JSON object of the reply.
+
+    The key travels in a header, so the gateway must be https (a local gateway on localhost is allowed)."""
+    host = re.sub(r"^[a-z]+://", "", base).split("/")[0].split(":")[0]
+    if not base.startswith("https://") and host not in ("localhost", "127.0.0.1"):
+        raise ValueError(f"refusing to send the API key to {base}: use an https gateway URL")
     post = post or requests.post
     r = post(f"{base}/chat/completions", headers={"Authorization": f"Bearer {key}"}, timeout=300,
              json={"model": model, "max_tokens": 20000, "messages": [{"role": "user", "content": text}]})
@@ -191,16 +238,18 @@ def run(accession: str, out_dir: str | Path, model: str | None = None, answer: s
         sources: dict[str, str] | None = None, ask_fn: Callable[..., dict] | None = None) -> int:
     """Write ``<out>/channel_sources/`` (the evidence texts), ``channel_bundle.txt`` and, when there is an answer,
     ``channel_map.json``. The answer is either ``answer`` (a JSON file an agent wrote from the bundle) or the reply of
-    ``model`` on the gateway (key in LITELLM_API_KEY). Exit 0 with at least one verified entry, 1 with none, 2 when a
-    lookup fails.
+    ``model`` on the gateway (URL in SDRF_LLM_BASE_URL, key in LITELLM_API_KEY). Exit 0 with at least one verified
+    entry, 1 with none, 2 when a lookup or the model call fails.
     """
     out = Path(out_dir)
+    stale = out / "channel_map.json"
     try:
         sources = sources if sources is not None else gather(accession)
     except Exception as e:  # a failed lookup must not look like "no map"
         print(f"channel-evidence: lookup failed: {e}")
         return 2
     out.mkdir(parents=True, exist_ok=True)
+    stale.unlink(missing_ok=True)  # a map left by an earlier run must not sit beside this run's evidence
     for sid, text in sources.items():
         path = out / "channel_sources" / (sid.replace("/", "__") + ".txt")
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -211,11 +260,15 @@ def run(accession: str, out_dir: str | Path, model: str | None = None, answer: s
     if answer:
         reply = json.loads(Path(answer).read_text(encoding="utf-8"))
     elif model:
-        key = os.environ.get("LITELLM_API_KEY", "")
-        if not key:
-            print("channel-evidence: --model needs LITELLM_API_KEY")
+        key, base = os.environ.get("LITELLM_API_KEY", ""), os.environ.get("SDRF_LLM_BASE_URL", "")
+        if not key or not base:
+            print("channel-evidence: --model needs LITELLM_API_KEY and SDRF_LLM_BASE_URL (an OpenAI-compatible https URL)")
             return 2
-        reply = (ask_fn or ask)(prompt(accession, bundle), model, key)
+        try:
+            reply = (ask_fn or ask)(prompt(accession, bundle), model, key, base)
+        except (requests.RequestException, ValueError, KeyError, IndexError) as e:
+            print(f"channel-evidence: model call failed: {e}; the bundle is kept, answer it with --answer")
+            return 2
     else:
         return 0  # bundle only: the caller reads it and answers with --answer
     checked = verify(reply, sources)
