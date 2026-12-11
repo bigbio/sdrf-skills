@@ -65,6 +65,7 @@ during review, discard the review and start again.
 Run official `parse_sdrf validate-sdrf` for every active template. Also run:
 
 ```bash
+sdrf-tools structure <artifact>
 sdrf-tools check <artifact>
 sdrf-tools score <artifact>
 ```
@@ -73,6 +74,7 @@ If the repository tools are not importable from the target project, invoke them
 from the loaded plugin:
 
 ```bash
+sdrf-tools structure <artifact>
 sdrf-tools check <artifact>
 sdrf-tools score <artifact>
 ```
@@ -92,9 +94,18 @@ could not run.
 4. **File mapping** — compare every `comment[data file]` with repository files;
    look for missing, duplicate, unmatched, or non-raw files.
 5. **Design consistency** — recompute sample counts, factors, biological and
-   technical replication, fractions, labels, and potential confounders.
+   technical replication, fractions, labels, and potential confounders. Verify
+   bidirectional sample identity (`one source name = one biological sample`:
+   LC-MS technical replicates and fractions of one biological sample share a
+   `source name`, while independent biological replicates carry distinct
+   `source name`s) and verify that every multi-group comparison in the study is
+   explicitly encoded in `characteristics[...]` + matching `factor value[...]`
+   columns rather than hidden inside `source name` strings.
 6. **Omission safety** — search for unsupported additions disguised as
-   specificity and for material evidence the producer omitted.
+   specificity and for material evidence the producer omitted (including
+   documented experimental/specimen identity — such as cell type, conditioned
+   medium / secretome, or sample material — discarded merely because run-level
+   demographics were `not available`).
 
 For each finding, give a precise row/column or file-level location, evidence,
 and a correction criterion. Classify it as:

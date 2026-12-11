@@ -236,11 +236,10 @@ the evidence:
 | `characteristics[...]` | as evidenced | bare values; `not available` only where the contract allows it |
 | `factor value[...]` | as designed | the variable(s) the study compares |
 
-**Replicates are separate rows, not a longer `files` list.** A source measured in three
-runs is three rows that differ in `characteristics[biological replicate]` or
-`technical replicate`; a comma list means fractions of a single injection. `build` refuses
-two rows that share (source, biological replicate, technical replicate, fraction, label) — that is
-the row coordinate the community review gate checks — rather than renumber them for you.
+**Replicates are separate rows, not a longer `files` list — and one `source name` is one biological sample.**
+- Multiple LC-MS technical replicates (re-injections) and fractions of the **same** biological sample **must share a single `source name`**, differentiated by `assay name`, `technical replicate` (`1..n`), `fraction identifier`, and `files` (`comment[data file]`). Minting a distinct `source name` per technical injection (`S1_tech1`, `S1_tech2`) breaks downstream quantitative design parsers.
+- Conversely, independent biological replicates are distinct biological samples and **must have distinct `source name`s** (never collapse multiple `characteristics[biological replicate]` values under one `source name`).
+- A comma list in `files` means fractions of a single injection. `build` refuses two rows that share `(source, biological replicate, technical replicate, fraction, label)` — the row coordinate the community review gate checks — rather than renumber them for you.
 
 Multiplexed runs: one row per (source, channel), each listing the run file(s) in `files`. A
 channel the run does not use gets a row with an **empty** `source name`; `build` emits
@@ -343,11 +342,13 @@ repositories cited in Data Availability → cross-validation) before declaring t
 
 ## Step 7: Set Factor Values
 
-1. Identify what is being compared (disease vs control? treatment vs untreated?)
+1. Identify what is being compared (disease vs control? treatment vs untreated? sample class A vs sample class B?)
 2. Add a `factor value[<variable>]` column to `samples.tsv` (e.g., `factor value[disease]`);
    `build` places it last
-3. Copy values from the corresponding characteristics column
+3. Copy values from the corresponding `characteristics[<variable>]` column
 4. If multiple factors → one `factor value[...]` column per factor
+
+**Never leave a multi-group comparison hidden inside `source name` strings.** Whenever a study compares two or more sample classes, conditions, treatments, or biological materials (for example, intestinal fluid vs. carbonate-associated organic matrix), encode the grouping explicitly in a `characteristics[<variable>]` column paired with a matching `factor value[<variable>]` column. If one or more compared materials have no accurate UBERON/BTO anatomical ontology term, set `characteristics[organism part]` to `not available` on those rows rather than forcing an inaccurate anatomical term, and add an explicit free-text column such as `characteristics[sample material]` (or `characteristics[sample group]`) mirrored in `factor value[sample material]` (`build` places custom `characteristics[...]` after contract characteristics and `factor value[...]` columns last).
 
 **Do not invent a factor value column for sample composition.** A quantity that describes
 what was added to the sample during preparation — a spiked protein/peptide/mixture and how

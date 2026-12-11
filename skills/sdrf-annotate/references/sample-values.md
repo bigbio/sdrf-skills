@@ -15,7 +15,8 @@ Before filling demographic fields, decide whether the paper supports:
 Use this rule:
 - `developmental stage` may come from cohort-level manuscript evidence if the full analyzed cohort is unambiguously adult, pediatric, fetal, juvenile, and so on
 - `age`, `sex`, and `ethnicity` require source-sample or individual-level mapping
-- if only cohort summaries exist, leave per-sample demographic fields as missing / omitted rather than guessing
+- if only cohort summaries exist, leave per-sample demographic fields as `not available` (where permitted) or omitted rather than guessing
+- **preserve documented study and specimen context when run-level demographics are unknown**: keeping unmapped individual demographics honestly `not available` must **not** erase biological or experimental identity proved by the manuscript or deposit (for example, cell type `CL:...` such as adipose-derived stem cells, conditioned medium / secretome context, `characteristics[culture medium]`, or an explicit descriptive `characteristics[study description]` / `characteristics[sample material]` column)
 
 For EACH unique value that goes into a characteristics column:
 

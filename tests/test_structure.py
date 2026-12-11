@@ -3,13 +3,16 @@
 from tools.structure import (
     check_characteristics_are_bare,
     acquisition_family,
+    check_factor_values_informative,
     check_factor_values_last,
+    check_one_biological_replicate_per_source,
     check_one_technical_replicate_per_file,
     check_one_template_per_cell,
     check_reserved_words_allowed,
     check_row_coordinate_unique,
     check_technical_replicate_indices,
     check_technical_replicates_have_distinct_files,
+    check_technical_replicates_share_source,
     check_single_acquisition_method,
     check_structure,
     check_template_declaration_constant,
@@ -375,3 +378,83 @@ class TestOneTechnicalReplicatePerFile:
         rows = [[f"s{i}", "protein expression profiling by aptamer array", str(i), "all.adat"]
                 for i in (1, 2)]
         assert check_one_technical_replicate_per_file(parse_sdrf(build(columns, rows))) == []
+
+
+class TestSampleAndReplicateIdentity:
+    def test_one_bio_replicate_per_source_across_technical_replicates_is_fine(self):
+        content = build(
+            [SRC, BIO, TECH, DATA_FILE],
+            [["patient_1", "1", "1", "p1_tr1.raw"], ["patient_1", "1", "2", "p1_tr2.raw"],
+             ["patient_2", "2", "1", "p2_tr1.raw"]],
+        )
+        assert check_one_biological_replicate_per_source(parse_sdrf(content)) == []
+        assert check_technical_replicates_share_source(parse_sdrf(content)) == []
+
+    def test_source_spanning_multiple_biological_replicates_is_reported(self):
+        content = build(
+            [SRC, BIO, TECH, DATA_FILE],
+            [["shared_source", "1", "1", "r1.raw"], ["shared_source", "2", "1", "r2.raw"]],
+        )
+        findings = check_one_biological_replicate_per_source(parse_sdrf(content))
+        assert [f.rule for f in findings] == ["source-spans-biological-replicates"]
+
+    def test_unused_multiplex_channels_with_empty_source_are_ignored(self):
+        content = build(
+            [SRC, BIO, LABEL, DATA_FILE],
+            [["", "1", "TMT126", "plex.raw"], ["", "2", "TMT127N", "plex.raw"],
+             ["s1", "1", "TMT127C", "plex.raw"]],
+        )
+        assert check_one_biological_replicate_per_source(parse_sdrf(content)) == []
+
+    def test_technical_replicates_split_into_separate_sources_are_reported(self):
+        """PXD010550 (#6983): LC-MS technical injections given separate source names."""
+        content = build(
+            [SRC, BIO, TECH, DATA_FILE],
+            [["SampleA_techrep1", "1", "1", "a1.raw"],
+             ["SampleA_techrep2", "1", "1", "a2.raw"],
+             ["SampleB_inj1", "2", "1", "b1.raw"],
+             ["SampleB_inj2", "2", "1", "b2.raw"]],
+        )
+        findings = check_technical_replicates_share_source(parse_sdrf(content))
+        assert [f.rule for f in findings] == ["technical-replicates-split-across-sources"]
+        assert "SampleA" in findings[0].message
+
+    def test_distinct_biological_replicates_do_not_trigger_tech_split(self):
+        content = build(
+            [SRC, BIO, TECH, DATA_FILE],
+            [["Sample_1", "1", "1", "s1.raw"], ["Sample_2", "2", "1", "s2.raw"]],
+        )
+        assert check_technical_replicates_share_source(parse_sdrf(content)) == []
+
+
+class TestFactorValuesInformative:
+    def test_varying_factor_across_groups_is_fine(self):
+        content = build(
+            [SRC, "characteristics[sample material]", "factor value[sample material]"],
+            [["IF_1", "intestinal fluid", "intestinal fluid"],
+             ["OM_1", "carbonate-associated organic matrix", "carbonate-associated organic matrix"]],
+        )
+        assert check_factor_values_informative(parse_sdrf(content)) == []
+
+    def test_reserved_only_factor_is_reported(self):
+        content = build(
+            [SRC, "factor value[disease]"],
+            [["s1", "not available"], ["s2", "not available"]],
+        )
+        findings = check_factor_values_informative(parse_sdrf(content))
+        assert [f.rule for f in findings] == ["reserved-only-factor-value"]
+
+    def test_constant_factor_across_multiple_sources_is_reported(self):
+        content = build(
+            [SRC, "characteristics[developmental stage]", "factor value[developmental stage]"],
+            [["donor_1", "adult", "adult"], ["donor_2", "adult", "adult"]],
+        )
+        findings = check_factor_values_informative(parse_sdrf(content))
+        assert [f.rule for f in findings] == ["constant-factor-value"]
+
+    def test_single_source_across_fractions_does_not_fire_constant_factor(self):
+        content = build(
+            [SRC, FRAC, "factor value[disease]"],
+            [["s1", "1", "cancer"], ["s1", "2", "cancer"]],
+        )
+        assert check_factor_values_informative(parse_sdrf(content)) == []
