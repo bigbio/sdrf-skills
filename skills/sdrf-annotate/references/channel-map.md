@@ -4,6 +4,33 @@ Read when the study is multiplexed (TMT, TMTpro, iTRAQ, plexDIA, dimethyl) and t
 channel-to-sample map is not in the paper. Work the ladder in order; `build` refuses an
 incomplete map and never fills a channel in.
 
+### 6.0 Start here: let the tool find and check the map
+
+Run `sdrf-tools channel-evidence <PXD> --out evidence --model embl-ebi/deepseek-v4.1-flash` (key in `LITELLM_API_KEY`).
+Without `--model` it only gathers; read `evidence/channel_bundle.txt`, write your answer as the JSON that file asks for,
+and check it with `sdrf-tools channel-evidence <PXD> --out evidence --answer answer.json`.
+
+What it does for you: it fetches the paper, the paper's supplementary text files and the deposit's small design files
+(MaxQuant parameter files, sample sheets), cuts them to the passages that name channels, labels each passage with its
+source id, and keeps only the answer entries whose `quote` is copied word for word from the source the entry names.
+Read `evidence/channel_map.json`:
+
+- `map` holds the verified entries. Use them. Each carries the quote, so the PR can cite it.
+- `dropped` holds entries whose quote is not in their source. Never repair them; they are the model's guesses.
+- `unknown` is what the sources do not say. A channel that is only in `unknown` has no map yet: go to 6.1, rung 2
+  onward, and do not write it.
+- `sets` more than 1 means several labelled sets. The same channel is then a different sample in each set; do not reuse
+  one ten-channel layout for every file.
+
+Rules that keep a small model honest, because the failures below are the ones that were actually produced:
+1. The order of the file names is not a map. `Sample_1 ... Sample_10` in file order is a guess.
+2. A condition that fits the study (control, treated) is not a map either; the channel for it must be stated.
+3. If the verified map covers fewer channels than the reagent has (a 10-plex with 5 entries), the dataset is not
+   annotated for the missing channels. Write the rows only for stated channels if the others are declared unused,
+   otherwise BLOCK and say which channels are missing.
+4. A fraction count that disagrees with the number of raw files (11 files for "10 fractions") is a question for the
+   submitter, not a fraction number to assign.
+
 ### 6.1 Multiplexed: exhaust every source of the channel→sample map before BLOCKING
 For TMT / TMTpro / plexDIA / dimethyl, each of the N rows per file needs a sample
 identity, and inventing one is the worst failure this skill can produce. But a

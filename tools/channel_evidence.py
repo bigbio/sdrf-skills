@@ -1,0 +1,225 @@
+"""Find the channel-to-sample map of a multiplexed study, with quotes that can be checked.
+
+For a smaller model (or a hurried agent) the hard part of Step 6.1 is not reading, it is knowing where to look and not
+inventing. This module does the looking and the checking; the model only reads a short, labelled bundle and answers in
+a fixed shape.
+
+- ``gather``    the evidence texts: the PRIDE record, the paper, the paper's supplementary text files (Europe PMC) and
+                the small design-like files of the deposit (MaxQuant parameter and design files, sample sheets).
+- ``excerpts``  only the passages that mention channels, labels or sample layout, each tagged with its source id.
+- ``prompt``    the question and the answer contract for the model.
+- ``verify``    keeps an answer entry only if its quote occurs word for word in the source it names.
+
+The model's answer is a claim; ``verify`` is what makes it evidence. An entry whose quote is not in the source is
+dropped and reported, never repaired.
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import os
+import re
+import zipfile
+from pathlib import Path
+from typing import Callable
+
+import requests
+
+from tools import fetch_record
+
+EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+SUPPLEMENT_SUFFIXES = (".txt", ".tsv", ".csv", ".xml")
+DESIGN_NAME = re.compile(r"(mqpar|experimentaldesign|summary|design|layout|sample|annotation|metadata|\.sdrf)", re.I)
+MAX_FILE = 400_000  # bytes read from one supplementary or deposit file
+MAX_TEXT = 120_000  # characters kept per source before excerpting
+CHANNEL = re.compile(
+    r"(TMT|iTRAQ|SILAC|channel|reporter|label(?:l?ed|ing)?|plex|\b1[23]\d[NC]?\b|\bpool|bridge|reference|"
+    r"replicate|fraction|control|treated|mixture|experiment)", re.I)
+STRONG = re.compile(r"(TMT|iTRAQ|SILAC|reporter|channel|plex|\\b1[23]\\d[NC]?\\b)", re.I)
+WINDOW = 3  # lines of context on each side of a match
+# characters one source may add to the bundle: tables the paper's authors wrote come first and get the most room,
+# a long machine-written parameter file the least
+CAPS = {"supp/": 25_000, "deposit/": 6_000, "paper": 25_000, "record": 6_000}
+
+ANSWER_SHAPE = {
+    "plex": "e.g. TMT10plex, TMTpro16, SILAC 2-plex, or null",
+    "sets": "number of separate labelled sets, or null if the evidence does not say",
+    "map": [{"set": "1", "channel": "TMT126", "sample": "name as the source calls it", "condition": "or null",
+             "source": "source id from the bundle", "quote": "text copied word for word from that source"}],
+    "unknown": ["what the sources do not say"],
+}
+
+
+def _fetch_supplements(pmcid: str, get: Callable[[str], requests.Response]) -> dict[str, str]:
+    """Text-like files of the paper's Europe PMC supplementary zip, named ``supp/<file>``."""
+    r = get(f"{EPMC}/{pmcid}/supplementaryFiles")
+    if r.status_code != 200 or not r.content:
+        return {}
+    out: dict[str, str] = {}
+    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+        for info in z.infolist():
+            name = info.filename.rsplit("/", 1)[-1]
+            if name.lower().endswith(SUPPLEMENT_SUFFIXES) and info.file_size <= MAX_FILE * 5:
+                out[f"supp/{name}"] = z.read(info)[:MAX_FILE].decode("utf-8", "replace")
+    return out
+
+
+def _fetch_design_files(files: dict, get: Callable[[str], requests.Response]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for name in files.get("other_files", []):
+        url = (files.get("urls") or {}).get(name)
+        if url and name.lower().endswith(SUPPLEMENT_SUFFIXES) and DESIGN_NAME.search(name) and not name.endswith(".sdrf.tsv"):
+            r = get(url)
+            if r.status_code == 200:
+                out[f"deposit/{name}"] = r.content[:MAX_FILE].decode("utf-8", "replace")
+    return out
+
+
+def gather(accession: str, pmcid: str | None = None, get: Callable[[str], requests.Response] | None = None,
+           fetch: Callable[[str], dict[str, str]] | None = None) -> dict[str, str]:
+    """{source id: text}. ``get`` and ``fetch`` are injectable for tests; the network is used otherwise."""
+    get = get or (lambda url: requests.get(url, timeout=60))
+    evidence = (fetch or fetch_record.fetch)(accession)
+    sources = {"record": evidence.get("pride.json", ""), "paper": evidence.get("manuscript.txt", "")}
+    pmcid = pmcid or _pmcid(sources["paper"])
+    if pmcid:
+        sources.update(_fetch_supplements(pmcid, get))
+    if evidence.get("files.json"):
+        sources.update(_fetch_design_files(json.loads(evidence["files.json"]), get))
+    return {k: v[:MAX_TEXT * 4] for k, v in sources.items() if v}
+
+
+def _pmcid(paper: str) -> str | None:
+    m = re.search(r"\bPMC\d{5,9}\b", paper)
+    return m.group(0) if m else None
+
+
+def _best_windows(lines: list[str], cap: int) -> set[int]:
+    """Line numbers of the windows around channel words, strongest first, until ``cap`` characters are used.
+
+    Cutting a long paper by position would drop a methods passage that sits late in the text, so the windows are
+    ranked by how many channel words they hold and then put back in document order.
+    """
+    scored = []
+    for i, line in enumerate(lines):
+        if CHANNEL.search(line):
+            lo, hi = max(0, i - WINDOW), min(len(lines), i + WINDOW + 1)
+            scored.append((len(STRONG.findall(line)) * 3 + len(CHANNEL.findall(line)), i, lo, hi))
+    keep: set[int] = set()
+    used = 0
+    for _, _, lo, hi in sorted(scored, key=lambda w: (-w[0], w[1])):
+        new = [j for j in range(lo, hi) if j not in keep]
+        cost = sum(len(lines[j]) + 1 for j in new)
+        if used + cost > cap:
+            continue
+        keep.update(new)
+        used += cost
+    return keep
+
+
+def excerpts(sources: dict[str, str], limit: int = 60_000) -> str:
+    """The passages worth reading, each under ``[source id]``. Order: deposit and supplement first (they are tables)."""
+    order = sorted(sources, key=lambda s: (0 if s.startswith("supp/") else 1 if s.startswith("deposit/") else 2 if s == "paper" else 3, s))
+    blocks, used = [], 0
+    for sid in order:
+        lines = sources[sid].replace("\r", "").split("\n")
+        cap = next((c for prefix, c in CAPS.items() if sid.startswith(prefix)), 6_000)
+        keep: set[int] = set()
+        if sid.startswith("supp/") and len(sources[sid]) <= cap and CHANNEL.search(sources[sid]):
+            keep.update(range(len(lines)))  # a table the authors wrote: a row that names no channel word is still a row
+        else:
+            keep = _best_windows(lines, cap)
+        if not keep:
+            continue
+        text = "\n".join(lines[i] for i in sorted(keep))[:cap]
+        block = f"[{sid}]\n{text}\n"
+        if used + len(block) > limit:
+            block = block[: max(0, limit - used)]
+        blocks.append(block)
+        used += len(block)
+        if used >= limit:
+            break
+    return "\n".join(blocks)
+
+
+def prompt(accession: str, bundle: str) -> str:
+    return (
+        f"Study {accession}. From the sources below only, state which sample is in which label channel.\n"
+        "Rules: answer only from the text; if a channel's sample is not stated, leave it out and say so under "
+        "'unknown'. Copy `quote` word for word from the named source; a quote that is not in the source is discarded. "
+        "List every channel the sources name, one entry each; do not stop after a few. "
+        "Do not infer a map from the order of file names. If the sources describe several labelled sets, say how many "
+        "and give the set number per entry. Answer with one JSON object and nothing else, shaped like:\n"
+        f"{json.dumps(ANSWER_SHAPE)}\n\nSOURCES\n{bundle}"
+    )
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def verify(answer: dict, sources: dict[str, str]) -> dict:
+    """Keep the map entries whose quote occurs in the source they name; report the rest."""
+    kept, dropped = [], []
+    normed = {sid: _norm(t) for sid, t in sources.items()}
+    for entry in answer.get("map") or []:
+        quote, sid = _norm(str(entry.get("quote", ""))), entry.get("source")
+        if len(quote) >= 6 and sid in normed and quote in normed[sid]:
+            kept.append(entry)
+        else:
+            dropped.append(entry)
+    return {**answer, "map": kept, "dropped": dropped}
+
+
+def ask(text: str, model: str, key: str, base: str = "http://poc-ai-gateway.ebi.ac.uk/v1",
+        post: Callable[..., requests.Response] | None = None) -> dict:
+    """One chat call to an OpenAI-compatible gateway; returns the parsed JSON object of the reply."""
+    post = post or requests.post
+    r = post(f"{base}/chat/completions", headers={"Authorization": f"Bearer {key}"}, timeout=300,
+             json={"model": model, "max_tokens": 20000, "messages": [{"role": "user", "content": text}]})
+    r.raise_for_status()
+    content = r.json()["choices"][0]["message"]["content"] or ""
+    m = re.search(r"\{.*\}", content, re.S)
+    if not m:
+        raise ValueError("the model answered without a JSON object (finish_reason=%s)"
+                         % r.json()["choices"][0].get("finish_reason"))
+    return json.loads(m.group(0))
+
+
+def run(accession: str, out_dir: str | Path, model: str | None = None, answer: str | Path | None = None,
+        sources: dict[str, str] | None = None, ask_fn: Callable[..., dict] | None = None) -> int:
+    """Write ``<out>/channel_sources/`` (the evidence texts), ``channel_bundle.txt`` and, when there is an answer,
+    ``channel_map.json``. The answer is either ``answer`` (a JSON file an agent wrote from the bundle) or the reply of
+    ``model`` on the gateway (key in LITELLM_API_KEY). Exit 0 with at least one verified entry, 1 with none, 2 when a
+    lookup fails.
+    """
+    out = Path(out_dir)
+    try:
+        sources = sources if sources is not None else gather(accession)
+    except Exception as e:  # a failed lookup must not look like "no map"
+        print(f"channel-evidence: lookup failed: {e}")
+        return 2
+    out.mkdir(parents=True, exist_ok=True)
+    for sid, text in sources.items():
+        path = out / "channel_sources" / (sid.replace("/", "__") + ".txt")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    bundle = excerpts(sources)
+    (out / "channel_bundle.txt").write_text(prompt(accession, bundle), encoding="utf-8")
+    print(f"sources: {', '.join(sorted(sources))}; bundle {len(bundle)} characters -> {out / 'channel_bundle.txt'}")
+    if answer:
+        reply = json.loads(Path(answer).read_text(encoding="utf-8"))
+    elif model:
+        key = os.environ.get("LITELLM_API_KEY", "")
+        if not key:
+            print("channel-evidence: --model needs LITELLM_API_KEY")
+            return 2
+        reply = (ask_fn or ask)(prompt(accession, bundle), model, key)
+    else:
+        return 0  # bundle only: the caller reads it and answers with --answer
+    checked = verify(reply, sources)
+    (out / "channel_map.json").write_text(json.dumps(checked, indent=1), encoding="utf-8")
+    print(f"verified entries: {len(checked['map'])}; dropped (quote not in its source): {len(checked['dropped'])}; "
+          f"unknown: {len(checked.get('unknown') or [])}")
+    return 0 if checked["map"] else 1

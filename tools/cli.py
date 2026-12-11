@@ -206,6 +206,11 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     return run(args.accession, args.out, force=args.force)
 
 
+def cmd_channel_evidence(args: argparse.Namespace) -> int:
+    from tools.channel_evidence import run
+    return run(args.accession, args.out, model=args.model, answer=args.answer)
+
+
 def cmd_massive_files(args: argparse.Namespace) -> int:
     from tools.massive_raw_files import run_cli
 
@@ -635,6 +640,17 @@ def main() -> None:
     p.add_argument("--out", default="evidence", help="Output directory (default: evidence)")
     p.add_argument("--force", action="store_true", help="Replace an existing non-empty output directory")
 
+    # channel-evidence
+    p = subparsers.add_parser(
+        "channel-evidence",
+        help="Gather the paper, its supplementary tables and the deposit's design files for a multiplexed study, "
+             "write the question for a model, and keep only answer entries whose quote is in the named source",
+    )
+    p.add_argument("accession", help="PXD accession")
+    p.add_argument("--out", default="evidence", help="Output directory (default: evidence)")
+    p.add_argument("--model", help="Gateway model id that answers (key in LITELLM_API_KEY), e.g. embl-ebi/deepseek-v4.1-flash")
+    p.add_argument("--answer", help="JSON answer an agent wrote from channel_bundle.txt; verified instead of calling a model")
+
     # cellline
     p = subparsers.add_parser("cellline", help="Cell line metadata lookup and annotation (curated subset)")
     cl_sub = p.add_subparsers(dest="cellline_command", required=True)
@@ -777,6 +793,7 @@ def main() -> None:
         "verify": cmd_verify,
         "ols": cmd_ols,
         "fetch": cmd_fetch,
+        "channel-evidence": cmd_channel_evidence,
         "review-gate": cmd_review_gate,
         "schema-check": cmd_schema_check,
         "manifest-coverage": cmd_manifest_coverage,
