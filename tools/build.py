@@ -220,7 +220,14 @@ def expand(samples: list[Sample], technical: dict[str, list[str]], contract: Con
     extra_char = sorted({k for s in samples for k in s.values
                          if k.startswith("characteristics[") and k not in spec})
     extra_fv = sorted({k for s in samples for k in s.values if k.startswith("factor value[")})
-    used = ({k for s in samples for k, v in s.values.items() if v}
+    # Structural columns populated directly by expand() (fixed) are always in use when the
+    # active contract includes them, even if a newer sdrf-pipelines template marks them
+    # recommended/optional rather than required (e.g. comment[technical replicate]).
+    always_filled = {"source name", "assay name", *RUN_STRUCTURAL} | (
+        {"technology type"} if contract.technology_type else set()
+    )
+    used = (always_filled
+            | {k for s in samples for k, v in s.values.items() if v}
             | {k for k, v in technical.items() if any(v)}
             | {k for r in runs.values() for k in r})
     unknown_run_cols = sorted({k for r in runs.values() for k in r} - set(spec))

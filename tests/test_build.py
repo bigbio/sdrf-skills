@@ -10,7 +10,7 @@ import pytest
 from tools.build import (BuildError, Sample, build, check_channels, check_coordinates, check_files,
                          check_runs, expand, is_channel, parse_runs, parse_samples, parse_technical,
                          read_table, write_sdrf)
-from tools.contract import template_contract
+from tools.contract import ColumnSpec, Contract, template_contract
 
 FIX = Path(__file__).parent / "fixtures" / "references"
 
@@ -145,6 +145,35 @@ def test_expand_fraction_and_assay_defaults():
     assert all(r[col["comment[technical replicate]"]] == "1" for r in rows)
     assert all(r[col["comment[instrument]"]] == "NT=Q Exactive;AC=MS:1001911" for r in rows)
     assert all(r[col["comment[data file]"]] in ("x_f1.raw", "x_f2.raw") for r in rows)
+
+
+def test_expand_keeps_structural_columns_when_template_marks_them_non_required():
+    """Newer sdrf-pipelines schemas mark comment[technical replicate] recommended/optional;
+    expand() populates fixed structural columns from Sample attributes rather than Sample.values,
+    so they must still be emitted whenever present in the contract."""
+    cols = [
+        ColumnSpec("source name", "source name", "required", False, None, False, False, "free text"),
+        ColumnSpec("assay name", "special", "recommended", False, None, False, False, "free text"),
+        ColumnSpec("technology type", "special", "recommended", False, None, False, False, "free text"),
+        ColumnSpec("comment[data file]", "comment", "required", False, None, False, False, "free text"),
+        ColumnSpec("comment[label]", "comment", "recommended", False, None, False, False, "NT=<name>;AC=<accession>"),
+        ColumnSpec("comment[fraction identifier]", "comment", "optional", False, None, False, False, "integer"),
+        ColumnSpec("comment[technical replicate]", "comment", "recommended", False, None, False, False, "integer"),
+        ColumnSpec("comment[sdrf template]", "comment", "recommended", True, None, False, False, "free text"),
+    ]
+    c = Contract(
+        templates=["ms-proteomics"],
+        versions={"ms-proteomics": "1.2.0"},
+        columns=cols,
+        technology_type="proteomic profiling by mass spectrometry",
+    )
+    s = [Sample("S1", ["x_f1.raw", "x_f2.raw"], "label free sample", None, 2, {})]
+    header, rows = expand(s, {}, c)
+    col = {h: i for i, h in enumerate(header)}
+    assert [r[col["comment[fraction identifier]"]] for r in rows] == ["1", "2"]
+    assert [r[col["comment[technical replicate]"]] for r in rows] == ["2", "2"]
+    assert [r[col["assay name"]] for r in rows] == ["x_f1", "x_f2"]
+    assert all(r[col["technology type"]] == "proteomic profiling by mass spectrometry" for r in rows)
 
 
 def test_expand_channel_rows_and_unused_channel_emits_nothing():
