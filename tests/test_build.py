@@ -386,6 +386,14 @@ def test_technical_characteristic_outside_the_templates_joins_the_characteristic
     assert all(h.startswith(("source name", "characteristics[")) for h in header[:i + 1])
 
 
+def test_technical_factor_value_shared_with_samples_is_emitted_once():
+    s = [Sample("S1", ["a.raw"], "label free sample", None, 1, {"factor value[disease]": "cancer"}),
+         Sample("S2", ["b.raw"], "label free sample", None, 1, {})]
+    header, rows = expand(s, {"factor value[disease]": ["normal"]}, template_contract(["ms-proteomics"]))
+    assert header.count("factor value[disease]") == 1
+    assert [r[header.index("factor value[disease]")] for r in rows] == ["cancer", "normal"]
+
+
 def test_technical_column_outside_the_templates_refuses_several_values():
     s = [Sample("S1", ["a.raw"], "label free sample", None, 1, {})]
     with pytest.raises(BuildError, match="FAIMS"):

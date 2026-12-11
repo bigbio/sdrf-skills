@@ -323,9 +323,10 @@ sdrf-tools build \
 `build` assigns one row per (source, file); `comment[fraction identifier]` from the
 `fraction identifier` column, else the position in `files` (1 for a single file); `comment[technical replicate]` from the column or 1;
 `assay name` from the file stem unless you set it; the contract's column order, then any
-`technical.tsv` column the templates do not define (an extra `characteristics[...]` joins the
-characteristics), with factor values last. Every file in `files.json` should be claimed by
-exactly one source (or, when multiplexed, by one row per channel).
+`technical.tsv` column the templates do not define (an extra `characteristics[...]` or
+`factor value[...]` joins the columns of its kind), with factor values last. Every file in
+`files.json` should be claimed by exactly one source (or, when multiplexed, by one row per
+channel).
 
 If `build` refuses, it names the table and row. Fix that row and run it again. It refuses,
 rather than guesses, an incomplete channel map (6.1). **If `build` cannot be run at all** — the

@@ -218,8 +218,8 @@ def expand(samples: list[Sample], technical: dict[str, list[str]], contract: Con
     spec = {c.name: c for c in contract.columns}
     contract_names = [c.name for c in contract.columns]
     # technical.tsv keys the declared templates do not define are kept, not dropped: an extra
-    # characteristics[...] joins the samples' extra characteristics, anything else follows the
-    # contract's columns
+    # characteristics[...] or factor value[...] joins the samples' extra columns of its kind,
+    # anything else follows the contract's columns
     extra_tech = sorted(k for k, v in technical.items() if k not in spec and any(v))
     for name in extra_tech:
         if len(technical[name]) > 1:
@@ -229,8 +229,9 @@ def expand(samples: list[Sample], technical: dict[str, list[str]], contract: Con
     extra_char = sorted({k for s in samples for k in s.values
                          if k.startswith("characteristics[") and k not in spec}
                         | {k for k in extra_tech if k.startswith("characteristics[")})
-    extra_comment = [k for k in extra_tech if not k.startswith("characteristics[")]
-    extra_fv = sorted({k for s in samples for k in s.values if k.startswith("factor value[")})
+    extra_comment = [k for k in extra_tech if not k.startswith(("characteristics[", "factor value["))]
+    extra_fv = sorted({k for s in samples for k in s.values if k.startswith("factor value[")}
+                      | {k for k in extra_tech if k.startswith("factor value[")})
     used = ({k for s in samples for k, v in s.values.items() if v}
             | {k for k, v in technical.items() if any(v)}
             | {k for r in runs.values() for k in r})
