@@ -336,8 +336,9 @@ this step exists to prevent, and on a large dataset it will not even fit in one 
 ### 6.1 Multiplexed: exhaust every source of the channel→sample map before BLOCKING
 
 Inventing a channel identity is the worst failure this skill can produce, and a missing map in
-PRIDE is not proof that none exists. Read [references/channel-map.md](references/channel-map.md)
-and work its ladder (paper and supplementary → deposited PRIDE files → Europe PMC supplementary →
+PRIDE is not proof that none exists. Run `sdrf-tools channel-evidence <PXD>` first (step 6.0 of
+[references/channel-map.md](references/channel-map.md)): it gathers the paper, supplementary tables and deposited design
+files and keeps only answers whose quote is in the source. Then work the ladder in that file (paper and supplementary → deposited PRIDE files → Europe PMC supplementary →
 repositories cited in Data Availability → cross-validation) before declaring the dataset BLOCKED.
 
 ## Step 7: Set Factor Values
