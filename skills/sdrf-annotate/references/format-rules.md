@@ -144,6 +144,20 @@ TMT6plex uses the six **nominal** channels `TMT126`…`TMT131`; the N/C-suffixed
 `TMT127N`-style label for a six-plex still passes `parse_sdrf`, so it is not caught by
 validation - check the reagent kit before copying a channel list from a higher-plex dataset.
 
+**SILAC: one sample or two?** Decide this from the methods before writing the rows.
+- *Pulse or dynamic SILAC* (one culture is switched from light to heavy medium and harvested): the light and heavy
+  rows of a raw file are the same biological sample. Give them one `source name` per raw file and keep the channels
+  in `comment[label]`. Writing two source names splits one culture into two samples and breaks the pairing for anyone
+  who groups by source name.
+- *Mixed samples* (light and heavy cultures that differ, e.g. wild type light and mutant heavy, or control and treated):
+  each channel is its own sample, so each gets its own `source name`, and a characteristic or factor (genotype,
+  treatment) must differ between them. If the channels have different source names but identical characteristics,
+  the file does not say what the channels are; read the methods before leaving it so.
+- Declare each label once in `comment[modification parameters]` (Lys8 `UNIMOD:259`, Arg10 `UNIMOD:267`) and only the
+  amino acids the methods name; a second column with the same modification is an error, not extra evidence.
+- Light/heavy assignment can be swapped between replicates. Take it from the methods or the results files, not from
+  the order of the file names.
+
 Row count formula:
 ```text
 Rows = samples × fractions × label_channels × technical_replicates
