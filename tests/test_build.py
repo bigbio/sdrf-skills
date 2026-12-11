@@ -395,6 +395,40 @@ def test_single_value_column_refuses_to_drop_extra_values():
         expand(s, {"comment[proteomics data acquisition method]": ["NT=Data-dependent acquisition;AC=PRIDE:0000627", "NT=Data-independent acquisition;AC=PRIDE:0000450"]}, c)
 
 
+def test_technical_column_outside_the_templates_is_appended():
+    """PXD071894: a FAIMS voltage under ms-proteomics was silently dropped."""
+    s = [Sample("S1", ["a.raw", "b.raw"], "label free sample", None, 1,
+                {"characteristics[organism]": "Homo sapiens", "factor value[disease]": "normal"})]
+    tech = {"comment[instrument]": ["NT=Orbitrap Exploris 480;AC=MS:1003028"],
+            "comment[FAIMS compensation voltage]": ["-48 V"]}
+    header, rows = expand(s, tech, template_contract(["ms-proteomics"]))
+    i = header.index("comment[FAIMS compensation voltage]")
+    assert [r[i] for r in rows] == ["-48 V", "-48 V"]
+    assert i == header.index("factor value[disease]") - 1
+
+
+def test_technical_characteristic_outside_the_templates_joins_the_characteristics():
+    s = [Sample("S1", ["a.raw"], "label free sample", None, 1, {"characteristics[organism]": "Homo sapiens"})]
+    header, rows = expand(s, {"characteristics[cell line]": ["HeLa"]}, template_contract(["ms-proteomics"]))
+    i = header.index("characteristics[cell line]")
+    assert rows[0][i] == "HeLa"
+    assert all(h.startswith(("source name", "characteristics[")) for h in header[:i + 1])
+
+
+def test_technical_factor_value_shared_with_samples_is_emitted_once():
+    s = [Sample("S1", ["a.raw"], "label free sample", None, 1, {"factor value[disease]": "cancer"}),
+         Sample("S2", ["b.raw"], "label free sample", None, 1, {})]
+    header, rows = expand(s, {"factor value[disease]": ["normal"]}, template_contract(["ms-proteomics"]))
+    assert header.count("factor value[disease]") == 1
+    assert [r[header.index("factor value[disease]")] for r in rows] == ["cancer", "normal"]
+
+
+def test_technical_column_outside_the_templates_refuses_several_values():
+    s = [Sample("S1", ["a.raw"], "label free sample", None, 1, {})]
+    with pytest.raises(BuildError, match="FAIMS"):
+        expand(s, {"comment[FAIMS compensation voltage]": ["-45 V", "-65 V"]}, template_contract(["ms-proteomics"]))
+
+
 def test_sample_value_splits_across_repeated_columns_per_row():
     """A samples.tsv value with '|' fills a repeatable column per row (e.g. one digest step per run)
     instead of being copied into every repeated column; other rows fall back to technical.tsv."""
