@@ -98,7 +98,14 @@ Before contributing, the SDRF must pass validation:
    ```
    The target repo's CI **SDRF review gate** also checks coordinate collisions and ragged rows on every changed file — reproduce those locally before pushing.
 
-   **Zero-deletion guard (mandatory before PR):** stage only your new folder (`git add datasets/{PXD}/`, never `git add -A`), then run `git diff --cached --name-status` and confirm every line is `A` — abort if any `D`/`M`/`R` touches a dataset you did not create.
+   **Zero-deletion & 2-dot upstream diff guard (mandatory before push and PR):**
+   1. Stage only your target dataset folder (`git add datasets/{PXD}/`, never `git add -A`), then run `git diff --cached --name-status` and confirm every line is `A` for a new file (or `M` only on the audited file in an explicit update) — abort if any `D`/`R` or unrelated dataset path appears.
+   2. Upstream CI (`Validate SDRF`) evaluates a **2-dot diff** (`git diff base head`) against `bigbio/sdrf-annotated-datasets:main`. Branching from a stale fork `main` drags every upstream change since your fork diverged into your PR's validation run and breaks CI on unrelated datasets. Always branch from (or rebase onto) freshly fetched `upstream/main` and assert before pushing:
+      ```bash
+      git fetch upstream main
+      git diff --name-status upstream/main HEAD
+      ```
+      Every output line must be strictly under `datasets/{PXD}/` (or `sandbox/{PXD}/`), with zero deletions (`D`).
 
 2. **Run ``/sdrf-skills:sdrf-annotate <file.sdrf.tsv>` (review mode)`** for a thorough check including ontology verification
 
@@ -158,35 +165,91 @@ Ask the user which mode they prefer:
 
 ### Mode A — Automated (recommended if `gh` CLI is available)
 
-Execute the full contribution flow:
+Execute the full contribution flow using a blobless sparse checkout (about 10 MB) anchored directly to `upstream/main` (avoiding multi-hundred-MB full clones and stale-fork `main` divergence):
 
 ```bash
-# 1. Fork the repository (if not already forked)
+set -euo pipefail
+
+FILE="{FILE}"                 # the target file chosen in Step 1.3, e.g. {PXD}.sdrf.tsv or {PXD}-tmt.sdrf.tsv
+TARGET="datasets/{PXD}/$FILE"
+BRANCH="annotation/{PXD}"
+UPSTREAM=https://github.com/bigbio/sdrf-annotated-datasets.git
+
+# 1. Ensure the user's fork exists (without a full clone)
 gh repo fork bigbio/sdrf-annotated-datasets --clone=false
+FORK_USER="$(gh api user --jq .login)"
+FORK="https://github.com/${FORK_USER}/sdrf-annotated-datasets.git"
 
-# 2. Clone the user's fork
-gh repo clone {username}/sdrf-annotated-datasets /tmp/sdrf-annotated-datasets
-cd /tmp/sdrf-annotated-datasets
+# open PR on this branch from the user's fork (gh pr list --head takes a bare branch name, so filter the owner)
+existing_pr() {
+  gh pr list --repo bigbio/sdrf-annotated-datasets --head "$BRANCH" --state open \
+    --json url,headRepositoryOwner \
+    --jq ".[] | select(.headRepositoryOwner.login == \"$FORK_USER\") | .url" | head -n 1
+}
 
-# 3. Create a branch
-git checkout -b annotation/{PXD}
+# 2. Retry safety: a previous run may have pushed, or even opened the PR, before failing
+EXISTING_PR="$(existing_pr)"
+if [ -n "$EXISTING_PR" ]; then
+  echo "Open PR already exists: $EXISTING_PR"; exit 0
+fi
+if git ls-remote --exit-code --heads "$FORK" "$BRANCH" >/dev/null; then
+  echo "$BRANCH is already on your fork with no open PR: open the PR from it (step 8), or delete the branch before starting again" >&2
+  exit 1
+fi
 
-# 4. Create the directory and copy the file
-mkdir -p datasets/{PXD}
-cp {source_path}/{PXD}.sdrf.tsv datasets/{PXD}/
+# 3. Create a small blobless sparse checkout tracking upstream/main directly
+WORKDIR="$(mktemp -d /tmp/sdrf-annotated-datasets.XXXXXX)"
+git clone --filter=blob:none --no-checkout --depth 1 "$UPSTREAM" "$WORKDIR"
+cd "$WORKDIR"
+git remote rename origin upstream
+git remote add origin "$FORK"
+git sparse-checkout init --no-cone
+git sparse-checkout set "/datasets/{PXD}/"
+git checkout -b "$BRANCH" upstream/main
 
-# 5. Commit
-git add datasets/{PXD}/
+# 4. Guard against concurrent upstream merges since Step 1.3
+#    (for a new file contribution, abort if the target file landed upstream meanwhile)
+if git ls-tree --name-only upstream/main "$TARGET" | grep -q .; then
+  echo "$TARGET already exists on upstream/main — switch to the update audit flow" >&2
+  exit 1
+fi
+
+# 5. Copy the validated file and commit only that path
+mkdir -p "datasets/{PXD}"
+cp "{source_path}/$FILE" "$TARGET"
+git add "$TARGET"
 git commit -m "Add SDRF annotation for {PXD}"
 
-# 6. Push
-git push -u origin annotation/{PXD}
+# 6. Re-fetch upstream, re-check the target, then enforce the 2-dot diff & zero-deletion guard
+BASE="$(git rev-parse upstream/main)"
+git fetch --depth 1 upstream main
+if [ "$(git rev-parse upstream/main)" != "$BASE" ]; then
+  if git ls-tree --name-only upstream/main "$TARGET" | grep -q .; then
+    echo "$TARGET landed on upstream/main after the clone — switch to the update audit flow" >&2
+    exit 1
+  fi
+  git rebase --onto upstream/main HEAD~1
+fi
+DIFF_OUT="$(git diff --name-status upstream/main HEAD)"
+echo "$DIFF_OUT"
+echo "$DIFF_OUT" | awk -v t="$TARGET" '$1 != "A" || $2 != t { exit 1 }'
 
-# 7. Create the PR
-gh pr create \
-  --repo bigbio/sdrf-annotated-datasets \
-  --title "Add SDRF annotation for {PXD}" \
-  --body "$(cat <<'EOF'
+# 7. Push to the user's fork
+git push -u origin "$BRANCH"
+
+# 8. Idempotent PR creation (GitHub GraphQL 504s can create a PR server-side while returning an error;
+#    always check for an existing open PR on this head branch before calling gh pr create)
+EXISTING_PR="$(existing_pr)"
+
+if [ -n "$EXISTING_PR" ]; then
+  echo "Open PR already exists: $EXISTING_PR"
+else
+  gh pr create \
+    --repo bigbio/sdrf-annotated-datasets \
+    --base main \
+    --head "${FORK_USER}:${BRANCH}" \
+    --title "Add SDRF annotation for {PXD}" \
+    --body "$(cat <<'EOF'
 ## Add SDRF annotation for {PXD}
 
 **Dataset**: [{PXD}](https://www.ebi.ac.uk/pride/archive/projects/{PXD})
@@ -199,11 +262,15 @@ gh pr create \
 - [ ] Validated with `parse_sdrf validate-sdrf` (per declared template)
 - [ ] Ontology terms verified via OLS
 - [ ] Coordinate rows unique; no ragged rows
+- [ ] Clean 2-dot diff against `upstream/main` (`datasets/{PXD}/` only, zero deletions)
 
 _Tick each box only after it actually passes._
 EOF
 )"
+fi
 ```
+
+> **Reusing an existing local clone across multiple contributions:** create sparse worktrees per accession (`git fetch upstream main && git worktree add --no-checkout <dir> -b "$BRANCH" upstream/main && git -C <dir> sparse-checkout set --no-cone "/datasets/{PXD}/" && git -C <dir> reset --hard HEAD` — the last command populates the sparse worktree, which `--no-checkout` leaves empty). Use `-b`, not `-B`: if `$BRANCH` already exists, `-b` stops instead of resetting it and losing unpushed commits; reuse that branch (`git worktree add <dir> "$BRANCH"`) or rename it first. Remove the worktree and run `git worktree prune` once the PR is submitted, and if a branch falls behind `upstream/main`, rebase it onto freshly fetched `upstream/main` and re-run step 6 before pushing.
 
 Before executing, present the full plan to the user and ask for confirmation.
 Fill in the template variables from the SDRF content:
@@ -226,10 +293,12 @@ Copy and run them in your terminal:
 
 ### For updates to existing annotations
 
-If the PXD already exists, adjust:
+If the target `.sdrf.tsv` file already exists on `upstream/main`, adjust:
+- Skip the new-file `git ls-tree` aborts in steps 4 and 6 (having completed the Step 1.3 defect audit)
+- Step 6 2-dot diff guard: allow `M` on `$TARGET` only — `awk -v t="$TARGET" '$1 !~ /^[AM]$/ || $2 != t { exit 1 }'` (still zero deletions and zero unrelated paths)
 - PR title: `Update SDRF annotation for {PXD}`
 - Commit message: `Update SDRF annotation for {PXD}`
-- PR body: add a "Changes" section explaining what was updated
+- PR body: lead with a "Changes & Defect Audit" section explaining each defect in the existing file, the primary evidence, and what changed
 - Branch name: `annotation/{PXD}-update`
 
 ## Step 5: Post-Contribution
@@ -249,6 +318,9 @@ After the PR is created:
 ## Important Rules
 
 - NEVER create a PR without user confirmation
+- NEVER branch from a stale fork `main` or push without verifying `git diff --name-status upstream/main HEAD` touches only `datasets/{PXD}/` (or `sandbox/{PXD}/`) with zero deletions
+- NEVER call `gh pr create` without first checking for an open PR on `$BRANCH` from the user's fork (`gh pr list --head "$BRANCH" --state open --json url,headRepositoryOwner`, filtered on the owner; `--head` does not accept `owner:branch`) to prevent duplicate PRs after transient HTTP 504 timeouts
+- When contributing multiple datasets in a batch, pass `--limit 500` when listing open PRs (avoiding `gh pr list`'s default 30-item truncation) and pause opening new PRs whenever an open human maintainer review comment is unresolved so systemic feedback is addressed first
 - NEVER skip validation before contributing
 - NEVER modify the SDRF content during the contribution step (that's what ``sdrf-tools fix` (patterns: `sdrf-annotate/references/fix-patterns.md`)` and `/sdrf-skills:sdrf-annotate <file.sdrf.tsv> (review mode)` are for)
 - If the user doesn't have `gh` CLI installed, always fall back to Mode B (guided commands)
