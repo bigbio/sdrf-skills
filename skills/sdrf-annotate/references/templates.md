@@ -103,10 +103,28 @@ The general structure is:
 | Arabidopsis study | `ms-proteomics`, `plants` |
 | Drug treatment study (human cells) | `ms-proteomics`, `human`, `clinical-metadata`, `cell-lines` |
 
+## SDRF 2.0.0
+
+New SDRF files declare `comment[sdrf version]` = `v2.0.0`. What changed against the 1.1.0 draft that matters when annotating:
+
+- **Core templates at 2.0.0**: `base`, `sample-metadata` and `ms-proteomics` are at 2.0.0 (`base` 1.1.0, `sample-metadata`
+  1.0.0 and `ms-proteomics` 1.1.0 stay available for files that declare them). The other templates keep their version
+  numbers (for example `human` 1.1.0) and now build on the 2.0.0 core, so the same name and version resolve to the 2.0.0
+  columns. Declare the core as `NT=ms-proteomics;VV=v2.0.0`.
+- **Replicate columns are recommended, not required**: `characteristics[biological replicate]` and
+  `comment[technical replicate]` may be left out (validators warn); when present, every row needs a value.
+- **No fixed minimum column count**; the named required columns are checked.
+- **Immunopeptidomics columns renamed** to `characteristics[MHC protein complex]`, `characteristics[MHC typing]` and
+  `characteristics[MHC typing method]`.
+- **New**: `comment[associated data file]` / `comment[associated file uri]` for vendor formats that ship several files
+  (for example a `.wiff` with its `.wiff.scan`); templates for single-cell, top-down, targeted proteomics, metaproteomics,
+  affinity proteomics and metabolomics.
+- Validate with `sdrf-pipelines` 2.0.0 or later; older validators read the 1.1.0 draft.
+
 ## How to Detect Templates from Existing SDRF
 
 When an SDRF file already exists, detect templates from:
-1. **Metadata column**: `comment[sdrf template]` → e.g., `NT=ms-proteomics;VV=v1.1.0`
+1. **Metadata column**: `comment[sdrf template]` → e.g., `NT=ms-proteomics;VV=v2.0.0`
 2. **Organism**: `characteristics[organism]` → Homo sapiens = human, Mus musculus = vertebrates
 3. **Technology type**: "proteomic profiling by mass spectrometry" → ms-proteomics
 4. **Acquisition method**: `comment[proteomics data acquisition method]` → DIA = dia-acquisition

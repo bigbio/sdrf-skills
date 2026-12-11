@@ -231,7 +231,7 @@ the evidence:
 | `files` | yes | the **fractions of one injection**, comma-separated, in fraction order (one file if unfractionated) |
 | `label` | yes | `label free sample`, or one channel (`TMT126`, `TMT127N`, `iTRAQ114`, `SILAC heavy`) — never a plex name like `TMT10` |
 | `assay name` | no | only to override the default (the file stem, shared by every channel of a multiplexed run) |
-| `technical replicate` | no | integer; default 1 |
+| `technical replicate` | no | integer; leave empty on every row when unknown (SDRF 2.0.0: no placeholder 1, the column is then left out) |
 | `fraction identifier` | no | comma list parallel to `files`, the nominal fraction of each file (e.g. `1,2,5` when F03-F04 are missing); default is the position in `files` |
 | `characteristics[...]` | as evidenced | bare values; `not available` only where the contract allows it |
 | `factor value[...]` | as designed | the variable(s) the study compares |
@@ -321,7 +321,7 @@ sdrf-tools build \
 ```
 
 `build` assigns one row per (source, file); `comment[fraction identifier]` from the
-`fraction identifier` column, else the position in `files` (1 for a single file); `comment[technical replicate]` from the column or 1;
+`fraction identifier` column, else the position in `files` (1 for a single file); `comment[technical replicate]` only from the column, on every row or on none (a placeholder 1 is not written);
 `assay name` from the file stem unless you set it; the contract's column order, then any
 `technical.tsv` column the templates do not define (an extra `characteristics[...]` or
 `factor value[...]` joins the columns of its kind), with factor values last. Every file in
@@ -362,9 +362,11 @@ a gap to fill with an unrelated column.
 
 Two rows in `technical.tsv`; the third column is `build`'s:
 
-- `comment[sdrf version]` → the SDRF-Proteomics **specification** version (the `Version` line of
-  `spec/sdrf-proteomics/README.adoc`). It is not a template version: those are a
-  separate track (`spec/sdrf-proteomics/VERSIONING.adoc`) and go only into `comment[sdrf template]`
+- `comment[sdrf version]` → the SDRF-Proteomics **specification** version: `v2.0.0` for every new SDRF
+  (the `:spec-version:` line of `spec/sdrf-proteomics/README.adoc`). It is not a template version: those are a
+  separate track (`spec/sdrf-proteomics/VERSIONING.adoc`) and go only into `comment[sdrf template]`.
+  A file that declares `v1.1.0` or `v1.2.0` was written against a pre-release of 2.0.0 (the draft numbers were never
+  released); when you revise such a file, declare `v2.0.0` and check it against the 2.0.0 templates
 - `comment[sdrf annotation tool]` → `manual curation` (or the tool name if applicable)
 - `comment[sdrf template]` → filled by `build`, one column per template you passed with `-t`
 

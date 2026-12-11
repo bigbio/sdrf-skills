@@ -168,7 +168,7 @@ Templates are organized into layers: Technology (required), Sample/Organism (rec
 Experiment (optional), Clinical (optional), and Metaproteomics (special).
 
 You declare templates via `comment[sdrf template]` columns:
-  `NT=ms-proteomics;VV=v1.1.0`
+  `NT=ms-proteomics;VV=v2.0.0`
 
 See ``templates.md`` for the full selection guide and decision tree.
 

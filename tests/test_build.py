@@ -142,7 +142,7 @@ def test_expand_fraction_and_assay_defaults():
     assert header[0] == "source name"
     assert [r[col["comment[fraction identifier]"]] for r in rows] == ["1", "2"]
     assert [r[col["assay name"]] for r in rows] == ["x_f1", "x_f2"]
-    assert all(r[col["comment[technical replicate]"]] == "1" for r in rows)
+    assert "comment[technical replicate]" not in col  # SDRF 2.0.0: no placeholder 1 when nobody gave one
     assert all(r[col["comment[instrument]"]] == "NT=Q Exactive;AC=MS:1001911" for r in rows)
     assert all(r[col["comment[data file]"]] in ("x_f1.raw", "x_f2.raw") for r in rows)
 
@@ -150,7 +150,7 @@ def test_expand_fraction_and_assay_defaults():
 def test_expand_keeps_structural_columns_when_template_marks_them_non_required():
     """Newer sdrf-pipelines schemas mark comment[technical replicate] recommended/optional;
     expand() populates fixed structural columns from Sample attributes rather than Sample.values,
-    so they must still be emitted whenever present in the contract."""
+    so they must still be emitted whenever present in the contract (the technical replicate only when given)."""
     cols = [
         ColumnSpec("source name", "source name", "required", False, None, False, False, "free text"),
         ColumnSpec("assay name", "special", "recommended", False, None, False, False, "free text"),
@@ -167,13 +167,23 @@ def test_expand_keeps_structural_columns_when_template_marks_them_non_required()
         columns=cols,
         technology_type="proteomic profiling by mass spectrometry",
     )
-    s = [Sample("S1", ["x_f1.raw", "x_f2.raw"], "label free sample", None, 2, {})]
+    s = [Sample("S1", ["x_f1.raw", "x_f2.raw"], "label free sample", None, 2, {}, None, True)]
     header, rows = expand(s, {}, c)
     col = {h: i for i, h in enumerate(header)}
     assert [r[col["comment[fraction identifier]"]] for r in rows] == ["1", "2"]
     assert [r[col["comment[technical replicate]"]] for r in rows] == ["2", "2"]
     assert [r[col["assay name"]] for r in rows] == ["x_f1", "x_f2"]
     assert all(r[col["technology type"]] == "proteomic profiling by mass spectrometry" for r in rows)
+
+
+def test_expand_writes_the_technical_replicate_only_when_every_row_gave_one():
+    c = template_contract(["ms-proteomics"])
+    mk = lambda src, given: Sample(src, ["a_%s.raw" % src], "label free sample", None, 2, {}, None, given)
+    header, rows = expand([mk("S1", True), mk("S2", True)], {}, c)
+    col = {h: i for i, h in enumerate(header)}
+    assert [r[col["comment[technical replicate]"]] for r in rows] == ["2", "2"]
+    with pytest.raises(BuildError):
+        expand([mk("S1", True), mk("S2", False)], {}, c)
 
 
 def test_expand_channel_rows_and_unused_channel_emits_nothing():

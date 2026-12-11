@@ -203,8 +203,8 @@ prefix + subtree restriction (`MS, PRIDE (children of MS:1000044)`). **~26 of 22
 these** — do not write a parser that assumes total coverage, and never split on `,` without handling
 the parenthetical, or you get the bogus ontology `PRIDE (children of MS:1000044)`.
 
-**Templates**: `mutually_exclusive_with` appears **0 times** in `templates.yaml` — exclusivity lives in
-the individual YAMLs and the graph is **asymmetric**, so compute the symmetric closure or you will
+**Templates**: `mutually_exclusive_with` appears in the manifest `templates.yaml` (11 lines at spec 2.0.0) and in the
+individual YAMLs, and the graph can be **asymmetric**, so compute the symmetric closure or you will
 propose `human` + `plants`. Only `ms-proteomics`, `affinity-proteomics`, and `ms-metabolomics` are
 `usable_alone: true`; `base` and `sample-metadata` are construction artifacts — never offer them.
 `excludes` is **inert**: `resolve_templates.py` surfaces it as metadata only, and `merge_columns` never
