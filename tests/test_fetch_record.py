@@ -305,3 +305,19 @@ def test_new_commands_do_not_import_fastmcp():
     code = ("import sys, tools.cli, tools.fetch_record; fetch_record = tools.fetch_record; "
             "fetch_record.europepmc(); assert 'fastmcp' not in sys.modules and 'mcp.server' not in sys.modules")
     subprocess.run([sys.executable, "-c", code], check=True, cwd=Path(__file__).resolve().parent.parent)
+
+
+def test_no_paper_writes_record_and_files_even_when_europepmc_is_down(tmp_path, epmc, capsys):
+    epmc["record"] = urllib.error.HTTPError("u", 500, "Internal Server Error", None, None)
+    out = tmp_path / "evidence"
+    assert run(ACC, out, _pride(), paper=False) == 0
+    assert sorted(p.name for p in out.iterdir()) == ["files.json", "pride.json"]
+    assert epmc["urls"] == []
+    assert "manuscript.txt not written (--no-paper)" in capsys.readouterr().out
+
+
+def test_fetch_subcommand_no_paper(tmp_path, epmc, monkeypatch):
+    epmc["record"] = urllib.error.HTTPError("u", 500, "Internal Server Error", None, None)
+    monkeypatch.setattr(fetch_record, "PRIDEClient", lambda: _pride())
+    assert _cli(["fetch", ACC, "--out", str(tmp_path / "ev"), "--no-paper"]) == 0
+    assert not (tmp_path / "ev" / "manuscript.txt").exists()

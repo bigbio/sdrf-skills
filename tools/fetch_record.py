@@ -159,8 +159,10 @@ def publication_text(reference: dict) -> str:
             + "\n".join(meta) + f"\n\nABSTRACT\n{_plain(record.get('abstractText', ''))}\n")
 
 
-def fetch(accession: str, pride: PRIDEClient | None = None) -> dict[str, str]:
-    """Gather the evidence files' contents; raises FetchError on any failed lookup."""
+def fetch(accession: str, pride: PRIDEClient | None = None, paper: bool = True) -> dict[str, str]:
+    """Gather the evidence files' contents; raises FetchError on any failed lookup.
+
+    paper=False skips Europe PMC: only pride.json and files.json, for run-coverage checks that do not read the paper."""
     pride = pride or PRIDEClient()
     try:
         project = pride.get_project_record(accession)
@@ -185,7 +187,7 @@ def fetch(accession: str, pride: PRIDEClient | None = None) -> dict[str, str]:
         "pride.json": json.dumps(project, indent=2, ensure_ascii=False) + "\n",
         "files.json": json.dumps(files, indent=2, ensure_ascii=False) + "\n",
     }
-    references = project.get("references") or []
+    references = (project.get("references") or []) if paper else []
     if references:
         try:
             out["manuscript.txt"] = "\n".join(publication_text(r) for r in references)
@@ -216,14 +218,15 @@ def write_evidence(out_dir: Path, contents: dict[str, str]) -> None:
             shutil.rmtree(tmp)
 
 
-def run(accession: str, out_dir: str | Path, pride: PRIDEClient | None = None, force: bool = False) -> int:
+def run(accession: str, out_dir: str | Path, pride: PRIDEClient | None = None, force: bool = False,
+        paper: bool = True) -> int:
     accession = accession.strip().upper()
     out = Path(out_dir)
     if out.exists() and (not out.is_dir() or any(out.iterdir())) and not force:
         print(f"fetch refused: {out} already exists; remove it or pass --force", file=sys.stderr)
         return 2
     try:
-        contents = fetch(accession, pride)
+        contents = fetch(accession, pride, paper)
         write_evidence(out, contents)
     except FetchError as exc:
         print(f"fetch failed: {exc}\nNothing was written to {out}; do not treat it as offline evidence.",
@@ -241,6 +244,8 @@ def run(accession: str, out_dir: str | Path, pride: PRIDEClient | None = None, f
     if "manuscript.txt" in contents:
         kinds = re.findall(r"^(FULL TEXT|ABSTRACT ONLY|NOT IN EUROPE PMC)", contents["manuscript.txt"], re.MULTILINE)
         print(f"wrote {out / 'manuscript.txt'}: {', '.join(k.lower() for k in kinds)}")
+    elif not paper:
+        print("manuscript.txt not written (--no-paper)")
     else:
         print("no publication linked in PRIDE: manuscript.txt not written")
     return 0
