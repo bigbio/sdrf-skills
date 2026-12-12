@@ -203,7 +203,7 @@ def cmd_ols(args: argparse.Namespace) -> int:
 
 def cmd_fetch(args: argparse.Namespace) -> int:
     from tools.fetch_record import run
-    return run(args.accession, args.out, force=args.force)
+    return run(args.accession, args.out, force=args.force, paper=not args.no_paper)
 
 
 def cmd_channel_evidence(args: argparse.Namespace) -> int:
@@ -639,6 +639,8 @@ def main() -> None:
     p.add_argument("accession", help="PXD accession")
     p.add_argument("--out", default="evidence", help="Output directory (default: evidence)")
     p.add_argument("--force", action="store_true", help="Replace an existing non-empty output directory")
+    p.add_argument("--no-paper", action="store_true",
+                   help="Skip Europe PMC: write only pride.json and files.json (enough for run coverage)")
 
     # channel-evidence
     p = subparsers.add_parser(
