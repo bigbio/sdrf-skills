@@ -110,6 +110,25 @@ class TestModificationCellCheck:
         )
         assert any("PP=" in w for w in warnings)
 
+    @pytest.mark.parametrize("cell", [
+        "NT=Acetyl;AC=UNIMOD:1;TA=protein N-term;MT=Variable",
+        "NT=TMTpro;AC=UNIMOD:2016;TA=K,Protein N-term;MT=Fixed",
+        "NT=TMT6plex;AC=UNIMOD:737;TA=Any N-term;MT=Fixed",
+        "NT=Acetyl;AC=UNIMOD:1;TA=Protein N-term;PP=Protein N-term;MT=Variable",
+    ])
+    def test_position_in_ta_any_form(self, cell):
+        _verified, _swaps, warnings = _check_modification_cell(cell, "comment[modification parameters]", [1])
+        assert any("PP=" in w for w in warnings)
+
+    @pytest.mark.parametrize("cell", [
+        "NT=Acetyl;AC=UNIMOD:1;TA=N-term;PP=Protein N-term;MT=Variable",
+        "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+        "NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable",
+    ])
+    def test_site_and_position_written_correctly(self, cell):
+        _verified, _swaps, warnings = _check_modification_cell(cell, "comment[modification parameters]", [1])
+        assert not any("PP=" in w for w in warnings)
+
 
 class TestDetectHallucinationsOffline:
     """Test hallucination detection with offline mode (no OLS calls)."""
