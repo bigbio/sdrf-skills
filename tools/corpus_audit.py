@@ -312,7 +312,50 @@ def cheap_sdrf_findings(path: Path) -> list[Finding]:
                 "generic_source_names", "minor",
                 "source names are generic PXD…-Sample-N placeholders"))
 
+    # Fraction identifier must be integers (TERMS); FAIMS CVs do not belong here.
+    if "comment[fraction identifier]" in header:
+        i = header.index("comment[fraction identifier]")
+        bad = sorted({
+            r[i] for r in rows
+            if i < len(r) and r[i].strip() and not re.fullmatch(r"[0-9]+", r[i].strip())
+        })
+        if bad:
+            sample = ", ".join(bad[:3])
+            more = f" (+{len(bad) - 3} more)" if len(bad) > 3 else ""
+            findings.append(Finding(
+                "non_integer_fraction", "major",
+                f"comment[fraction identifier] has non-integer value(s): {sample}{more} "
+                "(use integers; put FAIMS CVs in comment[faims compensation voltage])"))
+
     return findings
+
+
+_RETURN_CRITERIA_RE = re.compile(
+    r"return criteria|why this is in sandbox|sandbox recommended|cannot be mapped|"
+    r"unresolved|blocked for promote",
+    re.I,
+)
+
+
+def sandbox_notes_block_promote(sandbox_dir: Path) -> Finding | None:
+    """Nordic showcase: sandbox notes.md often records unmet return criteria.
+
+    Those drafts must not auto-``promote`` even when cheap SDRF heuristics are clean.
+    """
+    notes = sandbox_dir / "notes.md"
+    if not notes.is_file():
+        return None
+    try:
+        text = notes.read_text(errors="replace")
+    except OSError:
+        return None
+    if not _RETURN_CRITERIA_RE.search(text):
+        return None
+    return Finding(
+        "sandbox_return_criteria",
+        "major",
+        "sandbox notes.md records unmet return criteria / why-sandbox — inspect before promote",
+    )
 
 
 def deep_sdrf_probe(path: Path) -> dict:
@@ -364,6 +407,11 @@ def choose_action(rec: AccessionAudit) -> str:
         if rec.sandbox_kind in ("blocked", "empty"):
             return ACT_DELETE_SANDBOX
         return ACT_DELETE_SANDBOX if not has_blocker else ACT_INSPECT
+    codes = {f.code for f in rec.findings}
+    if "sandbox_return_criteria" in codes:
+        # Unmet sandbox return criteria → human inspect, not promote/fix churn
+        return ACT_INSPECT
+
     if rec.in_sandbox and not rec.in_datasets:
         if rec.sandbox_kind == "blocked":
             return ACT_DELETE_SANDBOX if not rec.local_sdrf else ACT_INSPECT
@@ -456,6 +504,10 @@ def audit_accession(
         rec.findings.append(Finding(
             "sandbox_superseded", "info",
             "datasets/ already has this accession; sandbox copy is leftover"))
+    if rec.in_sandbox and accession in sandbox:
+        note_finding = sandbox_notes_block_promote(sandbox[accession])
+        if note_finding is not None:
+            rec.findings.append(note_finding)
 
     if deep and sdrf_paths:
         rec.deep = {}
