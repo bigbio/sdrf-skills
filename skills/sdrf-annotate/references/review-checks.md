@@ -24,14 +24,12 @@ DISCREPANCY: Paper says "24 patients" but SDRF has 20 unique source names.
 DISCREPANCY: Paper mentions "hippocampus and temporal cortex" but SDRF only has "brain".
 ```
 
-For technical metadata (instrument, tolerances, modifications, DDA/DIA), consider
-recommending ``techrefine.md`` — techsdrf can verify these parameters directly from
-the raw MS files, which is more reliable than cross-referencing with the publication.
+Check [technical values](technical-values.md) against the runs they describe. Native acquisition records establish instrument settings. Deposited search configurations and parameter exports establish tolerances and modification roles. Check the [evidence for individual runs](../../sdrf-adversarial-review/references/review-contract.md#evidence-for-individual-runs) even if a column is constant.
 
 ### Conflict Resolution
 When SDRF and paper/PRIDE disagree:
 - **Sample count mismatch**: Check if some samples were excluded (QC failure, outliers). Paper may report enrolled patients while SDRF has analyzable samples. Check supplementary tables.
-- **Instrument mismatch**: PRIDE might say "Q Exactive" while paper says "Q Exactive HF". The paper is usually more specific — update SDRF to match the paper's instrument model.
+- **Instrument mismatch.** Compare native acquisition records, the installed instrument described in Methods and the PRIDE label. A hybrid's controller may identify only its front end.
 - **Tissue specificity**: If paper says "hippocampus" but SDRF says "brain", update SDRF to the more specific term from the paper.
 - **Demographic mismatch**: If paper has a demographics table, prioritize it. SDRF might have been filled from incomplete metadata.
 - **Cohort-only demographics**: If the paper reports only cohort summaries, `developmental stage` may still be supportable, but do not force per-sample `age`, `sex`, or `ethnicity` without an individual-level mapping table.

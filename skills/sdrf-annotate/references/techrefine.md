@@ -78,10 +78,11 @@ Help the user set the right options for their analysis (in unattended mode, keep
 defaults):
 
 ### 3.1 Number of files to analyze
-- `-n 3` (default): Analyze 3 representative files — fast, usually sufficient
-- `-n 5` or `-n 10`: More files for higher confidence
-- `-a`: Analyze ALL files — thorough but slow; use for heterogeneous datasets
-  where different files may have different instruments or acquisition methods
+
+- Use `-n 3` (default), `-n 5` or `-n 10` to explore the methods in a sample. Check which fractions, batches and methods it covers.
+- Use `-a` for all files when feasible. For large deposits, [headers or run logs](technical-values.md#56-verify-acquisition-values-by-file) may supply the necessary evidence more cheaply.
+
+Apply sampled settings only to the files actually examined or explicitly mapped to that method. Even a shared method cannot establish a shared acquisition date.
 
 ### 3.2 File type filter
 - `-t raw`: Thermo .raw files only
@@ -171,10 +172,7 @@ Multiple methods may be used (e.g., HCD + EThcD for different scans).
 | Precursor tolerance | Gaussian fitting (RunAssessor) + param-medic | 10 ppm |
 | Fragment tolerance | Gaussian fitting (RunAssessor) + param-medic | 20 ppm |
 
-techsdrf uses two independent methods to estimate tolerances. Both are reported
-for comparison. **What to check**: Do the detected tolerances match the SDRF?
-Papers often round tolerances or report search engine settings instead of
-instrument-level tolerances.
+These estimates can prompt a check of the [deposited search settings](technical-values.md) (§5.2.1). Keep the configured search tolerances in the SDRF.
 
 ### 5.5 Labels
 | Detected Field | Method | Example |
@@ -182,9 +180,7 @@ instrument-level tolerances.
 | TMT/iTRAQ | Reporter ion detection (100-140 m/z) | TMT10plex |
 | SILAC | Known mass shift patterns | not detected |
 
-**What to check**: Does the labeling in the SDRF match what's actually in the
-spectra? This catches cases where TMT is declared but the data is actually
-label-free (or vice versa).
+Resolve unexpected shifts against the sample and channel map. Check for labeled internal standards in unlabeled study samples.
 
 ### 5.6 PTM detection (three tiers)
 | Tier | Method | Example |
@@ -193,9 +189,7 @@ label-free (or vice versa).
 | 2. Diagnostic ions + neutral losses | Characteristic fragment patterns | Phospho (H3PO4 loss at 97.98 Da) |
 | 3. Open mass shifts | Poisson-tested mass deltas | Oxidation (+15.995 Da) |
 
-**What to check**: Are all detected PTMs declared as `comment[modification parameters]`
-in the SDRF? Are there declared modifications that were NOT detected (may indicate
-incorrect annotation)?
+A search can allow a modification with no observed hits, and a diagnostic ion can occur for a modification outside the search. Check discrepancies against the deposited search for search parameters and against sample evidence for top-down modifications ([technical values, §5.2](technical-values.md)).
 
 ### 5.7 Comparison summary
 techsdrf reports each parameter with a status:
@@ -204,7 +198,7 @@ techsdrf reports each parameter with a status:
 - **MISSING_SDRF** — Detected in raw data but not declared in SDRF (flag for addition)
 - **IMPROVED** — Detected value is more specific than SDRF value (e.g., "Q Exactive" → "Q Exactive HF")
 
-List all MISMATCH and MISSING_SDRF items with recommended fixes.
+List MISMATCH and MISSING_SDRF items with the evidence for accepting or rejecting each proposal.
 
 ## Step 6: Apply Refinements
 
@@ -212,9 +206,9 @@ List all MISMATCH and MISSING_SDRF items with recommended fixes.
 Present the differences between original and refined SDRF:
 ```text
 CHANGED: comment[instrument] — "Q Exactive" → "Q Exactive HF-X" (AC=MS:1002877;NT=Q Exactive HF-X)
-CHANGED: comment[precursor mass tolerance] — "20 ppm" → "10 ppm"
+KEEP: comment[precursor mass tolerance] — configured 20 ppm, estimated 10 ppm
 ADDED:   comment[dissociation method] — "HCD" (was empty)
-CHANGED: comment[modification parameters] col 3 — REMOVED Phospho (not detected in spectra)
+KEEP: comment[modification parameters] col 3 — Phospho configured as variable, no hits observed
 ```
 
 ### 6.2 Let user approve/reject each change
@@ -223,20 +217,15 @@ For each changed column:
 - Explain WHY techsdrf made this change (what evidence from raw data)
 - Let the user approve or reject the individual change
 
-In unattended mode (SKILL.md Step 0), accept a change only when it fills an empty or
-`not available` cell, is not a PTM, and lands on a row whose raw file techsdrf analysed. With
-the default `-n 3`, techsdrf can copy a value to rows it never read. Keep every other declared
-value, and record the proposed change and its evidence under `limitations`. Write an accepted
-value into `technical.tsv` and rebuild (SKILL.md Steps 6 and 9); cite the techsdrf output as its
-source in the manifest.
+In unattended mode (SKILL.md Step 0), accept only directly verified acquisition values for empty or `not available` cells on files techsdrf analyzed. Keep other declared values and record conflicts under `limitations`. Estimates and detected PTMs cannot override search parameters.
+
+Write accepted file-specific values into `runs.tsv`. Use `technical.tsv` only for values supported across every affected file. Rebuild, validate and repeat independent review (SKILL.md Steps 6, 9 and 9.5). Cite the source and file coverage in the manifest.
 
 ### 6.3 If the user is working on an in-memory SDRF from `/sdrf-skills:sdrf-annotate`
-Instead of a file diff, show the corrected values to paste into the SDRF:
+Show the proposed corrections with the files they cover:
 ```text
-Update these technical columns based on raw file analysis:
+For S1_IP_1.raw:
   comment[instrument]: AC=MS:1002877;NT=Q Exactive HF-X
-  comment[precursor mass tolerance]: 10 ppm
-  comment[fragment mass tolerance]: 20 ppm
   comment[dissociation method]: NT=HCD;AC=MS:1000422
 ```
 
@@ -269,11 +258,7 @@ If validation finds errors introduced by the refinement, fix them and re-run
 until validation passes (or only warnings remain).
 
 ### 7.3 Contribute
-If this is a ProteomeXchange dataset:
-```text
-Your refined SDRF has verified technical metadata from actual raw file analysis.
-Run /sdrf-skills:sdrf-contribute to submit this annotation to the community repository.
-```
+Report which files and fields were verified and any remaining gaps. For ProteomeXchange datasets, recommend `/sdrf-skills:sdrf-contribute` only after independent approval of the final file.
 
 ## Bruker timsTOF: DIA windows straight from `analysis.tdf`
 
@@ -337,8 +322,7 @@ the report is what makes the value recoverable later.
 - techsdrf requires actual raw MS files — it cannot refine from metadata alone
 - For Thermo .raw files, ThermoRawFileParser must be installed
 - Detected parameters are empirical — they reflect what's IN the raw data, not what was intended
-- If techsdrf detects a PTM not declared in the SDRF, confirm with the user before adding it (could be a biological signal or an artifact); in unattended mode, do not add it and record it under `limitations`
-- If techsdrf does NOT detect a declared PTM, it may be at low abundance — do not automatically remove without user confirmation; in unattended mode, keep it and record it under `limitations`
+- Resolve PTM discrepancies as in §5.6. Document unexplained observations under `limitations`.
 - Always verify instrument ontology terms via OLS after techsdrf detection:
   ```text
   mcp OLS → searchClasses(query="Q Exactive HF-X", ontologyId="ms")

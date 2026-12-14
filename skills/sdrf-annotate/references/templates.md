@@ -28,6 +28,8 @@ Templates are organized into layers. Each layer serves a different purpose:
    - `single-cell` — single-cell proteomics (extends ms-proteomics)
    - `immunopeptidomics` — MHC peptide studies (extends ms-proteomics)
    - `crosslinking` — XL-MS (extends ms-proteomics)
+   - `top-down` — intact proteins or middle-down fragments. Record the approach in `comment[top-down approach]` and follow the template's sample modification guidance.
+   - `targeted-proteomics` — targeted absolute quantification with labeled spike-in standards. Check the panel name and production technique. PRM or SRM alone does not establish the use of standards.
    - `olink` — Olink PEA (extends affinity-proteomics)
    - `somascan` — SomaScan (extends affinity-proteomics)
 
@@ -43,7 +45,7 @@ Templates are organized into layers. Each layer serves a different purpose:
 2. `human` ↔ `vertebrates` ↔ `invertebrates` ↔ `plants` — pick at most one organism
 3. `metaproteomics` **excludes** `sample-metadata` — uses its own sample scheme
 4. `olink` and `somascan` extend `affinity-proteomics` — cannot combine with `ms-proteomics`
-5. `dia-acquisition`, `single-cell`, `immunopeptidomics`, `crosslinking` extend `ms-proteomics` — cannot combine with `affinity-proteomics`
+5. `dia-acquisition`, `single-cell`, `immunopeptidomics`, `crosslinking`, `top-down` and `targeted-proteomics` extend `ms-proteomics` — cannot combine with `affinity-proteomics`
 
 Read `templates.yaml` for the full `excludes` field on each template to verify mutual exclusivity.
 
@@ -65,6 +67,8 @@ Is it mass spectrometry?
 │   │   ├── Soil? → + soil
 │   │   └── Water? → + water
 │   ├── DIA/SWATH/diaPASEF? → + dia-acquisition
+│   ├── Intact proteins or middle-down fragments? → + top-down
+│   ├── Targeted absolute quantification with labeled spike-in standards? → + targeted-proteomics
 │   ├── Single-cell proteomics? → + single-cell
 │   ├── MHC/immunopeptidome? → + immunopeptidomics
 │   └── Cross-linking MS? → + crosslinking
