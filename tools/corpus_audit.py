@@ -280,18 +280,21 @@ def cheap_sdrf_findings(path: Path) -> list[Finding]:
                 "collapsed_modifications", "major",
                 "repeated comment[modification parameters] columns are identical"))
 
-    # Biological replicate all "1"
+    # Biological replicate all "1" — advisory only.
+    # Spec/structure: one source name ↔ one biolrep value; distinct biological
+    # samples get distinct sources and often all carry biological replicate=1.
+    # Do not treat this as a repair driver (it was flooding Nordic "fix").
     if "characteristics[biological replicate]" in header:
         i = header.index("characteristics[biological replicate]")
         reps = {r[i] for r in rows if i < len(r) and r[i].strip()}
         if reps == {"1"} and len(rows) >= 4:
-            # Distinct sources or individuals suggest under-numbered replicates
             src_i = header.index("source name") if "source name" in header else None
             n_src = len({r[src_i] for r in rows if src_i is not None and src_i < len(r)}) if src_i is not None else 0
             if n_src >= 2:
                 findings.append(Finding(
-                    "biolrep_all_ones", "major",
-                    f"all rows use biological replicate=1 but there are {n_src} distinct source names"))
+                    "biolrep_all_ones", "info",
+                    f"all rows use biological replicate=1 with {n_src} distinct source names "
+                    "(often correct; verify only if paper describes numbered replicates)"))
 
     # No factor columns
     factors = [h for h in header if h.lower().startswith("factor value")]

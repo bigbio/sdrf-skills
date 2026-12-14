@@ -75,11 +75,24 @@ def test_inventory_and_actions(tmp_path: Path):
     assert "missing" in by["PXD000005"].classes
 
 
-def test_biolrep_all_ones_finding(tmp_path: Path):
+def test_biolrep_all_ones_is_advisory(tmp_path: Path):
     path = tmp_path / "x.sdrf.tsv"
     _write_sdrf(path, biolrep="1", n_sources=4)
-    codes = {f.code for f in cheap_sdrf_findings(path)}
-    assert "biolrep_all_ones" in codes
+    findings = cheap_sdrf_findings(path)
+    by = {f.code: f for f in findings}
+    assert "biolrep_all_ones" in by
+    assert by["biolrep_all_ones"].severity == "info"
+
+
+def test_biolrep_all_ones_does_not_force_fix(tmp_path: Path):
+    """Sandbox draft with only biolrep_all_ones should promote, not fix."""
+    root = tmp_path / "bigbio"
+    (root / "sandbox" / "PXD000020").mkdir(parents=True)
+    _write_sdrf(root / "sandbox" / "PXD000020" / "PXD000020.sdrf.tsv", n_sources=4)
+    report = audit_corpus(root, ["PXD000020"])
+    rec = report.records[0]
+    assert any(f.code == "biolrep_all_ones" for f in rec.findings)
+    assert rec.action == ACT_PROMOTE
 
 
 def test_keep_clean_datasets(tmp_path: Path):
