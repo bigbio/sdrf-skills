@@ -3,7 +3,6 @@ id: fractions
 title: Fractions of one sample share its source name and technical replicate
 triggers:
   file_words: ['(?i)(?:^|[_-])f(?:r|rac)?\d{1,2}(?:[_.-]|$)', '(?i)fraction']
-  columns: ['comment[fraction identifier]']
 priority: 1
 source: PXD054559
 ---
