@@ -2,7 +2,7 @@
 id: replicates-batches
 title: Biological and technical replicates, and batches, are separate columns
 triggers:
-  file_words: ['(?i)rep\d', '(?i)batch', '(?i)(?:^|[_-])r\d(?:[_.-]|$)']
+  file_words: ['(?i)(?:^|[_-])rep\d', '(?i)batch', '(?i)(?:^|[_-])r\d(?:[_.-]|$)']
 priority: 2
 source: PXD025726
 ---

@@ -3,7 +3,7 @@ id: tmt-channel-map
 title: One row per file and channel, each channel with its own sample
 triggers:
   label: [TMT, iTRAQ]
-check: [channel.one-channel, channel.same-sample]
+check: channel.one-channel
 priority: 1
 source: PXD054559
 ---
