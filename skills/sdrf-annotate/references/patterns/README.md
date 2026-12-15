@@ -10,3 +10,8 @@ matching ones to the annotating agent; a check finding that a card explains name
 - [silac-label-mods](silac-label-mods.md) — SILAC heavy and medium channels carry a Label modification
 - [reagent-sites](reagent-sites.md) — A labelling reagent on lysine and on the peptide N-terminus takes two columns
 - [protein-nterm-acetyl](protein-nterm-acetyl.md) — Protein N-terminal acetylation is a position, written in PP
+- [fractions](fractions.md) — Fractions of one sample share its source name and technical replicate
+- [factor-values](factor-values.md) — A factor value carries the compared groups, with the same values as its characteristic
+- [replicates-batches](replicates-batches.md) — Biological and technical replicates, and batches, are separate columns
+- [tmt-channel-map](tmt-channel-map.md) — One row per file and channel, each channel with its own sample
+- [pulsed-silac-source](pulsed-silac-source.md) — In pulsed SILAC, the light and heavy rows of one file are one sample
