@@ -3,7 +3,9 @@
 Answers the operational question: for each accession in a campaign list (or a
 BigBio checkout), what exists where, and what should happen next?
 
-This is inventory + cheap structural triage by default. Optional ``--deep``
+This is inventory + cheap structural triage by default. Local SDRFs are also
+checked against the review gate (read-only): a local file is ``promote`` only
+when its hash-bound receipt is a current PASS; otherwise its action is ``review``. Optional ``--deep``
 runs existing per-file tools (structure / score / check) on SDRF paths that
 exist. It does not re-annotate and does not judge biology beyond deposit-local
 heuristics already used elsewhere in sdrf-tools.
@@ -47,6 +49,15 @@ ACT_DELETE_SANDBOX = "delete_sandbox"  # blocked-only / empty / superseded
 ACT_REANNOTATE = "reannotate"
 ACT_INSPECT = "inspect"              # needs human / deep pass
 ACT_ANNOTATE = "annotate"            # listed, nothing useful yet
+ACT_REVIEW = "review"                # local SDRF lacks a current passing review receipt
+
+# Review-gate findings on local SDRFs (see tools/review_gate.py)
+REVIEW_APPROVED = "review_approved"
+REVIEW_MISSING = "review_missing"
+REVIEW_STALE = "review_stale"
+REVIEW_FAILED = "review_failed"
+REVIEW_UNKNOWN = "review_state_unavailable"
+REVIEW_BLOCKING = frozenset({REVIEW_MISSING, REVIEW_STALE, REVIEW_FAILED})
 
 
 @dataclass
@@ -240,6 +251,34 @@ def _read_sdrf_rows(path: Path) -> tuple[list[str], list[list[str]]]:
     return header, rows
 
 
+_BRACKET_RE = re.compile(r"^[^\[]*\[(.*)\]$")
+
+
+def _bracket_term(header: str) -> str:
+    m = _BRACKET_RE.match(header)
+    return m.group(1) if m else header
+
+
+_STANDARD_TERMS: frozenset[str] | None = None
+
+
+def _standard_term_names() -> frozenset[str]:
+    """Lowercased term names from the bundled spec TERMS.tsv (empty if unavailable)."""
+    global _STANDARD_TERMS
+    if _STANDARD_TERMS is None:
+        path = Path(__file__).resolve().parent.parent / "spec" / "sdrf-proteomics" / "TERMS.tsv"
+        names: set[str] = set()
+        try:
+            with path.open(encoding="utf-8") as fh:
+                for row in csv.DictReader(fh, delimiter="\t"):
+                    if row.get("term"):
+                        names.add(row["term"].strip().lower())
+        except OSError:
+            pass
+        _STANDARD_TERMS = frozenset(names)
+    return _STANDARD_TERMS
+
+
 def cheap_sdrf_findings(path: Path) -> list[Finding]:
     """Fast, no-network heuristics on one SDRF file."""
     findings: list[Finding] = []
@@ -327,7 +366,107 @@ def cheap_sdrf_findings(path: Path) -> list[Finding]:
                 f"comment[fraction identifier] has non-integer value(s): {sample}{more} "
                 "(use integers; put FAIMS CVs in comment[faims compensation voltage])"))
 
+    # Column names are case-sensitive and lowercase in the spec; validators
+    # accept e.g. characteristics[CSF volume] silently but reviewers fail it.
+    # A miscased *standard* term (characteristics[Organism]) breaks column
+    # lookup downstream → major; a custom column keeping an acronym
+    # (factor value[TMT set]) is a style issue → minor.
+    upper = sorted({h for h in header if h != h.lower()})
+    if upper:
+        standard = _standard_term_names()
+        broken = [h for h in upper if _bracket_term(h).lower() in standard or h.lower() in standard]
+        shown = broken or upper
+        sample = ", ".join(shown[:3])
+        more = f" (+{len(shown) - 3} more)" if len(shown) > 3 else ""
+        findings.append(Finding(
+            "uppercase_column_name", "major" if broken else "minor",
+            f"{'standard ' if broken else ''}column name(s) not lowercase: {sample}{more}"))
+
+    def _col(name: str) -> int | None:
+        return header.index(name) if name in header else None
+
+    def _cell(row: list[str], idx: int | None) -> str:
+        return row[idx].strip() if idx is not None and idx < len(row) else ""
+
+    file_i = _col("comment[data file]")
+    tech_i = _col("comment[technical replicate]")
+
+    # One run = one injection: every row (channel) of a data file shares its
+    # technical replicate (sdrf-tools structure: technical-replicate-varies-within-file).
+    if file_i is not None and tech_i is not None:
+        per_file: dict[str, set[str]] = {}
+        for r in rows:
+            per_file.setdefault(_cell(r, file_i), set()).add(_cell(r, tech_i))
+        varying = sorted(f for f, v in per_file.items() if f and len(v) > 1)
+        if varying:
+            findings.append(Finding(
+                "techrep_varies_within_file", "major",
+                f"{len(varying)} data file(s) carry more than one technical replicate "
+                f"value (e.g. {varying[0]})"))
+
+    # De-duplication coordinate (format-rules): (source, biological replicate,
+    # technical replicate, fraction, label) must be unique across rows.
+    src_i = _col("source name")
+    if src_i is not None and file_i is not None:
+        key_idx = [src_i, _col("characteristics[biological replicate]"), tech_i,
+                   _col("comment[fraction identifier]"), _col("comment[label]")]
+        seen: Counter[tuple[str, ...]] = Counter(
+            tuple(_cell(r, i) for i in key_idx) for r in rows
+        )
+        dups = [k for k, n in seen.items() if n > 1 and k[0]]
+        if dups:
+            findings.append(Finding(
+                "duplicate_row_coordinate", "major",
+                f"{len(dups)} (source, biological replicate, technical replicate, fraction, "
+                f"label) coordinate(s) repeat across rows (e.g. source '{dups[0][0]}')"))
+
     return findings
+
+
+def load_review_receipts(local_annotations: Path | None) -> tuple[Path, dict] | None:
+    """Read the review-gate state for the git repo holding ``local_annotations``.
+
+    Read-only: unlike ``review_gate.review_status`` this never tracks artifacts or
+    rewrites/quarantines the state file. Returns ``(repo_root, artifacts)`` or
+    ``None`` when there is no git repo or no readable state.
+    """
+    if local_annotations is None or not local_annotations.is_dir():
+        return None
+    try:
+        from tools import review_gate
+        root = review_gate.repository_root(local_annotations)
+        path = review_gate.state_path(root)
+        state = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    except Exception:  # noqa: BLE001 - audit must not fail on gate problems
+        return None
+    if not isinstance(state, dict) or not isinstance(state.get("artifacts"), dict):
+        return (root, {}) if state is None else None
+    return root, state["artifacts"]
+
+
+def review_finding(path: Path, receipts: tuple[Path, dict] | None) -> Finding:
+    """Classify one local SDRF against its hash-bound review receipt."""
+    if receipts is None:
+        return Finding(REVIEW_UNKNOWN, "info",
+                       f"{path.name}: review-gate state unavailable (not a git repo or unreadable)")
+    root, artifacts = receipts
+    from tools.review_gate import artifact_digest
+    try:
+        rel = path.resolve().relative_to(root).as_posix()
+    except ValueError:
+        return Finding(REVIEW_UNKNOWN, "info", f"{path.name}: outside the review-gate repository")
+    receipt = (artifacts.get(rel) or {}).get("receipt")
+    if not isinstance(receipt, dict):
+        return Finding(REVIEW_MISSING, "major",
+                       f"{path.name}: no independent review receipt — run sdrf-adversarial-review")
+    if receipt.get("artifact_sha256") != artifact_digest(path):
+        return Finding(REVIEW_STALE, "major",
+                       f"{path.name}: changed after its review — re-review before promote")
+    report = receipt.get("report")
+    if not isinstance(report, dict) or report.get("verdict") != "PASS":
+        return Finding(REVIEW_FAILED, "major", f"{path.name}: review receipt is not a PASS")
+    who = receipt.get("reviewer", "")
+    return Finding(REVIEW_APPROVED, "info", f"{path.name}: review approved ({who})".replace(" ()", ""))
 
 
 _RETURN_CRITERIA_RE = re.compile(
@@ -426,8 +565,11 @@ def choose_action(rec: AccessionAudit) -> str:
     if rec.local_sdrf and not rec.in_datasets:
         if has_blocker:
             return ACT_REANNOTATE
-        if has_major:
+        # Content problems first; an unreviewed file with a known defect is "fix".
+        if any(f.severity == "major" and f.code not in REVIEW_BLOCKING for f in rec.findings):
             return ACT_FIX
+        if codes & REVIEW_BLOCKING:
+            return ACT_REVIEW
         return ACT_PROMOTE
     if rec.local_blocked and not rec.in_datasets and not rec.in_sandbox:
         return ACT_INSPECT
@@ -444,6 +586,8 @@ def audit_accession(
     local_annotations: Path | None,
     deep: bool = False,
     deep_limit_files: int = 2,
+    receipts: tuple[Path, dict] | None = None,
+    check_review: bool = False,
 ) -> AccessionAudit:
     rec = AccessionAudit(accession=accession)
     if accession in datasets:
@@ -492,6 +636,11 @@ def audit_accession(
             )
             rec.findings.append(finding)
 
+    # Local SDRFs are only promotable once independently reviewed (hash-bound receipt).
+    if check_review and has_local and not rec.in_datasets and local_annotations is not None:
+        for name in local_files:
+            rec.findings.append(review_finding(local_annotations / name, receipts))
+
     if rec.in_sandbox and rec.sandbox_kind == "blocked" and not rec.in_datasets:
         rec.findings.append(Finding(
             "sandbox_blocked_only", "info",
@@ -534,10 +683,12 @@ def audit_corpus(
     *,
     local_annotations: Path | None = None,
     deep: bool = False,
+    check_review: bool = True,
 ) -> CorpusReport:
     root = root.resolve()
     datasets = list_accession_dirs(root, "datasets")
     sandbox = list_accession_dirs(root, "sandbox")
+    receipts = load_review_receipts(local_annotations) if check_review else None
     records = [
         audit_accession(
             acc,
@@ -545,6 +696,8 @@ def audit_corpus(
             sandbox=sandbox,
             local_annotations=local_annotations,
             deep=deep,
+            receipts=receipts,
+            check_review=check_review,
         )
         for acc in accessions
     ]

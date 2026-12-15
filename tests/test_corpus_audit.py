@@ -152,3 +152,134 @@ def test_non_integer_fraction_forces_fix(tmp_path: Path):
     rec = report.records[0]
     assert any(f.code == "non_integer_fraction" for f in rec.findings)
     assert rec.action == ACT_FIX
+
+
+def test_uppercase_column_name_severity(tmp_path: Path):
+    """Miscased standard term -> major; custom column keeping an acronym -> minor."""
+    path = tmp_path / "x.sdrf.tsv"
+    path.write_text(
+        "source name\tcomment[data file]\tcharacteristics[Organism]\tfactor value[TMT set]\n"
+        "s1\ta.raw\tHomo sapiens\t1\n"
+    )
+    by = {f.code: f for f in cheap_sdrf_findings(path)}
+    assert by["uppercase_column_name"].severity == "major"
+    assert "characteristics[Organism]" in by["uppercase_column_name"].summary
+
+    path.write_text(
+        "source name\tcomment[data file]\tcharacteristics[CSF volume]\tfactor value[CSF volume]\n"
+        "s1\ta.raw\t1st mL\t1st mL\n"
+    )
+    by = {f.code: f for f in cheap_sdrf_findings(path)}
+    assert by["uppercase_column_name"].severity == "minor"
+
+
+def test_techrep_varies_within_file_and_duplicate_coordinate(tmp_path: Path):
+    """iTRAQ run: channels of one file must share technical replicate; a repeated
+    reference channel across runs must not reuse the same row coordinate."""
+    path = tmp_path / "x.sdrf.tsv"
+    header = ("source name\tcharacteristics[biological replicate]\tcomment[technical replicate]\t"
+              "comment[data file]\tcomment[fraction identifier]\tcomment[label]")
+    rows = [
+        "ref\t1\t1\texp1_F1.raw\t1\tiTRAQ114",
+        "s1\t1\t2\texp1_F1.raw\t1\tiTRAQ115",   # techrep differs inside one file
+        "ref\t1\t1\texp2_F1.raw\t1\tiTRAQ114",   # same coordinate as row 1
+    ]
+    path.write_text(header + "\n" + "\n".join(rows) + "\n")
+    codes = {f.code: f.severity for f in cheap_sdrf_findings(path)}
+    assert codes["techrep_varies_within_file"] == "major"
+    assert codes["duplicate_row_coordinate"] == "major"
+
+
+def test_clean_multiplex_has_no_coordinate_findings(tmp_path: Path):
+    path = tmp_path / "x.sdrf.tsv"
+    header = ("source name\tcharacteristics[biological replicate]\tcomment[technical replicate]\t"
+              "comment[data file]\tcomment[fraction identifier]\tcomment[label]\tfactor value[x]")
+    rows = [
+        "ref_exp1\tpooled\t1\texp1_F1.raw\t1\tiTRAQ114\tref",
+        "s1\t1\t1\texp1_F1.raw\t1\tiTRAQ115\ta",
+        "ref_exp2\tpooled\t1\texp2_F1.raw\t1\tiTRAQ114\tref",
+        "s1\t1\t1\texp2_F1.raw\t1\tiTRAQ116\ta",
+    ]
+    path.write_text(header + "\n" + "\n".join(rows) + "\n")
+    codes = {f.code for f in cheap_sdrf_findings(path)}
+    assert not codes & {"techrep_varies_within_file", "duplicate_row_coordinate", "uppercase_column_name"}
+
+
+def _git_repo_with_annotations(tmp_path: Path, monkeypatch) -> tuple[Path, Path]:
+    import subprocess
+    repo = tmp_path / "campaign"
+    ann = repo / "annotations"
+    ann.mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    state_dir = tmp_path / "gate"
+    monkeypatch.setenv("SDRF_REVIEW_STATE_DIR", str(state_dir))
+    return repo, ann
+
+
+def _write_receipt(tmp_path: Path, rel: str, digest: str, verdict: str = "PASS") -> None:
+    import json
+    state_dir = tmp_path / "gate"
+    state_dir.mkdir(exist_ok=True)
+    (state_dir / "state.json").write_text(json.dumps({
+        "schema_version": 1,
+        "artifacts": {rel: {"receipt": {"artifact_sha256": digest, "reviewer": "r1",
+                                        "report": {"verdict": verdict}}}},
+        "session": {},
+    }))
+
+
+def test_local_sdrf_without_receipt_needs_review(tmp_path: Path, monkeypatch):
+    from tools.corpus_audit import ACT_REVIEW
+    repo, ann = _git_repo_with_annotations(tmp_path, monkeypatch)
+    _write_sdrf(ann / "PXD000040.sdrf.tsv", n_sources=1)
+    root = tmp_path / "bigbio"
+    root.mkdir()
+    rec = audit_corpus(root, ["PXD000040"], local_annotations=ann).records[0]
+    assert any(f.code == "review_missing" for f in rec.findings)
+    assert rec.action == ACT_REVIEW
+    # opting out restores the old heuristic-only behaviour
+    rec = audit_corpus(root, ["PXD000040"], local_annotations=ann, check_review=False).records[0]
+    assert rec.action == ACT_PROMOTE
+
+
+def test_local_sdrf_with_current_pass_receipt_promotes(tmp_path: Path, monkeypatch):
+    from tools.review_gate import artifact_digest
+    repo, ann = _git_repo_with_annotations(tmp_path, monkeypatch)
+    sdrf = ann / "PXD000041.sdrf.tsv"
+    _write_sdrf(sdrf, n_sources=1)
+    _write_receipt(tmp_path, "annotations/PXD000041.sdrf.tsv", artifact_digest(sdrf))
+    root = tmp_path / "bigbio"
+    root.mkdir()
+    rec = audit_corpus(root, ["PXD000041"], local_annotations=ann).records[0]
+    assert any(f.code == "review_approved" for f in rec.findings)
+    assert rec.action == ACT_PROMOTE
+
+
+def test_local_sdrf_changed_after_review_or_failed(tmp_path: Path, monkeypatch):
+    from tools.corpus_audit import ACT_REVIEW
+    from tools.review_gate import artifact_digest
+    repo, ann = _git_repo_with_annotations(tmp_path, monkeypatch)
+    sdrf = ann / "PXD000042.sdrf.tsv"
+    _write_sdrf(sdrf, n_sources=1)
+    _write_receipt(tmp_path, "annotations/PXD000042.sdrf.tsv", "0" * 64)
+    root = tmp_path / "bigbio"
+    root.mkdir()
+    rec = audit_corpus(root, ["PXD000042"], local_annotations=ann).records[0]
+    assert {f.code for f in rec.findings} >= {"review_stale"}
+    assert rec.action == ACT_REVIEW
+    _write_receipt(tmp_path, "annotations/PXD000042.sdrf.tsv", artifact_digest(sdrf), verdict="FAIL")
+    rec = audit_corpus(root, ["PXD000042"], local_annotations=ann).records[0]
+    assert {f.code for f in rec.findings} >= {"review_failed"}
+    assert rec.action == ACT_REVIEW
+
+
+def test_content_defect_outranks_missing_review(tmp_path: Path, monkeypatch):
+    repo, ann = _git_repo_with_annotations(tmp_path, monkeypatch)
+    (ann / "PXD000043.sdrf.tsv").write_text(
+        "source name\tcomment[data file]\tcharacteristics[Organism]\tfactor value[x]\n"
+        "s1\ta.raw\tHomo sapiens\ta\ns2\tb.raw\tHomo sapiens\tb\n"
+    )
+    root = tmp_path / "bigbio"
+    root.mkdir()
+    rec = audit_corpus(root, ["PXD000043"], local_annotations=ann).records[0]
+    assert rec.action == ACT_FIX

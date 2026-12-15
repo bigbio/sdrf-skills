@@ -418,6 +418,7 @@ def cmd_audit_corpus(args: argparse.Namespace) -> int:
         accessions,
         local_annotations=local,
         deep=bool(args.deep),
+        check_review=not args.no_review_gate,
     )
 
     if args.output:
@@ -806,6 +807,9 @@ def main() -> None:
     )
     p.add_argument("--deep", action="store_true",
                    help="Also run structure/score/check (offline) on existing SDRF files")
+    p.add_argument("--no-review-gate", action="store_true",
+                   help="Do not read review-gate receipts for --local-annotations "
+                        "(default: local SDRFs without a current PASS receipt get action 'review')")
     p.add_argument("--limit", type=int, default=None, help="Only audit the first N accessions")
     p.add_argument("--json", action="store_true", help="JSON report to stdout (or with -o)")
     p.add_argument("--tsv", action="store_true", help="TSV report to stdout (or with -o *.tsv)")
