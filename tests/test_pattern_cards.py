@@ -27,7 +27,7 @@ def fenced_blocks(text):
 
 
 def test_there_are_cards():
-    assert len(cards()) >= 8
+    assert len(cards()) >= 10
 
 
 @pytest.mark.parametrize("path", cards(), ids=lambda p: p.stem)

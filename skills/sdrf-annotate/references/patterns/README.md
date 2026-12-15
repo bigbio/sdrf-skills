@@ -15,3 +15,5 @@ matching ones to the annotating agent; a check finding that a card explains name
 - [replicates-batches](replicates-batches.md) — Biological and technical replicates, and batches, are separate columns
 - [tmt-channel-map](tmt-channel-map.md) — One row per file and channel, each channel with its own sample
 - [pulsed-silac-source](pulsed-silac-source.md) — In pulsed SILAC, the light and heavy rows of one file are one sample
+- [iodotmt-labels](iodotmt-labels.md) — iodoTMT sixplex uses channels 126 to 131 and labels cysteine
+- [tolerances](tolerances.md) — Precursor and fragment tolerances are the search settings, each in its own unit
