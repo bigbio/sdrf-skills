@@ -10,6 +10,13 @@ runs existing per-file tools (structure / score / check) on SDRF paths that
 exist. It does not re-annotate and does not judge biology beyond deposit-local
 heuristics already used elsewhere in sdrf-tools.
 
+Cheap findings also encode recurring human-review failures (BigBio P2 themes):
+design characteristics that vary without a matching factor, fractionated runs
+with no fractionation method, biological replicates collapsed within a factor
+group, MS/MSMS spectra numbered as technical replicates, enrichment/IP hints
+without an enrichment column, multiplex runs lacking a preparation batch, and
+bridge/reference sources split by ``_expN`` / ``_plexN`` style suffixes.
+
 Typical Nordic pilot::
 
     sdrf-tools audit-corpus \\
@@ -252,11 +259,42 @@ def _read_sdrf_rows(path: Path) -> tuple[list[str], list[list[str]]]:
 
 
 _BRACKET_RE = re.compile(r"^[^\[]*\[(.*)\]$")
+_PLACEHOLDER_VALUES = frozenset({
+    "", "not available", "not applicable", "n/a", "na", "none", "unknown",
+})
+# Characteristics that encode experimental design (not demographics). When they
+# take ≥2 informative values, reviewers expect a matching factor (or experiment).
+_DESIGN_CHARACTERISTICS = frozenset({
+    "depletion", "enrichment process", "centrifugation", "spiked compound",
+    "growth condition", "sample material", "treatment", "phenotype",
+    "transfection", "genetic modification",
+})
+_CHANNEL_LABEL_RE = re.compile(
+    r"(?i)^(?:itraq|tmtpro|tmt|silac)"
+)
+_ENRICHMENT_HINT_RE = re.compile(
+    r"(?i)\b(?:anti[- ]?flag|3xflag|flag[- ]?tag|affinity[- ]?capture|"
+    r"pull[- ]?down|immunoprecipitat|\bIP\b|co[- ]?IP)\b"
+)
+_MSMS_FILE_RE = re.compile(r"(?i)(?:^|[_\-.])MSMS(?:[_\-.]|$)")
+_MS_ONLY_FILE_RE = re.compile(r"(?i)(?:^|[_\-.])MS(?:[_\-.]|$)")
+_SPLIT_BRIDGE_SOURCE_RE = re.compile(
+    r"(?i)^(?P<stem>.+)[-_](?P<tag>(?:exp|plex|batch|set|rcg)\d+)$"
+)
+_ALIQUOT_SOURCE_RE = re.compile(r"(?i)^(?P<stem>.+?)[-_]?(?P<n>[12])$")
 
 
 def _bracket_term(header: str) -> str:
     m = _BRACKET_RE.match(header)
     return m.group(1) if m else header
+
+
+def _is_placeholder(value: str) -> bool:
+    return value.strip().lower() in _PLACEHOLDER_VALUES
+
+
+def _is_channel_label(value: str) -> bool:
+    return bool(_CHANNEL_LABEL_RE.match(value.strip()))
 
 
 _STANDARD_TERMS: frozenset[str] | None = None
@@ -420,6 +458,195 @@ def cheap_sdrf_findings(path: Path) -> list[Finding]:
                 f"{len(dups)} (source, biological replicate, technical replicate, fraction, "
                 f"label) coordinate(s) repeat across rows (e.g. source '{dups[0][0]}')"))
 
+    # --- Recurring human-review P2 themes (deposit-local heuristics) ---
+
+    factor_cols = [h for h in header if h.lower().startswith("factor value[")]
+    factor_terms = {_bracket_term(h).lower() for h in factor_cols}
+    has_experiment_factor = "experiment" in factor_terms
+
+    # Design characteristic varies but is not a factor (and no experiment factor).
+    # Catches e.g. characteristics[depletion] differing without factor value[depletion].
+    for h in header:
+        if not h.lower().startswith("characteristics["):
+            continue
+        term = _bracket_term(h).lower()
+        if term not in _DESIGN_CHARACTERISTICS:
+            continue
+        i = header.index(h)
+        values = sorted({r[i].strip() for r in rows if i < len(r) and not _is_placeholder(r[i])})
+        if len(values) < 2:
+            continue
+        if term in factor_terms or has_experiment_factor:
+            continue
+        findings.append(Finding(
+            "characteristic_varies_without_factor", "major",
+            f"characteristics[{term}] takes {len(values)} informative values but neither "
+            f"factor value[{term}] nor factor value[experiment] separates them "
+            f"(e.g. {values[0]!r}, {values[1]!r})"))
+
+    # Fractionated rows without a fractionation method (even if another assay
+    # in the same file records one — e.g. GeLC SDS-PAGE vs RCG mixed-mode).
+    frac_i = _col("comment[fraction identifier]")
+    frac_method_i = _col("comment[fractionation method]")
+    if frac_i is not None:
+        if frac_method_i is None:
+            frac_vals = {_cell(r, frac_i) for r in rows if _cell(r, frac_i)}
+            if len(frac_vals) >= 2:
+                findings.append(Finding(
+                    "fractionation_unspecified", "major",
+                    f"{len(frac_vals)} distinct fraction identifiers but "
+                    "comment[fractionation method] is missing"))
+        else:
+            unset_fracs = {
+                _cell(r, frac_i) for r in rows
+                if _cell(r, frac_i) and _is_placeholder(_cell(r, frac_method_i))
+            }
+            if len(unset_fracs) >= 2:
+                findings.append(Finding(
+                    "fractionation_unspecified", "major",
+                    f"{len(unset_fracs)} fraction identifier(s) appear on rows whose "
+                    "comment[fractionation method] is a placeholder"))
+
+    # Independent individuals reused across factor groups but always biolrep=1
+    # (e.g. ST3/ST5 in plaque and bone). Plain "all sources are 1" is advisory
+    # via biolrep_all_ones — do not flood fix from that alone.
+    bio_i = _col("characteristics[biological replicate]")
+    if src_i is not None and bio_i is not None and factor_cols:
+        f_idx = [header.index(h) for h in factor_cols]
+        groups: dict[tuple[str, ...], dict[str, set[str]]] = {}
+        for r in rows:
+            src = _cell(r, src_i)
+            if not src:
+                continue
+            key = tuple(_cell(r, i) for i in f_idx)
+            bucket = groups.setdefault(key, {})
+            bucket.setdefault(src, set()).add(_cell(r, bio_i))
+        collapsed = []
+        for key, by_src in groups.items():
+            if len(by_src) < 2:
+                continue
+            if all(v == {"1"} for v in by_src.values()):
+                collapsed.append((key, frozenset(by_src)))
+        # Same multi-source cast appears under ≥2 factor keys, always as biolrep 1.
+        offenders = []
+        for i, (key_a, srcs_a) in enumerate(collapsed):
+            for key_b, srcs_b in collapsed[i + 1:]:
+                shared = srcs_a & srcs_b
+                if len(shared) >= 2:
+                    offenders.append(sorted(shared))
+                    break
+        if offenders:
+            sources = offenders[0]
+            findings.append(Finding(
+                "biolrep_collapsed_within_factor", "major",
+                f"{len(offenders)} source set(s) recur across factor groups with "
+                f"biological replicate=1 (e.g. {sources[0]!r}, {sources[1]!r}); "
+                "number independent individuals 1..n within each factor group"))
+    # MALDI/spot MS + MSMS spectra numbered as technical replicates of one run.
+    if src_i is not None and file_i is not None and tech_i is not None:
+        by_src_files: dict[str, list[tuple[str, str]]] = {}
+        for r in rows:
+            src = _cell(r, src_i)
+            if src:
+                by_src_files.setdefault(src, []).append((_cell(r, file_i), _cell(r, tech_i)))
+        msms_offenders = []
+        for src, pairs in by_src_files.items():
+            files = [f for f, _ in pairs if f]
+            techs = {t for _, t in pairs if t}
+            has_msms = any(_MSMS_FILE_RE.search(f) for f in files)
+            has_ms = any(_MS_ONLY_FILE_RE.search(f) and not _MSMS_FILE_RE.search(f) for f in files)
+            if has_ms and has_msms and len(techs) > 1:
+                msms_offenders.append(src)
+        if msms_offenders:
+            findings.append(Finding(
+                "ms_msms_as_techreps", "major",
+                f"{len(msms_offenders)} source(s) number MS and MSMS spectra as technical "
+                f"replicates (e.g. {msms_offenders[0]!r}); treat them as one acquisition, "
+                "not replicate injections"))
+
+    # Affinity-capture / IP hints without enrichment annotation.
+    enrich_i = _col("characteristics[enrichment process]")
+    hint_cols = [i for i in (
+        src_i, _col("characteristics[genotype]"), _col("characteristics[genetic modification]"),
+        _col("assay name"), file_i,
+    ) if i is not None]
+    hint_hits = []
+    for r in rows:
+        blob = " ".join(_cell(r, i) for i in hint_cols)
+        if _ENRICHMENT_HINT_RE.search(blob):
+            hint_hits.append(blob[:80])
+    if hint_hits:
+        enrich_vals = (
+            {_cell(r, enrich_i) for r in rows} if enrich_i is not None else set()
+        )
+        if enrich_i is None or all(_is_placeholder(v) for v in enrich_vals):
+            findings.append(Finding(
+                "enrichment_hint_unannotated", "major",
+                "source/genotype/assay/file text suggests affinity capture or IP but "
+                "characteristics[enrichment process] is missing or only placeholders"))
+
+    label_i = _col("comment[label]")
+    labels = {_cell(r, label_i) for r in rows if _cell(r, label_i)} if label_i is not None else set()
+    is_multiplex = any(_is_channel_label(lb) for lb in labels)
+
+    # Multiplex study with several runs but no preparation-batch column.
+    if is_multiplex and file_i is not None:
+        n_files = len({_cell(r, file_i) for r in rows if _cell(r, file_i)})
+        if n_files >= 2 and _col("comment[sample preparation batch]") is None:
+            findings.append(Finding(
+                "multiplex_without_prep_batch", "minor",
+                f"multiplex study spans {n_files} data files without "
+                "comment[sample preparation batch]; identify plexes/batches explicitly"))
+
+    # Shared bridge/reference split into exp/plex-suffixed source names.
+    if src_i is not None and is_multiplex:
+        char_idx = [i for i, h in enumerate(header) if h.lower().startswith("characteristics[")]
+        bridges: dict[tuple[str, ...], list[str]] = {}
+        for r in rows:
+            src = _cell(r, src_i)
+            m = _SPLIT_BRIDGE_SOURCE_RE.match(src)
+            if not m:
+                continue
+            stem = m.group("stem").lower()
+            label = _cell(r, label_i) if label_i is not None else ""
+            fingerprint = (stem, label.lower(), tuple(_cell(r, i).lower() for i in char_idx))
+            bridges.setdefault(fingerprint, [])
+            if src not in bridges[fingerprint]:
+                bridges[fingerprint].append(src)
+        split = [srcs for srcs in bridges.values() if len(srcs) >= 2]
+        if split:
+            findings.append(Finding(
+                "possible_split_reference_sources", "minor",
+                f"{len(split)} stem/label group(s) look like a shared multiplex bridge split "
+                f"across source names (e.g. {split[0][0]!r}, {split[0][1]!r}); prefer one "
+                "identity plus batch/tech metadata when structure allows"))
+
+    # iTRAQ/TMT aliquots of one pool minted as stem1/stem2 sources (pseudoreplication).
+    if src_i is not None and is_multiplex and factor_cols:
+        f_idx = [header.index(h) for h in factor_cols]
+        by_factor: dict[tuple[str, ...], set[str]] = {}
+        for r in rows:
+            src = _cell(r, src_i)
+            if src:
+                by_factor.setdefault(tuple(_cell(r, i) for i in f_idx), set()).add(src)
+        aliquot_pairs = []
+        for sources in by_factor.values():
+            stems: dict[str, set[str]] = {}
+            for src in sources:
+                if _SPLIT_BRIDGE_SOURCE_RE.match(src):
+                    continue  # handled by possible_split_reference_sources
+                m = _ALIQUOT_SOURCE_RE.match(src)
+                if m and len(m.group("stem")) >= 1:
+                    stems.setdefault(m.group("stem").lower(), set()).add(m.group("n"))
+            for stem, nums in stems.items():
+                if nums >= {"1", "2"}:
+                    aliquot_pairs.append(stem)
+        if aliquot_pairs:
+            findings.append(Finding(
+                "possible_aliquot_split_sources", "minor",
+                f"{len(aliquot_pairs)} multiplex factor group(s) have source pairs that look "
+                f"like aliquots of one pool (e.g. stem {aliquot_pairs[0]!r} with 1/2); use one "
+                "source per pool and distinguish aliquots via label/assay"))
     return findings
 
 

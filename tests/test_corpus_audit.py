@@ -193,17 +193,101 @@ def test_techrep_varies_within_file_and_duplicate_coordinate(tmp_path: Path):
 def test_clean_multiplex_has_no_coordinate_findings(tmp_path: Path):
     path = tmp_path / "x.sdrf.tsv"
     header = ("source name\tcharacteristics[biological replicate]\tcomment[technical replicate]\t"
-              "comment[data file]\tcomment[fraction identifier]\tcomment[label]\tfactor value[x]")
+              "comment[data file]\tcomment[fraction identifier]\tcomment[label]\t"
+              "comment[sample preparation batch]\tfactor value[x]")
     rows = [
-        "ref_exp1\tpooled\t1\texp1_F1.raw\t1\tiTRAQ114\tref",
-        "s1\t1\t1\texp1_F1.raw\t1\tiTRAQ115\ta",
-        "ref_exp2\tpooled\t1\texp2_F1.raw\t1\tiTRAQ114\tref",
-        "s1\t1\t1\texp2_F1.raw\t1\tiTRAQ116\ta",
+        "ref_exp1\tpooled\t1\texp1_F1.raw\t1\tiTRAQ114\tplex1\tref",
+        "s1\t1\t1\texp1_F1.raw\t1\tiTRAQ115\tplex1\ta",
+        "ref_exp2\tpooled\t1\texp2_F1.raw\t1\tiTRAQ114\tplex2\tref",
+        "s1\t1\t1\texp2_F1.raw\t1\tiTRAQ116\tplex2\ta",
     ]
     path.write_text(header + "\n" + "\n".join(rows) + "\n")
-    codes = {f.code for f in cheap_sdrf_findings(path)}
-    assert not codes & {"techrep_varies_within_file", "duplicate_row_coordinate", "uppercase_column_name"}
+    by = {f.code: f for f in cheap_sdrf_findings(path)}
+    assert not by.keys() & {"techrep_varies_within_file", "duplicate_row_coordinate",
+                            "uppercase_column_name", "multiplex_without_prep_batch"}
+    # Structure-valid split bridge names are still surfaced for human check.
+    assert by["possible_split_reference_sources"].severity == "minor"
 
+
+def test_timo_review_heuristics(tmp_path: Path):
+    """Cheap findings for recurring BigBio P2 themes from human review."""
+    path = tmp_path / "x.sdrf.tsv"
+
+    # Depletion varies without a matching factor / experiment factor.
+    path.write_text(
+        "source name\tcomment[data file]\tcharacteristics[depletion]\t"
+        "comment[fraction identifier]\tcomment[fractionation method]\tfactor value[spike]\n"
+        "a\ta_F1.raw\tdepletion\t1\tnot available\tneat\n"
+        "a\ta_F2.raw\tdepletion\t2\tnot available\tneat\n"
+        "b\tb.raw\tno depletion\t1\tnot available\tneat\n"
+    )
+    by = {f.code: f.severity for f in cheap_sdrf_findings(path)}
+    assert by["characteristic_varies_without_factor"] == "major"
+    assert by["fractionation_unspecified"] == "major"
+
+    # Biolrep collapsed within a factor group (two individuals both = 1).
+    path.write_text(
+        "source name\tcomment[data file]\tcharacteristics[biological replicate]\t"
+        "factor value[organism part]\n"
+        "ST3\ta.raw\t1\tdental plaque\n"
+        "ST5\tb.raw\t1\tdental plaque\n"
+        "ST3\tc.raw\t1\tpetrous bone\n"
+        "ST5\td.raw\t1\tpetrous bone\n"
+    )
+    by = {f.code: f.severity for f in cheap_sdrf_findings(path)}
+    assert by["biolrep_collapsed_within_factor"] == "major"
+
+    # MS + MSMS spectra of one spot numbered as tech reps.
+    path.write_text(
+        "source name\tcomment[data file]\tcomment[technical replicate]\n"
+        "spot1\tspot1_MS_1.t2d\t1\n"
+        "spot1\tspot1_MSMS_2088_2.t2d\t2\n"
+    )
+    by = {f.code: f.severity for f in cheap_sdrf_findings(path)}
+    assert by["ms_msms_as_techreps"] == "major"
+
+    # FLAG IP hint without enrichment column.
+    path.write_text(
+        "source name\tcomment[data file]\tcharacteristics[genotype]\tfactor value[genotype]\n"
+        "cbx\ta.raw\tCBX6-3xFLAG\tCBX6-3xFLAG\n"
+        "ctrl\tb.raw\tempty vector\tempty vector\n"
+    )
+    by = {f.code: f.severity for f in cheap_sdrf_findings(path)}
+    assert by["enrichment_hint_unannotated"] == "major"
+
+    # Matching factor (or experiment) clears the depletion finding.
+    path.write_text(
+        "source name\tcomment[data file]\tcharacteristics[depletion]\t"
+        "factor value[depletion]\n"
+        "a\ta.raw\tdepletion\tMARS Hu-14\n"
+        "b\tb.raw\tno depletion\tno depletion\n"
+    )
+    codes = {f.code for f in cheap_sdrf_findings(path)}
+    assert "characteristic_varies_without_factor" not in codes
+
+    # Fractionation placeholder on one assay still flags when another assay is set.
+    path.write_text(
+        "source name\tcomment[data file]\tcomment[fraction identifier]\t"
+        "comment[fractionation method]\tfactor value[x]\n"
+        "gel\tg_F1.raw\t1\tNT=SDS PAGE;AC=PRIDE:0000568\tgel\n"
+        "gel\tg_F2.raw\t2\tNT=SDS PAGE;AC=PRIDE:0000568\tgel\n"
+        "rcg\tr_F4.raw\t4\tnot available\trcg\n"
+        "rcg\tr_F5.raw\t5\tnot available\trcg\n"
+    )
+    by = {f.code: f.severity for f in cheap_sdrf_findings(path)}
+    assert by["fractionation_unspecified"] == "major"
+
+    # iTRAQ aliquot-like C1/C2 sources under one factor.
+    path.write_text(
+        "source name\tcomment[data file]\tcomment[label]\t"
+        "comment[technical replicate]\tfactor value[condition]\n"
+        "C1\ta.raw\tiTRAQ114\t1\tctrl\n"
+        "C2\ta.raw\tiTRAQ115\t1\tctrl\n"
+        "T1\tb.raw\tiTRAQ114\t1\ttreat\n"
+        "T2\tb.raw\tiTRAQ115\t1\ttreat\n"
+    )
+    by = {f.code: f.severity for f in cheap_sdrf_findings(path)}
+    assert by["possible_aliquot_split_sources"] == "minor"
 
 def _git_repo_with_annotations(tmp_path: Path, monkeypatch) -> tuple[Path, Path]:
     import subprocess
