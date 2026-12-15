@@ -61,3 +61,56 @@ class TestAccessionToIri:
 
     def test_unknown_ontology_returns_none(self):
         assert OLSClient._accession_to_iri("NOPE:0001", "nope") is None
+
+
+class TestAccessionResolution:
+    """Regression tests: correct modification accessions came back as not found,
+    and the hallucination check then told the annotator to delete them."""
+
+    def test_unimod_uses_the_ols4_purl_iri(self):
+        iri = OLSClient._accession_to_iri("UNIMOD:1", "unimod")
+        assert iri == "http://purl.obolibrary.org/obo/UNIMOD_1"
+
+    def test_psi_mod_has_an_iri(self):
+        iri = OLSClient._accession_to_iri("MOD:02094", "mod")
+        assert iri == "http://purl.obolibrary.org/obo/MOD_02094"
+
+    def test_search_fallback_matches_underscore_short_form(self, monkeypatch):
+        client = OLSClient()
+        doc = {"iri": "http://purl.obolibrary.org/obo/UNIMOD_1", "label": "Acetyl",
+               "short_form": "UNIMOD_1", "obo_id": "UNIMOD:1", "ontology_name": "unimod"}
+        monkeypatch.setattr(client, "_get", lambda endpoint, params=None:
+                            {"response": {"docs": [doc]}})
+        term = client.get_term_by_search("UNIMOD:1")
+        assert term is not None and term.label == "Acetyl"
+
+    def test_search_fallback_rejects_a_different_term(self, monkeypatch):
+        client = OLSClient()
+        doc = {"iri": "http://purl.obolibrary.org/obo/UNIMOD_1006", "label": "other",
+               "short_form": "UNIMOD_1006", "obo_id": "UNIMOD:1006", "ontology_name": "unimod"}
+        monkeypatch.setattr(client, "_get", lambda endpoint, params=None:
+                            {"response": {"docs": [doc]}})
+        assert client.get_term_by_search("UNIMOD:1") is None
+
+    def test_term_lookup_404_is_not_found(self, monkeypatch):
+        import requests
+        client = OLSClient()
+        resp = requests.Response()
+        resp.status_code = 404
+
+        def raise_404(endpoint, params=None):
+            raise requests.HTTPError(response=resp)
+        monkeypatch.setattr(client, "_get", raise_404)
+        assert client.get_term_by_accession("UNIMOD:99999") is None
+
+    def test_term_lookup_outage_is_raised_not_hidden(self, monkeypatch):
+        """A server error or dropped connection must not read as 'does not exist'."""
+        import pytest
+        import requests
+        client = OLSClient()
+
+        def boom(endpoint, params=None):
+            raise requests.ConnectionError("reset")
+        monkeypatch.setattr(client, "_get", boom)
+        with pytest.raises(requests.RequestException):
+            client.get_term_by_accession("UNIMOD:1")

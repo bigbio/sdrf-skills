@@ -20,8 +20,9 @@ from tools.column_ontology_map import (
     UNIMOD_SWAPS,
     try_load_terms_tsv,
 )
-from tools.ols_client import OLSClient, _labels_match
+from tools.ols_client import OLSClient, OLSTerm, _labels_match
 from tools.services import CellosaurusClient
+from tools.unimod_obo import UnimodObo
 from tools.sdrf_parser import (
     SDRFFile,
     parse_modification,
@@ -282,6 +283,7 @@ def detect_hallucinations(
     verify_online: bool = True,
     spec_path: str | Path | None = None,
     cellosaurus_client: CellosaurusClient | None = None,
+    unimod: UnimodObo | None = None,
 ) -> HallucinationReport:
     """Detect ontology hallucinations in an SDRF file.
 
@@ -292,6 +294,8 @@ def detect_hallucinations(
         spec_path: Path to TERMS.tsv for column-ontology mappings.
         cellosaurus_client: Cellosaurus client for cell lines OLS has no term for (created if
             None and verify_online=True).
+        unimod: UNIMOD names from unimod.org, consulted for UNIMOD accessions OLS does not
+            carry (created if None, verify_online=True and no ols_client was given).
 
     Returns:
         HallucinationReport with all findings.
@@ -310,6 +314,8 @@ def detect_hallucinations(
 
     if verify_online and ols_client is None:
         ols_client = OLSClient()
+        if unimod is None:
+            unimod = UnimodObo()
     if verify_online and cellosaurus_client is None:
         cellosaurus_client = CellosaurusClient()
 
@@ -321,7 +327,7 @@ def detect_hallucinations(
 
         if inner == "modification parameters":
             _check_modification_column(sdrf, col_key, report,
-                                       ols_client, verify_online)
+                                       ols_client, verify_online, unimod)
         elif inner in STRUCTURED_COLUMNS or _has_structured_values(sdrf, col_key):
             _check_structured_column(sdrf, col_key, inner, expected_onts,
                                      report, ols_client, verify_online)
@@ -359,6 +365,7 @@ def _check_modification_column(
     report: HallucinationReport,
     ols_client: OLSClient | None = None,
     verify_online: bool = False,
+    unimod: UnimodObo | None = None,
 ) -> None:
     """Check all modification parameter values in a column.
 
@@ -396,6 +403,20 @@ def _check_modification_column(
                 column=col_name, label=value, rows=rows,
                 reason=f"OLS error ({type(exc).__name__}); not verified"))
             continue
+        if term is None and unimod is not None and mod.ac.upper().startswith("UNIMOD:"):
+            # OLS loads an older UNIMOD release; ask UNIMOD itself before calling
+            # a recent accession (UNIMOD:2114 Lactylation) invented.
+            try:
+                name = unimod.name(mod.ac)
+            except (requests.RequestException, OSError) as exc:
+                report.unverified.append(NotedTerm(
+                    column=col_name, label=value, rows=rows,
+                    reason=(f"{mod.ac} not in OLS and UNIMOD unreachable "
+                            f"({type(exc).__name__}); not verified")))
+                continue
+            if name is not None:
+                term = OLSTerm(iri="", label=name, short_form=mod.ac,
+                               ontology_name="unimod")
         if term is None:
             report.hallucinated.append(HallucinatedTerm(
                 column=col_name, accession=mod.ac, label=mod.nt, rows=rows,

@@ -21,6 +21,11 @@ OLS4_BASE = "https://www.ebi.ac.uk/ols4/api"
 _MIN_INTERVAL = 0.1
 
 
+def _norm_id(accession: str) -> str:
+    """UNIMOD_1, unimod:1 and UNIMOD:1 all name the same term."""
+    return accession.strip().upper().replace("_", ":", 1)
+
+
 @dataclass
 class OLSTerm:
     """A resolved ontology term from OLS."""
@@ -131,21 +136,26 @@ class OLSClient:
         encoded_iri = urllib.parse.quote(urllib.parse.quote(iri, safe=""))
         try:
             data = self._get(f"/ontologies/{ontology_id.lower()}/terms/{encoded_iri}")
-        except requests.RequestException:
-            return None
+        except requests.HTTPError as exc:
+            # 404 means OLS has no such term. Anything else (5xx, a dropped
+            # connection) says nothing about the term, so it propagates and the
+            # caller reports the value as unverified rather than as invented.
+            if exc.response is not None and exc.response.status_code == 404:
+                return None
+            raise
 
         return self._api_term_to_term(data)
 
     def get_term_by_search(self, accession: str) -> OLSTerm | None:
         """Fallback: search for an accession via the search endpoint."""
         ontology_id, _ = self._split_accession(accession)
-        terms = self.search_term(accession, ontology_id=ontology_id, exact=True, rows=1)
-        if terms:
-            return terms[0]
-        terms = self.search_term(accession, exact=False, rows=5)
-        for t in terms:
-            if t.short_form.upper() == accession.upper():
-                return t
+        wanted = _norm_id(accession)
+        # OLS4 reports short_form as UNIMOD_1 and obo_id as UNIMOD:1; compare
+        # both normalised, and never accept a hit for a different term.
+        for exact, rows, ont in ((True, 5, ontology_id), (False, 5, None)):
+            for t in self.search_term(accession, ontology_id=ont, exact=exact, rows=rows):
+                if _norm_id(t.short_form) == wanted:
+                    return t
         return None
 
     def resolve_accession(self, accession: str) -> OLSTerm | None:
@@ -248,7 +258,8 @@ class OLSClient:
             "doid": f"http://purl.obolibrary.org/obo/DOID_{local}",
             "pato": f"http://purl.obolibrary.org/obo/PATO_{local}",
             "ms": f"http://purl.obolibrary.org/obo/MS_{local}",
-            "unimod": f"http://www.unimod.org/obo/unimod#UNIMOD:{local}",
+            "unimod": f"http://purl.obolibrary.org/obo/UNIMOD_{local}",
+            "mod": f"http://purl.obolibrary.org/obo/MOD_{local}",
             "hancestro": f"http://purl.obolibrary.org/obo/HANCESTRO_{local}",
             "chebi": f"http://purl.obolibrary.org/obo/CHEBI_{local}",
             "bto": f"http://purl.obolibrary.org/obo/BTO_{local}",
