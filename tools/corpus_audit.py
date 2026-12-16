@@ -10,12 +10,15 @@ runs existing per-file tools (structure / score / check) on SDRF paths that
 exist. It does not re-annotate and does not judge biology beyond deposit-local
 heuristics already used elsewhere in sdrf-tools.
 
-Cheap findings also encode recurring human-review failures (BigBio P2 themes):
-design characteristics that vary without a matching factor, fractionated runs
-with no fractionation method, biological replicates collapsed within a factor
-group, MS/MSMS spectra numbered as technical replicates, enrichment/IP hints
-without an enrichment column, multiplex runs lacking a preparation batch, and
-bridge/reference sources split by ``_expN`` / ``_plexN`` style suffixes.
+Cheap findings also encode recurring human-review failures (BigBio P2 themes and
+Nordic ``review_pilot1`` repairs): design characteristics that vary without a
+matching factor, fractionated runs with no fractionation method, biological
+replicates collapsed within a factor group, MS/MSMS spectra numbered as
+technical replicates, enrichment/IP hints without an enrichment column,
+multiplex runs lacking a preparation batch, bridge/reference sources split by
+``_expN`` / ``_plexN`` style suffixes, clinical/oncology columns without the
+matching template, ``factor value[x]`` without a mirrored characteristics/comment
+column, and EV spike-ins without ``characteristics[cellular component]``.
 
 Typical Nordic pilot::
 
@@ -282,6 +285,27 @@ _SPLIT_BRIDGE_SOURCE_RE = re.compile(
     r"(?i)^(?P<stem>.+)[-_](?P<tag>(?:exp|plex|batch|set|rcg)\d+)$"
 )
 _ALIQUOT_SOURCE_RE = re.compile(r"(?i)^(?P<stem>.+?)[-_]?(?P<n>[12])$")
+_EV_TEXT_RE = re.compile(
+    r"(?i)\b(?:extracellular\s+vesicles?|exosomes?|\brEVs?\b|\bEVs?\b)\b"
+)
+# TERMS.tsv columns licensed only by clinical-metadata / oncology-metadata.
+_CLINICAL_ONLY_TERMS = frozenset({
+    "treatment status", "treatment response", "body mass index", "compound",
+    "dose", "exposure duration", "genetic modification", "height",
+    "menopausal status", "phenotype", "pre-existing condition", "smoking status",
+    "weight",
+})
+_ONCOLOGY_ONLY_TERMS = frozenset({
+    "ann arbor stage", "biopsy site", "clinical data", "clinical history",
+    "disease staging", "dukes stage", "gleason score", "histologic subtype",
+    "last follow up", "metastasis site", "mitotic rate", "survival time",
+    "tumor grading", "tumor mass", "tumor size", "tumor stage", "weiss grade",
+})
+# factor value[x] that need not mirror a characteristics/comment column.
+_FACTOR_MIRROR_EXCEPTIONS = frozenset({
+    "experiment", "batch", "plex", "tmt set", "itraq set", "fraction",
+    "sample fraction", "technical replicate",
+})
 
 
 def _bracket_term(header: str) -> str:
@@ -647,6 +671,78 @@ def cheap_sdrf_findings(path: Path) -> list[Finding]:
                 f"{len(aliquot_pairs)} multiplex factor group(s) have source pairs that look "
                 f"like aliquots of one pool (e.g. stem {aliquot_pairs[0]!r} with 1/2); use one "
                 "source per pool and distinguish aliquots via label/assay"))
+
+    # Declared templates (NT=<name>;VV=...).
+    declared_templates: set[str] = set()
+    for i, hname in enumerate(header):
+        if hname != "comment[sdrf template]":
+            continue
+        for r in rows:
+            raw = _cell(r, i)
+            m = re.search(r"(?i)NT=([^;]+)", raw)
+            if m:
+                declared_templates.add(m.group(1).strip().lower())
+
+    # Clinical / oncology columns require their templates (review_pilot1 / PXD015289).
+    present_terms = {
+        _bracket_term(h).lower()
+        for h in header
+        if h.lower().startswith("characteristics[") or h.lower().startswith("factor value[")
+    }
+    clin_hits = sorted(present_terms & _CLINICAL_ONLY_TERMS)
+    onc_hits = sorted(present_terms & _ONCOLOGY_ONLY_TERMS)
+    if clin_hits and "clinical-metadata" not in declared_templates:
+        findings.append(Finding(
+            "clinical_columns_without_template", "major",
+            f"clinical column(s) {', '.join(clin_hits[:3])}"
+            f"{'…' if len(clin_hits) > 3 else ''} present without "
+            "comment[sdrf template] = clinical-metadata"))
+    if onc_hits and "oncology-metadata" not in declared_templates:
+        findings.append(Finding(
+            "oncology_columns_without_template", "major",
+            f"oncology column(s) {', '.join(onc_hits[:3])}"
+            f"{'…' if len(onc_hits) > 3 else ''} present without "
+            "comment[sdrf template] = oncology-metadata"))
+
+    # factor value[x] must mirror characteristics[x] or comment[x] (format-rules).
+    header_lower = {h.lower() for h in header}
+    orphan_factors = []
+    for h in factor_cols:
+        term = _bracket_term(h).lower()
+        if term in _FACTOR_MIRROR_EXCEPTIONS:
+            continue
+        i = header.index(h)
+        vals = {_cell(r, i) for r in rows}
+        if vals and all(_is_placeholder(v) for v in vals):
+            continue
+        if (f"characteristics[{term}]" not in header_lower
+                and f"comment[{term}]" not in header_lower):
+            orphan_factors.append(term)
+    if orphan_factors:
+        shown = ", ".join(orphan_factors[:3])
+        more = f" (+{len(orphan_factors) - 3} more)" if len(orphan_factors) > 3 else ""
+        findings.append(Finding(
+            "factor_without_matching_column", "major",
+            f"factor value[{orphan_factors[0]}] has no mirroring characteristics/comment "
+            f"column ({shown}{more}); factors must mirror the sample/run property they compare"))
+
+    # EV / exosome spike or material text without cellular component (PXD017542).
+    spike_i = _col("characteristics[spiked compound]")
+    cc_i = _col("characteristics[cellular component]")
+    scan_idx = [i for i in (spike_i, _col("characteristics[sample material]"),
+                            _col("factor value[spiked compound]"), src_i) if i is not None]
+    ev_hit = any(
+        _EV_TEXT_RE.search(" ".join(_cell(r, i) for i in scan_idx))
+        for r in rows
+    )
+    if ev_hit:
+        cc_vals = {_cell(r, cc_i) for r in rows} if cc_i is not None else set()
+        if cc_i is None or all(_is_placeholder(v) for v in cc_vals):
+            findings.append(Finding(
+                "ev_without_cellular_component", "major",
+                "extracellular vesicle / exosome text is present (e.g. spiked compound) but "
+                "characteristics[cellular component] is missing or only placeholders"))
+
     return findings
 
 
