@@ -319,6 +319,9 @@ def detect_hallucinations(
         expected_onts = ont_map.get(inner, [])
         col_key = sdrf.key_for_column(i)
 
+        if inner == "spiked compound":
+            # its AC= is a spiked protein's UniProt accession, which OLS does not serve
+            continue
         if inner == "modification parameters":
             _check_modification_column(sdrf, col_key, report,
                                        ols_client, verify_online)

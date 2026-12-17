@@ -36,6 +36,9 @@ BLOCKER = "blocker"   # the annotation misrepresents the deposit
 MAJOR = "major"       # real defect, but the file still describes the right data
 MINOR = "minor"       # convention drift
 
+SPIKED_COMPOUND = "characteristics[spiked compound]"
+SPIKED_NT_KEY_RE = re.compile(r"(?:^|;)\s*NT\s*=", re.I)
+
 
 @dataclass
 class Finding:
@@ -294,7 +297,8 @@ def audit(
 
     # ---- convention drift --------------------------------------------------
     char_ntac = sorted({
-        c for i, c in enumerate(header) if c.startswith("characteristics[")
+        c for i, c in enumerate(header)
+        if c.startswith("characteristics[") and c.strip().lower() != SPIKED_COMPOUND
         for r in rows if i < len(r) and ("NT=" in r[i] or "AC=" in r[i])
     })
     if char_ntac:
@@ -302,6 +306,13 @@ def audit(
             "characteristics_not_bare_label", MINOR,
             f"{len(char_ntac)} characteristics column(s) use NT=..;AC=.. instead of a bare label",
             ", ".join(char_ntac[:3])))
+    # spiked compound has its own AC= key (a spiked protein's UniProt accession) but no NT= key
+    if any(c.strip().lower() == SPIKED_COMPOUND and i < len(r) and SPIKED_NT_KEY_RE.search(r[i])
+           for i, c in enumerate(header) for r in rows):
+        report.findings.append(Finding(
+            "characteristics_not_bare_label", MINOR,
+            "characteristics[spiked compound] has an NT= key; the compound name is CN=",
+            SPIKED_COMPOUND))
 
     if accession:
         src_ix = _cols(header, "source name")

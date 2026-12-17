@@ -331,6 +331,19 @@ class TestStructuredCVColumns:
         assert report.hallucinated == []
         client.verify_accession.assert_not_called()
 
+    def test_spiked_protein_accession_is_not_sent_to_ols(self):
+        """characteristics[spiked compound] AC= is a UniProt accession (PXD012986: P00698),
+        which OLS does not serve, so a lookup would report it as hallucinated."""
+        client = MagicMock(spec=OLSClient)
+        sdrf = (
+            "source name\tcharacteristics[spiked compound]\n"
+            "s1\tCT=protein;AC=P00698;QY=0.1 pmol\n"
+        )
+        report = detect_hallucinations(sdrf, ols_client=client, verify_online=True)
+        assert report.total_terms_checked == 0
+        assert report.hallucinated == []
+        client.verify_accession.assert_not_called()
+
     def test_reserved_words_do_not_decide_column_style(self):
         """A leading 'not applicable' must not make the column look bare-label."""
         client = self._client()

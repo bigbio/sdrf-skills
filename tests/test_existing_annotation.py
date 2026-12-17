@@ -142,6 +142,23 @@ class TestConventions:
         f = next(f for f in report.findings if f.code == "characteristics_not_bare_label")
         assert f.severity == MINOR
 
+    def test_spiked_protein_accession_is_not_ntac(self):
+        """A spiked protein carries its UniProt accession in AC= (PXD012986: lysozyme P00698)."""
+        row = _row("PXD1-Sample-1", "Homo sapiens", "normal", "r1",
+                   "NT=x;AC=MS:1", "NT=y;AC=MS:2", "1", "1", "r1.raw", "c")
+        report = audit(_sdrf([row + "\tCT=protein;AC=P00698;QY=0.1 pmol"],
+                             HEADER + "\tcharacteristics[spiked compound]"))
+        assert not any(f.code == "characteristics_not_bare_label" for f in report.findings)
+
+    def test_nt_in_spiked_compound_is_ntac(self):
+        """Spiked compound has no NT= key; the compound name is CN=."""
+        row = _row("PXD1-Sample-1", "Homo sapiens", "normal", "r1",
+                   "NT=x;AC=MS:1", "NT=y;AC=MS:2", "1", "1", "r1.raw", "c")
+        report = audit(_sdrf([row + "\tCT=protein;AC=P00698;QY=0.1 pmol;nt=lysozyme"],
+                             HEADER + "\tcharacteristics[spiked compound]"))
+        f = next(f for f in report.findings if f.code == "characteristics_not_bare_label")
+        assert "CN=" in f.summary
+
     def test_detects_source_name_convention_drift(self):
         rows = [_row("Saccharomyces_cerevisiae_1", "Homo sapiens", "normal", "r1",
                      "NT=x;AC=MS:1", "NT=y;AC=MS:2", "1", "1", "r1.raw", "c")]
