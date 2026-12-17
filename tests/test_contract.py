@@ -55,6 +55,12 @@ def test_contract_value_forms():
     assert by["comment[fraction identifier]"].value_form == "integer"
     assert by["characteristics[organism]"].value_form == "bare value"
     assert by["comment[instrument]"].value_form == "NT=<name>;AC=<accession>"
+    assert by["characteristics[spiked compound]"].value_form.startswith("CT=<type>;QY=")
+    assert "SN=" in by["characteristics[pooled sample]"].value_form
+    # samples.tsv splits a cell on '|', so a key form must not use it
+    assert "|" not in by["characteristics[spiked compound]"].value_form
+    sc = {col.name: col for col in template_contract(["ms-proteomics", "single-cell"]).columns}
+    assert sc["characteristics[spatial coordinates]"].value_form == "X=<number>;Y=<number>"
 
 
 def test_contract_fixes_technology_type_for_ms_unions():

@@ -28,6 +28,13 @@ TERM_COMMENT_COLUMNS = {"comment[instrument]", "comment[cleavage agent details]"
                         "comment[fractionation method]", "comment[reduction reagent]",
                         "comment[alkylation reagent]", "comment[ms2 mass analyzer]",
                         "comment[modification parameters]"}
+# characteristics that keep their keys (the templates' pattern validators; QY= and the PS=/AC=/CV= of a
+# peptide/protein/mixture are required by SAMPLE-GUIDELINES.adoc). No '|': samples.tsv splits on it.
+STRUCTURED_CHARACTERISTICS = {
+    "characteristics[spiked compound]": "CT=<type>;QY=<qty>;PS(peptide)/AC(protein)/CV(mixture)[;CN/SP=..]",
+    "characteristics[pooled sample]": "not pooled, pooled or SN=<source>[;SN=..]",
+    "characteristics[spatial coordinates]": "X=<number>;Y=<number>",
+}
 
 
 @dataclass
@@ -120,6 +127,8 @@ def value_form(column: str, section: str) -> str:
         return "integer"
     if column in FREE_TEXT_COLUMNS:
         return "free text"
+    if column in STRUCTURED_CHARACTERISTICS:
+        return STRUCTURED_CHARACTERISTICS[column]
     if section in ("characteristics", "factor value"):
         return "bare value"
     if column in TERM_COMMENT_COLUMNS:
@@ -191,7 +200,8 @@ def template_contract(templates: list[str], terms_path: str | Path | None = None
         "source name first; characteristics[...]; assay name, technology type; comment[...]; factor value[...] last.",
         "(source name, assay name, comment[label]) must be unique per row.",
         "Repeated column names are legal for 'multiple' columns; never suffix them.",
-        "Sample properties (characteristics) carry the bare value; ontology-backed comments take NT=<name>;AC=<accession>.",
+        "Characteristics carry the bare value unless their value form has keys; "
+        "ontology-backed comments take NT=<name>;AC=<accession>.",
         "'not available' / 'not applicable' only where the column permits it (flags below).",
         "comment[label] is 'label free sample' or ONE channel (TMT126, TMT127N, iTRAQ114, SILAC heavy); "
         "a plex name such as TMT10 or TMT11plex is not a label.",
