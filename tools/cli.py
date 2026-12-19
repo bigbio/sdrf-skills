@@ -16,6 +16,7 @@ Usage:
   python -m tools schema-check <file.json>          # evidence manifest / review report vs. its JSON Schema
   python -m tools manifest-coverage <sdrf> <manifest> # columns with values but no evidence claim
   python -m tools audit-existing <file.sdrf.tsv>    # audit an already-annotated dataset
+  python -m tools audit-corpus --root <bigbio> [--accessions list.txt]  # campaign/corpus triage
   python -m tools bruker-dia <url|path>             # DIA windows from Bruker analysis.tdf
   python -m tools search-params <path> [--json]     # extract search parameters from engine config
   python -m tools npx-to-sdrf <file.parquet>        # Olink NPX parquet → SDRF AP
@@ -380,6 +381,69 @@ def cmd_audit_existing(args: argparse.Namespace) -> int:
     return 1 if report.blockers else 0
 
 
+def cmd_audit_corpus(args: argparse.Namespace) -> int:
+    """Triage a campaign accession list (or whole BigBio checkout) vs datasets/sandbox/local."""
+    import json
+    from pathlib import Path
+
+    from tools.corpus_audit import (
+        audit_corpus,
+        discover_all_accessions,
+        load_accessions,
+    )
+
+    root = Path(args.root)
+    if not root.is_dir():
+        print(f"error: --root not a directory: {root}")
+        return 2
+
+    if args.accessions:
+        accessions = load_accessions(Path(args.accessions))
+        if not accessions:
+            print(f"error: no accessions found in {args.accessions}")
+            return 2
+    else:
+        accessions = discover_all_accessions(root)
+
+    if args.limit is not None:
+        accessions = accessions[: max(0, args.limit)]
+
+    local = Path(args.local_annotations) if args.local_annotations else None
+    if local is not None and not local.is_dir():
+        print(f"error: --local-annotations not a directory: {local}")
+        return 2
+
+    report = audit_corpus(
+        root,
+        accessions,
+        local_annotations=local,
+        deep=bool(args.deep),
+        check_review=not args.no_review_gate,
+    )
+
+    if args.output:
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if args.json or out.suffix.lower() == ".json":
+            out.write_text(json.dumps(report.to_dict(), indent=2) + "\n")
+        elif out.suffix.lower() == ".tsv":
+            out.write_text(report.render_tsv())
+        else:
+            out.write_text(report.render_text(max_rows=args.max_rows))
+        print(f"wrote {out}")
+
+    if args.json and not args.output:
+        print(json.dumps(report.to_dict(), indent=2))
+    elif args.tsv and not args.output:
+        print(report.render_tsv(), end="")
+    else:
+        print(report.render_text(max_rows=args.max_rows), end="")
+
+    # Non-zero when any blocker-severity finding exists (showcase gate).
+    blockers = sum(1 for r in report.records if r.severity == "blocker")
+    return 1 if blockers else 0
+
+
 def cmd_curated(args: argparse.Namespace) -> int:
     """Summarise the community-curated SDRFs for accessions, as JSON."""
     import json
@@ -719,6 +783,40 @@ def main() -> None:
     p.add_argument("--json", action="store_true",
                    help="print the report as JSON, with run coverage counts")
 
+    # audit-corpus
+    p = subparsers.add_parser(
+        "audit-corpus",
+        help="Triage campaign accessions against BigBio datasets/sandbox "
+             "(and optional local annotations/) — Nordic pilot entry point",
+    )
+    p.add_argument(
+        "--root",
+        required=True,
+        help="Path to bigbio/sdrf-annotated-datasets checkout (datasets/ + sandbox/)",
+    )
+    p.add_argument(
+        "--accessions",
+        default=None,
+        help="Text file of accessions (one per line). Default: all PXD folders under --root",
+    )
+    p.add_argument(
+        "--local-annotations",
+        default=None,
+        help="Optional campaign annotations/ dir (e.g. NordicSDRF/annotations) "
+             "for local SDRF + *.BLOCKED.md",
+    )
+    p.add_argument("--deep", action="store_true",
+                   help="Also run structure/score/check (offline) on existing SDRF files")
+    p.add_argument("--no-review-gate", action="store_true",
+                   help="Do not read review-gate receipts for --local-annotations "
+                        "(default: local SDRFs without a current PASS receipt get action 'review')")
+    p.add_argument("--limit", type=int, default=None, help="Only audit the first N accessions")
+    p.add_argument("--json", action="store_true", help="JSON report to stdout (or with -o)")
+    p.add_argument("--tsv", action="store_true", help="TSV report to stdout (or with -o *.tsv)")
+    p.add_argument("-o", "--output", default=None, help="Write report to this path (.json/.tsv/.md)")
+    p.add_argument("--max-rows", type=int, default=40,
+                   help="Max priority rows in text summary (default 40)")
+
     # curated
     p = subparsers.add_parser(
         "curated",
@@ -800,6 +898,7 @@ def main() -> None:
         "schema-check": cmd_schema_check,
         "manifest-coverage": cmd_manifest_coverage,
         "audit-existing": cmd_audit_existing,
+        "audit-corpus": cmd_audit_corpus,
         "curated": cmd_curated,
         "bruker-dia": cmd_bruker_dia,
         "reconcile": cmd_reconcile,
