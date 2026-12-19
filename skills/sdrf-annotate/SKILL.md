@@ -498,7 +498,9 @@ Recommend it only when the review gate passed, never for `REVIEW_PENDING_EXTERNA
 The format rules — value encoding, reserved words, modification syntax, UNIMOD swaps, label
 types, row identity — live in one place:
 [references/format-rules.md](references/format-rules.md).
-Read it once per annotation. On top of them:
+Read it once per annotation. Worked examples of the patterns most often written wrong (SILAC labels,
+reagent sites, fractions, factors, channels) are in [references/patterns/README.md](references/patterns/README.md):
+open the cards that fit the dataset. On top of them:
 
 - NEVER re-annotate an already-annotated dataset silently (Step 0.5)
 - NEVER take the archive's structured fields as the record; reconcile (Step 8.5) and write a
