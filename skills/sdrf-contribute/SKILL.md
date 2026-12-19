@@ -90,13 +90,11 @@ audit instead of repeating it, and confirm the user chose `fix` or `reannotate`.
 
 Before contributing, the SDRF must pass validation:
 
-1. **Suggest programmatic validation** — run once per declared `comment[sdrf template]`, each against the rows that declare it; every run must pass:
+1. **Validate the final file with its declared templates together.** Pass one `-t` per template in a single call so that overrides apply. This example assumes the file declares `ms-proteomics` and `human`.
    ```bash
-   pip install sdrf-pipelines
-   parse_sdrf validate-sdrf --sdrf_file datasets/{PXD}/{PXD}.sdrf.tsv --template ms-proteomics
-   # repeat --template <organism/experiment template> for each declared template
+   parse_sdrf validate-sdrf -s datasets/{PXD}/{PXD}.sdrf.tsv -t ms-proteomics -t human
    ```
-   The target repo's CI **SDRF review gate** also checks coordinate collisions and ragged rows on every changed file — reproduce those locally before pushing.
+   Run the target repository's **SDRF review gate** separately before pushing. It also checks coordinate collisions and ragged rows. If a heuristic disagrees with the documented design, record both results and the supporting evidence. Resolve the discrepancy before claiming a clean review.
 
    **Zero-deletion & 2-dot upstream diff guard (mandatory before push and PR):**
    1. Stage only your target dataset folder (`git add datasets/{PXD}/`, never `git add -A`), then run `git diff --cached --name-status` and confirm every line is `A` for a new file (or `M` only on the audited file in an explicit update) — abort if any `D`/`R` or unrelated dataset path appears.
@@ -258,8 +256,12 @@ else
 **Rows**: {row_count} | **Columns**: {col_count}
 **Factor values**: {factor_description}
 
+### Evidence
+{Key sample and run mappings, sources for disputed settings, and any limitations or CI dependencies}
+
 ### Validation
-- [ ] Validated with `parse_sdrf validate-sdrf` (per declared template)
+- [ ] Validated with `parse_sdrf validate-sdrf` (all declared templates together)
+- [ ] Passed the repository SDRF review gate
 - [ ] Ontology terms verified via OLS
 - [ ] Coordinate rows unique; no ragged rows
 - [ ] Clean 2-dot diff against `upstream/main` (`datasets/{PXD}/` only, zero deletions)

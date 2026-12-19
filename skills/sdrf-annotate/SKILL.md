@@ -187,7 +187,7 @@ tree. Based on the gathered context:
 
 1. **Technology**: MS → `ms-proteomics`. Affinity → `affinity-proteomics`
 2. **Organism**: Human → `human`. Mouse/rat → `vertebrates`. Drosophila → `invertebrates`. Plant → `plants`. Microbiome → `metaproteomics` + child
-3. **Experiment type**: DIA → `+ dia-acquisition`. Cell lines → `+ cell-lines`. Single-cell → `+ single-cell`. XL-MS → `+ crosslinking`. Immunopeptidome → `+ immunopeptidomics`
+3. **Experiment type**: DIA → `+ dia-acquisition`. Cell lines → `+ cell-lines`. Single-cell → `+ single-cell`. XL-MS → `+ crosslinking`. Immunopeptidome → `+ immunopeptidomics`. Top-down or middle-down → `+ top-down`. Targeted absolute quantification with a labeled spike-in panel → `+ targeted-proteomics`.
 4. **Clinical/Oncology**: Patient study → `+ clinical-metadata`. Cancer → `+ oncology-metadata`
 
 Present the template selection to the user for confirmation before proceeding.
@@ -238,6 +238,8 @@ the evidence:
 | `characteristics[...]` | as evidenced | bare values, or the keys the contract lists for a structured column; `not available` only where the contract allows it |
 | `factor value[...]` | as designed | the variable(s) the study compares |
 
+Join the sample sheet, supplement or deposited result mapping to the run and channel IDs. In a randomized design, the same file number can represent different conditions for different subjects. Preserve the individual ID across visits and distinguish preparation splits from reinjections. When native and deposited names disagree, keep the deposited filename and cite the mapping. Confirm aliases with hashes or acquisition records before dropping a file.
+
 **Replicates are separate rows, not a longer `files` list — and one `source name` is one biological sample.**
 - Multiple LC-MS technical replicates (re-injections) and fractions of the **same** biological sample **must share a single `source name`**, differentiated by `assay name`, `technical replicate` (`1..n`), `fraction identifier`, and `files` (`comment[data file]`). Minting a distinct `source name` per technical injection (`S1_tech1`, `S1_tech2`) breaks downstream quantitative design parsers.
 - Conversely, independent biological replicates are distinct biological samples and **must have distinct `source name`s** (never collapse multiple `characteristics[biological replicate]` values under one `source name`).
@@ -262,9 +264,7 @@ comment[instrument]	NT=Orbitrap Fusion Lumos;AC=MS:1002732
 comment[modification parameters]	NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed|NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable
 ```
 
-A digest that combines enzymes (Lys-C + trypsin) lists both in `comment[cleavage agent details]`
-separated by `|`; `build` repeats that column. Any other single-value column given several values is
-refused rather than truncated.
+`build` can repeat `comment[cleavage agent details]` for a combined digest (Lys-C + trypsin separated by `|`) even when the contract marks it single-valued. Check the applicable specification and target convention before using that exception. Preserve the complete digestion sequence and any distinct database-search specificity in the protocol. Other single-valued columns reject multiple values in `technical.tsv`.
 
 `comment[sdrf template]` and `technology type` are filled by `build` from the templates you
 pass; do not add them.
@@ -281,11 +281,13 @@ outside the templates, sample properties (`characteristics[...]`, `factor value[
 structural columns: fractions go in `samples.tsv`'s `fraction identifier`.
 
 ```text
-data file	comment[collision energy]
-S1_IP_1.raw	25 NCE;30 NCE;35 NCE
+data file	comment[collision energy]	comment[acquisition date]
+S1_IP_1.raw	25 NCE;30 NCE;35 NCE	2025-03-10
+S1_IP_2.raw	30 NCE	2025-03-11
+S1_IP_3.raw	not available	not available
 ```
 
-Steps 4 and 5 tell you how to find the *values* for these two tables. Step 6 builds.
+If only some files have evidence for a field, leave it out of `technical.tsv` and supply explicit per-file values in `runs.tsv`, including a permitted missing value for uncovered files. If the field is optional and the gap cannot be represented, omit it and preserve the partial evidence in the manifest.
 
 ## Step 4: Find the sample values → `samples.tsv`
 
@@ -300,11 +302,11 @@ allows it. Cell lines: `sdrf-tools cellline lookup <name>`; the translation rule
 Read [references/sample-values.md](references/sample-values.md) for the OLS procedure,
 embeddings/ZOOMA fallbacks, and the specificity and reserved-word rules.
 
-## Step 5: Find the technical values → `technical.tsv`
+## Step 5: Find the technical values → `technical.tsv` and `runs.tsv`
 
 Instrument, cleavage agent, modifications, labels, acquisition method, tolerances, and the
-run-level settings, each as `NT=<name>;AC=<accession>` where the contract says so. Read the
-modifications **out of the deposited search results**, never infer them from the paper:
+run-level settings, each as `NT=<name>;AC=<accession>` where the contract says so. Read search settings from the deposited configuration or parameter export. Follow the selected experiment template for modifications, especially for intact proteins and labeled standards.
+
 `sdrf-tools search-params <file>` reads a MaxQuant `mqpar.xml`/`summary.txt`, a FragPipe
 `fragger.params`, a DIA-NN log or a PD `.msf`/`.pdResult` and prints `technical.tsv` rows,
 plus what it could not map (look those up, do not guess); the acquisition method is a descendant of
@@ -348,7 +350,7 @@ repositories cited in Data Availability → cross-validation) before declaring t
 1. Identify what is being compared (disease vs control? treatment vs untreated? sample class A vs sample class B?)
 2. Add a `factor value[<variable>]` column to `samples.tsv` (e.g., `factor value[disease]`);
    `build` places it last
-3. Copy values from the corresponding `characteristics[<variable>]` column
+3. Copy values from the corresponding `characteristics[<variable>]` column, including the same missing values. Check standards, QC, library and reference samples separately before assigning them to a study group.
 4. If multiple factors → one `factor value[...]` column per factor
 
 **Never leave a multi-group comparison hidden inside `source name` strings.** Whenever a study compares two or more sample classes, conditions, treatments, or biological materials (for example, intestinal fluid vs. carbonate-associated organic matrix), encode the grouping explicitly in a `characteristics[<variable>]` column paired with a matching `factor value[<variable>]` column. If one or more compared materials have no accurate UBERON/BTO anatomical ontology term, set `characteristics[organism part]` to `not available` on those rows rather than forcing an inaccurate anatomical term, and add an explicit free-text column such as `characteristics[sample material]` (or `characteristics[sample group]`) mirrored in `factor value[sample material]` (`build` places custom `characteristics[...]` after contract characteristics and `factor value[...]` columns last).
@@ -371,7 +373,7 @@ Two rows in `technical.tsv`; the third column is `build`'s:
   separate track (`spec/sdrf-proteomics/VERSIONING.adoc`) and go only into `comment[sdrf template]`.
   A file that declares `v1.1.0` or `v1.2.0` was written against a pre-release of 2.0.0 (the draft numbers were never
   released); when you revise such a file, declare `v2.0.0` and check it against the 2.0.0 templates
-- `comment[sdrf annotation tool]` → `manual curation` (or the tool name if applicable)
+- `comment[sdrf annotation tool]` → the actual annotation tool and version in the contract's format, or `manual curation` for manual work. Preserve the provenance of unchanged annotations.
 - `comment[sdrf template]` → filled by `build`, one column per template you passed with `-t`
 
 ## Step 8.5: Reconcile every value against the record — REQUIRED
@@ -429,7 +431,7 @@ question 3). Do not dispatch, approve or run the gate: the reviewer's report and
 caller's job. In a work directory outside git there is no gate; the caller checks the verdict and
 `artifact_sha256`. In Step 10, give the status `REVIEW_PENDING_EXTERNAL`. Never choose this hand-off
 yourself. On an external FAIL, the caller runs this skill again with the findings; edit
-`samples.tsv` / `technical.tsv` and rebuild, never the SDRF directly.
+`samples.tsv`, `technical.tsv` or `runs.tsv` and rebuild, never the SDRF directly.
 
 Otherwise, before Step 10:
 
@@ -437,14 +439,14 @@ Otherwise, before Step 10:
    `sdrf-tools schema-check --print-schema evidence-manifest` prints (fields explained in
    [../sdrf-adversarial-review/references/review-contract.md](../sdrf-adversarial-review/references/review-contract.md)):
    exact source URLs or local paths, every claim's `location` naming the column header and then
-   the rows, unavailable evidence marked as such. Do not invent citations. Then run two checks:
+   the rows, unavailable evidence marked as such. Do not invent citations. For acquisition and search settings, include [evidence for individual runs](../sdrf-adversarial-review/references/review-contract.md#evidence-for-individual-runs). Then run two checks:
    1. `sdrf-tools schema-check <PXD>.evidence.json` must pass. It checks the manifest's shape.
    2. `sdrf-tools manifest-coverage <file.sdrf.tsv> <PXD>.evidence.json` must exit 0. It lists each
       column that holds a value other than `not available` / `not applicable` and that no claim
       names. `pooled` and `anonymized` assert something about the sample, so they need a claim too.
       The reviewer can fail `omission_safety` on such a gap. For each gap, add a claim that cites the
       source of the value. Use a reserved word only when no source supports the value. If you change
-      a value, fix it in `samples.tsv` / `technical.tsv`, rebuild (Step 6), re-run Step 9, then
+      a value, fix it in `samples.tsv`, `technical.tsv` or `runs.tsv`, rebuild (Step 6), re-run Step 9, then
       re-run both checks.
 2. **Track the artifact**: `sdrf-tools review-gate track <file.sdrf.tsv> --cwd <repo-root>`.
 3. **Dispatch a fresh, isolated context** (subagent, hook agent, or equivalent) with only: the
@@ -456,7 +458,7 @@ Otherwise, before Step 10:
    `REVIEW_FAILED` and go to Step 10; do not commit or contribute the SDRF. A pipeline without
    isolated contexts should use the **External reviewer** hand-off above.
 4. **Repair and re-review.** Evaluate each blocker or important finding against the evidence; push
-   back only with concrete counter-evidence. Fix in `samples.tsv` / `technical.tsv`, rebuild,
+   back only with concrete counter-evidence. Fix in `samples.tsv`, `technical.tsv` or `runs.tsv`, rebuild,
    re-validate, then dispatch a **new** fresh reviewer — never ask the previous one to reuse its
    verdict. Escalate to the user after two failed rounds, or when a finding needs scientific
    judgement the evidence does not contain. In unattended mode, stop repairing at that point

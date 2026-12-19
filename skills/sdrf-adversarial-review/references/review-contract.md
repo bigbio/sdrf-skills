@@ -44,6 +44,18 @@ next to the SDRF as `<PXD>.evidence.json`.
 The manifest is provenance, not proof. Re-open cited sources and check that
 they support the stated granularity.
 
+### Evidence for individual runs
+
+`manifest-coverage` checks whether a claim names a column. A single claim can cover the column while its source supports only two of 36 files.
+
+- **Producer.** In the existing claims or a cited table, map each reported acquisition or search setting to the affected `comment[data file]` names, value and source. A documented file-to-method or file-to-search mapping can support a group. Record gaps in `limitations`.
+- **Reviewer.** Join the final SDRF to the primary evidence by filename. Check each distinct file and value, including values repeated across the entire column. Count one acquisition once across multiplexed rows and flag inconsistent acquisition values between channels. Check channel assignments separately.
+- **Report.** In `checks.source_evidence.evidence`, give counts of supported, contradicted and unverified files per claimed field. Identify disagreements and gaps by filename or cite the table listing them. A documented gap in an optional field can be acceptable when the SDRF makes no claim.
+
+Use acquisition timestamps for dates and the active method or scan records for settings. A filename prefix or search import time cannot establish acquisition day. Check stepped energies, isolation width and analyzer settings for overrides. For search tolerances and fixed or variable modifications, check the deposited configuration or parameter export for that search. Observed mass errors and modification hits alone cannot establish its settings.
+
+Check the experiment template before interpreting modifications. For `top-down`, verify known or expected sample modifications. For `targeted-proteomics`, distinguish the heavy labels of standards from labels applied to study samples.
+
 ## Passing report
 
 Schema: `tools/schemas/review-report.schema.json`. `review-gate approve` also

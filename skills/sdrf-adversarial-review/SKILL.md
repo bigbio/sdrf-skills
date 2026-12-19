@@ -62,7 +62,7 @@ during review, discard the review and start again.
 
 ### 3. Run deterministic checks
 
-Run official `parse_sdrf validate-sdrf` for every active template. Also run:
+Run `parse_sdrf validate-sdrf` once with all active templates together (one `-t` per template). Keep any target repository checks separate. Also run:
 
 ```bash
 sdrf-tools structure <artifact>
@@ -91,8 +91,10 @@ could not run.
 3. **Source evidence** — challenge every nontrivial biological and technical
    claim against PRIDE, publication, supplementary data, or raw-file evidence.
    Flag per-sample values inferred only from cohort summaries.
+   Check [coverage by file and field](references/review-contract.md#evidence-for-individual-runs) even for constant columns. Treat unsupported or contradicted acquisition, search or sample assignments as at least `important`.
 4. **File mapping** — compare every `comment[data file]` with repository files;
    look for missing, duplicate, unmatched, or non-raw files.
+   Check proposed aliases against hashes or acquisition records. For claims about quantitative results, verify the file or channel IDs in the quantitative export.
 5. **Design consistency** — recompute sample counts, factors, biological and
    technical replication, fractions, labels, and potential confounders. Verify
    bidirectional sample identity (`one source name = one biological sample`:
@@ -101,6 +103,7 @@ could not run.
    `source name`s) and verify that every multi-group comparison in the study is
    explicitly encoded in `characteristics[...]` + matching `factor value[...]`
    columns rather than hidden inside `source name` strings.
+   Reconstruct assignments from sample IDs, including randomization, paired visits and label swaps. Check the values of mirrored factors row by row, including missing values on standards, pooled QC and reference material.
 6. **Omission safety** — search for unsupported additions disguised as
    specificity and for material evidence the producer omitted (including
    documented experimental/specimen identity — such as cell type, conditioned
