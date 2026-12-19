@@ -91,8 +91,9 @@ source, or re-derive them from a template file:
   `allow_not_available` / `allow_not_applicable` column in TERMS.tsv is true.
 - **Sample properties carry the bare value.** Write `characteristics[...]` as the value
   alone (`HeLa`, `Homo sapiens`); do not wrap it as `NT=<name>;AC=<accession>`. Accession-
-  shaped values such as a Cellosaurus `CVCL_0030` are written as they are. `comment[...]`
-  columns do take `NT=;AC=` where the term is ontology-backed.
+  shaped values such as a Cellosaurus `CVCL_0030` are written as they are. Structured
+  characteristics (`spiked compound`, `pooled sample`, `spatial coordinates`) keep the keys the
+  contract lists. `comment[...]` columns do take `NT=;AC=` where the term is ontology-backed.
 
 ## Which mode?
 
@@ -208,7 +209,8 @@ sdrf-tools contract -t <template1> [-t <template2> ...]
 
 It lists every column of the template union in order, whether it is required, whether it
 takes multiple values, the value form (`bare value`, `NT=<name>;AC=<accession>`,
-`<number> ppm|Da`, `integer`), and which reserved words it permits. Keep it in context; do
+`<number> ppm|Da`, `integer`, or the keys of a structured column such as `spiked compound`),
+and which reserved words it permits. Keep it in context; do
 **not** read `TERMS.tsv`, the template YAMLs or the spec README to learn the same thing.
 
 Pin each template to the version the spec has released (its `latest` in
@@ -233,7 +235,7 @@ the evidence:
 | `assay name` | no | only to override the default (the file stem, shared by every channel of a multiplexed run) |
 | `technical replicate` | no | integer; leave empty on every row when unknown (SDRF 2.0.0: no placeholder 1, the column is then left out) |
 | `fraction identifier` | no | comma list parallel to `files`, the nominal fraction of each file (e.g. `1,2,5` when F03-F04 are missing); default is the position in `files` |
-| `characteristics[...]` | as evidenced | bare values; `not available` only where the contract allows it |
+| `characteristics[...]` | as evidenced | bare values, or the keys the contract lists for a structured column; `not available` only where the contract allows it |
 | `factor value[...]` | as designed | the variable(s) the study compares |
 
 **Replicates are separate rows, not a longer `files` list — and one `source name` is one biological sample.**

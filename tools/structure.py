@@ -44,6 +44,9 @@ DATA_FILE_COLUMN = "comment[data file]"
 TECHNOLOGY_COLUMN = "technology type"
 #: NT=/AC= key-value form. Belongs to comment[...]; sample properties are bare.
 NT_AC_RE = re.compile(r"\b(NT|AC)=", re.I)
+#: spiked compound has its own AC= key but no NT= key (the compound name is CN=).
+SPIKED_COMPOUND_COLUMN = "characteristics[spiked compound]"
+SPIKED_NT_KEY_RE = re.compile(r"(?:^|;)\s*NT\s*=", re.I)
 #: Trailing technical-replicate / re-injection token mistakenly baked into `source name`.
 TECH_REP_SOURCE_RE = re.compile(
     r"^(?P<stem>.+?)[_-](?:tech(?:[_-]?rep)?|inj(?:ection)?|tr)[_-]?(?P<idx>\d+)$",
@@ -383,27 +386,32 @@ def check_characteristics_are_bare(sdrf: SDRFFile) -> list[Finding]:
     identifier itself where the column is an accession ('CVCL_0030' in
     characteristics[cellosaurus accession]). The NT=<label>;AC=<accession> form belongs to
     comment[...] columns. Structured sample properties that legitimately carry keys -- SN= for
-    pooled sample, CT=/QY= for spiked compound -- use other keys and are untouched by this rule.
+    pooled sample, CT=/QY=/PS=/AC=/CN=/CV= for spiked compound -- are not such a pair. In spiked
+    compound AC= is a spiked protein's UniProt accession (SAMPLE-GUIDELINES.adoc, Spiked-in
+    Samples), so that column is checked for an NT= key only.
     """
     findings = []
     for index, column in enumerate(sdrf.columns):
-        if not column.raw_name.strip().lower().startswith("characteristics["):
+        name = column.raw_name.strip().lower()
+        if not name.startswith("characteristics["):
             continue
+        spiked = name == SPIKED_COMPOUND_COLUMN
+        pattern = SPIKED_NT_KEY_RE if spiked else NT_AC_RE
         offenders = sorted(
             v.strip() for v in sdrf.unique_values(sdrf.key_for_column(index))
-            if NT_AC_RE.search(v)
+            if pattern.search(v)
         )
         if offenders:
             shown = ", ".join(repr(o[:48]) for o in offenders[:2])
-            findings.append(
-                Finding(
-                    "characteristics-uses-nt-ac",
-                    f"{len(offenders)} value(s) written as an NT=/AC= pair ({shown}"
-                    f"{', ...' if len(offenders) > 2 else ''}); a sample property is the bare "
-                    "label, or the accession alone where the column is an accession",
-                    column.raw_name,
-                )
-            )
+            more = ", ..." if len(offenders) > 2 else ""
+            if spiked:
+                message = (f"{len(offenders)} value(s) carry an NT= key ({shown}{more}); spiked "
+                           "compound has no NT= key, the compound name is CN=")
+            else:
+                message = (f"{len(offenders)} value(s) written as an NT=/AC= pair ({shown}{more}); "
+                           "a sample property is the bare label, or the accession alone where the "
+                           "column is an accession")
+            findings.append(Finding("characteristics-uses-nt-ac", message, column.raw_name))
     return findings
 
 

@@ -336,6 +336,32 @@ class TestCharacteristicsAreBare:
         content = build([SRC, "characteristics[spiked compound]"], [["s1", "CT=mixture;QY=1 fmol"]])
         assert check_characteristics_are_bare(parse_sdrf(content)) == []
 
+    def test_spiked_protein_accession_is_untouched(self):
+        """A spiked protein carries its UniProt accession in AC= (PXD012986: lysozyme P00698),
+        also when the column is repeated for a second spiked component."""
+        content = build(
+            [SRC, "characteristics[spiked compound]", "characteristics[spiked compound]"],
+            [["s1", "CT=protein;AC=P00698;QY=0.1 pmol", "CT=protein;AC=P02769;QY=1 pmol"]],
+        )
+        assert check_characteristics_are_bare(parse_sdrf(content)) == []
+
+    def test_nt_in_spiked_compound_is_reported(self):
+        """Spiked compound has no NT= key; the compound name is CN=."""
+        content = build(
+            [SRC, "characteristics[spiked compound]"],
+            [["s1", "CT=protein;AC=P00698;QY=0.1 pmol;NT=lysozyme"]],
+        )
+        findings = check_characteristics_are_bare(parse_sdrf(content))
+        assert [f.rule for f in findings] == ["characteristics-uses-nt-ac"]
+        assert "CN=" in findings[0].message
+
+    def test_nt_text_inside_a_spiked_compound_value_is_untouched(self):
+        content = build(
+            [SRC, "characteristics[spiked compound]"],
+            [["s1", "CT=protein;AC=P00698;CN=lysozyme (NT=N-terminal standard)"]],
+        )
+        assert check_characteristics_are_bare(parse_sdrf(content)) == []
+
     def test_comment_columns_are_not_checked(self):
         """comment[...] is exactly where the NT=/AC= form belongs."""
         content = build([SRC, "comment[instrument]"], [["s1", "NT=Q Exactive;AC=MS:1001911"]])
