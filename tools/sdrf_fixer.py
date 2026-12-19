@@ -210,10 +210,14 @@ def _fix_unimod_swap(mod_str: str) -> tuple[str | None, str]:
         reason = f"{mod.ac} = {known}, not {mod.nt}"
         return fixed, reason
 
-    # Fix TA= -> PP= for positional parameters
-    if mod.ta in ("Protein N-term", "Protein C-term", "Any N-term", "Any C-term"):
-        fixed = mod_str.replace(f"TA={mod.ta}", f"PP={mod.ta}")
-        reason = f"Positional parameter should use PP=, not TA="
+    # Fix TA= -> PP= when TA holds only a position (any case) and there is no PP=;
+    # a mix of residues and a position needs a second column, so it is left for review
+    canonical = {"protein n-term": "Protein N-term", "protein c-term": "Protein C-term",
+                 "any n-term": "Any N-term", "any c-term": "Any C-term"}
+    position = canonical.get(" ".join((mod.ta or "").split()).lower())
+    if position and not mod.pp:
+        fixed = mod_str.replace(f"TA={mod.ta}", f"PP={position}")
+        reason = "Positional parameter should use PP=, not TA="
         return fixed, reason
 
     return None, ""

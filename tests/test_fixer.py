@@ -192,3 +192,19 @@ class TestIndividualFixers:
         assert ".1" not in fixed.splitlines()[0]
         assert fixed.splitlines()[0].count("comment[modification parameters]") == 2
         assert any(f.pattern == "pandas_header_suffix" for f in report.fixes)
+
+    def test_position_in_ta_moves_to_pp_in_any_case(self):
+        content = (
+            "source name\tcomment[modification parameters]\n"
+            "s1\tNT=Acetyl;AC=UNIMOD:1;TA=protein N-term;MT=Variable\n"
+        )
+        fixed, report = fix_sdrf(content)
+        assert "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable" in fixed
+        assert "TA=" not in fixed.splitlines()[1]
+
+    def test_residue_and_position_in_ta_is_left_for_review(self):
+        # needs a second column (residue in one, position in the other); not fixable inside one cell
+        cell = "NT=TMTpro;AC=UNIMOD:2016;TA=K,Protein N-term;MT=Fixed"
+        content = "source name\tcomment[modification parameters]\ns1\t" + cell + "\n"
+        fixed, _report = fix_sdrf(content)
+        assert cell in fixed

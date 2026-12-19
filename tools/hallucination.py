@@ -225,6 +225,10 @@ def _check_unimod_swap(accession: str, name: str) -> UnimodSwap | None:
     return None
 
 
+# positions of a modification (PP= values other than Anywhere), compared case-insensitively
+_POSITIONS = {"protein n-term", "protein c-term", "any n-term", "any c-term"}
+
+
 def _check_modification_cell(
     value: str, column_name: str, row_indices: list[int]
 ) -> tuple[list[VerifiedTerm], list[UnimodSwap], list[str]]:
@@ -246,12 +250,18 @@ def _check_modification_cell(
             f"MT= should be 'Fixed' or 'Variable', got '{mod.mt}'"
         )
 
-    # Check TA= vs PP=
-    if mod.ta and len(mod.ta) > 1 and not mod.pp:
-        # TA should be a single amino acid letter; multi-char suggests PP
-        if mod.ta in ("Protein N-term", "Protein C-term", "Any N-term", "Any C-term"):
+    # Check TA= vs PP=: TA holds residues (or the Unimod site N-term/C-term), PP the position
+    positions = [t.strip() for t in (mod.ta or "").split(",")
+                 if " ".join(t.split()).lower() in _POSITIONS]
+    if positions:
+        if len(positions) == len([t for t in mod.ta.split(",") if t.strip()]) and not mod.pp:
             warnings.append(
                 f"TA='{mod.ta}' looks like a positional parameter; use PP= instead"
+            )
+        else:
+            warnings.append(
+                f"TA='{mod.ta}' mixes residues or PP= with a position ({', '.join(positions)}); "
+                "write the residues in TA= and the position in PP=, one column per position"
             )
 
     # UNIMOD swap check (offline, no API needed)
