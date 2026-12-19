@@ -690,3 +690,58 @@ class TestOLSAndCellosaurusFallbacks:
                                        cellosaurus_client=cello)
         assert len(report.hallucinated) == 1
         cello.names.assert_not_called()
+
+
+class TestModificationAccessionFallback:
+    """OLS's UNIMOD copy lags UNIMOD itself (UNIMOD:2114 Lactylation is absent),
+    so a correct accession must not be called hallucinated on OLS's word alone."""
+
+    @staticmethod
+    def _sdrf(value):
+        return ("source name\tcomment[modification parameters]\n"
+                f"s1\t{value}\n")
+
+    @staticmethod
+    def _unimod(text):
+        from tools.unimod_obo import UnimodObo
+        return UnimodObo.from_text(text)
+
+    def test_accession_missing_from_ols_but_in_unimod_is_verified(self):
+        client = MagicMock(spec=OLSClient)
+        client.resolve_accession.return_value = None
+        unimod = self._unimod("[Term]\nid: UNIMOD:2114\nname: Lactylation\n")
+        report = detect_hallucinations(
+            self._sdrf("NT=Lactylation;AC=UNIMOD:2114;TA=K;MT=Variable"),
+            ols_client=client, verify_online=True, unimod=unimod)
+        assert report.hallucinated == [] and report.mismatched == []
+        assert any(v.accession == "UNIMOD:2114" for v in report.verified)
+
+    def test_unimod_fallback_still_catches_other_chemistry(self):
+        client = MagicMock(spec=OLSClient)
+        client.resolve_accession.return_value = None
+        unimod = self._unimod("[Term]\nid: UNIMOD:2114\nname: Lactylation\n")
+        report = detect_hallucinations(
+            self._sdrf("NT=Succinyl;AC=UNIMOD:2114;TA=K;MT=Variable"),
+            ols_client=client, verify_online=True, unimod=unimod)
+        assert len(report.mismatched) == 1
+
+    def test_absent_from_both_is_hallucinated(self):
+        client = MagicMock(spec=OLSClient)
+        client.resolve_accession.return_value = None
+        unimod = self._unimod("[Term]\nid: UNIMOD:1\nname: Acetyl\n")
+        report = detect_hallucinations(
+            self._sdrf("NT=Lactylation;AC=UNIMOD:99999;TA=K;MT=Variable"),
+            ols_client=client, verify_online=True, unimod=unimod)
+        assert len(report.hallucinated) == 1
+
+    def test_unimod_unreachable_is_unverified_not_hallucinated(self):
+        import requests
+        client = MagicMock(spec=OLSClient)
+        client.resolve_accession.return_value = None
+        unimod = MagicMock()
+        unimod.name.side_effect = requests.ConnectionError("down")
+        report = detect_hallucinations(
+            self._sdrf("NT=Lactylation;AC=UNIMOD:2114;TA=K;MT=Variable"),
+            ols_client=client, verify_online=True, unimod=unimod)
+        assert report.hallucinated == []
+        assert len(report.unverified) == 1
