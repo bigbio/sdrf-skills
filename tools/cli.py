@@ -415,16 +415,20 @@ def cmd_provenance(args: argparse.Namespace) -> int:
                                   ("usd", args.usd)) if v is not None}
         actor = {"kind": args.actor_kind, "name": args.actor_name, "version": args.version,
                  "model": args.model, "effort": args.effort, "role": args.role}
+        messages: list[str] = []
         path, entry = append(
             args.sdrf_file, step=args.step, actor=actor, record_path=args.record, base_sdrf=args.base_sdrf,
             dataset=args.dataset, review_report=args.review_report, verdict=args.verdict,
             independent=args.independent, findings=args.findings, changes=changes, diff_from=args.diff_from,
             addresses=[parse_address(a) for a in args.addresses or []], evidence=args.evidence,
             cost=cost or None, note=args.note, recorded_at=args.recorded_at,
+            keep_evidence_digest=args.keep_evidence_digest, messages=messages,
         )
     except ProvenanceInputError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
+    for message in messages:
+        print(message, file=sys.stderr)
     print(f"{path}: entries[{entry['index']}] {entry['step']} by {entry['actor']['name']} "
           f"({entry['actor']['role']}), sha256 {entry['sha256_after'][:12]}")
     return 0
@@ -901,6 +905,9 @@ def main() -> None:
                          "or id:ID for an all-digit id)")
     pa.add_argument("--evidence", default=None,
                     help="Evidence manifest to digest (default: <stem>.evidence.json if it exists)")
+    pa.add_argument("--keep-evidence-digest", action="store_true",
+                    help="manual-edit / bulk-update: leave the manifest's artifact_sha256 as it is (by default it "
+                         "moves to the new digest when it described the version just edited)")
     pa.add_argument("--input-tokens", type=int, default=None)
     pa.add_argument("--output-tokens", type=int, default=None)
     pa.add_argument("--usd", type=float, default=None)
@@ -923,7 +930,9 @@ def main() -> None:
     pc.add_argument("--base-record", default=None,
                     help="The published record (with --base-sdrf): the new record must start with its entries")
     pc.add_argument("--require-review", action="store_true",
-                    help="Require an independent PASS review of the final content and no open blocking finding")
+                    help="Require an independent PASS review of the final content (a person's manual-edit entries "
+                         "may follow it, and may be all an update adds to the published file) and no open "
+                         "blocking finding")
     pc.add_argument("--json", action="store_true", help="Machine-readable output")
     ps = prov_sub.add_parser(
         "summary",

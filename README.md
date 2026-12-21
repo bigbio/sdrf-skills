@@ -194,7 +194,10 @@ changed, and the SDRF's content digest before and after. The digests chain the e
 appended to the published record. `sdrf-tools provenance summary` counts facts over a record or a whole
 `datasets/` tree (datasets per producing model, review rounds, findings fixed per category, share of
 datasets whose final content was independently reviewed, counting a dataset with several SDRFs only
-when every one of them was); it gives no score. Schema:
+when every one of them was, and apart from it the share whose final content has a person's edits that no
+review entry covers); it gives no score. `provenance check --require-review` accepts a person's correction
+(`--step manual-edit --actor-kind human`) without a new review entry, since the maintainer who approves
+the PR reviews it; an agent's change still needs a review. Schema:
 `sdrf-tools schema-check --print-schema provenance-record`.
 
 ## How it works

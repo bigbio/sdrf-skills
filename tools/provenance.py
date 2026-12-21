@@ -20,6 +20,13 @@ without regard to case or surrounding space, as SDRF headers are). That is decla
 after the review leaves the evidence manifest bound to the reviewed content, so `check` accepts an
 ``artifact_sha256`` from anywhere in a trailing run of stamp entries.
 
+A person may correct a reviewed or published SDRF later (for instance after feedback from the
+original authors) with one ``manual-edit`` entry by ``actor.kind`` ``human``: ``append`` then moves
+the evidence manifest's ``artifact_sha256`` to the new digest, and ``check --require-review``
+accepts the edit without a new review entry, because the pull request's review by a maintainer is
+its review. Such content is reported as having a person's edits that no review entry covers, and `summary`
+does not count it as independently reviewed. Agent and pipeline changes still need a review.
+
 This module is stdlib-only, like the review gate, so the check runs in a CI job that installed
 the package with ``--no-deps``: it imports only the standard library, ``tools.json_schema`` and
 ``tools.review_gate`` (and the stdlib-only modules ``manifest_errors`` loads when it runs).
@@ -28,10 +35,12 @@ the package with ``--no-deps``: it imports only the standard library, ``tools.js
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import os
 import re
+import tempfile
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass, field
@@ -255,6 +264,53 @@ def reviewed_final(record: dict[str, Any]) -> int | None:
     return None
 
 
+def is_human_edit(entry: dict[str, Any]) -> bool:
+    """A correction by a person: step manual-edit, actor.kind human (any role)."""
+    return entry["step"] == "manual-edit" and entry["actor"]["kind"] == "human"
+
+
+def _independent_pass(entry: dict[str, Any]) -> bool:
+    review = entry.get("review")
+    return (entry["step"] == "review" and review["verdict"] == "PASS" and review["independent"]
+            and entry["actor"]["role"] == "reviewer")
+
+
+def review_before_human_edits(record: dict[str, Any]) -> int | None:
+    """Index of the review `check --require-review` accepts for the final content, or None.
+
+    That is `reviewed_final`, or else the last independent PASS review by a reviewer that only
+    stamp entries, manual-edit entries by a person (actor.kind human) and further PASS reviews
+    follow. A person's correction after the review is reviewed by the maintainer who approves the
+    pull request, not by an entry in the record; agent or pipeline changes after the review
+    (annotate, revise, bulk-update, manual-edit by an agent or pipeline, import) are not accepted.
+    A later FAIL review withdraws the PASS, as in `reviewed_final`.
+    """
+    strict = reviewed_final(record)
+    if strict is not None:
+        return strict
+    entries = record["entries"]
+    for i in range(len(entries) - 1, -1, -1):
+        entry = entries[i]
+        if entry["step"] == "review" and entry["review"]["verdict"] == "FAIL":
+            return None
+        if _independent_pass(entry):
+            return i
+        if not (entry["step"] in ("stamp", "review") or is_human_edit(entry)):
+            return None
+    return None
+
+
+def human_edits_after_review(record: dict[str, Any]) -> list[int]:
+    """Indices of the manual-edit entries by a person after the last independent PASS review by a
+    reviewer (after the start when there is none): content that only the pull request's review
+    covers. Empty when `reviewed_final` holds."""
+    if reviewed_final(record) is not None:
+        return []
+    entries = record["entries"]
+    last = max((i for i, e in enumerate(entries) if _independent_pass(e)), default=-1)
+    return [i for i in range(last + 1, len(entries)) if is_human_edit(entries[i])]
+
+
 def stamp_tail_digests(record: dict[str, Any]) -> set[str]:
     """The final digest and, when the record ends with stamp entries, every digest in that run
     of stamps back to the content before the first of them (the content a review covered)."""
@@ -288,7 +344,18 @@ class CheckReport:
     record: str
     digest: str | None = None
     entries: int = 0
+    #: The independent PASS review that covers the final content with only stamps after it, or
+    #: None. This, not `accepted_review`, is "independently reviewed".
     reviewed_entry: int | None = None
+    #: The review `--require-review` accepted: `reviewed_entry`, or a review followed by a
+    #: person's corrections (see `review_before_human_edits`).
+    accepted_review: int | None = None
+    #: Manual-edit entries by a person after the last review: the final content was changed by a
+    #: person after it, and only the pull request's review covers that change.
+    human_edits_after_review: list[int] = field(default_factory=list)
+    #: With --base-sdrf: True when the review requirement was met because every entry the update
+    #: adds to the published content is a person's manual-edit or a stamp.
+    published_content_only_human_edits: bool = False
     problems: list[str] = field(default_factory=list)
 
     @property
@@ -302,6 +369,9 @@ class CheckReport:
             "sha256": self.digest,
             "entries": self.entries,
             "reviewed_entry": self.reviewed_entry,
+            "accepted_review": self.accepted_review,
+            "human_edits_after_review": self.human_edits_after_review,
+            "published_content_only_human_edits": self.published_content_only_human_edits,
             "ok": not self.problems,
             "problems": self.problems,
         }
@@ -309,26 +379,44 @@ class CheckReport:
     def render(self) -> str:
         head = (f"{self.record}: {self.entries} entr{'y' if self.entries == 1 else 'ies'} for {self.sdrf}"
                 if self.entries else f"{self.record} for {self.sdrf}")
+        notes = []
+        if self.human_edits_after_review:
+            edits = ", ".join(map(str, self.human_edits_after_review))
+            if self.accepted_review is not None:
+                notes.append(f"the final content was changed by a person after the last review in "
+                             f"entries[{self.accepted_review}] (entries {edits}); no review entry covers those "
+                             "changes, the pull request review does")
+            else:
+                notes.append(f"the final content has changes by a person that no review entry in the record "
+                             f"covers (entries {edits})")
         if not self.problems:
             reviewed = ("" if self.reviewed_entry is None
                         else f"; final content reviewed in entries[{self.reviewed_entry}]")
-            return f"{head}: OK{reviewed}"
+            return "\n".join([f"{head}: OK{reviewed}"] + [f"  note: {n}" for n in notes])
         lines = [f"{head}: {len(self.problems)} problem(s):"]
         lines += [f"  - {problem}" for problem in self.problems]
+        lines += [f"  note: {n}" for n in notes]
         return "\n".join(lines)
 
 
-def _base_checks(record: dict[str, Any], base_sdrf: Path | None, base_record: dict[str, Any] | None) -> list[str]:
-    """Update checks. A base record comes with its base SDRF (`check` refuses one without the
-    other), so the published record's own start is not checked again: it was checked when it
-    was published, and its entries must be an exact prefix of the new ones."""
+def _base_checks(record: dict[str, Any], base_sdrf: Path | None,
+                 base_record: dict[str, Any] | None) -> tuple[list[str], int | None]:
+    """Update checks: (problems, published), where `published` is how many leading entries
+    describe content already published on the base (None without a base SDRF, or when the
+    update does not continue from it). A base record comes with its base SDRF (`check` refuses
+    one without the other), so the published record's own start is not checked again: it was
+    checked when it was published, and its entries must be an exact prefix of the new ones.
+
+    `published` is len(base record) with a base record; without one, 0 when entries[0] starts
+    from the base digest, and 1 when entries[0] is an import whose sha256_after is the base
+    digest (it describes the published file and adds no content)."""
     entries = record["entries"]
     problems: list[str] = []
     base_digest = sdrf_digest(base_sdrf) if base_sdrf is not None else None
     if base_record is not None:
         old = base_record.get("entries") if isinstance(base_record, dict) else None
         if not isinstance(old, list) or not old:
-            return ["the base record has no entries"]
+            return ["the base record has no entries"], None
         if len(old) > len(entries) or entries[: len(old)] != old:
             changed = next((i for i, (a, b) in enumerate(zip(old, entries)) if a != b), min(len(old), len(entries)))
             problems.append(f"the record does not start with the {len(old)} entries of the base record "
@@ -337,17 +425,29 @@ def _base_checks(record: dict[str, Any], base_sdrf: Path | None, base_record: di
         if base_digest is not None and last != base_digest:
             problems.append("the base record's last sha256_after does not match the base SDRF; "
                             "the base file was changed without a provenance entry")
-        return problems
+        return problems, (None if problems else len(old))
     first = entries[0]
     if base_digest is None:
         if first["sha256_before"] is not None:
             problems.append("entries[0].sha256_before is set, but there is no base SDRF: a new file's "
                             "first entry has sha256_before null (pass --base-sdrf for an update)")
-    elif not (first["sha256_before"] == base_digest
-              or (first["step"] == "import" and first["sha256_after"] == base_digest)):
-        problems.append("entries[0] does not start from the base SDRF: its sha256_before must be the "
-                        "base digest, or it must be an import entry whose sha256_after is the base digest")
-    return problems
+        return problems, None
+    if first["sha256_before"] == base_digest:
+        return problems, 0
+    if first["step"] == "import" and first["sha256_after"] == base_digest:
+        return problems, 1
+    problems.append("entries[0] does not start from the base SDRF: its sha256_before must be the "
+                    "base digest, or it must be an import entry whose sha256_after is the base digest")
+    return problems, None
+
+
+def _undeclared_columns(base_sdrf: Path, sdrf: Path, added: list[dict[str, Any]]) -> list[str]:
+    """Columns that differ between the base SDRF and the SDRF but that no added manual-edit by a
+    person declares and, when a stamp was added, that are not stamp columns."""
+    allowed = {column_name(c) for e in added if is_human_edit(e) for c in e.get("changes", {}).get("columns", [])}
+    if any(e["step"] == "stamp" for e in added):
+        allowed |= STAMP_COLUMNS
+    return [c for c in diff_tables(base_sdrf, sdrf)["columns"] if column_name(c) not in allowed]
 
 
 def _evidence_problems(evidence: Path, accepted: set[str]) -> list[str]:
@@ -370,7 +470,31 @@ def check(
     base_record: str | Path | None = None,
     require_review: bool = False,
 ) -> CheckReport:
-    """Check a record against its SDRF. Raises ProvenanceInputError on unreadable input."""
+    """Check a record against its SDRF. Raises ProvenanceInputError on unreadable input.
+
+    With `require_review`, the final content passes when one of these holds:
+
+    1. An independent PASS review by a reviewer covers it (`reviewed_final`: only stamp entries
+       after it, and no later FAIL review).
+    2. Such a review is followed only by stamp entries, further PASS reviews and manual-edit
+       entries by a person (actor.kind human, any role); no later FAIL review
+       (`review_before_human_edits`). The maintainer's review of the pull request reviews those
+       edits.
+    3. With `base_sdrf` (an update of a published file), the update continues from the base
+       without problems, and every entry it adds is a manual-edit by a person or a stamp. The
+       entries it adds are those after the base record's entries; without a base record, all
+       entries when entries[0].sha256_before is the base digest, or those after entries[0] when
+       entries[0] is an import whose sha256_after is the base digest. Content already published
+       is not gated again, whether or not a review in the published record covers it. The columns
+       that really differ between the base SDRF and the SDRF must be among those the person's
+       manual-edit entries declare, plus the stamp columns when a stamp was added, so that an
+       agent's change recorded as a stamp does not pass unreviewed.
+
+    Any other change after the last review (annotate, revise, bulk-update, import, manual-edit by an
+    agent or pipeline) fails, and so does an open blocking finding in any entry, in all three cases.
+    The report's `reviewed_entry` is only case 1; `human_edits_after_review` lists the person's
+    edits that no review entry covers.
+    """
     if base_record and not base_sdrf:
         raise ProvenanceInputError("--base-record needs --base-sdrf: pass the published SDRF with its record")
     sdrf = Path(sdrf)
@@ -391,12 +515,27 @@ def check(
     if entries[-1]["sha256_after"] != report.digest:
         report.problems.append("the last entry's sha256_after is not the SDRF's current digest; "
                                "the file changed after the last entry (append one) or the record belongs to another file")
-    report.problems.extend(_base_checks(record, Path(base_sdrf) if base_sdrf else None, base))
+    base_problems, published = _base_checks(record, Path(base_sdrf) if base_sdrf else None, base)
+    report.problems.extend(base_problems)
     report.reviewed_entry = reviewed_final(record)
+    report.accepted_review = review_before_human_edits(record)
+    report.human_edits_after_review = human_edits_after_review(record)
     if require_review:
-        if report.reviewed_entry is None:
-            report.problems.append("no independent PASS review by a reviewer covers the final content "
-                                   "(only stamp entries may follow it)")
+        if report.accepted_review is None:
+            added = entries[published:] if published is not None else None
+            if added is not None and all(is_human_edit(e) or e["step"] == "stamp" for e in added):
+                undeclared = _undeclared_columns(Path(base_sdrf), sdrf, added)
+                if undeclared:
+                    report.problems.append(
+                        "the SDRF differs from the base SDRF in columns that no manual-edit entry by a person "
+                        f"declares and a stamp may not change: {', '.join(undeclared)}")
+                else:
+                    report.published_content_only_human_edits = True
+            else:
+                report.problems.append(
+                    "no independent PASS review by a reviewer covers the final content (only stamp entries "
+                    "and manual-edit entries by a person may follow it"
+                    + (", or, for an update, the entries added to the published content)" if base_sdrf else ")"))
         report.problems.extend(open_blocking_findings(record))
     evidence_file = Path(evidence) if evidence else evidence_path_for(sdrf)
     if evidence or (require_review and evidence_file.exists()):
@@ -578,6 +717,61 @@ def parse_address(text: str) -> dict[str, Any]:
     return address
 
 
+#: Steps after which `append` moves the evidence manifest's artifact_sha256 to the new digest.
+EVIDENCE_FOLLOWS = {"manual-edit", "bulk-update"}
+_DIGEST_FIELD = re.compile(rb'("artifact_sha256"\s*:\s*")([0-9a-f]{64})(")')
+
+
+def _write_atomic(path: Path, data: bytes) -> None:
+    """Write through a temporary file in the same directory and replace, keeping the file's mode.
+    A symbolic link is kept: the file it points to is replaced."""
+    path = path.resolve()
+    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+        if path.exists():
+            os.chmod(tmp, path.stat().st_mode & 0o7777)
+        else:
+            umask = os.umask(0)
+            os.umask(umask)
+            os.chmod(tmp, 0o666 & ~umask)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def _json_indent(text: str) -> str | int | None:
+    """The indentation of a JSON document's first nested line: a tab, a number of spaces, or None."""
+    match = re.search(r"\n([ \t]+)\S", text)
+    if not match:
+        return None
+    return "\t" if match.group(1).startswith("\t") else len(match.group(1))
+
+
+def _manifest_with_digest(raw: bytes, manifest: dict[str, Any], digest: str) -> bytes:
+    """The manifest file with artifact_sha256 set to `digest`. Only the digest's characters change
+    when the field can be found once in the text; otherwise the JSON is written again with its key
+    order, its indentation and its trailing newline (and with \\u escapes when the file was ASCII)."""
+    old = manifest["artifact_sha256"].encode()
+    hits = [m for m in _DIGEST_FIELD.finditer(raw) if m.group(2) == old]
+    if len(hits) == 1:
+        hit = hits[0]
+        updated = raw[: hit.start(2)] + digest.encode() + raw[hit.end(2):]
+        try:
+            if json.loads(updated.decode("utf-8-sig")) == {**manifest, "artifact_sha256": digest}:
+                return updated
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            pass
+    text = raw.decode("utf-8-sig")
+    out = json.dumps({**manifest, "artifact_sha256": digest}, indent=_json_indent(text),
+                     ensure_ascii=raw.isascii())
+    if text.endswith("\n"):
+        out += "\r\n" if text.endswith("\r\n") else "\n"
+    return (b"\xef\xbb\xbf" if raw.startswith(b"\xef\xbb\xbf") else b"") + out.encode("utf-8")
+
+
 def append(
     sdrf: str | Path,
     *,
@@ -597,11 +791,24 @@ def append(
     cost: dict[str, Any] | None = None,
     note: str | None = None,
     recorded_at: str | None = None,
+    keep_evidence_digest: bool = False,
+    messages: list[str] | None = None,
 ) -> tuple[Path, dict[str, Any]]:
     """Append one entry (creating the record if needed) and write the record back.
 
     Refuses, with ProvenanceInputError and nothing written, when the result would fail
-    `record_errors`: for instance a review appended after the SDRF changed without an entry."""
+    `record_errors`: for instance a review appended after the SDRF changed without an entry.
+
+    For a manual-edit or bulk-update (`EVIDENCE_FOLLOWS`), when the evidence manifest exists and
+    its artifact_sha256 describes the version just edited (it equals the entry's sha256_before, or,
+    after a trailing run of stamp entries, a digest `check` accepts for it), `append` sets
+    artifact_sha256 to the new digest and records evidence_sha256 of the updated manifest. Both
+    edits leave the sources and claims as they were: the change needs no new source. A manifest
+    bound to an older version is left alone (`check` reports it as before), and so is any manifest
+    with `keep_evidence_digest`. Other steps never touch the manifest: a stamp keeps it on the
+    reviewed digest, and annotate, review, revise and import leave it to the producer, who
+    re-checks the claims against the rebuilt table. Both files are written through a temporary file
+    and a rename. Notes on the manifest are added to `messages`."""
     sdrf = Path(sdrf)
     record_file = Path(record_path) if record_path else record_path_for(sdrf)
     digest = sdrf_digest(sdrf)
@@ -614,10 +821,12 @@ def append(
         if errors:
             raise ProvenanceInputError(f"{record_file} is not valid: " + "; ".join(errors))
         before = record["entries"][-1]["sha256_after"]
+        described = stamp_tail_digests(record)
     else:
         record = {"schema_version": SCHEMA_VERSION, "dataset": dataset or dataset_for(sdrf),
                   "artifact": sdrf.name, "entries": []}
         before = sdrf_digest(base_sdrf) if base_sdrf else None
+        described = {before} if before else set()
 
     entry: dict[str, Any] = {
         "index": len(record["entries"]),
@@ -628,10 +837,20 @@ def append(
         "sha256_after": digest,
     }
     evidence_file = Path(evidence) if evidence else evidence_path_for(sdrf)
+    new_manifest: bytes | None = None
+    notes: list[str] = []
     if evidence or evidence_file.is_file():
         if not evidence_file.is_file():
             raise ProvenanceInputError(f"evidence manifest not found: {evidence_file}")
         entry["evidence_sha256"] = artifact_digest(evidence_file)
+        if step in EVIDENCE_FOLLOWS and digest != before and keep_evidence_digest:
+            notes.append(f"{evidence_file}: artifact_sha256 left as it was (--keep-evidence-digest)")
+        elif step in EVIDENCE_FOLLOWS and digest != before:
+            new_manifest, note = _follow_evidence(evidence_file, described, digest)
+            if note:
+                notes.append(note)
+            if new_manifest is not None:
+                entry["evidence_sha256"] = hashlib.sha256(new_manifest.replace(b"\r\n", b"\n")).hexdigest()
     if review_report:
         if verdict is not None:
             raise ProvenanceInputError("give --review-report or --verdict, not both")
@@ -661,8 +880,31 @@ def append(
     errors = record_errors(record)
     if errors:
         raise ProvenanceInputError("the entry would make the record invalid: " + "; ".join(errors))
-    record_file.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if new_manifest is not None:
+        _write_atomic(evidence_file, new_manifest)
+    _write_atomic(record_file, (json.dumps(record, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+    if messages is not None:
+        messages.extend(notes)
     return record_file, entry
+
+
+def _follow_evidence(evidence_file: Path, described: set[str], digest: str) -> tuple[bytes | None, str | None]:
+    """(new manifest bytes or None, a note for the user or None); see `append`."""
+    try:
+        raw = evidence_file.read_bytes()
+        manifest = json.loads(raw.decode("utf-8-sig"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ProvenanceInputError(f"cannot read evidence manifest {evidence_file}: {exc}") from exc
+    current = manifest.get("artifact_sha256") if isinstance(manifest, dict) else None
+    if not isinstance(current, str):
+        return None, None
+    if current == digest:
+        return None, f"{evidence_file}: artifact_sha256 already is the new digest {digest[:12]}"
+    if current not in described:
+        return None, (f"{evidence_file}: artifact_sha256 left as it was; it does not describe the version "
+                      "just edited (check reports it)")
+    return (_manifest_with_digest(raw, manifest, digest),
+            f"{evidence_file}: artifact_sha256 updated to {digest[:12]} (was {current[:12]})")
 
 
 # --- summary --------------------------------------------------------------------------------------
@@ -682,7 +924,10 @@ class RecordSummary:
     models: dict[str, list[str]]
     agents: dict[str, list[str]]
     final_verdict: str | None
+    #: An independent review covers the final content with only stamps after it.
     final_reviewed: bool
+    #: Manual-edit entries by a person after the last independent PASS review (`human_edits_after_review`).
+    human_edits_after_review: list[int]
     findings: dict[str, dict[str, int]]
     cells_changed: int
 
@@ -713,6 +958,7 @@ class RecordSummary:
             agents={role: sorted(v) for role, v in sorted(agents.items())},
             final_verdict=reviews[-1]["review"]["verdict"] if reviews else None,
             final_reviewed=reviewed_final(record) is not None,
+            human_edits_after_review=human_edits_after_review(record),
             findings={c: dict(sorted(r.items())) for c, r in sorted(findings.items())},
             cells_changed=sum(e.get("changes", {}).get("cells_changed", 0) for e in entries),
         )
@@ -727,6 +973,9 @@ class RecordSummary:
             lines.append(f"  {role}: {', '.join(self.agents.get(role, []))}; models: {models}")
         reviewed = "independently reviewed" if self.final_reviewed else "NOT independently reviewed"
         lines.append(f"  final verdict: {self.final_verdict or 'none'}; final content {reviewed}")
+        if self.human_edits_after_review:
+            lines.append("  final content has a person's edits that no review entry covers: entries "
+                         + ", ".join(map(str, self.human_edits_after_review)))
         lines.append(f"  cells changed (as recorded): {self.cells_changed}")
         for category, counts in self.findings.items():
             lines.append(f"  findings {category}: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
@@ -760,6 +1009,10 @@ class CorpusSummary:
         for summary in self.records:
             dataset_reviewed[summary.dataset] = dataset_reviewed.get(summary.dataset, True) and summary.final_reviewed
         reviewed_datasets = sum(dataset_reviewed.values())
+        # Not independently reviewed, but with a person's edits that no review entry covers: counted apart,
+        # never as reviewed. A dataset counts when any of its records is.
+        human = sum(bool(s.human_edits_after_review) for s in self.records)
+        human_datasets = len({s.dataset for s in self.records if s.human_edits_after_review})
         return {
             "records": len(self.records),
             "invalid_records": len(self.invalid),
@@ -771,6 +1024,10 @@ class CorpusSummary:
             "datasets_final_content_independently_reviewed": reviewed_datasets,
             "datasets_final_content_independently_reviewed_share": (
                 round(reviewed_datasets / len(dataset_reviewed), 4) if dataset_reviewed else None),
+            "records_final_content_human_edited_after_review": human,
+            "datasets_final_content_human_edited_after_review": human_datasets,
+            "datasets_final_content_human_edited_after_review_share": (
+                round(human_datasets / len(dataset_reviewed), 4) if dataset_reviewed else None),
             "findings_by_category": {c: dict(sorted(r.items())) for c, r in sorted(findings.items())},
             "findings_fixed_by_category": {c: r["fixed"] for c, r in sorted(findings.items()) if r.get("fixed")},
             "cells_changed": sum(s.cells_changed for s in self.records),
@@ -794,6 +1051,9 @@ class CorpusSummary:
                              f"{t['datasets_final_content_independently_reviewed']} of {t['datasets']}")
                 lines.append(f"  records whose final content was independently reviewed: "
                              f"{t['records_final_content_independently_reviewed']} of {t['records']}")
+                lines.append(f"  datasets whose final content has a person's edits that no review entry covers "
+                             f"(not counted as reviewed): {t['datasets_final_content_human_edited_after_review']} "
+                             f"of {t['datasets']}")
             for key, title in (("datasets_per_producing_model", "datasets per producing model"),
                                ("datasets_per_reviewing_model", "datasets per reviewing model"),
                                ("records_per_review_rounds", "records per number of review rounds"),

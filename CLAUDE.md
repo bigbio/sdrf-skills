@@ -76,7 +76,9 @@ activated env. Supported: Python 3.10/3.11/3.12 (CI matrix); `environment.yml` p
 `<stem>.provenance.json` (append-only provenance record: one entry per annotate / review / revise /
 stamp / manual-edit step, chained by content digest). `sdrf-annotate` appends the entries (Step 9.5),
 `sdrf-contribute` copies all three files and refuses to open a PR unless `sdrf-tools provenance check`
-passes. `tools/provenance.py` is stdlib-only, like the review gate, so a `--no-deps` install can run the
+passes. `append` for a `manual-edit` / `bulk-update` also moves the evidence manifest's
+`artifact_sha256` to the new digest when it described the edited version (`--keep-evidence-digest`
+opts out; never on stamp). `tools/provenance.py` is stdlib-only, like the review gate, so a `--no-deps` install can run the
 check in the datasets repository's CI.
 
 **Skill dependency graph.** `sdrf-annotate` is the hub: it calls `cellline` and `techrefine` while
@@ -260,7 +262,14 @@ reimplementing merge semantics.
    discovers changed artifacts from git and binds each receipt to the artifact's SHA-256, so an
    approval cannot outlive the content it describes. `gate` exits 1 while review is pending.
    Enforcement lives in the CLI, not the Stop hook, because four of the five platforms this repo
-   supports cannot run Claude Code hooks at all.
+   supports cannot run Claude Code hooks at all. The one exception is a **person's** correction:
+   `provenance check --require-review` accepts `manual-edit` entries with `actor.kind` `human` after
+   the last independent PASS review (and, for an update with `--base-sdrf`, a PR that adds only such
+   entries or stamps to the published content, and the real diff against it stays within the columns
+   those entries declare), because the maintainer approving the dataset PR reviews them. Such
+   content is reported (`human_edits_after_review`) and never counted as independently reviewed.
+   `human` means a person edited the file; an agent's edit made at a person's request is an agent
+   change. Any change by an agent or pipeline still needs a fresh reviewer.
 9. **Vendor RAW only in `comment[data file]`** — `.raw`/`.d`/`.wiff`/`.wiff2`, never peak lists
    (`.mgf`/`.mzML`/`.mzXML`). A peak-list reference validates structurally but breaks reprocessing.
 10. **Row-uniqueness coordinate**: (`source name`, `characteristics[biological replicate]`,

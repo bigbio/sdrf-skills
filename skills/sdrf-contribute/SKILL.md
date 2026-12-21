@@ -115,8 +115,12 @@ Before contributing, the SDRF must pass validation:
    ```
    If the artifact is pending, dispatch a fresh reviewer using
    `skills/sdrf-adversarial-review/SKILL.md`. The contributing/producer context
-   must not create its own approval receipt. Any edit after approval requires a
-   new review.
+   must not create its own approval receipt. Any edit by an agent after approval
+   requires a new review. A person's correction is the exception: recorded as one
+   `manual-edit` entry with `--actor-kind human`, it needs no review entry, because
+   the maintainer who approves the PR reviews it (see "For updates" below). For such a
+   correction the gate above reports the SDRF as `PENDING` (no receipt); that is expected:
+   do not dispatch a reviewer, and rely on the provenance check in step 4 (with the base).
 
 4. **Check the provenance record.** The SDRF ships with two siblings: `<stem>.evidence.json` and
    `<stem>.provenance.json` (for `{PXD}-tmt.sdrf.tsv`, the stem is `{PXD}-tmt`). Without both, stop:
@@ -325,6 +329,7 @@ If the target `.sdrf.tsv` file already exists on `upstream/main`, adjust:
 - Skip the new-file `git ls-tree` aborts in steps 4 and 6b (having completed the Step 1.3 defect audit)
 - Step 6b 2-dot diff guard: allow `M` on the SDRF and its two siblings only — replace `$1 != "A"` with `$1 !~ /^[AM]$/` in the `awk` line (still zero deletions and zero unrelated paths)
 - Step 6 passes the published SDRF (and its provenance record, when it has one) as the base: the new record must continue from the published file and keep every published entry
+- A person's correction (for example after feedback from the original authors) needs no new review entry: edit the SDRF, append one `manual-edit` entry with `--actor-kind human --diff-from <published SDRF>` (`sdrf-annotate/references/provenance.md`, "Correcting a published dataset"), and say in the PR description where the information comes from. `append` updates the evidence manifest's `artifact_sha256`; no new evidence source is required (a dataset with no sidecars yet needs a minimal manifest once, as that section says). Use `--actor-kind human` only when the person edited the file themselves; if you made the edit, even at their request or with information they supplied, record it with `--actor-kind agent` and get the review in step 3. Changes by an agent always need that review
 - PR title: `Update SDRF annotation for {PXD}`
 - Commit message: `Update SDRF annotation for {PXD}`
 - PR body: lead with a "Changes & Defect Audit" section explaining each defect in the existing file, the primary evidence, and what changed

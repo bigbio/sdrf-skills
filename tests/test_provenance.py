@@ -279,7 +279,7 @@ def test_check_new_file_must_start_from_null(tmp_path):
 def test_check_require_review_variants(tmp_path):
     doc = full_record()
     doc["entries"][4]["step"] = "manual-edit"
-    doc["entries"][4]["actor"] = {"kind": "human", "name": "curator", "role": "maintainer"}
+    doc["entries"][4]["actor"] = copy.deepcopy(AGENT)
     sdrf = _publish(tmp_path / "manual", doc)
     assert check(sdrf).problems == []
     problems = check(sdrf, require_review=True).problems
@@ -606,6 +606,318 @@ def test_dataset_from_stem_or_folder(tmp_path):
     assert provenance.dataset_for(tmp_path / "PXD038505-phospho.sdrf.tsv") == "PXD038505"
     assert provenance.dataset_for(tmp_path / "MSV000081234" / "study.sdrf.tsv") == "MSV000081234"
     assert provenance.stem("x/PXD1-tmt.sdrf.tsv") == "PXD1-tmt"
+
+
+# --- corrections by a person ----------------------------------------------------------------------
+
+HUMAN = {"kind": "human", "name": "curator", "role": "maintainer"}
+
+
+def human_edit(index, before, after, actor=HUMAN) -> dict:
+    return entry(index, "manual-edit", before, after, actor=actor,
+                 changes={"columns": ["characteristics[organism]"], "cells_changed": 1})
+
+
+def reviewed_then(*later) -> dict:
+    """annotate -> independent PASS review of A -> the given entries (indices 2, 3, ...)."""
+    return record(entry(0, "annotate", None, A), entry(1, "review", A, A), *later)
+
+
+@pytest.mark.parametrize("name,later,edits", [
+    ("human edit", [human_edit(2, A, C)], [2]),
+    ("human edit then stamp", [human_edit(2, A, B), entry(3, "stamp", B, C, actor=STAMPER)], [2]),
+    ("two human edits", [human_edit(2, A, B), human_edit(3, B, C, actor={**HUMAN, "role": "producer"})], [2, 3]),
+])
+def test_check_accepts_a_persons_correction_after_the_review(tmp_path, name, later, edits):
+    report = check(_publish(tmp_path, reviewed_then(*later)), require_review=True)
+    assert report.problems == []
+    assert report.reviewed_entry is None and report.accepted_review == 1
+    assert report.human_edits_after_review == edits
+    assert report.to_dict()["human_edits_after_review"] == edits
+    assert "changed by a person after the last review" in report.render()
+
+
+@pytest.mark.parametrize("name,later", [
+    ("agent manual-edit", [human_edit(2, A, C, actor=AGENT)]),
+    ("pipeline manual-edit", [human_edit(2, A, C, actor=STAMPER)]),
+    ("revise", [entry(2, "revise", A, C)]),
+    ("bulk-update", [entry(2, "bulk-update", A, C, actor=STAMPER)]),
+    ("human edit then agent revise", [human_edit(2, A, B), entry(3, "revise", B, C)]),
+    ("PASS, FAIL, human edit", [failing_review(2, A), human_edit(3, A, C)]),
+    ("PASS, human edit, FAIL", [human_edit(2, A, C), failing_review(3, C)]),
+])
+def test_check_still_requires_a_review_of_agent_changes(tmp_path, name, later):
+    doc = reviewed_then(*later)
+    for item in doc["entries"]:
+        for finding in item.get("review", {}).get("findings", []):
+            finding["resolution"] = "deferred"  # only the review rule is under test
+    report = check(_publish(tmp_path, doc), require_review=True)
+    assert any("no independent PASS review" in p for p in report.problems), report.problems
+    assert report.accepted_review is None
+
+
+def test_open_blocking_findings_still_fail_after_a_persons_correction(tmp_path):
+    doc = record(entry(0, "annotate", None, A), failing_review(1, A), entry(2, "revise", A, B),
+                 entry(3, "review", B, B), human_edit(4, B, C))
+    problems = check(_publish(tmp_path, doc), require_review=True).problems
+    assert problems == ["entries[1] finding F1 (blocker, sample_assignment, source name rows 1-2) is still open"]
+
+
+def _published(tmp_path, base_entries):
+    """A published SDRF (digest P) and, if entries are given, its record; P replaces A."""
+    base = write_sdrf(tmp_path / "base" / "PXD000001.sdrf.tsv", [["S1", "Mus musculus", "run 1", "r1.raw"], ROWS[1]])
+    digest = artifact_digest(base)
+    base_record = None
+    if base_entries:
+        doc = record(*copy.deepcopy(base_entries))
+        for item in doc["entries"]:
+            for key in ("sha256_before", "sha256_after"):
+                if item[key] == A:
+                    item[key] = digest
+        base_record = tmp_path / "base" / "PXD000001.provenance.json"
+        base_record.write_text(json.dumps(doc), encoding="utf-8")
+    return base, digest, base_record
+
+
+def _update(tmp_path, digest, *entries_) -> Path:
+    doc = record(*copy.deepcopy(entries_))
+    for item in doc["entries"]:
+        for key in ("sha256_before", "sha256_after"):
+            if item[key] == A:
+                item[key] = digest
+    return _publish(tmp_path / "pr", doc)
+
+
+def test_correction_of_a_published_record_without_a_review(tmp_path):
+    published = [entry(0, "annotate", None, A)]
+    base, digest, base_record = _published(tmp_path, published)
+    sdrf = _update(tmp_path, digest, *published, human_edit(1, A, C))
+    report = check(sdrf, require_review=True, base_sdrf=base, base_record=base_record)
+    assert report.problems == [] and report.published_content_only_human_edits
+    assert report.reviewed_entry is None and report.human_edits_after_review == [1]
+    assert "changes by a person that no review entry in the record covers (entries 1)" in report.render()
+    assert "after the last review" not in report.render()
+    # Without the base the same record needs a review.
+    assert any("no independent PASS review" in p for p in check(sdrf, require_review=True).problems)
+
+
+def test_agent_change_to_a_published_record_still_needs_a_review(tmp_path):
+    published = [entry(0, "annotate", None, A)]
+    base, digest, base_record = _published(tmp_path, published)
+    sdrf = _update(tmp_path, digest, *published, entry(1, "revise", A, C))
+    report = check(sdrf, require_review=True, base_sdrf=base, base_record=base_record)
+    assert any("no independent PASS review" in p for p in report.problems)
+    assert not report.published_content_only_human_edits
+    sdrf = _update(tmp_path, digest, *published, human_edit(1, A, B), entry(2, "revise", B, C))
+    report = check(sdrf, require_review=True, base_sdrf=base, base_record=base_record)
+    assert any("no independent PASS review" in p for p in report.problems)
+
+
+def test_first_record_of_a_published_sdrf_with_only_a_persons_edit(tmp_path):
+    base, digest, _ = _published(tmp_path, [])
+    sdrf = _update(tmp_path, digest, human_edit(0, A, C))
+    report = check(sdrf, require_review=True, base_sdrf=base)
+    assert report.problems == [] and report.published_content_only_human_edits
+    # An import of the published file adds no content either.
+    sdrf = _update(tmp_path, digest, entry(0, "import", None, A, actor=HUMAN), human_edit(1, A, C))
+    assert check(sdrf, require_review=True, base_sdrf=base).problems == []
+    # An agent's first entry does not pass without a review.
+    sdrf = _update(tmp_path, digest, entry(0, "annotate", A, C))
+    assert any("no independent PASS review" in p for p in check(sdrf, require_review=True, base_sdrf=base).problems)
+
+
+def test_a_stamp_cannot_hide_other_changes_to_a_published_sdrf(tmp_path):
+    published = [entry(0, "annotate", None, A)]
+    base, digest, base_record = _published(tmp_path, published)
+    # The organism changed (base: Mus musculus in row 1), but the stamp declares only source name.
+    sdrf = _update(tmp_path, digest, *published, entry(1, "stamp", A, C, actor=STAMPER))
+    report = check(sdrf, require_review=True, base_sdrf=base, base_record=base_record)
+    assert any("characteristics[organism]" in p and "no manual-edit" in p for p in report.problems), report.problems
+    assert not report.published_content_only_human_edits
+    # Declared by a person's manual-edit, the same change passes, with or without a stamp after it.
+    for later in ([human_edit(1, A, C)], [human_edit(1, A, B), entry(2, "stamp", B, C, actor=STAMPER)]):
+        sdrf = _update(tmp_path, digest, *published, *later)
+        assert check(sdrf, require_review=True, base_sdrf=base, base_record=base_record).problems == []
+    # A person's entry that declares other columns does not cover it either.
+    wrong = human_edit(1, A, C)
+    wrong["changes"]["columns"] = ["assay name"]
+    sdrf = _update(tmp_path, digest, *published, wrong)
+    assert check(sdrf, require_review=True, base_sdrf=base, base_record=base_record).problems
+
+
+def test_summary_does_not_count_a_persons_edit_as_reviewed(tmp_path):
+    _publish(tmp_path / "a", full_record())
+    edited = reviewed_then(human_edit(2, A, C))
+    edited["dataset"] = "PXD000002"
+    _publish(tmp_path / "b", edited)
+    corpus = summarise([tmp_path])
+    summary = next(s for s in corpus.records if s.dataset == "PXD000002")
+    assert summary.final_reviewed is False and summary.human_edits_after_review == [2]
+    assert "a person's edits that no review entry covers: entries 2" in summary.render()
+    totals = corpus.totals()
+    assert totals["records_final_content_independently_reviewed"] == 1
+    assert totals["datasets_final_content_independently_reviewed_share"] == 0.5
+    assert totals["records_final_content_human_edited_after_review"] == 1
+    assert totals["datasets_final_content_human_edited_after_review"] == 1
+    assert totals["datasets_final_content_human_edited_after_review_share"] == 0.5
+    assert "no review entry covers (not counted as reviewed): 1 of 2" in corpus.render()
+
+
+# --- append moves the evidence digest ------------------------------------------------------------
+
+def _manifest(sdrf: Path, digest: str) -> Path:
+    path = sdrf.with_name(provenance.stem(sdrf) + ".evidence.json")
+    manifest = {"schema_version": 1, "artifact": sdrf.name, "artifact_sha256": digest, "dataset": "PXD000001",
+                "sources": [{"id": "pride", "kind": "repository", "location": "https://example.org"}],
+                "claims": [{"location": "characteristics[organism]", "value": "Homo sapiens",
+                            "source_ids": ["pride"], "evidence": "record"}]}
+    path.write_text(json.dumps(manifest, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
+
+
+def _edit(sdrf: Path, tmp_path: Path) -> Path:
+    before = tmp_path / "before.sdrf.tsv"
+    before.write_bytes(sdrf.read_bytes())
+    write_sdrf(sdrf, [["S1", "Mus musculus", "run 1", "r1.raw"], ROWS[1]])
+    return before
+
+
+def test_manual_edit_moves_the_evidence_digest(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001" / "PXD000001.sdrf.tsv")
+    old = artifact_digest(sdrf)
+    evidence = _manifest(sdrf, old)
+    original = evidence.read_text(encoding="utf-8")
+    append(sdrf, step="annotate", actor=AGENT)
+    before = _edit(sdrf, tmp_path)
+    messages: list[str] = []
+    _, edit = append(sdrf, step="manual-edit", actor=HUMAN, diff_from=before, note="see the PR", messages=messages)
+    new = artifact_digest(sdrf)
+    assert evidence.read_text(encoding="utf-8") == original.replace(old, new)
+    assert edit["evidence_sha256"] == artifact_digest(evidence)
+    assert messages == [f"{evidence}: artifact_sha256 updated to {new[:12]} (was {old[:12]})"]
+    assert check(sdrf, evidence=evidence).problems == []
+    assert not [p for p in evidence.parent.iterdir() if p.name.endswith(".tmp")]
+
+
+def test_bulk_update_moves_the_evidence_digest_of_a_compact_manifest(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    evidence = _manifest(sdrf, artifact_digest(sdrf))
+    evidence.write_text(json.dumps(json.loads(evidence.read_text(encoding="utf-8"))), encoding="utf-8")
+    append(sdrf, step="annotate", actor=AGENT)
+    append(sdrf, step="bulk-update", actor=STAMPER, diff_from=_edit(sdrf, tmp_path))
+    assert json.loads(evidence.read_text(encoding="utf-8"))["artifact_sha256"] == artifact_digest(sdrf)
+    assert "\n" not in evidence.read_text(encoding="utf-8")
+
+
+def test_manual_edit_after_a_stamp_moves_the_pre_stamp_digest(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    evidence = _manifest(sdrf, artifact_digest(sdrf))
+    append(sdrf, step="annotate", actor=AGENT)
+    append(sdrf, step="review", actor=REVIEWER, verdict="PASS", independent=True)
+    write_sdrf(sdrf, [["PXD000001-" + r[0], *r[1:]] for r in ROWS])
+    append(sdrf, step="stamp", actor=STAMPER, changes={"columns": ["source name"], "cells_changed": 2})
+    assert check(sdrf, require_review=True).problems == []
+    before = _edit(sdrf, tmp_path)
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=before)
+    assert json.loads(evidence.read_text(encoding="utf-8"))["artifact_sha256"] == artifact_digest(sdrf)
+    report = check(sdrf, require_review=True)
+    assert report.problems == [] and report.human_edits_after_review == [3]
+
+
+def test_manual_edit_leaves_a_stale_digest_alone(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    evidence = _manifest(sdrf, A)
+    original = evidence.read_bytes()
+    append(sdrf, step="annotate", actor=AGENT)
+    messages: list[str] = []
+    _, edit = append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), messages=messages)
+    assert evidence.read_bytes() == original and edit["evidence_sha256"] == artifact_digest(evidence)
+    assert "does not describe the version just edited" in messages[0]
+    assert any("artifact_sha256" in p for p in check(sdrf, evidence=evidence).problems)
+
+
+def test_keep_evidence_digest_and_other_steps_leave_the_manifest_alone(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    evidence = _manifest(sdrf, artifact_digest(sdrf))
+    original = evidence.read_bytes()
+    append(sdrf, step="annotate", actor=AGENT)
+    messages: list[str] = []
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), keep_evidence_digest=True,
+           messages=messages)
+    assert evidence.read_bytes() == original and "--keep-evidence-digest" in messages[0]
+
+    for step, actor in (("stamp", STAMPER), ("revise", AGENT)):
+        sdrf = write_sdrf(tmp_path / step / "PXD000001.sdrf.tsv")
+        evidence = _manifest(sdrf, artifact_digest(sdrf))
+        original = evidence.read_bytes()
+        append(sdrf, step="annotate", actor=AGENT)
+        write_sdrf(sdrf, [["PXD000001-" + r[0], *r[1:]] for r in ROWS])
+        append(sdrf, step=step, actor=actor, changes={"columns": ["source name"], "cells_changed": 2})
+        assert evidence.read_bytes() == original, step
+
+
+def test_keep_evidence_digest_does_not_read_the_manifest(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    append(sdrf, step="annotate", actor=AGENT)
+    evidence = sdrf.with_name("PXD000001.evidence.json")
+    evidence.write_text("{bad", encoding="utf-8")
+    _, edit = append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), keep_evidence_digest=True)
+    assert evidence.read_text(encoding="utf-8") == "{bad" and edit["evidence_sha256"] == artifact_digest(evidence)
+
+
+def test_manifest_update_keeps_a_symlink(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    target = _manifest(sdrf, artifact_digest(sdrf)).rename(tmp_path / "real.json")
+    link = sdrf.with_name("PXD000001.evidence.json")
+    link.symlink_to(target)
+    append(sdrf, step="annotate", actor=AGENT)
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path))
+    assert link.is_symlink()
+    assert json.loads(target.read_text(encoding="utf-8"))["artifact_sha256"] == artifact_digest(sdrf)
+
+
+def test_manifest_rewrite_keeps_ascii_escapes(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    evidence = _manifest(sdrf, artifact_digest(sdrf))
+    manifest = json.loads(evidence.read_text(encoding="utf-8"))
+    # The digest appears twice, so the file is written again rather than patched in place.
+    manifest["sources"][0].update(artifact_sha256=manifest["artifact_sha256"], note="caf\u00e9")
+    evidence.write_text(json.dumps(manifest, indent="\t") + "\n", encoding="utf-8")
+    append(sdrf, step="annotate", actor=AGENT)
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path))
+    text = evidence.read_text(encoding="utf-8")
+    assert "caf\\u00e9" in text and "\n\t\"" in text
+    updated = json.loads(text)
+    assert updated["artifact_sha256"] == artifact_digest(sdrf)
+    assert updated["sources"][0]["artifact_sha256"] == manifest["artifact_sha256"]
+
+
+def test_cli_reports_the_evidence_update(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv(provenance.NOW_ENV, "2026-12-21T10:00:00Z")
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    evidence = _manifest(sdrf, artifact_digest(sdrf))
+    human = ["--actor-kind", "human", "--actor-name", "curator", "--role", "maintainer"]
+    assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "import", *human) == 0
+    before = _edit(sdrf, tmp_path)
+    capsys.readouterr()
+    assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "manual-edit", *human,
+                "--diff-from", str(before), "--keep-evidence-digest") == 0
+    assert "--keep-evidence-digest" in capsys.readouterr().err
+    before = _edit(sdrf, tmp_path)
+    write_sdrf(sdrf, ROWS)
+    assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "manual-edit", *human,
+                "--diff-from", str(before)) == 0
+    # The second edit restored the original table, the digest the manifest was kept on.
+    assert "already is the new digest" in capsys.readouterr().err
+    assert json.loads(evidence.read_text(encoding="utf-8"))["artifact_sha256"] == artifact_digest(sdrf)
 
 
 # --- summary --------------------------------------------------------------------------------------
