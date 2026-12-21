@@ -15,6 +15,8 @@ Usage:
   python -m tools review-gate <command>             # independent-review receipt gate
   python -m tools schema-check <file.json>          # evidence manifest / review report vs. its JSON Schema
   python -m tools manifest-coverage <sdrf> <manifest> # columns with values but no evidence claim
+  python -m tools manifest-scope <sdrf> <manifest>  # cells each scoped claim resolves to, and value mismatches
+  python -m tools digest <file.sdrf.tsv>            # content SHA-256 (CRLF folded to LF) for artifact_sha256
   python -m tools audit-existing <file.sdrf.tsv>    # audit an already-annotated dataset
   python -m tools audit-corpus --root <bigbio> [--accessions list.txt]  # campaign/corpus triage
   python -m tools bruker-dia <url|path>             # DIA windows from Bruker analysis.tdf
@@ -343,6 +345,28 @@ def cmd_manifest_coverage(args: argparse.Namespace) -> int:
         return 2
     print(json.dumps(report.to_dict(), indent=2) if args.json else report.render())
     return 0 if report.is_covered else 1
+
+
+def cmd_manifest_scope(args: argparse.Namespace) -> int:
+    import json
+
+    from tools.manifest_scope import check_scope
+
+    report = check_scope(args.sdrf_file, args.manifest)
+    print(json.dumps(report.to_dict(), indent=2) if args.json else report.render())
+    return report.exit_code
+
+
+def cmd_digest(args: argparse.Namespace) -> int:
+    from tools.manifest_scope import ScopeInputError, digest
+
+    try:
+        print(digest(args.file))
+    except ScopeInputError as e:
+        # stderr, so `sha=$(sdrf-tools digest f)` never captures the message as a digest
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    return 0
 
 
 def cmd_audit_existing(args: argparse.Namespace) -> int:
@@ -758,6 +782,23 @@ def main() -> None:
     p.add_argument("manifest", help="Evidence manifest JSON (sdrf-adversarial-review contract)")
     p.add_argument("--json", action="store_true", help="Machine-readable output")
 
+    # manifest-scope
+    p = subparsers.add_parser(
+        "manifest-scope",
+        help="Resolve each scoped evidence claim to SDRF cells and compare its value with them "
+             "(exit 1: stale digest or a problem; 2: unreadable input or invalid manifest)",
+    )
+    p.add_argument("sdrf_file")
+    p.add_argument("manifest", help="Evidence manifest JSON with artifact_sha256 and claims[].scope")
+    p.add_argument("--json", action="store_true", help="Machine-readable output")
+
+    # digest
+    p = subparsers.add_parser(
+        "digest",
+        help="Print an SDRF's content SHA-256 with CRLF folded to LF, as artifact_sha256 and review receipts use",
+    )
+    p.add_argument("file")
+
     # reconcile
     p = subparsers.add_parser(
         "reconcile",
@@ -897,6 +938,8 @@ def main() -> None:
         "review-gate": cmd_review_gate,
         "schema-check": cmd_schema_check,
         "manifest-coverage": cmd_manifest_coverage,
+        "manifest-scope": cmd_manifest_scope,
+        "digest": cmd_digest,
         "audit-existing": cmd_audit_existing,
         "audit-corpus": cmd_audit_corpus,
         "curated": cmd_curated,

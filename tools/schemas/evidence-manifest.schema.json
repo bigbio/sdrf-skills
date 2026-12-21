@@ -11,6 +11,11 @@
       "type": "string",
       "pattern": "\\S"
     },
+    "artifact_sha256": {
+      "description": "SHA-256 of the SDRF content with CRLF folded to LF (`sdrf-tools digest`), the digest the review report stores. Required when any claim has `scope`: it binds the scoped claims to the table they describe.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
     "dataset": {
       "description": "Repository accession, e.g. PXD000001.",
       "type": "string",
@@ -37,7 +42,24 @@
             "description": "Exact URL, PMCID/DOI or local path.",
             "type": "string",
             "pattern": "\\S"
+          },
+          "sha256": {
+            "description": "SHA-256 of the source content, so a later re-check can tell whether the source changed.",
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           }
+        }
+      }
+    },
+    "analyses": {
+      "description": "Named analyses (e.g. search branches) that scope.analysis refers to. Declaring them turns a mistyped label into an error instead of a hidden conflict.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": {"type": "string", "pattern": "\\S"},
+          "description": {"type": "string", "pattern": "\\S"}
         }
       }
     },
@@ -48,6 +70,11 @@
         "type": "object",
         "required": ["location", "value", "source_ids", "evidence"],
         "properties": {
+          "id": {
+            "description": "Name of the claim, unique in the manifest. Required when the claim has scope.",
+            "type": "string",
+            "pattern": "\\S"
+          },
           "location": {
             "description": "Column and rows the claim covers, e.g. 'characteristics[organism] rows 1-12'.",
             "type": "string",
@@ -64,6 +91,73 @@
             "description": "What the cited sources say, at the granularity of the value.",
             "type": "string",
             "pattern": "\\S"
+          },
+          "locators": {
+            "description": "Exact place of the value in each cited source, keyed by source id. Every key must be one of this claim's source_ids.",
+            "type": "object",
+            "additionalProperties": {"type": "string", "pattern": "\\S"}
+          },
+          "scope": {
+            "description": "The cells the value applies to, checked by `sdrf-tools manifest-scope`. Give exactly one of all_rows (with expected_rows) or runs. Unknown keys are rejected so a typo cannot silently change what a claim covers; adding a key to scope later therefore requires a schema_version bump.",
+            "type": "object",
+            "required": ["column", "basis"],
+            "additionalProperties": false,
+            "properties": {
+              "column": {
+                "description": "One SDRF column header. It must also occur in the claim's location.",
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "all_rows": {
+                "description": "The value holds for every data row.",
+                "const": true
+              },
+              "expected_rows": {
+                "description": "Number of data rows the claim was written for. If the SDRF has a different number, the claim is unresolved.",
+                "type": "integer",
+                "minimum": 1
+              },
+              "runs": {
+                "description": "Rows selected by run key. Values match exactly and case-sensitively.",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["data_file"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "data_file": {
+                      "description": "Value of comment[data file].",
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "label": {
+                      "description": "Value of comment[label], for one channel of a multiplexed file.",
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "all_labels": {
+                      "description": "Every channel of the file. The matched rows must have distinct labels.",
+                      "const": true
+                    },
+                    "assay_name": {
+                      "description": "Value of assay name, for one run in a file that holds several (an archive).",
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              },
+              "analysis": {
+                "description": "Id from analyses[]. The value holds only for that analysis.",
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "basis": {
+                "description": "direct: a source states the value. inferred: concluded indirectly; the evidence names the method and the alternatives considered.",
+                "enum": ["direct", "inferred"]
+              }
+            }
           }
         }
       }

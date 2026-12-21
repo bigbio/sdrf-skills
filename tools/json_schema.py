@@ -123,7 +123,9 @@ def schema_errors(schema: dict[str, Any], instance: Any, path: str = "") -> list
 
 
 def manifest_errors(manifest: Any) -> list[str]:
-    """Schema errors of an evidence manifest, plus claims that cite a source id it does not define."""
+    """Schema errors of an evidence manifest, plus the rules a JSON Schema cannot state: claims that
+    cite a source id the manifest does not define, locator keys that are not cited sources, and the
+    scope rules of `sdrf-tools manifest-scope` (which apply only to claims that have `scope`)."""
     errors = schema_errors(load_schema("evidence-manifest"), manifest)
     if errors or not isinstance(manifest, dict):
         return errors
@@ -132,4 +134,57 @@ def manifest_errors(manifest: Any) -> list[str]:
         for source_id in claim["source_ids"]:
             if source_id not in known:
                 errors.append(f"claims[{index}].source_ids cites '{source_id}', which is not in sources[].id")
+        for source_id in claim.get("locators", {}):
+            if source_id not in claim["source_ids"]:
+                errors.append(f"claims[{index}].locators has key '{source_id}', which is not in this claim's source_ids")
+    return errors + _scope_errors(manifest)
+
+
+def _scope_errors(manifest: dict[str, Any]) -> list[str]:
+    """The scope rules. The bundled validator has no `oneOf` or `dependentRequired`, and uniqueness
+    and cross-references are beyond JSON Schema anyway, so they are checked here."""
+    # Imported here: manifest_coverage imports this module, and review_gate loads this module as a
+    # plain script, where only schema_errors is used. Sharing the normaliser keeps manifest-coverage
+    # and manifest-scope agreeing on what a column header is.
+    from tools.manifest_coverage import _normalise
+
+    errors: list[str] = []
+    analysis_ids = [analysis["id"] for analysis in manifest.get("analyses", [])]
+    for index, analysis_id in enumerate(analysis_ids):
+        if analysis_id in analysis_ids[:index]:
+            errors.append(f"analyses[{index}].id '{analysis_id}' is not unique")
+    first_with_id: dict[str, int] = {}
+    scoped = False
+    for index, claim in enumerate(manifest["claims"]):
+        where = f"claims[{index}]"
+        claim_id = claim.get("id")
+        if claim_id is not None:
+            if claim_id in first_with_id:
+                errors.append(f"{where}.id '{claim_id}' is already used by claims[{first_with_id[claim_id]}]")
+            else:
+                first_with_id[claim_id] = index
+        scope = claim.get("scope")
+        if scope is None:
+            continue
+        scoped = True
+        if claim_id is None:
+            errors.append(f"{where}.id is required when the claim has scope")
+        if ("all_rows" in scope) == ("runs" in scope):
+            errors.append(f"{where}.scope needs exactly one of all_rows or runs")
+        if "all_rows" in scope and "expected_rows" not in scope:
+            errors.append(f"{where}.scope.expected_rows is required with all_rows")
+        if "expected_rows" in scope and "all_rows" not in scope:
+            errors.append(f"{where}.scope.expected_rows is allowed only with all_rows")
+        for run_index, run in enumerate(scope.get("runs", [])):
+            if "label" in run and "all_labels" in run:
+                errors.append(f"{where}.scope.runs[{run_index}] has both label and all_labels")
+        if "analysis" in scope and scope["analysis"] not in analysis_ids:
+            errors.append(f"{where}.scope.analysis '{scope['analysis']}' is not declared in analyses[].id")
+        if _normalise(scope["column"]) not in _normalise(claim["location"]):
+            errors.append(
+                f"{where}.scope.column '{scope['column']}' does not occur in its location; "
+                "manifest-coverage reads location, so the two must name the same column"
+            )
+    if scoped and "artifact_sha256" not in manifest:
+        errors.append("artifact_sha256 is required when a claim has scope")
     return errors
