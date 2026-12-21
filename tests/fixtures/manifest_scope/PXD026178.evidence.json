@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "artifact": "datasets/PXD026178/PXD026178.sdrf.tsv",
+  "artifact_sha256": "fee2cf1f5b306b28ce3842992b97370008d1508a46191cfc30b56ed1579b558b",
+  "dataset": "PXD026178",
+  "sources": [
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD026178/"
+    },
+    {
+      "id": "tdreport",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD026178/BPA_ALL_20200811_Indexed.tdReport"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "tight",
+      "description": "TDPortal Tight Absolute Mass branch"
+    },
+    {
+      "id": "biomarker",
+      "description": "TDPortal BioMarker branch"
+    }
+  ],
+  "claims": [
+    {
+      "id": "instrument",
+      "location": "comment[instrument], all 18 runs",
+      "value": "NT=ion trap fourier transform ion cyclotron resonance instrument;AC=MS:1003971",
+      "source_ids": [
+        "raw"
+      ],
+      "locators": {
+        "raw": "file header of each of the 18 RAW files: host name and controller label"
+      },
+      "evidence": "All 18 headers name host ICR-T3600-04 with controller label LTQ Orbitrap Velos MS",
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 18,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "precursor-tol-tight",
+      "location": "comment[precursor mass tolerance], all 18 runs, Tight Absolute Mass",
+      "value": "2.2 Da",
+      "source_ids": [
+        "tdreport"
+      ],
+      "evidence": "Precursor tolerance of the Tight Absolute Mass branch",
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 18,
+        "analysis": "tight",
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "precursor-tol-biomarker",
+      "location": "comment[precursor mass tolerance], all 18 runs, BioMarker",
+      "value": "10 ppm",
+      "source_ids": [
+        "tdreport"
+      ],
+      "evidence": "Precursor tolerance of the BioMarker branch",
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 18,
+        "analysis": "biomarker",
+        "basis": "direct"
+      }
+    }
+  ],
+  "limitations": [
+    "The report groups the runs as Platelet4 and Platelet5; donor and aliquot provenance is unspecified"
+  ]
+}

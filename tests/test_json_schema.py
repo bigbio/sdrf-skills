@@ -49,6 +49,30 @@ def _manifest() -> dict:
     return copy.deepcopy(EXAMPLES["evidence-manifest"])
 
 
+def _scoped_manifest() -> dict:
+    """The contract example plus every optional field the manifest-scope pilot added."""
+    manifest = _manifest()
+    source_id = manifest["sources"][0]["id"]
+    manifest["artifact_sha256"] = "a" * 64
+    manifest["sources"][0]["sha256"] = "b" * 64
+    manifest["analyses"] = [{"id": "tight", "description": "Tight Absolute Mass branch"}]
+    manifest["claims"][0].update(
+        id="instrument",
+        location="comment[instrument], all runs",
+        locators={source_id: "file header"},
+        scope={"column": "comment[instrument]", "all_rows": True, "expected_rows": 4, "basis": "direct"},
+    )
+    manifest["claims"].append({
+        "id": "precursor-tol", "location": "comment[precursor mass tolerance] for run1.raw", "value": "2.2 Da",
+        "source_ids": [source_id], "evidence": "e",
+        "scope": {"column": "comment[precursor mass tolerance]", "analysis": "tight", "basis": "inferred",
+                  "runs": [{"data_file": "run1.raw"}, {"data_file": "run2.raw", "label": "TMT127N"},
+                           {"data_file": "run3.raw", "all_labels": True},
+                           {"data_file": "all.zip", "assay_name": "run 4"}]},
+    })
+    return manifest
+
+
 def _report() -> dict:
     return copy.deepcopy(EXAMPLES["review-report"])
 
@@ -89,6 +113,21 @@ BAD_MANIFESTS = {
     "source_ids not a list": lambda: _with(_manifest(), "pride", "claims", 0, "source_ids"),
     "claim without sources": lambda: _with(_manifest(), [], "claims", 0, "source_ids"),
     "limitation not a string": lambda: _with(_manifest(), [None], "limitations"),
+    "uppercase artifact digest": lambda: _with(_scoped_manifest(), "A" * 64, "artifact_sha256"),
+    "short source digest": lambda: _with(_scoped_manifest(), "b" * 63, "sources", 0, "sha256"),
+    "analysis without description": lambda: _without(_scoped_manifest(), "analyses", 0, "description"),
+    "blank claim id": lambda: _with(_scoped_manifest(), " ", "claims", 0, "id"),
+    "locator not a string": lambda: _with(_scoped_manifest(), 1, "claims", 0, "locators", "x"),
+    "scope without column": lambda: _without(_scoped_manifest(), "claims", 0, "scope", "column"),
+    "scope without basis": lambda: _without(_scoped_manifest(), "claims", 0, "scope", "basis"),
+    "unknown scope key": lambda: _with(_scoped_manifest(), "1-3", "claims", 0, "scope", "rows"),
+    "all_rows false": lambda: _with(_scoped_manifest(), False, "claims", 0, "scope", "all_rows"),
+    "expected_rows zero": lambda: _with(_scoped_manifest(), 0, "claims", 0, "scope", "expected_rows"),
+    "expected_rows float": lambda: _with(_scoped_manifest(), 4.5, "claims", 0, "scope", "expected_rows"),
+    "empty runs": lambda: _with(_scoped_manifest(), [], "claims", 1, "scope", "runs"),
+    "run without data_file": lambda: _without(_scoped_manifest(), "claims", 1, "scope", "runs", 0, "data_file"),
+    "unknown run key": lambda: _with(_scoped_manifest(), "x", "claims", 1, "scope", "runs", 0, "channel"),
+    "all_labels false": lambda: _with(_scoped_manifest(), False, "claims", 1, "scope", "runs", 2, "all_labels"),
 }
 
 BAD_REPORTS = {
@@ -148,6 +187,7 @@ def test_bad_report_is_rejected(case):
     [("evidence-manifest", f) for f in BAD_MANIFESTS.values()]
     + [("review-report", f) for f in BAD_REPORTS.values()]
     + [(name, lambda name=name: copy.deepcopy(EXAMPLES[name])) for name in sorted(SCHEMAS)]
+    + [("evidence-manifest", _scoped_manifest)]
     + [("review-report", _failing_report)],
 )
 def test_validator_agrees_with_reference_implementation(name, factory):
@@ -314,3 +354,91 @@ def test_optional_confidence_and_coverage_are_valid():
     report = _with(_report(), 0.9, "confidence")
     report = _with(report, {"deposited_runs": 4, "matched_runs": 4, "fraction": 1.0, "missing": []}, "coverage")
     assert schema_errors(load_schema("review-report"), report) == []
+
+
+def test_scoped_manifest_is_valid():
+    assert manifest_errors(_scoped_manifest()) == []
+
+
+def test_scope_description_says_new_keys_need_a_version_bump():
+    scope = load_schema("evidence-manifest")["properties"]["claims"]["items"]["properties"]["scope"]
+    assert scope["additionalProperties"] is False
+    assert "schema_version bump" in scope["description"]
+
+
+# Rules manifest_errors checks beyond the schema: (expected message, manifest)
+SCOPE_RULES = {
+    "duplicate claim id": (
+        "claims[1].id 'instrument' is already used by claims[0]",
+        lambda: _with(_scoped_manifest(), "instrument", "claims", 1, "id"),
+    ),
+    "duplicate id among unscoped claims": (
+        "claims[1].id 'x' is already used by claims[0]",
+        lambda: _without(_with(_with(_scoped_manifest(), "x", "claims", 0, "id"), "x", "claims", 1, "id"),
+                         "claims", 1, "scope"),
+    ),
+    "scoped claim without id": (
+        "claims[0].id is required when the claim has scope",
+        lambda: _without(_scoped_manifest(), "claims", 0, "id"),
+    ),
+    "both selectors": (
+        "claims[1].scope needs exactly one of all_rows or runs",
+        lambda: _with(_with(_scoped_manifest(), True, "claims", 1, "scope", "all_rows"), 4,
+                      "claims", 1, "scope", "expected_rows"),
+    ),
+    "no selector": (
+        "claims[1].scope needs exactly one of all_rows or runs",
+        lambda: _without(_scoped_manifest(), "claims", 1, "scope", "runs"),
+    ),
+    "all_rows without expected_rows": (
+        "claims[0].scope.expected_rows is required with all_rows",
+        lambda: _without(_scoped_manifest(), "claims", 0, "scope", "expected_rows"),
+    ),
+    "expected_rows with runs": (
+        "claims[1].scope.expected_rows is allowed only with all_rows",
+        lambda: _with(_scoped_manifest(), 4, "claims", 1, "scope", "expected_rows"),
+    ),
+    "label and all_labels": (
+        "claims[1].scope.runs[2] has both label and all_labels",
+        lambda: _with(_scoped_manifest(), "TMT126", "claims", 1, "scope", "runs", 2, "label"),
+    ),
+    "undeclared analysis": (
+        "claims[1].scope.analysis 'tigth' is not declared in analyses[].id",
+        lambda: _with(_scoped_manifest(), "tigth", "claims", 1, "scope", "analysis"),
+    ),
+    "duplicate analysis id": (
+        "analyses[1].id 'tight' is not unique",
+        lambda: _with(_scoped_manifest(), [{"id": "tight", "description": "a"}, {"id": "tight", "description": "b"}],
+                      "analyses"),
+    ),
+    "no digest": (
+        "artifact_sha256 is required when a claim has scope",
+        lambda: _without(_scoped_manifest(), "artifact_sha256"),
+    ),
+    "location names another column": (
+        "claims[0].scope.column 'comment[instrument]' does not occur in its location",
+        lambda: _with(_scoped_manifest(), "comment[fragment mass tolerance], all runs", "claims", 0, "location"),
+    ),
+    "locator key not cited, unscoped claim": (
+        "claims[1].locators has key 'paper', which is not in this claim's source_ids",
+        lambda: _with(_without(_scoped_manifest(), "claims", 1, "scope"), {"paper": "Table 1"}, "claims", 1, "locators"),
+    ),
+}
+
+
+@pytest.mark.parametrize("case", sorted(SCOPE_RULES))
+def test_scope_rules_beyond_the_schema(case):
+    expected, factory = SCOPE_RULES[case]
+    manifest = factory()
+    assert schema_errors(load_schema("evidence-manifest"), manifest) == []
+    errors = manifest_errors(manifest)
+    assert len(errors) == 1 and errors[0].startswith(expected), errors
+
+
+def test_location_match_uses_the_coverage_normaliser():
+    manifest = _with(_scoped_manifest(), "Comment[ Instrument ] all runs", "claims", 0, "location")
+    assert manifest_errors(manifest) == []
+
+
+def test_unscoped_manifest_needs_no_digest_or_ids():
+    assert manifest_errors(_manifest()) == []
