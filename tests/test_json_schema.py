@@ -186,8 +186,9 @@ def test_bad_report_is_rejected(case):
     "name,factory",
     [("evidence-manifest", f) for f in BAD_MANIFESTS.values()]
     + [("review-report", f) for f in BAD_REPORTS.values()]
-    + [(name, lambda name=name: copy.deepcopy(EXAMPLES[name])) for name in sorted(SCHEMAS)]
+    + [(name, lambda name=name: copy.deepcopy(EXAMPLES[name])) for name in sorted(EXAMPLES)]
     + [("evidence-manifest", _scoped_manifest)]
+    + [("provenance-record", lambda: _provenance_record())]
     + [("review-report", _failing_report)],
 )
 def test_validator_agrees_with_reference_implementation(name, factory):
@@ -442,3 +443,52 @@ def test_location_match_uses_the_coverage_normaliser():
 
 def test_unscoped_manifest_needs_no_digest_or_ids():
     assert manifest_errors(_manifest()) == []
+
+
+# --- allOf, else and boolean schemas (used by the provenance record) -------------------------------
+
+def test_else_and_all_of_and_boolean_schemas():
+    schema = {
+        "type": "object",
+        "allOf": [
+            {"if": {"properties": {"step": {"const": "review"}}, "required": ["step"]},
+             "then": {"required": ["review"]}, "else": {"properties": {"review": False}}},
+            {"properties": {"note": True}},
+        ],
+    }
+    check_supported(schema)
+    assert schema_errors(schema, {"step": "review", "review": {}}) == []
+    assert schema_errors(schema, {"step": "review"}) == ["review is required"]
+    assert schema_errors(schema, {"step": "annotate", "review": {}}) == ["review is not allowed"]
+    assert schema_errors(schema, {"step": "annotate", "note": 1}) == []
+
+
+def test_else_without_if_is_refused():
+    with pytest.raises(ValueError, match="'else' without 'if'"):
+        check_supported({"else": {"type": "string"}})
+    with pytest.raises(ValueError, match=r"allOf\[0\]: format"):
+        check_supported({"allOf": [{"format": "uri"}]})
+
+
+def _provenance_record() -> dict:
+    digest = "a" * 64
+    return {
+        "schema_version": 1, "dataset": "PXD000001", "artifact": "PXD000001.sdrf.tsv",
+        "entries": [{
+            "index": 0, "step": "annotate", "recorded_at": "2026-12-21T10:00:00Z",
+            "actor": {"kind": "agent", "name": "sdrf-annotate", "model": "unknown", "role": "producer"},
+            "sha256_before": None, "sha256_after": digest,
+        }],
+    }
+
+
+def test_cli_schema_check_detects_a_provenance_record(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "PXD000001.provenance.json"
+    path.write_text(json.dumps(_provenance_record()), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 0
+    assert "valid provenance-record" in capsys.readouterr().out
+    record = _provenance_record()
+    record["entries"][0]["index"] = 3
+    path.write_text(json.dumps(record), encoding="utf-8")
+    assert _cli(monkeypatch, str(path), "--schema", "provenance-record") == 1
+    assert "must be numbered" in capsys.readouterr().out

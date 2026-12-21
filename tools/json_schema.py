@@ -1,4 +1,5 @@
-"""Load and apply the JSON Schemas in tools/schemas/: the evidence manifest and the review report.
+"""Load and apply the JSON Schemas in tools/schemas/: the evidence manifest, the review report and
+the provenance record.
 
 The review gate runs under a bare ``python3`` from a Claude Code Stop hook, so this module is
 stdlib-only. It implements the subset of JSON Schema (draft 2020-12) the bundled schemas use and
@@ -16,13 +17,14 @@ SCHEMA_DIR = Path(__file__).resolve().parent / "schemas"
 SCHEMAS = {
     "evidence-manifest": SCHEMA_DIR / "evidence-manifest.schema.json",
     "review-report": SCHEMA_DIR / "review-report.schema.json",
+    "provenance-record": SCHEMA_DIR / "provenance-record.schema.json",
 }
 NON_BLANK = r"\S"
 
 _ANNOTATIONS = {"$schema", "$id", "$comment", "title", "description", "examples"}
 _SUPPORTED = {
     "type", "const", "enum", "properties", "required", "additionalProperties",
-    "items", "minItems", "minLength", "pattern", "if", "then", "minimum", "maximum",
+    "items", "minItems", "minLength", "pattern", "if", "then", "else", "allOf", "minimum", "maximum",
 }
 _TYPES = {
     "object": lambda v: isinstance(v, dict),
@@ -35,22 +37,30 @@ _TYPES = {
 }
 
 
-def check_supported(schema: dict[str, Any], path: str = "(root)") -> None:
-    """Raise ValueError if the schema, or any schema nested in it, uses a keyword not implemented here."""
+def check_supported(schema: dict[str, Any] | bool, path: str = "(root)") -> None:
+    """Raise ValueError if the schema, or any schema nested in it, uses a keyword not implemented here.
+
+    A boolean schema is accepted wherever a schema may stand: `false` forbids a property."""
+    if isinstance(schema, bool):
+        return
     unknown = set(schema) - _SUPPORTED - _ANNOTATIONS
     if unknown:
         raise ValueError(f"Unsupported schema keyword(s) at {path}: {', '.join(sorted(unknown))}")
     if "then" in schema and "if" not in schema:
         raise ValueError(f"'then' without 'if' at {path}")
+    if "else" in schema and "if" not in schema:
+        raise ValueError(f"'else' without 'if' at {path}")
     types = schema.get("type", [])
     bad_types = set(types if isinstance(types, list) else [types]) - set(_TYPES)
     if bad_types:
         raise ValueError(f"Unsupported type(s) at {path}: {', '.join(sorted(bad_types))}")
     for name, sub in schema.get("properties", {}).items():
         check_supported(sub, f"{path}.properties.{name}")
-    for key in ("items", "additionalProperties", "if", "then"):
-        if isinstance(schema.get(key), dict):
+    for key in ("items", "additionalProperties", "if", "then", "else"):
+        if isinstance(schema.get(key), (dict, bool)):
             check_supported(schema[key], f"{path}.{key}")
+    for index, sub in enumerate(schema.get("allOf", [])):
+        check_supported(sub, f"{path}.allOf[{index}]")
 
 
 def load_schema(name: str) -> dict[str, Any]:
@@ -72,9 +82,11 @@ def _show(value: Any) -> str:
     return value if isinstance(value, str) else json.dumps(value)
 
 
-def schema_errors(schema: dict[str, Any], instance: Any, path: str = "") -> list[str]:
+def schema_errors(schema: dict[str, Any] | bool, instance: Any, path: str = "") -> list[str]:
     """Return one message per violation, each prefixed with its dotted path in the instance."""
     where = path or "document"
+    if isinstance(schema, bool):
+        return [] if schema else [f"{where} is not allowed"]
 
     if "type" in schema:
         types = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
@@ -87,8 +99,12 @@ def schema_errors(schema: dict[str, Any], instance: Any, path: str = "") -> list
         return [f"{where} must be one of: {', '.join(sorted(map(_show, schema['enum'])))}"]
 
     errors: list[str] = []
-    if "then" in schema and not schema_errors(schema["if"], instance, path):
-        errors.extend(schema_errors(schema["then"], instance, path))
+    if "if" in schema:
+        branch = "then" if not schema_errors(schema["if"], instance, path) else "else"
+        if branch in schema:
+            errors.extend(schema_errors(schema[branch], instance, path))
+    for sub in schema.get("allOf", []):
+        errors.extend(schema_errors(sub, instance, path))
     if isinstance(instance, str):
         if len(instance) < schema.get("minLength", 0):
             errors.append(f"{where} must have at least {schema['minLength']} character(s)")
