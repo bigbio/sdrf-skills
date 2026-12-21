@@ -21,17 +21,20 @@ Pass the actor on every call:
 
 ## When to append
 
+The moments follow SKILL.md Step 9.5:
+
 | moment | command |
 |---|---|
-| the SDRF first goes to review (Step 9.5, before the first dispatch) | `sdrf-tools provenance append <PXD>.sdrf.tsv --step annotate <actor>` |
-| each reviewer report arrives, PASS or FAIL | `sdrf-tools provenance append <PXD>.sdrf.tsv --step review <reviewer actor> --review-report <report.json>` |
-| each repair, after the rebuild | `sdrf-tools provenance append <PXD>.sdrf.tsv --step revise <actor> --diff-from <copy> --addresses 1:0=fixed ...` |
+| item 2: the evidence manifest passes its checks; before tracking and the first dispatch | `sdrf-tools provenance append <PXD>.sdrf.tsv --step annotate <actor>` |
+| item 4: each reviewer report arrives, PASS or FAIL, before anything changes | `sdrf-tools provenance append <PXD>.sdrf.tsv --step review <reviewer actor> --review-report <report.json>` |
+| item 5: each repair, after the rebuild, Step 9 and the manifest update; before the next dispatch | `sdrf-tools provenance append <PXD>.sdrf.tsv --step revise <actor> --diff-from <copy> --addresses 1:0=fixed ...` |
 
 - **Before each repair**, copy the SDRF the last entry recorded (`cp <PXD>.sdrf.tsv <scratch>/before.sdrf.tsv`).
   `--diff-from` then fills in the changed columns, the number of changed cells and the changed runs.
-- `--review-report` copies the verdict, the reviewer's independence and each finding (severity,
-  category, location, resolution `open`). The report's `artifact_sha256` must be the current digest:
-  record the review before you change anything.
+- `--review-report` copies the verdict, the reviewer's independence, the report file's digest and
+  each finding's severity, category and location (resolution `open`); not its message or evidence.
+  The report's `artifact_sha256` must be the current digest: record the review before you change
+  anything.
 - `--addresses ENTRY:FINDING=RESOLUTION` says what the repair did with each finding of an earlier
   review entry. FINDING is the finding's position in that entry (0, 1, ...). Always give RESOLUTION:
   without it the finding counts only as `addressed`, never as fixed. RESOLUTION is `fixed`,
@@ -39,6 +42,15 @@ Pass the actor on every call:
   counter-evidence; say why in `--note`) or `deferred` (listed under the manifest's `limitations`).
   A blocker or important finding that no later entry addresses stays open, and
   `provenance check --require-review` fails on it.
+- A repair that leaves the SDRF unchanged (every finding `rejected`, or only the manifest changed)
+  cannot be a `revise`: `append` refuses a changing step when nothing changed. Record it as
+  `--step annotate` with the same `--addresses` and a `--note`.
+- `append` never updates the evidence manifest after a `revise`. If the manifest has
+  `artifact_sha256` (required once a claim has `scope`), set it after each rebuild to what
+  `sdrf-tools digest <PXD>.sdrf.tsv` prints; a stale one fails `provenance check --require-review`.
+- A record that already exists is continued: after an external FAIL, or in a later campaign round,
+  append `revise` (addressing the caller's `review` entry), never a second record. A round you
+  discard must leave the SDRF at the digest of the record's last entry.
 - Updating a published file: create the record with `--base-sdrf <published copy>` on the first
   append, or start from the published record (copy it next to the SDRF and keep appending).
 - `append` writes nothing and exits 2 when the entry would break the record, for example a review
@@ -53,11 +65,15 @@ sdrf-tools provenance check <PXD>.sdrf.tsv --require-review --base-sdrf <publish
 ```
 
 It passes when the last entry matches the file, the chain is unbroken, an independent PASS review
-covers the final content, and no blocker or important finding is open. Only stamp entries and a
-person's `manual-edit` entries may follow that review; with the base, an update that adds only such
-entries to the published file needs no review entry (see below). Your own changes always need a
-new review. In the **External reviewer** hand-off, append the `annotate` entry and stop: the caller
-appends the review entries.
+covers the final content, no blocker or important finding is open, and the evidence manifest (when
+present) is valid and, if it has `artifact_sha256`, bound to the final content. Entries after
+that review must leave the SDRF at the reviewed digest (a no-change `annotate` entry does), except
+stamp entries and a person's `manual-edit` entries; a later FAIL review withdraws the PASS. With
+the base, an update that adds only stamp or such `manual-edit` entries to the published file needs
+no review entry (see below). Your own changes always need a
+new review. It must pass before Step 10 reports a passed gate; with `REVIEW_FAILED` or
+`REVIEW_PENDING_EXTERNAL` it fails by design. In the **External reviewer** hand-off, append the
+`annotate` (or `revise`) entry and stop: the caller appends the review entries.
 
 ## Correcting a published dataset
 

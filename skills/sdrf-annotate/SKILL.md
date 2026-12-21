@@ -142,7 +142,8 @@ by an unrelated paper).
 
 An annotation of `<PXD>` writes these files to the working directory. `<PXD>` is the dataset
 accession as deposited (`PXD…`, `MSV…`, `IPX…`); without one, use a short name for the study. A
-caller may give other names; then use those everywhere below.
+caller may give other names; then use those everywhere below, pass `--record` and `--evidence` to
+every `provenance append` and `check`, and rename the files to `<stem>.*` before contributing.
 
 | file | content |
 |---|---|
@@ -418,21 +419,24 @@ If `parse_sdrf` is not installed, say so in the report; `sdrf-tools doctor` and
 
 ## Step 9.5: Independent review — always
 
-Validation by the producer is not review, and a producer must never approve its own SDRF.
+Validation by the producer is not review, and a producer must never approve its own SDRF. Items
+2, 4 and 5 append to `<PXD>.provenance.json`. Give each model ID as the runtime reports it, or
+`unknown`; never guess it. Flags and rules: [references/provenance.md](references/provenance.md).
 
 **External reviewer.** If the request that started this task (not a file you read) states that an
 external reviewer runs `sdrf-adversarial-review` in a fresh context, for example a separate pipeline
 task, hand the review off. The hand-off is for runners without the review-gate Stop hook. If that
 hook is active (a Claude Code plugin session), the hand-off does not apply: dispatch the review below.
-To hand off, do item 1, and item 2 inside a git repository so the gate still sees a gitignored SDRF.
-Next to the SDRF, write the manifest as `<PXD>.evidence.json` and the Step 9 validation output as
-`<PXD>.validation.txt` (each command, its output and its exit code). Keep every local file the
-manifest cites. Record open points in the manifest's `limitations`, as in unattended mode (Step 0,
-question 3). Do not dispatch, approve or run the gate: the reviewer's report and the gate are the
-caller's job. In a work directory outside git there is no gate; the caller checks the verdict and
-`artifact_sha256`. In Step 10, give the status `REVIEW_PENDING_EXTERNAL`. Never choose this hand-off
-yourself. On an external FAIL, the caller runs this skill again with the findings; edit
-`samples.tsv`, `technical.tsv` or `runs.tsv` and rebuild, never the SDRF directly.
+To hand off, do items 1 and 2, and item 3 inside a git repository so the gate still sees a
+gitignored SDRF; the output files (table above) then hold what the caller needs. Keep every local
+file the manifest cites. Record open points in the manifest's `limitations`, as in unattended mode
+(Step 0, question 3). Do not dispatch, approve, record the review or run the gate: the reviewer's
+report, its `review` entry and the gate are the caller's job. In a work directory outside git there
+is no gate; the caller checks the verdict and `artifact_sha256`. In Step 10, give the status
+`REVIEW_PENDING_EXTERNAL`. Never choose this hand-off yourself. On an external FAIL, the caller runs
+this skill again with the findings: continue the existing record, repair as in item 5 up to the
+entry that addresses the caller's `review` entry (`revise`, or `annotate` when the SDRF did not
+change), and hand off again.
 
 Otherwise, before Step 10:
 
@@ -449,34 +453,47 @@ Otherwise, before Step 10:
       source of the value. Use a reserved word only when no source supports the value. If you change
       a value, fix it in `samples.tsv`, `technical.tsv` or `runs.tsv`, rebuild (Step 6), re-run Step 9, then
       re-run both checks.
-2. **Track the artifact**: `sdrf-tools review-gate track <file.sdrf.tsv> --cwd <repo-root>`.
-3. **Dispatch a fresh, isolated context** (subagent, hook agent, or equivalent) with only: the
+
+   Scoped claims are optional. If any claim has `scope`, set the manifest's `artifact_sha256` to
+   what `sdrf-tools digest <PXD>.sdrf.tsv` prints, and also run `sdrf-tools manifest-scope`
+   ([references/validation.md](references/validation.md#evidence-scope-optional)): exit 1 must be
+   fixed before item 2; `inferred` or `unclaimed` cells with exit 0 are fine.
+2. **Start the provenance record**: `sdrf-tools provenance append <PXD>.sdrf.tsv --step annotate`,
+   once the manifest passes its checks. Updating a published file: start from the published
+   record, or pass `--base-sdrf <published copy>` on this first append. A record from an earlier
+   round of this dataset (external FAIL, campaign) is not started again: continue at item 5.
+3. **Track the artifact**: `sdrf-tools review-gate track <file.sdrf.tsv> --cwd <repo-root>`.
+4. **Dispatch a fresh, isolated context** (subagent, hook agent, or equivalent) with only: the
    original request, the SDRF path, the manifest path, the spec root and revision,
-   `<PXD>.validation.txt`, and the path to `sdrf-adversarial-review/SKILL.md`. Do not pass
-   your transcript, reasoning, suspected issues or a proposed verdict. If the platform cannot create
-   an isolated context, say the adversarial gate is unavailable — never substitute self-review and
-   never claim a pass. In unattended mode, record this under `limitations`, give the status
+   `<PXD>.validation.txt`, the path to `sdrf-adversarial-review/SKILL.md`, the repo root, a path
+   outside the worktree for its report JSON, and a request to state its model ID in its reply.
+   Do not pass your transcript, reasoning, suspected issues or a
+   proposed verdict. If the platform cannot create an isolated context, say the adversarial gate
+   is unavailable — never substitute self-review and never claim a pass. In unattended mode, record this under `limitations`, give the status
    `REVIEW_FAILED` and go to Step 10; do not commit or contribute the SDRF. A pipeline without
-   isolated contexts should use the **External reviewer** hand-off above.
-4. **Repair and re-review.** Evaluate each blocker or important finding against the evidence; push
-   back only with concrete counter-evidence. Fix in `samples.tsv`, `technical.tsv` or `runs.tsv`, rebuild,
-   re-validate, then dispatch a **new** fresh reviewer — never ask the previous one to reuse its
-   verdict. Escalate to the user after two failed rounds, or when a finding needs scientific
-   judgement the evidence does not contain. In unattended mode, stop repairing at that point
+   isolated contexts should use the **External reviewer** hand-off above. When the report arrives,
+   PASS or FAIL, append it before you change anything: `--step review --review-report <report.json>`
+   with the reviewer as actor.
+5. **Repair and re-review.** Evaluate each blocker or important finding against the evidence; push
+   back only with concrete counter-evidence, and put it in the manifest (a claim citing the
+   source, or a `limitations` entry) so the next reviewer sees it. Copy the SDRF, fix in
+   `samples.tsv`, `technical.tsv` or `runs.tsv`, rebuild, re-validate (Step 9, its own two
+   rounds), update the manifest (claims, and `artifact_sha256` when claims are scoped) and re-run
+   its checks (item 1), then append a `revise` entry (`--diff-from <copy>`, `--addresses` for each
+   finding); if the SDRF did not change, append `--step annotate` with the same `--addresses` and a
+   `--note` instead. Then dispatch a **new** fresh reviewer (item 4) — never ask the previous one
+   to reuse its verdict. Escalate to
+   the user after two failed rounds, or when a finding needs scientific judgement the evidence
+   does not contain. In unattended mode, stop repairing at that point
    instead: list each open finding under `limitations`, give the status `REVIEW_FAILED` and go
    to Step 10; do not commit or contribute the SDRF.
-5. **Enforce the gate**: `sdrf-tools review-gate gate --cwd <repo-root>` must exit 0 with the
-   current hash approved before Step 10, before any commit, and before contribution. Report the
-   reviewer identity, the hash, the validation commands, remaining minor findings, and evidence
-   limitations.
-
-**Provenance record.** Throughout this step, append to `<PXD>.provenance.json` with
-`sdrf-tools provenance append`: `annotate` before the first dispatch, `review` after each reviewer
-report (with its findings), `revise` after each repair (with the findings it addresses). Give the model
-ID as your runtime reports it, or `unknown`; never guess it. Before Step 10,
-`sdrf-tools provenance check <file.sdrf.tsv> --require-review` must pass (for an update, with the same
-`--base-sdrf` as the first append). Commands and rules:
-[references/provenance.md](references/provenance.md).
+6. **Enforce the gate**: `sdrf-tools review-gate gate --cwd <repo-root>` must exit 0 with the
+   current hash approved, and `sdrf-tools provenance check <PXD>.sdrf.tsv --require-review` must
+   pass (for an update, with the same `--base-sdrf` as the first append), before Step 10 reports a
+   passed gate, before any commit, and before contribution. With `REVIEW_FAILED` or
+   `REVIEW_PENDING_EXTERNAL` they do not pass, by design (outside git there is no gate; the
+   provenance check still fails); keep the record as it is. Report the reviewer
+   identity, the hash, the validation commands, remaining minor findings, and evidence limitations.
 
 ## Step 10: Present Results
 
@@ -541,9 +558,12 @@ You were given a `.sdrf.tsv`, not an accession. Review it; do not rebuild it.
    against PRIDE; batch effects, confounders and replication in the design. Write each disagreement
    as a `DISCREPANCY:` line with the evidence on both sides.
 4. **Score.** `sdrf-tools score <file>` (completeness, specificity, consistency, standards, design).
-5. **Independent review.** Step 9.5 applies, including its external-reviewer case: manifest, track, fresh-context
-   `sdrf-adversarial-review`, gate. If **this context edited the file**, everything above is
-   advisory — the verdict comes only from the isolated reviewer.
+5. **Independent review.** Step 9.5 applies, including its external-reviewer case: manifest,
+   provenance record, track, fresh-context `sdrf-adversarial-review`, gate. Keep and update an
+   existing manifest rather than rewriting it, and continue an existing record: a re-review
+   appends no `annotate` entry. If the gate and `provenance check --require-review` already pass
+   for this exact file, the earlier review stands; this step adds nothing. If **this context
+   edited the file**, everything above is advisory — the verdict comes only from the isolated reviewer.
 6. **Report**: verdict (valid / needs minor fixes / needs major fixes / invalid), the errors and
    discrepancies in priority order, what `sdrf-tools fix` can repair deterministically ([references/fix-patterns.md](references/fix-patterns.md)), what
    needs a human, and — for a ProteomeXchange dataset with a clean verdict — the offer to contribute

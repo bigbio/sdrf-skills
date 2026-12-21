@@ -369,11 +369,15 @@ cohort description; per-sample `age`, `sex` and `ethnicity` need an individual-l
    `reconcile`, and — always — the fresh-context `sdrf-adversarial-review` with a hash-bound
    receipt (its Step 9.5). The result of round one is a reviewed file, or a report saying why not.
    An unattended campaign (sdrf-annotate Step 0 defines the mode) starts annotate in unattended mode.
-3. **Later rounds edit the tables, never the SDRF.** A refinement is a change to `samples.tsv`, `technical.tsv` or `runs.tsv` followed by `sdrf-tools build`, validation and `reconcile`. Editing
+3. **Later rounds edit the tables, never the SDRF.** Copy `<PXD>.sdrf.tsv` before the round. A refinement is a change to `samples.tsv`, `technical.tsv` or `runs.tsv` followed by `sdrf-tools build`, validation and `reconcile`. Editing
    `<PXD>.sdrf.tsv` directly is the structure-breaking path the build step exists to prevent.
 4. **Keep or discard** by 5.1. Record every discarded round and its reason.
 5. **Re-review when something was retained.** A retained round changed the file, so its receipt is
-   void: dispatch a new fresh-context `sdrf-adversarial-review` as annotate's Step 9.5 describes.
+   void: record it as annotate's Step 9.5 item 5 describes (Step 9, the manifest and its checks,
+   then a `revise` entry with `--diff-from` the pre-round copy), then dispatch a new
+   fresh-context `sdrf-adversarial-review` (item 4). A discarded round restores the pre-round copy,
+   so the SDRF stays as the record's last entry describes it
+   (`sdrf-annotate/references/provenance.md`).
    Never ask a previous reviewer to reuse its verdict. If the platform cannot isolate a reviewer,
    say the gate is unavailable and do not mark the dataset done.
 

@@ -84,7 +84,7 @@ check in the datasets repository's CI.
 
 **Skill dependency graph.** `sdrf-annotate` is the hub: it calls `cellline` and `techrefine` while
 annotating, ends every annotation with a fresh-context `sdrf-adversarial-review` (Step 9.5: manifest,
-track, dispatch, repair, re-review, gate), and in review mode does what `sdrf-review` and
+provenance record, track, dispatch, repair, re-review, gate), and in review mode does what `sdrf-review` and
 `sdrf-annotate-reviewed` used to. `sdrf-campaign` screens a class of studies and loops `annotate` over the included ones. `contribute` runs `sdrf-tools review-gate gate` before publishing. `sdrf-tools doctor` replaces `setup`; validate, fix, knowledge, techrefine and cellline are
 references and tool commands now. Removed 2026-09-23: `sdrf-review`, `sdrf-annotate-reviewed`, `sdrf-design` (folded into
 annotate's review mode and `references/review-checks.md`), `sdrf-templates` (now
