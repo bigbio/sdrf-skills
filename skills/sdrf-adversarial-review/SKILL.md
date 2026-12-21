@@ -122,11 +122,13 @@ and a correction criterion. Classify it as:
 Return `FAIL` if any blocker or important finding remains, or if specification
 compliance, ontology integrity, omission safety, or deterministic validation is
 unverified. Do not record a receipt. Give the producer or caller an actionable
-finding list.
+finding list, and write the report JSON with `"verdict": "FAIL"` to the path it
+gave: the caller records every report, PASS or FAIL, in the SDRF's provenance
+record ([review-contract.md](references/review-contract.md#provenance-record)).
 
 Return `PASS` only when all required checks in the review contract pass and no
-blocker or important finding remains. Write the report JSON, then bind approval
-to the current artifact hash:
+blocker or important finding remains. Write the report JSON to the path the
+producer or caller gave, then bind approval to the current artifact hash:
 
 ```bash
 python3 "${SDRF_SKILLS_ROOT:-${CLAUDE_PLUGIN_ROOT:?set SDRF_SKILLS_ROOT to the sdrf-skills checkout}}/tools/review_gate.py" approve <artifact> \
@@ -136,8 +138,7 @@ python3 "${SDRF_SKILLS_ROOT:-${CLAUDE_PLUGIN_ROOT:?set SDRF_SKILLS_ROOT to the s
 Outside Claude Code, set `SDRF_SKILLS_ROOT` to the installed `sdrf-skills`
 root. A producer agent must never run `approve` for its own work.
 
-When a caller ran you directly, write the report JSON (PASS or FAIL, same
-schema) where the caller asked, and run `approve` only if the caller asks for
+When a caller ran you directly, run `approve` only if the caller asks for
 it. Never run it outside a git repository: it cannot record a receipt there.
 The caller checks the verdict and `artifact_sha256`.
 

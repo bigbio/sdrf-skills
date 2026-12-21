@@ -48,8 +48,8 @@ they support the stated granularity.
 
 `manifest-coverage` checks whether a claim names a column. A single claim can cover the column while its source supports only two of 36 files.
 
-- **Producer.** In the existing claims or a cited table, map each reported acquisition or search setting to the affected `comment[data file]` names, value and source. A documented file-to-method or file-to-search mapping can support a group. Record gaps in `limitations`.
-- **Reviewer.** Join the final SDRF to the primary evidence by filename. Check each distinct file and value, including values repeated across the entire column. Count one acquisition once across multiplexed rows and flag inconsistent acquisition values between channels. Check channel assignments separately.
+- **Producer.** In the existing claims or a cited table, map each reported acquisition or search setting to the affected `comment[data file]` names, value and source. A documented file-to-method or file-to-search mapping can support a group. Record gaps in `limitations`. A claim's optional `scope` (its column plus `all_rows` or a list of `runs`) states the same mapping so that `sdrf-tools manifest-scope` can check it cell by cell ([validation.md](../../sdrf-annotate/references/validation.md#evidence-scope-optional)).
+- **Reviewer.** Join the final SDRF to the primary evidence by filename. Check each distinct file and value, including values repeated across the entire column. Count one acquisition once across multiplexed rows and flag inconsistent acquisition values between channels. Check channel assignments separately. If the manifest has scoped claims, `manifest-scope` output shows which cells a claim reaches and whether the value matches; it does not show that the source supports the value.
 - **Report.** In `checks.source_evidence.evidence`, give counts of supported, contradicted and unverified files per claimed field. Identify disagreements and gaps by filename or cite the table listing them. A documented gap in an optional field can be acceptable when the SDRF makes no claim.
 
 Use acquisition timestamps for dates and the active method or scan records for settings. A filename prefix or search import time cannot establish acquisition day. Check stepped energies, isolation width and analyzer settings for overrides. For search tolerances and fixed or variable modifications, check the deposited configuration or parameter export for that search. Observed mass errors and modification hits alone cannot establish its settings.
@@ -88,8 +88,8 @@ Optional: `confidence` (0 to 1, when the caller asks) and `coverage` (copied fro
   "findings": [
     {
       "severity": "minor",
-      "category": "provenance",
-      "location": "file",
+      "category": "annotation_tool",
+      "location": "comment[sdrf annotation tool]",
       "message": "Optional annotation-tool provenance is absent.",
       "evidence": "The active template marks this column optional."
     }
@@ -120,11 +120,13 @@ left out.
 
 The caller, not the reviewer, records each review in the SDRF's provenance record
 (`<PXD>.provenance.json`) with `sdrf-tools provenance append --step review
---review-report <report.json>`, PASS or FAIL. The report maps to the entry:
-`verdict` to `review.verdict`, `reviewer_context.independent` to
-`review.independent`, the report file's digest to `review.report_sha256`, and each
-finding's `severity`, `category` and `location` to a finding with resolution
-`open`. `artifact_sha256` must equal the entry's digest, so record the review
-before the SDRF changes. Later entries record how each finding was resolved.
-Write `category` as a short, stable slug (`sample_assignment`, `file_mapping`,
+--review-report <report.json>`, PASS or FAIL, so write the report JSON for either
+verdict. The entry takes `verdict`, `reviewer_context.independent`, the report
+file's digest, and each finding's `severity`, `category` and `location` (resolution
+`open`); `message` and `evidence` stay in the report. The report's
+`artifact_sha256` must still be the SDRF's digest when the entry is appended, so
+the caller records the review before the SDRF changes; later entries record how
+each finding was resolved. Give each finding a `location` precise enough to find
+again (column and rows, or the data files), and write `category` as a short,
+stable slug (`sample_assignment`, `file_mapping`, `acquisition`, `search_settings`,
 `organism`, ...): `sdrf-tools provenance summary` counts findings by it.

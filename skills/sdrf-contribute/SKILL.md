@@ -112,7 +112,8 @@ Before contributing, the SDRF must pass validation:
    python3 <sdrf-skills-root>/tools/review_gate.py gate
    ```
    If the artifact is pending, dispatch a fresh reviewer using
-   `skills/sdrf-adversarial-review/SKILL.md`. The contributing/producer context
+   `skills/sdrf-adversarial-review/SKILL.md`, as `sdrf-annotate` Step 9.5 (items 4-6) describes:
+   each report, and each repair, goes into the provenance record. The contributing/producer context
    must not create its own approval receipt. Any edit by an agent after approval
    requires a new review. A person's correction is the exception: recorded as one
    `manual-edit` entry with `--actor-kind human`, it needs no review entry, because
@@ -290,7 +291,7 @@ else
 **Factor values**: {factor_description}
 
 ### Evidence
-{Key sample and run mappings, sources for disputed settings, and any limitations or CI dependencies}
+{Key sample and run mappings, sources for disputed settings, and any limitations or CI dependencies, summarised from `<stem>.evidence.json`}
 
 ### Validation
 - [ ] Validated with `parse_sdrf validate-sdrf` (all declared templates together)

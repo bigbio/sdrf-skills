@@ -100,6 +100,48 @@ Fix every line it reports before working through the list below.
 - [ ] `characteristics[sampling time]` uses the template pattern `number + unit` such as `0 day`, `8 day`, or `12 week` when time-course metadata is present
 - [ ] `characteristics[depletion]` uses the controlled values `depletion` or `no depletion` rather than local variants like `depleted` or `yes`
 
+## Evidence scope (optional)
+
+`manifest-coverage` (SKILL.md Step 9.5) asks only whether some claim names a column, so one claim
+about one RAW file can cover a column of 36 runs. A claim may carry a `scope`: one `column`, then
+`all_rows` with `expected_rows`, or `runs` (each a `data_file`, narrowed by `label`, `all_labels` or
+`assay_name`), an optional `analysis` declared in `analyses[]` (one search branch), and a `basis`
+(`direct` or `inferred`). A scoped claim needs an `id`, and the manifest an `artifact_sha256` (what
+`sdrf-tools digest <file.sdrf.tsv>` prints) that binds the claims to one version of the SDRF.
+
+Run the check when the manifest has scoped claims, typically for acquisition and search settings
+recorded as [evidence for individual runs](../../sdrf-adversarial-review/references/review-contract.md#evidence-for-individual-runs):
+
+```bash
+sdrf-tools manifest-scope <file.sdrf.tsv> <PXD>.evidence.json [--json]
+```
+
+Each cell gets one state, highest first:
+
+| state | meaning |
+|---|---|
+| `conflict` | two unqualified claims, or two claims of one analysis, give the cell different values |
+| `mismatch` | a claim reaches the cell with another value (compared as written: `23% NCE` is not `23 NCE`) |
+| `claimed` | an unqualified `direct` claim matches |
+| `inferred` | only unqualified `inferred` claims match |
+| `context_only` | only claims tied to an `analysis` match |
+| `text_only` | no scoped claim reaches the cell, but a claim without scope names the column |
+| `unclaimed` | no scoped claim reaches the cell and no claim without scope names the column |
+
+It also reports `stale` (`artifact_sha256` is not the SDRF's digest; no cell counts),
+`unresolved`, `unmatched` and `ambiguous` (a claim or selector that reaches no row, or several
+where one was meant), `mixed_analyses` (no single analysis supports a row's settings) and
+`acquisition_conflict` (rows of one data file disagree on an acquisition setting). Exit 0: no problem (`inferred`, `context_only`,
+`text_only` and `unclaimed` are counted, not failed); 1: a stale binding, `conflict`, `mismatch` or
+another problem; 2: unreadable input or an invalid manifest. Run-key columns (`comment[data file]`,
+`comment[file uri]`, `comment[label]`) get no state: check them with `sdrf-tools audit-existing --runs`.
+
+The check is opt-in. Step 9.5, `review-gate gate` and `provenance check` (which dataset pull requests
+must pass) do not run it; `schema-check` and `provenance check` validate only the shape of the scope
+fields. A `claimed` cell means the claim reaches it with the same value, not that the source supports
+the value: the reviewer still re-opens the source. After each rebuild, update `artifact_sha256`, or
+the check reports `stale` and `provenance check --require-review` fails.
+
 ## Reporting
 
 Errors first, then warnings, then the checklist items that failed, each with row and column. Say
