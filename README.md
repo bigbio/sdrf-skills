@@ -197,7 +197,8 @@ datasets whose final content was independently reviewed, counting a dataset with
 when every one of them was, and apart from it the share whose final content has a person's edits that no
 review entry covers); it gives no score. `provenance check --require-review` accepts a person's correction
 (`--step manual-edit --actor-kind human`) without a new review entry, since the maintainer who approves
-the PR reviews it; an agent's change still needs a review. Schema:
+the PR reviews it; an agent's change still needs a review. For a dataset with no sidecars yet, that
+`append` also writes a minimal evidence manifest from `--note`. Schema:
 `sdrf-tools schema-check --print-schema provenance-record`.
 
 ## How it works

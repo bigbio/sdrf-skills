@@ -500,11 +500,11 @@ def test_append_refuses_invalid_entries(tmp_path, monkeypatch):
     report_file.write_text(json.dumps(report), encoding="utf-8")
     with pytest.raises(ProvenanceInputError, match="reviewed another version"):
         append(sdrf, step="review", actor=REVIEWER, review_report=report_file)
-    with pytest.raises(ProvenanceInputError, match="changes is required"):
+    with pytest.raises(ProvenanceInputError, match="pass --diff-from <SDRF before your edit>"):
         append(sdrf, step="revise", actor=AGENT)
     with pytest.raises(ProvenanceInputError, match="only the first entry may be one"):
         append(sdrf, step="import", actor=AGENT)
-    with pytest.raises(ProvenanceInputError, match="not the version the last entry recorded"):
+    with pytest.raises(ProvenanceInputError, match="is the edited SDRF itself"):
         append(sdrf, step="revise", actor=AGENT, diff_from=sdrf)
     assert path.read_text(encoding="utf-8") == stored
 
@@ -821,7 +821,7 @@ def test_manual_edit_after_a_stamp_moves_the_pre_stamp_digest(tmp_path, monkeypa
     append(sdrf, step="stamp", actor=STAMPER, changes={"columns": ["source name"], "cells_changed": 2})
     assert check(sdrf, require_review=True).problems == []
     before = _edit(sdrf, tmp_path)
-    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=before)
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=before, note="n")
     assert json.loads(evidence.read_text(encoding="utf-8"))["artifact_sha256"] == artifact_digest(sdrf)
     report = check(sdrf, require_review=True)
     assert report.problems == [] and report.human_edits_after_review == [3]
@@ -834,7 +834,8 @@ def test_manual_edit_leaves_a_stale_digest_alone(tmp_path, monkeypatch):
     original = evidence.read_bytes()
     append(sdrf, step="annotate", actor=AGENT)
     messages: list[str] = []
-    _, edit = append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), messages=messages)
+    _, edit = append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), note="n",
+                     messages=messages)
     assert evidence.read_bytes() == original and edit["evidence_sha256"] == artifact_digest(evidence)
     assert "does not describe the version just edited" in messages[0]
     assert any("artifact_sha256" in p for p in check(sdrf, evidence=evidence).problems)
@@ -847,7 +848,8 @@ def test_keep_evidence_digest_and_other_steps_leave_the_manifest_alone(tmp_path,
     original = evidence.read_bytes()
     append(sdrf, step="annotate", actor=AGENT)
     messages: list[str] = []
-    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), keep_evidence_digest=True,
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), note="n",
+           keep_evidence_digest=True,
            messages=messages)
     assert evidence.read_bytes() == original and "--keep-evidence-digest" in messages[0]
 
@@ -867,7 +869,8 @@ def test_keep_evidence_digest_does_not_read_the_manifest(tmp_path, monkeypatch):
     append(sdrf, step="annotate", actor=AGENT)
     evidence = sdrf.with_name("PXD000001.evidence.json")
     evidence.write_text("{bad", encoding="utf-8")
-    _, edit = append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), keep_evidence_digest=True)
+    _, edit = append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), note="n",
+           keep_evidence_digest=True)
     assert evidence.read_text(encoding="utf-8") == "{bad" and edit["evidence_sha256"] == artifact_digest(evidence)
 
 
@@ -878,7 +881,7 @@ def test_manifest_update_keeps_a_symlink(tmp_path, monkeypatch):
     link = sdrf.with_name("PXD000001.evidence.json")
     link.symlink_to(target)
     append(sdrf, step="annotate", actor=AGENT)
-    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path))
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), note="n")
     assert link.is_symlink()
     assert json.loads(target.read_text(encoding="utf-8"))["artifact_sha256"] == artifact_digest(sdrf)
 
@@ -892,7 +895,7 @@ def test_manifest_rewrite_keeps_ascii_escapes(tmp_path, monkeypatch):
     manifest["sources"][0].update(artifact_sha256=manifest["artifact_sha256"], note="caf\u00e9")
     evidence.write_text(json.dumps(manifest, indent="\t") + "\n", encoding="utf-8")
     append(sdrf, step="annotate", actor=AGENT)
-    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path))
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), note="n")
     text = evidence.read_text(encoding="utf-8")
     assert "caf\\u00e9" in text and "\n\t\"" in text
     updated = json.loads(text)
@@ -909,12 +912,12 @@ def test_cli_reports_the_evidence_update(tmp_path, monkeypatch, capsys):
     before = _edit(sdrf, tmp_path)
     capsys.readouterr()
     assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "manual-edit", *human,
-                "--diff-from", str(before), "--keep-evidence-digest") == 0
+                "--diff-from", str(before), "--keep-evidence-digest", "--note", "n") == 0
     assert "--keep-evidence-digest" in capsys.readouterr().err
     before = _edit(sdrf, tmp_path)
     write_sdrf(sdrf, ROWS)
     assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "manual-edit", *human,
-                "--diff-from", str(before)) == 0
+                "--diff-from", str(before), "--note", "n") == 0
     # The second edit restored the original table, the digest the manifest was kept on.
     assert "already is the new digest" in capsys.readouterr().err
     assert json.loads(evidence.read_text(encoding="utf-8"))["artifact_sha256"] == artifact_digest(sdrf)
@@ -1020,8 +1023,9 @@ def test_cli_append_changes_flags(tmp_path, monkeypatch, capsys):
     assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "manual-edit", *human,
                 "--columns", "source name") == 2
     assert "go together" in capsys.readouterr().err
+    write_sdrf(sdrf, [["S9", *ROWS[0][1:]], ROWS[1]])
     assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "manual-edit", *human,
-                "--columns", "source name", "--cells-changed", "0", "--note", "no-op check",
+                "--columns", "source name", "--cells-changed", "0", "--note", "declared by hand",
                 "--input-tokens", "10", "--usd", "0.5") == 0
     doc = json.loads(sdrf.with_name("PXD000001.provenance.json").read_text(encoding="utf-8"))
     assert doc["entries"][1]["changes"] == {"columns": ["source name"], "cells_changed": 0}
@@ -1070,3 +1074,236 @@ def test_check_runs_without_site_packages(tmp_path):
         cwd=REPO, capture_output=True, text=True, check=False,
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
+
+
+# --- the correction flow: notes, messages, the minimal manifest ----------------------------------
+
+def test_manual_edit_keeps_the_persons_note_when_the_evidence_digest_moves(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    _manifest(sdrf, artifact_digest(sdrf))
+    append(sdrf, step="annotate", actor=AGENT)
+    messages: list[str] = []
+    _, edit = append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path),
+                     note="organism fixed per the authors; see the PR description", messages=messages)
+    assert edit["note"] == "organism fixed per the authors; see the PR description"
+    assert "artifact_sha256 updated" in messages[0]
+    doc = json.loads(sdrf.with_name("PXD000001.provenance.json").read_text(encoding="utf-8"))
+    assert doc["entries"][1]["note"] == edit["note"]
+
+
+def test_append_refuses_a_step_that_changed_nothing(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    append(sdrf, step="annotate", actor=AGENT)
+    before = tmp_path / "before.sdrf.tsv"
+    before.write_bytes(sdrf.read_bytes())
+    with pytest.raises(ProvenanceInputError, match=r"nothing changed since entries\[0\]; edit the SDRF first"):
+        append(sdrf, step="manual-edit", actor=HUMAN, diff_from=before, note="n")
+    # Without a record: nothing changed since the published SDRF.
+    other = write_sdrf(tmp_path / "x" / "PXD000002.sdrf.tsv")
+    with pytest.raises(ProvenanceInputError, match="nothing changed since the published SDRF"):
+        append(other, step="manual-edit", actor=HUMAN, diff_from=other, note="n")
+    assert not other.with_name("PXD000002.provenance.json").exists()
+
+
+def test_append_diff_from_mismatch_names_both_digests_and_the_recovery(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    published = tmp_path / "published.sdrf.tsv"
+    published.write_bytes(sdrf.read_bytes())
+    append(sdrf, step="annotate", actor=AGENT)
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=_edit(sdrf, tmp_path), note="first edit")
+    write_sdrf(sdrf, [["S1", "Mus musculus", "run 9", "r1.raw"], ROWS[1]])
+    with pytest.raises(ProvenanceInputError) as info:
+        append(sdrf, step="manual-edit", actor=HUMAN, diff_from=published, note="second edit")
+    message = str(info.value)
+    assert artifact_digest(published)[:12] in message
+    assert "entries[1].sha256_after" in message
+    assert "git checkout upstream/main -- " in message and "PXD000001.provenance.json" in message
+    assert "--diff-from the published SDRF" in message
+
+
+def test_existing_record_with_base_sdrf_says_how_to_start_again(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    append(sdrf, step="annotate", actor=AGENT)
+    with pytest.raises(ProvenanceInputError, match="delete it and run append again"):
+        append(sdrf, step="annotate", actor=AGENT, base_sdrf=sdrf)
+
+
+def _legacy(tmp_path):
+    """A published SDRF without sidecars, a copy of it, and the person's edit of the organism."""
+    sdrf = write_sdrf(tmp_path / "datasets" / "PXD000001" / "PXD000001.sdrf.tsv")
+    published = tmp_path / "published.sdrf.tsv"
+    published.write_bytes(sdrf.read_bytes())
+    write_sdrf(sdrf, [["S1", "Mus musculus", "run 1", "r1.raw"], ["S2", "Mus musculus", "run 2", "r2.raw"]])
+    return sdrf, published
+
+
+def test_first_correction_starts_from_diff_from_and_writes_a_minimal_manifest(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf, published = _legacy(tmp_path)
+    messages: list[str] = []
+    note = "organism is mouse per the authors; see the PR description"
+    _, first = append(sdrf, step="manual-edit", actor=HUMAN, diff_from=published, note=note, messages=messages)
+    evidence = sdrf.with_name("PXD000001.evidence.json")
+    assert first["sha256_before"] == artifact_digest(published)
+    assert first["note"] == note
+    assert messages == [f"wrote minimal evidence manifest {evidence}"]
+    manifest = json.loads(evidence.read_text(encoding="utf-8"))
+    assert schema_errors(load_schema("evidence-manifest"), manifest) == []
+    from tools.json_schema import manifest_errors
+    assert manifest_errors(manifest) == []
+    assert manifest["artifact_sha256"] == artifact_digest(sdrf) and manifest["dataset"] == "PXD000001"
+    assert manifest["sources"] == [{"id": "pr", "kind": "correction", "location": "pull request description"}]
+    assert manifest["claims"] == [{"location": "characteristics[organism] rows 1-2", "value": "Mus musculus",
+                                   "source_ids": ["pr"], "evidence": note}]
+    assert first["evidence_sha256"] == artifact_digest(evidence)
+    report = check(sdrf, evidence=evidence, base_sdrf=published, require_review=True)
+    assert report.problems == [] and report.published_content_only_human_edits
+
+
+def test_first_correction_needs_a_note_for_the_manifest(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf, published = _legacy(tmp_path)
+    with pytest.raises(ProvenanceInputError, match="pass --note"):
+        append(sdrf, step="manual-edit", actor=HUMAN, diff_from=published)
+    assert not sdrf.with_name("PXD000001.provenance.json").exists()
+    assert not sdrf.with_name("PXD000001.evidence.json").exists()
+    # An agent's edit gets no manifest written for it.
+    append(sdrf, step="manual-edit", actor=AGENT, diff_from=published)
+    assert not sdrf.with_name("PXD000001.evidence.json").exists()
+
+
+def test_check_names_the_missing_base_record(tmp_path):
+    published = [entry(0, "annotate", None, A), entry(1, "review", A, A)]
+    base, digest, base_record = _published(tmp_path, published)
+    sdrf = _update(tmp_path, digest, *published, human_edit(2, A, C))
+    problems = check(sdrf, require_review=True, base_sdrf=base).problems
+    assert problems[0] == ("this record continues a published record: pass it with --base-record "
+                           "<published .provenance.json>")
+    assert check(sdrf, require_review=True, base_sdrf=base, base_record=base_record).problems == []
+
+
+def test_check_explains_a_published_record_that_changed_since_the_branch(tmp_path):
+    published = [entry(0, "annotate", None, A), human_edit(1, A, B)]
+    base, digest, base_record = _published(tmp_path, published)
+    sdrf = _update(tmp_path, digest, entry(0, "annotate", None, A), {**human_edit(1, A, B), "note": "mine"})
+    problems = check(sdrf, require_review=True, base_sdrf=base, base_record=base_record).problems
+    assert any("the published record changed since this PR branched: keep main's sidecars and append again" in p
+               for p in problems), problems
+    assert any("the last entry's sha256_after" in p for p in problems)
+    assert not any("(append one)" in p for p in problems)
+
+
+def test_check_gives_the_expected_evidence_digest(tmp_path):
+    sdrf = _publish(tmp_path, record(entry(0, "annotate", None, C)))
+    evidence = _manifest(sdrf, B)
+    problems = check(sdrf, evidence=evidence).problems
+    digest = artifact_digest(sdrf)
+    assert any(f"set it to {digest} (sdrf-tools digest {sdrf})" in p for p in problems), problems
+    assert not any("stamp" in p for p in problems)
+
+
+# --- the correction flow: messages that point at the real cause -----------------------------------
+
+def test_nothing_changed_after_append_says_to_commit_the_sidecars(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf, published = _legacy(tmp_path)
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=published, note="mouse; see the PR description")
+    with pytest.raises(ProvenanceInputError) as info:
+        append(sdrf, step="manual-edit", actor=HUMAN, diff_from=published, note="again")
+    message = str(info.value)
+    assert "nothing changed since entries[0]" in message
+    assert f"git add {sdrf} {sdrf.with_name('PXD000001.provenance.json')}" in message
+    assert "git checkout upstream/main -- " in message and "already on main" in message
+
+
+def test_nothing_changed_since_a_published_copy_taken_after_the_edit(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf, _ = _legacy(tmp_path)
+    late = tmp_path / "late.sdrf.tsv"
+    late.write_bytes(sdrf.read_bytes())
+    with pytest.raises(ProvenanceInputError,
+                       match=f"{late} is not the published SDRF: take it with git show upstream/main:{sdrf} > {late}"):
+        append(sdrf, step="manual-edit", actor=HUMAN, diff_from=late, note="n")
+    # --diff-from the SDRF itself: the hint must not overwrite it.
+    with pytest.raises(ProvenanceInputError) as info:
+        append(sdrf, step="manual-edit", actor=HUMAN, diff_from=sdrf, note="n")
+    assert f"git show upstream/main:{sdrf} > /tmp/published.sdrf.tsv" in str(info.value)
+    assert f"> {sdrf}" not in str(info.value)
+
+
+def test_diff_from_the_edited_sdrf_or_an_unknown_file(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    append(sdrf, step="annotate", actor=AGENT)
+    _edit(sdrf, tmp_path)
+    late = tmp_path / "late.sdrf.tsv"
+    late.write_bytes(sdrf.read_bytes())
+    with pytest.raises(ProvenanceInputError, match="is the edited SDRF itself") as info:
+        append(sdrf, step="manual-edit", actor=HUMAN, diff_from=late, note="n")
+    assert "restore the sidecars" not in str(info.value)
+    other = write_sdrf(tmp_path / "other.sdrf.tsv", [["S7", "Danio rerio", "run 1", "r1.raw"]])
+    with pytest.raises(ProvenanceInputError, match=r"--diff-from must be the published SDRF \(git show upstream/main:"):
+        append(sdrf, step="manual-edit", actor=HUMAN, diff_from=other, note="n")
+
+
+def test_a_persons_manual_edit_needs_a_note_and_a_changed_cell(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    append(sdrf, step="annotate", actor=AGENT)
+    before = _edit(sdrf, tmp_path)
+    with pytest.raises(ProvenanceInputError, match="a person's manual-edit records why: pass --note"):
+        append(sdrf, step="manual-edit", actor=HUMAN, diff_from=before)
+    write_sdrf(sdrf)
+    sdrf.write_bytes(b"\xef\xbb\xbf" + sdrf.read_bytes())
+    with pytest.raises(ProvenanceInputError, match="in no cell"):
+        append(sdrf, step="manual-edit", actor=HUMAN, diff_from=before, note="re-saved")
+    assert len(json.loads(sdrf.with_name("PXD000001.provenance.json").read_text(encoding="utf-8"))["entries"]) == 1
+
+
+def test_check_explains_a_new_record_from_the_wrong_published_copy(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf, published = _legacy(tmp_path)
+    wrong = write_sdrf(tmp_path / "wrong.sdrf.tsv", [["S7", "Danio rerio", "run 1", "r1.raw"]])
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=wrong, note="n")
+    problems = check(sdrf, require_review=True, base_sdrf=published).problems
+    assert len(problems) == 1
+    assert (f"this record starts from another version (sha256_before {artifact_digest(wrong)[:12]}, "
+            f"base {artifact_digest(published)[:12]})") in problems[0]
+    assert "delete both sidecars and run append again" in problems[0]
+
+
+def test_check_treats_an_empty_base_record_as_none(tmp_path, monkeypatch, capsys):
+    _times(monkeypatch)
+    sdrf, published = _legacy(tmp_path)
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=published, note="n")
+    empty = tmp_path / "published.provenance.json"
+    empty.write_bytes(b"")
+    report = check(sdrf, require_review=True, base_sdrf=published, base_record=empty)
+    assert report.problems == [] and report.published_content_only_human_edits
+    assert "main has no record for this SDRF" in report.remarks[0]
+    assert "main has no record for this SDRF" in report.render()
+
+
+def test_check_names_a_byte_order_mark_added_after_append(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf, published = _legacy(tmp_path)
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=published, note="n")
+    sdrf.write_bytes(b"\xef\xbb\xbf" + sdrf.read_bytes().replace(b"\n", b"\r\n"))
+    problems = check(sdrf, base_sdrf=published).problems
+    assert problems == [("the SDRF changed after the last entry only by a byte order mark (a spreadsheet saved it "
+                         "as \"UTF-8 with BOM\"): save it as UTF-8 without BOM")]
+
+
+def test_append_refuses_an_sdrf_with_conflict_markers(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf, published = _legacy(tmp_path)
+    text = sdrf.read_text(encoding="utf-8").split("\n")
+    sdrf.write_text("\n".join([text[0], "<<<<<<< HEAD", text[1], "=======", "S1\tRattus\trun 1\tr1.raw",
+                               ">>>>>>> upstream/main", *text[2:]]), encoding="utf-8")
+    with pytest.raises(ProvenanceInputError, match="git conflict markers"):
+        append(sdrf, step="manual-edit", actor=HUMAN, diff_from=published, note="n")
+    assert not sdrf.with_name("PXD000001.provenance.json").exists()

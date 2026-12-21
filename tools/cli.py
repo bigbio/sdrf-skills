@@ -899,7 +899,8 @@ def main() -> None:
     pa.add_argument("--cells-changed", type=int, default=None, help="Number of cells this step changed")
     pa.add_argument("--runs", nargs="+", default=None, help="Data files of the changed rows")
     pa.add_argument("--diff-from", default=None,
-                    help="The SDRF as the last entry recorded it: compute columns, cells and runs changed")
+                    help="The SDRF as the last entry recorded it (for a new record: the published SDRF, which "
+                         "the record then starts from): compute columns, cells and runs changed")
     pa.add_argument("--addresses", nargs="+", default=None, metavar="ENTRY:FINDING[=RESOLUTION]",
                     help="Findings of earlier review entries this step acts on (FINDING: position, id, "
                          "or id:ID for an all-digit id)")
@@ -911,10 +912,14 @@ def main() -> None:
     pa.add_argument("--input-tokens", type=int, default=None)
     pa.add_argument("--output-tokens", type=int, default=None)
     pa.add_argument("--usd", type=float, default=None)
-    pa.add_argument("--note", default=None)
+    pa.add_argument("--note", default=None,
+                    help="What changed and why. Required for a person's manual-edit (--actor-kind human); for "
+                         "the first one of a published SDRF without an evidence manifest, append writes a minimal "
+                         "manifest whose claims quote it")
     pa.add_argument("--dataset", default=None, help="Dataset accession for a new record (default: from the name)")
     pa.add_argument("--base-sdrf", default=None,
-                    help="For a new record of an existing file: the published SDRF this one starts from")
+                    help="For a new record of an existing file: the published SDRF this one starts from "
+                         "(default: --diff-from)")
     pa.add_argument("--record", default=None, help="Record path (default: <stem>.provenance.json)")
     pa.add_argument("--recorded-at", default=None,
                     help="UTC time to record, YYYY-MM-DDTHH:MM:SSZ (default: now, or $SDRF_PROVENANCE_NOW)")

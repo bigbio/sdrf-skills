@@ -26,6 +26,9 @@ the evidence manifest's ``artifact_sha256`` to the new digest, and ``check --req
 accepts the edit without a new review entry, because the pull request's review by a maintainer is
 its review. Such content is reported as having a person's edits that no review entry covers, and `summary`
 does not count it as independently reviewed. Agent and pipeline changes still need a review.
+When that edit is the first entry of a published SDRF with no sidecars, ``append`` starts the record
+from ``--diff-from`` and writes a minimal evidence manifest (the pull request description as its
+source, one claim per changed column quoting ``--note``).
 
 This module is stdlib-only, like the review gate, so the check runs in a CI job that installed
 the package with ``--no-deps``: it imports only the standard library, ``tools.json_schema`` and
@@ -357,6 +360,8 @@ class CheckReport:
     #: adds to the published content is a person's manual-edit or a stamp.
     published_content_only_human_edits: bool = False
     problems: list[str] = field(default_factory=list)
+    #: Remarks on the input that do not fail the check.
+    remarks: list[str] = field(default_factory=list)
 
     @property
     def exit_code(self) -> int:
@@ -374,12 +379,13 @@ class CheckReport:
             "published_content_only_human_edits": self.published_content_only_human_edits,
             "ok": not self.problems,
             "problems": self.problems,
+            "remarks": self.remarks,
         }
 
     def render(self) -> str:
         head = (f"{self.record}: {self.entries} entr{'y' if self.entries == 1 else 'ies'} for {self.sdrf}"
                 if self.entries else f"{self.record} for {self.sdrf}")
-        notes = []
+        notes = list(self.remarks)
         if self.human_edits_after_review:
             edits = ", ".join(map(str, self.human_edits_after_review))
             if self.accepted_review is not None:
@@ -420,7 +426,8 @@ def _base_checks(record: dict[str, Any], base_sdrf: Path | None,
         if len(old) > len(entries) or entries[: len(old)] != old:
             changed = next((i for i, (a, b) in enumerate(zip(old, entries)) if a != b), min(len(old), len(entries)))
             problems.append(f"the record does not start with the {len(old)} entries of the base record "
-                            f"(first difference at entries[{changed}]); a record is only appended to")
+                            f"(first difference at entries[{changed}]); a record is only appended to. If the "
+                            "published record changed since this PR branched: keep main's sidecars and append again")
         last = old[-1].get("sha256_after") if isinstance(old[-1], dict) else None
         if base_digest is not None and last != base_digest:
             problems.append("the base record's last sha256_after does not match the base SDRF; "
@@ -436,9 +443,30 @@ def _base_checks(record: dict[str, Any], base_sdrf: Path | None,
         return problems, 0
     if first["step"] == "import" and first["sha256_after"] == base_digest:
         return problems, 1
-    problems.append("entries[0] does not start from the base SDRF: its sha256_before must be the "
-                    "base digest, or it must be an import entry whose sha256_after is the base digest")
+    if base_record is None and any(e["sha256_after"] == base_digest for e in entries):
+        problems.append("this record continues a published record: pass it with --base-record "
+                        "<published .provenance.json>")
+        return problems, None
+    message = ("entries[0] does not start from the base SDRF: its sha256_before must be the "
+               "base digest, or it must be an import entry whose sha256_after is the base digest")
+    if first["sha256_before"] is None:
+        message += ("; the record was created without the published SDRF: if this record is not on main yet, "
+                    "delete it and run append again with --diff-from <published SDRF>")
+    elif base_record is None:
+        message += (f"; this record starts from another version (sha256_before {first['sha256_before'][:12]}, "
+                    f"base {base_digest[:12]}): if this record is not on main yet, delete both sidecars and run "
+                    "append again with --diff-from the published SDRF (git show upstream/main:<SDRF> > "
+                    "/tmp/published.sdrf.tsv)")
+    problems.append(message)
     return problems, None
+
+
+def _without_bom_digest(sdrf: Path) -> str | None:
+    """The digest the SDRF would have without its UTF-8 byte order mark, or None if it has none."""
+    raw = sdrf.read_bytes()
+    if not raw.startswith(b"\xef\xbb\xbf"):
+        return None
+    return hashlib.sha256(raw[3:].replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _undeclared_columns(base_sdrf: Path, sdrf: Path, added: list[dict[str, Any]]) -> list[str]:
@@ -450,15 +478,16 @@ def _undeclared_columns(base_sdrf: Path, sdrf: Path, added: list[dict[str, Any]]
     return [c for c in diff_tables(base_sdrf, sdrf)["columns"] if column_name(c) not in allowed]
 
 
-def _evidence_problems(evidence: Path, accepted: set[str]) -> list[str]:
+def _evidence_problems(evidence: Path, accepted: set[str], sdrf: Path, digest: str) -> list[str]:
     """`accepted`: the final digest, plus the digests a trailing run of stamps passed through."""
     if not evidence.is_file():
         return [f"evidence manifest not found: {evidence}"]
     manifest = load_json(evidence, "evidence manifest")
     problems = [f"{evidence.name}: {error}" for error in manifest_errors(manifest)]
     if isinstance(manifest, dict) and "artifact_sha256" in manifest and manifest["artifact_sha256"] not in accepted:
-        problems.append(f"{evidence.name}: artifact_sha256 is not the SDRF's current digest "
-                        "(nor the digest before a trailing run of stamp entries)")
+        stamps = " (or the digest before the trailing stamp entries)" if len(accepted) > 1 else ""
+        problems.append(f"{evidence.name}: artifact_sha256 is not the SDRF's current digest: set it to "
+                        f"{digest}{stamps} (sdrf-tools digest {sdrf})")
     return problems
 
 
@@ -505,16 +534,28 @@ def check(
         report.problems.append(f"no provenance record: {record_file} does not exist")
         return report
     record = load_json(record_file, "provenance record")
-    base = load_json(base_record, "base provenance record") if base_record else None
+    base = None
+    if base_record and Path(base_record).is_file() and not Path(base_record).read_bytes().strip():
+        # `git show upstream/main:<record> > file` leaves an empty file when main has no record.
+        report.remarks.append(f"{base_record} is empty: main has no record for this SDRF, so it was checked "
+                              "without --base-record")
+    elif base_record:
+        base = load_json(base_record, "base provenance record")
     errors = record_errors(record)
     if errors:
         report.problems.extend(errors)
         return report
     entries = record["entries"]
     report.entries = len(entries)
-    if entries[-1]["sha256_after"] != report.digest:
-        report.problems.append("the last entry's sha256_after is not the SDRF's current digest; "
-                               "the file changed after the last entry (append one) or the record belongs to another file")
+    old_entries = base.get("entries") if isinstance(base, dict) else None
+    diverged = isinstance(old_entries, list) and entries[: len(old_entries)] != old_entries
+    if entries[-1]["sha256_after"] != report.digest and _without_bom_digest(sdrf) == entries[-1]["sha256_after"]:
+        report.problems.append("the SDRF changed after the last entry only by a byte order mark (a spreadsheet "
+                               "saved it as \"UTF-8 with BOM\"): save it as UTF-8 without BOM")
+    elif entries[-1]["sha256_after"] != report.digest:
+        report.problems.append("the last entry's sha256_after is not the SDRF's current digest; the file changed "
+                               + ("after the last entry" if diverged else "after the last entry (append one)")
+                               + " or the record belongs to another file")
     base_problems, published = _base_checks(record, Path(base_sdrf) if base_sdrf else None, base)
     report.problems.extend(base_problems)
     report.reviewed_entry = reviewed_final(record)
@@ -531,7 +572,8 @@ def check(
                         f"declares and a stamp may not change: {', '.join(undeclared)}")
                 else:
                     report.published_content_only_human_edits = True
-            else:
+            elif not base_problems:
+                # With a base problem the entries the update adds are unknown: that problem says what to fix.
                 report.problems.append(
                     "no independent PASS review by a reviewer covers the final content (only stamp entries "
                     "and manual-edit entries by a person may follow it"
@@ -539,7 +581,8 @@ def check(
         report.problems.extend(open_blocking_findings(record))
     evidence_file = Path(evidence) if evidence else evidence_path_for(sdrf)
     if evidence or (require_review and evidence_file.exists()):
-        report.problems.extend(_evidence_problems(evidence_file, {report.digest} | stamp_tail_digests(record)))
+        report.problems.extend(_evidence_problems(evidence_file, {report.digest} | stamp_tail_digests(record),
+                                                  sdrf, report.digest))
     return report
 
 
@@ -611,6 +654,12 @@ def diff_tables(before: str | Path, after: str | Path) -> dict[str, Any]:
     column, rows are matched by position. A cell present on one side only (an added or removed
     row or column) counts as changed, and so does a header whose spelling changed.
     """
+    return _diff(before, after)[0]
+
+
+def _diff(before: str | Path, after: str | Path) -> tuple[dict[str, Any], dict[str, tuple[list[int], list[str]]]]:
+    """`diff_tables`, plus per changed column (by header): the data rows (1-based, in `after`) of
+    its changed cells and their distinct new values."""
     old, new = _read_table(Path(before)), _read_table(Path(after))
     if not old or not new:
         raise ProvenanceInputError("cannot diff an empty SDRF")
@@ -626,6 +675,8 @@ def diff_tables(before: str | Path, after: str | Path) -> dict[str, Any]:
     old_rows = dict(zip(_row_keys(old, {} if by_position else old_at, by_label), old[1:]))
     new_rows = dict(zip(_row_keys(new, {} if by_position else new_at, by_label), new[1:]))
     row_order = list(new_rows) + [key for key in old_rows if key not in new_rows]
+    position = {key: r for r, key in enumerate(new_rows, start=1)}
+    cells_by_column: dict[tuple[str, int], tuple[list[int], list[str]]] = defaultdict(lambda: ([], []))
     data_file = DATA_FILE
     changed_columns: list[tuple[str, int]] = []
     runs: list[str] = []
@@ -638,6 +689,12 @@ def diff_tables(before: str | Path, after: str | Path) -> dict[str, Any]:
                 continue
             row_changed = True
             cells += 1
+            rows, values = cells_by_column[key]
+            value = _cell(new_row, new_at.get(key))
+            if row_key in position and value is not None:
+                rows.append(position[row_key])
+                if value not in values:
+                    values.append(value)
             if key not in changed_columns:
                 changed_columns.append(key)
         if row_changed:
@@ -655,7 +712,14 @@ def diff_tables(before: str | Path, after: str | Path) -> dict[str, Any]:
     }
     if runs:
         changes["runs"] = runs
-    return changes
+    detail: dict[str, tuple[list[int], list[str]]] = {}
+    for key in order:
+        if key in changed_columns:
+            rows, values = detail.setdefault(names[key], ([], []))
+            more_rows, more_values = cells_by_column.get(key, ([], []))
+            rows.extend(r for r in more_rows if r not in rows)
+            values.extend(v for v in more_values if v not in values)
+    return changes, detail
 
 
 def _cell(row: list[str] | None, column: int | None) -> str | None:
@@ -808,25 +872,93 @@ def append(
     with `keep_evidence_digest`. Other steps never touch the manifest: a stamp keeps it on the
     reviewed digest, and annotate, review, revise and import leave it to the producer, who
     re-checks the claims against the rebuilt table. Both files are written through a temporary file
-    and a rename. Notes on the manifest are added to `messages`."""
+    and a rename. Notes on the manifest are added to `messages`.
+
+    A new record starts from `base_sdrf`, else from `diff_from` (the published SDRF a correction
+    was diffed against). When that first entry is a manual-edit by a person and no evidence
+    manifest exists, `append` writes a minimal one (`minimal_manifest`): the pull request
+    description is its source and `note` the evidence of one claim per changed column.
+
+    A changing step (revise, stamp, manual-edit, bulk-update) that changed nothing since the last
+    entry (or the base) is refused."""
     sdrf = Path(sdrf)
     record_file = Path(record_path) if record_path else record_path_for(sdrf)
+    evidence_file = Path(evidence) if evidence else evidence_path_for(sdrf)
     digest = sdrf_digest(sdrf)
+    if any(line.startswith((b"<<<<<<< ", b">>>>>>> ")) for line in sdrf.read_bytes().splitlines()):
+        raise ProvenanceInputError(f"{sdrf} has git conflict markers (<<<<<<< ... >>>>>>>): resolve the conflict "
+                                   "in the SDRF first")
+    start = Path(base_sdrf or diff_from) if (base_sdrf or diff_from) else None
     if record_file.exists():
         if base_sdrf:
             raise ProvenanceInputError("--base-sdrf applies only when the record is created; "
-                                       f"{record_file} already exists")
+                                       f"{record_file} already exists (if this record is not on main yet, "
+                                       "delete it and run append again)")
         record = load_json(record_file, "provenance record")
         errors = record_errors(record)
         if errors:
             raise ProvenanceInputError(f"{record_file} is not valid: " + "; ".join(errors))
         before = record["entries"][-1]["sha256_after"]
         described = stamp_tail_digests(record)
+        last = f"entries[{len(record['entries']) - 1}]"
+        created = False
     else:
         record = {"schema_version": SCHEMA_VERSION, "dataset": dataset or dataset_for(sdrf),
                   "artifact": sdrf.name, "entries": []}
-        before = sdrf_digest(base_sdrf) if base_sdrf else None
+        before = sdrf_digest(start) if start else None
         described = {before} if before else set()
+        last = f"the published SDRF {start}"
+        created = True
+    person = step == "manual-edit" and actor.get("kind") == "human"
+    restore = (f"restore the sidecars from main (git checkout upstream/main -- {record_file} {evidence_file}; "
+               "delete them if main has none)")
+    # Never suggest writing the published copy over the SDRF itself.
+    target = diff_from if diff_from and Path(diff_from).resolve() != sdrf.resolve() else "/tmp/published.sdrf.tsv"
+    fetch = f"git show upstream/main:{sdrf} > {target}"
+    if step in CHANGING_STEPS:
+        if digest == before:
+            message = f"nothing changed since {last}; edit the SDRF first"
+            if person and created:
+                message += (f". If you did edit it, {start} is not the published SDRF: take it with {fetch} "
+                            f"(if git diff upstream/main -- {sdrf} is empty, your edit is already on main)")
+            elif person:
+                message += (f". If you already ran append, the sidecars describe this SDRF: commit them with it "
+                            f"(git add {sdrf} {record_file} {evidence_file}). To change the entry (its note, say), "
+                            f"{restore} and append again. If git diff upstream/main -- {sdrf} is empty, your edit "
+                            "is already on main")
+            raise ProvenanceInputError(message)
+        if not diff_from and not changes:
+            raise ProvenanceInputError(f"--step {step} records what changed: pass --diff-from <SDRF before your edit> "
+                                       "(or --columns with --cells-changed)")
+    if diff_from and before is not None:
+        from_digest = sdrf_digest(diff_from)
+        if from_digest == digest:
+            raise ProvenanceInputError(
+                f"--diff-from {diff_from} is the edited SDRF itself (sha256 {digest[:12]}): it must be the version "
+                f"before your edit. Take the published one with {fetch}")
+        if from_digest != before:
+            recorded = {e.get(k) for e in record["entries"] for k in ("sha256_before", "sha256_after")}
+            message = (f"--diff-from {diff_from} (sha256 {from_digest[:12]}) is not the version the last entry "
+                       f"recorded ({last}.sha256_after {before[:12]}). ")
+            if from_digest in recorded:
+                message += f"To record all your edits as one entry, {restore} and append again with --diff-from " \
+                           "the published SDRF"
+            else:
+                message += (f"--diff-from must be the published SDRF ({fetch}). If it is, your sidecars are not "
+                            f"main's: {restore} and append again")
+            raise ProvenanceInputError(message)
+    write_manifest = created and before is not None and person and not evidence_file.exists()
+    if write_manifest and not (note and note.strip()):
+        raise ProvenanceInputError("a person's first correction of a published SDRF writes a minimal evidence "
+                                   f"manifest ({evidence_file}) whose claims quote --note: pass --note \"<what changed "
+                                   "and why>; see the PR description\"")
+    if person and not (note and note.strip()):
+        raise ProvenanceInputError("a person's manual-edit records why: pass --note \"<what changed and why>; see the "
+                                   "PR description\"")
+    diffed = diff_tables(diff_from, sdrf) if diff_from else None
+    if person and diffed is not None and not diffed["columns"] and not diffed["cells_changed"]:
+        raise ProvenanceInputError(f"{sdrf} differs from {diff_from} in no cell (only in its encoding, such as a "
+                                   "byte order mark or line endings): nothing to record as a correction")
 
     entry: dict[str, Any] = {
         "index": len(record["entries"]),
@@ -836,19 +968,30 @@ def append(
         "sha256_before": before,
         "sha256_after": digest,
     }
-    evidence_file = Path(evidence) if evidence else evidence_path_for(sdrf)
     new_manifest: bytes | None = None
     notes: list[str] = []
-    if evidence or evidence_file.is_file():
+    if write_manifest:
+        assert start is not None and note is not None
+        manifest = minimal_manifest(start, sdrf, record["dataset"], digest, note)
+        if not manifest["claims"]:
+            raise ProvenanceInputError(f"{sdrf} differs from {start} in no cell (only in its encoding, such as a "
+                                       "byte order mark): nothing to record as a correction")
+        errors = manifest_errors(manifest)
+        if errors:
+            raise ProvenanceInputError("cannot write a minimal evidence manifest: " + "; ".join(errors))
+        new_manifest = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        entry["evidence_sha256"] = hashlib.sha256(new_manifest).hexdigest()
+        notes.append(f"wrote minimal evidence manifest {evidence_file}")
+    elif evidence or evidence_file.is_file():
         if not evidence_file.is_file():
             raise ProvenanceInputError(f"evidence manifest not found: {evidence_file}")
         entry["evidence_sha256"] = artifact_digest(evidence_file)
         if step in EVIDENCE_FOLLOWS and digest != before and keep_evidence_digest:
             notes.append(f"{evidence_file}: artifact_sha256 left as it was (--keep-evidence-digest)")
         elif step in EVIDENCE_FOLLOWS and digest != before:
-            new_manifest, note = _follow_evidence(evidence_file, described, digest)
-            if note:
-                notes.append(note)
+            new_manifest, evidence_note = _follow_evidence(evidence_file, described, digest)
+            if evidence_note:
+                notes.append(evidence_note)
             if new_manifest is not None:
                 entry["evidence_sha256"] = hashlib.sha256(new_manifest.replace(b"\r\n", b"\n")).hexdigest()
     if review_report:
@@ -862,10 +1005,8 @@ def append(
                            "findings": _findings_from_file(Path(findings)) if findings else []}
     elif findings:
         raise ProvenanceInputError("--findings needs --review-report or --verdict")
-    if diff_from:
-        if before is not None and sdrf_digest(diff_from) != before:
-            raise ProvenanceInputError(f"--diff-from {diff_from} is not the version the last entry recorded")
-        changes = {**diff_tables(diff_from, sdrf), **(changes or {})}
+    if diffed is not None:
+        changes = {**diffed, **(changes or {})}
     if changes:
         entry["changes"] = changes
     addresses = list(addresses)
@@ -886,6 +1027,37 @@ def append(
     if messages is not None:
         messages.extend(notes)
     return record_file, entry
+
+
+def _row_ranges(rows: list[int]) -> str:
+    """[1, 2, 3, 5] -> '1-3, 5'."""
+    spans: list[list[int]] = []
+    for row in sorted(set(rows)):
+        if spans and row == spans[-1][1] + 1:
+            spans[-1][1] = row
+        else:
+            spans.append([row, row])
+    return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in spans)
+
+
+def minimal_manifest(published: str | Path, sdrf: str | Path, dataset: str, digest: str, note: str) -> dict[str, Any]:
+    """The evidence manifest `append` writes for a person's first correction of a published SDRF
+    that has none: one source (the pull request description) and one claim per column that differs
+    from `published`, its value the new values and its evidence the person's note."""
+    _, detail = _diff(published, sdrf)
+    claims = []
+    for column, (rows, values) in detail.items():
+        span = _row_ranges(rows)
+        location = f"{column} {'row' if span.isdigit() else 'rows'} {span}" if rows else column
+        claims.append({"location": location, "value": "; ".join(values), "source_ids": ["pr"], "evidence": note})
+    return {
+        "schema_version": 1,
+        "artifact": Path(sdrf).name,
+        "artifact_sha256": digest,
+        "dataset": dataset,
+        "sources": [{"id": "pr", "kind": "correction", "location": "pull request description"}],
+        "claims": claims,
+    }
 
 
 def _follow_evidence(evidence_file: Path, described: set[str], digest: str) -> tuple[bytes | None, str | None]:

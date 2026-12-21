@@ -107,7 +107,7 @@ Before contributing, the SDRF must pass validation:
       ```
       Every output line must be strictly under `datasets/{PXD}/` (or `sandbox/{PXD}/`), with zero deletions (`D`).
 
-2. **Run ``/sdrf-skills:sdrf-annotate <file.sdrf.tsv>` (review mode)`** for a thorough check including ontology verification
+2. **Run ``/sdrf-skills:sdrf-annotate <file.sdrf.tsv>` (review mode)`** for a thorough check including ontology verification. For a person's `manual-edit` correction, skip the Step 9.5 review dispatch (see step 3).
 
 3. **Require independent adversarial approval**:
    ```bash
@@ -124,7 +124,9 @@ Before contributing, the SDRF must pass validation:
 
 4. **Check the provenance record.** The SDRF ships with two siblings: `<stem>.evidence.json` and
    `<stem>.provenance.json` (for `{PXD}-tmt.sdrf.tsv`, the stem is `{PXD}-tmt`). Without both, stop:
-   go back to `/sdrf-skills:sdrf-annotate` (Step 9.5 writes them). Mode A step 6 runs
+   go back to `/sdrf-skills:sdrf-annotate` (Step 9.5 writes them). For a person's correction of a
+   dataset without sidecars, follow "Correcting a published dataset" in
+   `sdrf-annotate/references/provenance.md` instead: its `append` writes both. Mode A step 6 runs
    `sdrf-tools provenance check --require-review`, with the published SDRF and record as the base
    for an update. If it fails, do not open the PR.
 
@@ -329,7 +331,7 @@ If the target `.sdrf.tsv` file already exists on `upstream/main`, adjust:
 - Skip the new-file `git ls-tree` aborts in steps 4 and 6b (having completed the Step 1.3 defect audit)
 - Step 6b 2-dot diff guard: allow `M` on the SDRF and its two siblings only — replace `$1 != "A"` with `$1 !~ /^[AM]$/` in the `awk` line (still zero deletions and zero unrelated paths)
 - Step 6 passes the published SDRF (and its provenance record, when it has one) as the base: the new record must continue from the published file and keep every published entry
-- A person's correction (for example after feedback from the original authors) needs no new review entry: edit the SDRF, append one `manual-edit` entry with `--actor-kind human --diff-from <published SDRF>` (`sdrf-annotate/references/provenance.md`, "Correcting a published dataset"), and say in the PR description where the information comes from. `append` updates the evidence manifest's `artifact_sha256`; no new evidence source is required (a dataset with no sidecars yet needs a minimal manifest once, as that section says). Use `--actor-kind human` only when the person edited the file themselves; if you made the edit, even at their request or with information they supplied, record it with `--actor-kind agent` and get the review in step 3. Changes by an agent always need that review
+- A person's correction (for example after feedback from the original authors) needs no new review entry: edit the SDRF, append one `manual-edit` entry with `--actor-kind human --diff-from <published SDRF>` (`sdrf-annotate/references/provenance.md`, "Correcting a published dataset"), and say in the PR description where the information comes from. `append` updates the evidence manifest's `artifact_sha256`; no new evidence source is required (for a dataset with no sidecars yet, `append` writes a minimal manifest itself from `--note`). Use `--actor-kind human` only when the person edited the file themselves; if you made the edit, even at their request or with information they supplied, record it with `--actor-kind agent` and get the review in step 3. Changes by an agent always need that review
 - PR title: `Update SDRF annotation for {PXD}`
 - Commit message: `Update SDRF annotation for {PXD}`
 - PR body: lead with a "Changes & Defect Audit" section explaining each defect in the existing file, the primary evidence, and what changed

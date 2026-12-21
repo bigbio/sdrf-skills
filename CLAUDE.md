@@ -78,7 +78,8 @@ stamp / manual-edit step, chained by content digest). `sdrf-annotate` appends th
 `sdrf-contribute` copies all three files and refuses to open a PR unless `sdrf-tools provenance check`
 passes. `append` for a `manual-edit` / `bulk-update` also moves the evidence manifest's
 `artifact_sha256` to the new digest when it described the edited version (`--keep-evidence-digest`
-opts out; never on stamp). `tools/provenance.py` is stdlib-only, like the review gate, so a `--no-deps` install can run the
+opts out; never on stamp); a person's `manual-edit` needs `--note`, and their first one of a published SDRF with no sidecars starts the
+record from `--diff-from` and writes a minimal evidence manifest whose claims quote `--note`. `tools/provenance.py` is stdlib-only, like the review gate, so a `--no-deps` install can run the
 check in the datasets repository's CI.
 
 **Skill dependency graph.** `sdrf-annotate` is the hub: it calls `cellline` and `techrefine` while

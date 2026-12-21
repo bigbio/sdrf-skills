@@ -62,27 +62,33 @@ appends the review entries.
 ## Correcting a published dataset
 
 A person can correct a published SDRF later, for example after feedback from the original authors.
-Edit the SDRF, then append one entry:
+Copy the published files, edit the SDRF, append one entry, check:
 
 ```bash
-sdrf-tools provenance append <PXD>.sdrf.tsv --step manual-edit --actor-kind human --actor-name <name> \
-  --role maintainer --diff-from <published SDRF> --note "<what changed and why>; see the PR description"
-# check it as CI does, with the published files as the base
-sdrf-tools provenance check <PXD>.sdrf.tsv --evidence <PXD>.evidence.json --require-review \
-  --base-sdrf <published SDRF> [--base-record <published record>]
+F=datasets/<PXD>/<PXD>.sdrf.tsv R="${F%.sdrf.tsv}.provenance.json"
+git show upstream/main:"$F" > /tmp/published.sdrf.tsv
+# ... edit the SDRF ...
+sdrf-tools provenance append "$F" --step manual-edit --actor-kind human --actor-name <name> \
+  --role maintainer --diff-from /tmp/published.sdrf.tsv --note "<what changed and why>; see the PR description"
+git add "$F" "$R" "${F%.sdrf.tsv}.evidence.json"   # append may have created both sidecars
+git show upstream/main:"$R" > /tmp/published.provenance.json 2>/dev/null  # empty if main has no record
+sdrf-tools provenance check "$F" --evidence "${F%.sdrf.tsv}.evidence.json" --require-review \
+  --base-sdrf /tmp/published.sdrf.tsv --base-record /tmp/published.provenance.json
 ```
 
-- `append` also moves `artifact_sha256` in `<PXD>.evidence.json` to the new digest, when it described
-  the version you edited (`--keep-evidence-digest` turns this off). The sources and claims stay as
-  they are: no new evidence source is required.
-- No review entry is needed for a person's correction: the maintainer who approves the pull request
-  reviews it. Explain in the PR description where the information comes from.
+- `append` moves `artifact_sha256` in the evidence manifest to the new digest (`--keep-evidence-digest`
+  turns this off). A dataset with no sidecars yet: the same command starts the record from
+  `--diff-from` and writes a minimal evidence manifest (source: the PR description; one claim per
+  changed column, quoting `--note`). No review entry is needed: the maintainer who approves the pull
+  request reviews it. Explain in the PR description where the information comes from.
 - `provenance check` and `provenance summary` report that a person's edit no review entry covers is
   in the final content, never that the content was independently reviewed.
-- A dataset with no sidecars yet: the first append also needs `--base-sdrf <published SDRF>`, and
-  you write `<PXD>.evidence.json` once, before it, with `artifact_sha256` set to
-  `sdrf-tools digest <published SDRF>`, one source (for example the PR description, or the
-  repository record) and one claim for the value you corrected. The append then moves the digest.
+- Edited again after `append`? Restore the sidecars (`git checkout upstream/main -- <record> <evidence>`;
+  delete them if main has none) and run the same `append` again: one entry for all your edits.
+- Another PR changed the same dataset first: merge (or rebase onto) main, take main's sidecars
+  (`git checkout upstream/main -- <record> <evidence>`, at every stop of a rebase), re-apply your SDRF
+  edit, fetch the new published SDRF and record, and append and check again as above. Never merge
+  the JSON by hand.
 - This is for people only: use `--actor-kind human` only when a person edited the file. If you, an
   agent, made the edit, even at a person's request or with information they gave you, record it with
   `--actor-kind agent`; it needs a review entry, like a revise or bulk-update.
