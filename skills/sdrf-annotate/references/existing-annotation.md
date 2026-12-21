@@ -85,19 +85,10 @@ The audit is mechanical and checks only what the deposit can settle:
 > the `NT=;AC=` form. Structured characteristics (`spiked compound`, `pooled sample`) keep their
 > key-value form. See [format-rules.md](format-rules.md) → *Value Encoding: characteristics vs comment*.
 
-Also validate the existing file — it can be structurally valid and still be wrong
-about the deposit, so the two checks are complementary. Validate the way the rest
-of this repo requires: **once per declared template, against the rows that declare
-it, requiring every run to pass.** `--template` is single-valued, so passing
-several flags silently validates against only the last one:
+Also [validate the existing file](validation.md). Check each `comment[sdrf template]` column by position. With `sdrf-pipelines` 2.0 or later, the validator reads the file's declared templates together when no `-t` flags are given. If declarations are missing, identify the applicable templates and pass one `-t` for each in the same command.
 
 ```bash
-# read the declared templates from the file itself
-cut -f"$(head -1 existing.sdrf.tsv | tr '\t' '\n' | grep -n '^comment\[sdrf template\]$' | cut -d: -f1)" \
-  existing.sdrf.tsv | tail -n +2 | sort -u
-
-# then, once per declared template
-parse_sdrf validate-sdrf --sdrf_file existing.sdrf.tsv --template <one-template>
+parse_sdrf validate-sdrf -s existing.sdrf.tsv
 ```
 
 Use `spec/scripts/resolve_templates.py` for the authoritative multi-template

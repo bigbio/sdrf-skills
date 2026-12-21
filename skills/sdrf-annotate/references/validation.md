@@ -89,12 +89,13 @@ Fix every line it reports before working through the list below.
 - [ ] `source name` values follow a consistent naming pattern
 - [ ] `characteristics[biological replicate]` values are sequential integers
 - [ ] `comment[fraction identifier]` values are consistent across samples
-- [ ] Factor values match actual characteristics column values
+- [ ] Mirrored factors match their source columns row by row, including `not applicable` versus `not available` for QC and reference rows
 - [ ] If TMT: correct number of rows per raw file (6 for TMT6, 10 for TMT10, 11 for TMT11, 16 for TMT16)
 - [ ] If SILAC: 2-3 rows per raw file (light/medium/heavy)
 - [ ] File names in `comment[data file]` are unique per assay name
 - [ ] `technology type` is the same across all rows
-- [ ] All `comment[modification parameters]` columns have the same value across all rows (modifications are experiment-wide, not per-sample)
+- [ ] Inspect repeated columns by position and check their multiplicity against the active contract. Declare each template once.
+- [ ] `comment[modification parameters]` follows the [active template's meaning](technical-values.md) (§5.2). Check differences between runs against the applicable search settings, sample evidence or spike-in panel.
 - [ ] `comment[instrument]` should be consistent (or documented if multiple instruments used)
 - [ ] `characteristics[sampling time]` uses the template pattern `number + unit` such as `0 day`, `8 day`, or `12 week` when time-course metadata is present
 - [ ] `characteristics[depletion]` uses the controlled values `depletion` or `no depletion` rather than local variants like `depleted` or `yes`

@@ -1,6 +1,6 @@
 ---
 name: sdrf-campaign
-description: Use when the user wants to run an SDRF annotation campaign over a class of studies rather than one dataset — screen or shortlist proteomics studies from PRIDE, MassIVE or ProteomeXchange against user-defined inclusion criteria and write an evidence-backed resumable TSV, then annotate the included datasets as an autonomous retained-improvement loop. Covers both halves: use stop_after="screen" for screening only, or target a manifest to skip straight to annotation.
+description: 'Use when the user wants to run an SDRF annotation campaign over a class of studies rather than one dataset — screen or shortlist proteomics studies from PRIDE, MassIVE or ProteomeXchange against user-defined inclusion criteria and write an evidence-backed resumable TSV, then annotate the included datasets as an autonomous retained-improvement loop. Covers both halves: use stop_after="screen" for screening only, or target a manifest to skip straight to annotation.'
 user-invocable: true
 argument-hint: 'target="<all <category>|accessions:PXD...,MSV...|path/to/list.txt|manifest.tsv>" [criteria="<md|txt|inline>"] [stop_after="screen|annotate"] [profile="<preset>"] [objective="<metric>"] [focus_fields="<f1,f2>"] [stop="<rule>"] [write="<sandbox|branch|report-only>"]'
 ---
@@ -24,14 +24,13 @@ to any one research question.
 
 # Evidence precedence
 
-This governs both halves and overrides any instinct to prefer structured data
-because it is easier to parse:
+For study design and specimen descriptions, use this order in both phases:
 
 ```
 manuscript  >  deposit metadata (PRIDE/MassIVE structured fields + protocols)
 ```
 
-A value the paper states is never overridden by a repository field. Repository
+Prefer the paper to a conflicting project-level dropdown. Repository
 `instruments`, `organisms`, `diseases` and `organismParts` are submitter-chosen
 dropdowns: frequently empty, sometimes wrong, and occasionally not even the
 right kind of term. Measured failures from trusting them first:
@@ -48,9 +47,7 @@ Within the manuscript, Methods outrank Abstract and Results. Within the deposit,
 `sampleProcessingProtocol` / `dataProcessingProtocol` free text outranks the
 structured fields.
 
-For technical metadata only, deposited search outputs (MaxQuant `parameters.txt`,
-FragPipe `fragger.params`, PD `.msf`, DIA-NN logs) outrank the manuscript, since
-they record what the search actually did.
+For acquisition values, use the native method, headers or run logs for the files in question. For search settings, prefer the applicable deposited configuration or parameter export (MaxQuant, FragPipe, PD, DIA-NN) when the manuscript disagrees. Check which runs and search stages the evidence covers.
 
 The screen reads curated SDRFs from `bigbio/sdrf-annotated-datasets` first
 because they are fast, not because they outrank anything: a curated SDRF is
@@ -367,13 +364,12 @@ cohort description; per-sample `age`, `sex` and `ethnicity` need an individual-l
    `PanoramaPublic`, `MassIVE`, `iProX` or `jPOST`, that is `archive endpoint empty for external
    repository`, not `no dataset` — keep the accession in play and note the limitation.
 2. **First round: `/sdrf-skills:sdrf-annotate <PXD>`.** That workflow already does everything the
-   loop used to call separately: the contract, `samples.tsv` + `technical.tsv`, `sdrf-tools build`,
+   loop used to call separately: the contract, `samples.tsv`, `technical.tsv`, optional `runs.tsv`, `sdrf-tools build`,
    cell-line lookup, raw-file verification with `techsdrf`, validation (at most two rounds),
    `reconcile`, and — always — the fresh-context `sdrf-adversarial-review` with a hash-bound
    receipt (its Step 9.5). The result of round one is a reviewed file, or a report saying why not.
    An unattended campaign (sdrf-annotate Step 0 defines the mode) starts annotate in unattended mode.
-3. **Later rounds edit the tables, never the SDRF.** A refinement is a change to `samples.tsv` or
-   `technical.tsv` followed by `sdrf-tools build`, validation and `reconcile`. Editing
+3. **Later rounds edit the tables, never the SDRF.** A refinement is a change to `samples.tsv`, `technical.tsv` or `runs.tsv` followed by `sdrf-tools build`, validation and `reconcile`. Editing
    `<PXD>.sdrf.tsv` directly is the structure-breaking path the build step exists to prevent.
 4. **Keep or discard** by 5.1. Record every discarded round and its reason.
 5. **Re-review when something was retained.** A retained round changed the file, so its receipt is
@@ -400,11 +396,9 @@ A cell line, disease or tissue must be **named in the evidence** before it is
 looked up in an ontology: a correct Cellosaurus lookup attached to a deposit
 whose record never mentions that line is still a fabrication.
 
-**Technical metadata** — deposited search outputs; raw-file analysis; manuscript
-Methods; then repository protocols.
+**Technical metadata.** Follow the [field-specific evidence guidance](../sdrf-annotate/references/technical-values.md). Compare related accessions against their shared methods for specimen names, preparation steps and units. Keep documented differences and check that each protocol applies before copying a setting.
 
-**File mapping and replicate logic** — the repository file list; SDRF row
-structure; file names.
+**File mapping and replicate logic.** Join sample sheets, supplements or deposited result mappings to the file list by documented identifiers. Matching counts or filename suffixes alone cannot establish subject, treatment or replicate assignments. If eligibility depends on quantitative results, check for measured values and matching run or channel IDs in the export.
 
 ## 5.5 Resource guard
 
