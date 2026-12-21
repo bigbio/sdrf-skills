@@ -66,9 +66,11 @@ sdrf-tools provenance check <PXD>.sdrf.tsv --require-review --base-sdrf <publish
 
 It passes when the last entry matches the file, the chain is unbroken, an independent PASS review
 covers the final content, no blocker or important finding is open, and the evidence manifest (when
-present) is valid and, if it has `artifact_sha256`, bound to the final content. Only stamp entries and a
-person's `manual-edit` entries may follow that review; with the base, an update that adds only such
-entries to the published file needs no review entry (see below). Your own changes always need a
+present) is valid and, if it has `artifact_sha256`, bound to the final content. Entries after
+that review must leave the SDRF at the reviewed digest (a no-change `annotate` entry does), except
+stamp entries and a person's `manual-edit` entries; a later FAIL review withdraws the PASS. With
+the base, an update that adds only stamp or such `manual-edit` entries to the published file needs
+no review entry (see below). Your own changes always need a
 new review. It must pass before Step 10 reports a passed gate; with `REVIEW_FAILED` or
 `REVIEW_PENDING_EXTERNAL` it fails by design. In the **External reviewer** hand-off, append the
 `annotate` (or `revise`) entry and stop: the caller appends the review entries.

@@ -90,9 +90,9 @@ audit instead of repeating it, and confirm the user chose `fix` or `reannotate`.
 
 Before contributing, the SDRF must pass validation:
 
-1. **Validate the final file with its declared templates together.** Pass one `-t` per template in a single call so that overrides apply. This example assumes the file declares `ms-proteomics` and `human`.
+1. **Validate the final file with its declared templates together**, where it was annotated (`{source_path}`, before Step 3 copies it). Pass one `-t` per template in a single call so that overrides apply. This example assumes the file declares `ms-proteomics` and `human`.
    ```bash
-   parse_sdrf validate-sdrf -s datasets/{PXD}/{PXD}.sdrf.tsv -t ms-proteomics -t human
+   parse_sdrf validate-sdrf -s {source_path}/{FILE} -t ms-proteomics -t human
    ```
    Run the target repository's **SDRF review gate** separately before pushing. It also checks coordinate collisions and ragged rows. If a heuristic disagrees with the documented design, record both results and the supporting evidence. Resolve the discrepancy before claiming a clean review.
 
@@ -105,15 +105,17 @@ Before contributing, the SDRF must pass validation:
       ```
       Every output line must be strictly under `datasets/{PXD}/` (or `sandbox/{PXD}/`), with zero deletions (`D`).
 
-2. **Run ``/sdrf-skills:sdrf-annotate <file.sdrf.tsv>` (review mode)`** for a thorough check including ontology verification. For a person's `manual-edit` correction, skip the Step 9.5 review dispatch (see step 3).
+2. **Run `/sdrf-skills:sdrf-annotate <file.sdrf.tsv>` (review mode)** for a thorough check including ontology verification. Skip it when the gate in step 3 and `sdrf-tools provenance check <file.sdrf.tsv> --require-review` already pass for this exact file: the review that produced it stands, and a second one would only add entries. For a person's `manual-edit` correction, skip the Step 9.5 review dispatch (see step 3).
 
 3. **Require independent adversarial approval**:
    ```bash
-   python3 <sdrf-skills-root>/tools/review_gate.py gate
+   sdrf-tools review-gate gate --cwd <annotation repo root>   # the repository the SDRF was annotated in
    ```
    If the artifact is pending, dispatch a fresh reviewer using
    `skills/sdrf-adversarial-review/SKILL.md`, as `sdrf-annotate` Step 9.5 (items 4-6) describes:
-   each report, and each repair, goes into the provenance record. The contributing/producer context
+   each report, and each repair, goes into the provenance record. If the SDRF changed since the
+   record's last entry, record that change first (Step 9.5 item 5: a `revise` entry with
+   `--diff-from` the version the last entry describes); `append --step review` refuses otherwise. The contributing/producer context
    must not create its own approval receipt. Any edit by an agent after approval
    requires a new review. A person's correction is the exception: recorded as one
    `manual-edit` entry with `--actor-kind human`, it needs no review entry, because
@@ -129,7 +131,9 @@ Before contributing, the SDRF must pass validation:
    `sdrf-tools provenance check --require-review`, with the published SDRF and record as the base
    for an update. If it fails, do not open the PR.
 
-5. **Check file structure**:
+5. **Check file structure** (checks only; any byte you change breaks the approval receipt and the
+   provenance record, so if one fails, go back to `sdrf-annotate`: fix the tables, rebuild, Step 9.5
+   items 5-6, then contribute):
    - All rows have the same number of columns (no ragged rows)
    - No trailing whitespace in column names or values
    - File is valid TSV (tab-delimited)
@@ -159,14 +163,15 @@ datasets/
 ```
 
 ### 3.2 Save the file
-Save the SDRF content to the correct path (note the top-level `datasets/`):
+Copy the SDRF byte for byte (`cp`, as Mode A step 5 does; never re-save content from the
+conversation) to the correct path (note the top-level `datasets/`):
 ```text
 datasets/{PXD}/{PXD}.sdrf.tsv
 ```
 If the SDRF still has unverifiable sample->file/channel maps or demographics, put it under
 `sandbox/{PXD}/` instead (CI-exempt) with a `BLOCKED:` note — never PR unresolved data to `datasets/`.
 
-Ensure the file:
+Check that the file (a failure goes back to `sdrf-annotate`, as in Step 2 item 5):
 - Uses tab delimiters (not spaces or commas)
 - Has a single trailing newline at the end
 - Has no BOM (byte order mark)
@@ -291,7 +296,7 @@ else
 **Factor values**: {factor_description}
 
 ### Evidence
-{Key sample and run mappings, sources for disputed settings, and any limitations or CI dependencies, summarised from `<stem>.evidence.json`}
+{Key sample and run mappings, sources for disputed settings, and any limitations or CI dependencies, summarised from `<stem>.evidence.json`. Local sources it cites (`evidence/...`) and the review reports the provenance record refers to are not part of this PR.}
 
 ### Validation
 - [ ] Validated with `parse_sdrf validate-sdrf` (all declared templates together)

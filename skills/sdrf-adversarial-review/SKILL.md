@@ -48,7 +48,9 @@ writing the report or recording approval. The report must match
 
 ### 1. Freeze the artifact
 
-Compute its SHA-256 and record the repository-relative path. If the hash changes
+Compute its content SHA-256 with `sdrf-tools digest <artifact>` (CRLF folded to LF, the
+digest the review gate and the provenance record compare) and record the repository-relative
+path. If the hash changes
 during review, discard the review and start again.
 
 ### 2. Reconstruct requirements
