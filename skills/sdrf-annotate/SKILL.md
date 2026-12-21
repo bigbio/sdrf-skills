@@ -262,7 +262,7 @@ comment[instrument]	NT=Orbitrap Fusion Lumos;AC=MS:1002732
 comment[modification parameters]	NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed|NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable
 ```
 
-`build` can repeat `comment[cleavage agent details]` for a combined digest (Lys-C + trypsin separated by `|`) even when the contract marks it single-valued. Check the applicable specification and target convention before using that exception. Preserve the complete digestion sequence and any distinct database-search specificity in the protocol. Other single-valued columns reject multiple values in `technical.tsv`.
+`build` can repeat `comment[cleavage agent details]` for a combined digest (Lys-C + trypsin separated by `|`) even when the contract marks it single-valued. Use it for every documented combined digest, and record a distinct database-search specificity in the report. Other single-valued columns reject multiple values in `technical.tsv`.
 
 `comment[sdrf template]` and `technology type` are filled by `build` from the templates you
 pass; do not add them.
