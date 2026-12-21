@@ -41,7 +41,7 @@ git submodule update --remote --recursive   # advance to upstream tip; leaves a 
 # tools CLI: `sdrf-tools` console script after `pip install -e .`; `python -m tools` also works from the repo root
 sdrf-tools --help   # check, structure, contract, build, score, fix, benchmark, massive-files,
                          # verify, cellline, review-gate, reconcile, audit-existing, curated,
-                         # bruker-dia, search-params, manifest-scope, digest
+                         # bruker-dia, search-params, manifest-scope, digest, provenance
 ```
 
 `python` is an alias to `python3` here, not a binary — skills invoke bare `python`, assuming an
@@ -53,10 +53,10 @@ activated env. Supported: Python 3.10/3.11/3.12 (CI matrix); `environment.yml` p
 
 **Three layers, loosely coupled — the coupling gaps matter more than the layers:**
 
-1. `skills/` — 4 SKILL.md workflows. `sdrf-annotate` is a ~3.7k-word core plus seventeen `references/`
+1. `skills/` — 4 SKILL.md workflows. `sdrf-annotate` is a ~3.7k-word core plus `references/`
    files it reads on demand (gathering, sample and technical values, templates, validation, fix
    patterns, cellline, techrefine, review checks, reconcile, format rules, explaining, OLS lookup,
-   setup, planning);
+   setup, planning, provenance);
    `references/format-rules.md` is the single canonical copy of the format rules; the two review-gate skills ship `references/review-contract.md` and
    `agents/openai.yaml`. A SKILL.md is resident every turn once invoked, so its length is a per-turn
    cost - keep cores short and put detail in `references/`.
@@ -71,6 +71,16 @@ activated env. Supported: Python 3.10/3.11/3.12 (CI matrix); `environment.yml` p
    datasets that live under `/v01/`. `fetch_json` honours the response charset for the same
    ISO-8859-1 reason as the MCP client.
 3. `spec/` — the runtime data contract (below).
+
+**Every SDRF the skills produce carries two siblings:** `<stem>.evidence.json` (evidence manifest) and
+`<stem>.provenance.json` (append-only provenance record: one entry per annotate / review / revise /
+stamp / manual-edit step, chained by content digest). `sdrf-annotate` appends the entries (Step 9.5),
+`sdrf-contribute` copies all three files and refuses to open a PR unless `sdrf-tools provenance check`
+passes. `append` for a `manual-edit` / `bulk-update` also moves the evidence manifest's
+`artifact_sha256` to the new digest when it described the edited version (`--keep-evidence-digest`
+opts out; never on stamp); a person's `manual-edit` needs `--note`, and their first one of a published SDRF with no sidecars starts the
+record from `--diff-from` and writes a minimal evidence manifest whose claims quote `--note`. `tools/provenance.py` is stdlib-only, like the review gate, so a `--no-deps` install can run the
+check in the datasets repository's CI.
 
 **Skill dependency graph.** `sdrf-annotate` is the hub: it calls `cellline` and `techrefine` while
 annotating, ends every annotation with a fresh-context `sdrf-adversarial-review` (Step 9.5: manifest,
@@ -253,7 +263,14 @@ reimplementing merge semantics.
    discovers changed artifacts from git and binds each receipt to the artifact's SHA-256, so an
    approval cannot outlive the content it describes. `gate` exits 1 while review is pending.
    Enforcement lives in the CLI, not the Stop hook, because four of the five platforms this repo
-   supports cannot run Claude Code hooks at all.
+   supports cannot run Claude Code hooks at all. The one exception is a **person's** correction:
+   `provenance check --require-review` accepts `manual-edit` entries with `actor.kind` `human` after
+   the last independent PASS review (and, for an update with `--base-sdrf`, a PR that adds only such
+   entries or stamps to the published content, and the real diff against it stays within the columns
+   those entries declare), because the maintainer approving the dataset PR reviews them. Such
+   content is reported (`human_edits_after_review`) and never counted as independently reviewed.
+   `human` means a person edited the file; an agent's edit made at a person's request is an agent
+   change. Any change by an agent or pipeline still needs a fresh reviewer.
 9. **Vendor RAW only in `comment[data file]`** — `.raw`/`.d`/`.wiff`/`.wiff2`, never peak lists
    (`.mgf`/`.mzML`/`.mzXML`). A peak-list reference validates structurally but breaks reprocessing.
 10. **Row-uniqueness coordinate**: (`source name`, `characteristics[biological replicate]`,

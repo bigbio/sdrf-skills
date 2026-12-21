@@ -17,6 +17,7 @@ Usage:
   python -m tools manifest-coverage <sdrf> <manifest> # columns with values but no evidence claim
   python -m tools manifest-scope <sdrf> <manifest>  # cells each scoped claim resolves to, and value mismatches
   python -m tools digest <file.sdrf.tsv>            # content SHA-256 (CRLF folded to LF) for artifact_sha256
+  python -m tools provenance append|check|summary   # the SDRF's provenance record (<stem>.provenance.json)
   python -m tools audit-existing <file.sdrf.tsv>    # audit an already-annotated dataset
   python -m tools audit-corpus --root <bigbio> [--accessions list.txt]  # campaign/corpus triage
   python -m tools bruker-dia <url|path>             # DIA windows from Bruker analysis.tdf
@@ -247,10 +248,18 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
     except (OSError, json.JSONDecodeError) as e:
         print(f"error: cannot read {args.file}: {e}")
         return 2
-    schema = args.schema or (
-        "review-report" if isinstance(document, dict) and "verdict" in document else "evidence-manifest"
-    )
-    if schema == "review-report":
+    schema = args.schema
+    if schema is None:
+        if isinstance(document, dict) and isinstance(document.get("entries"), list):
+            schema = "provenance-record"
+        elif isinstance(document, dict) and "verdict" in document:
+            schema = "review-report"
+        else:
+            schema = "evidence-manifest"
+    if schema == "provenance-record":
+        from tools.provenance import record_errors
+        errors = record_errors(document)
+    elif schema == "review-report":
         from tools.review_gate import ReviewGateError, report_schema_errors
         try:
             errors = report_schema_errors(document)
@@ -366,6 +375,62 @@ def cmd_digest(args: argparse.Namespace) -> int:
         # stderr, so `sha=$(sdrf-tools digest f)` never captures the message as a digest
         print(f"error: {e}", file=sys.stderr)
         return 2
+    return 0
+
+
+def cmd_provenance(args: argparse.Namespace) -> int:
+    import json
+
+    from tools.provenance import (
+        ProvenanceInputError,
+        append,
+        check,
+        parse_address,
+        summarise,
+    )
+
+    try:
+        if args.provenance_command == "check":
+            report = check(args.sdrf_file, record_path=args.record, evidence=args.evidence,
+                           base_sdrf=args.base_sdrf, base_record=args.base_record,
+                           require_review=args.require_review)
+            print(json.dumps(report.to_dict(), indent=2) if args.json else report.render())
+            return report.exit_code
+        if args.provenance_command == "summary":
+            corpus = summarise(args.paths)
+            print(json.dumps(corpus.to_dict(), indent=2) if args.json else corpus.render())
+            return corpus.exit_code
+        if args.independent and args.verdict is None:
+            print("error: --independent goes with --verdict", file=sys.stderr)
+            return 2
+        changes = None
+        if args.columns is not None or args.cells_changed is not None or args.runs:
+            if args.columns is None or args.cells_changed is None:
+                print("error: --columns and --cells-changed go together", file=sys.stderr)
+                return 2
+            changes = {"columns": args.columns, "cells_changed": args.cells_changed}
+            if args.runs:
+                changes["runs"] = args.runs
+        cost = {k: v for k, v in (("input_tokens", args.input_tokens), ("output_tokens", args.output_tokens),
+                                  ("usd", args.usd)) if v is not None}
+        actor = {"kind": args.actor_kind, "name": args.actor_name, "version": args.version,
+                 "model": args.model, "effort": args.effort, "role": args.role}
+        messages: list[str] = []
+        path, entry = append(
+            args.sdrf_file, step=args.step, actor=actor, record_path=args.record, base_sdrf=args.base_sdrf,
+            dataset=args.dataset, review_report=args.review_report, verdict=args.verdict,
+            independent=args.independent, findings=args.findings, changes=changes, diff_from=args.diff_from,
+            addresses=[parse_address(a) for a in args.addresses or []], evidence=args.evidence,
+            cost=cost or None, note=args.note, recorded_at=args.recorded_at,
+            keep_evidence_digest=args.keep_evidence_digest, messages=messages,
+        )
+    except ProvenanceInputError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    for message in messages:
+        print(message, file=sys.stderr)
+    print(f"{path}: entries[{entry['index']}] {entry['step']} by {entry['actor']['name']} "
+          f"({entry['actor']['role']}), sha256 {entry['sha256_after'][:12]}")
     return 0
 
 
@@ -768,9 +833,11 @@ def main() -> None:
         help="Check an evidence manifest or a review report against its JSON Schema (tools/schemas/)",
     )
     p.add_argument("file", nargs="?", help="JSON file to check")
-    p.add_argument("--schema", choices=["evidence-manifest", "review-report"], default=None,
-                   help="Schema to check against (default: review-report if the file has a verdict)")
-    p.add_argument("--print-schema", choices=["evidence-manifest", "review-report"], default=None,
+    schema_names = ["evidence-manifest", "provenance-record", "review-report"]
+    p.add_argument("--schema", choices=schema_names, default=None,
+                   help="Schema to check against (default: provenance-record if the file has an entries list, "
+                        "review-report if it has a verdict, else evidence-manifest)")
+    p.add_argument("--print-schema", choices=schema_names, default=None,
                    help="Print this schema instead of checking a file")
 
     # manifest-coverage
@@ -798,6 +865,86 @@ def main() -> None:
         help="Print an SDRF's content SHA-256 with CRLF folded to LF, as artifact_sha256 and review receipts use",
     )
     p.add_argument("file")
+
+    # provenance
+    p = subparsers.add_parser(
+        "provenance",
+        help="Append to, check or summarise an SDRF's provenance record (<stem>.provenance.json)",
+    )
+    prov_sub = p.add_subparsers(dest="provenance_command", required=True)
+    pa = prov_sub.add_parser(
+        "append",
+        help="Append one entry for the SDRF's current content, creating the record if needed "
+             "(exit 2 and nothing written if the entry would be invalid)",
+    )
+    pa.add_argument("sdrf_file")
+    pa.add_argument("--step", required=True,
+                    choices=["annotate", "review", "revise", "stamp", "manual-edit", "import", "bulk-update"])
+    pa.add_argument("--actor-kind", required=True, choices=["agent", "human", "pipeline"])
+    pa.add_argument("--actor-name", required=True)
+    pa.add_argument("--role", required=True, choices=["producer", "reviewer", "maintainer"])
+    pa.add_argument("--model", default=None,
+                    help="Model ID as the runtime reports it, or 'unknown' (required for --actor-kind agent)")
+    pa.add_argument("--effort", default=None, help="Reasoning effort, where the runtime has one")
+    pa.add_argument("--version", default=None, help="Version of the agent or pipeline")
+    pa.add_argument("--review-report", default=None,
+                    help="Review report JSON: copies verdict, independence and findings (resolution open); "
+                         "its artifact_sha256 must be the SDRF's current digest")
+    pa.add_argument("--verdict", choices=["PASS", "FAIL"], default=None,
+                    help="Verdict of a review without a report file")
+    pa.add_argument("--independent", action="store_true", help="With --verdict: the reviewer was independent")
+    pa.add_argument("--findings", default=None,
+                    help="JSON list of findings (severity, category, location; resolution defaults to open)")
+    pa.add_argument("--columns", nargs="+", default=None, help="Columns this step changed")
+    pa.add_argument("--cells-changed", type=int, default=None, help="Number of cells this step changed")
+    pa.add_argument("--runs", nargs="+", default=None, help="Data files of the changed rows")
+    pa.add_argument("--diff-from", default=None,
+                    help="The SDRF as the last entry recorded it (for a new record: the published SDRF, which "
+                         "the record then starts from): compute columns, cells and runs changed")
+    pa.add_argument("--addresses", nargs="+", default=None, metavar="ENTRY:FINDING[=RESOLUTION]",
+                    help="Findings of earlier review entries this step acts on (FINDING: position, id, "
+                         "or id:ID for an all-digit id)")
+    pa.add_argument("--evidence", default=None,
+                    help="Evidence manifest to digest (default: <stem>.evidence.json if it exists)")
+    pa.add_argument("--keep-evidence-digest", action="store_true",
+                    help="manual-edit / bulk-update: leave the manifest's artifact_sha256 as it is (by default it "
+                         "moves to the new digest when it described the version just edited)")
+    pa.add_argument("--input-tokens", type=int, default=None)
+    pa.add_argument("--output-tokens", type=int, default=None)
+    pa.add_argument("--usd", type=float, default=None)
+    pa.add_argument("--note", default=None,
+                    help="What changed and why. Required for a person's manual-edit (--actor-kind human); for "
+                         "the first one of a published SDRF without an evidence manifest, append writes a minimal "
+                         "manifest whose claims quote it")
+    pa.add_argument("--dataset", default=None, help="Dataset accession for a new record (default: from the name)")
+    pa.add_argument("--base-sdrf", default=None,
+                    help="For a new record of an existing file: the published SDRF this one starts from "
+                         "(default: --diff-from)")
+    pa.add_argument("--record", default=None, help="Record path (default: <stem>.provenance.json)")
+    pa.add_argument("--recorded-at", default=None,
+                    help="UTC time to record, YYYY-MM-DDTHH:MM:SSZ (default: now, or $SDRF_PROVENANCE_NOW)")
+    pc = prov_sub.add_parser(
+        "check",
+        help="Check the record against the SDRF (exit 1: problems; 2: unreadable input)",
+    )
+    pc.add_argument("sdrf_file")
+    pc.add_argument("--record", default=None, help="Record path (default: <stem>.provenance.json)")
+    pc.add_argument("--evidence", default=None,
+                    help="Evidence manifest to check (default with --require-review: <stem>.evidence.json if present)")
+    pc.add_argument("--base-sdrf", default=None, help="The published SDRF this file replaces")
+    pc.add_argument("--base-record", default=None,
+                    help="The published record (with --base-sdrf): the new record must start with its entries")
+    pc.add_argument("--require-review", action="store_true",
+                    help="Require an independent PASS review of the final content (a person's manual-edit entries "
+                         "may follow it, and may be all an update adds to the published file) and no open "
+                         "blocking finding")
+    pc.add_argument("--json", action="store_true", help="Machine-readable output")
+    ps = prov_sub.add_parser(
+        "summary",
+        help="Counts per record and for a corpus: rounds, models per role, verdicts, findings, cells changed",
+    )
+    ps.add_argument("paths", nargs="+", help="Records, or directories searched for *.provenance.json")
+    ps.add_argument("--json", action="store_true", help="Machine-readable output")
 
     # reconcile
     p = subparsers.add_parser(
@@ -940,6 +1087,7 @@ def main() -> None:
         "manifest-coverage": cmd_manifest_coverage,
         "manifest-scope": cmd_manifest_scope,
         "digest": cmd_digest,
+        "provenance": cmd_provenance,
         "audit-existing": cmd_audit_existing,
         "audit-corpus": cmd_audit_corpus,
         "curated": cmd_curated,

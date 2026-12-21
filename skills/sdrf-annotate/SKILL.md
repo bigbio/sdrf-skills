@@ -149,6 +149,7 @@ caller may give other names; then use those everywhere below.
 | `<PXD>.sdrf.tsv` | the SDRF, written only by `sdrf-tools build` (Step 6) |
 | `<PXD>.validation.txt` | each Step 9 validation command, its output and its exit code |
 | `<PXD>.evidence.json` | the evidence manifest (Step 9.5); schema: `sdrf-tools schema-check --print-schema evidence-manifest` |
+| `<PXD>.provenance.json` | the provenance record (Step 9.5), written only by `sdrf-tools provenance append` |
 | `<PXD>.report.md` | the final report (Step 10); written also when no SDRF could be built |
 
 `samples.tsv`, `technical.tsv` and an optional `runs.tsv` (Steps 3-5) are working files, not outputs. Keep them until the
@@ -468,6 +469,14 @@ Otherwise, before Step 10:
    current hash approved before Step 10, before any commit, and before contribution. Report the
    reviewer identity, the hash, the validation commands, remaining minor findings, and evidence
    limitations.
+
+**Provenance record.** Throughout this step, append to `<PXD>.provenance.json` with
+`sdrf-tools provenance append`: `annotate` before the first dispatch, `review` after each reviewer
+report (with its findings), `revise` after each repair (with the findings it addresses). Give the model
+ID as your runtime reports it, or `unknown`; never guess it. Before Step 10,
+`sdrf-tools provenance check <file.sdrf.tsv> --require-review` must pass (for an update, with the same
+`--base-sdrf` as the first append). Commands and rules:
+[references/provenance.md](references/provenance.md).
 
 ## Step 10: Present Results
 

@@ -97,7 +97,7 @@ Before contributing, the SDRF must pass validation:
    Run the target repository's **SDRF review gate** separately before pushing. It also checks coordinate collisions and ragged rows. If a heuristic disagrees with the documented design, record both results and the supporting evidence. Resolve the discrepancy before claiming a clean review.
 
    **Zero-deletion & 2-dot upstream diff guard (mandatory before push and PR):**
-   1. Stage only your target dataset folder (`git add datasets/{PXD}/`, never `git add -A`), then run `git diff --cached --name-status` and confirm every line is `A` for a new file (or `M` only on the audited file in an explicit update) — abort if any `D`/`R` or unrelated dataset path appears.
+   1. Stage only your target dataset folder (`git add datasets/{PXD}/`, never `git add -A`), then run `git diff --cached --name-status` and confirm every line is `A` for a new file (or `M` only on the audited file and its two sibling files in an explicit update) — abort if any `D`/`R` or unrelated dataset path appears.
    2. Upstream CI (`Validate SDRF`) evaluates a **2-dot diff** (`git diff base head`) against `bigbio/sdrf-annotated-datasets:main`. Branching from a stale fork `main` drags every upstream change since your fork diverged into your PR's validation run and breaks CI on unrelated datasets. Always branch from (or rebase onto) freshly fetched `upstream/main` and assert before pushing:
       ```bash
       git fetch upstream main
@@ -105,7 +105,7 @@ Before contributing, the SDRF must pass validation:
       ```
       Every output line must be strictly under `datasets/{PXD}/` (or `sandbox/{PXD}/`), with zero deletions (`D`).
 
-2. **Run ``/sdrf-skills:sdrf-annotate <file.sdrf.tsv>` (review mode)`** for a thorough check including ontology verification
+2. **Run ``/sdrf-skills:sdrf-annotate <file.sdrf.tsv>` (review mode)`** for a thorough check including ontology verification. For a person's `manual-edit` correction, skip the Step 9.5 review dispatch (see step 3).
 
 3. **Require independent adversarial approval**:
    ```bash
@@ -113,10 +113,22 @@ Before contributing, the SDRF must pass validation:
    ```
    If the artifact is pending, dispatch a fresh reviewer using
    `skills/sdrf-adversarial-review/SKILL.md`. The contributing/producer context
-   must not create its own approval receipt. Any edit after approval requires a
-   new review.
+   must not create its own approval receipt. Any edit by an agent after approval
+   requires a new review. A person's correction is the exception: recorded as one
+   `manual-edit` entry with `--actor-kind human`, it needs no review entry, because
+   the maintainer who approves the PR reviews it (see "For updates" below). For such a
+   correction the gate above reports the SDRF as `PENDING` (no receipt); that is expected:
+   do not dispatch a reviewer, and rely on the provenance check in step 4 (with the base).
 
-4. **Check file structure**:
+4. **Check the provenance record.** The SDRF ships with two siblings: `<stem>.evidence.json` and
+   `<stem>.provenance.json` (for `{PXD}-tmt.sdrf.tsv`, the stem is `{PXD}-tmt`). Without both, stop:
+   go back to `/sdrf-skills:sdrf-annotate` (Step 9.5 writes them). For a person's correction of a
+   dataset without sidecars, follow "Correcting a published dataset" in
+   `sdrf-annotate/references/provenance.md` instead: its `append` writes both. Mode A step 6 runs
+   `sdrf-tools provenance check --require-review`, with the published SDRF and record as the base
+   for an update. If it fails, do not open the PR.
+
+5. **Check file structure**:
    - All rows have the same number of columns (no ragged rows)
    - No trailing whitespace in column names or values
    - File is valid TSV (tab-delimited)
@@ -132,7 +144,9 @@ The community repository (`bigbio/sdrf-annotated-datasets`) uses this structure:
 ```text
 datasets/
 └── {PXD}/
-    └── {PXD}.sdrf.tsv
+    ├── {PXD}.sdrf.tsv
+    ├── {PXD}.evidence.json      # evidence manifest
+    └── {PXD}.provenance.json    # provenance record
 ```
 
 For datasets with multiple sub-experiments:
@@ -212,13 +226,31 @@ if git ls-tree --name-only upstream/main "$TARGET" | grep -q .; then
   exit 1
 fi
 
-# 5. Copy the validated file and commit only that path
-mkdir -p "datasets/{PXD}"
-cp "{source_path}/$FILE" "$TARGET"
-git add "$TARGET"
+# 5. Copy the validated file and its evidence manifest and provenance record; commit only those paths
+STEM="${FILE%.sdrf.tsv}"
+DIR="datasets/{PXD}"
+mkdir -p "$DIR"
+for f in "$FILE" "$STEM.evidence.json" "$STEM.provenance.json"; do
+  cp "{source_path}/$f" "$DIR/$f"
+done
+
+# 6. Provenance check: refuse the PR if it fails. For an update, the published SDRF and record are the base.
+CHECK=(sdrf-tools provenance check "$TARGET" --require-review)
+if git cat-file -e "upstream/main:$TARGET" 2>/dev/null; then
+  BASE_DIR="$(mktemp -d)"
+  git show "upstream/main:$TARGET" > "$BASE_DIR/base.sdrf.tsv"
+  CHECK+=(--base-sdrf "$BASE_DIR/base.sdrf.tsv")
+  if git cat-file -e "upstream/main:$DIR/$STEM.provenance.json" 2>/dev/null; then
+    git show "upstream/main:$DIR/$STEM.provenance.json" > "$BASE_DIR/base.provenance.json"
+    CHECK+=(--base-record "$BASE_DIR/base.provenance.json")
+  fi
+fi
+"${CHECK[@]}" || { echo "provenance check failed: fix the record in the annotation, then start again" >&2; exit 1; }
+
+git add "$TARGET" "$DIR/$STEM.evidence.json" "$DIR/$STEM.provenance.json"
 git commit -m "Add SDRF annotation for {PXD}"
 
-# 6. Re-fetch upstream, re-check the target, then enforce the 2-dot diff & zero-deletion guard
+# 6b. Re-fetch upstream, re-check the target, then enforce the 2-dot diff & zero-deletion guard
 BASE="$(git rev-parse upstream/main)"
 git fetch --depth 1 upstream main
 if [ "$(git rev-parse upstream/main)" != "$BASE" ]; then
@@ -230,7 +262,8 @@ if [ "$(git rev-parse upstream/main)" != "$BASE" ]; then
 fi
 DIFF_OUT="$(git diff --name-status upstream/main HEAD)"
 echo "$DIFF_OUT"
-echo "$DIFF_OUT" | awk -v t="$TARGET" '$1 != "A" || $2 != t { exit 1 }'
+echo "$DIFF_OUT" | awk -v d="$DIR/" -v s="$STEM" \
+  '$1 != "A" || ($2 != d s ".sdrf.tsv" && $2 != d s ".evidence.json" && $2 != d s ".provenance.json") { exit 1 }'
 
 # 7. Push to the user's fork
 git push -u origin "$BRANCH"
@@ -265,6 +298,7 @@ else
 - [ ] Ontology terms verified via OLS
 - [ ] Coordinate rows unique; no ragged rows
 - [ ] Clean 2-dot diff against `upstream/main` (`datasets/{PXD}/` only, zero deletions)
+- [ ] Evidence manifest and provenance record included; `sdrf-tools provenance check --require-review` passed
 
 _Tick each box only after it actually passes._
 EOF
@@ -272,7 +306,7 @@ EOF
 fi
 ```
 
-> **Reusing an existing local clone across multiple contributions:** create sparse worktrees per accession (`git fetch upstream main && git worktree add --no-checkout <dir> -b "$BRANCH" upstream/main && git -C <dir> sparse-checkout set --no-cone "/datasets/{PXD}/" && git -C <dir> reset --hard HEAD` — the last command populates the sparse worktree, which `--no-checkout` leaves empty). Use `-b`, not `-B`: if `$BRANCH` already exists, `-b` stops instead of resetting it and losing unpushed commits; reuse that branch (`git worktree add <dir> "$BRANCH"`) or rename it first. Remove the worktree and run `git worktree prune` once the PR is submitted, and if a branch falls behind `upstream/main`, rebase it onto freshly fetched `upstream/main` and re-run step 6 before pushing.
+> **Reusing an existing local clone across multiple contributions:** create sparse worktrees per accession (`git fetch upstream main && git worktree add --no-checkout <dir> -b "$BRANCH" upstream/main && git -C <dir> sparse-checkout set --no-cone "/datasets/{PXD}/" && git -C <dir> reset --hard HEAD` — the last command populates the sparse worktree, which `--no-checkout` leaves empty). Use `-b`, not `-B`: if `$BRANCH` already exists, `-b` stops instead of resetting it and losing unpushed commits; reuse that branch (`git worktree add <dir> "$BRANCH"`) or rename it first. Remove the worktree and run `git worktree prune` once the PR is submitted, and if a branch falls behind `upstream/main`, rebase it onto freshly fetched `upstream/main` and re-run steps 6 and 6b before pushing.
 
 Before executing, present the full plan to the user and ask for confirmation.
 Fill in the template variables from the SDRF content:
@@ -296,8 +330,10 @@ Copy and run them in your terminal:
 ### For updates to existing annotations
 
 If the target `.sdrf.tsv` file already exists on `upstream/main`, adjust:
-- Skip the new-file `git ls-tree` aborts in steps 4 and 6 (having completed the Step 1.3 defect audit)
-- Step 6 2-dot diff guard: allow `M` on `$TARGET` only — `awk -v t="$TARGET" '$1 !~ /^[AM]$/ || $2 != t { exit 1 }'` (still zero deletions and zero unrelated paths)
+- Skip the new-file `git ls-tree` aborts in steps 4 and 6b (having completed the Step 1.3 defect audit)
+- Step 6b 2-dot diff guard: allow `M` on the SDRF and its two siblings only — replace `$1 != "A"` with `$1 !~ /^[AM]$/` in the `awk` line (still zero deletions and zero unrelated paths)
+- Step 6 passes the published SDRF (and its provenance record, when it has one) as the base: the new record must continue from the published file and keep every published entry
+- A person's correction (for example after feedback from the original authors) needs no new review entry: edit the SDRF, append one `manual-edit` entry with `--actor-kind human --diff-from <published SDRF>` (`sdrf-annotate/references/provenance.md`, "Correcting a published dataset"), and say in the PR description where the information comes from. `append` updates the evidence manifest's `artifact_sha256`; no new evidence source is required (for a dataset with no sidecars yet, `append` writes a minimal manifest itself from `--note`). Use `--actor-kind human` only when the person edited the file themselves; if you made the edit, even at their request or with information they supplied, record it with `--actor-kind agent` and get the review in step 3. Changes by an agent always need that review
 - PR title: `Update SDRF annotation for {PXD}`
 - Commit message: `Update SDRF annotation for {PXD}`
 - PR body: lead with a "Changes & Defect Audit" section explaining each defect in the existing file, the primary evidence, and what changed
@@ -324,6 +360,7 @@ After the PR is created:
 - NEVER call `gh pr create` without first checking for an open PR on `$BRANCH` from the user's fork (`gh pr list --head "$BRANCH" --state open --json url,headRepositoryOwner`, filtered on the owner; `--head` does not accept `owner:branch`) to prevent duplicate PRs after transient HTTP 504 timeouts
 - When contributing multiple datasets in a batch, pass `--limit 500` when listing open PRs (avoiding `gh pr list`'s default 30-item truncation) and pause opening new PRs whenever an open human maintainer review comment is unresolved so systemic feedback is addressed first
 - NEVER skip validation before contributing
+- NEVER open a PR without `<stem>.evidence.json` and `<stem>.provenance.json`, or when `sdrf-tools provenance check` fails
 - NEVER modify the SDRF content during the contribution step (that's what ``sdrf-tools fix` (patterns: `sdrf-annotate/references/fix-patterns.md`)` and `/sdrf-skills:sdrf-annotate <file.sdrf.tsv> (review mode)` are for)
 - If the user doesn't have `gh` CLI installed, always fall back to Mode B (guided commands)
 - If the user doesn't have a GitHub account, explain that one is needed and point to https://github.com/signup

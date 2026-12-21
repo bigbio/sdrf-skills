@@ -165,6 +165,9 @@ sdrf-tools schema-check PXD000001.evidence.json  # evidence manifest against its
 sdrf-tools manifest-coverage file.sdrf.tsv file.evidence.json  # columns with values but no evidence claim
 sdrf-tools manifest-scope file.sdrf.tsv file.evidence.json  # cells each scoped claim resolves to; value mismatches
 sdrf-tools digest file.sdrf.tsv          # content SHA-256 (CRLF folded to LF) for artifact_sha256
+sdrf-tools provenance append file.sdrf.tsv --step review ...  # add one step to file.provenance.json
+sdrf-tools provenance check file.sdrf.tsv --require-review     # record matches the file; final content reviewed
+sdrf-tools provenance summary datasets/                        # rounds, models, findings fixed: per record and corpus
 sdrf-tools doctor                        # is everything installed?
 sdrf-tools search-params mqpar.xml       # mods, enzyme, tolerances from a deposited search file
 sdrf-tools contract -t ms-proteomics -t human          # column contract of a template union
@@ -181,6 +184,22 @@ for that exact content, and any edit makes it pending again. Changed artifacts a
 (measured against the merge base), so the gate works from Claude Code, another assistant, CI, or a plain
 shell: `python3 tools/review_gate.py gate --cwd <repo-root>` (exit 1 = review still needed). On Claude
 Code a `Stop` hook runs the same check; the hook is a convenience, not the enforcement.
+
+**Provenance record.** Every SDRF the skills produce travels with two siblings: `<stem>.evidence.json`
+(the sources and claims behind its values) and `<stem>.provenance.json`, an append-only list of the
+steps that produced, reviewed and changed it. Each entry names the step, the actor and its model (as the
+runtime reports it, or `unknown`), the review verdict and findings with their resolution, the cells
+changed, and the SDRF's content digest before and after. The digests chain the entries, so
+`sdrf-tools provenance check` can tell whether the record describes the file and whether an update only
+appended to the published record. `sdrf-tools provenance summary` counts facts over a record or a whole
+`datasets/` tree (datasets per producing model, review rounds, findings fixed per category, share of
+datasets whose final content was independently reviewed, counting a dataset with several SDRFs only
+when every one of them was, and apart from it the share whose final content has a person's edits that no
+review entry covers); it gives no score. `provenance check --require-review` accepts a person's correction
+(`--step manual-edit --actor-kind human`) without a new review entry, since the maintainer who approves
+the PR reviews it; an agent's change still needs a review. For a dataset with no sidecars yet, that
+`append` also writes a minimal evidence manifest from `--note`. Schema:
+`sdrf-tools schema-check --print-schema provenance-record`.
 
 ## How it works
 

@@ -115,3 +115,16 @@ integrity, omission safety, and deterministic validation must pass.
 for values that assert more than the cited evidence supports. If you could not
 perform that pass, the verdict is `FAIL`, not a passing report with the check
 left out.
+
+## Provenance record
+
+The caller, not the reviewer, records each review in the SDRF's provenance record
+(`<PXD>.provenance.json`) with `sdrf-tools provenance append --step review
+--review-report <report.json>`, PASS or FAIL. The report maps to the entry:
+`verdict` to `review.verdict`, `reviewer_context.independent` to
+`review.independent`, the report file's digest to `review.report_sha256`, and each
+finding's `severity`, `category` and `location` to a finding with resolution
+`open`. `artifact_sha256` must equal the entry's digest, so record the review
+before the SDRF changes. Later entries record how each finding was resolved.
+Write `category` as a short, stable slug (`sample_assignment`, `file_mapping`,
+`organism`, ...): `sdrf-tools provenance summary` counts findings by it.
