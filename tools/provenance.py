@@ -1599,7 +1599,7 @@ def append(
     claims = cited_claims(entry)
     if claims:
         if new_manifest is not None:
-            manifest_doc = json.loads(new_manifest.decode("utf-8"))
+            manifest_doc = json.loads(new_manifest.decode("utf-8-sig"))
         elif evidence_file.is_file():
             manifest_doc = load_json(evidence_file, "evidence manifest")
         else:

@@ -1896,3 +1896,17 @@ def test_cli_reason_flags_and_check_diff_from(tmp_path, monkeypatch, capsys):
     assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "revise", *agent,
                 "--reasons-template") == 2
     assert "needs --diff-from" in capsys.readouterr().err
+
+
+def test_a_claim_reason_reads_a_followed_manifest_with_a_byte_order_mark(tmp_path, monkeypatch):
+    sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
+    evidence = sdrf.with_name("PXD000001.evidence.json")
+    doc = json.loads(evidence.read_text(encoding="utf-8"))
+    doc["artifact_sha256"] = artifact_digest(before)
+    evidence.write_bytes(b"\xef\xbb\xbf" + json.dumps(doc, indent=2).encode("utf-8"))
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=before, note="ages from Table 1",
+           reason_default={"claim": "age-1"})
+    followed = json.loads(evidence.read_text(encoding="utf-8-sig"))
+    assert followed["artifact_sha256"] == artifact_digest(sdrf)
+    record = json.loads(sdrf.with_name("PXD000001.provenance.json").read_text(encoding="utf-8"))
+    assert record["entries"][-1]["step"] == "manual-edit"
