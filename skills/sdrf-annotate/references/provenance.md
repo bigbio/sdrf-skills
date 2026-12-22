@@ -34,10 +34,26 @@ The moments follow SKILL.md Step 9.5:
 |---|---|
 | item 2: the evidence manifest passes its checks; before tracking and the first dispatch | `sdrf-tools provenance append <PXD>.sdrf.tsv --step annotate <actor>` |
 | item 4: each reviewer report arrives, PASS or FAIL, before anything changes | `sdrf-tools provenance append <PXD>.sdrf.tsv --step review <reviewer actor> --review-report <report.json>` |
-| item 5: each repair, after the rebuild, Step 9 and the manifest update; before the next dispatch | `sdrf-tools provenance append <PXD>.sdrf.tsv --step revise <actor> --diff-from <copy> --addresses 1:0=fixed ...` |
+| item 5: each repair, after the rebuild, Step 9 and the manifest update; before the next dispatch | `sdrf-tools provenance append <PXD>.sdrf.tsv --step revise <actor> --diff-from <copy> --addresses 1:0=fixed --reason 'characteristics[age]=finding:1:0+claim:age-1'` (or `--reasons reasons.json`) |
 
 - **Before each repair**, copy the SDRF the last entry recorded (`cp <PXD>.sdrf.tsv <scratch>/before.sdrf.tsv`).
-  `--diff-from` then fills in the changed columns, the number of changed cells and the changed runs.
+  `--diff-from` then fills in the changed columns, the number of changed cells, the changed runs and
+  `changes.values`: each changed value as column, `from`, `to` and cell count (at most 20 per
+  column and 100 per entry; the rest are counted in `changes.omitted`).
+- **Give a reason for every changed value** (`revise`, `bulk-update` and `manual-edit`; `append`
+  exits 2 and lists the values without one). A reason is `finding:ENTRY:FINDING`, `claim:ID`,
+  `rule:ID` or `note:TEXT`, joined with `+` (`note:` takes the rest). Rule of thumb: the finding
+  that triggered the change plus the claim that justified the new value, for example
+  `--reason 'characteristics[age]=finding:1:0+claim:age-1'`. A finding must also be in
+  `--addresses`; a `rejected` finding changes no cell, so it is not a reason. A claim must be an
+  `id` in the evidence manifest: give the claim an `id` when you write it. `--reason COLUMN=SPEC`
+  covers a column (repeat it per column), `--reason-default SPEC` every value without its own
+  reason, and `--reasons FILE` gives reasons per value: a JSON list of `{column, from?, to?,
+  reason}`, where (column, from, to) beats (column, to), which beats the column alone. The same
+  `append` command with `--reasons-template` prints the changed values as such a file, with empty
+  reasons, and writes nothing: fill in the reasons, delete the items `--reason-default` covers,
+  and pass it with `--reasons`. A reason that matches no changed value is refused (a typo, or a
+  stale file).
 - `--review-report` copies the verdict, the reviewer's independence, the report file's digest and
   each finding's severity, category and location (resolution `open`); not its message or evidence.
   The report's `artifact_sha256` must be the current digest: record the review before you change
@@ -62,6 +78,9 @@ The moments follow SKILL.md Step 9.5:
   append, or start from the published record (copy it next to the SDRF and keep appending).
 - `append` writes nothing and exits 2 when the entry would break the record, for example a review
   appended after the SDRF changed without a revise entry. Fix the cause; do not edit the record.
+- `sdrf-tools provenance summary <record> [--trail]` shows the decision trail: the changed cells
+  grouped by reason (finding with its category, severity and resolution; claim with its sources),
+  and with `--trail` every changed value with its entry and reason.
 
 ## Before Step 10
 
@@ -69,6 +88,8 @@ The moments follow SKILL.md Step 9.5:
 sdrf-tools provenance check <PXD>.sdrf.tsv --require-review
 # updating a published file: pass the same base as the first append
 sdrf-tools provenance check <PXD>.sdrf.tsv --require-review --base-sdrf <published copy> [--base-record <published record>]
+# optional: compare the last repair's recorded values with the real diff
+sdrf-tools provenance check <PXD>.sdrf.tsv --diff-from <copy before that repair>
 ```
 
 It passes when the last entry matches the file, the chain is unbroken, an independent PASS review
@@ -92,7 +113,8 @@ F=datasets/<PXD>/<PXD>.sdrf.tsv R="${F%.sdrf.tsv}.provenance.json"
 git show upstream/main:"$F" > /tmp/published.sdrf.tsv
 # ... edit the SDRF ...
 sdrf-tools provenance append "$F" --step manual-edit --actor-kind human --actor-name <name> \
-  --role maintainer --diff-from /tmp/published.sdrf.tsv --note "<what changed and why>; see the PR description"
+  --role maintainer --diff-from /tmp/published.sdrf.tsv --note "<what changed and why>; see the PR description" \
+  [--reason 'characteristics[age]=note:ages from the authors, Table S1']
 git add "$F" "$R" "${F%.sdrf.tsv}.evidence.json"   # append may have created both sidecars
 git show upstream/main:"$R" > /tmp/published.provenance.json 2>/dev/null  # empty if main has no record
 sdrf-tools provenance check "$F" --evidence "${F%.sdrf.tsv}.evidence.json" --require-review \
@@ -102,8 +124,12 @@ sdrf-tools provenance check "$F" --evidence "${F%.sdrf.tsv}.evidence.json" --req
 - `append` moves `artifact_sha256` in the evidence manifest to the new digest (`--keep-evidence-digest`
   turns this off). A dataset with no sidecars yet: the same command starts the record from
   `--diff-from` and writes a minimal evidence manifest (source: the PR description; one claim per
-  changed column, quoting `--note`). No review entry is needed: the maintainer who approves the pull
-  request reviews it. Explain in the PR description where the information comes from.
+  changed column, quoting `--note`, with ids `correction-1`, ...). No review entry is needed: the
+  maintainer who approves the pull request reviews it. Explain in the PR description where the
+  information comes from.
+- The changed values need no `--reason`: by default their reason is `--note` (and, with a minimal
+  manifest, the claim for their column). Add `--reason COLUMN=SPEC` when columns changed for
+  different reasons.
 - `provenance check` and `provenance summary` report that a person's edit no review entry covers is
   in the final content, never that the content was independently reviewed.
 - Edited again after `append`? Restore the sidecars (`git checkout upstream/main -- <record> <evidence>`;

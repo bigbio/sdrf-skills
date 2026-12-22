@@ -115,7 +115,7 @@ Before contributing, the SDRF must pass validation:
    `skills/sdrf-adversarial-review/SKILL.md`, as `sdrf-annotate` Step 9.5 (items 4-6) describes:
    each report, and each repair, goes into the provenance record. If the SDRF changed since the
    record's last entry, record that change first (Step 9.5 item 5: a `revise` entry with
-   `--diff-from` the version the last entry describes); `append --step review` refuses otherwise. The contributing/producer context
+   `--diff-from` the version the last entry describes, with reasons); `append --step review` refuses otherwise. The contributing/producer context
    must not create its own approval receipt. Any edit by an agent after approval
    requires a new review. A person's correction is the exception: recorded as one
    `manual-edit` entry with `--actor-kind human`, it needs no review entry, because

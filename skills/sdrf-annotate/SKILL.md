@@ -436,8 +436,8 @@ report, its `review` entry and the gate are the caller's job. In a work director
 is no gate; the caller checks the verdict and `artifact_sha256`. In Step 10, give the status
 `REVIEW_PENDING_EXTERNAL`. Never choose this hand-off yourself. On an external FAIL, the caller runs
 this skill again with the findings: continue the existing record, repair as in item 5 up to the
-entry that addresses the caller's `review` entry (`revise`, or `annotate` when the SDRF did not
-change), and hand off again.
+entry that addresses the caller's `review` entry (`revise` with a reason per changed column citing
+those findings, or `annotate` when the SDRF did not change), and hand off again.
 
 Otherwise, before Step 10:
 
@@ -481,7 +481,8 @@ Otherwise, before Step 10:
    `samples.tsv`, `technical.tsv` or `runs.tsv`, rebuild, re-validate (Step 9, its own two
    rounds), update the manifest (claims, and `artifact_sha256` when claims are scoped) and re-run
    its checks (item 1), then append a `revise` entry (`--diff-from <copy>`, `--addresses` for each
-   finding); if the SDRF did not change, append `--step annotate` with the same `--addresses` and a
+   finding, a reason per changed column: `--reason COLUMN=finding:E:F[+claim:ID]`; see
+   `references/provenance.md`); if the SDRF did not change, append `--step annotate` with the same `--addresses` and a
    `--note` instead. Then dispatch a **new** fresh reviewer (item 4) — never ask the previous one
    to reuse its verdict. Escalate to
    the user after two failed rounds, or when a finding needs scientific judgement the evidence
