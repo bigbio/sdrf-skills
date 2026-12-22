@@ -31,8 +31,8 @@ from ``--diff-from`` and writes a minimal evidence manifest (the pull request de
 source, one claim per changed column quoting ``--note``).
 
 This module is stdlib-only, like the review gate, so the check runs in a CI job that installed
-the package with ``--no-deps``: it imports only the standard library, ``tools.json_schema`` and
-``tools.review_gate`` (and the stdlib-only modules ``manifest_errors`` loads when it runs).
+the package with ``--no-deps``: it imports only the standard library, ``tools.json_schema``,
+``tools.line_endings`` and ``tools.review_gate`` (and the stdlib-only modules ``manifest_errors`` loads when it runs).
 """
 
 from __future__ import annotations
