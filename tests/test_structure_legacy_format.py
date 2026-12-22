@@ -88,6 +88,27 @@ class TestLegacyColumns:
             assert legacy(two_rows(column, "not available")) == [], column
 
 
+class TestRenamedColumns:
+    def test_columns_renamed_in_2_0_0_name_their_new_column(self):
+        # README.adoc "Renamed and moved columns" and "Migrating from 1.x to 2.0.0"
+        expected = {
+            "comment[MS2 analyzer type]": "comment[ms2 mass analyzer]",
+            "comment[depletion]": "characteristics[depletion]",
+            "characteristics[strain/breed]": "characteristics[strain or breed]",
+            "characteristics[ecotype/cultivar]": "characteristics[strain or breed]",
+            "characteristics[cultured cell]": "characteristics[cell line]",
+        }
+        for column, replacement in expected.items():
+            findings = legacy(two_rows(column, "not available"))
+            assert len(findings) == 1, column
+            assert replacement in findings[0].message, column
+
+    def test_current_names_are_fine(self):
+        for column in ("comment[ms2 mass analyzer]", "characteristics[depletion]",
+                       "characteristics[strain or breed]", "characteristics[cell line]"):
+            assert legacy(two_rows(column, "not available")) == [], column
+
+
 class TestPythonListValues:
     def test_python_list_is_reported_with_the_bare_form(self):
         value = "NT=Carbamidomethyl;AC=UNIMOD:4;TA=['C'];MT=fixed"
@@ -185,3 +206,13 @@ class TestReservedWordCase:
                         [["s1", "Not available"], ["s2", "not available"]])
         rules = [f.rule for f in check_factor_values_informative(parse_sdrf(content))]
         assert rules == ["reserved-only-factor-value"]
+
+
+class TestLiteralColumns:
+    def test_list_syntax_in_a_file_name_is_not_a_python_list(self):
+        # comment[data file] holds the deposited file name as written; it is not key=value data
+        for column in ("comment[data file]", "source name", "comment[data file].1"):
+            assert legacy(two_rows(column, "TA=['C']")) == [], column
+
+    def test_list_syntax_in_a_value_column_is_still_reported(self):
+        assert len(legacy(two_rows("comment[modification parameters]", "NT=Oxidation;TA=['M']"))) == 1

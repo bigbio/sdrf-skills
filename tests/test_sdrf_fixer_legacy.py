@@ -212,3 +212,50 @@ def test_synthetic_example_idempotent(synthetic_sdrf_path: Path):
     again, report = fix_sdrf(fixed)
     assert again == fixed
     assert report.total_fixes == 0
+
+
+@pytest.mark.parametrize("sex,expected", [("['F']", "female"), ("['M']", "male"), ('["f"]', "female")])
+def test_wrapped_sex_abbreviation_in_one_pass(sex, expected):
+    # The python-list wrapper is removed before the sex value is normalised
+    fixed, _ = fix_sdrf(_sdrf(sex=sex))
+    assert _cell(fixed, "characteristics[sex]") == expected
+    again, report = fix_sdrf(fixed)
+    assert again == fixed and report.total_fixes == 0
+
+
+def test_legacy_declaration_in_a_repeated_or_capitalised_column_reported_in_one_pass():
+    # fix_sdrf writes these headers as comment[sdrf template] / comment[sdrf version]; the
+    # declaration is reported in the same run, not only on the next one
+    content = ("source name\tcharacteristics[organism]\tassay name\tComment[SDRF version]\t"
+               "comment[sdrf template]\tcomment[sdrf template].1\n"
+               "s1\tHomo sapiens\trun1\tv1.1.0\thuman v1.1.0\tms-proteomics v1.1.0\n")
+    fixed, report = fix_sdrf(content)
+    assert fixed.split("\n")[0].split("\t")[3:] == [
+        "comment[sdrf version]", "comment[sdrf template]", "comment[sdrf template]"]
+    assert any("sdrf version" in s and "v1.1.0" in s for s in report.skipped)
+    assert any("ms-proteomics v1.1.0" in s for s in report.skipped)
+    assert not any("human" in s for s in report.skipped)
+
+
+def test_key_value_rules_leave_literal_columns_alone():
+    # A file name or source name that happens to look like key=value data is kept as written
+    content = ("source name\tcharacteristics[organism]\tassay name\tcomment[data file]\t"
+               "comment[instrument]\n"
+               "AC=Unimod:1;NT=x\tHomo sapiens\trun1\tAC=ms:1;NT=run1.raw\tAC=MS:1001911;NT=Q Exactive\n")
+    fixed, _ = fix_sdrf(content)
+    assert _cell(fixed, "source name") == "AC=Unimod:1;NT=x"
+    assert _cell(fixed, "comment[data file]") == "AC=ms:1;NT=run1.raw"
+    assert _cell(fixed, "comment[instrument]") == "NT=Q Exactive;AC=MS:1001911"
+
+
+def test_writer_artifact_rules_leave_literal_columns_alone():
+    # A python list or an underscore accession inside a file name or URI is part of the name
+    content = ("source name\tcharacteristics[organism]\tassay name\tcomment[data file]\t"
+               "comment[file uri]\tcomment[modification parameters]\n"
+               "s1\tHomo sapiens\trun1\tTA=['C'];x.raw\thttps://x/AC=MS_1001;NT=a.raw\t"
+               "NT=Oxidation;AC=UNIMOD:35;TA=['M']\n")
+    fixed, _ = fix_sdrf(content)
+    assert _cell(fixed, "comment[data file]") == "TA=['C'];x.raw"
+    assert _cell(fixed, "comment[file uri]") == "https://x/AC=MS_1001;NT=a.raw"
+    assert _cell(fixed, "comment[modification parameters]") == "NT=Oxidation;AC=UNIMOD:35;TA=M"
+

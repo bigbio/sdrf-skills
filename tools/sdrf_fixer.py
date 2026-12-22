@@ -23,6 +23,7 @@ from tools.column_ontology_map import (
 
 RESERVED_SENTINELS = {"not available", "not applicable"}
 from tools.sdrf_parser import SDRFFile, parse_sdrf, parse_modification, parse_template_value
+from tools.structure import is_literal_column
 
 
 # ---------------------------------------------------------------------------
@@ -397,9 +398,12 @@ def _legacy_declarations(sdrf: SDRFFile, rows: list[dict[str, str]]) -> list[str
     """
     notes: list[str] = []
     for i, col in enumerate(sdrf.columns):
-        inner = col.inner_name.lower()
-        if col.col_type != "comment" or inner not in ("sdrf version", "sdrf template"):
+        # Read the header as fix_sdrf writes it (lowercase, no pandas `.1` suffix), so a
+        # repeated or capitalised declaration column is reported in the same run
+        m = re.fullmatch(r"comment\[(sdrf version|sdrf template)\](?:\.\d+)?", col.raw_name.strip().lower())
+        if not m:
             continue
+        inner = m.group(1)
         key = sdrf.key_for_column(i)
         for value in dict.fromkeys(r.get(key, "").strip() for r in rows):
             if inner == "sdrf version":
@@ -461,23 +465,27 @@ def fix_sdrf(source: str | Path) -> tuple[str, FixReport]:
             if inner == "modification parameters":
                 fixers.append(("unimod_swap", _fix_unimod_swap))
 
-            # Pattern 3: Case normalization
-            if inner in ("sex", "organism"):
-                fixers.append(("case", lambda v, i=inner: _fix_case(v, i)))
-
             # Pattern 4: Python artifacts (all columns)
             fixers.append(("python_artifact", _fix_python_artifacts))
+
+            # Pattern 3: Case normalization, after the artifact removal so that ['F'] becomes
+            # female in one pass
+            if inner in ("sex", "organism"):
+                fixers.append(("case", lambda v, i=inner: _fix_case(v, i)))
 
             # Writer artifacts seen across the public corpus: a CSV writer's quotes, a
             # Python list left inside a key=value field, an accession joined with '_',
             # a reserved word wrapped in NT=/AC=, and a bare numeric accession.
             fixers.append(("quoted_cell", _fix_quoted_cell))
-            fixers.append(("kv_python_artifact", _fix_kv_python_artifact))
-            fixers.append(("accession_separator", _fix_accession_separator))
-            fixers.append(("sentinel_kv", _fix_sentinel_kv))
-            fixers.append(("bare_accession", lambda v, i=inner: _fix_bare_accession(v, i)))
-            fixers.append(("accession_prefix_case", _fix_accession_prefix_case))
-            fixers.append(("kv_key_order", _fix_kv_key_order))
+            # Literal columns (file names, source names, ...) never hold key=value data, so the
+            # key=value rules leave them as written
+            if not is_literal_column(col.raw_name):
+                fixers.append(("kv_python_artifact", _fix_kv_python_artifact))
+                fixers.append(("accession_separator", _fix_accession_separator))
+                fixers.append(("sentinel_kv", _fix_sentinel_kv))
+                fixers.append(("bare_accession", lambda v, i=inner: _fix_bare_accession(v, i)))
+                fixers.append(("accession_prefix_case", _fix_accession_prefix_case))
+                fixers.append(("kv_key_order", _fix_kv_key_order))
 
             # Pattern 5: Reserved words (all columns)
             fixers.append(("reserved_word", _fix_reserved_words))

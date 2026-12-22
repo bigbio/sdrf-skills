@@ -64,7 +64,27 @@ LEGACY_COLUMNS = {
     "characteristics[mhc allele]": "characteristics[mhc typing]",
     "characteristics[hla typing]": "characteristics[mhc typing]",
     "characteristics[hla typing method]": "characteristics[mhc typing method]",
+    # Renamed and moved in 2.0.0 (README.adoc, "Renamed and moved columns" and "Migrating from 1.x")
+    "comment[ms2 analyzer type]": "comment[ms2 mass analyzer]",
+    "comment[depletion]": "characteristics[depletion]",
+    "characteristics[strain/breed]": "characteristics[strain or breed]",
+    "characteristics[ecotype/cultivar]": "characteristics[strain or breed]",
+    "characteristics[cultured cell]": "the cell-lines template's characteristics[cell line] (Cellosaurus accession)",
 }
+#: Columns whose values are literal text (names, file names, numbers), never key=value data, so
+#: key=value rules do not read or rewrite them.
+LITERAL_COLUMNS = {
+    "source name", "assay name",
+    "comment[data file]", "comment[file uri]",
+    "comment[associated data file]", "comment[associated file uri]",
+    "comment[fraction identifier]", "comment[technical replicate]",
+    "characteristics[biological replicate]",
+}
+
+
+def is_literal_column(raw_name: str) -> bool:
+    """Whether a column holds literal text (see LITERAL_COLUMNS); a pandas `.1` suffix is ignored."""
+    return re.sub(r"\]\.\d+$", "]", raw_name.strip().lower()) in LITERAL_COLUMNS
 VERSION_MAJOR_RE = re.compile(r"^v?(\d+)\.")
 #: A key whose whole value is a python list (TA=['C'], TA=[]), as lesSDRF wrote it. TS (target
 #: site, README.adoc modification keys) and CS (cleavage site) hold regular expressions, where a
@@ -627,6 +647,8 @@ def check_legacy_format(sdrf: SDRFFile) -> list[Finding]:
                         "own version, e.g. human v1.1.0)",
                         column.raw_name,
                     ))
+        if is_literal_column(column.raw_name):
+            continue  # names and file names are text, not key=value lists
         for value in sorted(values):
             lists = list(PY_LIST_KEY_RE.finditer(value))
             if not lists:
