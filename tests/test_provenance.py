@@ -1862,6 +1862,7 @@ def test_summary_decisions_kinds_labels_and_trail(tmp_path, monkeypatch, capsys)
     text = corpus.render()
     assert "3 cells (characteristics[age]): finding 0 of review entries[1]" in text
     assert "unrecorded (no reason in the record): 2 cells" in text
+    assert "decisions: 7 cells changed; 5 of them with a reason, in 3 columns by 2 entries" in text
     totals = corpus.totals()
     assert totals["cells_changed_by_reason_kind"]["finding"] == 4
     assert totals["cells_with_recorded_reason_share"] == round(5 / 7, 4)

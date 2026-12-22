@@ -1886,9 +1886,10 @@ class RecordSummary:
         changing = {e for d in self.decisions for e in d["entries"]}
         columns = {c for d in self.decisions for c in d["columns"]}
         unrecorded = self.cells_by_reason_kind.get("unrecorded", 0)
+        reasoned = sum(d["cells"] for d in self.decisions)
         lines = [f"  decisions: {self.cells_changed} cells changed"
-                 + (f" in {len(columns)} columns by {len(changing)} entr{'y' if len(changing) == 1 else 'ies'} "
-                    "with a reason" if self.decisions else "")]
+                 + (f"; {reasoned} of them with a reason, in {len(columns)} column{'' if len(columns) == 1 else 's'} "
+                    f"by {len(changing)} entr{'y' if len(changing) == 1 else 'ies'}" if self.decisions else "")]
         for decision in self.decisions:
             lines.append(f"    {decision['cells']} cells ({', '.join(decision['columns'])}): {decision['label']}")
         lines.append(f"    unrecorded (no reason in the record): {unrecorded} cells")
