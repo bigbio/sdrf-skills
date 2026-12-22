@@ -8,8 +8,8 @@ compares its value with each cell and reports one state per cell. Whether the ci
 the value stays the reviewer's question; this check only makes the claim's reach and value exact.
 
 Binding. The scoped claims describe one table: `artifact_sha256` must equal
-`review_gate.artifact_digest` of the SDRF (CRLF folded to LF). A stale manifest reports no cell
-counts, because rows and values may have moved. The tool never refreshes the digest itself.
+`review_gate.artifact_digest` of the SDRF (CRLF and lone CR folded to LF). A stale manifest
+reports no cell counts, because rows and values may have moved. The tool never refreshes the digest itself.
 
 Run keys. A `runs` entry selects rows by `comment[data file]`, narrowed by `comment[label]` (one
 channel) or `all_labels` (every channel, which must then have distinct labels) and by `assay name`
@@ -637,7 +637,8 @@ class _Checker:
 
 def digest(path: str | Path) -> str:
     """`artifact_digest` of an SDRF, for writing artifact_sha256 or a provenance record outside git.
-    Plain `sha256sum` differs on a CRLF checkout; this folds CRLF to LF as the review gate does."""
+    Plain `sha256sum` differs on a CRLF checkout; this folds CRLF and a lone CR to LF as the review
+    gate does."""
     path = Path(path)
     if not path.is_file():
         raise ScopeInputError(f"file not found: {path}")

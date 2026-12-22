@@ -14,6 +14,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from tools.line_endings import fold_line_endings
+
 
 # ---------------------------------------------------------------------------
 # Column type classification
@@ -284,8 +286,8 @@ def parse_sdrf(source: str | Path) -> SDRFFile:
     else:
         text = source_str
 
-    # Normalise line endings
-    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    # Normalise line endings: CRLF and a lone CR each end a line, as in the content digest
+    text = fold_line_endings(text)
     lines = text.split("\n")
 
     # Remove empty trailing lines

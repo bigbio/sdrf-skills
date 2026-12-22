@@ -423,13 +423,18 @@ def test_digest_normalizes_across_read_chunk_boundary(tmp_path: Path, monkeypatc
     assert artifact_digest(lf) == artifact_digest(crlf)
 
 
-def test_lone_carriage_return_still_changes_digest(tmp_path: Path):
+def test_lone_carriage_return_is_a_line_break(tmp_path: Path):
+    # A lone CR ends a line like LF (an SDRF saved with classic Mac line endings), so it
+    # digests as LF; it still differs from a tab.
     plain = tmp_path / "plain.sdrf.tsv"
     with_cr = tmp_path / "cr.sdrf.tsv"
+    with_lf = tmp_path / "lf.sdrf.tsv"
     plain.write_bytes(b"source name\tassay name\nsample-1\trun-1\n")
     with_cr.write_bytes(b"source name\tassay name\nsample-1\rrun-1\n")
+    with_lf.write_bytes(b"source name\tassay name\nsample-1\nrun-1\n")
 
     assert artifact_digest(plain) != artifact_digest(with_cr)
+    assert artifact_digest(with_cr) == artifact_digest(with_lf)
 
 
 def test_receipt_survives_crlf_checkout(review_repo: Path, tmp_path: Path):

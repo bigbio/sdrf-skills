@@ -1059,11 +1059,11 @@ def test_provenance_imports_only_stdlib_and_stdlib_only_tools_modules():
                 pending.append(module.split(".")[0])
             elif module.split(".")[0] == "tools":
                 pending.append(module.split(".")[1])
-            elif module.split(".")[0] == "json_schema":
-                pending.append("json_schema")
+            elif module.split(".")[0] in ("json_schema", "line_endings"):  # script-mode siblings
+                pending.append(module.split(".")[0])
             else:
                 assert module.split(".")[0] in stdlib, f"tools/{name}.py imports {module}"
-    assert {"json_schema", "review_gate"} <= seen
+    assert {"json_schema", "line_endings", "review_gate"} <= seen
 
 
 def test_check_runs_without_site_packages(tmp_path):
