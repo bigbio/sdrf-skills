@@ -70,3 +70,8 @@ count every row). `required_columns_present` gives x/y. Any change to the formul
 gets a new `metric_version`.
 
 The JSON layout is fixed by `tools/schemas/template-completeness.schema.json`.
+`reports` holds one entry per file that could be scored. A file that cannot be read (missing,
+unreadable, not UTF-8) is named on stderr and makes the exit code 2; the others are still scored,
+and the JSON on stdout stays valid (an empty `reports` list when no file could be scored). The
+saved JSON does not list the failed files, so keep the exit code and the input list with it and
+compare `reports[].file` against the inputs before treating a batch as complete.

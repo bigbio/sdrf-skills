@@ -431,3 +431,10 @@ def test_cli_keeps_going_when_a_file_cannot_be_opened(tmp_path, capsys, monkeypa
     out = capsys.readouterr()
     assert [r["file"] for r in json.loads(out.out)["reports"]] == [str(good)]
     assert "locked.sdrf.tsv" in out.err and "Permission denied" in out.err
+
+
+def test_all_failed_batch_output_matches_the_schema(tmp_path, capsys):
+    assert tc.main([str(tmp_path / "missing.sdrf.tsv")], None, True) == 2
+    doc = json.loads(capsys.readouterr().out)
+    assert doc["reports"] == []
+    assert schema_errors(load_schema("template-completeness"), doc) == []
