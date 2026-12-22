@@ -42,11 +42,14 @@ Per data row and template column (repeated columns pooled: a row is filled when 
 | `not applicable`, column permits it | filled by exemption (`not_applicable_cells`, `not_applicable_share`) |
 | `not available` | unfilled: legal where permitted, but carries no information |
 | empty | unfilled |
-| `N/A`, `NA`, `unknown`, `none`, `-` ... | unfilled + `wrong_reserved_word` issue |
-| a reserved word the column does not permit | unfilled + `reserved_word_not_allowed` issue |
+| a placeholder that is not a reserved word (`N/A`, `unknown`, ...) | unfilled (`invalid_cells`) + `wrong_reserved_word` issue |
+| a reserved word the column does not permit | unfilled (`invalid_cells`) + `reserved_word_not_allowed` issue |
 
-Reserved words are matched case-insensitively; `Not Available` counts like `not available` and is
-reported as `reserved_word_case`.
+Which words are reserved, and which placeholders are wrong, is the policy in
+[format-rules.md](format-rules.md#reserved-words); the score only applies it. Reserved words are
+matched case-insensitively: where the column permits the word, `Not Available` counts like
+`not available` and is reported as `reserved_word_case`; where it does not, it is reported as
+`reserved_word_not_allowed` only.
 
 ## Formula — `metric_version: completeness/1`
 

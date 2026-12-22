@@ -452,3 +452,12 @@ def test_conflicting_pins_for_one_template_are_rejected(tmp_path, capsys):
     # the same pin twice, or a bare name next to its pin, is not a conflict
     r = tc.score_file(sdrf(BASE), given=["ms-proteomics@2.0.0", "human", "ms-proteomics"])
     assert [(t["name"], t["scored_version"]) for t in r.templates] == [("ms-proteomics", "2.0.0"), ("human", "1.1.0")]
+
+
+def test_not_available_where_not_permitted_is_invalid():
+    # comment[label] permits neither reserved word; the schema counts such a cell in invalid_cells
+    r = tc.score_file(sdrf(with_(**{"comment[label]": ["not available", "label free sample"]}), DECL_HUMAN))
+    label = col(r, "comment[label]")
+    assert (label.filled, label.invalid_cells, label.not_available_cells) == (1, 1, 0)
+    assert any(i.code == "reserved_word_not_allowed" and i.column == "comment[label]" for i in r.issues)
+    assert "1 invalid" in tc.render_text(r)

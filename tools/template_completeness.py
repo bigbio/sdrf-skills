@@ -428,7 +428,7 @@ def _classify(value: str, spec: ColumnSpec) -> tuple[str, str | None]:
                 return "invalid", "reserved_word_not_allowed"
             return "not_applicable", case
         if not spec.allow_not_available:
-            return "not_available", "reserved_word_not_allowed"
+            return "invalid", "reserved_word_not_allowed"
         return "not_available", case
     if low in _WRONG_RESERVED_LOWER:
         return "invalid", "wrong_reserved_word"
