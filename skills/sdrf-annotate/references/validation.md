@@ -136,8 +136,8 @@ where one was meant), `mixed_analyses` (no single analysis supports a row's sett
 another problem; 2: unreadable input or an invalid manifest. Run-key columns (`comment[data file]`,
 `comment[file uri]`, `comment[label]`) get no state: check them with `sdrf-tools audit-existing --runs`.
 
-The check is opt-in. Step 9.5, `review-gate gate` and `provenance check` (which dataset pull requests
-must pass) do not run it; `schema-check` and `provenance check` validate only the shape of the scope
+The check is opt-in: Step 9.5 runs it when any claim has `scope`. `review-gate gate` and
+`provenance check` (which dataset pull requests must pass) never run it; `schema-check` and `provenance check` validate only the shape of the scope
 fields. A `claimed` cell means the claim reaches it with the same value, not that the source supports
 the value: the reviewer still re-opens the source. After each rebuild, update `artifact_sha256`, or
 the check reports `stale` and `provenance check --require-review` fails.

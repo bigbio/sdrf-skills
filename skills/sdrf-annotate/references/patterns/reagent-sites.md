@@ -28,7 +28,7 @@ PXD054559-Sample-2	NT=TMT127N;AC=PRIDE:0000519	NT=TMTpro;AC=UNIMOD:2016;TA=K;PP=
 
 ## Why
 
-TMT, iTRAQ and dimethyl label every lysine and every peptide N-terminus. `TA=K;PP=Any N-term` in one cell means a lysine only when it is at a peptide N-terminus, so internal lysines are not searched. The specification asks for two columns (Table Cell values: a modification at a residue and at a terminus takes two columns): one with TA=K, one with PP=Any N-term and no TA.
+TMT, iTRAQ and dimethyl label every lysine and every peptide N-terminus. `TA=K;PP=Any N-term` in one cell means a lysine only when it is at a peptide N-terminus, so internal lysines are not searched. The specification asks for two columns (Table Cell values: a modification at a residue and at a terminus takes two columns): one with TA=K, one with PP=Any N-term and no TA. Not iodoTMT: it labels cysteine only, so it takes one column (see iodotmt-labels).
 
 ## Where to find the values
 
