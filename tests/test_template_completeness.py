@@ -411,3 +411,23 @@ def test_metaproteomics_drops_the_sample_metadata_columns_it_excludes():
     r = tc.score_file(sdrf(META, ["NT=ms-proteomics;VV=v2.0.0", "NT=metaproteomics;VV=v1.0.0"]))
     assert r.missing_required == []
     assert not r.metrics()["capped"]
+
+
+def test_cli_keeps_going_when_a_file_cannot_be_opened(tmp_path, capsys, monkeypatch):
+    from pathlib import Path
+    good = tmp_path / "good.sdrf.tsv"
+    good.write_text(sdrf(BASE, DECL_HUMAN))
+    locked = tmp_path / "locked.sdrf.tsv"
+    locked.write_text(sdrf(BASE, DECL_HUMAN))
+    real = Path.read_text
+
+    def read_text(self, *a, **kw):  # chmod 000 does not stop root, so simulate the denial
+        if self.name == "locked.sdrf.tsv":
+            raise PermissionError(13, "Permission denied", str(self))
+        return real(self, *a, **kw)
+
+    monkeypatch.setattr(Path, "read_text", read_text)
+    assert tc.main([str(locked), str(good)], None, True) == 2
+    out = capsys.readouterr()
+    assert [r["file"] for r in json.loads(out.out)["reports"]] == [str(good)]
+    assert "locked.sdrf.tsv" in out.err and "Permission denied" in out.err

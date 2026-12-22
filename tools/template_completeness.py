@@ -595,7 +595,7 @@ def main(paths: list[str], templates: list[str] | None = None, as_json: bool = F
     for p in paths:
         try:
             reports.append(score_file(p, templates))
-        except (CompletenessError, FileNotFoundError) as e:
+        except (CompletenessError, OSError) as e:  # OSError: missing, unreadable (permissions), I/O
             print(f"error: {p}: {e}", file=sys.stderr)
             failed = True
     if as_json:
