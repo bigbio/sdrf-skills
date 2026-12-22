@@ -20,7 +20,7 @@ its completeness dimension now reads requirement levels from the same template s
 | source | when | notes |
 |---|---|---|
 | `given` | `--template name[@version]` | overrides the file; a pin scores against that release |
-| `declared` | the file has `comment[sdrf template]` | `NT=human;VV=v1.1.0` and `human v1.1.0` both accepted; packed `NT=..;VV=..;NT=..` cells too |
+| `declared` | the file has `comment[sdrf template]` | `NT=human;VV=v1.1.0` and `human v1.1.0` both accepted; packed `NT=..;VV=..;NT=..` cells too. A declaration with no technology template (e.g. only `human`, which is not usable alone) gets the inferred one added (status `inferred`, issue `added_technology_template`) |
 | `inferred` | no usable declaration | the parser's content detection (technology type, organism, marker columns), restricted to released templates, plus `ms-proteomics` when no technology template was found; reported as an `inferred_templates` issue |
 
 Declared templates are always scored against the **current release** of each template. Each

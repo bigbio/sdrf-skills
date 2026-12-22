@@ -97,6 +97,17 @@ class TestTemplates:
         assert [t["name"] for t in r.templates] == ["ms-proteomics", "human"]
         assert r.missing_required == ["technology type"]
 
+    def test_declaration_without_technology_template_gets_one(self):
+        # human is not usable alone: the technology columns must still be scored
+        r = tc.score_file(sdrf(BASE, ["NT=human;VV=v1.1.0"]))
+        assert r.templates_source == "declared"
+        assert [(t["name"], t["status"]) for t in r.templates] == [("human", "current"), ("ms-proteomics", "inferred")]
+        assert "added_technology_template" in codes(r)
+        assert "comment[instrument]" in {c.name for c in r.columns}
+        assert r.metrics() == tc.score_file(sdrf(BASE, DECL_HUMAN)).metrics()
+        assert schema_errors(load_schema("template-completeness"), json.loads(tc.to_json([r]))) == []
+        assert "added_technology_template" not in codes(tc.score_file(sdrf(BASE, DECL_HUMAN)))
+
     def test_given_overrides_declaration(self):
         r = tc.score_file(sdrf(BASE, DECL_HUMAN), given=["ms-proteomics"])
         assert r.templates_source == "given"

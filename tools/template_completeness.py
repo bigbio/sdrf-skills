@@ -10,6 +10,9 @@ Which templates
    against the *current* release of each template, never the declared one: a file that declares
    a 1.x core template (ms-proteomics/base 1.x, sample-metadata 1.0.0) is measured against the
    2.x core and the declaration is reported as ``outdated_declaration``.
+   A declaration with no technology-layer template (e.g. only ``human``; such templates are not
+   usable alone) gets the inferred technology template added, reported as
+   ``added_technology_template``.
 3. ``inferred``: no usable declaration. The content-based detection the parser already uses
    (technology type, organism, marker columns) restricted to the registry's templates, plus
    ms-proteomics when no technology-layer template was detected.
@@ -202,12 +205,14 @@ def infer_templates(sdrf: SDRFFile) -> list[str]:
         t = INFERENCE_ALIASES.get(t, t)
         if t in known and t not in names:
             names.append(t)
-    reg = _registry()
-    has_tech = any(_manifest_entry(a).get("layer") == "technology"
-                   for t in names for a in reg.template_chain(t))
-    if not has_tech:
+    if not any(_is_technology(t) for t in names):
         names.insert(0, DEFAULT_TECHNOLOGY)
     return names
+
+
+def _is_technology(name: str) -> bool:
+    """True when the template or one of its ancestors is a technology-layer template."""
+    return any(_manifest_entry(a).get("layer") == "technology" for a in _registry().template_chain(name))
 
 
 # ---------------------------------------------------------------------------
@@ -380,6 +385,15 @@ def resolve_templates(sdrf: SDRFFile, given: list[str] | None = None
         entries.append(_template_entry(d.name, latest, reg.template_chain(d.name), status, d.version, d.raw))
         if d.name not in names:
             names.append(d.name)
+    if names and not any(_is_technology(n) for n in names):
+        # sample-layer templates are not usable alone: without a technology template the technology
+        # columns (instrument, label, cleavage agent...) would silently drop out of the score
+        tech = next(t for t in infer_templates(sdrf) if _is_technology(t))
+        issues.append(Issue("added_technology_template",
+                            f"the declared templates include no technology template; {tech} (inferred from "
+                            "the content) is scored too", TEMPLATE_COLUMN))
+        entries.append(_template_entry(tech, _latest(tech), reg.template_chain(tech), "inferred"))
+        names.append(tech)
     if names:
         return "declared", names, entries, issues
 
@@ -505,7 +519,7 @@ def score_file(source: str | Path, given: list[str] | None = None) -> Completene
         issues.append(Issue("no_data_rows", "the file has no data rows; every fill is 0"))
     order = {code: i for i, code in enumerate([
         "unknown_template", "outdated_declaration", "unknown_version", "older_version", "no_version",
-        "inferred_templates", "mutually_exclusive_templates", "no_data_rows", "blank_column_header", "column_name_case",
+        "inferred_templates", "added_technology_template", "mutually_exclusive_templates", "no_data_rows", "blank_column_header", "column_name_case",
         "reserved_word_not_allowed", "wrong_reserved_word", "reserved_word_case"])}
     issues.sort(key=lambda i: (order.get(i.code, 99), i.column or "", i.message))
     return CompletenessReport(sdrf.path, n, source_kind, entries, results, extra, issues)
