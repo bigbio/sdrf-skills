@@ -446,7 +446,8 @@ Otherwise, before Step 10:
    [../sdrf-adversarial-review/references/review-contract.md](../sdrf-adversarial-review/references/review-contract.md)):
    exact source URLs or local paths, every claim's `location` naming the column header and then
    the rows, unavailable evidence marked as such. Do not invent citations. For acquisition and search settings, include [evidence for individual runs](../sdrf-adversarial-review/references/review-contract.md#evidence-for-individual-runs). Then run two checks:
-   1. `sdrf-tools schema-check <PXD>.evidence.json` must pass. It checks the manifest's shape.
+   1. `sdrf-tools schema-check --schema evidence-manifest <PXD>.evidence.json` must pass. It checks
+      the manifest's shape (name the schema: without it the check picks one from the document).
    2. `sdrf-tools manifest-coverage <file.sdrf.tsv> <PXD>.evidence.json` must exit 0. It lists each
       column that holds a value other than `not available` / `not applicable` and that no claim
       names. `pooled` and `anonymized` assert something about the sample, so they need a claim too.
