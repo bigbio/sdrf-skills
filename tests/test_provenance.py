@@ -1553,6 +1553,7 @@ def test_parse_reason():
     assert parse_reason("finding:2:id:7") == {"finding": {"entry": 2, "finding": "7"}}
     assert parse_reason("finding:2:F1 + rule:fix:organism") == {"finding": {"entry": 2, "finding": "F1"},
                                                               "rule": "fix:organism"}
+    assert parse_reason("rule:fix:pandas_header_suffix") == {"rule": "fix:pandas_header_suffix"}
     assert parse_reason("rule:stamp+note:a + b = c") == {"rule": "stamp", "note": "a + b = c"}
     assert parse_reason_rule("characteristics[age]=note:x=y") == {"column": "characteristics[age]",
                                                                   "reason": {"note": "x=y"}}

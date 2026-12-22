@@ -898,7 +898,7 @@ GROUPS_PER_ENTRY = 100
 RUNS_PER_GROUP = 20
 #: Steps whose entries (with entry_version 2) need a reason for every changed value.
 REASON_STEPS = {"revise", "bulk-update", "manual-edit"}
-_RULE_ID = re.compile(r"^[a-z0-9][a-z0-9._:/-]*$")
+_RULE_ID = re.compile(r"^[a-z0-9][a-z0-9_.:/-]*$")
 _REASON_KINDS = ("finding", "claim", "rule", "note")
 
 _Group = tuple[tuple[str, int], dict[str, Any]]
