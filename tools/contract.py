@@ -161,11 +161,13 @@ def _strictest_requirements(registry, templates: list[str]) -> dict[str, str]:
 
 
 def split_pins(templates: list[str]) -> tuple[list[str], dict[str, str]]:
-    """Split `name@1.1.0` pins into bare names and a {name: version} map.
+    """Split `name@2.0.0` pins into bare names and a {name: version} map.
 
-    The installed sdrf-pipelines can bundle a template version newer than the spec has released
-    (ms-proteomics 1.2.0 shipped in sdrf-pipelines while the spec still listed 1.1.0 as latest),
+    The installed sdrf-pipelines can bundle a template version the spec has not released
+    (it once shipped ms-proteomics 1.2.0, a pre-release of 2.0.0, while the spec listed 1.1.0),
     and the registry otherwise always picks its own latest. A pin keeps the file on the released one.
+    The core templates (base, sample-metadata, ms-proteomics) are 2.0.0 in SDRF 2.0.0; their 1.x
+    versions are pre-releases, not pins to use for new files.
     """
     names, pins = [], {}
     for t in templates:
@@ -188,7 +190,7 @@ def template_contract(templates: list[str], terms_path: str | Path | None = None
     from sdrf_pipelines.sdrf.schemas.registry import SchemaRegistry
 
     class _PinRespectingRegistry(SchemaRegistry):
-        # A child's `extends: ms-proteomics@>=1.1.0` re-resolves the parent to the newest available
+        # A child's `extends: ms-proteomics@>=2.0.0,<3.0.0` re-resolves the parent to the newest available
         # version and overwrites a pinned one; let an explicit pin win.
         def _get_template_version(self, template_name, constraint=None):
             if template_name in self.template_versions:

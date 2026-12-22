@@ -2,9 +2,9 @@
 
 These are the rules a file can be checked against without knowing any biology: one acquisition
 method per file, a template declaration that is constant and agrees with the data, multi-valued
-annotations carried as repeated columns, factor columns last, reserved words only where TERMS.tsv
-permits them, sample properties written bare, and a row coordinate that identifies each
-measurement exactly once. Each is decidable
+annotations carried as repeated columns, factor columns last, reserved words lowercase and only
+where TERMS.tsv permits them, sample properties written bare, a row coordinate that identifies
+each measurement exactly once, and no SDRF 1.x / lesSDRF forms that 2.0.0 replaced. Each is decidable
 from the file alone (reserved words against the bundled spec), so a model can be told to run this
 before it finishes rather than be trusted to remember.
 
@@ -51,6 +51,27 @@ SPIKED_NT_KEY_RE = re.compile(r"(?:^|;)\s*NT\s*=", re.I)
 TECH_REP_SOURCE_RE = re.compile(
     r"^(?P<stem>.+?)[_-](?:tech(?:[_-]?rep)?|inj(?:ection)?|tr)[_-]?(?P<idx>\d+)$",
     re.I,
+)
+#: The core templates went to 2.0.0 with the specification; every other template keeps its own
+#: version (README.adoc, Migrating from 1.x to 2.0.0), so `human v1.1.0` is current.
+CORE_TEMPLATES = {"base", "sample-metadata", "ms-proteomics"}
+#: SDRF 1.x / lesSDRF columns that no 2.0.0 template defines -> where 2.0.0 records the same thing.
+LEGACY_COLUMNS = {
+    "comment[dia method]": "comment[proteomics data acquisition method] "
+                           "(NT=diaPASEF;AC=PRIDE:0000650, NT=SWATH MS;AC=PRIDE:0000447)",
+    "comment[tool metadata]": "comment[sdrf annotation tool] (e.g. lesSDRF v0.1.0)",
+    "characteristics[mhc class]": "characteristics[mhc protein complex]",
+    "characteristics[mhc allele]": "characteristics[mhc typing]",
+    "characteristics[hla typing]": "characteristics[mhc typing]",
+    "characteristics[hla typing method]": "characteristics[mhc typing method]",
+}
+VERSION_MAJOR_RE = re.compile(r"^v?(\d+)\.")
+#: A key whose whole value is a python list (TA=['C'], TA=[]), as lesSDRF wrote it. TS (target
+#: site, README.adoc modification keys) and CS (cleavage site) hold regular expressions, where a
+#: bracket class such as TS=[ST]P or CS=[K](?!P) is ordinary syntax, so they are never read as lists;
+#: and the closing ']' must end the value, so a bracket class followed by more pattern is not one.
+PY_LIST_KEY_RE = re.compile(
+    r"(?:^|;)\s*(?P<key>(?![TtCc][Ss]\s*=)[A-Za-z]{2})\s*=\s*\[(?P<items>[^\]]*)\]\s*(?=;|$)"
 )
 
 
@@ -237,6 +258,26 @@ def check_reserved_words_allowed(sdrf: SDRFFile, spec_path: str | Path | None = 
                     column.raw_name,
                 )
             )
+    return findings
+
+
+def check_reserved_word_case(sdrf: SDRFFile) -> list[Finding]:
+    """Reserved words MUST be lowercase: 'Not available' is wrong in every column.
+
+    check_reserved_words_allowed compares case-insensitively, so it says whether the column takes
+    the word at all; this says how the word is spelled, whatever the column permits.
+    """
+    findings = []
+    for index, column in enumerate(sdrf.columns):
+        for value in sorted({v.strip() for v in sdrf.unique_values(sdrf.key_for_column(index))}):
+            if value.lower() in RESERVED_WORDS and value != value.lower():
+                findings.append(
+                    Finding(
+                        "reserved-word-case",
+                        f"{value!r} is a reserved word and must be lowercase: {value.lower()!r}",
+                        column.raw_name,
+                    )
+                )
     return findings
 
 
@@ -542,6 +583,71 @@ def check_factor_values_informative(sdrf: SDRFFile) -> list[Finding]:
     return findings
 
 
+def _major(version: str) -> int | None:
+    match = VERSION_MAJOR_RE.match(version.strip().lower())
+    return int(match.group(1)) if match else None
+
+
+def check_legacy_format(sdrf: SDRFFile) -> list[Finding]:
+    """SDRF 1.x / lesSDRF forms that 2.0.0 replaced, each reported with its 2.0.0 spelling.
+
+    One finding per column or per distinct value, never per row. Covers a 1.x specification
+    version (v1.1.0 and v1.2.0 were pre-releases of 2.0.0), a core template (base,
+    sample-metadata, ms-proteomics) declared at 1.x, columns no 2.0.0 template defines whose
+    content has a 2.0.0 home, and key=value values written as a python list (TA=['C']).
+    """
+    findings: list[Finding] = []
+    for index, column in enumerate(sdrf.columns):
+        name = column.raw_name.strip().lower()
+        values = {v.strip() for v in sdrf.unique_values(sdrf.key_for_column(index))}
+        if name in LEGACY_COLUMNS:
+            findings.append(Finding(
+                "legacy-format",
+                f"{column.raw_name} is an SDRF 1.x column that no 2.0.0 template defines; "
+                f"record it in {LEGACY_COLUMNS[name]}",
+                column.raw_name,
+            ))
+        if column.col_type == "comment" and column.inner_name.lower() == "sdrf version":
+            for value in sorted(v for v in values if _major(v) is not None and _major(v) < 2):
+                findings.append(Finding(
+                    "legacy-format",
+                    f"declares {value!r}; declare v2.0.0 (v1.1.0 and v1.2.0 were pre-releases "
+                    "of 2.0.0, and 2.0.0 rules apply whatever is declared)",
+                    column.raw_name,
+                ))
+        if column.col_type == "comment" and column.inner_name.lower() == "sdrf template":
+            for value in sorted(values):
+                template = parse_template_value(value)
+                major = _major(template.vv)
+                if template.nt.strip().lower() in CORE_TEMPLATES and major is not None and major < 2:
+                    findings.append(Finding(
+                        "legacy-format",
+                        f"declares the core template {value!r}; the core templates are 2.0.0, "
+                        f"declare {template.nt.strip().lower()} v2.0.0 (other templates keep their "
+                        "own version, e.g. human v1.1.0)",
+                        column.raw_name,
+                    ))
+        for value in sorted(values):
+            lists = list(PY_LIST_KEY_RE.finditer(value))
+            if not lists:
+                continue
+            fixed = value
+            for match in reversed(lists):
+                items = [i.strip().strip("'\"").strip() for i in match.group("items").split(",")]
+                items = [i for i in items if i]
+                start = match.start("key")
+                replacement = f"{match.group('key')}={','.join(items)}" if items else ""
+                fixed = fixed[:start] + replacement + fixed[match.end():]
+            fixed = ";".join(p for p in (p.strip() for p in fixed.split(";")) if p)
+            findings.append(Finding(
+                "legacy-format",
+                f"{value!r} writes a key as a python list; 2.0.0 writes the values bare and "
+                f"comma-separated: {fixed!r}",
+                column.raw_name,
+            ))
+    return findings
+
+
 CHECKS = (
     check_single_acquisition_method,
     check_template_declaration_constant,
@@ -549,6 +655,7 @@ CHECKS = (
     check_template_matches_acquisition,
     check_factor_values_last,
     check_reserved_words_allowed,
+    check_reserved_word_case,
     check_one_biological_replicate_per_source,
     check_technical_replicates_share_source,
     check_technical_replicate_indices,
@@ -557,6 +664,7 @@ CHECKS = (
     check_row_coordinate_unique,
     check_characteristics_are_bare,
     check_factor_values_informative,
+    check_legacy_format,
 )
 
 

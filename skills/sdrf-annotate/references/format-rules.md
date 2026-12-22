@@ -172,7 +172,7 @@ Rows = samples × fractions × label_channels × technical_replicates
 5. **DIA mislabeling** — Use `NT=Data-independent acquisition;AC=PRIDE:0000450` (OLS label as written + accession under PRIDE:0000659)
 6. **Wrong reserved word** — "N/A", "NA", "unknown" instead of "not available"
 7. **Age format** — "58 years" instead of "58Y"
-8. **Missing AC= in instruments** — Just "Q Exactive" without `AC=MS:1001911;NT=Q Exactive`
+8. **Missing AC= in instruments** — Just "Q Exactive" without `NT=Q Exactive;AC=MS:1001911`
 9. **Trailing whitespace** — Invisible spaces at end of values or column names
 10. **Wrong column name format** — "Organism" instead of "characteristics[organism]"
 11. **UNIMOD:34 vs UNIMOD:35 swap** — Methyl is 34, Oxidation is 35

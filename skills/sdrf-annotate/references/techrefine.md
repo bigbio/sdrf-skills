@@ -205,7 +205,7 @@ List MISMATCH and MISSING_SDRF items with the evidence for accepting or rejectin
 ### 6.1 If techsdrf produced a refined SDRF file
 Present the differences between original and refined SDRF:
 ```text
-CHANGED: comment[instrument] — "Q Exactive" → "Q Exactive HF-X" (AC=MS:1002877;NT=Q Exactive HF-X)
+CHANGED: comment[instrument] — "Q Exactive" → "Q Exactive HF-X" (NT=Q Exactive HF-X;AC=MS:1002877)
 KEEP: comment[precursor mass tolerance] — configured 20 ppm, estimated 10 ppm
 ADDED:   comment[dissociation method] — "HCD" (was empty)
 KEEP: comment[modification parameters] col 3 — Phospho configured as variable, no hits observed
@@ -225,7 +225,7 @@ Write accepted file-specific values into `runs.tsv`. Use `technical.tsv` only fo
 Show the proposed corrections with the files they cover:
 ```text
 For S1_IP_1.raw:
-  comment[instrument]: AC=MS:1002877;NT=Q Exactive HF-X
+  comment[instrument]: NT=Q Exactive HF-X;AC=MS:1002877
   comment[dissociation method]: NT=HCD;AC=MS:1000422
 ```
 

@@ -374,7 +374,7 @@ Two rows in `technical.tsv`; the third column is `build`'s:
   (the `:spec-version:` line of `spec/sdrf-proteomics/README.adoc`). It is not a template version: those are a
   separate track (`spec/sdrf-proteomics/VERSIONING.adoc`) and go only into `comment[sdrf template]`.
   A file that declares `v1.1.0` or `v1.2.0` was written against a pre-release of 2.0.0 (the draft numbers were never
-  released); when you revise such a file, declare `v2.0.0` and check it against the 2.0.0 templates
+  released). When you revise such a file, declare `v2.0.0` and make it pass the 2.0.0 templates.
 - `comment[sdrf annotation tool]` → the actual annotation tool and version in the contract's format, or `manual curation` for manual work. Preserve the provenance of unchanged annotations.
 - `comment[sdrf template]` → filled by `build`, one column per template you passed with `-t`
 
@@ -547,7 +547,11 @@ open the cards that fit the dataset. On top of them:
 You were given a `.sdrf.tsv`, not an accession. Review it; do not rebuild it.
 
 1. **Load the record.** Read the file; read its declared templates from `comment[sdrf template]`
-   (do not upgrade versions — report a newer one as an optional migration). If a PXD is known, gather
+   and `comment[sdrf version]`. A file declaring `comment[sdrf version]` 1.x, or a core template
+   (`ms-proteomics`, `base`, `sample-metadata`) at 1.x, was written for 1.x (`v1.1.0` and `v1.2.0`
+   were pre-releases of 2.0.0): report the upgrade to `v2.0.0` (version and core templates) as a
+   required finding, after which the file must pass the 2.0.0 templates. Other templates keep their declared version (`human v1.1.0` is
+   current); a newer release of one of those is an optional migration. If a PXD is known, gather
    the record as in Step 1 (offline: whatever is in `evidence/`). If this is a pull request, read the
    diff to see what changed.
 2. **Validate.** `parse_sdrf validate-sdrf -s <file> -t <t1> [-t ...] --use_ols_cache_only`, then
