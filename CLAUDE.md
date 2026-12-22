@@ -82,9 +82,10 @@ opts out; never on stamp); a person's `manual-edit` needs `--note`, and their fi
 record from `--diff-from` and writes a minimal evidence manifest whose claims quote `--note`. Records
 are schema_version 2 (1 stays valid; `append` raises it without touching entries): with `--diff-from`
 an entry records `changes.values` (old -> new per column, capped at 20 groups per column and 100 per
-entry, the rest counted in `changes.omitted`), and a revise / bulk-update / manual-edit needs a reason
+entry, the rest counted in `changes.omitted`), and a revise / bulk-update / manual-edit gives a reason
 per value (`--reason COLUMN=finding:E:F+claim:ID`, `--reasons FILE`, `--reason-default`;
-`--reasons-template` prints the skeleton). `check --diff-from` / `--base-sdrf` re-derive the values
+`--reasons-template` prints the skeleton): some but not all is refused, none at all only warns (older
+callers such as the annotator pipeline pass none; `summary` counts those cells as unrecorded). `check --diff-from` / `--base-sdrf` re-derive the values
 from the real diff; `summary --trail` is the decision trail. `tools/provenance.py` is stdlib-only, like the review gate, so a `--no-deps` install can run the
 check in the datasets repository's CI.
 

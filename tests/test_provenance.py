@@ -1399,14 +1399,20 @@ V2_RULE_CASES = {
                             {"finding": {"entry": 1, "finding": "F9"}}), "does not have"),
     "rejected finding as reason": (_v2(("entries", 2, "addresses", 0, "resolution"), "rejected"),
                                    "a rejected finding changes no cell"),
-    "revise without reason": (_v2(("entries", 2, "changes", "reason"), _DELETE), "have no reason"),
-    "manual counts without reason": (
-        _v2(("entries", 2, "changes"), {"columns": ["source name"], "cells_changed": 1}), "needs changes.reason"),
+    "revise with some reasons": (lambda: _partly_reasoned(), "give every group a reason, or none"),
     "omitted without values": (
         _v2(("entries", 2, "changes"), {"columns": ["source name"], "cells_changed": 1, "reason": {"note": "n"},
                                         "omitted": [{"column": "source name", "groups": 1, "cells": 1}]}),
         "needs changes.values"),
 }
+
+
+def _partly_reasoned():
+    doc = full_record_v2()
+    changes = doc["entries"][2]["changes"]
+    del changes["reason"]
+    changes["values"][0]["reason"] = {"note": "only this one"}
+    return doc
 
 
 def _dup():
@@ -1648,8 +1654,6 @@ def test_missing_and_stale_reasons_are_refused(tmp_path, monkeypatch):
     sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
     record_file = sdrf.with_name("PXD000001.provenance.json")
     stored = record_file.read_bytes()
-    with pytest.raises(ProvenanceInputError, match="3 changed value.*have no reason.*--reasons-template"):
-        append(sdrf, step="revise", actor=AGENT, diff_from=before)
     with pytest.raises(ProvenanceInputError, match="1 changed value"):
         append(sdrf, step="revise", actor=AGENT, diff_from=before, addresses=[parse_address("1:0")],
                reasons=[parse_reason_rule("characteristics[age]=finding:1:0")])
@@ -1667,8 +1671,6 @@ def test_missing_and_stale_reasons_are_refused(tmp_path, monkeypatch):
     with pytest.raises(ProvenanceInputError, match="otherwise give --reason-default"):
         append(sdrf, step="revise", actor=AGENT, changes={"columns": ["characteristics[age]"], "cells_changed": 4},
                reasons=[parse_reason_rule("characteristics[age]=note:x")])
-    with pytest.raises(ProvenanceInputError, match="pass --reason-default"):
-        append(sdrf, step="revise", actor=AGENT, changes={"columns": ["characteristics[age]"], "cells_changed": 4})
     assert record_file.read_bytes() == stored
     # The default alone is enough.
     _, revise = append(sdrf, step="revise", actor=AGENT, diff_from=before, reason_default={"rule": "spec:age"})
@@ -1763,12 +1765,50 @@ def test_stamp_and_bulk_update_defaults(tmp_path, monkeypatch):
     assert stamp["changes"]["reason"] == {"rule": "stamp"} and len(stamp["changes"]["values"]) == 4
     before.write_bytes(sdrf.read_bytes())
     write_sdrf(sdrf, [["PXD000001-" + r[0], *r[1:]] for r in v_rows(age="45Y")], V_HEADER)
-    with pytest.raises(ProvenanceInputError, match="have no reason"):
-        append(sdrf, step="bulk-update", actor=STAMPER, diff_from=before)
     _, bulk = append(sdrf, step="bulk-update", actor=STAMPER, diff_from=before, reason_default={"rule": "fix:age"})
     assert bulk["changes"]["values"] == [{"column": "characteristics[age]", "from": "not available", "to": "45Y",
                                           "cells": 4}]
 
+
+
+def test_a_caller_that_passes_no_reasons_still_gets_an_entry(tmp_path, monkeypatch):
+    """The annotator pipeline calls revise with --diff-from and --addresses only, and bulk-update
+    callers may give counts by hand: append writes the entry with a warning, the record stays
+    valid, check remarks on it and summary counts the cells as unrecorded."""
+    sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
+    messages: list[str] = []
+    _, revise = append(sdrf, step="revise", actor=AGENT, diff_from=before,
+                       addresses=[parse_address("1:0=fixed"), parse_address("1:F2=fixed")], messages=messages)
+    assert "reason" not in revise["changes"] and len(revise["changes"]["values"]) == 3
+    assert not any("reason" in group for group in revise["changes"]["values"])
+    assert any(m.startswith("warning: this revise records no reason for its 3 changed value(s)") for m in messages)
+    append(sdrf, step="review", actor=REVIEWER, verdict="PASS", independent=True)
+    rows = [list(r) for r in csv_rows(sdrf)]
+    rows[0][2] = "male"
+    write_sdrf(sdrf, rows, V_HEADER)
+    messages.clear()
+    _, bulk = append(sdrf, step="bulk-update", actor=STAMPER,
+                     changes={"columns": ["characteristics[sex]"], "cells_changed": 1}, messages=messages)
+    assert bulk["changes"] == {"columns": ["characteristics[sex]"], "cells_changed": 1}
+    assert any("warning: this bulk-update records no reason" in m for m in messages)
+    record_file = sdrf.with_name("PXD000001.provenance.json")
+    doc = json.loads(record_file.read_text(encoding="utf-8"))
+    assert record_errors(doc) == []
+    report = check(sdrf)
+    assert report.problems == []
+    assert any("2 entries record no reason for their changes (entries 2, 4)" in r for r in report.remarks)
+    summary = summarise([record_file]).records[0]
+    assert summary.cells_by_reason_kind["unrecorded"] == 5
+    # Some reasons but not all is still refused, and so is a partly reasoned record.
+    before.write_bytes(sdrf.read_bytes())
+    rows[0][1] = rows[1][1] = "60Y"
+    rows[1][2] = "male"
+    write_sdrf(sdrf, rows, V_HEADER)
+    stored = record_file.read_bytes()
+    with pytest.raises(ProvenanceInputError, match="1 changed value.*have no reason"):
+        append(sdrf, step="bulk-update", actor=STAMPER, diff_from=before,
+               reasons=[parse_reason_rule("characteristics[age]=note:per Table 1")])
+    assert record_file.read_bytes() == stored
 
 # summary
 
@@ -1828,7 +1868,7 @@ def test_cli_reason_flags_and_check_diff_from(tmp_path, monkeypatch, capsys):
     sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
     agent = ["--actor-kind", "agent", "--actor-name", "sdrf-annotate", "--role", "producer", "--model", "m"]
     assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "revise", *agent,
-                "--diff-from", str(before)) == 2
+                "--diff-from", str(before), "--reason", "characteristics[age]=note:per Table 1") == 2
     assert "--reasons-template" in capsys.readouterr().err
     assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "revise", *agent, "--diff-from", str(before),
                 "--addresses", "1:0=fixed", "--reason", "characteristics[age]=finding:1:0+claim:age-1",

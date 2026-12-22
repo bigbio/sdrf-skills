@@ -585,6 +585,12 @@ def _check_values(report: CheckReport, entries: list[dict[str, Any]], sdrf: Path
         report.remarks.append(f"values of {len(unverified)} entr{'y' if len(unverified) == 1 else 'ies'} not verified "
                               f"(entries {', '.join(map(str, unverified))}): no intermediate version (check "
                               "--diff-from <the SDRF before the entry> verifies the last one)")
+    unreasoned = [i for i in scope if "entry_version" in entries[i] and entries[i]["step"] in REASON_STEPS
+                  and "changes" in entries[i] and not any(True for _ in _cited(entries[i]["changes"]))]
+    if unreasoned:
+        report.remarks.append(f"{len(unreasoned)} entr{'y' if len(unreasoned) == 1 else 'ies'} record no reason for "
+                              f"their changes (entries {', '.join(map(str, unreasoned))}): `provenance summary` "
+                              "counts those cells as unrecorded")
 
 
 def _claim_problems(report: CheckReport, entries: list[dict[str, Any]], evidence: Path) -> None:
@@ -1210,13 +1216,13 @@ def _value_errors(record: dict[str, Any], i: int) -> list[str]:
             errors.append(f"{where}.{label} cites finding {json.dumps(ref)} of entries[{target}], which this entry "
                           "rejected: a rejected finding changes no cell, so it is not a reason for one")
     if entry["step"] in REASON_STEPS:
-        if values is None and "reason" not in changes:
-            errors.append(f"{where} is a {entry['step']} without values: it needs changes.reason "
-                          "(append --reason-default SPEC)")
-        missing = [item for item in (values or []) + changes.get("omitted", []) if not effective_reason(item, changes)]
-        if missing:
+        # Reasons are all or nothing: an entry without any (a caller that passes none, such as an
+        # older pipeline) stays valid and counts as unrecorded; one with some must give them all.
+        groups = (values or []) + changes.get("omitted", [])
+        missing = [item for item in groups if not effective_reason(item, changes)]
+        if missing and len(missing) < len(groups):
             errors.append(f"{where} is a {entry['step']} and {len(missing)} of its groups have no reason "
-                          "(neither their own nor changes.reason)")
+                          "(neither their own nor changes.reason): give every group a reason, or none")
     return errors
 
 
@@ -1390,8 +1396,9 @@ def append(
     (`value_groups`). `reasons` are rules {column, occurrence?, from?, to?, reason} (`load_reasons`,
     `parse_reason_rule`): the most specific rule that matches a group gives its reason, and a rule
     that matches no group is refused. `reason_default` becomes `changes.reason`, the reason of every
-    group without its own. A revise, bulk-update or manual-edit is refused unless every group has a
-    reason (with changes given by hand: unless there is a `reason_default`). Defaults: a person's
+    group without its own. A revise, bulk-update or manual-edit given some reasons is refused unless
+    every group has one; given none at all (an older caller), it is written without reasons and a
+    warning goes to `messages` (`provenance summary` counts its cells as unrecorded). Defaults: a person's
     manual-edit gets its note, a stamp ``{"rule": "stamp"}``, and the groups of a person's first
     correction cite the claims of the minimal manifest (``correction-1`` ...). A finding reason must
     also be in `addresses`, and a claim reason must name a claim id of the evidence manifest."""
@@ -1505,18 +1512,24 @@ def append(
         default = {"note": note}
     elif default is None and step == "stamp":
         default = {"rule": "stamp"}
+    unreasoned: str | None = None
     if step in REASON_STEPS and reason_default is None:
         missing = [group for _, group in kept + dropped if "reason" not in group]
+        how = ("Pass --reason 'COLUMN=finding:ENTRY:FINDING[+claim:ID]', --reasons FILE (the same command with "
+               "--reasons-template prints one to fill in) or --reason-default SPEC")
         if with_values and missing and default is None:
             shown = "; ".join(_describe(group) for group in missing[:10])
             more = f" and {len(missing) - 10} more" if len(missing) > 10 else ""
-            raise ProvenanceInputError(
-                f"--step {step} records why each value changed, and {len(missing)} changed value(s) have no reason: "
-                f"{shown}{more}. Pass --reason 'COLUMN=finding:ENTRY:FINDING[+claim:ID]', --reasons FILE (the same "
-                "command with --reasons-template prints one to fill in) or --reason-default SPEC")
+            if rules:
+                # Some reasons were given: the rest is an oversight, not a caller that records none.
+                raise ProvenanceInputError(
+                    f"--step {step} records why each value changed, and {len(missing)} changed value(s) have no "
+                    f"reason: {shown}{more}. {how}")
+            unreasoned = (f"warning: this {step} records no reason for its {len(missing)} changed value(s) "
+                          f"({shown}{more}); `provenance summary` counts them as unrecorded. {how}")
         if not with_values and default is None:
-            raise ProvenanceInputError(f"--step {step} records why it changed the SDRF: pass --reason-default SPEC "
-                                       "(e.g. 'rule:fix:<pattern>' or 'note:<why>')")
+            unreasoned = (f"warning: this {step} records no reason for its changes; `provenance summary` counts "
+                          "them as unrecorded. Pass --reason-default SPEC (e.g. 'rule:fix:<pattern>' or 'note:<why>')")
 
     entry: dict[str, Any] = {
         "index": len(record["entries"]),
@@ -1591,6 +1604,8 @@ def append(
         if unknown:
             raise ProvenanceInputError(f"the reasons cite claim(s) {', '.join(unknown)}, which {evidence_file.name} does "
                                        "not have (a claim needs an id to be cited)")
+    if unreasoned and "changes" in entry:
+        notes.append(unreasoned)
     if raised:
         notes.append(f"{record_file}: schema_version raised to {SCHEMA_VERSION}; its entries are unchanged")
     addresses = list(addresses)

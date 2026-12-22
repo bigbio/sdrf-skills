@@ -40,8 +40,10 @@ The moments follow SKILL.md Step 9.5:
   `--diff-from` then fills in the changed columns, the number of changed cells, the changed runs and
   `changes.values`: each changed value as column, `from`, `to` and cell count (at most 20 per
   column and 100 per entry; the rest are counted in `changes.omitted`).
-- **Give a reason for every changed value** (`revise`, `bulk-update` and `manual-edit`; `append`
-  exits 2 and lists the values without one). A reason is `finding:ENTRY:FINDING`, `claim:ID`,
+- **Give a reason for every changed value** (`revise`, `bulk-update` and `manual-edit`). With some
+  reasons but not all, `append` exits 2 and lists the values without one; with none at all it
+  still writes the entry (so older callers keep working) but warns, and `summary` counts those
+  cells as unrecorded. A reason is `finding:ENTRY:FINDING`, `claim:ID`,
   `rule:ID` or `note:TEXT`, joined with `+` (`note:` takes the rest). Rule of thumb: the finding
   that triggered the change plus the claim that justified the new value, for example
   `--reason 'characteristics[age]=finding:1:0+claim:age-1'`. A finding must also be in
