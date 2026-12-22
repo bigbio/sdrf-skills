@@ -9,7 +9,7 @@ Instrument, modifications, cleavage agent, labels, acquisition method, and raw-f
 ### 5.1 Instrument
 ```text
 searchClasses(query="Q Exactive", ontologyId="ms")
-Format in SDRF: AC=MS:1001911;NT=Q Exactive
+Format in SDRF: NT=Q Exactive;AC=MS:1001911
 ```
 
 The label must be the OLS label of the accession: `Q Exactive` is MS:1001911,

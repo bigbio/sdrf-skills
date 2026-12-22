@@ -22,7 +22,7 @@ from tools.sdrf_parser import parse_sdrf
 
 DIA = "NT=Data-independent acquisition;AC=PRIDE:0000450"
 DDA = "NT=Data-dependent acquisition;AC=PRIDE:0000627"
-MS_TEMPLATE = "NT=ms-proteomics;VV=v1.1.0"
+MS_TEMPLATE = "NT=ms-proteomics;VV=v2.0.0"
 DIA_TEMPLATE = "NT=dia-acquisition;VV=v1.1.0"
 
 

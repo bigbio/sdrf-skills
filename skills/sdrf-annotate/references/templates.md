@@ -118,12 +118,35 @@ New SDRF files declare `comment[sdrf version]` = `v2.0.0`. What changed against 
 - **Replicate columns are recommended, not required**: `characteristics[biological replicate]` and
   `comment[technical replicate]` may be left out (validators warn); when present, every row needs a value.
 - **No fixed minimum column count**; the named required columns are checked.
-- **Immunopeptidomics columns renamed** to `characteristics[MHC protein complex]`, `characteristics[MHC typing]` and
-  `characteristics[MHC typing method]`.
+- **Immunopeptidomics columns renamed** to `characteristics[mhc protein complex]`, `characteristics[mhc typing]` and
+  `characteristics[mhc typing method]`.
 - **New**: `comment[associated data file]` / `comment[associated file uri]` for vendor formats that ship several files
   (for example a `.wiff` with its `.wiff.scan`); templates for single-cell, top-down, targeted proteomics, metaproteomics,
   affinity proteomics and metabolomics.
 - Validate with `sdrf-pipelines` 2.0.0 or later; older validators read the 1.1.0 draft.
+
+### Legacy forms (SDRF 1.x, lesSDRF)
+
+`sdrf-tools structure` reports the first seven as `legacy-format`; `parse_sdrf` reports the next
+two (`structure` also reports the reserved-word case). No checker reports the last two directly: an
+uppercase column name shows up only when the column is required, as that required column missing,
+and the accession prefix SHOULD be in capitals but is compared case-insensitively (README.adoc
+§Format rules, §Table Cell values). `sdrf-tools fix` rewrites both. Fix each when you revise the
+file (README.adoc §Migrating from 1.x to 2.0.0, §Format rules, §Table Cell values):
+
+| Legacy form | 2.0.0 form |
+|---|---|
+| `comment[sdrf version]` `v1.1.0` / `v1.2.0` / `v1.0.x` | `v2.0.0` |
+| `ms-proteomics v1.1.0`, `base v1.1.0`, `sample-metadata v1.0.0` in `comment[sdrf template]` | the core at `v2.0.0` (other templates keep their version: `human v1.1.0` is current) |
+| `comment[dia method]` | no such column; the DIA variant goes into `comment[proteomics data acquisition method]` (`NT=diaPASEF;AC=PRIDE:0000650`, `NT=SWATH MS;AC=PRIDE:0000447`) |
+| `comment[tool metadata]` | no such column; the tool goes into `comment[sdrf annotation tool]` |
+| `characteristics[MHC class]`, `[MHC allele]`, `[HLA typing]`, `[HLA typing method]` | `characteristics[mhc protein complex]`, `[mhc typing]`, `[mhc typing method]` |
+| `TA=['C']` | `TA=C` (several residues: `TA=S,T,Y`) |
+| `comment[MS2 analyzer type]`, `comment[depletion]`, `characteristics[strain/breed]`, `characteristics[ecotype/cultivar]`, `characteristics[cultured cell]` (renamed, not only recased) | `comment[ms2 mass analyzer]`, `characteristics[depletion]`, `characteristics[strain or breed]`, the `cell-lines` template's `characteristics[cell line]` |
+| `Not available`, `Not Applicable` | `not available`, `not applicable` |
+| `AC=MS:1001911;NT=Q Exactive` | `NT=Q Exactive;AC=MS:1001911` (`NT` first, then `AC`) |
+| uppercase column names (`Characteristics[Organism]`, `Comment[Instrument]`) | lowercase (`characteristics[organism]`, `comment[instrument]`) |
+| `AC=Unimod:4` | `AC=UNIMOD:4` |
 
 ## How to Detect Templates from Existing SDRF
 

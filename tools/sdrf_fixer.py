@@ -22,7 +22,8 @@ from tools.column_ontology_map import (
 )
 
 RESERVED_SENTINELS = {"not available", "not applicable"}
-from tools.sdrf_parser import SDRFFile, parse_sdrf, parse_modification
+from tools.sdrf_parser import SDRFFile, parse_sdrf, parse_modification, parse_template_value
+from tools.structure import is_literal_column
 
 
 # ---------------------------------------------------------------------------
@@ -110,7 +111,9 @@ _DDA_DIA_FIXES = {
 }
 
 
-_KV_LIST_RE = re.compile(r"(\b[A-Za-z]{2,3})=\[([^\]]*)\]")
+# TS (target site) and CS (cleavage site) values are regular expressions, so TS=[ST]P and
+# CS=[K](?!P) are bracket classes, not lists; the list must also be the key's whole value.
+_KV_LIST_RE = re.compile(r"(\b(?![TtCc][Ss]=)[A-Za-z]{2,3})=\[([^\]]*)\](?=\s*(?:;|$))")
 _ACC_UNDERSCORE_RE = re.compile(r"(AC=)([A-Za-z]+)_([0-9]+)")
 _BARE_ACC_RE = re.compile(r"(AC=)(\d+)(?=;|$)")
 
@@ -179,6 +182,55 @@ def _fix_bare_accession(value: str, inner_name: str) -> tuple[str | None, str]:
     return None, ""
 
 
+# The spec writes these accession prefixes in capitals (README.adoc, "Table Cell values":
+# UNIMOD:27, MS:1001251, PRIDE:0000627). Other prefixes keep their OLS spelling
+# (NCBITaxon, ...), so only these are recased.
+_ACC_PREFIX_CANON = {"unimod": "UNIMOD", "ms": "MS", "pride": "PRIDE"}
+_ACC_PREFIX_RE = re.compile(r"(\bAC=)([A-Za-z]+)(?=:)")
+
+
+def _fix_accession_prefix_case(value: str) -> tuple[str | None, str]:
+    """The accession prefix is written in capitals: AC=Unimod:4 -> AC=UNIMOD:4."""
+    def repl(m: re.Match) -> str:
+        return m.group(1) + _ACC_PREFIX_CANON.get(m.group(2).lower(), m.group(2))
+
+    fixed = _ACC_PREFIX_RE.sub(repl, value)
+    if fixed != value:
+        return fixed, "Accession prefix is written in capitals (e.g. UNIMOD:, MS:, PRIDE:)"
+    return None, ""
+
+
+_KV_PART_RE = re.compile(r"^\s*([A-Za-z]{2,3})\s*=")
+
+
+def _fix_kv_key_order(value: str) -> tuple[str | None, str]:
+    """Key=value cells put NT first, AC second, then the other keys in their original order:
+    AC=UNIMOD:4;NT=Carbamidomethyl;TA=C -> NT=Carbamidomethyl;AC=UNIMOD:4;TA=C.
+
+    Only a cell whose every part is KEY=value with exactly one NT (and at most one AC) is
+    reordered; anything else is left alone.
+    """
+    if "=" not in value:
+        return None, ""
+    parts = value.split(";")
+    keys = []
+    for part in parts:
+        m = _KV_PART_RE.match(part)
+        if not m:
+            return None, ""
+        keys.append(m.group(1).upper())
+    if keys.count("NT") != 1 or keys.count("AC") > 1:
+        return None, ""
+    lead = [parts[keys.index("NT")]]
+    if "AC" in keys:
+        lead.append(parts[keys.index("AC")])
+    rest = [p for p, k in zip(parts, keys) if k not in ("NT", "AC")]
+    fixed = ";".join(lead + rest)
+    if fixed != value:
+        return fixed, "Key=value order is NT first, then AC, then the other keys"
+    return None, ""
+
+
 def _fix_unimod_swap(mod_str: str) -> tuple[str | None, str]:
     """Fix UNIMOD accession swaps. Returns (fixed_str, reason) or (None, "")."""
     mod = parse_modification(mod_str)
@@ -226,10 +278,16 @@ def _fix_unimod_swap(mod_str: str) -> tuple[str | None, str]:
 def _fix_case(value: str, inner_name: str) -> tuple[str | None, str]:
     """Fix case issues."""
     if inner_name == "sex":
-        if value != value.lower() and value.lower() in ("male", "female", "not available", "not applicable"):
-            return value.lower(), "Sex values must be lowercase"
+        # Compared stripped: whitespace is trimmed only later, and a padded ' Male ' or 'f '
+        # must come out of one pass corrected, or a second pass would change it again
+        stripped = value.strip()
+        if stripped != stripped.lower() and stripped.lower() in ("male", "female", "not available", "not applicable"):
+            return stripped.lower(), "Sex values must be lowercase"
+        abbrev = {"f": "female", "m": "male"}.get(stripped.lower())
+        if abbrev:
+            return abbrev, f"Sex is written out ('{abbrev}'), not abbreviated as '{stripped}'"
 
-    if inner_name == "organism":
+    if inner_name == "organism" and value.strip().lower() not in RESERVED_SENTINELS:
         parts = value.split()
         if len(parts) >= 2:
             corrected = parts[0].capitalize() + " " + " ".join(p.lower() for p in parts[1:])
@@ -244,6 +302,9 @@ def _fix_reserved_words(value: str) -> tuple[str | None, str]:
     if value in WRONG_RESERVED:
         correct = WRONG_RESERVED[value]
         return correct, f"'{value}' is not a valid SDRF reserved word; use '{correct}'"
+    stripped = value.strip()
+    if stripped != stripped.lower() and stripped.lower() in RESERVED_SENTINELS:
+        return stripped.lower(), "Reserved words must be lowercase"
     return None, ""
 
 
@@ -323,6 +384,41 @@ def _fix_whitespace(value: str) -> tuple[str | None, str]:
     return None, ""
 
 
+_CORE_TEMPLATES = ("base", "sample-metadata", "ms-proteomics")
+
+
+def _legacy_declarations(sdrf: SDRFFile, rows: list[dict[str, str]]) -> list[str]:
+    """Report 1.x version declarations without rewriting them.
+
+    The spec asks for v2.0.0 in comment[sdrf version] and the core templates at 2.0.0
+    (README.adoc, "Migrating from 1.x to 2.0.0"), but the declaration states which rules the
+    file claims to follow, and validators warn on a 1.x one so that the rest of the migration
+    gets done. Rewriting it would silence that warning without doing the migration, so it is
+    left for review. Non-core templates (human v1.1.0, ...) are at 1.x legitimately.
+    """
+    notes: list[str] = []
+    for i, col in enumerate(sdrf.columns):
+        # Read the header as fix_sdrf writes it (lowercase, no pandas `.1` suffix), so a
+        # repeated or capitalised declaration column is reported in the same run
+        m = re.fullmatch(r"comment\[(sdrf version|sdrf template)\](?:\.\d+)?", col.raw_name.strip().lower())
+        if not m:
+            continue
+        inner = m.group(1)
+        key = sdrf.key_for_column(i)
+        for value in dict.fromkeys(r.get(key, "").strip() for r in rows):
+            if inner == "sdrf version":
+                if re.match(r"^v?1\.", value, re.I):
+                    notes.append(f"comment[sdrf version] declares {value}; SDRF 2.0.0 files declare "
+                                 "v2.0.0 (update it once the file follows the 2.0.0 migration)")
+                continue
+            t = parse_template_value(value)
+            if t.nt.lower() in _CORE_TEMPLATES and re.match(r"^v?1\.", t.vv.strip(), re.I):
+                notes.append(f"comment[sdrf template] declares {value}; the core template "
+                             f"{t.nt} is 2.0.0 in SDRF 2.0.0 (declare {t.nt} v2.0.0 once the "
+                             "file follows the 2.0.0 migration)")
+    return notes
+
+
 # ---------------------------------------------------------------------------
 # Main fixer
 # ---------------------------------------------------------------------------
@@ -369,21 +465,27 @@ def fix_sdrf(source: str | Path) -> tuple[str, FixReport]:
             if inner == "modification parameters":
                 fixers.append(("unimod_swap", _fix_unimod_swap))
 
-            # Pattern 3: Case normalization
-            if inner in ("sex", "organism"):
-                fixers.append(("case", lambda v, i=inner: _fix_case(v, i)))
-
             # Pattern 4: Python artifacts (all columns)
             fixers.append(("python_artifact", _fix_python_artifacts))
+
+            # Pattern 3: Case normalization, after the artifact removal so that ['F'] becomes
+            # female in one pass
+            if inner in ("sex", "organism"):
+                fixers.append(("case", lambda v, i=inner: _fix_case(v, i)))
 
             # Writer artifacts seen across the public corpus: a CSV writer's quotes, a
             # Python list left inside a key=value field, an accession joined with '_',
             # a reserved word wrapped in NT=/AC=, and a bare numeric accession.
             fixers.append(("quoted_cell", _fix_quoted_cell))
-            fixers.append(("kv_python_artifact", _fix_kv_python_artifact))
-            fixers.append(("accession_separator", _fix_accession_separator))
-            fixers.append(("sentinel_kv", _fix_sentinel_kv))
-            fixers.append(("bare_accession", lambda v, i=inner: _fix_bare_accession(v, i)))
+            # Literal columns (file names, source names, ...) never hold key=value data, so the
+            # key=value rules leave them as written
+            if not is_literal_column(col.raw_name):
+                fixers.append(("kv_python_artifact", _fix_kv_python_artifact))
+                fixers.append(("accession_separator", _fix_accession_separator))
+                fixers.append(("sentinel_kv", _fix_sentinel_kv))
+                fixers.append(("bare_accession", lambda v, i=inner: _fix_bare_accession(v, i)))
+                fixers.append(("accession_prefix_case", _fix_accession_prefix_case))
+                fixers.append(("kv_key_order", _fix_kv_key_order))
 
             # Pattern 5: Reserved words (all columns)
             fixers.append(("reserved_word", _fix_reserved_words))
@@ -431,6 +533,17 @@ def fix_sdrf(source: str | Path) -> tuple[str, FixReport]:
                 pattern="pandas_header_suffix",
             ))
             stripped = de_suffixed
+        if stripped != stripped.lower():
+            # Column names are case-sensitive and MUST be lowercase (README.adoc, Format rules)
+            report.fixes.append(FixRecord(
+                row="header",
+                column=col.raw_name,
+                old_value=stripped,
+                new_value=stripped.lower(),
+                reason="Column names must be lowercase",
+                pattern="header_case",
+            ))
+            stripped = stripped.lower()
         if col.raw_name.strip() != col.raw_name:
             report.fixes.append(FixRecord(
                 row="header",
@@ -441,6 +554,8 @@ def fix_sdrf(source: str | Path) -> tuple[str, FixReport]:
                 pattern="whitespace",
             ))
         fixed_headers.append(stripped)
+
+    report.skipped.extend(_legacy_declarations(sdrf, fixed_rows))
 
     # Reconstruct TSV
     output = io.StringIO()

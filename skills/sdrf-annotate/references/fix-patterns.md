@@ -97,8 +97,8 @@ from `build`; edit the SDRF only when it did not.
 ### 10. Instrument Format
 | Wrong | Correct |
 |-------|---------|
-| `Q Exactive` | `AC=MS:1001911;NT=Q Exactive` |
-| `Orbitrap Fusion Lumos` | `AC=MS:1002732;NT=Orbitrap Fusion Lumos` |
+| `Q Exactive` | `NT=Q Exactive;AC=MS:1001911` |
+| `Orbitrap Fusion Lumos` | `NT=Orbitrap Fusion Lumos;AC=MS:1002732` |
 
 **Fix**: If missing AC= format, search OLS MS ontology and construct proper format.
 ```text
