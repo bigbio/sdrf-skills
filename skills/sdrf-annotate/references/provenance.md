@@ -14,10 +14,17 @@ Pass the actor on every call:
 
 - `--actor-kind agent --actor-name sdrf-annotate --role producer` for your own steps.
 - `--model` is the model ID **as your runtime reports it** (for example in its system prompt or
-  environment). If the runtime does not tell you, pass `--model unknown`. Never guess or infer a
-  model from your own behaviour. Add `--effort` only when the runtime states a reasoning-effort setting.
+  environment). Recording it is intended: the record is the dataset's audit trail, and a curator
+  needs to know which model produced or reviewed each version. Never guess or infer a model from
+  your own behaviour. Add `--effort` only when the runtime states a reasoning-effort setting.
+- Pass `--model unknown` only when you cannot or may not give the ID, and say why in `--note`,
+  starting with `model unknown:`, for example `--note "model unknown: the runtime does not report
+  it"`. If your environment's own instructions forbid model identifiers in files that are committed
+  or pushed, follow them: pass `unknown` with `--note "model unknown: not allowed in committed files
+  here"`. On a `revise` entry, put it after the description of the change.
 - For a review, the actor is the reviewer: `--actor-name sdrf-adversarial-review --role reviewer`, and
-  `--model` is the model the reviewer context ran on if the dispatch reports it, else `unknown`.
+  `--model` is the model the reviewer context ran on if the dispatch reports it. Otherwise pass
+  `unknown` with `--note "model unknown: the reviewer did not report it"`.
 
 ## When to append
 

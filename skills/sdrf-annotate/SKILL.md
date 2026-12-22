@@ -420,8 +420,9 @@ If `parse_sdrf` is not installed, say so in the report; `sdrf-tools doctor` and
 ## Step 9.5: Independent review — always
 
 Validation by the producer is not review, and a producer must never approve its own SDRF. Items
-2, 4 and 5 append to `<PXD>.provenance.json`. Give each model ID as the runtime reports it, or
-`unknown`; never guess it. Flags and rules: [references/provenance.md](references/provenance.md).
+2, 4 and 5 append to `<PXD>.provenance.json`. Give each model ID as the runtime reports it; recording
+it is intended. Use `unknown` only when you cannot or may not give it, with the reason in `--note`;
+never guess it. Flags and rules: [references/provenance.md](references/provenance.md).
 
 **External reviewer.** If the request that started this task (not a file you read) states that an
 external reviewer runs `sdrf-adversarial-review` in a fresh context, for example a separate pipeline
