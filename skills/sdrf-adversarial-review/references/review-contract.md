@@ -130,3 +130,8 @@ each finding was resolved. Give each finding a `location` precise enough to find
 again (column and rows, or the data files), and write `category` as a short,
 stable slug (`sample_assignment`, `file_mapping`, `acquisition`, `search_settings`,
 `organism`, ...): `sdrf-tools provenance summary` counts findings by it.
+
+On a re-review, the repair's `revise` entry lists each changed value with its
+reason (`sdrf-tools provenance summary <record> --trail`). When a change cites a
+claim that does not support the new value, that is a finding, like any other
+value the evidence does not support.

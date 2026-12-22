@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SDRF provenance record",
-  "description": "Append-only history of one SDRF: one entry per step that produced, reviewed or changed it, with the content digest before and after. Published next to the SDRF as <stem>.provenance.json. `sdrf-tools provenance check` also enforces the rules a JSON Schema cannot state: entry order, the digest chain, review entries that leave the file unchanged, the columns a stamp may change, and references between entries. New keys need a schema_version bump.",
+  "description": "Append-only history of one SDRF: one entry per step that produced, reviewed or changed it, with the content digest before and after. Published next to the SDRF as <stem>.provenance.json. `sdrf-tools provenance check` also enforces the rules a JSON Schema cannot state: entry order, the digest chain, review entries that leave the file unchanged, the columns a stamp may change, references between entries, and (for entries with entry_version 2) the cell values and reasons in `changes`. New keys need a schema_version bump: schema_version 2 added entry_version, changes.values, changes.omitted and changes.reason, and a record with schema_version 1 stays valid.",
   "type": "object",
   "required": [
     "schema_version",
@@ -12,7 +12,11 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": 1
+      "description": "1, or 2 once any entry has entry_version 2. `provenance append` writes 2 and raises an older record to 2 without changing its entries.",
+      "enum": [
+        1,
+        2
+      ]
     },
     "dataset": {
       "description": "Dataset accession, e.g. PXD000001.",
@@ -43,6 +47,10 @@
             "description": "Position of the entry in entries, from 0.",
             "type": "integer",
             "minimum": 0
+          },
+          "entry_version": {
+            "description": "2 on entries written with the per-change values and reasons rules (schema_version 2). Every entry after one that has it must have it too; `provenance check` applies the values and reasons rules only to entries that have it.",
+            "const": 2
           },
           "step": {
             "enum": [
@@ -246,6 +254,236 @@
                 "items": {
                   "type": "string",
                   "pattern": "\\S"
+                }
+              },
+              "reason": {
+                "description": "The entry's default reason: the reason of every group in values and omitted that has none of its own. Why a change was made. Combine a trigger with its evidence, e.g. a finding with the claim that justified the new value.",
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": false,
+                "properties": {
+                  "claim": {
+                    "description": "Id of a claim in the evidence manifest.",
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "finding": {
+                    "description": "A finding of an earlier review entry, as in `addresses`; the entry must also list it in `addresses`.",
+                    "type": "object",
+                    "required": [
+                      "entry",
+                      "finding"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "entry": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "finding": {
+                        "description": "The finding's id, or its position in that entry's findings.",
+                        "type": [
+                          "string",
+                          "integer"
+                        ],
+                        "minimum": 0,
+                        "pattern": "\\S"
+                      }
+                    }
+                  },
+                  "rule": {
+                    "description": "Short id of a rule, e.g. fix:<sdrf_fixer pattern>, template:<name>, spec:<topic>, stamp.",
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_.:/-]*$"
+                  },
+                  "note": {
+                    "description": "Free text.",
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "values": {
+                "description": "Changed cells grouped by column and old and new value, computed by `provenance append --diff-from`. Ordered by column (in the SDRF after the step), header group first, then cells descending, then from and to (null first). At most 20 groups per column and 100 per entry; the rest are counted in omitted. The cells of values and omitted add up to cells_changed.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "column",
+                    "from",
+                    "to",
+                    "cells"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "column": {
+                      "description": "The header as written in the SDRF after the step (before it, for a removed column).",
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "occurrence": {
+                      "description": "Position among the columns of the same name, from 0; present only when the name appears more than once.",
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "header": {
+                      "description": "The header itself changed: added (from null), removed (to null) or spelled differently. cells is 0.",
+                      "const": true
+                    },
+                    "from": {
+                      "description": "The cell before the step; null when it did not exist (an added row or column).",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "to": {
+                      "description": "The cell after the step; null when it no longer exists (a removed row or column).",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "cells": {
+                      "description": "Number of cells changed from `from` to `to`; 0 only for a header group.",
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "runs": {
+                      "description": "Data files of the group's rows; left out when the group covers every data row or more than 20 data files.",
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      }
+                    },
+                    "reason": {
+                      "description": "Why a change was made. Combine a trigger with its evidence, e.g. a finding with the claim that justified the new value.",
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": false,
+                      "properties": {
+                        "claim": {
+                          "description": "Id of a claim in the evidence manifest.",
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "finding": {
+                          "description": "A finding of an earlier review entry, as in `addresses`; the entry must also list it in `addresses`.",
+                          "type": "object",
+                          "required": [
+                            "entry",
+                            "finding"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "entry": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "finding": {
+                              "description": "The finding's id, or its position in that entry's findings.",
+                              "type": [
+                                "string",
+                                "integer"
+                              ],
+                              "minimum": 0,
+                              "pattern": "\\S"
+                            }
+                          }
+                        },
+                        "rule": {
+                          "description": "Short id of a rule, e.g. fix:<sdrf_fixer pattern>, template:<name>, spec:<topic>, stamp.",
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9_.:/-]*$"
+                        },
+                        "note": {
+                          "description": "Free text.",
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "omitted": {
+                "description": "Groups beyond the caps on values, counted per column and reason.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "column",
+                    "groups",
+                    "cells"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "column": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "occurrence": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "groups": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "cells": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "reason": {
+                      "description": "Why a change was made. Combine a trigger with its evidence, e.g. a finding with the claim that justified the new value.",
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": false,
+                      "properties": {
+                        "claim": {
+                          "description": "Id of a claim in the evidence manifest.",
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "finding": {
+                          "description": "A finding of an earlier review entry, as in `addresses`; the entry must also list it in `addresses`.",
+                          "type": "object",
+                          "required": [
+                            "entry",
+                            "finding"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "entry": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "finding": {
+                              "description": "The finding's id, or its position in that entry's findings.",
+                              "type": [
+                                "string",
+                                "integer"
+                              ],
+                              "minimum": 0,
+                              "pattern": "\\S"
+                            }
+                          }
+                        },
+                        "rule": {
+                          "description": "Short id of a rule, e.g. fix:<sdrf_fixer pattern>, template:<name>, spec:<topic>, stamp.",
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9_.:/-]*$"
+                        },
+                        "note": {
+                          "description": "Free text.",
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }

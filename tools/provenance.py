@@ -28,7 +28,18 @@ its review. Such content is reported as having a person's edits that no review e
 does not count it as independently reviewed. Agent and pipeline changes still need a review.
 When that edit is the first entry of a published SDRF with no sidecars, ``append`` starts the record
 from ``--diff-from`` and writes a minimal evidence manifest (the pull request description as its
-source, one claim per changed column quoting ``--note``).
+source, one claim per changed column quoting ``--note``, ids ``correction-1`` ...).
+
+Why a value changed is recorded per change (schema_version 2; records with schema_version 1 stay
+valid, and ``append`` raises them to 2 without touching their entries). Every entry ``append``
+writes has ``entry_version`` 2. With ``--diff-from``, a changing step records ``changes.values``:
+the changed cells grouped by column and old and new value (``value_groups``, capped at 20 groups
+per column and 100 per entry, the rest counted in ``changes.omitted``), so the values add up to
+``cells_changed``. Each group may carry a ``reason`` (a finding of an earlier review, a claim of
+the evidence manifest, a rule id, a note), else the entry's ``changes.reason`` applies. A revise,
+bulk-update or manual-edit needs a reason for every group. ``check`` recomputes the values when
+the version before the entry is at hand (``--base-sdrf`` with one changing entry added, or
+``--diff-from``), and ``summary`` groups the changed cells by reason (the decision trail).
 
 This module is stdlib-only, like the review gate, so the check runs in a CI job that installed
 the package with ``--no-deps``: it imports only the standard library, ``tools.json_schema``,
@@ -54,7 +65,10 @@ from tools.json_schema import load_schema, manifest_errors, schema_errors
 from tools.line_endings import content_digest, fold_line_endings
 from tools.review_gate import DELETED_DIGEST, artifact_digest
 
-SCHEMA_VERSION = 1
+#: The schema_version `append` writes. Records with schema_version 1 stay valid.
+SCHEMA_VERSION = 2
+#: The entry_version of every entry `append` writes: the values and reasons rules apply to it.
+ENTRY_VERSION = 2
 RECORD_SUFFIX = ".provenance.json"
 EVIDENCE_SUFFIX = ".evidence.json"
 SDRF_SUFFIXES = (".sdrf.tsv", ".sdrf")
@@ -161,9 +175,23 @@ def rule_errors(record: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     entries = record["entries"]
     previous_time: datetime | None = None
+    marked: int | None = None
     for i, entry in enumerate(entries):
         where = f"entries[{i}]"
         step = entry["step"]
+        if "entry_version" in entry:
+            if record["schema_version"] < ENTRY_VERSION:
+                errors.append(f"{where}.entry_version needs schema_version {ENTRY_VERSION}")
+            marked = i if marked is None else marked
+            errors.extend(_value_errors(record, i))
+        else:
+            if marked is not None:
+                errors.append(f"{where} has no entry_version, but entries[{marked}] has one; every entry after it "
+                              "must have it too")
+            extra = sorted({"values", "omitted", "reason"} & set(entry.get("changes", {})))
+            if extra:
+                errors.append(f"{where}.changes has {', '.join(extra)}, which only an entry with entry_version "
+                              f"{ENTRY_VERSION} may have")
         if entry["index"] != i:
             errors.append(f"{where}.index is {entry['index']}; entries must be numbered 0, 1, 2, ... in order")
         moment = parse_time(entry["recorded_at"])
@@ -359,6 +387,8 @@ class CheckReport:
     #: With --base-sdrf: True when the review requirement was met because every entry the update
     #: adds to the published content is a person's manual-edit or a stamp.
     published_content_only_human_edits: bool = False
+    #: Entries whose changes.values were compared with the real diff (--base-sdrf or --diff-from).
+    values_verified: list[int] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
     #: Remarks on the input that do not fail the check.
     remarks: list[str] = field(default_factory=list)
@@ -377,6 +407,7 @@ class CheckReport:
             "accepted_review": self.accepted_review,
             "human_edits_after_review": self.human_edits_after_review,
             "published_content_only_human_edits": self.published_content_only_human_edits,
+            "values_verified": self.values_verified,
             "ok": not self.problems,
             "problems": self.problems,
             "remarks": self.remarks,
@@ -395,6 +426,8 @@ class CheckReport:
             else:
                 notes.append(f"the final content has changes by a person that no review entry in the record "
                              f"covers (entries {edits})")
+        if self.values_verified:
+            notes.append("changed values match the diff for entries " + ", ".join(map(str, self.values_verified)))
         if not self.problems:
             reviewed = ("" if self.reviewed_entry is None
                         else f"; final content reviewed in entries[{self.reviewed_entry}]")
@@ -478,6 +511,110 @@ def _undeclared_columns(base_sdrf: Path, sdrf: Path, added: list[dict[str, Any]]
     return [c for c in diff_tables(base_sdrf, sdrf)["columns"] if column_name(c) not in allowed]
 
 
+def _values_problems(entries: list[dict[str, Any]], i: int, before: Path, after: Path) -> list[str]:
+    """Compare entries[i].changes with the diff of `before` and `after` (the files it went between)."""
+    changes = entries[i]["changes"]
+    where = f"entries[{i}].changes"
+    diffed = diff_tables(before, after)
+    values, omitted = value_groups(before, after)
+    problems = []
+    if changes["cells_changed"] != diffed["cells_changed"]:
+        problems.append(f"{where}.cells_changed is {changes['cells_changed']}, but {diffed['cells_changed']} cells "
+                        f"differ between {before} and the SDRF")
+    if changes["columns"] != diffed["columns"]:
+        problems.append(f"{where}.columns is {json.dumps(changes['columns'])}, but the diff from {before} changes "
+                        f"{json.dumps(diffed['columns'])}")
+    fields = ("column", "occurrence", "header", "from", "to", "cells", "runs")
+    recorded = [[group.get(k) for k in fields] for group in changes["values"]]
+    actual = [[group.get(k) for k in fields] for group in values]
+    if recorded != actual:
+        k = next((n for n, (a, b) in enumerate(zip(recorded, actual)) if a != b), min(len(recorded), len(actual)))
+
+        def shown(rows: list[list[Any]]) -> str:
+            if k >= len(rows):
+                return "nothing"
+            group = {f: v for f, v in zip(fields, rows[k]) if v is not None or f in ("from", "to")}
+            runs = f", runs {', '.join(group['runs'])}" if "runs" in group else ""
+            return _describe(group) + runs
+        problems.append(f"{where}.values do not match the diff from {before}: values[{k}] records "
+                        f"{shown(recorded)}, the diff has {shown(actual)}")
+
+    def totals(buckets: list[dict[str, Any]]) -> dict[tuple[str, int], list[int]]:
+        result: dict[tuple[str, int], list[int]] = defaultdict(lambda: [0, 0])
+        for bucket in buckets:
+            counts = result[(bucket["column"], bucket.get("occurrence", 0))]
+            counts[0] += bucket["groups"]
+            counts[1] += bucket["cells"]
+        return dict(result)
+    if totals(changes.get("omitted", [])) != totals(omitted):
+        problems.append(f"{where}.omitted does not match the diff from {before} (groups and cells per column)")
+    return problems
+
+
+def _check_values(report: CheckReport, entries: list[dict[str, Any]], sdrf: Path, diff_from: Path | None,
+                  base_sdrf: Path | None, published: int | None) -> None:
+    """Verify changes.values against the real diff where the version before the entry is at hand."""
+    candidates: list[tuple[int, Path]] = []
+    if diff_from is not None:
+        before = sdrf_digest(diff_from)
+        found = [i for i, e in enumerate(entries) if e["sha256_before"] == before and e["sha256_after"] == report.digest]
+        if not found:
+            report.problems.append(f"no entry goes from {diff_from} (sha256 {before[:12]}) to the SDRF's current "
+                                   "digest, so --diff-from verifies nothing")
+        else:
+            candidates.append((found[-1], diff_from))
+    elif base_sdrf is not None and published is not None:
+        base = sdrf_digest(base_sdrf)
+        changing = [i for i in range(published, len(entries))
+                    if entries[i]["sha256_before"] != entries[i]["sha256_after"]]
+        if (len(changing) == 1 and entries[changing[0]]["sha256_before"] == base
+                and entries[changing[0]]["sha256_after"] == report.digest):
+            candidates.append((changing[0], base_sdrf))
+    for i, before_file in candidates:
+        if "values" not in entries[i].get("changes", {}):
+            report.remarks.append(f"entries[{i}] records no changes.values to verify")
+            continue
+        problems = _values_problems(entries, i, before_file, sdrf)
+        report.problems.extend(problems)
+        if not problems:
+            report.values_verified.append(i)
+    scope = range(published, len(entries)) if base_sdrf is not None and published is not None else range(len(entries))
+    unverified = [i for i in scope if "values" in entries[i].get("changes", {}) and i not in report.values_verified
+                  and i not in {c for c, _ in candidates}]
+    if unverified:
+        report.remarks.append(f"values of {len(unverified)} entr{'y' if len(unverified) == 1 else 'ies'} not verified "
+                              f"(entries {', '.join(map(str, unverified))}): no intermediate version (check "
+                              "--diff-from <the SDRF before the entry> verifies the last one)")
+    unreasoned = [i for i in scope if "entry_version" in entries[i] and entries[i]["step"] in REASON_STEPS
+                  and "changes" in entries[i] and not any(True for _ in _cited(entries[i]["changes"]))]
+    if unreasoned:
+        report.remarks.append(f"{len(unreasoned)} entr{'y' if len(unreasoned) == 1 else 'ies'} record no reason for "
+                              f"their changes (entries {', '.join(map(str, unreasoned))}): `provenance summary` "
+                              "counts those cells as unrecorded")
+
+
+def _claim_problems(report: CheckReport, entries: list[dict[str, Any]], evidence: Path) -> None:
+    """Claims the reasons cite must be in the manifest: a problem for entries that digested this
+    manifest, a remark for older ones (the manifest changes, and its history is not kept)."""
+    if not evidence.is_file():
+        return
+    try:
+        manifest = json.loads(evidence.read_bytes().decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return
+    digest = artifact_digest(evidence)
+    ids = _claim_ids(manifest)
+    for i, entry in enumerate(entries):
+        for claim in cited_claims(entry):
+            if claim in ids:
+                continue
+            if entry.get("evidence_sha256") == digest:
+                report.problems.append(f"claim {claim} cited by entries[{i}] is not in {evidence.name}, the manifest "
+                                       "that entry digested")
+            else:
+                report.remarks.append(f"claim {claim} cited by entries[{i}] is no longer in {evidence.name}")
+
+
 def _evidence_problems(evidence: Path, accepted: set[str], sdrf: Path, digest: str) -> list[str]:
     """`accepted`: the final digest, plus the digests a trailing run of stamps passed through."""
     if not evidence.is_file():
@@ -498,6 +635,7 @@ def check(
     base_sdrf: str | Path | None = None,
     base_record: str | Path | None = None,
     require_review: bool = False,
+    diff_from: str | Path | None = None,
 ) -> CheckReport:
     """Check a record against its SDRF. Raises ProvenanceInputError on unreadable input.
 
@@ -523,6 +661,12 @@ def check(
     agent or pipeline) fails, and so does an open blocking finding in any entry, in all three cases.
     The report's `reviewed_entry` is only case 1; `human_edits_after_review` lists the person's
     edits that no review entry covers.
+
+    `changes.values` are compared with the real diff when the version before the entry is at
+    hand: `diff_from` (the entry from its digest to the current one), or `base_sdrf` when the
+    update adds exactly one entry that changes the content. Other entries with values get a
+    remark. The claims that reasons cite are checked against the evidence manifest when one is
+    checked (see `_claim_problems`).
     """
     if base_record and not base_sdrf:
         raise ProvenanceInputError("--base-record needs --base-sdrf: pass the published SDRF with its record")
@@ -579,10 +723,13 @@ def check(
                     "and manual-edit entries by a person may follow it"
                     + (", or, for an update, the entries added to the published content)" if base_sdrf else ")"))
         report.problems.extend(open_blocking_findings(record))
+    _check_values(report, entries, sdrf, Path(diff_from) if diff_from else None,
+                  Path(base_sdrf) if base_sdrf else None, published if not base_problems else None)
     evidence_file = Path(evidence) if evidence else evidence_path_for(sdrf)
     if evidence or (require_review and evidence_file.exists()):
         report.problems.extend(_evidence_problems(evidence_file, {report.digest} | stamp_tail_digests(record),
                                                   sdrf, report.digest))
+        _claim_problems(report, entries, evidence_file)
     return report
 
 
@@ -657,9 +804,29 @@ def diff_tables(before: str | Path, after: str | Path) -> dict[str, Any]:
     return _diff(before, after)[0]
 
 
-def _diff(before: str | Path, after: str | Path) -> tuple[dict[str, Any], dict[str, tuple[list[int], list[str]]]]:
-    """`diff_tables`, plus per changed column (by header): the data rows (1-based, in `after`) of
-    its changed cells and their distinct new values."""
+@dataclass
+class _Comparison:
+    """Two SDRFs with their columns and rows matched (see `diff_tables`)."""
+    #: Column keys (name, occurrence): the after file's, then the columns only the before file has.
+    order: list[tuple[str, int]]
+    #: Header per key as written in the after file (in the before file for a removed column).
+    names: dict[tuple[str, int], str]
+    old_names: dict[tuple[str, int], str]
+    new_keys: set[tuple[str, int]]
+    #: Row keys: the after file's rows, then the rows only the before file has.
+    row_order: list[tuple[Any, ...]]
+    #: Data row number (1-based) in the after file.
+    position: dict[tuple[Any, ...], int]
+    #: Data file of each row (after file, else before file); None without a data file column.
+    run_of: dict[tuple[Any, ...], str | None]
+    #: Every changed cell: (column key, row key, before, after), by row then column.
+    cells: list[tuple[tuple[str, int], tuple[Any, ...], str | None, str | None]]
+
+    def header_changed(self, key: tuple[str, int]) -> bool:
+        return key not in self.old_names or key not in self.new_keys or self.old_names[key] != self.names[key]
+
+
+def _compare(before: str | Path, after: str | Path) -> _Comparison:
     old, new = _read_table(Path(before)), _read_table(Path(after))
     if not old or not new:
         raise ProvenanceInputError("cannot diff an empty SDRF")
@@ -675,51 +842,393 @@ def _diff(before: str | Path, after: str | Path) -> tuple[dict[str, Any], dict[s
     old_rows = dict(zip(_row_keys(old, {} if by_position else old_at, by_label), old[1:]))
     new_rows = dict(zip(_row_keys(new, {} if by_position else new_at, by_label), new[1:]))
     row_order = list(new_rows) + [key for key in old_rows if key not in new_rows]
-    position = {key: r for r, key in enumerate(new_rows, start=1)}
-    cells_by_column: dict[tuple[str, int], tuple[list[int], list[str]]] = defaultdict(lambda: ([], []))
-    data_file = DATA_FILE
-    changed_columns: list[tuple[str, int]] = []
-    runs: list[str] = []
-    cells = 0
+    run_of: dict[tuple[Any, ...], str | None] = {}
+    cells = []
     for row_key in row_order:
         old_row, new_row = old_rows.get(row_key), new_rows.get(row_key)
-        row_changed = False
+        run_of[row_key] = (_cell(new_row, new_at.get(DATA_FILE)) if new_row is not None
+                           else _cell(old_row, old_at.get(DATA_FILE)))
         for key in order:
-            if _cell(old_row, old_at.get(key)) == _cell(new_row, new_at.get(key)):
-                continue
-            row_changed = True
-            cells += 1
-            rows, values = cells_by_column[key]
-            value = _cell(new_row, new_at.get(key))
-            if row_key in position and value is not None:
-                rows.append(position[row_key])
-                if value not in values:
-                    values.append(value)
-            if key not in changed_columns:
-                changed_columns.append(key)
-        if row_changed:
-            run = (_cell(new_row, new_at.get(data_file)) if new_row is not None
-                   else _cell(old_row, old_at.get(data_file)))
-            if run is not None and run not in runs:
-                runs.append(run)
+            was, now = _cell(old_row, old_at.get(key)), _cell(new_row, new_at.get(key))
+            if was != now:
+                cells.append((key, row_key, was, now))
+    return _Comparison(order=order, names=names, old_names=old_names, new_keys=set(new_keys),
+                       row_order=row_order, position={key: r for r, key in enumerate(new_rows, start=1)},
+                       run_of=run_of, cells=cells)
+
+
+def _diff(before: str | Path, after: str | Path) -> tuple[dict[str, Any], dict[str, tuple[list[int], list[str]]]]:
+    """`diff_tables`, plus per changed column (by header): the data rows (1-based, in `after`) of
+    its changed cells and their distinct new values."""
+    # Ordered sets (dicts with None values) throughout: a large SDRF can change tens of thousands
+    # of distinct cells, and list membership tests made this quadratic.
+    cmp = _compare(before, after)
+    cells_by_column: dict[tuple[str, int], tuple[dict[int, None], dict[str, None]]] = defaultdict(lambda: ({}, {}))
+    changed_columns: dict[tuple[str, int], None] = {}
+    runs: dict[str, None] = {}
+    for key, row_key, _, value in cmp.cells:
+        rows, values = cells_by_column[key]
+        if row_key in cmp.position and value is not None:
+            rows[cmp.position[row_key]] = None
+            values[value] = None
+        changed_columns[key] = None
+        run = cmp.run_of[row_key]
+        if run is not None:
+            runs[run] = None
     # An added or removed column with no data rows, or a header spelled differently, still
     # changed the file.
-    changed_columns += [key for key in order if key not in changed_columns
-                        and (key not in old_at or key not in new_at or old_names[key] != names[key])]
+    for key in cmp.order:
+        if key not in changed_columns and cmp.header_changed(key):
+            changed_columns[key] = None
+    names = cmp.names
     changes: dict[str, Any] = {
-        "columns": list(dict.fromkeys(names[key] for key in order if key in changed_columns)),
-        "cells_changed": cells,
+        "columns": list(dict.fromkeys(names[key] for key in cmp.order if key in changed_columns)),
+        "cells_changed": len(cmp.cells),
     }
     if runs:
-        changes["runs"] = runs
-    detail: dict[str, tuple[list[int], list[str]]] = {}
-    for key in order:
+        changes["runs"] = list(runs)
+    merged: dict[str, tuple[dict[int, None], dict[str, None]]] = {}
+    for key in cmp.order:
         if key in changed_columns:
-            rows, values = detail.setdefault(names[key], ([], []))
-            more_rows, more_values = cells_by_column.get(key, ([], []))
-            rows.extend(r for r in more_rows if r not in rows)
-            values.extend(v for v in more_values if v not in values)
+            rows, values = merged.setdefault(names[key], ({}, {}))
+            more_rows, more_values = cells_by_column.get(key, ({}, {}))
+            rows.update(more_rows)
+            values.update(more_values)
+    detail = {name: (list(rows), list(values)) for name, (rows, values) in merged.items()}
     return changes, detail
+
+
+# --- values and reasons ---------------------------------------------------------------------------
+
+#: Caps on `changes.values`: groups beyond them are counted in `changes.omitted`.
+GROUPS_PER_COLUMN = 20
+GROUPS_PER_ENTRY = 100
+#: A group lists its data files only up to this many.
+RUNS_PER_GROUP = 20
+#: Steps whose entries (with entry_version 2) need a reason for every changed value.
+REASON_STEPS = {"revise", "bulk-update", "manual-edit"}
+_RULE_ID = re.compile(r"^[a-z0-9][a-z0-9_.:/-]*$")
+_REASON_KINDS = ("finding", "claim", "rule", "note")
+
+_Group = tuple[tuple[str, int], dict[str, Any]]
+
+
+def _null_first(value: str | None) -> tuple[bool, str]:
+    return (value is not None, value or "")
+
+
+def _groups(cmp: _Comparison) -> list[_Group]:
+    """Every group of changed cells, uncapped, in the order of `changes.values`: (column key, group)."""
+    counts = Counter(name for name, _ in cmp.order)
+    index = {key: i for i, key in enumerate(cmp.order)}
+    all_rows = set(cmp.row_order)
+    found: dict[tuple[tuple[str, int], str | None, str | None], list[tuple[Any, ...]]] = {}
+    for key, row_key, was, now in cmp.cells:
+        found.setdefault((key, was, now), []).append(row_key)
+    groups: list[tuple[tuple[Any, ...], tuple[str, int], dict[str, Any]]] = []
+
+    def start(key: tuple[str, int]) -> dict[str, Any]:
+        group: dict[str, Any] = {"column": cmp.names[key]}
+        if counts[key[0]] > 1:
+            group["occurrence"] = key[1]
+        return group
+
+    for key in cmp.order:
+        if cmp.header_changed(key):
+            group = start(key)
+            group.update({"header": True, "from": cmp.old_names.get(key),
+                          "to": cmp.names[key] if key in cmp.new_keys else None, "cells": 0})
+            groups.append(((index[key], 0, 0, _null_first(group["from"]), _null_first(group["to"])), key, group))
+    for (key, was, now), rows in found.items():
+        group = start(key)
+        group.update({"from": was, "to": now, "cells": len(rows)})
+        runs = list(dict.fromkeys(run for run in (cmp.run_of[row] for row in rows) if run is not None))
+        if runs and set(rows) != all_rows and len(runs) <= RUNS_PER_GROUP:
+            group["runs"] = runs
+        groups.append(((index[key], 1, -len(rows), _null_first(was), _null_first(now)), key, group))
+    groups.sort(key=lambda item: item[0])
+    return [(key, group) for _, key, group in groups]
+
+
+def _cap(groups: list[_Group]) -> tuple[list[_Group], list[_Group]]:
+    """(kept, dropped): at most GROUPS_PER_COLUMN groups per column and GROUPS_PER_ENTRY in all.
+    Header groups are always kept and not counted."""
+    kept: list[_Group] = []
+    dropped: list[_Group] = []
+    per_column: Counter[tuple[str, int]] = Counter()
+    total = 0
+    for key, group in groups:
+        if group.get("header"):
+            kept.append((key, group))
+        elif per_column[key] < GROUPS_PER_COLUMN and total < GROUPS_PER_ENTRY:
+            per_column[key] += 1
+            total += 1
+            kept.append((key, group))
+        else:
+            dropped.append((key, group))
+    return kept, dropped
+
+
+def _buckets(dropped: list[_Group]) -> list[dict[str, Any]]:
+    """`changes.omitted`: the dropped groups counted per column and (own) reason."""
+    buckets: dict[tuple[tuple[str, int], str], dict[str, Any]] = {}
+    for key, group in dropped:
+        reason = group.get("reason")
+        # Most dropped groups have no reason of their own: skip serialising None for each of them.
+        identity = "" if reason is None else json.dumps(reason, sort_keys=True)
+        bucket = buckets.get((key, identity))
+        if bucket is None:
+            bucket = {"column": group["column"]}
+            if "occurrence" in group:
+                bucket["occurrence"] = group["occurrence"]
+            bucket.update({"groups": 0, "cells": 0})
+            if reason is not None:
+                bucket["reason"] = reason
+            buckets[(key, identity)] = bucket
+        bucket["groups"] += 1
+        bucket["cells"] += group["cells"]
+    return list(buckets.values())
+
+
+def value_groups(before: str | Path, after: str | Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """(`changes.values`, `changes.omitted`) between two SDRFs, without reasons.
+
+    Rows and columns are matched as in `diff_tables`, so the cells add up to its cells_changed.
+    One group per column and (from, to) pair of raw cell strings, null for a cell that does not
+    exist on that side; a header added, removed or spelled differently is a group with
+    ``header: true`` and 0 cells. Groups beyond GROUPS_PER_COLUMN per column or GROUPS_PER_ENTRY
+    per entry are counted per column in the second list."""
+    kept, dropped = _cap(_groups(_compare(before, after)))
+    return [group for _, group in kept], _buckets(dropped)
+
+
+def _reason_schema() -> dict[str, Any]:
+    return load_schema("provenance-record")["properties"]["entries"]["items"]["properties"]["changes"][
+        "properties"]["values"]["items"]["properties"]["reason"]
+
+
+def parse_reason(spec: str) -> dict[str, Any]:
+    """A reason from ``finding:ENTRY:FINDING``, ``claim:ID``, ``rule:ID`` and ``note:TEXT`` joined
+    with ``+``. FINDING is a position, an id, or ``id:ID``; ``note:`` takes the rest of the string."""
+    reason: dict[str, Any] = {}
+    rest = spec.strip()
+    while rest:
+        if rest.startswith("note:"):
+            token, rest = rest, ""
+        else:
+            token, _, rest = rest.partition("+")
+            token, rest = token.strip(), rest.strip()
+        kind, _, value = token.partition(":")
+        if kind not in _REASON_KINDS or not value.strip():
+            raise ProvenanceInputError(f"reason '{spec}': '{token}' must be finding:ENTRY:FINDING, claim:ID, rule:ID "
+                                       "or note:TEXT (joined with +)")
+        if kind in reason:
+            raise ProvenanceInputError(f"reason '{spec}' gives {kind} twice")
+        if kind == "finding":
+            if not re.match(r"^\d+:.+$", value):
+                raise ProvenanceInputError(f"reason '{spec}': finding must be finding:ENTRY:FINDING")
+            address = parse_address(value)
+            if "resolution" in address:
+                raise ProvenanceInputError(f"reason '{spec}': a finding reason takes no resolution "
+                                           "(give it in --addresses)")
+            reason["finding"] = address
+        elif kind == "rule" and not _RULE_ID.match(value):
+            raise ProvenanceInputError(f"reason '{spec}': rule '{value}' must match {_RULE_ID.pattern}")
+        else:
+            reason[kind] = value
+    if not reason:
+        raise ProvenanceInputError("a reason must not be empty")
+    return reason
+
+
+def parse_reason_rule(text: str) -> dict[str, Any]:
+    """``COLUMN=SPEC`` (``--reason``): a reason for every changed value of the column."""
+    column, sep, spec = text.partition("=")
+    if not sep or not column.strip():
+        raise ProvenanceInputError(f"--reason '{text}' must be COLUMN=SPEC, e.g. 'characteristics[age]=finding:1:0'")
+    return {"column": column.strip(), "reason": parse_reason(spec)}
+
+
+_RULE_KEYS = {"column", "occurrence", "from", "to", "reason"}
+#: Keys `--reasons-template` writes for the reader; ignored when the file is read.
+_INFO_KEYS = {"cells", "header", "omitted_groups"}
+
+
+def load_reasons(path: str | Path) -> list[dict[str, Any]]:
+    """A reasons file: a JSON list (or {"reasons": [...]}) of {column, occurrence?, from?, to?, reason}."""
+    rules = load_json(path, "reasons file")
+    if isinstance(rules, dict) and isinstance(rules.get("reasons"), list):
+        rules = rules["reasons"]
+    if not isinstance(rules, list):
+        raise ProvenanceInputError(f"{path} must hold a list of {{column, from, to, reason}}")
+    schema = _reason_schema()
+    result = []
+    for n, rule in enumerate(rules):
+        where = f"{path} item {n}"
+        if not isinstance(rule, dict):
+            raise ProvenanceInputError(f"{where} must be an object")
+        unknown = set(rule) - _RULE_KEYS - _INFO_KEYS
+        if unknown:
+            raise ProvenanceInputError(f"{where}: unknown key(s) {', '.join(sorted(unknown))}")
+        if not isinstance(rule.get("column"), str) or not rule["column"].strip():
+            raise ProvenanceInputError(f"{where}: column is required")
+        occurrence = rule.get("occurrence", 0)
+        if not isinstance(occurrence, int) or isinstance(occurrence, bool) or occurrence < 0:
+            raise ProvenanceInputError(f"{where}: occurrence must be a number from 0")
+        for side in ("from", "to"):
+            if side in rule and not (rule[side] is None or isinstance(rule[side], str)):
+                raise ProvenanceInputError(f"{where}: {side} must be a string or null")
+        if rule.get("reason") == {}:
+            raise ProvenanceInputError(f"{where} ({rule['column']}): fill in its reason, or delete the item")
+        errors = schema_errors(schema, rule.get("reason"), "reason")
+        if errors:
+            raise ProvenanceInputError(f"{where}: " + "; ".join(errors))
+        result.append({k: v for k, v in rule.items() if k in _RULE_KEYS})
+    return result
+
+
+def _apply_reasons(groups: list[_Group], rules: list[dict[str, Any]]) -> set[int]:
+    """Give each group the reason of the most specific rule that matches it: (column, from, to),
+    then (column, to), then (column, from), then the column; a rule with an occurrence beats the
+    same rule without. Returns the indices of the rules that match a group (whether or not a more
+    specific rule gave that group its reason)."""
+    used: set[int] = set()
+    for key, group in groups:
+        best: tuple[tuple[bool, ...], int] | None = None
+        tied = False
+        for n, rule in enumerate(rules):
+            if column_name(rule["column"]) != key[0]:
+                continue
+            if "occurrence" in rule and rule["occurrence"] != key[1]:
+                continue
+            if any(side in rule and rule[side] != group[side] for side in ("from", "to")):
+                continue
+            used.add(n)
+            rank = ("from" in rule and "to" in rule, "to" in rule, "from" in rule, "occurrence" in rule)
+            if best is None or rank > best[0]:
+                best, tied = (rank, n), False
+            elif rank == best[0] and rule["reason"] != rules[best[1]]["reason"]:
+                tied = True
+        if best is None:
+            continue
+        if tied:
+            raise ProvenanceInputError(f"two reasons with different content match {_describe(group)} equally; "
+                                       "give from and to to tell them apart")
+        group["reason"] = rules[best[1]]["reason"]
+    return used
+
+
+def _describe(group: dict[str, Any]) -> str:
+    column = group["column"] + (f" (occurrence {group['occurrence']})" if "occurrence" in group else "")
+    if group.get("header"):
+        return f"the header of {column}: {json.dumps(group['from'])} -> {json.dumps(group['to'])}"
+    return f"{column}: {json.dumps(group['from'])} -> {json.dumps(group['to'])} ({group['cells']} cells)"
+
+
+def reasons_template(before: str | Path, after: str | Path) -> list[dict[str, Any]]:
+    """A reasons file to fill in: one item per group `append` would record in `changes.values`, and
+    one column-wide item per column with omitted groups. Every reason is empty."""
+    kept, dropped = _cap(_groups(_compare(before, after)))
+    items = []
+    for _, group in kept:
+        item = {k: group[k] for k in ("column", "occurrence", "header", "from", "to", "cells") if k in group}
+        items.append({**item, "reason": {}})
+    rest: dict[tuple[str, int], dict[str, Any]] = {}
+    for key, group in dropped:
+        item = rest.setdefault(key, {"column": group["column"], **({"occurrence": group["occurrence"]}
+                                                                  if "occurrence" in group else {}),
+                                     "omitted_groups": 0, "cells": 0, "reason": {}})
+        item["omitted_groups"] += 1
+        item["cells"] += group["cells"]
+    return items + list(rest.values())
+
+
+def effective_reason(item: dict[str, Any], changes: dict[str, Any]) -> dict[str, Any] | None:
+    """The reason of a group or omitted bucket: its own, else the entry's `changes.reason`."""
+    return item.get("reason") or changes.get("reason")
+
+
+def _cited(changes: dict[str, Any]) -> Iterable[tuple[str, dict[str, Any]]]:
+    """(where, reason) for every reason in `changes`."""
+    if "reason" in changes:
+        yield "changes.reason", changes["reason"]
+    for part in ("values", "omitted"):
+        for k, item in enumerate(changes.get(part, [])):
+            if "reason" in item:
+                yield f"changes.{part}[{k}].reason", item["reason"]
+
+
+def cited_claims(entry: dict[str, Any]) -> list[str]:
+    return list(dict.fromkeys(r["claim"] for _, r in _cited(entry.get("changes", {})) if "claim" in r))
+
+
+def _value_errors(record: dict[str, Any], i: int) -> list[str]:
+    """The rules for an entry with entry_version 2."""
+    entries = record["entries"]
+    entry = entries[i]
+    where = f"entries[{i}]"
+    changes = entry.get("changes")
+    if changes is None:
+        return []
+    errors: list[str] = []
+    values = changes.get("values")
+    if "omitted" in changes and values is None:
+        errors.append(f"{where}.changes.omitted needs changes.values")
+    if values is not None:
+        columns = set(changes["columns"])
+        named = [item["column"] for item in values + changes.get("omitted", [])]
+        for column in sorted(set(named) - columns):
+            errors.append(f"{where}.changes.values names column '{column}', which changes.columns does not list")
+        for column in [c for c in changes["columns"] if c not in set(named)]:
+            errors.append(f"{where}.changes.columns lists '{column}', which no group in changes.values or "
+                          "changes.omitted has")
+        seen: set[str] = set()
+        for k, group in enumerate(values):
+            if group.get("header") and group["cells"] != 0:
+                errors.append(f"{where}.changes.values[{k}] is a header group; its cells must be 0")
+            elif not group.get("header") and group["cells"] < 1:
+                errors.append(f"{where}.changes.values[{k}].cells is 0; only a header group has no cells")
+            identity = json.dumps([column_name(group["column"]), group.get("occurrence", 0), bool(group.get("header")),
+                                   group["from"], group["to"]])
+            if identity in seen:
+                errors.append(f"{where}.changes.values[{k}] repeats an earlier group ({_describe(group)})")
+            seen.add(identity)
+        total = sum(item["cells"] for item in values + changes.get("omitted", []))
+        if total != changes["cells_changed"]:
+            errors.append(f"{where}.changes: values and omitted hold {total} cells, but cells_changed is "
+                          f"{changes['cells_changed']}")
+    addressed: dict[tuple[int, int], str | None] = {}
+    for address in entry.get("addresses", []):
+        target = address["entry"]
+        if 0 <= target < i and entries[target]["step"] == "review":
+            position = _finding_position(entries[target]["review"]["findings"], address["finding"])
+            if position is not None:
+                addressed[(target, position)] = address.get("resolution")
+    for label, reason in _cited(changes):
+        if "finding" not in reason:
+            continue
+        target, ref = reason["finding"]["entry"], reason["finding"]["finding"]
+        if not target < i or entries[target]["step"] != "review":
+            errors.append(f"{where}.{label} cites entries[{target}], which is not an earlier review entry")
+            continue
+        position = _finding_position(entries[target]["review"]["findings"], ref)
+        if position is None:
+            errors.append(f"{where}.{label} cites finding {json.dumps(ref)}, which entries[{target}] does not have")
+        elif (target, position) not in addressed:
+            errors.append(f"{where}.{label} cites finding {json.dumps(ref)} of entries[{target}], which "
+                          f"{where}.addresses does not list: add --addresses {target}:{ref}=RESOLUTION")
+        elif addressed[(target, position)] == "rejected":
+            errors.append(f"{where}.{label} cites finding {json.dumps(ref)} of entries[{target}], which this entry "
+                          "rejected: a rejected finding changes no cell, so it is not a reason for one")
+    if entry["step"] in REASON_STEPS:
+        # Reasons are all or nothing: an entry without any (a caller that passes none, such as an
+        # older pipeline) stays valid and counts as unrecorded; one with some must give them all.
+        groups = (values or []) + changes.get("omitted", [])
+        missing = [item for item in groups if not effective_reason(item, changes)]
+        if missing and len(missing) < len(groups):
+            errors.append(f"{where} is a {entry['step']} and {len(missing)} of its groups have no reason "
+                          "(neither their own nor changes.reason): give every group a reason, or none")
+    return errors
 
 
 def _cell(row: list[str] | None, column: int | None) -> str | None:
@@ -858,6 +1367,8 @@ def append(
     note: str | None = None,
     recorded_at: str | None = None,
     keep_evidence_digest: bool = False,
+    reasons: Iterable[dict[str, Any]] = (),
+    reason_default: dict[str, Any] | None = None,
     messages: list[str] | None = None,
 ) -> tuple[Path, dict[str, Any]]:
     """Append one entry (creating the record if needed) and write the record back.
@@ -882,7 +1393,20 @@ def append(
     description is its source and `note` the evidence of one claim per changed column.
 
     A changing step (revise, stamp, manual-edit, bulk-update) that changed nothing since the last
-    entry (or the base) is refused."""
+    entry (or the base) is refused.
+
+    Every entry gets entry_version 2, and the record schema_version 2 (an older record is raised to
+    2; its entries stay as they were). A changing step with `diff_from` (and no `changes` given by
+    hand) records `changes.values`, the changed cells grouped by column and old and new value
+    (`value_groups`). `reasons` are rules {column, occurrence?, from?, to?, reason} (`load_reasons`,
+    `parse_reason_rule`): the most specific rule that matches a group gives its reason, and a rule
+    that matches no group is refused. `reason_default` becomes `changes.reason`, the reason of every
+    group without its own. A revise, bulk-update or manual-edit given some reasons is refused unless
+    every group has one; given none at all (an older caller), it is written without reasons and a
+    warning goes to `messages` (`provenance summary` counts its cells as unrecorded). Defaults: a person's
+    manual-edit gets its note, a stamp ``{"rule": "stamp"}``, and the groups of a person's first
+    correction cite the claims of the minimal manifest (``correction-1`` ...). A finding reason must
+    also be in `addresses`, and a claim reason must name a claim id of the evidence manifest."""
     sdrf = Path(sdrf)
     record_file = Path(record_path) if record_path else record_path_for(sdrf)
     evidence_file = Path(evidence) if evidence else evidence_path_for(sdrf)
@@ -904,9 +1428,12 @@ def append(
         described = stamp_tail_digests(record)
         last = f"entries[{len(record['entries']) - 1}]"
         created = False
+        raised = record["schema_version"] != SCHEMA_VERSION
+        record["schema_version"] = SCHEMA_VERSION
     else:
         record = {"schema_version": SCHEMA_VERSION, "dataset": dataset or dataset_for(sdrf),
                   "artifact": sdrf.name, "entries": []}
+        raised = False
         before = sdrf_digest(start) if start else None
         described = {before} if before else set()
         last = f"the published SDRF {start}"
@@ -961,9 +1488,57 @@ def append(
     if person and diffed is not None and not diffed["columns"] and not diffed["cells_changed"]:
         raise ProvenanceInputError(f"{sdrf} differs from {diff_from} in no cell (only in its encoding, such as a "
                                    "byte order mark or line endings): nothing to record as a correction")
+    rules = list(reasons)
+    kept: list[_Group] = []
+    dropped: list[_Group] = []
+    with_values = diffed is not None and step in CHANGING_STEPS and not changes
+    if with_values:
+        assert diff_from is not None
+        kept, dropped = _cap(_groups(_compare(diff_from, sdrf)))
+        used = _apply_reasons(kept + dropped, rules)
+        stale = [rule for n, rule in enumerate(rules) if n not in used]
+        if stale:
+            raise ProvenanceInputError(
+                "reason(s) that match no changed value: " + "; ".join(_describe_rule(r) for r in stale)
+                + f" (columns changed: {', '.join(diffed['columns']) or 'none'}; --reasons-template lists the "
+                "changed values)")
+        if write_manifest:
+            assert start is not None and note is not None
+            claim_for = {column: claim["id"] for column, claim in _correction_claims(start, sdrf, note)}
+            for _, group in kept + dropped:
+                if "reason" not in group and group["column"] in claim_for:
+                    group["reason"] = {"claim": claim_for[group["column"]]}
+    elif rules:
+        raise ProvenanceInputError("--reason and --reasons give reasons for changed values, which append computes for "
+                                   "a revise, stamp, manual-edit or bulk-update with --diff-from; otherwise give "
+                                   "--reason-default")
+    default = reason_default
+    if default is None and person:
+        default = {"note": note}
+    elif default is None and step == "stamp":
+        default = {"rule": "stamp"}
+    unreasoned: str | None = None
+    if step in REASON_STEPS and reason_default is None:
+        missing = [group for _, group in kept + dropped if "reason" not in group]
+        how = ("Pass --reason 'COLUMN=finding:ENTRY:FINDING[+claim:ID]', --reasons FILE (the same command with "
+               "--reasons-template prints one to fill in) or --reason-default SPEC")
+        if with_values and missing and default is None:
+            shown = "; ".join(_describe(group) for group in missing[:10])
+            more = f" and {len(missing) - 10} more" if len(missing) > 10 else ""
+            if rules:
+                # Some reasons were given: the rest is an oversight, not a caller that records none.
+                raise ProvenanceInputError(
+                    f"--step {step} records why each value changed, and {len(missing)} changed value(s) have no "
+                    f"reason: {shown}{more}. {how}")
+            unreasoned = (f"warning: this {step} records no reason for its {len(missing)} changed value(s) "
+                          f"({shown}{more}); `provenance summary` counts them as unrecorded. {how}")
+        if not with_values and default is None:
+            unreasoned = (f"warning: this {step} records no reason for its changes; `provenance summary` counts "
+                          "them as unrecorded. Pass --reason-default SPEC (e.g. 'rule:fix:<pattern>' or 'note:<why>')")
 
     entry: dict[str, Any] = {
         "index": len(record["entries"]),
+        "entry_version": ENTRY_VERSION,
         "step": step,
         "recorded_at": recorded_at or now_utc(),
         "actor": {k: v for k, v in actor.items() if v is not None},
@@ -1010,7 +1585,34 @@ def append(
     if diffed is not None:
         changes = {**diffed, **(changes or {})}
     if changes:
+        changes = dict(changes)
+        if default is not None:
+            changes["reason"] = default
+        if with_values:
+            changes["values"] = [group for _, group in kept]
+            omitted = _buckets(dropped)
+            if omitted:
+                changes["omitted"] = omitted
         entry["changes"] = changes
+    elif reason_default is not None:
+        raise ProvenanceInputError(f"--reason-default gives the reason for changes, and this {step} entry records none")
+    claims = cited_claims(entry)
+    if claims:
+        if new_manifest is not None:
+            manifest_doc = json.loads(new_manifest.decode("utf-8-sig"))
+        elif evidence_file.is_file():
+            manifest_doc = load_json(evidence_file, "evidence manifest")
+        else:
+            raise ProvenanceInputError(f"the reasons cite claim(s) {', '.join(claims)}, but there is no evidence "
+                                       f"manifest ({evidence_file}) to find them in")
+        unknown = [c for c in claims if c not in _claim_ids(manifest_doc)]
+        if unknown:
+            raise ProvenanceInputError(f"the reasons cite claim(s) {', '.join(unknown)}, which {evidence_file.name} does "
+                                       "not have (a claim needs an id to be cited)")
+    if unreasoned and "changes" in entry:
+        notes.append(unreasoned)
+    if raised:
+        notes.append(f"{record_file}: schema_version raised to {SCHEMA_VERSION}; its entries are unchanged")
     addresses = list(addresses)
     if addresses:
         entry["addresses"] = addresses
@@ -1042,16 +1644,35 @@ def _row_ranges(rows: list[int]) -> str:
     return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in spans)
 
 
+def _correction_claims(published: str | Path, sdrf: str | Path, note: str) -> list[tuple[str, dict[str, Any]]]:
+    """(column, claim) per changed column for `minimal_manifest`, with ids correction-1, correction-2, ..."""
+    _, detail = _diff(published, sdrf)
+    claims = []
+    for n, (column, (rows, values)) in enumerate(detail.items(), start=1):
+        span = _row_ranges(rows)
+        location = f"{column} {'row' if span.isdigit() else 'rows'} {span}" if rows else column
+        claims.append((column, {"id": f"correction-{n}", "location": location, "value": "; ".join(values),
+                                "source_ids": ["pr"], "evidence": note}))
+    return claims
+
+
+def _claim_ids(manifest: Any) -> set[str]:
+    claims = manifest.get("claims") if isinstance(manifest, dict) else None
+    return {c["id"] for c in claims or [] if isinstance(c, dict) and isinstance(c.get("id"), str)}
+
+
+def _describe_rule(rule: dict[str, Any]) -> str:
+    sides = "".join(f" {side} {json.dumps(rule[side])}" for side in ("from", "to") if side in rule)
+    occurrence = f" (occurrence {rule['occurrence']})" if "occurrence" in rule else ""
+    return f"{rule['column']}{occurrence}{sides}"
+
+
 def minimal_manifest(published: str | Path, sdrf: str | Path, dataset: str, digest: str, note: str) -> dict[str, Any]:
     """The evidence manifest `append` writes for a person's first correction of a published SDRF
     that has none: one source (the pull request description) and one claim per column that differs
-    from `published`, its value the new values and its evidence the person's note."""
-    _, detail = _diff(published, sdrf)
-    claims = []
-    for column, (rows, values) in detail.items():
-        span = _row_ranges(rows)
-        location = f"{column} {'row' if span.isdigit() else 'rows'} {span}" if rows else column
-        claims.append({"location": location, "value": "; ".join(values), "source_ids": ["pr"], "evidence": note})
+    from `published` (id correction-1, correction-2, ...), its value the new values and its evidence
+    the person's note."""
+    claims = [claim for _, claim in _correction_claims(published, sdrf, note)]
     return {
         "schema_version": 1,
         "artifact": Path(sdrf).name,
@@ -1087,6 +1708,78 @@ def _actor_label(actor: dict[str, Any]) -> str:
     return actor["name"] if "version" not in actor else f"{actor['name']} {actor['version']}"
 
 
+#: Kinds `summary` counts cells by; a reason's kind is the first of finding, claim, rule, note it
+#: has, and a rule `stamp` (or a stamp entry without a reason) is `stamp`.
+REASON_KINDS = ("finding", "claim", "rule", "note", "stamp", "unrecorded")
+_STAMP_REASON = {"rule": "stamp"}
+
+
+def reason_kind(reason: dict[str, Any] | None) -> str:
+    if not reason:
+        return "unrecorded"
+    for kind in ("finding", "claim"):
+        if kind in reason:
+            return kind
+    if "rule" in reason:
+        return "stamp" if reason["rule"] == "stamp" else "rule"
+    return "note" if "note" in reason else "unrecorded"
+
+
+def reason_label(reason: dict[str, Any] | None, record: dict[str, Any], resolutions: dict[tuple[int, int], str],
+                 manifest: dict[str, Any] | None = None) -> str:
+    """A reason for people: the finding with its review entry, category, severity and resolution;
+    the claim with its sources (kind: location) from the manifest; the rule; the note."""
+    if not reason:
+        return "unrecorded"
+    entries = record["entries"]
+    parts = []
+    if "finding" in reason:
+        target, ref = reason["finding"]["entry"], reason["finding"]["finding"]
+        findings = entries[target].get("review", {}).get("findings", []) if 0 <= target < len(entries) else []
+        position = _finding_position(findings, ref)
+        if position is None:
+            parts.append(f"finding {ref} of entries[{target}]")
+        else:
+            finding = findings[position]
+            parts.append(f"finding {ref} of review entries[{target}] ({finding['category']}, {finding['severity']}, "
+                         f"{resolutions.get((target, position), finding['resolution'])})")
+    if "claim" in reason:
+        claim = reason["claim"]
+        if manifest is None:
+            parts.append(f"claim {claim}")
+        else:
+            found = next((c for c in manifest.get("claims", []) if isinstance(c, dict) and c.get("id") == claim), None)
+            if found is None:
+                parts.append(f"claim {claim} (not in the evidence manifest)")
+            else:
+                sources = {s.get("id"): s for s in manifest.get("sources", []) if isinstance(s, dict)}
+                cited = [sources.get(sid, {"kind": "?", "location": sid}) for sid in found.get("source_ids", [])]
+                where = "; ".join(f"{s.get('kind')}: {s.get('location')}" for s in cited)
+                parts.append(f"claim {claim} ({where})" if where else f"claim {claim}")
+    if "rule" in reason:
+        parts.append("stamp" if reason["rule"] == "stamp" else f"rule {reason['rule']}")
+    if "note" in reason:
+        parts.append(f"note {json.dumps(reason['note'], ensure_ascii=False)}")
+    return " + ".join(parts)
+
+
+def _attributed(entry: dict[str, Any]) -> list[tuple[dict[str, Any] | None, int, str, dict[str, Any] | None]]:
+    """(reason, cells, column, group or None) for the changes of one entry: per group and omitted
+    bucket when it has values, else its cells_changed with changes.reason. A stamp without a
+    reason counts as stamp; any other change without one as unrecorded (reason None)."""
+    changes = entry.get("changes")
+    if not changes:
+        return []
+    fallback = _STAMP_REASON if entry["step"] == "stamp" else None
+    if "values" not in changes:
+        reason = changes.get("reason") or fallback
+        columns = changes["columns"] or ["(no column)"]
+        # The cells are not split by column: all of them go to the first.
+        return [(reason, changes["cells_changed"] if n == 0 else 0, column, None) for n, column in enumerate(columns)]
+    return [(effective_reason(item, changes) or fallback, item["cells"], item["column"], item)
+            for item in changes["values"] + changes.get("omitted", [])]
+
+
 @dataclass
 class RecordSummary:
     path: str
@@ -1104,9 +1797,19 @@ class RecordSummary:
     human_edits_after_review: list[int]
     findings: dict[str, dict[str, int]]
     cells_changed: int
+    #: One item per distinct reason over all entries: {reason, kind, label, cells, columns, entries}.
+    decisions: list[dict[str, Any]] = field(default_factory=list)
+    #: Changed cells per reason kind (REASON_KINDS); they add up to cells_changed.
+    cells_by_reason_kind: dict[str, int] = field(default_factory=dict)
+    #: Changed cells whose old and new values the record does not hold (entries without
+    #: changes.values, and omitted groups), so no check can compare them with a diff.
+    cells_unverifiable_values: int = 0
+    #: With `trail`: every group and omitted bucket, with its entry, actor and reason.
+    trail: list[dict[str, Any]] | None = None
 
     @classmethod
-    def of(cls, path: str, record: dict[str, Any]) -> RecordSummary:
+    def of(cls, path: str, record: dict[str, Any], manifest: dict[str, Any] | None = None,
+           trail: bool = False) -> RecordSummary:
         entries = record["entries"]
         models: dict[str, set[str]] = defaultdict(set)
         agents: dict[str, set[str]] = defaultdict(set)
@@ -1121,6 +1824,39 @@ class RecordSummary:
             category = entries[i]["review"]["findings"][k]["category"].strip().lower()
             findings[category][resolution] += 1
         reviews = [e for e in entries if e["step"] == "review"]
+        decisions: dict[str, dict[str, Any]] = {}
+        kinds: Counter[str] = Counter({kind: 0 for kind in REASON_KINDS})
+        unverifiable = 0
+        lines: list[dict[str, Any]] = []
+        for i, entry in enumerate(entries):
+            changes = entry.get("changes")
+            if not changes:
+                continue
+            if "values" not in changes:
+                unverifiable += changes["cells_changed"]
+            for reason, cells, column, item in _attributed(entry):
+                kinds[reason_kind(reason)] += cells
+                if item is not None and "groups" in item:
+                    unverifiable += cells
+                if reason is not None:
+                    decision = decisions.setdefault(json.dumps(reason, sort_keys=True), {
+                        "reason": reason, "kind": reason_kind(reason),
+                        "label": reason_label(reason, record, resolutions, manifest),
+                        "cells": 0, "columns": [], "entries": []})
+                    decision["cells"] += cells
+                    if column not in decision["columns"]:
+                        decision["columns"].append(column)
+                    if i not in decision["entries"]:
+                        decision["entries"].append(i)
+                if trail and item is not None:
+                    line = {"entry": i, "step": entry["step"], "actor": _actor_label(entry["actor"]),
+                            **{k: v for k, v in item.items() if k != "reason"},
+                            "reason": reason, "label": reason_label(reason, record, resolutions, manifest)}
+                    lines.append(line)
+                elif trail and cells:
+                    lines.append({"entry": i, "step": entry["step"], "actor": _actor_label(entry["actor"]),
+                                  "column": ", ".join(changes["columns"]), "cells": cells, "reason": reason,
+                                  "label": reason_label(reason, record, resolutions, manifest)})
         return cls(
             path=path,
             dataset=record["dataset"],
@@ -1135,10 +1871,49 @@ class RecordSummary:
             human_edits_after_review=human_edits_after_review(record),
             findings={c: dict(sorted(r.items())) for c, r in sorted(findings.items())},
             cells_changed=sum(e.get("changes", {}).get("cells_changed", 0) for e in entries),
+            decisions=sorted(decisions.values(), key=lambda d: (-d["cells"], d["label"])),
+            cells_by_reason_kind=dict(kinds),
+            cells_unverifiable_values=unverifiable,
+            trail=lines if trail else None,
         )
 
     def to_dict(self) -> dict[str, Any]:
-        return dict(self.__dict__)
+        return {k: v for k, v in self.__dict__.items() if not (k == "trail" and v is None)}
+
+    def _render_decisions(self) -> list[str]:
+        if not self.cells_changed and not self.decisions:
+            return []
+        changing = {e for d in self.decisions for e in d["entries"]}
+        columns = {c for d in self.decisions for c in d["columns"]}
+        unrecorded = self.cells_by_reason_kind.get("unrecorded", 0)
+        reasoned = sum(d["cells"] for d in self.decisions)
+        lines = [f"  decisions: {self.cells_changed} cells changed"
+                 + (f"; {reasoned} of them with a reason, in {len(columns)} column{'' if len(columns) == 1 else 's'} "
+                    f"by {len(changing)} entr{'y' if len(changing) == 1 else 'ies'}" if self.decisions else "")]
+        for decision in self.decisions:
+            lines.append(f"    {decision['cells']} cells ({', '.join(decision['columns'])}): {decision['label']}")
+        lines.append(f"    unrecorded (no reason in the record): {unrecorded} cells")
+        if self.cells_unverifiable_values:
+            lines.append(f"    cells whose values the record does not hold: {self.cells_unverifiable_values}")
+        return lines
+
+    def _render_trail(self) -> list[str]:
+        lines = ["  trail:"]
+        for item in self.trail or []:
+            head = f"    entries[{item['entry']}] {item['step']} by {item['actor']}: {item['column']}"
+            if "occurrence" in item:
+                head += f" (occurrence {item['occurrence']})"
+            if "groups" in item:
+                change = f"{item['groups']} more groups, {item['cells']} cells (values not recorded)"
+            elif item.get("header"):
+                change = f"header {json.dumps(item['from'])} -> {json.dumps(item['to'])}"
+            elif "from" in item:
+                change = (f"{json.dumps(item['from'], ensure_ascii=False)} -> "
+                          f"{json.dumps(item['to'], ensure_ascii=False)} ({item['cells']} cells)")
+            else:
+                change = f"{item['cells']} cells (values not recorded)"
+            lines.append(f"{head}: {change}; {item['label']}")
+        return lines
 
     def render(self) -> str:
         lines = [f"{self.dataset} ({self.artifact}): {self.entries} entries, {self.rounds} review round(s)"]
@@ -1153,6 +1928,9 @@ class RecordSummary:
         lines.append(f"  cells changed (as recorded): {self.cells_changed}")
         for category, counts in self.findings.items():
             lines.append(f"  findings {category}: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+        lines += self._render_decisions()
+        if self.trail is not None:
+            lines += self._render_trail()
         return "\n".join(lines)
 
 
@@ -1187,6 +1965,8 @@ class CorpusSummary:
         # never as reviewed. A dataset counts when any of its records is.
         human = sum(bool(s.human_edits_after_review) for s in self.records)
         human_datasets = len({s.dataset for s in self.records if s.human_edits_after_review})
+        by_kind = {kind: sum(s.cells_by_reason_kind.get(kind, 0) for s in self.records) for kind in REASON_KINDS}
+        cells = sum(by_kind.values())
         return {
             "records": len(self.records),
             "invalid_records": len(self.invalid),
@@ -1205,6 +1985,9 @@ class CorpusSummary:
             "findings_by_category": {c: dict(sorted(r.items())) for c, r in sorted(findings.items())},
             "findings_fixed_by_category": {c: r["fixed"] for c, r in sorted(findings.items()) if r.get("fixed")},
             "cells_changed": sum(s.cells_changed for s in self.records),
+            "cells_changed_by_reason_kind": by_kind,
+            "cells_with_recorded_reason_share": (
+                round((cells - by_kind["unrecorded"]) / cells, 4) if cells else None),
         }
 
     def to_dict(self) -> dict[str, Any]:
@@ -1235,6 +2018,10 @@ class CorpusSummary:
                 if t[key]:
                     lines.append(f"  {title}: " + ", ".join(f"{k} {v}" for k, v in t[key].items()))
             lines.append(f"  cells changed: {t['cells_changed']}")
+            if t["cells_with_recorded_reason_share"] is not None:
+                lines.append("  cells changed per reason kind: " + ", ".join(
+                    f"{k} {v}" for k, v in t["cells_changed_by_reason_kind"].items() if v)
+                    + f" (share with a recorded reason: {t['cells_with_recorded_reason_share']})")
             blocks.append("\n".join(lines))
         for path, errors in self.invalid.items():
             blocks.append(f"{path}: not summarised, {len(errors)} problem(s):\n"
@@ -1247,9 +2034,23 @@ def _count_sets(groups: dict[str, set[str]]) -> dict[str, int]:
     return dict(sorted(((k, len(v)) for k, v in groups.items()), key=lambda item: (-item[1], item[0])))
 
 
-def summarise(paths: Iterable[str | Path]) -> CorpusSummary:
+def _sibling_manifest(record_file: Path) -> dict[str, Any] | None:
+    """The evidence manifest next to a record (<stem>.evidence.json), or None."""
+    name = record_file.name
+    if not name.endswith(RECORD_SUFFIX):
+        return None
+    manifest_file = record_file.with_name(name[: -len(RECORD_SUFFIX)] + EVIDENCE_SUFFIX)
+    try:
+        manifest = json.loads(manifest_file.read_bytes().decode("utf-8-sig"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return manifest if isinstance(manifest, dict) else None
+
+
+def summarise(paths: Iterable[str | Path], trail: bool = False) -> CorpusSummary:
     """Summarise records, given as files or as directories searched recursively for *.provenance.json.
-    Facts and counts only: no score."""
+    Facts and counts only: no score. Claims in reasons are labelled from the sibling evidence
+    manifest when there is one; `trail` lists every changed-value group."""
     files: list[Path] = []
     corpus = CorpusSummary()
     for path in map(Path, paths):
@@ -1270,5 +2071,5 @@ def summarise(paths: Iterable[str | Path]) -> CorpusSummary:
         if errors:
             corpus.invalid[str(file)] = errors
         else:
-            corpus.records.append(RecordSummary.of(str(file), record))
+            corpus.records.append(RecordSummary.of(str(file), record, _sibling_manifest(file), trail=trail))
     return corpus
