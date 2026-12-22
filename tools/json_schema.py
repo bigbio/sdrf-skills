@@ -1,5 +1,5 @@
-"""Load and apply the JSON Schemas in tools/schemas/: the evidence manifest, the review report and
-the provenance record.
+"""Load and apply the JSON Schemas in tools/schemas/: the evidence manifest, the review report,
+the provenance record and the template-completeness report.
 
 The review gate runs under a bare ``python3`` from a Claude Code Stop hook, so this module is
 stdlib-only. It implements the subset of JSON Schema (draft 2020-12) the bundled schemas use and
@@ -18,6 +18,7 @@ SCHEMAS = {
     "evidence-manifest": SCHEMA_DIR / "evidence-manifest.schema.json",
     "review-report": SCHEMA_DIR / "review-report.schema.json",
     "provenance-record": SCHEMA_DIR / "provenance-record.schema.json",
+    "template-completeness": SCHEMA_DIR / "template-completeness.schema.json",
 }
 NON_BLANK = r"\S"
 

@@ -558,7 +558,9 @@ You were given a `.sdrf.tsv`, not an accession. Review it; do not rebuild it.
    instruments, demographics and tissues against the paper; file names, organism and instrument
    against PRIDE; batch effects, confounders and replication in the design. Write each disagreement
    as a `DISCREPANCY:` line with the evidence on both sides.
-4. **Score.** `sdrf-tools score <file>` (completeness, specificity, consistency, standards, design).
+4. **Score.** `sdrf-tools score <file>` (completeness, specificity, consistency, standards, design),
+   and `sdrf-tools completeness <file>` for the distance from template completeness (missing
+   columns, cells to fill, one `completeness/1` number; [references/template-completeness.md](references/template-completeness.md)).
 5. **Independent review.** Step 9.5 applies, including its external-reviewer case: manifest,
    provenance record, track, fresh-context `sdrf-adversarial-review`, gate. Keep and update an
    existing manifest rather than rewriting it, and continue an existing record: a re-review

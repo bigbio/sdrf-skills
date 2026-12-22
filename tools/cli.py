@@ -4,6 +4,7 @@ Usage:
   python -m tools check <file.sdrf.tsv>          # hallucination check
   python -m tools structure <file.sdrf.tsv>       # structural invariants
   python -m tools score <file.sdrf.tsv>           # quality scoring
+  python -m tools completeness <sdrf...> [--json]  # distance from template completeness (completeness/1)
   python -m tools fix <file.sdrf.tsv> [-o out]    # auto-fix
   python -m tools benchmark <PXD1> <file2> ...    # benchmark suite
   python -m tools verify <ACCESSION> [--label L]   # verify single term
@@ -124,6 +125,11 @@ def cmd_score(args: argparse.Namespace) -> int:
     report = score_sdrf(args.sdrf_file)
     print(report.summary())
     return 0
+
+
+def cmd_completeness(args: argparse.Namespace) -> int:
+    from tools.template_completeness import main as completeness_main
+    return completeness_main(args.sdrf_files, args.templates, args.json)
 
 
 def cmd_fix(args: argparse.Namespace) -> int:
@@ -252,6 +258,8 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
     if schema is None:
         if isinstance(document, dict) and isinstance(document.get("entries"), list):
             schema = "provenance-record"
+        elif isinstance(document, dict) and "metric_version" in document:
+            schema = "template-completeness"
         elif isinstance(document, dict) and "verdict" in document:
             schema = "review-report"
         else:
@@ -266,6 +274,9 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
         except ReviewGateError as e:
             print(f"error: {e}")
             return 2
+    elif schema == "template-completeness":
+        from tools.json_schema import load_schema, schema_errors
+        errors = schema_errors(load_schema(schema), document)
     else:
         errors = manifest_errors(document)
     if not errors:
@@ -717,6 +728,19 @@ def main() -> None:
     p = subparsers.add_parser("score", help="Score SDRF quality (0-100)")
     p.add_argument("sdrf_file")
 
+    # completeness
+    p = subparsers.add_parser(
+        "completeness",
+        help="How far an SDRF is from complete for its templates: per-column fill, missing columns, "
+             "one 0..1 score (metric completeness/1)",
+    )
+    p.add_argument("sdrf_files", nargs="+", metavar="sdrf")
+    p.add_argument("-t", "--template", dest="templates", action="append", default=None,
+                   help="Score against this template (name or name@version) instead of the file's "
+                        "comment[sdrf template] declaration; repeat for a union")
+    p.add_argument("--json", action="store_true",
+                   help="Machine-readable output (schema: tools/schemas/template-completeness.schema.json)")
+
     # fix
     p = subparsers.add_parser("fix", help="Auto-fix common SDRF errors")
     p.add_argument("sdrf_file")
@@ -833,7 +857,7 @@ def main() -> None:
         help="Check an evidence manifest or a review report against its JSON Schema (tools/schemas/)",
     )
     p.add_argument("file", nargs="?", help="JSON file to check")
-    schema_names = ["evidence-manifest", "provenance-record", "review-report"]
+    schema_names = ["evidence-manifest", "provenance-record", "review-report", "template-completeness"]
     p.add_argument("--schema", choices=schema_names, default=None,
                    help="Schema to check against (default: provenance-record if the file has an entries list, "
                         "review-report if it has a verdict, else evidence-manifest)")
@@ -1074,6 +1098,7 @@ def main() -> None:
         "build": cmd_build,
         "doctor": cmd_doctor,
         "score": cmd_score,
+        "completeness": cmd_completeness,
         "fix": cmd_fix,
         "benchmark": cmd_benchmark,
         "massive-files": cmd_massive_files,

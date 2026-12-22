@@ -20,6 +20,13 @@ from tools.sdrf_parser import SDRFFile, parse_sdrf, parse_modification
 # Known required/recommended columns per template
 # ---------------------------------------------------------------------------
 
+# Fallback lists for when sdrf-pipelines' template registry cannot be loaded. Normally the
+# requirement of every column comes from the templates themselves (tools.template_completeness,
+# the same merged view `sdrf-tools contract` prints), so this score and `sdrf-tools completeness`
+# read one source. These lists follow base/ms-proteomics 2.0.0: comment[technical replicate],
+# comment[sdrf version] and comment[modification parameters] are recommended there, not required
+# (earlier drafts of this module listed them as required).
+
 # Base (ms-proteomics) required columns
 BASE_REQUIRED = [
     "source name",
@@ -27,41 +34,48 @@ BASE_REQUIRED = [
     "technology type",
     "comment[data file]",
     "comment[fraction identifier]",
-    "comment[technical replicate]",
-    "comment[sdrf version]",
 ]
 
 # Columns required for ms-proteomics template
 MS_PROTEOMICS_REQUIRED = BASE_REQUIRED + [
     "characteristics[organism]",
+    "characteristics[organism part]",
     "comment[instrument]",
-    "comment[modification parameters]",
     "comment[cleavage agent details]",
     "comment[label]",
     "comment[proteomics data acquisition method]",
 ]
 
-# Columns recommended for ms-proteomics template
-# (required in older spec drafts but only recommended in ms-proteomics/1.1.0)
+# Columns recommended for ms-proteomics template (2.0.0)
 MS_PROTEOMICS_RECOMMENDED = [
+    "comment[technical replicate]",
+    "comment[sdrf version]",
+    "comment[modification parameters]",
     "comment[precursor mass tolerance]",
     "comment[fragment mass tolerance]",
 ]
 
-# Columns recommended for human studies
-HUMAN_RECOMMENDED = [
+# Human template (1.1.0): required on top of ms-proteomics, and recommended
+HUMAN_REQUIRED = [
     "characteristics[disease]",
-    "characteristics[organism part]",
-    "characteristics[cell type]",
-    "characteristics[sex]",
     "characteristics[age]",
+    "characteristics[sex]",
+]
+HUMAN_RECOMMENDED = [
+    "characteristics[cell type]",
     "characteristics[ancestry category]",
-    "characteristics[developmental stage]",
+    "characteristics[individual]",
 ]
 
 # Template -> required columns mapping
 TEMPLATE_REQUIRED: dict[str, list[str]] = {
     "ms-proteomics": MS_PROTEOMICS_REQUIRED,
+    "human": HUMAN_REQUIRED,
+    "cell-lines": [
+        "characteristics[cell line]",
+        "characteristics[cellosaurus accession]",
+        "characteristics[disease]",
+    ],
 }
 
 # Template -> recommended columns mapping
@@ -69,8 +83,6 @@ TEMPLATE_RECOMMENDED: dict[str, list[str]] = {
     "ms-proteomics": MS_PROTEOMICS_RECOMMENDED,
     "human": HUMAN_RECOMMENDED,
     "cell-lines": [
-        "characteristics[cell line]",
-        "characteristics[cellosaurus accession]",
         "characteristics[cellosaurus name]",
     ],
 }
@@ -195,32 +207,53 @@ def score_sdrf(
     return report
 
 
+def _template_requirements(sdrf: SDRFFile) -> list[tuple[str, str, str]] | None:
+    """(column, requirement, template) for the file's templates, from the template registry.
+
+    None when sdrf-pipelines' registry cannot be loaded; the caller then uses the fallback lists."""
+    try:
+        from tools import template_completeness as tc
+        _source, names, _entries, _issues = tc.resolve_templates(sdrf)
+        contract = tc._contract(tuple(names))
+    except Exception:  # noqa: BLE001 - no registry (or no usable template): fall back, never crash a score
+        return None
+    label = "+".join(n.split("@")[0] for n in names)
+    return [(c.name, c.requirement, label) for c in contract.columns]
+
+
 def _score_completeness(sdrf: SDRFFile, templates: list[str]) -> DimensionScore:
-    """Score completeness: are all required/recommended columns present?"""
+    """Score completeness: are all required/recommended columns present?
+
+    Requirement levels come from the file's templates (declared, else inferred) as the template
+    registry resolves them; the hard-coded lists are only a fallback."""
     dim = DimensionScore("Completeness", 100, 0.30)
     col_names_lower = {c.raw_name.lower() for c in sdrf.columns}
 
-    # Check required columns for each template
+    resolved = _template_requirements(sdrf)
+    if resolved is not None:
+        required = [(col, tmpl) for col, req, tmpl in resolved if req == "required"]
+        recommended = [(col, tmpl) for col, req, tmpl in resolved if req == "recommended"]
+    else:
+        required = [(c, t) for t in templates for c in TEMPLATE_REQUIRED.get(t, [])]
+        recommended = [(c, t) for t in templates for c in TEMPLATE_RECOMMENDED.get(t, [])]
+
     required_present = 0
     required_total = 0
-    for tmpl in templates:
-        for col in TEMPLATE_REQUIRED.get(tmpl, []):
-            required_total += 1
-            if col.lower() in col_names_lower:
-                required_present += 1
-            else:
-                dim.issues.append(f"Missing required column: {col} (template: {tmpl})")
+    for col, tmpl in required:
+        required_total += 1
+        if col.lower() in col_names_lower:
+            required_present += 1
+        else:
+            dim.issues.append(f"Missing required column: {col} (template: {tmpl})")
 
-    # Check recommended columns
     recommended_present = 0
     recommended_total = 0
-    for tmpl in templates:
-        for col in TEMPLATE_RECOMMENDED.get(tmpl, []):
-            recommended_total += 1
-            if col.lower() in col_names_lower:
-                recommended_present += 1
-            else:
-                dim.issues.append(f"Missing recommended column: {col}")
+    for col, _tmpl in recommended:
+        recommended_total += 1
+        if col.lower() in col_names_lower:
+            recommended_present += 1
+        else:
+            dim.issues.append(f"Missing recommended column: {col}")
 
     # Calculate score
     if required_total > 0:
@@ -434,12 +467,8 @@ def _score_design(sdrf: SDRFFile) -> DimensionScore:
     else:
         dim.issues.append("Missing characteristics[biological replicate]")
 
-    # Technical replicate column
-    checks += 1
-    if "comment[technical replicate]" in col_names_lower:
-        ok += 1
-    else:
-        dim.issues.append("Missing comment[technical replicate]")
+    # No check for comment[technical replicate]: SDRF 2.0.0 makes it recommended and forbids a
+    # placeholder 1, so its absence (one injection per sample) is not a design flaw.
 
     if checks > 0:
         dim.score = (ok / checks) * 100
