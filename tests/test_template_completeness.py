@@ -461,3 +461,21 @@ def test_not_available_where_not_permitted_is_invalid():
     assert (label.filled, label.invalid_cells, label.not_available_cells) == (1, 1, 0)
     assert any(i.code == "reserved_word_not_allowed" and i.column == "comment[label]" for i in r.issues)
     assert "1 invalid" in tc.render_text(r)
+
+
+def test_quality_score_exposes_its_requirement_basis(monkeypatch):
+    # sdrf-tools score falls back to built-in lists when the registry cannot resolve the templates;
+    # the campaign compares scores across rounds, so the basis must be visible
+    from tools.completeness import score_sdrf
+    normal = score_sdrf(sdrf(BASE, DECL_HUMAN))
+    assert normal.requirement_basis == "templates"
+    assert "fallback" not in normal.summary()
+
+    def broken(*a, **kw):
+        raise RuntimeError("registry unavailable")
+
+    monkeypatch.setattr(tc, "resolve_templates", broken)
+    fallback = score_sdrf(sdrf(BASE, DECL_HUMAN))
+    assert fallback.requirement_basis == "fallback lists"
+    assert "fallback" in fallback.completeness.issues[0]
+    assert "requirement levels: fallback lists" in fallback.summary()

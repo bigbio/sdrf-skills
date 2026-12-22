@@ -131,6 +131,10 @@ class QualityReport:
     consistency: DimensionScore = field(default_factory=lambda: DimensionScore("Consistency", 0, 0.15))
     standards: DimensionScore = field(default_factory=lambda: DimensionScore("Standards", 0, 0.15))
     design: DimensionScore = field(default_factory=lambda: DimensionScore("Design", 0, 0.15))
+    # where the completeness dimension read its requirement levels: "templates" (the template
+    # registry, as `sdrf-tools completeness` reads them) or "fallback lists" (registry unavailable).
+    # Scores with different bases are not comparable.
+    requirement_basis: str = "templates"
 
     @property
     def overall(self) -> float:
@@ -155,7 +159,8 @@ class QualityReport:
 
     def summary(self) -> str:
         lines = [
-            f"Quality Score: {self.overall:.0f}/100 ({self.grade})",
+            f"Quality Score: {self.overall:.0f}/100 ({self.grade})"
+            + (f"  [requirement levels: {self.requirement_basis}]" if self.requirement_basis != "templates" else ""),
             "",
             f"  Completeness:  {self.completeness.score:.0f}/100 {self.completeness.bar()}",
             f"  Specificity:   {self.specificity.score:.0f}/100 {self.specificity.bar()}",
@@ -198,7 +203,7 @@ def score_sdrf(
     templates = sdrf.auto_detect_templates()
     report = QualityReport(file_path=sdrf.path)
 
-    report.completeness = _score_completeness(sdrf, templates)
+    report.completeness, report.requirement_basis = _score_completeness(sdrf, templates)
     report.specificity = _score_specificity(sdrf)
     report.consistency = _score_consistency(sdrf)
     report.standards = _score_standards(sdrf, templates)
@@ -221,11 +226,12 @@ def _template_requirements(sdrf: SDRFFile) -> list[tuple[str, str, str]] | None:
     return [(c.name, c.requirement, label) for c in contract.columns]
 
 
-def _score_completeness(sdrf: SDRFFile, templates: list[str]) -> DimensionScore:
+def _score_completeness(sdrf: SDRFFile, templates: list[str]) -> tuple[DimensionScore, str]:
     """Score completeness: are all required/recommended columns present?
 
     Requirement levels come from the file's templates (declared, else inferred) as the template
-    registry resolves them; the hard-coded lists are only a fallback."""
+    registry resolves them; the hard-coded lists are only a fallback. Returns the dimension and
+    the requirement basis ("templates" or "fallback lists")."""
     dim = DimensionScore("Completeness", 100, 0.30)
     col_names_lower = {c.raw_name.lower() for c in sdrf.columns}
 
@@ -233,9 +239,13 @@ def _score_completeness(sdrf: SDRFFile, templates: list[str]) -> DimensionScore:
     if resolved is not None:
         required = [(col, tmpl) for col, req, tmpl in resolved if req == "required"]
         recommended = [(col, tmpl) for col, req, tmpl in resolved if req == "recommended"]
+        basis = "templates"
     else:
         required = [(c, t) for t in templates for c in TEMPLATE_REQUIRED.get(t, [])]
         recommended = [(c, t) for t in templates for c in TEMPLATE_RECOMMENDED.get(t, [])]
+        basis = "fallback lists"
+        dim.issues.append("Requirement levels from the built-in fallback lists (the template registry could "
+                          "not resolve the templates); not comparable with a score read from the templates")
 
     required_present = 0
     required_total = 0
@@ -267,7 +277,7 @@ def _score_completeness(sdrf: SDRFFile, templates: list[str]) -> DimensionScore:
         rec_score = 40
 
     dim.score = min(100, req_score + rec_score)
-    return dim
+    return dim, basis
 
 
 def _score_specificity(sdrf: SDRFFile) -> DimensionScore:
