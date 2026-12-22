@@ -860,38 +860,41 @@ def _compare(before: str | Path, after: str | Path) -> _Comparison:
 def _diff(before: str | Path, after: str | Path) -> tuple[dict[str, Any], dict[str, tuple[list[int], list[str]]]]:
     """`diff_tables`, plus per changed column (by header): the data rows (1-based, in `after`) of
     its changed cells and their distinct new values."""
+    # Ordered sets (dicts with None values) throughout: a large SDRF can change tens of thousands
+    # of distinct cells, and list membership tests made this quadratic.
     cmp = _compare(before, after)
-    cells_by_column: dict[tuple[str, int], tuple[list[int], list[str]]] = defaultdict(lambda: ([], []))
-    changed_columns: list[tuple[str, int]] = []
-    runs: list[str] = []
+    cells_by_column: dict[tuple[str, int], tuple[dict[int, None], dict[str, None]]] = defaultdict(lambda: ({}, {}))
+    changed_columns: dict[tuple[str, int], None] = {}
+    runs: dict[str, None] = {}
     for key, row_key, _, value in cmp.cells:
         rows, values = cells_by_column[key]
         if row_key in cmp.position and value is not None:
-            rows.append(cmp.position[row_key])
-            if value not in values:
-                values.append(value)
-        if key not in changed_columns:
-            changed_columns.append(key)
+            rows[cmp.position[row_key]] = None
+            values[value] = None
+        changed_columns[key] = None
         run = cmp.run_of[row_key]
-        if run is not None and run not in runs:
-            runs.append(run)
+        if run is not None:
+            runs[run] = None
     # An added or removed column with no data rows, or a header spelled differently, still
     # changed the file.
-    changed_columns += [key for key in cmp.order if key not in changed_columns and cmp.header_changed(key)]
+    for key in cmp.order:
+        if key not in changed_columns and cmp.header_changed(key):
+            changed_columns[key] = None
     names = cmp.names
     changes: dict[str, Any] = {
         "columns": list(dict.fromkeys(names[key] for key in cmp.order if key in changed_columns)),
         "cells_changed": len(cmp.cells),
     }
     if runs:
-        changes["runs"] = runs
-    detail: dict[str, tuple[list[int], list[str]]] = {}
+        changes["runs"] = list(runs)
+    merged: dict[str, tuple[dict[int, None], dict[str, None]]] = {}
     for key in cmp.order:
         if key in changed_columns:
-            rows, values = detail.setdefault(names[key], ([], []))
-            more_rows, more_values = cells_by_column.get(key, ([], []))
-            rows.extend(r for r in more_rows if r not in rows)
-            values.extend(v for v in more_values if v not in values)
+            rows, values = merged.setdefault(names[key], ({}, {}))
+            more_rows, more_values = cells_by_column.get(key, ({}, {}))
+            rows.update(more_rows)
+            values.update(more_values)
+    detail = {name: (list(rows), list(values)) for name, (rows, values) in merged.items()}
     return changes, detail
 
 
@@ -971,7 +974,9 @@ def _buckets(dropped: list[_Group]) -> list[dict[str, Any]]:
     buckets: dict[tuple[tuple[str, int], str], dict[str, Any]] = {}
     for key, group in dropped:
         reason = group.get("reason")
-        bucket = buckets.get((key, json.dumps(reason, sort_keys=True)))
+        # Most dropped groups have no reason of their own: skip serialising None for each of them.
+        identity = "" if reason is None else json.dumps(reason, sort_keys=True)
+        bucket = buckets.get((key, identity))
         if bucket is None:
             bucket = {"column": group["column"]}
             if "occurrence" in group:
@@ -979,7 +984,7 @@ def _buckets(dropped: list[_Group]) -> list[dict[str, Any]]:
             bucket.update({"groups": 0, "cells": 0})
             if reason is not None:
                 bucket["reason"] = reason
-            buckets[(key, json.dumps(reason, sort_keys=True))] = bucket
+            buckets[(key, identity)] = bucket
         bucket["groups"] += 1
         bucket["cells"] += group["cells"]
     return list(buckets.values())

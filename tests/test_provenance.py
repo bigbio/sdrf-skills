@@ -1575,6 +1575,22 @@ def _two_versions(tmp_path):
     return sdrf
 
 
+def test_large_sdrf_with_every_cell_changed_diffs_in_linear_time(tmp_path):
+    """23,000-row SDRFs exist; with list membership tests the diff of one with every cell changed
+    took minutes. 6,000 rows x 10 columns of distinct values must take well under a few seconds."""
+    import time
+    header = ["source name", *[f"characteristics[c{j}]" for j in range(8)], "comment[data file]"]
+    rows = [[f"s{i}", *[f"v{j}-{i}" for j in range(8)], f"run{i}.raw"] for i in range(6000)]
+    before = write_sdrf(tmp_path / "before.sdrf.tsv", rows, header)
+    after = write_sdrf(tmp_path / "after.sdrf.tsv", [[c + "x" if k < 9 else c for k, c in enumerate(r)]
+                                                     for r in rows], header)
+    start = time.perf_counter()
+    changes = diff_tables(before, after)
+    values, omitted = value_groups(before, after)
+    assert time.perf_counter() - start < 5
+    assert changes["cells_changed"] == 54000 and len(changes["runs"]) == 6000
+    assert sum(g["cells"] for g in values) + sum(b["cells"] for b in omitted) == 54000
+
 def _changed(tmp_path, sdrf):
     before = tmp_path / "before.sdrf.tsv"
     before.write_bytes(sdrf.read_bytes())
