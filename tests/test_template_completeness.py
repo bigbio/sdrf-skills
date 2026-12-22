@@ -172,6 +172,11 @@ class TestTemplates:
         r = tc.score_file(sdrf(BASE, DECL_HUMAN + ["NT=vertebrates;VV=v1.1.0"]))
         assert "mutually_exclusive_templates" in codes(r)
 
+    def test_mutual_exclusion_listed_on_one_side_is_reported_in_either_order(self):
+        # the manifest lists ms-proteomics under ms-metabolomics only
+        for order in (["ms-proteomics", "ms-metabolomics"], ["ms-metabolomics", "ms-proteomics"]):
+            assert "mutually_exclusive_templates" in codes(tc.score_file(sdrf(BASE), given=order)), order
+
 
 # ---------------------------------------------------------------------------
 # Cells
@@ -480,3 +485,27 @@ def test_quality_score_exposes_its_requirement_basis(monkeypatch):
     assert fallback.requirement_basis == "fallback lists"
     assert "fallback" in fallback.completeness.issues[0]
     assert "requirement levels: fallback lists" in fallback.summary()
+
+
+def test_cli_does_not_score_a_missing_name_as_inline_content(tmp_path, capsys, monkeypatch):
+    # parse_sdrf reads a missing name without a suffix or a separator as TSV text; the CLI must not
+    # report such a name as scored
+    monkeypatch.chdir(tmp_path)
+    good = tmp_path / "good.sdrf.tsv"
+    good.write_text(sdrf(BASE, DECL_HUMAN))
+    assert tc.main(["nosuchfile", str(good)], None, True) == 2
+    out = capsys.readouterr()
+    assert [r["file"] for r in json.loads(out.out)["reports"]] == [str(good)]
+    assert "nosuchfile" in out.err
+
+
+def test_cli_keeps_going_when_a_field_is_over_the_csv_limit(tmp_path, capsys):
+    import csv
+    big = tmp_path / "big.sdrf.tsv"
+    big.write_text("source name\tcomment[data file]\ns1\t" + "x" * (csv.field_size_limit() + 1) + "\n")
+    good = tmp_path / "good.sdrf.tsv"
+    good.write_text(sdrf(BASE, DECL_HUMAN))
+    assert tc.main([str(big), str(good)], None, True) == 2
+    out = capsys.readouterr()
+    assert [r["file"] for r in json.loads(out.out)["reports"]] == [str(good)]
+    assert "big.sdrf.tsv" in out.err and "TSV" in out.err

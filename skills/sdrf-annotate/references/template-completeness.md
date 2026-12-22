@@ -51,6 +51,19 @@ matched case-insensitively: where the column permits the word, `Not Available` c
 `not available` and is reported as `reserved_word_case`; where it does not, it is reported as
 `reserved_word_not_allowed` only.
 
+The score classifies only the two placeholders (`not available`, `not applicable`) and the wrong
+placeholders. `pooled`, `normal` and `anonymized` are ordinary values to it, like any other value:
+they are legal values in some columns (`characteristics[biological replicate]`,
+`characteristics[pooled sample]`, the `characteristics[sample type]` list, `characteristics[disease]`,
+and age, sex and individual in the human template)
+and wrong in others, and whether a value is legal in its column is the validator's check
+(`parse_sdrf validate-sdrf`), not the completeness score's.
+
+Issues and cell counters look at different things in a repeated column. Issues are raised per
+occurrence, while the counters classify the row by its best occurrence. A row with `N/A` in one
+occurrence and `not available` in another is reported as `wrong_reserved_word` and counted in
+`not_available_cells`, not `invalid_cells`.
+
 ## Formula — `metric_version: completeness/1`
 
     fill(c)  = filled rows of column c / data rows          (0 for an absent column)

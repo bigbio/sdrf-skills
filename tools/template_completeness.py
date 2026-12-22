@@ -52,6 +52,7 @@ recommended cells that still need a value (absent columns count all their rows).
 
 from __future__ import annotations
 
+import csv
 import json
 import re
 import sys
@@ -410,7 +411,9 @@ def _exclusive_issues(names: list[str]) -> list[Issue]:
     base = [n.split("@")[0] for n in names]
     for i, a in enumerate(base):
         for b in base[i + 1:]:
-            if b in (_manifest_entry(a).get("mutually_exclusive_with") or []):
+            # the manifest may list a pair on one side only, so check both
+            if (b in (_manifest_entry(a).get("mutually_exclusive_with") or [])
+                    or a in (_manifest_entry(b).get("mutually_exclusive_with") or [])):
                 out.append(Issue("mutually_exclusive_templates", f"templates {a} and {b} are mutually exclusive"))
     return out
 
@@ -448,6 +451,8 @@ def score_file(source: str | Path, given: list[str] | None = None) -> Completene
         sdrf = parse_sdrf(source)
     except UnicodeDecodeError as e:
         raise CompletenessError(f"not UTF-8 text ({e.reason} at byte {e.start})") from e
+    except csv.Error as e:  # e.g. a field over csv.field_size_limit()
+        raise CompletenessError(f"cannot be read as TSV ({e})") from e
     source_kind, names, entries, issues = resolve_templates(sdrf, given)
     # sorted: the union, and so the score, must not depend on the order templates are declared in
     contract = _contract(tuple(sorted(names)))
@@ -594,6 +599,10 @@ def main(paths: list[str], templates: list[str] | None = None, as_json: bool = F
     failed = False
     for p in paths:
         try:
+            # each argument is a file: parse_sdrf would read a missing name without a suffix or a
+            # separator as inline TSV text and score it under that name
+            if not Path(p).is_file():
+                raise FileNotFoundError(f"no such file: {p}")
             reports.append(score_file(p, templates))
         except (CompletenessError, OSError) as e:  # OSError: missing, unreadable (permissions), I/O
             print(f"error: {p}: {e}", file=sys.stderr)
