@@ -397,6 +397,7 @@ def test_metaproteomics_drops_the_sample_metadata_columns_it_excludes():
     # metaproteomics excludes sample-metadata (spec templates.yaml): with ms-proteomics, organism and
     # organism part are not required, as sdrf-pipelines' effective_schemas() (the validator) reads it
     from sdrf_pipelines.sdrf.schemas.registry import SchemaRegistry
+
     from tools.contract import template_contract
     reg = SchemaRegistry()
     union = ["metaproteomics", "ms-proteomics"]
