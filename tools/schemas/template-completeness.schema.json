@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDRF template-completeness report",
+  "description": "Output of `sdrf-tools completeness --json`: how far each SDRF is from complete for its templates. Deterministic: the same file, template registry and metric_version give the same document. Formula and cell rules: tools/template_completeness.py and skills/sdrf-annotate/references/template-completeness.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "metric_version",
+    "formula",
+    "reports"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "metric_version": {
+      "description": "Identifies the scoring formula; any change to it gets a new version.",
+      "const": "completeness/1"
+    },
+    "formula": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "reports": {
+      "type": "array",
+      "description": "One report per file that could be scored. A file that could not be read is named on stderr only and makes the exit code 2, so this list alone does not show which requested files are missing; an empty list is a batch in which no file could be scored.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "rows",
+          "templates_source",
+          "templates",
+          "metrics",
+          "distance",
+          "columns",
+          "extra_columns",
+          "issues"
+        ],
+        "properties": {
+          "file": {
+            "description": "Path of the scored SDRF; null when scored from content.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Data rows (header excluded)."
+          },
+          "templates_source": {
+            "description": "Where the template set came from: --template (given), the file's comment[sdrf template] (declared), or content-based inference (inferred).",
+            "enum": [
+              "declared",
+              "inferred",
+              "given"
+            ]
+          },
+          "templates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "scored_version",
+                "declared_version",
+                "declaration",
+                "status",
+                "chain"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "scored_version": {
+                  "description": "The template version the file was scored against: the current release for declared and inferred templates, the pinned or current one for given templates.",
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "declared_version": {
+                  "description": "Version the file declares (without 'v'); for given templates, the pin; else null.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "declaration": {
+                  "description": "The comment[sdrf template] cell the declaration came from; null unless declared.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "description": "current: declared at the current version. outdated_declaration: declares an older major version (e.g. ms-proteomics 1.1.0, sample-metadata 1.0.0), scored against the current one. older_version: an older release of the current major. unknown_version: a version never released. no_version: no version declared. inferred / given: not declared (inferred also marks a technology template added to a declaration that has none).",
+                  "enum": [
+                    "current",
+                    "outdated_declaration",
+                    "older_version",
+                    "unknown_version",
+                    "no_version",
+                    "inferred",
+                    "given"
+                  ]
+                },
+                "chain": {
+                  "description": "The template and the templates it extends, nearest first.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "required_columns_present",
+              "required_cell_fill",
+              "recommended_column_fill",
+              "optional_column_fill",
+              "not_applicable_share",
+              "completeness",
+              "capped"
+            ],
+            "properties": {
+              "required_columns_present": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "present",
+                  "total",
+                  "fraction"
+                ],
+                "properties": {
+                  "present": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "total": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "fraction": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "required_cell_fill": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "F_req: mean fill_rate over required columns."
+              },
+              "recommended_column_fill": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "F_rec: mean fill_rate over recommended columns (1 if none)."
+              },
+              "optional_column_fill": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Mean fill_rate over optional columns (reported, not scored)."
+              },
+              "not_applicable_share": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Share of filled required+recommended cells that are 'not applicable' exemptions."
+              },
+              "completeness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "(2*F_req + F_rec)/3, capped at 0.5 when a required column is absent; 0 without data rows."
+              },
+              "capped": {
+                "type": "boolean"
+              }
+            }
+          },
+          "distance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "missing_required_columns",
+              "missing_recommended_columns",
+              "required_cells_to_fill",
+              "recommended_cells_to_fill",
+              "cells_to_fill"
+            ],
+            "properties": {
+              "missing_required_columns": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "missing_recommended_columns": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required_cells_to_fill": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "recommended_cells_to_fill": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cells_to_fill": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "requirement",
+                "defined_by",
+                "present",
+                "occurrences",
+                "filled",
+                "unfilled",
+                "fill_rate",
+                "value_cells",
+                "not_applicable_cells",
+                "not_available_cells",
+                "empty_cells",
+                "invalid_cells"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "requirement": {
+                  "description": "Strictest requirement any template of the union gives the column.",
+                  "enum": [
+                    "required",
+                    "recommended",
+                    "optional"
+                  ]
+                },
+                "defined_by": {
+                  "description": "Templates (the scored ones, in name order, each followed by its ancestors nearest first) that define the column themselves.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "present": {
+                  "type": "boolean"
+                },
+                "occurrences": {
+                  "description": "How many times the column header appears (repeated multiple-cardinality columns).",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "filled": {
+                  "description": "Rows with a real value or a permitted 'not applicable' in any occurrence.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unfilled": {
+                  "description": "rows - filled (all rows when the column is absent).",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fill_rate": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "filled / rows; 0 when the column is absent or there are no rows."
+                },
+                "value_cells": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "not_applicable_cells": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Rows filled by exemption: 'not applicable' where the column permits it."
+                },
+                "not_available_cells": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Rows holding 'not available' (counted as unfilled)."
+                },
+                "empty_cells": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "invalid_cells": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Rows holding a wrong reserved word (N/A, unknown, ...) or a reserved word the column does not permit (counted as unfilled)."
+                }
+              }
+            }
+          },
+          "extra_columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "description": "SDRF columns no scored template defines (not scored)."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "column",
+                "count",
+                "message"
+              ],
+              "properties": {
+                "code": {
+                  "enum": [
+                    "unknown_template",
+                    "outdated_declaration",
+                    "unknown_version",
+                    "older_version",
+                    "no_version",
+                    "inferred_templates",
+                    "added_technology_template",
+                    "mutually_exclusive_templates",
+                    "no_data_rows",
+            "blank_column_header",
+                    "column_name_case",
+                    "reserved_word_not_allowed",
+                    "wrong_reserved_word",
+                    "reserved_word_case"
+                  ]
+                },
+                "column": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "message": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

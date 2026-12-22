@@ -156,6 +156,7 @@ cell-line enrichment, MassIVE fallback, and the review gate). Run them via the u
 ```bash
 sdrf-tools check  file.sdrf.tsv          # hallucinated terms / UNIMOD swaps; OLS errors and Cellosaurus-only cell lines are notes, not failures
 sdrf-tools score  file.sdrf.tsv          # quality score (0-100, 5 dimensions)
+sdrf-tools completeness file.sdrf.tsv [--json]  # distance from template completeness: missing columns, cells to fill, 0..1 score (completeness/1)
 sdrf-tools fix    file.sdrf.tsv -o out.tsv
 sdrf-tools verify UNIMOD:1 --label Acetyl
 sdrf-tools ols "breast carcinoma" --ontology mondo  # label -> accession

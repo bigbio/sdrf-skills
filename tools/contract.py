@@ -136,6 +136,30 @@ def value_form(column: str, section: str) -> str:
     return "free text"
 
 
+REQUIREMENT_RANK = {"required": 0, "recommended": 1, "optional": 2}
+
+
+def _req_value(req) -> str:
+    return req.value if hasattr(req, "value") else str(req)
+
+
+def _strictest_requirements(registry, templates: list[str]) -> dict[str, str]:
+    """Each column's strictest requirement over the templates of the union.
+
+    sdrf-pipelines' compile_columns_from_schemas keeps the definition of the first template that
+    has the column, so `ms-proteomics + human` read characteristics[disease] as recommended (the
+    ms-proteomics/sample-metadata level) while `human + ms-proteomics` read it as required (human's).
+    A union must satisfy every template in it, whatever order they are listed in."""
+    out: dict[str, str] = {}
+    for t in templates:
+        schema = registry.get_schema(t)
+        for col in getattr(schema, "columns", None) or []:
+            req = _req_value(col.requirement)
+            if col.name not in out or REQUIREMENT_RANK.get(req, 9) < REQUIREMENT_RANK.get(out[col.name], 9):
+                out[col.name] = req
+    return out
+
+
 def split_pins(templates: list[str]) -> tuple[list[str], dict[str, str]]:
     """Split `name@1.1.0` pins into bare names and a {name: version} map.
 
@@ -147,13 +171,20 @@ def split_pins(templates: list[str]) -> tuple[list[str], dict[str, str]]:
     for t in templates:
         name, _, version = t.partition("@")
         name = name.strip()
-        names.append(name)
-        if version.strip():
-            pins[name] = version.strip().lstrip("v")
+        if name not in names:
+            names.append(name)
+        version = version.strip().lstrip("v")
+        if version:
+            if pins.get(name, version) != version:
+                # which one wins would depend on the order the pins are listed in
+                raise ValueError(f"template {name} is pinned to two versions: {pins[name]} and {version}")
+            pins[name] = version
     return names, pins
 
 
-def template_contract(templates: list[str], terms_path: str | Path | None = None) -> Contract:
+def template_contract(templates: list[str], terms_path: str | Path | None = None, registry=None) -> Contract:
+    """The contract of a template union. `registry` lets a caller that already holds an unpinned
+    sdrf-pipelines SchemaRegistry reuse it (loading one takes a second or two); pins always get their own."""
     from sdrf_pipelines.sdrf.schemas.registry import SchemaRegistry
 
     class _PinRespectingRegistry(SchemaRegistry):
@@ -165,7 +196,10 @@ def template_contract(templates: list[str], terms_path: str | Path | None = None
             return super()._get_template_version(template_name, constraint)
 
     templates, pins = split_pins(templates)
-    registry = _PinRespectingRegistry(template_versions=pins) if pins else SchemaRegistry()
+    if pins:
+        registry = _PinRespectingRegistry(template_versions=pins)
+    elif registry is None:
+        registry = SchemaRegistry()
     for name, version in pins.items():
         loaded = registry.get_schema(name)
         if loaded is not None and str(loaded.version) != version:
@@ -175,15 +209,22 @@ def template_contract(templates: list[str], terms_path: str | Path | None = None
     if unknown:
         raise ValueError(f"unknown template(s) {unknown}; known templates: {', '.join(known)}")
     ordered, sections = registry.compile_columns_from_schemas(list(templates))
+    if len(set(templates)) > 1:
+        # compile_columns_from_schemas collects every inherited column and ignores `excludes`:
+        # metaproteomics excludes sample-metadata, so with ms-proteomics organism and organism part
+        # are not required. effective_schemas() applies it, as the validator does; keep its columns.
+        effective = {col.name for s in registry.effective_schemas(list(dict.fromkeys(templates))).values()
+                     for col in s.columns}
+        ordered = [name for name in ordered if name in effective]
     terms = load_terms(terms_path)
     defs = {name: col for sec in sections.values() for name, col in sec.items()}
+    strictest = _strictest_requirements(registry, templates)
     columns: list[ColumnSpec] = []
     for name in ordered:
         d = defs[name].model_dump()
         section = _section_of(name)
         term = terms.get(inner_name(name), {})
-        req = d["requirement"]
-        req = req.value if hasattr(req, "value") else str(req)
+        req = strictest.get(name) or _req_value(d["requirement"])
         columns.append(ColumnSpec(
             name=name, section=section, requirement=req,
             multiple=(d.get("cardinality") == "multiple"),

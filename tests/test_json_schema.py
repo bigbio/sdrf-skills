@@ -492,3 +492,19 @@ def test_cli_schema_check_detects_a_provenance_record(tmp_path, monkeypatch, cap
     path.write_text(json.dumps(record), encoding="utf-8")
     assert _cli(monkeypatch, str(path), "--schema", "provenance-record") == 1
     assert "must be numbered" in capsys.readouterr().out
+
+
+def test_annotate_step_9_5_names_the_manifest_schema(tmp_path, monkeypatch, capsys):
+    # schema-check picks a schema from the document: a completeness report saved as the manifest
+    # passes as a valid completeness report unless the check names the manifest schema
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    skill = (root / "skills/sdrf-annotate/SKILL.md").read_text(encoding="utf-8")
+    assert "sdrf-tools schema-check --schema evidence-manifest <PXD>.evidence.json" in skill
+    contract = (root / "skills/sdrf-adversarial-review/references/review-contract.md").read_text(encoding="utf-8")
+    assert "sdrf-tools schema-check --schema evidence-manifest <PXD>.evidence.json" in contract
+    path = tmp_path / "PXD000001.evidence.json"
+    path.write_text(json.dumps({"schema_version": 1, "metric_version": "completeness/1", "formula": "f",
+                                "reports": []}), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 0  # auto-detected as a completeness report
+    assert _cli(monkeypatch, str(path), "--schema", "evidence-manifest") == 1

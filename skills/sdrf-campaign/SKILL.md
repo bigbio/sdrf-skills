@@ -99,8 +99,10 @@ stops.
 ### `objective`
 There is one: **retained, evidence-backed improvement**. A round is retained only if the file
 scores no lower on `sdrf-tools score`, validation does not regress, `sdrf-tools reconcile` adds no
-finding, and every changed cell cites its evidence. The former presets
-(`maximize_valid_field_coverage`, `minimize_unknowns`, ...) are gone: they rewarded turning an
+finding, and every changed cell cites its evidence. Compare only scores with the same basis: a
+score whose first line ends in `[requirement levels: fallback lists]` (template registry
+unavailable) is not comparable with one read from the templates; rerun once the registry loads.
+The former presets (`maximize_valid_field_coverage`, `minimize_unknowns`, ...) are gone: they rewarded turning an
 honest `not available` into a guess, which is the failure the loop exists to prevent.
 
 ### `focus_fields`

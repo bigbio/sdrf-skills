@@ -8,8 +8,8 @@ explains them. Where the two disagree, the schema is right. Check a file before
 you hand it on:
 
 ```bash
-sdrf-tools schema-check <PXD>.evidence.json   # also: every source_ids entry is in sources[].id
-sdrf-tools schema-check <report.json>         # a file with a verdict is a review report
+sdrf-tools schema-check --schema evidence-manifest <PXD>.evidence.json   # also: every source_ids entry is in sources[].id
+sdrf-tools schema-check --schema review-report <report.json>   # the review report
 ```
 
 `sdrf-tools schema-check --print-schema evidence-manifest` (or `review-report`)
