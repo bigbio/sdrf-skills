@@ -563,3 +563,24 @@ def test_cli_build_with_runs(tmp_path, capsys):
     assert [r[CE] for r in rows if r["comment[data file]"] == first] == ["42 NCE"] * sum(
         1 for r in rows if r["comment[data file]"] == first)
     assert any(r[CE] != "42 NCE" for r in rows)
+
+
+def test_build_with_metaproteomics_omits_the_sample_metadata_columns_it_excludes(tmp_path):
+    # metaproteomics excludes the sample-metadata template that ms-proteomics brings in, so a build for the union
+    # neither requires nor writes characteristics[organism] or characteristics[organism part] when none is given
+    s = _tsv(tmp_path / "samples.tsv",
+             ["source name", "files", "label", "characteristics[environmental medium]"],
+             [["soil 1", "a.raw", "label free sample", "soil"], ["soil 2", "b.raw", "label free sample", "soil"]])
+    t = _tsv(tmp_path / "technical.tsv", ["column", "value"],
+             [["comment[instrument]", "NT=Q Exactive;AC=MS:1001911"],
+              ["comment[cleavage agent details]", "NT=Trypsin;AC=MS:1001251"],
+              ["comment[proteomics data acquisition method]", "NT=Data-dependent acquisition;AC=PRIDE:0000627"]])
+    f = tmp_path / "files.json"
+    f.write_text(json.dumps(["a.raw", "b.raw"]))
+    for templates in (["ms-proteomics", "metaproteomics"], ["metaproteomics", "ms-proteomics"]):
+        out = tmp_path / "out.sdrf.tsv"
+        assert build(s, t, f, templates, out) == 0
+        header = out.read_text().splitlines()[0].split("\t")
+        assert "characteristics[organism]" not in header
+        assert "characteristics[organism part]" not in header
+        assert "characteristics[environmental medium]" in header
