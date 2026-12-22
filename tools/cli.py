@@ -16,7 +16,7 @@ Usage:
   python -m tools schema-check <file.json>          # evidence manifest / review report vs. its JSON Schema
   python -m tools manifest-coverage <sdrf> <manifest> # columns with values but no evidence claim
   python -m tools manifest-scope <sdrf> <manifest>  # cells each scoped claim resolves to, and value mismatches
-  python -m tools digest <file.sdrf.tsv>            # content SHA-256 (CRLF folded to LF) for artifact_sha256
+  python -m tools digest <file.sdrf.tsv>            # content SHA-256 (CRLF, lone CR -> LF) for artifact_sha256
   python -m tools provenance append|check|summary   # the SDRF's provenance record (<stem>.provenance.json)
   python -m tools audit-existing <file.sdrf.tsv>    # audit an already-annotated dataset
   python -m tools audit-corpus --root <bigbio> [--accessions list.txt]  # campaign/corpus triage
@@ -862,7 +862,8 @@ def main() -> None:
     # digest
     p = subparsers.add_parser(
         "digest",
-        help="Print an SDRF's content SHA-256 with CRLF folded to LF, as artifact_sha256 and review receipts use",
+        help="Print an SDRF's content SHA-256 with CRLF and lone CR folded to LF, as artifact_sha256 and "
+             "review receipts use",
     )
     p.add_argument("file")
 

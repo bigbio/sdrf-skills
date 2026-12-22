@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import functools
-import hashlib
 import json
 import os
 import subprocess
@@ -28,8 +27,10 @@ from typing import Any, Iterable, Iterator
 
 if __package__:
     from .json_schema import load_schema, schema_errors
-else:  # run as a script (the Stop hook): the sibling module, never another installed `tools`
+    from .line_endings import content_digest, stream_digest
+else:  # run as a script (the Stop hook): the sibling modules, never another installed `tools`
     from json_schema import load_schema, schema_errors
+    from line_endings import content_digest, stream_digest
 
 
 SCHEMA_VERSION = 1
@@ -225,22 +226,13 @@ def artifact_digest(path: Path) -> str:
 
     Receipts are compared against baselines taken from the git blob, which is always
     LF. Hashing raw working-tree bytes makes every receipt invalid on a clone with
-    core.autocrlf=true, so CRLF is folded to LF before hashing on both sides.
+    core.autocrlf=true, so CRLF and a lone CR are folded to LF before hashing on both
+    sides (`tools.line_endings`).
     """
     if not path.exists():
         return DELETED_DIGEST
-    digest = hashlib.sha256()
-    pending_cr = b""
     with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(DIGEST_CHUNK_BYTES), b""):
-            # A \r\n straddling a chunk boundary must not survive normalization.
-            chunk = pending_cr + chunk
-            pending_cr = b""
-            if chunk.endswith(b"\r"):
-                chunk, pending_cr = chunk[:-1], b"\r"
-            digest.update(chunk.replace(b"\r\n", b"\n"))
-    digest.update(pending_cr)
-    return digest.hexdigest()
+        return stream_digest(handle, DIGEST_CHUNK_BYTES)
 
 
 def _head_digest(root: Path, rel: str) -> str:
@@ -251,7 +243,7 @@ def _ref_digest(root: Path, rel: str, ref: str) -> str:
     proc = _run_git(root, "show", f"{ref}:{rel}", check=False)
     if proc.returncode != 0:
         return DELETED_DIGEST
-    return hashlib.sha256(proc.stdout.replace(b"\r\n", b"\n")).hexdigest()
+    return content_digest(proc.stdout)
 
 
 def _decode_paths(payload: bytes) -> list[str]:

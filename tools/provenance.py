@@ -8,8 +8,8 @@ contributed. The provenance record keeps that history in a file that travels wit
 
 Each entry is one step (annotate, review, revise, stamp, manual-edit, import, bulk-update) with
 its actor and the content digest of the SDRF before and after the step (``artifact_digest``, CRLF
-folded to LF, as review receipts and ``artifact_sha256`` use). The digests chain the entries, so
-`check` can tell whether the record describes the file on disk and whether an update only appended
+and lone CR folded to LF, as review receipts and ``artifact_sha256`` use). The digests chain the
+entries, so `check` can tell whether the record describes the file on disk and whether an update only appended
 to the record it replaces. The record states facts for counting; it is not a quality score, and
 what an entry says about its actor (model, independence) is declared by whoever wrote it.
 
@@ -38,7 +38,6 @@ the package with ``--no-deps``: it imports only the standard library, ``tools.js
 from __future__ import annotations
 
 import csv
-import hashlib
 import io
 import json
 import os
@@ -52,6 +51,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.json_schema import load_schema, manifest_errors, schema_errors
+from tools.line_endings import content_digest, fold_line_endings
 from tools.review_gate import DELETED_DIGEST, artifact_digest
 
 SCHEMA_VERSION = 1
@@ -466,7 +466,7 @@ def _without_bom_digest(sdrf: Path) -> str | None:
     raw = sdrf.read_bytes()
     if not raw.startswith(b"\xef\xbb\xbf"):
         return None
-    return hashlib.sha256(raw[3:].replace(b"\r\n", b"\n")).hexdigest()
+    return content_digest(raw[3:])
 
 
 def _undeclared_columns(base_sdrf: Path, sdrf: Path, added: list[dict[str, Any]]) -> list[str]:
@@ -597,7 +597,7 @@ def now_utc() -> str:
 
 def _read_table(path: Path) -> list[list[str]]:
     try:
-        text = path.read_bytes().decode("utf-8-sig").replace("\r\n", "\n")
+        text = fold_line_endings(path.read_bytes().decode("utf-8-sig"))
     except (OSError, UnicodeDecodeError) as exc:
         raise ProvenanceInputError(f"cannot read SDRF {path} as UTF-8 text: {exc}") from exc
     return [row for row in csv.reader(io.StringIO(text), delimiter="\t") if row]
@@ -808,7 +808,7 @@ def _write_atomic(path: Path, data: bytes) -> None:
 
 def _json_indent(text: str) -> str | int | None:
     """The indentation of a JSON document's first nested line: a tab, a number of spaces, or None."""
-    match = re.search(r"\n([ \t]+)\S", text)
+    match = re.search(r"[\r\n]([ \t]+)\S", text)
     if not match:
         return None
     return "\t" if match.group(1).startswith("\t") else len(match.group(1))
@@ -831,8 +831,10 @@ def _manifest_with_digest(raw: bytes, manifest: dict[str, Any], digest: str) -> 
     text = raw.decode("utf-8-sig")
     out = json.dumps({**manifest, "artifact_sha256": digest}, indent=_json_indent(text),
                      ensure_ascii=raw.isascii())
-    if text.endswith("\n"):
-        out += "\r\n" if text.endswith("\r\n") else "\n"
+    for ending in ("\r\n", "\n", "\r"):
+        if text.endswith(ending):
+            out += ending
+            break
     return (b"\xef\xbb\xbf" if raw.startswith(b"\xef\xbb\xbf") else b"") + out.encode("utf-8")
 
 
@@ -980,7 +982,7 @@ def append(
         if errors:
             raise ProvenanceInputError("cannot write a minimal evidence manifest: " + "; ".join(errors))
         new_manifest = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-        entry["evidence_sha256"] = hashlib.sha256(new_manifest).hexdigest()
+        entry["evidence_sha256"] = content_digest(new_manifest)
         notes.append(f"wrote minimal evidence manifest {evidence_file}")
     elif evidence or evidence_file.is_file():
         if not evidence_file.is_file():
@@ -993,7 +995,7 @@ def append(
             if evidence_note:
                 notes.append(evidence_note)
             if new_manifest is not None:
-                entry["evidence_sha256"] = hashlib.sha256(new_manifest.replace(b"\r\n", b"\n")).hexdigest()
+                entry["evidence_sha256"] = content_digest(new_manifest)
     if review_report:
         if verdict is not None:
             raise ProvenanceInputError("give --review-report or --verdict, not both")

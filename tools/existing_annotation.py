@@ -31,6 +31,8 @@ import urllib.request
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 
+from tools.line_endings import fold_line_endings
+
 # Severity drives the recommendation, not the wording of the message.
 BLOCKER = "blocker"   # the annotation misrepresents the deposit
 MAJOR = "major"       # real defect, but the file still describes the right data
@@ -106,7 +108,9 @@ def _read(sdrf_text: str) -> tuple[list[str], list[list[str]]]:
     # misses, and the audit reports a clean file — the worst possible failure
     # mode for a gate.
     sdrf_text = sdrf_text.lstrip("﻿")
-    rows = list(csv.reader(io.StringIO(sdrf_text), delimiter="\t"))
+    # A lone CR ends a line like LF and CRLF (an SDRF saved with classic Mac line endings);
+    # left in place the csv reader refuses the whole file.
+    rows = list(csv.reader(io.StringIO(fold_line_endings(sdrf_text)), delimiter="\t"))
     if not rows:
         return [], []
     return rows[0], [r for r in rows[1:] if r]
