@@ -330,3 +330,42 @@ def test_blank_header_is_reported_not_listed():
     assert "" not in r.extra_columns
     assert "blank_column_header" in codes(r)
     assert schema_errors(load_schema("template-completeness"), json.loads(tc.to_json([r]))) == []
+
+
+# ---------------------------------------------------------------------------
+# Found by scoring the published corpus
+# ---------------------------------------------------------------------------
+
+def test_prerelease_version_reads_without_a_doubled_v(tmp_path):
+    # 'VV=v1.0.0-dev' is declared by real files; it used to print as 'declares vv1.0.0-dev'
+    assert [d.version for d in tc.parse_declaration_cell("NT=human;VV=v1.0.0-dev")] == ["1.0.0-dev"]
+    p = tmp_path / "x.sdrf.tsv"
+    p.write_text(sdrf(BASE, ["NT=ms-proteomics;VV=v2.0.0", "NT=human;VV=v1.0.0-dev"]))
+    r = tc.score_file(p)
+    human = next(t for t in r.templates if t["name"] == "human")
+    assert human["declared_version"] == "1.0.0-dev" and human["status"] == "unknown_version"
+    assert not any("vv" in i.message for i in r.issues)
+
+
+def test_empty_declared_name_is_no_declaration(tmp_path):
+    p = tmp_path / "x.sdrf.tsv"
+    p.write_text(sdrf(BASE, ["NT=;VV=", "@"]))
+    r = tc.score_file(p)
+    assert r.templates_source == "inferred"
+    assert "unknown_template" not in codes(r)
+
+
+def test_cli_scores_the_other_files_when_one_cannot_be_read(tmp_path, capsys):
+    good = tmp_path / "good.sdrf.tsv"
+    good.write_text(sdrf(BASE, DECL_HUMAN))
+    bad = tmp_path / "bad.sdrf.tsv"
+    bad.write_bytes(b"\xff\xfes\x00o\x00u\x00r\x00c\x00e\x00")  # UTF-16, not UTF-8
+    with pytest.raises(tc.CompletenessError, match="UTF-8"):
+        tc.score_file(bad)
+    assert tc.main([str(bad), str(good), str(tmp_path / "missing.sdrf.tsv")], None, True) == 2
+    out = capsys.readouterr()
+    doc = json.loads(out.out)  # stdout stays valid JSON
+    assert [r["file"] for r in doc["reports"]] == [str(good)]
+    assert "bad.sdrf.tsv" in out.err and "missing.sdrf.tsv" in out.err
+    assert tc.main([str(good)], ["imaginary"]) == 2
+    assert "--template" in capsys.readouterr().err

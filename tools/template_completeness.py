@@ -51,6 +51,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -137,8 +138,12 @@ class Declaration:
 def _norm_version(v: str | None) -> str | None:
     if not v:
         return None
-    m = _VERSION_RE.match(v.strip())
-    return m.group(1) if m else v.strip()
+    v = v.strip()
+    m = _VERSION_RE.match(v)
+    if m:
+        return m.group(1)
+    # not a plain release number ('v1.0.0-dev'): keep it, minus the 'v', so it reads like the others
+    return (v[1:] if v[:1] in "vV" and v[1:2].isdigit() else v) or None
 
 
 def parse_declaration_cell(cell: str) -> list[Declaration]:
@@ -181,6 +186,8 @@ def declarations(sdrf: SDRFFile) -> list[Declaration]:
         for row in sdrf.rows:
             for d in parse_declaration_cell(row.get(key, "")):
                 ident = (d.name.strip().lower(), d.version)
+                if not d.name.strip():  # 'NT=;VV=' or '@': nothing declared
+                    continue
                 if ident not in seen:
                     seen.add(ident)
                     out.append(Declaration(d.raw, d.name.strip().lower(), d.version))
@@ -423,7 +430,10 @@ _ISSUE_TEXT = {
 
 
 def score_file(source: str | Path, given: list[str] | None = None) -> CompletenessReport:
-    sdrf = parse_sdrf(source)
+    try:
+        sdrf = parse_sdrf(source)
+    except UnicodeDecodeError as e:
+        raise CompletenessError(f"not UTF-8 text ({e.reason} at byte {e.start})") from e
     source_kind, names, entries, issues = resolve_templates(sdrf, given)
     # sorted: the union, and so the score, must not depend on the order templates are declared in
     contract = _contract(tuple(sorted(names)))
@@ -558,15 +568,24 @@ def render_text(r: CompletenessReport) -> str:
 
 
 def main(paths: list[str], templates: list[str] | None = None, as_json: bool = False) -> int:
+    """Score every file. A file that cannot be scored is reported on stderr (stdout stays valid JSON
+    with --json) and the others are still scored; the exit code is then 2."""
+    if templates:  # a bad --template would fail every file the same way
+        try:
+            _contract(tuple(templates))
+        except ValueError as e:
+            print(f"error: --template: {e}", file=sys.stderr)
+            return 2
     reports = []
+    failed = False
     for p in paths:
         try:
             reports.append(score_file(p, templates))
         except (CompletenessError, FileNotFoundError) as e:
-            print(f"error: {p}: {e}")
-            return 2
+            print(f"error: {p}: {e}", file=sys.stderr)
+            failed = True
     if as_json:
         print(to_json(reports))
-    else:
+    elif reports:
         print("\n\n".join(render_text(r) for r in reports))
-    return 0
+    return 2 if failed else 0
