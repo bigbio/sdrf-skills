@@ -171,9 +171,14 @@ def split_pins(templates: list[str]) -> tuple[list[str], dict[str, str]]:
     for t in templates:
         name, _, version = t.partition("@")
         name = name.strip()
-        names.append(name)
-        if version.strip():
-            pins[name] = version.strip().lstrip("v")
+        if name not in names:
+            names.append(name)
+        version = version.strip().lstrip("v")
+        if version:
+            if pins.get(name, version) != version:
+                # which one wins would depend on the order the pins are listed in
+                raise ValueError(f"template {name} is pinned to two versions: {pins[name]} and {version}")
+            pins[name] = version
     return names, pins
 
 

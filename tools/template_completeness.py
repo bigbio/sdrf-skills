@@ -346,8 +346,8 @@ def resolve_templates(sdrf: SDRFFile, given: list[str] | None = None
     reg = _registry()
     issues: list[Issue] = []
     if given:
-        names, pins = split_pins(given)
         try:
+            names, pins = split_pins(given)
             contract = _contract(tuple(given))
         except ValueError as e:
             raise CompletenessError(str(e)) from e

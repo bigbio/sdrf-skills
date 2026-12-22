@@ -438,3 +438,17 @@ def test_all_failed_batch_output_matches_the_schema(tmp_path, capsys):
     doc = json.loads(capsys.readouterr().out)
     assert doc["reports"] == []
     assert schema_errors(load_schema("template-completeness"), doc) == []
+
+
+def test_conflicting_pins_for_one_template_are_rejected(tmp_path, capsys):
+    # the entry contract (argument order) and the scoring contract (sorted) used to keep different
+    # pins: scored_version said 1.1.0 while the columns came from 2.0.0
+    with pytest.raises(tc.CompletenessError, match="ms-proteomics"):
+        tc.score_file(sdrf(BASE), given=["ms-proteomics@2.0.0", "ms-proteomics@1.1.0"])
+    p = tmp_path / "x.sdrf.tsv"
+    p.write_text(sdrf(BASE))
+    assert tc.main([str(p)], ["ms-proteomics@2.0.0", "ms-proteomics@1.1.0"]) == 2
+    assert "--template" in capsys.readouterr().err
+    # the same pin twice, or a bare name next to its pin, is not a conflict
+    r = tc.score_file(sdrf(BASE), given=["ms-proteomics@2.0.0", "human", "ms-proteomics"])
+    assert [(t["name"], t["scored_version"]) for t in r.templates] == [("ms-proteomics", "2.0.0"), ("human", "1.1.0")]
