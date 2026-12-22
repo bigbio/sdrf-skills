@@ -3,7 +3,9 @@
 How far an SDRF is from complete **for its templates**: which template columns are missing, how
 many of their cells still need a value, and one 0..1 number that is reproducible and simple enough
 to quote in a paper. Deterministic and offline; the column set comes from the same merged template
-view `sdrf-tools contract` prints (sdrf-pipelines' registry, `extends` inheritance included).
+view `sdrf-tools contract` prints (sdrf-pipelines' registry, `extends` inheritance included;
+a template's `excludes` applied as the validator applies them, so `metaproteomics` + `ms-proteomics`
+does not require sample-metadata's organism columns).
 
 ```bash
 sdrf-tools completeness file.sdrf.tsv                    # human-readable

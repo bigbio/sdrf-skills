@@ -204,6 +204,13 @@ def template_contract(templates: list[str], terms_path: str | Path | None = None
     if unknown:
         raise ValueError(f"unknown template(s) {unknown}; known templates: {', '.join(known)}")
     ordered, sections = registry.compile_columns_from_schemas(list(templates))
+    if len(set(templates)) > 1:
+        # compile_columns_from_schemas collects every inherited column and ignores `excludes`:
+        # metaproteomics excludes sample-metadata, so with ms-proteomics organism and organism part
+        # are not required. effective_schemas() applies it, as the validator does; keep its columns.
+        effective = {col.name for s in registry.effective_schemas(list(dict.fromkeys(templates))).values()
+                     for col in s.columns}
+        ordered = [name for name in ordered if name in effective]
     terms = load_terms(terms_path)
     defs = {name: col for sec in sections.values() for name, col in sec.items()}
     strictest = _strictest_requirements(registry, templates)

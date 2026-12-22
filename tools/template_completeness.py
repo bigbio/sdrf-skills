@@ -19,8 +19,8 @@ Which templates
 
 The column set, each column's requirement level and its reserved-word permissions come from the
 merged template view built by :func:`tools.contract.template_contract` (sdrf-pipelines' own
-registry, inheritance through ``extends`` included), so this score and the validator read the same
-templates.
+registry, inheritance through ``extends`` included, a template's ``excludes`` applied as the validator
+applies them), so this score and the validator read the same templates.
 
 Cells
 -----

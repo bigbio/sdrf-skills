@@ -380,3 +380,34 @@ def test_cli_scores_the_other_files_when_one_cannot_be_read(tmp_path, capsys):
     assert "bad.sdrf.tsv" in out.err and "missing.sdrf.tsv" in out.err
     assert tc.main([str(good)], ["imaginary"]) == 2
     assert "--template" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------------------
+# Review findings
+# ---------------------------------------------------------------------------
+
+META = {k: v for k, v in BASE.items()
+        if k not in ("characteristics[organism]", "characteristics[organism part]", "characteristics[disease]",
+                     "characteristics[age]", "characteristics[sex]")}
+META = {**META, "characteristics[sample name]": ["m1", "m2"],
+        "characteristics[environmental medium]": ["NT=soil;AC=ENVO:00001998"] * 2}
+
+
+def test_metaproteomics_drops_the_sample_metadata_columns_it_excludes():
+    # metaproteomics excludes sample-metadata (spec templates.yaml): with ms-proteomics, organism and
+    # organism part are not required, as sdrf-pipelines' effective_schemas() (the validator) reads it
+    from sdrf_pipelines.sdrf.schemas.registry import SchemaRegistry
+    from tools.contract import template_contract
+    reg = SchemaRegistry()
+    union = ["metaproteomics", "ms-proteomics"]
+    effective = {c.name for s in reg.effective_schemas(union).values() for c in s.columns}
+    for order in (union, union[::-1]):
+        names = {c.name for c in template_contract(order).columns}
+        assert names == effective, order
+        assert "characteristics[organism]" not in names
+        assert "comment[instrument]" in names and "characteristics[environmental medium]" in names
+    # a single template keeps its own columns
+    assert "characteristics[organism]" in {c.name for c in template_contract(["ms-proteomics"]).columns}
+    r = tc.score_file(sdrf(META, ["NT=ms-proteomics;VV=v2.0.0", "NT=metaproteomics;VV=v1.0.0"]))
+    assert r.missing_required == []
+    assert not r.metrics()["capped"]
