@@ -385,7 +385,11 @@ def cmd_provenance(args: argparse.Namespace) -> int:
         ProvenanceInputError,
         append,
         check,
+        load_reasons,
         parse_address,
+        parse_reason,
+        parse_reason_rule,
+        reasons_template,
         summarise,
     )
 
@@ -393,13 +397,19 @@ def cmd_provenance(args: argparse.Namespace) -> int:
         if args.provenance_command == "check":
             report = check(args.sdrf_file, record_path=args.record, evidence=args.evidence,
                            base_sdrf=args.base_sdrf, base_record=args.base_record,
-                           require_review=args.require_review)
+                           require_review=args.require_review, diff_from=args.diff_from)
             print(json.dumps(report.to_dict(), indent=2) if args.json else report.render())
             return report.exit_code
         if args.provenance_command == "summary":
-            corpus = summarise(args.paths)
+            corpus = summarise(args.paths, trail=args.trail)
             print(json.dumps(corpus.to_dict(), indent=2) if args.json else corpus.render())
             return corpus.exit_code
+        if args.reasons_template:
+            if not args.diff_from:
+                print("error: --reasons-template needs --diff-from <the SDRF before the step>", file=sys.stderr)
+                return 2
+            print(json.dumps(reasons_template(args.diff_from, args.sdrf_file), indent=2, ensure_ascii=False))
+            return 0
         if args.independent and args.verdict is None:
             print("error: --independent goes with --verdict", file=sys.stderr)
             return 2
@@ -422,7 +432,11 @@ def cmd_provenance(args: argparse.Namespace) -> int:
             independent=args.independent, findings=args.findings, changes=changes, diff_from=args.diff_from,
             addresses=[parse_address(a) for a in args.addresses or []], evidence=args.evidence,
             cost=cost or None, note=args.note, recorded_at=args.recorded_at,
-            keep_evidence_digest=args.keep_evidence_digest, messages=messages,
+            keep_evidence_digest=args.keep_evidence_digest,
+            reasons=(load_reasons(args.reasons) if args.reasons else [])
+            + [parse_reason_rule(r) for r in args.reason or []],
+            reason_default=parse_reason(args.reason_default) if args.reason_default else None,
+            messages=messages,
         )
     except ProvenanceInputError as e:
         print(f"error: {e}", file=sys.stderr)
@@ -910,6 +924,19 @@ def main() -> None:
     pa.add_argument("--keep-evidence-digest", action="store_true",
                     help="manual-edit / bulk-update: leave the manifest's artifact_sha256 as it is (by default it "
                          "moves to the new digest when it described the version just edited)")
+    pa.add_argument("--reason", action="append", default=None, metavar="COLUMN=SPEC",
+                    help="Why the column's values changed (repeatable). SPEC: finding:ENTRY:FINDING, claim:ID, "
+                         "rule:ID, note:TEXT, joined with + (note: takes the rest), e.g. "
+                         "'characteristics[age]=finding:1:0+claim:age-1'. A finding must also be in --addresses, a "
+                         "claim must be an id in the evidence manifest")
+    pa.add_argument("--reasons", default=None, metavar="FILE",
+                    help="JSON list of {column, occurrence?, from?, to?, reason}: the most specific item that matches "
+                         "a changed value gives its reason ((column, from, to), then (column, to), then column)")
+    pa.add_argument("--reason-default", default=None, metavar="SPEC",
+                    help="The reason of every changed value without one (changes.reason). revise, bulk-update and "
+                         "manual-edit need a reason for every changed value; this alone is enough")
+    pa.add_argument("--reasons-template", action="store_true",
+                    help="With --diff-from: print the changed values as a reasons file to fill in, and write nothing")
     pa.add_argument("--input-tokens", type=int, default=None)
     pa.add_argument("--output-tokens", type=int, default=None)
     pa.add_argument("--usd", type=float, default=None)
@@ -935,6 +962,8 @@ def main() -> None:
     pc.add_argument("--base-sdrf", default=None, help="The published SDRF this file replaces")
     pc.add_argument("--base-record", default=None,
                     help="The published record (with --base-sdrf): the new record must start with its entries")
+    pc.add_argument("--diff-from", default=None,
+                    help="The SDRF before an entry: compare that entry's recorded values with the real diff")
     pc.add_argument("--require-review", action="store_true",
                     help="Require an independent PASS review of the final content (a person's manual-edit entries "
                          "may follow it, and may be all an update adds to the published file) and no open "
@@ -942,9 +971,12 @@ def main() -> None:
     pc.add_argument("--json", action="store_true", help="Machine-readable output")
     ps = prov_sub.add_parser(
         "summary",
-        help="Counts per record and for a corpus: rounds, models per role, verdicts, findings, cells changed",
+        help="Counts per record and for a corpus: rounds, models per role, verdicts, findings, cells changed "
+             "and the reasons recorded for them",
     )
     ps.add_argument("paths", nargs="+", help="Records, or directories searched for *.provenance.json")
+    ps.add_argument("--trail", action="store_true",
+                    help="Also list every changed-value group: entry, actor, column, from -> to, cells, reason")
     ps.add_argument("--json", action="store_true", help="Machine-readable output")
 
     # reconcile

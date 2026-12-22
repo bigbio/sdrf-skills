@@ -24,7 +24,7 @@ NON_BLANK = r"\S"
 _ANNOTATIONS = {"$schema", "$id", "$comment", "title", "description", "examples"}
 _SUPPORTED = {
     "type", "const", "enum", "properties", "required", "additionalProperties",
-    "items", "minItems", "minLength", "pattern", "if", "then", "else", "allOf", "minimum", "maximum",
+    "items", "minItems", "minLength", "minProperties", "pattern", "if", "then", "else", "allOf", "minimum", "maximum",
 }
 _TYPES = {
     "object": lambda v: isinstance(v, dict),
@@ -124,6 +124,9 @@ def schema_errors(schema: dict[str, Any] | bool, instance: Any, path: str = "") 
                 errors.extend(schema_errors(schema["items"], item, f"{path}[{index}]"))
     if isinstance(instance, dict):
         prefix = f"{path}." if path else ""
+        if len(instance) < schema.get("minProperties", 0):
+            errors.append(f"{where} must have at least {schema['minProperties']} propert"
+                          + ("y" if schema["minProperties"] == 1 else "ies"))
         for name in schema.get("required", []):
             if name not in instance:
                 errors.append(f"{prefix}{name} is required")

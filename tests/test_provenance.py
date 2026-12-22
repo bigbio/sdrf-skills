@@ -7,6 +7,7 @@ import copy
 import json
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -14,15 +15,22 @@ import pytest
 from tools import provenance
 from tools.json_schema import load_schema, schema_errors
 from tools.provenance import (
+    GROUPS_PER_COLUMN,
+    GROUPS_PER_ENTRY,
     ProvenanceInputError,
     append,
     check,
     diff_tables,
     effective_resolutions,
+    load_reasons,
     parse_address,
+    parse_reason,
+    parse_reason_rule,
+    reasons_template,
     record_errors,
     reviewed_final,
     summarise,
+    value_groups,
 )
 from tools.review_gate import artifact_digest
 
@@ -465,8 +473,14 @@ def test_append_round_trip(tmp_path, monkeypatch):
     before.write_bytes(sdrf.read_bytes())
     write_sdrf(sdrf, [["S2", "Homo sapiens", "run 1", "r1.raw"], ["S1", "Homo sapiens", "run 2", "r2.raw"]])
     _, revise = append(sdrf, step="revise", actor=AGENT, diff_from=before,
-                       addresses=[parse_address("1:0=fixed")])
-    assert revise["changes"] == {"columns": ["source name"], "cells_changed": 2, "runs": ["r1.raw", "r2.raw"]}
+                       addresses=[parse_address("1:0=fixed")], reasons=[parse_reason_rule("source name=finding:1:0")])
+    assert revise["entry_version"] == 2
+    assert revise["changes"] == {
+        "columns": ["source name"], "cells_changed": 2, "runs": ["r1.raw", "r2.raw"],
+        "values": [{"column": "source name", "from": "S1", "to": "S2", "cells": 1, "runs": ["r1.raw"],
+                    "reason": {"finding": {"entry": 1, "finding": 0}}},
+                   {"column": "source name", "from": "S2", "to": "S1", "cells": 1, "runs": ["r2.raw"],
+                    "reason": {"finding": {"entry": 1, "finding": 0}}}]}
 
     report.write_text(json.dumps(_review_report(sdrf, "PASS")), encoding="utf-8")
     append(sdrf, step="review", actor=REVIEWER, review_report=report)
@@ -806,7 +820,8 @@ def test_bulk_update_moves_the_evidence_digest_of_a_compact_manifest(tmp_path, m
     evidence = _manifest(sdrf, artifact_digest(sdrf))
     evidence.write_text(json.dumps(json.loads(evidence.read_text(encoding="utf-8"))), encoding="utf-8")
     append(sdrf, step="annotate", actor=AGENT)
-    append(sdrf, step="bulk-update", actor=STAMPER, diff_from=_edit(sdrf, tmp_path))
+    append(sdrf, step="bulk-update", actor=STAMPER, diff_from=_edit(sdrf, tmp_path),
+           reason_default={"rule": "fix:organism"})
     assert json.loads(evidence.read_text(encoding="utf-8"))["artifact_sha256"] == artifact_digest(sdrf)
     assert "\n" not in evidence.read_text(encoding="utf-8")
 
@@ -859,7 +874,8 @@ def test_keep_evidence_digest_and_other_steps_leave_the_manifest_alone(tmp_path,
         original = evidence.read_bytes()
         append(sdrf, step="annotate", actor=AGENT)
         write_sdrf(sdrf, [["PXD000001-" + r[0], *r[1:]] for r in ROWS])
-        append(sdrf, step=step, actor=actor, changes={"columns": ["source name"], "cells_changed": 2})
+        append(sdrf, step=step, actor=actor, changes={"columns": ["source name"], "cells_changed": 2},
+               reason_default={"note": "renamed"} if step == "revise" else None)
         assert evidence.read_bytes() == original, step
 
 
@@ -1028,7 +1044,8 @@ def test_cli_append_changes_flags(tmp_path, monkeypatch, capsys):
                 "--columns", "source name", "--cells-changed", "0", "--note", "declared by hand",
                 "--input-tokens", "10", "--usd", "0.5") == 0
     doc = json.loads(sdrf.with_name("PXD000001.provenance.json").read_text(encoding="utf-8"))
-    assert doc["entries"][1]["changes"] == {"columns": ["source name"], "cells_changed": 0}
+    assert doc["entries"][1]["changes"] == {"columns": ["source name"], "cells_changed": 0,
+                                            "reason": {"note": "declared by hand"}}
     assert doc["entries"][1]["cost"] == {"input_tokens": 10, "usd": 0.5}
 
 
@@ -1157,8 +1174,10 @@ def test_first_correction_starts_from_diff_from_and_writes_a_minimal_manifest(tm
     assert manifest_errors(manifest) == []
     assert manifest["artifact_sha256"] == artifact_digest(sdrf) and manifest["dataset"] == "PXD000001"
     assert manifest["sources"] == [{"id": "pr", "kind": "correction", "location": "pull request description"}]
-    assert manifest["claims"] == [{"location": "characteristics[organism] rows 1-2", "value": "Mus musculus",
-                                   "source_ids": ["pr"], "evidence": note}]
+    assert manifest["claims"] == [{"id": "correction-1", "location": "characteristics[organism] rows 1-2",
+                                   "value": "Mus musculus", "source_ids": ["pr"], "evidence": note}]
+    assert first["changes"]["reason"] == {"note": note}
+    assert [g["reason"] for g in first["changes"]["values"]] == [{"claim": "correction-1"}]
     assert first["evidence_sha256"] == artifact_digest(evidence)
     report = check(sdrf, evidence=evidence, base_sdrf=published, require_review=True)
     assert report.problems == [] and report.published_content_only_human_edits
@@ -1172,7 +1191,7 @@ def test_first_correction_needs_a_note_for_the_manifest(tmp_path, monkeypatch):
     assert not sdrf.with_name("PXD000001.provenance.json").exists()
     assert not sdrf.with_name("PXD000001.evidence.json").exists()
     # An agent's edit gets no manifest written for it.
-    append(sdrf, step="manual-edit", actor=AGENT, diff_from=published)
+    append(sdrf, step="manual-edit", actor=AGENT, diff_from=published, reason_default={"rule": "spec:organism"})
     assert not sdrf.with_name("PXD000001.evidence.json").exists()
 
 
@@ -1307,3 +1326,515 @@ def test_append_refuses_an_sdrf_with_conflict_markers(tmp_path, monkeypatch):
     with pytest.raises(ProvenanceInputError, match="git conflict markers"):
         append(sdrf, step="manual-edit", actor=HUMAN, diff_from=published, note="n")
     assert not sdrf.with_name("PXD000001.provenance.json").exists()
+
+
+# --- per-change values and reasons (entry_version 2) -----------------------------------------------
+
+V_HEADER = ["source name", "characteristics[age]", "characteristics[sex]", "assay name", "comment[data file]"]
+
+
+def v_rows(n=4, age="not available", sex="female"):
+    return [[f"S{r}", age, sex, f"run {r}", f"r{r}.raw"] for r in range(1, n + 1)]
+
+
+def full_record_v2() -> dict:
+    """full_record with schema_version 2, every entry marked, and the revise carrying values and reasons."""
+    doc = full_record()
+    doc["schema_version"] = 2
+    for item in doc["entries"]:
+        item["entry_version"] = 2
+    doc["entries"][2]["changes"] = {
+        "columns": ["source name", "characteristics[age]"], "cells_changed": 3,
+        "values": [{"column": "source name", "from": "S1", "to": "S2", "cells": 1,
+                    "reason": {"finding": {"entry": 1, "finding": "F1"}, "claim": "samples"}},
+                   {"column": "characteristics[age]", "from": "not available", "to": "45Y", "cells": 2}],
+        "reason": {"rule": "spec:age"}}
+    return doc
+
+
+def _v2(path, value):
+    def build():
+        doc = full_record_v2()
+        target = doc
+        for key in path[:-1]:
+            target = target[key]
+        if value is _DELETE:
+            del target[path[-1]]
+        else:
+            target[path[-1]] = value
+        return doc
+    return build
+
+
+V2_SCHEMA_CASES = {
+    "empty reason": _v2(("entries", 2, "changes", "reason"), {}),
+    "unknown reason key": _v2(("entries", 2, "changes", "reason"), {"why": "x"}),
+    "rule with spaces": _v2(("entries", 2, "changes", "reason"), {"rule": "Fix Organism"}),
+    "group without to": _v2(("entries", 2, "changes", "values", 1, "to"), _DELETE),
+    "header false": _v2(("entries", 2, "changes", "values", 1, "header"), False),
+    "schema version 3": _v2(("schema_version",), 3),
+    "entry version 1": _v2(("entries", 0, "entry_version"), 1),
+    "omitted without cells": _v2(("entries", 2, "changes", "omitted"), [{"column": "source name", "groups": 1}]),
+}
+
+V2_RULE_CASES = {
+    "entry_version in a v1 record": (_v2(("schema_version",), 1), "needs schema_version 2"),
+    "marker dropped": (_v2(("entries", 3, "entry_version"), _DELETE), "every entry after it"),
+    "values without marker": (
+        lambda: {**record(*full_record_v2()["entries"]), "schema_version": 2,
+                 "entries": [{k: v for k, v in e.items() if k != "entry_version"} for e in full_record_v2()["entries"]]},
+        "only an entry with entry_version 2"),
+    "cells do not add up": (_v2(("entries", 2, "changes", "cells_changed"), 4), "values and omitted hold 3 cells"),
+    "column not declared": (_v2(("entries", 2, "changes", "columns"), ["source name"]),
+                            "which changes.columns does not list"),
+    "declared column without group": (_v2(("entries", 2, "changes", "columns"),
+                                          ["source name", "characteristics[age]", "assay name"]),
+                                      "which no group in changes.values"),
+    "duplicate group": (lambda: _dup(), "repeats an earlier group"),
+    "header group with cells": (_v2(("entries", 2, "changes", "values", 0, "header"), True), "header group"),
+    "finding not in addresses": (_v2(("entries", 2, "addresses"), _DELETE), "addresses does not list"),
+    "finding of a non-review": (_v2(("entries", 2, "changes", "values", 0, "reason"),
+                                    {"finding": {"entry": 0, "finding": 0}}), "not an earlier review entry"),
+    "unknown finding": (_v2(("entries", 2, "changes", "values", 0, "reason"),
+                            {"finding": {"entry": 1, "finding": "F9"}}), "does not have"),
+    "rejected finding as reason": (_v2(("entries", 2, "addresses", 0, "resolution"), "rejected"),
+                                   "a rejected finding changes no cell"),
+    "revise without reason": (_v2(("entries", 2, "changes", "reason"), _DELETE), "have no reason"),
+    "manual counts without reason": (
+        _v2(("entries", 2, "changes"), {"columns": ["source name"], "cells_changed": 1}), "needs changes.reason"),
+    "omitted without values": (
+        _v2(("entries", 2, "changes"), {"columns": ["source name"], "cells_changed": 1, "reason": {"note": "n"},
+                                        "omitted": [{"column": "source name", "groups": 1, "cells": 1}]}),
+        "needs changes.values"),
+}
+
+
+def _dup():
+    doc = full_record_v2()
+    values = doc["entries"][2]["changes"]["values"]
+    values.append(copy.deepcopy(values[0]))
+    doc["entries"][2]["changes"]["cells_changed"] = 4
+    return doc
+
+
+def test_v2_record_is_valid_and_reason_schemas_agree():
+    assert record_errors(full_record_v2()) == []
+    changes = load_schema("provenance-record")["properties"]["entries"]["items"]["properties"]["changes"]["properties"]
+    copies = [changes["reason"], changes["values"]["items"]["properties"]["reason"],
+              changes["omitted"]["items"]["properties"]["reason"]]
+    assert all({k: v for k, v in c.items() if k != "description"} ==
+               {k: v for k, v in copies[1].items() if k != "description"} for c in copies)
+
+
+@pytest.mark.parametrize("case", sorted(V2_SCHEMA_CASES))
+def test_v2_schema_rejects(case):
+    assert schema_errors(load_schema("provenance-record"), V2_SCHEMA_CASES[case]())
+
+
+@pytest.mark.parametrize("case", sorted(V2_RULE_CASES))
+def test_v2_rules_reject(case):
+    build, message = V2_RULE_CASES[case]
+    doc = build()
+    assert schema_errors(load_schema("provenance-record"), doc) == []
+    errors = record_errors(doc)
+    assert any(message in e for e in errors), errors
+
+
+@pytest.mark.parametrize("factory", [full_record_v2, *V2_SCHEMA_CASES.values(),
+                                     *(b for b, _ in V2_RULE_CASES.values())])
+def test_v2_validator_agrees_with_reference_implementation(factory):
+    jsonschema = pytest.importorskip("jsonschema")
+    document = factory()
+    schema = load_schema("provenance-record")
+    assert (schema_errors(schema, document) == []) == jsonschema.Draft202012Validator(schema).is_valid(document)
+
+
+def test_min_properties_in_the_bundled_validator():
+    schema = {"type": "object", "minProperties": 1}
+    assert schema_errors(schema, {}) == ["document must have at least 1 property"]
+    assert schema_errors(schema, {"a": 1}) == []
+
+
+def test_v1_records_stay_valid_and_v2_stamp_needs_no_reason():
+    assert record_errors(full_record()) == []
+    doc = full_record_v2()
+    doc["entries"][4]["changes"]["values"] = [
+        {"column": "source name", "from": "S2", "to": "PXD000001-S2", "cells": 2},
+        {"column": "comment[sdrf annotation tool]", "from": None, "to": "x", "cells": 2}]
+    assert record_errors(doc) == []
+
+
+# value_groups
+
+def test_value_groups_group_and_order(tmp_path):
+    before = write_sdrf(tmp_path / "a.sdrf.tsv", v_rows(), V_HEADER)
+    rows = v_rows()
+    for r in (0, 1, 2):
+        rows[r][1] = "45Y"
+    rows[3][1] = "50Y"
+    rows[0][2] = "male"
+    after = write_sdrf(tmp_path / "b.sdrf.tsv", rows, V_HEADER)
+    values, omitted = value_groups(before, after)
+    assert omitted == []
+    assert values == [
+        {"column": "characteristics[age]", "from": "not available", "to": "45Y", "cells": 3,
+         "runs": ["r1.raw", "r2.raw", "r3.raw"]},
+        {"column": "characteristics[age]", "from": "not available", "to": "50Y", "cells": 1, "runs": ["r4.raw"]},
+        {"column": "characteristics[sex]", "from": "female", "to": "male", "cells": 1, "runs": ["r1.raw"]},
+    ]
+    assert sum(g["cells"] for g in values) == diff_tables(before, after)["cells_changed"]
+    # A change of every row lists no runs.
+    after = write_sdrf(tmp_path / "c.sdrf.tsv", v_rows(age="45Y"), V_HEADER)
+    assert value_groups(before, after)[0] == [
+        {"column": "characteristics[age]", "from": "not available", "to": "45Y", "cells": 4}]
+
+
+def test_value_groups_repeated_columns_and_header_changes(tmp_path):
+    header = ["source name", "comment[modification parameters]", "comment[modification parameters]",
+              "comment[data file]"]
+    before = write_sdrf(tmp_path / "a.sdrf.tsv", [["S1", "NT=Oxidation", "NT=Acetyl", "r1.raw"]], header)
+    after = write_sdrf(tmp_path / "b.sdrf.tsv", [["S1", "NT=Oxidation", "NT=Phospho", "r1.raw", "trypsin"]],
+                       ["Source Name", *header[1:], "comment[cleavage agent details]"])
+    values, _ = value_groups(before, after)
+    assert values == [
+        {"column": "Source Name", "header": True, "from": "source name", "to": "Source Name", "cells": 0},
+        {"column": "comment[modification parameters]", "occurrence": 1, "from": "NT=Acetyl", "to": "NT=Phospho",
+         "cells": 1},
+        {"column": "comment[cleavage agent details]", "header": True, "from": None,
+         "to": "comment[cleavage agent details]", "cells": 0},
+        {"column": "comment[cleavage agent details]", "from": None, "to": "trypsin", "cells": 1},
+    ]
+
+
+def test_value_groups_added_and_removed_rows(tmp_path):
+    before = write_sdrf(tmp_path / "a.sdrf.tsv", v_rows(3), V_HEADER)
+    rows = v_rows(3)[:2] + [["S9", "not available", "female", "run 9", "r9.raw"]]
+    after = write_sdrf(tmp_path / "b.sdrf.tsv", rows, V_HEADER)
+    values, _ = value_groups(before, after)
+    removed = [g for g in values if g["to"] is None]
+    added = [g for g in values if g["from"] is None]
+    assert {g["runs"][0] for g in removed} == {"r3.raw"} and len(removed) == 5
+    assert {g["runs"][0] for g in added} == {"r9.raw"} and len(added) == 5
+    assert values[0] == {"column": "source name", "from": None, "to": "S9", "cells": 1, "runs": ["r9.raw"]}
+    assert values[1] == {"column": "source name", "from": "S3", "to": None, "cells": 1, "runs": ["r3.raw"]}
+
+
+def test_value_groups_caps_and_omitted_buckets(tmp_path):
+    n = GROUPS_PER_ENTRY + 30
+    header = ["source name", "assay name", "characteristics[age]", "characteristics[sex]", "technical replicate",
+              "comment[data file]"]
+    before = write_sdrf(tmp_path / "a.sdrf.tsv",
+                        [[f"S{r}", f"run {r}", "a", "b", "1", f"r{r}.raw"] for r in range(n)], header)
+    after = write_sdrf(tmp_path / "b.sdrf.tsv",
+                       [[f"X{r}", f"assay {r}", f"{r}Y", f"s{r}", str(r + 2), f"r{r}.raw"] for r in range(n)], header)
+    values, omitted = value_groups(before, after)
+    per_column = Counter(g["column"] for g in values)
+    assert len(values) == GROUPS_PER_ENTRY
+    assert max(per_column.values()) == GROUPS_PER_COLUMN
+    assert list(per_column) == header[:5]
+    assert omitted[0] == {"column": "source name", "groups": n - GROUPS_PER_COLUMN, "cells": n - GROUPS_PER_COLUMN}
+    assert sum(g["cells"] for g in values) + sum(b["cells"] for b in omitted) == 5 * n
+    assert sum(b["groups"] for b in omitted) == 5 * n - GROUPS_PER_ENTRY
+
+
+def test_runs_left_out_past_twenty_files(tmp_path):
+    before = write_sdrf(tmp_path / "a.sdrf.tsv", v_rows(30), V_HEADER)
+    rows = v_rows(30)
+    for row in rows[:25]:
+        row[1] = "45Y"
+    values, _ = value_groups(before, write_sdrf(tmp_path / "b.sdrf.tsv", rows, V_HEADER))
+    assert values == [{"column": "characteristics[age]", "from": "not available", "to": "45Y", "cells": 25}]
+
+
+# reasons: parsing and matching
+
+def test_parse_reason():
+    assert parse_reason("finding:1:0+claim:age-1") == {"finding": {"entry": 1, "finding": 0}, "claim": "age-1"}
+    assert parse_reason("finding:2:id:7") == {"finding": {"entry": 2, "finding": "7"}}
+    assert parse_reason("finding:2:F1 + rule:fix:organism") == {"finding": {"entry": 2, "finding": "F1"},
+                                                              "rule": "fix:organism"}
+    assert parse_reason("rule:stamp+note:a + b = c") == {"rule": "stamp", "note": "a + b = c"}
+    assert parse_reason_rule("characteristics[age]=note:x=y") == {"column": "characteristics[age]",
+                                                                  "reason": {"note": "x=y"}}
+    for bad in ("", "why:x", "claim:", "rule:Has Space", "finding:1", "claim:a+claim:b", "finding:1:0=fixed"):
+        with pytest.raises(ProvenanceInputError):
+            parse_reason(bad)
+    with pytest.raises(ProvenanceInputError, match="COLUMN=SPEC"):
+        parse_reason_rule("note:x")
+
+
+def _two_versions(tmp_path):
+    sdrf = write_sdrf(tmp_path / "PXD000001" / "PXD000001.sdrf.tsv", v_rows(), V_HEADER)
+    return sdrf
+
+
+def _changed(tmp_path, sdrf):
+    before = tmp_path / "before.sdrf.tsv"
+    before.write_bytes(sdrf.read_bytes())
+    rows = v_rows()
+    rows[0][1] = rows[1][1] = "45Y"
+    rows[2][1] = "50Y"
+    rows[3][2] = "male"
+    write_sdrf(sdrf, rows, V_HEADER)
+    return before
+
+
+def _annotated_and_failed(tmp_path, monkeypatch, manifest=True):
+    """annotate -> FAIL review with findings 0 (age) and F2 (sex); then the SDRF is edited."""
+    _times(monkeypatch)
+    sdrf = _two_versions(tmp_path)
+    if manifest:
+        evidence = sdrf.with_name("PXD000001.evidence.json")
+        evidence.write_text(json.dumps({
+            "schema_version": 1, "artifact": sdrf.name, "dataset": "PXD000001",
+            "sources": [{"id": "paper", "kind": "publication", "location": "PMC123 Methods"}],
+            "claims": [{"id": "age-1", "location": "characteristics[age]", "value": "45Y; 50Y",
+                        "source_ids": ["paper"], "evidence": "Table 1"},
+                       {"location": "characteristics[sex]", "value": "male", "source_ids": ["paper"],
+                        "evidence": "Table 1"}]}), encoding="utf-8")
+    append(sdrf, step="annotate", actor=AGENT)
+    findings = tmp_path / "findings.json"
+    findings.write_text(json.dumps([
+        {"severity": "important", "category": "sample_assignment", "location": "characteristics[age]"},
+        {"id": "F2", "severity": "minor", "category": "sample_assignment", "location": "characteristics[sex]"}]))
+    append(sdrf, step="review", actor=REVIEWER, verdict="FAIL", independent=True, findings=findings)
+    return sdrf, _changed(tmp_path, sdrf)
+
+
+def test_reasons_file_precedence(tmp_path, monkeypatch):
+    sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
+    rules_file = tmp_path / "reasons.json"
+    rules_file.write_text(json.dumps([
+        {"column": "characteristics[age]", "reason": {"finding": {"entry": 1, "finding": 0}}},
+        {"column": "characteristics[age]", "to": "50Y", "reason": {"claim": "age-1"}},
+        {"column": "Characteristics[Age]", "from": "not available", "to": "50Y", "cells": 1,
+         "reason": {"finding": {"entry": 1, "finding": 0}, "claim": "age-1"}},
+        {"column": "characteristics[sex]", "reason": {"finding": {"entry": 1, "finding": "F2"}}},
+    ]))
+    rules = load_reasons(rules_file)
+    rules[1]["to"] = "45Y"  # (column, to) beats the column rule
+    _, revise = append(sdrf, step="revise", actor=AGENT, diff_from=before, reasons=rules,
+                       addresses=[parse_address("1:0=fixed"), parse_address("1:F2=fixed")])
+    reasons = {(g["column"], g["to"]): g["reason"] for g in revise["changes"]["values"]}
+    assert reasons == {
+        ("characteristics[age]", "45Y"): {"claim": "age-1"},
+        ("characteristics[age]", "50Y"): {"finding": {"entry": 1, "finding": 0}, "claim": "age-1"},
+        ("characteristics[sex]", "male"): {"finding": {"entry": 1, "finding": "F2"}},
+    }
+    assert "reason" not in revise["changes"]
+    assert check(sdrf, diff_from=before).values_verified == [2]
+
+
+def test_reasons_template_lists_the_groups_and_writes_nothing(tmp_path, monkeypatch, capsys):
+    sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
+    record_file = sdrf.with_name("PXD000001.provenance.json")
+    stored = record_file.read_bytes()
+    template = reasons_template(before, sdrf)
+    assert template[0] == {"column": "characteristics[age]", "from": "not available", "to": "45Y", "cells": 2,
+                           "reason": {}}
+    agent = ["--actor-kind", "agent", "--actor-name", "sdrf-annotate", "--role", "producer", "--model", "m"]
+    assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "revise", *agent,
+                "--diff-from", str(before), "--reasons-template") == 0
+    assert json.loads(capsys.readouterr().out) == template
+    assert record_file.read_bytes() == stored
+    filled = tmp_path / "filled.json"
+    filled.write_text(json.dumps(template))
+    with pytest.raises(ProvenanceInputError, match="fill in its reason"):
+        load_reasons(filled)
+
+
+def test_missing_and_stale_reasons_are_refused(tmp_path, monkeypatch):
+    sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
+    record_file = sdrf.with_name("PXD000001.provenance.json")
+    stored = record_file.read_bytes()
+    with pytest.raises(ProvenanceInputError, match="3 changed value.*have no reason.*--reasons-template"):
+        append(sdrf, step="revise", actor=AGENT, diff_from=before)
+    with pytest.raises(ProvenanceInputError, match="1 changed value"):
+        append(sdrf, step="revise", actor=AGENT, diff_from=before, addresses=[parse_address("1:0")],
+               reasons=[parse_reason_rule("characteristics[age]=finding:1:0")])
+    with pytest.raises(ProvenanceInputError, match="match no changed value: characteristics\\[organism\\]"):
+        append(sdrf, step="revise", actor=AGENT, diff_from=before, reason_default={"note": "n"},
+               reasons=[parse_reason_rule("characteristics[organism]=note:typo")])
+    with pytest.raises(ProvenanceInputError, match="addresses does not list: add --addresses 1:0=RESOLUTION"):
+        append(sdrf, step="revise", actor=AGENT, diff_from=before, reason_default={"finding": {"entry": 1, "finding": 0}})
+    with pytest.raises(ProvenanceInputError, match="cite claim\\(s\\) nope, which PXD000001.evidence.json"):
+        append(sdrf, step="revise", actor=AGENT, diff_from=before, reason_default={"claim": "nope"})
+    with pytest.raises(ProvenanceInputError, match="different content match"):
+        append(sdrf, step="revise", actor=AGENT, diff_from=before, reason_default={"note": "n"},
+               reasons=[parse_reason_rule("characteristics[sex]=note:a"),
+                        parse_reason_rule("characteristics[sex]=note:b")])
+    with pytest.raises(ProvenanceInputError, match="otherwise give --reason-default"):
+        append(sdrf, step="revise", actor=AGENT, changes={"columns": ["characteristics[age]"], "cells_changed": 4},
+               reasons=[parse_reason_rule("characteristics[age]=note:x")])
+    with pytest.raises(ProvenanceInputError, match="pass --reason-default"):
+        append(sdrf, step="revise", actor=AGENT, changes={"columns": ["characteristics[age]"], "cells_changed": 4})
+    assert record_file.read_bytes() == stored
+    # The default alone is enough.
+    _, revise = append(sdrf, step="revise", actor=AGENT, diff_from=before, reason_default={"rule": "spec:age"})
+    assert revise["changes"]["reason"] == {"rule": "spec:age"}
+    with pytest.raises(ProvenanceInputError, match="records none"):
+        append(sdrf, step="review", actor=REVIEWER, verdict="PASS", independent=True, reason_default={"note": "n"})
+
+
+def test_append_raises_a_v1_record_and_keeps_its_entries(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    doc = record(entry(0, "annotate", None, C))
+    sdrf = _publish(tmp_path, doc)
+    record_file = sdrf.with_name("PXD000001.provenance.json")
+    old = json.loads(record_file.read_text(encoding="utf-8"))
+    published = tmp_path / "published.provenance.json"
+    published.write_bytes(record_file.read_bytes())
+    base = tmp_path / "published.sdrf.tsv"
+    base.write_bytes(sdrf.read_bytes())
+    before = tmp_path / "before.sdrf.tsv"
+    before.write_bytes(sdrf.read_bytes())
+    write_sdrf(sdrf, [["S1", "Mus musculus", "run 1", "r1.raw"], ROWS[1]])
+    messages: list[str] = []
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=before, note="mouse per the authors", messages=messages)
+    new = json.loads(record_file.read_text(encoding="utf-8"))
+    assert new["schema_version"] == 2 and old["schema_version"] == 1
+    assert new["entries"][0] == old["entries"][0] and "entry_version" not in new["entries"][0]
+    assert new["entries"][1]["entry_version"] == 2
+    assert new["entries"][1]["changes"]["reason"] == {"note": "mouse per the authors"}
+    assert any("schema_version raised to 2" in m for m in messages)
+    report = check(sdrf, base_sdrf=base, base_record=published, require_review=True)
+    assert report.problems == [] and report.values_verified == [1]
+
+
+def test_check_verifies_values_with_the_base_sdrf_and_catches_tampering(tmp_path, monkeypatch):
+    sdrf, before = _annotated_and_failed(tmp_path, monkeypatch, manifest=False)
+    record_file = sdrf.with_name("PXD000001.provenance.json")
+    # The published state is the reviewed SDRF; the update adds one revise.
+    published_record = tmp_path / "published.provenance.json"
+    published_record.write_bytes(record_file.read_bytes())
+    append(sdrf, step="revise", actor=AGENT, diff_from=before, addresses=[parse_address("1:0=fixed")],
+           reasons=[parse_reason_rule("characteristics[age]=finding:1:0")], reason_default={"note": "sex per Table 1"})
+    report = check(sdrf, base_sdrf=before, base_record=published_record)
+    assert report.problems == [] and report.values_verified == [2]
+    assert "changed values match the diff for entries 2" in report.render()
+    assert not any("not verified" in r for r in report.remarks)
+
+    doc = json.loads(record_file.read_text(encoding="utf-8"))
+    doc["entries"][2]["changes"]["values"][0]["to"] = "46Y"
+    record_file.write_text(json.dumps(doc), encoding="utf-8")
+    report = check(sdrf, base_sdrf=before, base_record=published_record)
+    assert any("values do not match the diff" in p and '"46Y"' in p for p in report.problems), report.problems
+    report = check(sdrf, diff_from=before)
+    assert any("values[0] records characteristics[age]" in p for p in report.problems)
+    report = check(sdrf)
+    assert report.problems == []
+    assert report.remarks == [("values of 1 entry not verified (entries 2): no intermediate version (check "
+                               "--diff-from <the SDRF before the entry> verifies the last one)")]
+    report = check(sdrf, diff_from=sdrf)
+    assert any("no entry goes from" in p for p in report.problems)
+
+
+def test_check_cited_claims_against_the_manifest(tmp_path, monkeypatch):
+    sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
+    evidence = sdrf.with_name("PXD000001.evidence.json")
+    append(sdrf, step="revise", actor=AGENT, diff_from=before, addresses=[parse_address("1:0=fixed")],
+           reasons=[parse_reason_rule("characteristics[age]=finding:1:0+claim:age-1")],
+           reason_default={"note": "sex per Table 1"})
+    assert check(sdrf, evidence=evidence).problems == []
+    manifest = json.loads(evidence.read_text(encoding="utf-8"))
+    manifest["claims"][0]["id"] = "age-2"
+    evidence.write_text(json.dumps(manifest), encoding="utf-8")
+    # The revise digested the old manifest: a remark.
+    report = check(sdrf, evidence=evidence)
+    assert "claim age-1 cited by entries[2] is no longer in PXD000001.evidence.json" in report.remarks
+    # An entry that digested this very manifest: a problem.
+    record_file = sdrf.with_name("PXD000001.provenance.json")
+    doc = json.loads(record_file.read_text(encoding="utf-8"))
+    doc["entries"][2]["evidence_sha256"] = artifact_digest(evidence)
+    record_file.write_text(json.dumps(doc), encoding="utf-8")
+    report = check(sdrf, evidence=evidence)
+    assert any("claim age-1 cited by entries[2] is not in PXD000001.evidence.json" in p for p in report.problems)
+
+
+def test_stamp_and_bulk_update_defaults(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = _two_versions(tmp_path)
+    append(sdrf, step="annotate", actor=AGENT)
+    before = tmp_path / "before.sdrf.tsv"
+    before.write_bytes(sdrf.read_bytes())
+    write_sdrf(sdrf, [["PXD000001-" + r[0], *r[1:]] for r in v_rows()], V_HEADER)
+    _, stamp = append(sdrf, step="stamp", actor=STAMPER, diff_from=before)
+    assert stamp["changes"]["reason"] == {"rule": "stamp"} and len(stamp["changes"]["values"]) == 4
+    before.write_bytes(sdrf.read_bytes())
+    write_sdrf(sdrf, [["PXD000001-" + r[0], *r[1:]] for r in v_rows(age="45Y")], V_HEADER)
+    with pytest.raises(ProvenanceInputError, match="have no reason"):
+        append(sdrf, step="bulk-update", actor=STAMPER, diff_from=before)
+    _, bulk = append(sdrf, step="bulk-update", actor=STAMPER, diff_from=before, reason_default={"rule": "fix:age"})
+    assert bulk["changes"]["values"] == [{"column": "characteristics[age]", "from": "not available", "to": "45Y",
+                                          "cells": 4}]
+
+
+# summary
+
+def test_summary_decisions_kinds_labels_and_trail(tmp_path, monkeypatch, capsys):
+    sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
+    append(sdrf, step="revise", actor=AGENT, diff_from=before,
+           addresses=[parse_address("1:0=fixed"), parse_address("1:F2=fixed")],
+           reasons=[parse_reason_rule("characteristics[age]=finding:1:0+claim:age-1")],
+           reason_default={"finding": {"entry": 1, "finding": "F2"}})
+    append(sdrf, step="review", actor=REVIEWER, verdict="PASS", independent=True)
+    before.write_bytes(sdrf.read_bytes())
+    rows = [list(r) for r in csv_rows(sdrf)]
+    rows[0][3] = "run 1b"
+    write_sdrf(sdrf, rows, V_HEADER)
+    append(sdrf, step="manual-edit", actor=HUMAN, diff_from=before, note="file renamed in the deposit")
+    record_file = sdrf.with_name("PXD000001.provenance.json")
+    # An old-style entry without values or reason counts as unrecorded.
+    doc = json.loads(record_file.read_text(encoding="utf-8"))
+    doc["entries"][0]["changes"] = {"columns": ["assay name"], "cells_changed": 2}
+    doc["entries"][0].pop("entry_version")
+    doc["entries"][1].pop("entry_version")
+    record_file.write_text(json.dumps(doc), encoding="utf-8")
+    corpus = summarise([record_file])
+    assert corpus.invalid == {}
+    summary = corpus.records[0]
+    assert summary.cells_by_reason_kind == {"finding": 4, "claim": 0, "rule": 0, "note": 1, "stamp": 0,
+                                            "unrecorded": 2}
+    labels = [d["label"] for d in summary.decisions]
+    assert labels[0] == ("finding 0 of review entries[1] (sample_assignment, important, fixed) + "
+                         "claim age-1 (publication: PMC123 Methods)")
+    assert summary.decisions[0]["cells"] == 3 and summary.decisions[0]["entries"] == [2]
+    assert labels[1] == "finding F2 of review entries[1] (sample_assignment, minor, fixed)"
+    assert labels[2] == 'note "file renamed in the deposit"'
+    assert summary.cells_unverifiable_values == 2
+    text = corpus.render()
+    assert "3 cells (characteristics[age]): finding 0 of review entries[1]" in text
+    assert "unrecorded (no reason in the record): 2 cells" in text
+    totals = corpus.totals()
+    assert totals["cells_changed_by_reason_kind"]["finding"] == 4
+    assert totals["cells_with_recorded_reason_share"] == round(5 / 7, 4)
+
+    assert _cli(monkeypatch, "provenance", "summary", str(record_file), "--trail") == 0
+    out = capsys.readouterr().out
+    assert ('entries[2] revise by sdrf-annotate: characteristics[age]: "not available" -> "45Y" (2 cells); '
+            "finding 0 of review entries[1]") in out
+    assert 'entries[4] manual-edit by curator: assay name: "run 1" -> "run 1b" (1 cells); note' in out
+    assert "entries[0] annotate by sdrf-annotate: assay name: 2 cells (values not recorded); unrecorded" in out
+    assert _cli(monkeypatch, "provenance", "summary", str(record_file), "--json") == 0
+    assert "trail" not in json.loads(capsys.readouterr().out)["records"][0]
+
+
+def csv_rows(path: Path) -> list[list[str]]:
+    return [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
+
+
+def test_cli_reason_flags_and_check_diff_from(tmp_path, monkeypatch, capsys):
+    sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
+    agent = ["--actor-kind", "agent", "--actor-name", "sdrf-annotate", "--role", "producer", "--model", "m"]
+    assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "revise", *agent,
+                "--diff-from", str(before)) == 2
+    assert "--reasons-template" in capsys.readouterr().err
+    assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "revise", *agent, "--diff-from", str(before),
+                "--addresses", "1:0=fixed", "--reason", "characteristics[age]=finding:1:0+claim:age-1",
+                "--reason-default", "note:sex per Table 1") == 0
+    capsys.readouterr()
+    assert _cli(monkeypatch, "provenance", "check", str(sdrf), "--diff-from", str(before), "--json") == 0
+    assert json.loads(capsys.readouterr().out)["values_verified"] == [2]
+    assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "revise", *agent,
+                "--reasons-template") == 2
+    assert "needs --diff-from" in capsys.readouterr().err
