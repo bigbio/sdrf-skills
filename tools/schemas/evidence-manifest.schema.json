@@ -222,15 +222,20 @@
       "items": {"type": "string", "pattern": "\\S"}
     },
     "uncertainties": {
-      "description": "Columns whose value rests on weak or conflicting evidence, for a person to settle (e.g. a value inferred from file names). candidate_sources names what could settle it: source ids or sources not yet read.",
+      "description": "Columns whose value rests on weak or conflicting evidence, for a person to settle (e.g. a value inferred from file names). Write {column, reason, candidate_sources}: candidate_sources names what could settle it (source ids or sources not yet read). Shapes already in published manifests stay valid: a plain string, candidate_sources as one string, an entry without reason (e.g. with status and resolution), and further keys.",
       "type": "array",
       "items": {
-        "type": "object",
-        "required": ["column", "reason"],
+        "type": ["object", "string"],
+        "pattern": "\\S",
+        "required": ["column"],
         "properties": {
           "column": {"description": "One SDRF column header.", "type": "string", "pattern": "\\S"},
           "reason": {"type": "string", "pattern": "\\S"},
-          "candidate_sources": {"type": "array", "items": {"type": "string", "pattern": "\\S"}}
+          "candidate_sources": {
+            "type": ["array", "string"],
+            "pattern": "\\S",
+            "items": {"type": "string", "pattern": "\\S"}
+          }
         }
       }
     }
