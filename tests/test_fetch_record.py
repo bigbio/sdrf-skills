@@ -26,9 +26,10 @@ PROJECT = {
 }
 
 
-def _file(name, category, owner=ACC):
+def _file(name, category, owner=ACC, size=1000):
     return {
         "projectAccessions": [owner],
+        "fileSizeBytes": size,
         "fileName": name,
         "fileCategory": {"value": category},
         "publicFileLocations": [
@@ -96,6 +97,7 @@ def test_happy_path_writes_the_offline_layout(tmp_path, epmc, capsys):
     assert files["files"] == ["run1.raw", "run2.raw"]
     assert files["other_files"] == ["mqpar.xml", "run1.mzML"]
     assert files["urls"]["mqpar.xml"].startswith("https://ftp.pride.ebi.ac.uk/")
+    assert files["sizes"]["mqpar.xml"] == 1000
     manuscript = (out / "manuscript.txt").read_text()
     assert "FULL TEXT: Europe PMC open-access XML (PMC111)" in manuscript
     assert "CHAPS buffer" in manuscript

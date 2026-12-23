@@ -142,6 +142,28 @@ def schema_errors(schema: dict[str, Any] | bool, instance: Any, path: str = "") 
     return errors
 
 
+SOURCE_KINDS = (
+    "repository", "publication", "supplementary", "code-repository", "data-repository", "search-output",
+    "raw-file", "biosample", "ontology", "specification", "correction",
+)
+"""The fixed `sources[].kind` values (skills/sdrf-annotate/references/gather-context.md). Another value is a
+warning, not an error, so that manifests written before the list existed stay valid."""
+
+
+def manifest_warnings(manifest: Any) -> list[str]:
+    """Advisories that do not make a manifest invalid: a source kind outside SOURCE_KINDS."""
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("sources"), list):
+        return []
+    warnings = []
+    for index, source in enumerate(manifest["sources"]):
+        kind = source.get("kind") if isinstance(source, dict) else None
+        if isinstance(kind, str) and kind not in SOURCE_KINDS:
+            # ascii() quotes and escapes the value, so a kind with control or non-ASCII characters can neither
+            # break the diagnostic line nor fail on an ASCII-only stdout.
+            warnings.append(f"sources[{index}].kind {ascii(kind)} is not one of: {', '.join(SOURCE_KINDS)}")
+    return warnings
+
+
 def manifest_errors(manifest: Any) -> list[str]:
     """Schema errors of an evidence manifest, plus the rules a JSON Schema cannot state: claims that
     cite a source id the manifest does not define, locator keys that are not cited sources, and the
