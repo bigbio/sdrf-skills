@@ -85,6 +85,9 @@ Within a level every column weighs the same, so each mean is also the pooled cel
 count every row). `required_columns_present` gives x/y. Any change to the formula or the cell rules
 gets a new `metric_version`.
 
+The same score, and the same formula restricted to the acquisition and phenotype columns, are part of
+the QC metrics that `sdrf-tools qc` computes for each provenance entry ([qc.md](qc.md)).
+
 The JSON layout is fixed by `tools/schemas/template-completeness.schema.json`.
 `reports` holds one entry per file that could be scored. A file that cannot be read (missing,
 unreadable, not UTF-8) is named on stderr and makes the exit code 2; the others are still scored,

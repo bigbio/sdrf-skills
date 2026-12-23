@@ -157,6 +157,7 @@ cell-line enrichment, MassIVE fallback, and the review gate). Run them via the u
 sdrf-tools check  file.sdrf.tsv          # hallucinated terms / UNIMOD swaps; OLS errors and Cellosaurus-only cell lines are notes, not failures
 sdrf-tools score  file.sdrf.tsv          # quality score (0-100, 5 dimensions)
 sdrf-tools completeness file.sdrf.tsv [--json]  # distance from template completeness: missing columns, cells to fill, 0..1 score (completeness/1)
+sdrf-tools qc file.sdrf.tsv --json -o qc.json  # QC metrics (qc/1): completeness by class, reanalysis readiness, validation, ontology, design, evidence
 sdrf-tools fix    file.sdrf.tsv -o out.tsv
 sdrf-tools verify UNIMOD:1 --label Acetyl
 sdrf-tools ols "breast carcinoma" --ontology mondo  # label -> accession
@@ -166,7 +167,7 @@ sdrf-tools schema-check PXD000001.evidence.json  # evidence manifest against its
 sdrf-tools manifest-coverage file.sdrf.tsv file.evidence.json  # columns with values but no evidence claim
 sdrf-tools manifest-scope file.sdrf.tsv file.evidence.json  # cells each scoped claim resolves to; value mismatches
 sdrf-tools digest file.sdrf.tsv          # content SHA-256 (CRLF and lone CR folded to LF) for artifact_sha256
-sdrf-tools provenance append file.sdrf.tsv --step review ...  # add one step to file.provenance.json
+sdrf-tools provenance append file.sdrf.tsv --step review ... [--qc qc.json]  # add one step to file.provenance.json
 sdrf-tools provenance check file.sdrf.tsv --require-review     # record matches the file; final content reviewed
 sdrf-tools provenance summary datasets/                        # rounds, models, findings fixed, reasons: per record and corpus
 sdrf-tools doctor                        # is everything installed?

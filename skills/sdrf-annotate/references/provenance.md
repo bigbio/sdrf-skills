@@ -84,6 +84,31 @@ The moments follow SKILL.md Step 9.5:
   grouped by reason (finding with its category, severity and resolution; claim with its sources),
   and with `--trail` every changed value with its entry and reason.
 
+## QC metrics on each entry
+
+Attach the QC metrics ([qc.md](qc.md)) of the SDRF as it is after the step to every entry you append,
+so the record holds a series:
+
+```bash
+sdrf-tools qc <PXD>.sdrf.tsv --json -o <scratch>/qc.json     # after the step, before append
+sdrf-tools provenance append <PXD>.sdrf.tsv --step revise ... --qc <scratch>/qc.json
+```
+
+- Run `qc` on the SDRF and evidence manifest exactly as the entry will record them: `append` refuses
+  a report whose `artifact_sha256` is not the SDRF's digest (run `qc` again after any change). Keep
+  the report out of the dataset folder; the entry stores its values, and `qc` recomputes them from
+  the SDRF in git history.
+- The block keeps the digest of the manifest `qc` read (`qc.evidence_sha256`). `append` itself may
+  rewrite the manifest afterwards: a `manual-edit` or `bulk-update` moves its `artifact_sha256` (the
+  claims, and so the evidence metrics, stay the same), and a person's first correction writes a
+  minimal manifest, so a report made before that `append` has null evidence metrics. `qc` warns when
+  the manifest's `artifact_sha256` names another SDRF version (`describes_artifact: false`).
+- The entry gets a `qc` block (`metric_version`, the templates scored, each metric's value, the
+  report's digest) and the record `schema_version` 3; records and entries without `qc` stay valid.
+  Never write or edit the block by hand.
+- `sdrf-tools provenance summary <record>` prints the series, one line per entry with a `qc` block.
+- `--qc` is optional: a step with no report is recorded as before.
+
 ## Before Step 10
 
 ```bash

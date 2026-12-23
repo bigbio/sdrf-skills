@@ -5,6 +5,7 @@ Usage:
   python -m tools structure <file.sdrf.tsv>       # structural invariants
   python -m tools score <file.sdrf.tsv>           # quality scoring
   python -m tools completeness <sdrf...> [--json]  # distance from template completeness (completeness/1)
+  python -m tools qc <sdrf> [--manifest M] [--json] # QC metrics (qc/1) for a provenance entry
   python -m tools fix <file.sdrf.tsv> [-o out]    # auto-fix
   python -m tools benchmark <PXD1> <file2> ...    # benchmark suite
   python -m tools verify <ACCESSION> [--label L]   # verify single term
@@ -130,6 +131,12 @@ def cmd_score(args: argparse.Namespace) -> int:
 def cmd_completeness(args: argparse.Namespace) -> int:
     from tools.template_completeness import main as completeness_main
     return completeness_main(args.sdrf_files, args.templates, args.json)
+
+
+def cmd_qc(args: argparse.Namespace) -> int:
+    from tools.qc import main as qc_main
+    return qc_main(args.sdrf_file, args.templates, args.manifest, ols=args.ols, parse_sdrf=not args.no_parse_sdrf,
+                   as_json=args.json, out=args.out)
 
 
 def cmd_fix(args: argparse.Namespace) -> int:
@@ -258,6 +265,8 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
     if schema is None:
         if isinstance(document, dict) and isinstance(document.get("entries"), list):
             schema = "provenance-record"
+        elif isinstance(document, dict) and str(document.get("metric_version", "")).startswith("qc/"):
+            schema = "qc-report"
         elif isinstance(document, dict) and "metric_version" in document:
             schema = "template-completeness"
         elif isinstance(document, dict) and "verdict" in document:
@@ -274,7 +283,7 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
         except ReviewGateError as e:
             print(f"error: {e}")
             return 2
-    elif schema == "template-completeness":
+    elif schema in ("template-completeness", "qc-report"):
         from tools.json_schema import load_schema, schema_errors
         errors = schema_errors(load_schema(schema), document)
     else:
@@ -451,6 +460,7 @@ def cmd_provenance(args: argparse.Namespace) -> int:
             reasons=(load_reasons(args.reasons) if args.reasons else [])
             + [parse_reason_rule(r) for r in args.reason or []],
             reason_default=parse_reason(args.reason_default) if args.reason_default else None,
+            qc=args.qc,
             messages=messages,
         )
     except ProvenanceInputError as e:
@@ -759,6 +769,29 @@ def main() -> None:
     p.add_argument("--json", action="store_true",
                    help="Machine-readable output (schema: tools/schemas/template-completeness.schema.json)")
 
+    # qc
+    p = subparsers.add_parser(
+        "qc",
+        help="QC metrics of one SDRF (metric qc/1): completeness by class, reanalysis readiness, validation, "
+             "ontology, design checks, evidence coverage; for `provenance append --qc`",
+    )
+    p.add_argument("sdrf_file", metavar="sdrf")
+    p.add_argument("-t", "--template", dest="templates", action="append", default=None,
+                   help="Score against this template (name or name@version) instead of the file's "
+                        "comment[sdrf template] declaration; repeat for a union")
+    p.add_argument("--manifest", default=None,
+                   help="Evidence manifest for the evidence metrics (default: <stem>.evidence.json next to the "
+                        "SDRF, when it exists)")
+    p.add_argument("--ols", action="store_true",
+                   help="Check ontology values against OLS (network) instead of the offline structural check, "
+                        "and let parse_sdrf validate ontology terms. Like `sdrf-tools check` online, this sends "
+                        "cell values to OLS, UNIMOD and, for cell lines OLS lacks, Cellosaurus")
+    p.add_argument("--no-parse-sdrf", action="store_true",
+                   help="Do not run parse_sdrf even when it is installed (validation records it as not run)")
+    p.add_argument("--json", action="store_true",
+                   help="Machine-readable output (schema: tools/schemas/qc-report.schema.json)")
+    p.add_argument("-o", "--out", default=None, help="Also write the JSON report to this file")
+
     # fix
     p = subparsers.add_parser("fix", help="Auto-fix common SDRF errors")
     p.add_argument("sdrf_file")
@@ -875,10 +908,11 @@ def main() -> None:
         help="Check an evidence manifest or a review report against its JSON Schema (tools/schemas/)",
     )
     p.add_argument("file", nargs="?", help="JSON file to check")
-    schema_names = ["evidence-manifest", "provenance-record", "review-report", "template-completeness"]
+    schema_names = ["evidence-manifest", "provenance-record", "qc-report", "review-report", "template-completeness"]
     p.add_argument("--schema", choices=schema_names, default=None,
                    help="Schema to check against (default: provenance-record if the file has an entries list, "
-                        "review-report if it has a verdict, else evidence-manifest)")
+                        "qc-report if its metric_version starts with qc/, template-completeness if it has "
+                        "another metric_version, review-report if it has a verdict, else evidence-manifest)")
     p.add_argument("--print-schema", choices=schema_names, default=None,
                    help="Print this schema instead of checking a file")
 
@@ -963,6 +997,9 @@ def main() -> None:
     pa.add_argument("--reason-default", default=None, metavar="SPEC",
                     help="The reason of every changed value without one (changes.reason). revise, bulk-update and "
                          "manual-edit need a reason for every changed value; this alone is enough")
+    pa.add_argument("--qc", default=None, metavar="REPORT",
+                    help="Store the metric values of this `sdrf-tools qc --json` report in the entry (qc block); "
+                         "the report must describe the SDRF as it is now (its artifact_sha256)")
     pa.add_argument("--reasons-template", action="store_true",
                     help="With --diff-from: print the changed values as a reasons file to fill in, and write nothing")
     pa.add_argument("--input-tokens", type=int, default=None)
@@ -1135,6 +1172,7 @@ def main() -> None:
         "doctor": cmd_doctor,
         "score": cmd_score,
         "completeness": cmd_completeness,
+        "qc": cmd_qc,
         "fix": cmd_fix,
         "benchmark": cmd_benchmark,
         "massive-files": cmd_massive_files,

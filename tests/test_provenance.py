@@ -1372,7 +1372,7 @@ V2_SCHEMA_CASES = {
     "rule with spaces": _v2(("entries", 2, "changes", "reason"), {"rule": "Fix Organism"}),
     "group without to": _v2(("entries", 2, "changes", "values", 1, "to"), _DELETE),
     "header false": _v2(("entries", 2, "changes", "values", 1, "header"), False),
-    "schema version 3": _v2(("schema_version",), 3),
+    "schema version 4": _v2(("schema_version",), 4),
     "entry version 1": _v2(("entries", 0, "entry_version"), 1),
     "omitted without cells": _v2(("entries", 2, "changes", "omitted"), [{"column": "source name", "groups": 1}]),
 }
