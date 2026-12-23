@@ -259,7 +259,7 @@ def test_splice_handles_several_claims_in_one_manifest(tmp_path):
     assert patched["claims"][2]["source_ids"] == ["paper", "pride"] and "conflict" in patched["claims"][1]
 
 
-def test_a_source_described_rather_than_named_is_attributed(tmp_path):
+def test_a_source_described_rather_than_named_is_attributed(tmp_path, capsys):
     manifest = _manifest()
     manifest["claims"][1]["evidence"] = ("The raw header names Q Exactive HF-X. The publication's Methods say "
                                          "Q Exactive HF, which disagrees.")
@@ -271,6 +271,10 @@ def test_a_source_described_rather_than_named_is_attributed(tmp_path):
     assert len(report["applied"]) == 1, report
     assert report["applied"][0]["added_source_ids"] == ["paper"]
     assert report["applied"][0]["attributed"] == {"paper": "methods"}
+    proposals = tmp_path / "p.jsonl"
+    proposals.write_text(json.dumps(proposal) + "\n", encoding="utf-8")
+    assert run_cli(["apply", str(proposals), "--out-dir", str(tmp_path / "out2"), "--root", str(tmp_path)]) == 0
+    assert "attributed: " in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("change,reason", [
@@ -309,20 +313,26 @@ def test_attribution_needs_one_sentence_and_one_source(tmp_path, change, reason)
     ("The paper reuses the 33 runs of Smith et al.", "33"),
     ("The paper describes PXD000123 with 33 runs.", "33"),
     ("The publication does not identify the instrument in its Methods as 33.", "33"),  # negation before an alias
+    ("No publication reports 33.", "33"),  # negated subject
+    ("The publication says iProX reports 33.", "33"),  # a repository that is no source of the manifest
+    ("The publication describes PMC1234 with 33 runs.", "33"),  # PMC1234 is not the source's PMC12345
 ])
 def test_attribution_refuses_contested_clauses(sentence, value):
     from tools.conflict_backfill import _attribute
-    sources = {"pride": {"id": "pride", "kind": "repository"}, "pub": {"id": "pub", "kind": "publication"}}
+    sources = {"pride": {"id": "pride", "kind": "repository"},
+               "pub": {"id": "pub", "kind": "publication", "location": "PMC12345"}}
     assert _attribute(sources, "pub", value, [sentence]) is None
 
 
 @pytest.mark.parametrize("sentence,value,word", [
     ("The publication's methods (line 89) say 33; the deposit's own text was preferred.", "33", "methods"),
     ("PRIDE lists 32 runs, and the paper reports 33.", "33", "paper"),
+    ("The paper (PMC:12345) reports 33.", "33", "paper"),
 ])
 def test_attribution_accepts_a_clear_clause(sentence, value, word):
     from tools.conflict_backfill import _attribute
-    sources = {"pride": {"id": "pride", "kind": "repository"}, "pub": {"id": "pub", "kind": "publication"}}
+    sources = {"pride": {"id": "pride", "kind": "repository"},
+               "pub": {"id": "pub", "kind": "publication", "location": "PMC12345"}}
     assert _attribute(sources, "pub", value, [sentence]) == word
 
 
@@ -362,6 +372,7 @@ def test_class_words_follow_kind_tokens_and_the_repository():
     assert "raw header" in _aliases({"id": "r", "kind": "raw-file", "location": "method in the deposited RAW files"})
     assert _aliases({"id": "runs", "kind": "repository", "location": "evidence/files.json"}) == {"files.json"}
     assert _aliases({"id": "r", "kind": "repository", "location": "https://x/projects/PXD1/files"}) == set()
+    assert _aliases({"id": "r", "kind": "repository", "location": "https://x/projects/PXD1/files?page=1"}) == set()
     assert "record" not in _aliases({"id": "d", "kind": "deposited search result (PRIDE-generated mzTab)"})
     assert "record" not in _aliases({"id": "d", "kind": "deposited-file"})
     assert "record" in _aliases({"id": "sub", "kind": "deposit", "location": "evidence/sub.json"})

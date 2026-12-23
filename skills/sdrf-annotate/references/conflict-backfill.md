@@ -99,7 +99,7 @@ Never invent a value, a source or a resolution the manifest does not state. When
   in particular that each value belongs to the source it is attributed to: `apply` checks that a value
   occurs in the text as a whole token, not which source the text gives it to (except for a source it adds
   by a describing word, which must be the only source mentioned in the value's clause, before it; a source
-  the text calls by a word the tool does not know stays invisible, so check the `attributed`
+  the text calls by a word the tool does not know stays invisible, so check the `attributed:` lines `apply` prints
   entries first, as "the paper's search parameter file gives 10 ppm" still reads as the parameter file). A
   source named by its id or location anywhere in the text is added without that clause check. It does not check the chosen
   value's source beyond requiring that the claim already cites it, nor `locator` and `note`, and a shorter

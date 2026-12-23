@@ -285,7 +285,7 @@ FILE_NAME = re.compile(r"[\w.+-]*\w\.(?:txt|json|xml|log|tsv|csv|pdf|xlsx?|docx?
 FORMAT_WORDS = {"mzid": ("mzid", "mzidentml"), "pepxml": ("pepxml",), "pep.xml": ("pepxml",), "mztab": ("mztab",)}
 FILE_LIST = re.compile(r"file[-_ ]?list|(?<![a-z])files(?![a-z])", re.IGNORECASE)
 # A location that is a file list: a /files endpoint or a listing, not one that only mentions 'the RAW files'.
-LIST_LOCATION = re.compile(r"/files(?:/all)?/?(?:[\s)]|$)|file[-_ ]?list", re.IGNORECASE)
+LIST_LOCATION = re.compile(r"/files(?:/all)?/?(?:[\s)?#]|$)|file[-_ ]?list", re.IGNORECASE)
 
 
 def _aliases(source: dict[str, Any]) -> set[str]:
@@ -326,8 +326,14 @@ NEGATION = re.compile(r"\b(not|no|never|nor|unlike|without|except|neither|instea
 OTHER_SOURCES = ("author", "authors", "submitter", "submitters", "supplement", "supplementary", "table",
                  "proteomexchange", "spreadsheet", "sheet", "figure", "reviewer", "annotator", "curator", "study",
                  "studies", "dataset", "datasets", "et al")
+SUBJECT_NEGATION = re.compile(r"\b(no|not|never|neither|nor|none|without)\b")
 # An accession or DOI in the value's clause that is not in the target source's location is another source.
 ACCESSION = re.compile(r"\b(?:pxd|msv|ipx|pmc|pmid|rpxd|jpst)\s*:?\s*\d{4,}|\b10\.\d{4,}/\S+", re.IGNORECASE)
+
+
+def _accession(text: str) -> str:
+    """An accession or DOI compared whole: case, spaces and the colon after the prefix do not count."""
+    return re.sub(r"[\s:]", "", text).casefold().rstrip(".,;)")
 
 
 def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, parts: list[str]) -> str | None:
@@ -345,8 +351,9 @@ def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, p
             if w.strip():
                 for form in {_fold(w), _fold(w) + "s"} if w[-1:].isalpha() else {_fold(w)}:
                     owners.setdefault(form, set()).add(k)
-    for w in OTHER_SOURCES:
+    for w in (*OTHER_SOURCES, *REPOSITORIES):  # 'iProX reports 33' with no iProX source is still a source
         owners.setdefault(w, {"?"})
+    own_ids = {_accession(a) for a in ACCESSION.findall(str(sources[source_id].get("location", "")))}
 
     def within(inner: tuple[int, int], outer: list[tuple[int, int]]) -> bool:
         return any(o[0] <= inner[0] and inner[1] <= o[1] and o != inner for o in outer)
@@ -358,8 +365,7 @@ def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, p
                 values = _token_spans(value, folded)
                 if not values:
                     continue
-                own = _fold(str(sources[source_id].get("location", "")))
-                if any(_fold(a) not in own for a in ACCESSION.findall(clause)):
+                if any(_accession(a) not in own_ids for a in ACCESSION.findall(clause)):
                     continue
                 mentions = [(span, word) for word in owners for span in _token_spans(word, folded)]
                 # 'header' inside 'raw header' is one mention, not two
@@ -377,8 +383,10 @@ def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, p
                         continue
                     _, word = max(before, key=lambda mw: mw[0][1])
                     # From the first mention on: 'the publication does not identify it in its Methods as X'
-                    first_end = min(m[1] for m, _ in before)
-                    if not NEGATION.search(folded[first_end:v_start]):
+                    first_start, first_end = min(m for m, _ in before)
+                    # ... and before it: 'No publication reports X'
+                    if not NEGATION.search(folded[first_end:v_start]) \
+                            and not SUBJECT_NEGATION.search(folded[:first_start]):
                         return word
     return None
 
@@ -709,6 +717,10 @@ def run_cli(argv: list[str] | None = None) -> int:
     for item in report["written"]:
         for warning in item["warnings"]:
             print(f"warning: {item['path']}: {warning}", file=sys.stderr)
+    for item in report["applied"]:
+        for source_id, word in item.get("attributed", {}).items():
+            print(f"attributed: {item['manifest']} claims[{item['claim_index']}]: {source_id!r} by the word "
+                  f"{word!r} (spot-check this)", file=sys.stderr)
     for item in report.get("unresolved", []):
         print(f"unresolved: {item['manifest']} claims[{item['claim_index']}] {item['location']}: for a person or "
               "a re-annotation", file=sys.stderr)
