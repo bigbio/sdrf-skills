@@ -208,6 +208,42 @@ def test_splice_keeps_other_layouts(tmp_path, layout):
         assert '\n\t\t\t\t"observations": [\n\t\t\t\t\t{' in after.decode("utf-8")
 
 
+@pytest.mark.parametrize("array,expected", [
+    ('[ "raw" , "paper" ]', '[ "raw" , "paper" , "pride" ]'),
+    ('[\n        "raw"\n      , "paper"\n      ]', '[\n        "raw"\n      , "paper"\n      , "pride"\n      ]'),
+    ('[]', '["pride"]'),
+])
+def test_splice_copies_the_array_separator(tmp_path, array, expected):
+    manifest = _manifest()
+    manifest["claims"][1]["source_ids"] = ["raw", "paper"] if array != "[]" else []
+    path = _write(tmp_path, manifest)
+    original = json.dumps(manifest["claims"][1]["source_ids"], indent=2).replace("\n", "\n      ")
+    text = path.read_text(encoding="utf-8").replace(f'"source_ids": {original}', f'"source_ids": {array}', 1)
+    text = text.replace('"dataset": ', '"dataset":  ', 1)  # hand-formatted, so the splice writes it
+    path.write_text(text, encoding="utf-8")
+    from tools.conflict_backfill import _File
+    file = _File(path)
+    patched = json.loads(json.dumps(file.manifest))
+    patched["claims"][1]["source_ids"].append("pride")
+    patched["claims"][1]["conflict"] = {"rule": "acquisition"}
+    written = file.dump(patched, [1]).decode("utf-8")
+    assert f'"source_ids": {expected}' in written and json.loads(written) == patched
+
+
+def test_allow_reformat_is_the_way_out_when_the_splice_fails(tmp_path, monkeypatch):
+    import tools.conflict_backfill as backfill
+    path = _write(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8").replace('"raw"\n', '"raw" \n', 1), encoding="utf-8")
+
+    def broken(*args):
+        raise BackfillError("cannot insert")
+    monkeypatch.setattr(backfill, "_splice", broken)
+    report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path)
+    assert "cannot insert" in report["refused"][0]["reason"]
+    report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path, allow_reformat=True)
+    assert len(report["applied"]) == 1
+
+
 def test_splice_handles_several_claims_in_one_manifest(tmp_path):
     manifest = _manifest()
     manifest["claims"][2]["evidence"] = "No per-sample age; the paper says adults, which contradicts PRIDE's 'child'."
@@ -234,7 +270,7 @@ def test_a_source_described_rather_than_named_is_attributed(tmp_path):
     report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
     assert len(report["applied"]) == 1, report
     assert report["applied"][0]["added_source_ids"] == ["paper"]
-    assert report["applied"][0]["attributed"] == {"paper": "publication"}
+    assert report["applied"][0]["attributed"] == {"paper": "methods"}
 
 
 @pytest.mark.parametrize("change,reason", [
@@ -257,6 +293,43 @@ def test_attribution_needs_one_sentence_and_one_source(tmp_path, change, reason)
     assert report["applied"] == [] and reason in report["refused"][0]["reason"]
 
 
+@pytest.mark.parametrize("evidence,limitation,locators", [
+    # PRIDE is the mention nearest to the value, not the publication
+    ("The raw header names Q Exactive HF-X, and PRIDE lists Q Exactive HF while the publication is silent.", None,
+     None),
+    # an evidence without a final period does not run into the next limitation
+    ("The raw header names Q Exactive HF-X; PRIDE lists Q Exactive HF",
+     "comment[instrument]: the publication does not name the instrument, which contradicts nothing", None),
+    # locators are not prose for attribution
+    ("The raw header names Q Exactive HF-X; the old list gives Q Exactive HF, which disagrees.", None,
+     {"raw": "Methods section of the instrument log"}),
+])
+def test_attribution_goes_to_the_nearest_source_mention(tmp_path, evidence, limitation, locators):
+    manifest = _manifest()
+    manifest["claims"][1]["evidence"] = evidence
+    if limitation:
+        manifest["limitations"] = [limitation]
+    if locators:
+        manifest["claims"][1]["locators"] = locators
+    path = _write(tmp_path, manifest)
+    proposal = _proposal(path)
+    for key in ("observations", "rejected"):
+        proposal["conflict"][key][-1]["source_id"] = "paper"
+    report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
+    assert report["applied"] == [] and "no sentence of its text" in report["refused"][0]["reason"]
+
+
+def test_class_words_follow_kind_tokens_and_the_repository():
+    from tools.conflict_backfill import _aliases, _attribute
+    iprox = {"id": "iprox-record", "kind": "iprox-project-record", "location": "https://www.iprox.cn/page/project.html"}
+    assert "pride" not in _aliases(iprox) and "iprox" in _aliases(iprox) and "project.html" not in _aliases(iprox)
+    assert _attribute({"iprox-record": iprox, "raw": {"id": "raw", "kind": "raw-file"}}, "iprox-record", "32",
+                      ["PRIDE lists 32 runs."]) is None
+    assert "parameter file" not in _aliases({"id": "a", "kind": "research-article"})
+    assert "raw header" in _aliases({"id": "r", "kind": "raw-file", "location": "run1.raw"})
+    assert _aliases({"id": "runs", "kind": "repository", "location": "evidence/files.json"}) == {"files.json"}
+
+
 def test_attribution_by_file_name_and_not_to_a_file_list(tmp_path):
     manifest = _manifest()
     manifest["sources"] += [{"id": "dia-log", "kind": "search-output", "location": "ftp://x/report.log.txt"},
@@ -268,7 +341,9 @@ def test_attribution_by_file_name_and_not_to_a_file_list(tmp_path):
         proposal["conflict"][key][-1]["source_id"] = "dia-log"
     report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
     assert report["applied"][0]["attributed"] == {"dia-log": "report.log.txt"}
-    # 'the record' names the PRIDE record, never the file list next to it
+    # 'the record' names a repository record, never a file list: with the file list as the only repository-kind
+    # source, nothing else claims the word, so only the file-list rule refuses it
+    manifest["sources"][0]["kind"] = "other"
     manifest["claims"][1]["evidence"] = "The raw header names Q Exactive HF-X; the record lists Q Exactive HF."
     path = _write(tmp_path, manifest, name="PXD000002")
     proposal = _proposal(path)

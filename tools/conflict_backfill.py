@@ -123,17 +123,21 @@ class _File:
     def dump(self, manifest: dict[str, Any], changed: Iterable[int] = (), reformat: bool = False) -> bytes:
         """The patched file. A file json.dumps reproduces is dumped with its settings; any other is spliced: the
         new entries go into the original text, so a hand-formatted file keeps its layout. reformat re-indents a
-        file the splice cannot handle (mixed line endings) with 2 spaces instead of refusing it."""
+        file the splice cannot handle (mixed line endings, a layout it fails on) with 2 spaces instead of refusing
+        it."""
         layout = self.layout()
         if layout is not None:
             text = json.dumps(manifest, indent=layout[0], ensure_ascii=layout[1]) + self.text[len(self.text.rstrip()):]
-        elif not self.mixed:
-            text = _splice(self.text, self.manifest, manifest, changed)
-        elif reformat:
-            text = json.dumps(manifest, indent=2, ensure_ascii=False) + self.text[len(self.text.rstrip()):]
         else:
-            raise BackfillError("mixed line endings: writing would rewrite the whole file "
-                                "(pass --allow-reformat to accept that)")
+            try:
+                if self.mixed:
+                    raise BackfillError("mixed line endings: writing would rewrite the whole file "
+                                        "(pass --allow-reformat to accept that)")
+                text = _splice(self.text, self.manifest, manifest, changed)
+            except BackfillError:
+                if not reformat:
+                    raise
+                text = json.dumps(manifest, indent=2, ensure_ascii=False) + self.text[len(self.text.rstrip()):]
         return (BOM if self.bom else b"") + text.replace("\n", self.newline).encode("utf-8")
 
 
@@ -198,11 +202,13 @@ def _splice(text: str, before: dict[str, Any], after: dict[str, Any], changed: I
                 if not items:
                     edits.append((a_start, a_end, json.dumps(new["source_ids"], ensure_ascii=ensure_ascii)))
                 else:
-                    gap = text[items[0][1]:items[1][0]].lstrip(",") if len(items) > 1 else \
-                        text[a_start + 1:items[0][0]]
-                    gap = gap if "\n" in gap or len(items) > 1 else " "
+                    if len(items) > 1:  # copy the separator: whitespace, comma, whitespace ('\n  , ' too)
+                        pre, _, post = text[items[-2][1]:items[-1][0]].partition(",")
+                    else:
+                        lead = text[a_start + 1:items[0][0]]
+                        pre, post = "", lead if "\n" in lead else " "
                     edits.append((items[-1][1], items[-1][1],
-                                  "".join("," + gap + json.dumps(v, ensure_ascii=ensure_ascii) for v in added)))
+                                  "".join(pre + "," + post + json.dumps(v, ensure_ascii=ensure_ascii) for v in added)))
             first_key = text[start + 1:].lstrip()
             gap = text[start + 1:len(text) - len(first_key)]
             last_end = max(node[1] for node in members.values())
@@ -230,14 +236,23 @@ def _texts(entries: Any) -> list[str]:
     return [entry if isinstance(entry, str) else json.dumps(entry, ensure_ascii=False) for entry in entries]
 
 
-def _token(needle: str, haystack: str) -> bool:
-    """Whether the folded needle occurs in the folded haystack as a whole token: not inside a longer word, and not
-    inside a longer number ('10 Da' is not in '0.10 Da', '10' is not in '10.5 ppm')."""
-    needle = _fold(needle)
-    # A number keeps its sign and exponent: '20 °C' is not in '-20 °C', '5 ppm' is not in '1e+5 ppm'.
+def _pattern(needle: str) -> re.Pattern[str]:
+    """The folded needle as a whole token: not inside a longer word, and not inside a longer number ('10 Da' is not
+    in '0.10 Da', '10' is not in '10.5 ppm'). A number keeps its sign and exponent: '20 °C' is not in '-20 °C',
+    '5 ppm' is not in '1e+5 ppm'."""
     signed = r"(?<![-+\u2212])(?<![eE])" if needle[:1].isdigit() else ""
-    pattern = rf"(?<![\w\[])(?<!\d[.,])(?<!\w[-/]){signed}{re.escape(needle)}(?![\w\]])(?![.,]\d)(?![-/]\w)"
-    return bool(needle) and re.search(pattern, _fold(haystack)) is not None
+    return re.compile(rf"(?<![\w\[])(?<!\d[.,])(?<!\w[-/]){signed}{re.escape(needle)}(?![\w\]])(?![.,]\d)(?![-/]\w)")
+
+
+def _token(needle: str, haystack: str) -> bool:
+    """Whether the folded needle occurs in the folded haystack as a whole token (_pattern)."""
+    needle = _fold(needle)
+    return bool(needle) and _pattern(needle).search(_fold(haystack)) is not None
+
+
+def _token_spans(needle: str, folded: str) -> list[tuple[int, int]]:
+    needle = _fold(needle)
+    return [m.span() for m in _pattern(needle).finditer(folded)] if needle else []
 
 
 def _sources(manifest: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -248,33 +263,44 @@ def _sources(manifest: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {s["id"]: s for s in entries if isinstance(s, dict) and isinstance(s.get("id"), str)}
 
 
-# How manifests refer to a source without its id: words for its class, decided by the source's kind (a free-text
-# field: 'publication', 'repository', 'raw-file', 'search-output', 'search-parameters', ...). A word attributes a
-# value only when it fits exactly one of the manifest's sources (_attribute).
+# How manifests refer to a source without its id: words for its class, decided by the tokens of the source's kind
+# (a free-text field: 'publication', 'repository', 'raw-file', 'search-output', 'search-parameters', ...), and the
+# repository a record belongs to. A word attributes a value only when it fits exactly one of the manifest's sources
+# and is the source mention nearest to the value (_attribute).
 ALIASES_BY_KIND = (
     ("publication", ("paper", "manuscript", "publication", "article", "methods", "preprint")),
     ("preprint", ("paper", "manuscript", "preprint")),
-    ("repository", ("pride", "iprox", "massive", "record", "deposit", "submission", "dropdown", "submitter")),
-    ("record", ("pride", "iprox", "massive", "record", "deposit", "submission", "dropdown", "submitter")),
+    ("repository", ("record", "deposit", "submission", "dropdown", "submitter")),
+    ("record", ("record", "deposit", "submission", "dropdown", "submitter")),
+    ("deposit", ("record", "deposit", "submission", "dropdown", "submitter")),
     ("raw", ("raw header", "raw headers", "raw file", "raw files", "instrument method")),
-    ("search", ("search output", "search results", "parameter file", "search parameters")),
-    ("parameter", ("parameter file", "search parameters")),
+    ("search", ("search output", "search results", "parameter file")),
+    ("parameter", ("parameter file",)),
 )
-# A file name in a source's location ('report.log.txt', 'evidence/pride.json', 'mqpar.xml').
-FILE_NAME = re.compile(r"[\w.+-]*\w\.(?:txt|json|xml|log|tsv|csv|pdf|html?|xlsx?|docx?|zip|mzid|mztab|params?|cfg)\b",
+REPOSITORIES = ("pride", "iprox", "massive", "jpost", "panorama")
+# A file name in a source's location ('report.log.txt', 'evidence/pride.json', 'mqpar.xml'); web pages are left out.
+FILE_NAME = re.compile(r"[\w.+-]*\w\.(?:txt|json|xml|log|tsv|csv|pdf|xlsx?|docx?|zip|mzid|mztab|params?|cfg)\b",
                        re.IGNORECASE)
+FILE_LIST = re.compile(r"file[-_ ]?list|(?<![a-z])files(?![a-z])", re.IGNORECASE)
 
 
 def _aliases(source: dict[str, Any]) -> set[str]:
-    """Words that name this source in prose: the file names in its location, and its class words. A file list
-    ('pride-files', kind repository) is not the record, so it gets no class words."""
+    """Words that name this source in prose: the file names in its location, its class words, and for a repository
+    record the repository's name. A file list ('pride-files', 'deposit-file-list', a location in files.json) is not
+    the record, so it gets no class words."""
     location = str(source.get("location", ""))
-    names = set(FILE_NAME.findall(location))
+    files = set(FILE_NAME.findall(location))
     kind, ident = str(source.get("kind", "")).lower(), str(source.get("id", "")).lower()
-    if "file" not in kind and "file" not in ident and "supplement" not in kind:
+    if FILE_LIST.search(kind) or FILE_LIST.search(ident) or any(FILE_LIST.search(f) for f in files):
+        return files
+    names = set(files)
+    tokens = [t for t in re.split(r"[^a-z]+", kind) if t]
+    if "supplement" not in kind and "supplementary" not in tokens:
         for fragment, words in ALIASES_BY_KIND:
-            if fragment in kind:
+            if any(t.startswith(fragment) for t in tokens):
                 names |= set(words)
+                if fragment in ("repository", "record", "deposit"):
+                    names |= {r for r in REPOSITORIES if r in ident or r in location.lower()}
     return names
 
 
@@ -282,17 +308,37 @@ def _sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.;!?])\s+|\n+", text) if s.strip()]
 
 
-def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, prose: str) -> str | None:
-    """The word by which the prose attributes value to the source: a word naming this source and no other source of
-    the manifest, in the same sentence as the value. None when no sentence does."""
-    others = set().union(*(_aliases(s) for k, s in sources.items() if k != source_id)) if len(sources) > 1 else set()
-    taken = {_fold(o) for o in others}
-    words = sorted((w for w in _aliases(sources[source_id]) if _fold(w) not in taken), key=lambda w: (-len(w), w))
-    for sentence in _sentences(prose):
-        if _token(value, sentence):
-            for word in words:
-                if _token(word, sentence):
-                    return word
+def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, parts: list[str]) -> str | None:
+    """The word by which the prose attributes value to the source, or None. Each part (evidence, a limitation, an
+    uncertainty) is split into sentences on its own. In a sentence holding the value, every mention of any source
+    (its id, a file name from its location, a class word) is found; the mention nearest to the value must be a
+    word that fits this source and no other. 'PRIDE lists Q Exactive HF while the publication is silent' therefore
+    gives Q Exactive HF to PRIDE, never to the publication."""
+    words = {k: {k, *_aliases(s)} for k, s in sources.items()}
+    owners: dict[str, set[str]] = {}
+    for k, ws in words.items():
+        for w in ws:
+            if w.strip():
+                owners.setdefault(_fold(w), set()).add(k)
+    for part in parts:
+        for sentence in _sentences(part):
+            folded = _fold(sentence)
+            values = _token_spans(value, folded)
+            if not values:
+                continue
+            mentions = [(span, word) for word in owners for span in _token_spans(word, folded)]
+            # A mention inside the value itself ('Orbitrap' in a file name) is no mention of a source.
+            mentions = [(m, w) for m, w in mentions if not any(m[0] < v[1] and v[0] < m[1] for v in values)]
+            if not mentions:
+                continue
+            distance = {}
+            for (m_start, m_end), word in mentions:
+                d = min(max(v[0] - m_end, m_start - v[1], 0) for v in values)
+                distance[word] = min(d, distance.get(word, d))
+            nearest = min(distance.values())
+            closest = {w for w, d in distance.items() if d == nearest}
+            if all(owners[w] == {source_id} for w in closest):
+                return min(closest, key=lambda w: (-len(w), w))
     return None
 
 
@@ -402,7 +448,8 @@ def _check(manifest: dict[str, Any], claim: dict[str, Any], conflict: dict[str, 
         if source_id not in claim["source_ids"]:
             named = [source_id, str(sources[source_id].get("location", ""))]
             if not any(_token(name, prose) for name in named if name.strip()):
-                word = _attribute(sources, source_id, value, prose)
+                word = _attribute(sources, source_id, value,
+                                  [str(claim.get("evidence", "")), *limitations, *uncertainties])
                 if word is None:
                     return (f"observations[{i}] cites {source_id!a}, which the claim does not cite, and no sentence "
                             "of its text names it or describes it (by a word fitting no other source) next to the "
@@ -595,7 +642,7 @@ def run_cli(argv: list[str] | None = None) -> int:
                    help="Only manifests under this directory are written; --out-dir mirrors paths from here "
                         "(default: the current directory)")
     a.add_argument("--allow-reformat", action="store_true",
-                   help="Also write manifests with mixed line endings, re-indented with 2 spaces")
+                   help="Re-indent with 2 spaces a manifest the entries cannot be inserted into (mixed line endings)")
     a.add_argument("--allow-invalid", action="store_true",
                    help="Also write manifests that already fail validation (their PR would fail the provenance gate)")
     args = parser.parse_args(argv)
