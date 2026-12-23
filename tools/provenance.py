@@ -566,8 +566,11 @@ def _values_problems(entries: list[dict[str, Any]], i: int, before: Path, after:
 
 
 def _check_values(report: CheckReport, entries: list[dict[str, Any]], sdrf: Path, diff_from: Path | None,
-                  base_sdrf: Path | None, published: int | None) -> None:
-    """Verify changes.values against the real diff where the version before the entry is at hand."""
+                  base_sdrf: Path | None, published: int | None, require_reasons: bool = False) -> None:
+    """Verify changes.values against the real diff where the version before the entry is at hand.
+
+    With `require_reasons`, a changing entry by an agent that records no reason is a problem, not a remark: the
+    reasons are what ties a model's change to the finding or claim behind it."""
     candidates: list[tuple[int, Path]] = []
     if diff_from is not None:
         before = sdrf_digest(diff_from)
@@ -601,6 +604,13 @@ def _check_values(report: CheckReport, entries: list[dict[str, Any]], sdrf: Path
                               "--diff-from <the SDRF before the entry> verifies the last one)")
     unreasoned = [i for i in scope if "entry_version" in entries[i] and entries[i]["step"] in REASON_STEPS
                   and "changes" in entries[i] and not any(True for _ in _cited(entries[i]["changes"]))]
+    if require_reasons:
+        agents = [i for i in unreasoned if entries[i]["actor"]["kind"] == "agent"]
+        for i in agents:
+            report.problems.append(f"entries[{i}] ({entries[i]['step']} by agent {entries[i]['actor']['name']}) "
+                                   "records no reason for its changes; --require-reasons needs them: append with "
+                                   "--reason / --reasons (with --diff-from) or --reason-default SPEC")
+        unreasoned = [i for i in unreasoned if i not in agents]
     if unreasoned:
         report.remarks.append(f"{len(unreasoned)} entr{'y' if len(unreasoned) == 1 else 'ies'} record no reason for "
                               f"their changes (entries {', '.join(map(str, unreasoned))}): `provenance summary` "
@@ -650,6 +660,7 @@ def check(
     base_record: str | Path | None = None,
     require_review: bool = False,
     diff_from: str | Path | None = None,
+    require_reasons: bool = False,
 ) -> CheckReport:
     """Check a record against its SDRF. Raises ProvenanceInputError on unreadable input.
 
@@ -738,7 +749,8 @@ def check(
                     + (", or, for an update, the entries added to the published content)" if base_sdrf else ")"))
         report.problems.extend(open_blocking_findings(record))
     _check_values(report, entries, sdrf, Path(diff_from) if diff_from else None,
-                  Path(base_sdrf) if base_sdrf else None, published if not base_problems else None)
+                  Path(base_sdrf) if base_sdrf else None, published if not base_problems else None,
+                  require_reasons=require_reasons)
     evidence_file = Path(evidence) if evidence else evidence_path_for(sdrf)
     if evidence or (require_review and evidence_file.exists()):
         report.problems.extend(_evidence_problems(evidence_file, {report.digest} | stamp_tail_digests(record),

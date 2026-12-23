@@ -250,6 +250,46 @@ def cmd_massive_files(args: argparse.Namespace) -> int:
     return run_cli(argv)
 
 
+def bundle_version(root: Path | None = None) -> str | None:
+    """The sdrf-skills bundle the skills ran from: the plugin version, plus the commit when the bundle itself is a
+    git checkout (e.g. '0.3.0+g1a2b3c4'; '.dirty' when skills/ has uncommitted changes, '.unchecked' when that
+    could not be determined). None outside a bundle (no .claude-plugin/plugin.json next to tools/, as in a
+    non-editable install), so the commit of a repository that merely contains the install is never reported.
+
+    An agent following an sdrf-* skill gets this as its actor.version, so a recorded change can be tied to the
+    skill text that produced it, not only to the model."""
+    import json
+    import os
+    import subprocess
+
+    root = (root or Path(__file__).resolve().parent.parent).resolve()
+    try:
+        version = json.loads((root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")).get("version")
+    except (OSError, ValueError):
+        return None
+    if not isinstance(version, str) or not version.strip():
+        return None
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+    def git(*args: str) -> str | None:
+        try:
+            out = subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=False, text=True,
+                                 timeout=5, env=env)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return out.stdout.strip() if out.returncode == 0 else None
+
+    top = git("rev-parse", "--show-toplevel")
+    if not top or Path(top).resolve() != root:
+        return version
+    commit = git("rev-parse", "--short", "HEAD")
+    if not commit:
+        return version
+    status = git("status", "--porcelain", "--untracked-files=no", "--", "skills")
+    suffix = ".unchecked" if status is None else (".dirty" if status else "")
+    return f"{version}+g{commit}{suffix}"
+
+
 def cmd_schema_check(args: argparse.Namespace) -> int:
     import json
 
@@ -301,6 +341,9 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
             print(f"warning: {warning}")
     if not errors:
         print(f"{args.file}: valid {schema}")
+        if schema == "evidence-manifest":
+            from tools.json_schema import conflict_summary
+            print(conflict_summary(document))
         return 0
     print(f"{args.file}: {len(errors)} problem(s) against the {schema} schema:")
     for error in errors:
@@ -434,7 +477,8 @@ def cmd_provenance(args: argparse.Namespace) -> int:
         if args.provenance_command == "check":
             report = check(args.sdrf_file, record_path=args.record, evidence=args.evidence,
                            base_sdrf=args.base_sdrf, base_record=args.base_record,
-                           require_review=args.require_review, diff_from=args.diff_from)
+                           require_review=args.require_review, diff_from=args.diff_from,
+                           require_reasons=args.require_reasons)
             print(json.dumps(report.to_dict(), indent=2) if args.json else report.render())
             return report.exit_code
         if args.provenance_command == "summary":
@@ -460,7 +504,10 @@ def cmd_provenance(args: argparse.Namespace) -> int:
                 changes["runs"] = args.runs
         cost = {k: v for k, v in (("input_tokens", args.input_tokens), ("output_tokens", args.output_tokens),
                                   ("usd", args.usd)) if v is not None}
-        actor = {"kind": args.actor_kind, "name": args.actor_name, "version": args.version,
+        version = args.version
+        if version is None and args.actor_kind == "agent" and args.actor_name.startswith("sdrf-"):
+            version = bundle_version()
+        actor = {"kind": args.actor_kind, "name": args.actor_name, "version": version,
                  "model": args.model, "effort": args.effort, "role": args.role}
         messages: list[str] = []
         path, entry = append(
@@ -1000,7 +1047,9 @@ def main() -> None:
     pa.add_argument("--model", default=None,
                     help="Model ID as the runtime reports it, or 'unknown' (required for --actor-kind agent)")
     pa.add_argument("--effort", default=None, help="Reasoning effort, where the runtime has one")
-    pa.add_argument("--version", default=None, help="Version of the agent or pipeline")
+    pa.add_argument("--version", default=None,
+                    help="Version of the agent or pipeline (default for an agent named sdrf-*: the sdrf-skills "
+                         "bundle version, plus its git commit when it is a checkout)")
     pa.add_argument("--review-report", default=None,
                     help="Review report JSON: copies verdict, independence and findings (resolution open); "
                          "its artifact_sha256 must be the SDRF's current digest")
@@ -1070,6 +1119,9 @@ def main() -> None:
                     help="Require an independent PASS review of the final content (a person's manual-edit entries "
                          "may follow it, and may be all an update adds to the published file) and no open "
                          "blocking finding")
+    pc.add_argument("--require-reasons", action="store_true",
+                    help="A revise, bulk-update or manual-edit by an agent that records no reason for its changes "
+                         "is a problem (exit 1), not a remark")
     pc.add_argument("--json", action="store_true", help="Machine-readable output")
     ps = prov_sub.add_parser(
         "summary",
