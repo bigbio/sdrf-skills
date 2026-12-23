@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SDRF provenance record",
-  "description": "Append-only history of one SDRF: one entry per step that produced, reviewed or changed it, with the content digest before and after. Published next to the SDRF as <stem>.provenance.json. `sdrf-tools provenance check` also enforces the rules a JSON Schema cannot state: entry order, the digest chain, review entries that leave the file unchanged, the columns a stamp may change, references between entries, and (for entries with entry_version 2) the cell values and reasons in `changes`. New keys need a schema_version bump: schema_version 2 added entry_version, changes.values, changes.omitted and changes.reason, and a record with schema_version 1 stays valid.",
+  "description": "Append-only history of one SDRF: one entry per step that produced, reviewed or changed it, with the content digest before and after. Published next to the SDRF as <stem>.provenance.json. `sdrf-tools provenance check` also enforces the rules a JSON Schema cannot state: entry order, the digest chain, review entries that leave the file unchanged, the columns a stamp may change, references between entries, and (for entries with entry_version 2) the cell values and reasons in `changes`. New keys need a schema_version bump: schema_version 2 added entry_version, changes.values, changes.omitted and changes.reason, schema_version 3 added the optional qc block (`provenance append --qc`), and records with schema_version 1 or 2 stay valid.",
   "type": "object",
   "required": [
     "schema_version",
@@ -12,10 +12,11 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "description": "1, or 2 once any entry has entry_version 2. `provenance append` writes 2 and raises an older record to 2 without changing its entries.",
+      "description": "1; 2 once any entry has entry_version 2; 3 once any entry has qc. `provenance append` writes 2 (3 with --qc) and raises an older record without changing its entries.",
       "enum": [
         1,
-        2
+        2,
+        3
       ]
     },
     "dataset": {
@@ -522,6 +523,69 @@
                     "deferred"
                   ]
                 }
+              }
+            }
+          },
+          "qc": {
+            "description": "QC metric values of the SDRF after this step, computed by `sdrf-tools qc` (tools/qc.py) and stored by `provenance append --qc <report.json>`; never written by hand. artifact_sha256 must equal this entry's sha256_after. Needs schema_version 3.",
+            "type": "object",
+            "required": [
+              "metric_version",
+              "artifact_sha256",
+              "templates",
+              "values"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "metric_version": {
+                "description": "Version of the metric definitions, e.g. qc/1. Values of different versions are not comparable.",
+                "type": "string",
+                "pattern": "^qc/[0-9]+$"
+              },
+              "artifact_sha256": {
+                "description": "The digest the report describes; equals sha256_after.",
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "templates": {
+                "description": "Templates and versions the completeness metrics were scored against.",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "version"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "version": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              },
+              "values": {
+                "description": "Each metric's value by metric name (completeness, completeness.acquisition, ..., reserved.not_available); null when the metric could not be computed. The full report holds the details.",
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "report_sha256": {
+                "description": "Content digest of the QC report file.",
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
               }
             }
           },

@@ -1,0 +1,735 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDRF QC report",
+  "description": "The deterministic QC metrics of one SDRF (`sdrf-tools qc --json`), issue #259. Definitions: tools/qc.py and skills/sdrf-annotate/references/qc.md. `provenance append --qc` stores the metric values in the provenance entry whose sha256_after equals artifact_sha256. A metric change bumps metric_version; a new key bumps schema_version.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "metric_version",
+    "artifact",
+    "artifact_sha256",
+    "rows",
+    "templates_source",
+    "templates",
+    "evidence_manifest",
+    "options",
+    "metrics"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "metric_version": {
+      "description": "Version of the metric definitions, qc/<n>. Values of different metric versions are not comparable.",
+      "type": "string",
+      "pattern": "^qc/[0-9]+$"
+    },
+    "artifact": {
+      "description": "Path of the SDRF as given.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "artifact_sha256": {
+      "description": "Content digest of the SDRF (`sdrf-tools digest`): the version the metrics describe.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "templates_source": {
+      "enum": [
+        "given",
+        "declared",
+        "inferred"
+      ]
+    },
+    "templates": {
+      "description": "The templates and versions the completeness metrics were scored against.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "evidence_manifest": {
+      "description": "The evidence manifest the evidence metrics read, or null.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "required": [
+        "ols",
+        "parse_sdrf"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ols": {
+          "type": "boolean"
+        },
+        "parse_sdrf": {
+          "type": "boolean"
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "completeness",
+        "completeness.acquisition",
+        "completeness.phenotype",
+        "reanalysis.identification",
+        "reanalysis.quantification",
+        "validation",
+        "ontology.valid",
+        "design.checks",
+        "evidence.coverage",
+        "evidence.primary",
+        "reserved.not_available"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "completeness": {
+          "type": "object",
+          "required": [
+            "value",
+            "capped",
+            "required_cell_fill",
+            "recommended_column_fill",
+            "missing_required_columns"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "capped": {
+              "type": "boolean"
+            },
+            "required_cell_fill": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "recommended_column_fill": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "missing_required_columns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "completeness.acquisition": {
+          "type": "object",
+          "required": [
+            "value",
+            "capped",
+            "columns",
+            "not_in_templates"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "capped": {
+              "type": "boolean"
+            },
+            "columns": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "requirement",
+                  "present",
+                  "fill_rate"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "requirement": {
+                    "enum": [
+                      "required",
+                      "recommended",
+                      "optional"
+                    ]
+                  },
+                  "present": {
+                    "type": "boolean"
+                  },
+                  "fill_rate": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            },
+            "not_in_templates": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "completeness.phenotype": {
+          "type": "object",
+          "required": [
+            "value",
+            "capped",
+            "columns",
+            "not_in_templates"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "capped": {
+              "type": "boolean"
+            },
+            "columns": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "requirement",
+                  "present",
+                  "fill_rate"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "requirement": {
+                    "enum": [
+                      "required",
+                      "recommended",
+                      "optional"
+                    ]
+                  },
+                  "present": {
+                    "type": "boolean"
+                  },
+                  "fill_rate": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            },
+            "not_in_templates": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reanalysis.identification": {
+          "type": "object",
+          "required": [
+            "value",
+            "rows",
+            "rows_complete",
+            "columns",
+            "rows_missing"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rows_complete": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "columns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rows_missing": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "reanalysis.quantification": {
+          "type": "object",
+          "required": [
+            "value",
+            "rows",
+            "rows_complete",
+            "columns",
+            "rows_missing"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rows_complete": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "columns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rows_missing": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "required": [
+            "value",
+            "check",
+            "parse_sdrf"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "check": {
+              "type": "object",
+              "required": [
+                "status",
+                "errors",
+                "warnings"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "not run",
+                    "error"
+                  ]
+                },
+                "errors": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "warnings": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "mode": {
+                  "enum": [
+                    "offline",
+                    "ols"
+                  ]
+                },
+                "ontology": {
+                  "enum": [
+                    "checked",
+                    "skipped"
+                  ]
+                },
+                "messages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "parse_sdrf": {
+              "type": "object",
+              "required": [
+                "status",
+                "errors",
+                "warnings"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "not run",
+                    "error"
+                  ]
+                },
+                "errors": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "warnings": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "mode": {
+                  "enum": [
+                    "offline",
+                    "ols"
+                  ]
+                },
+                "ontology": {
+                  "enum": [
+                    "checked",
+                    "skipped"
+                  ]
+                },
+                "messages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ontology.valid": {
+          "type": "object",
+          "required": [
+            "value",
+            "mode",
+            "checked",
+            "valid",
+            "unchecked",
+            "problems",
+            "problems_total"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "mode": {
+              "enum": [
+                "structural",
+                "ols"
+              ]
+            },
+            "checked": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "valid": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unchecked": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "problems": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "problems_total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "design.checks": {
+          "type": "object",
+          "required": [
+            "value",
+            "checks"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "passed",
+                  "detail"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "row_uniqueness",
+                      "factor_values_vary",
+                      "runs_have_source_name",
+                      "one_row_per_run_and_channel"
+                    ]
+                  },
+                  "passed": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "detail": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "evidence.coverage": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "values": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "covered_values": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "covered_columns": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gap_columns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "description": "null with a reason when there is no evidence manifest."
+        },
+        "evidence.primary": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "claims": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "primary": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "inferred": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "secondary_only": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unknown_kind": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "primary_kinds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "description": "null with a reason when there is no evidence manifest."
+        },
+        "reserved.not_available": {
+          "type": "object",
+          "required": [
+            "value",
+            "cells",
+            "not_available",
+            "columns",
+            "explained",
+            "explained_share"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cells": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "not_available": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "columns": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "explained": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "explained_share": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    }
+  }
+}
