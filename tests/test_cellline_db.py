@@ -247,6 +247,23 @@ class TestBundledDatabase:
         db.load()
         assert db.size > 100
 
+    @pytest.mark.parametrize("accession, column, value", [
+        ("CVCL_0006", "disease", "Childhood acute monocytic leukemia"),  # THP-1, was megakaryoblastic
+        ("CVCL_0064", "disease", "Childhood acute monocytic leukemia"),  # MV4-11, was megakaryoblastic
+        ("CVCL_0589", "disease", "Childhood acute myeloid leukemia with maturation"),  # Kasumi-1
+        ("CVCL_3079", "disease", "Gallbladder carcinoma"),  # NOZ, was bladder
+        ("CVCL_1992", "disease", "Melanoma"),  # COLO 699 is a CHL-1 derivative
+        ("CVCL_2889", "disease", "Alk-negative anaplastic large cell lymphoma"),  # DL-40, was ALK-positive
+        ("CVCL_1463", "organism_part", "Cervix"),  # NCI-H1341, was lung
+        ("CVCL_1056", "sex", "Male"),  # A-498, was female
+        ("CVCL_0360", "sex", "Male"),  # JAR comes from the male fetus, not from the mother
+    ])
+    def test_corrected_values_match_cellosaurus(self, accession, column, value):
+        """Values that contradicted the Cellosaurus entry the row cites (checked against the live entries)."""
+        db = CellLineDatabase()
+        db.load()
+        assert getattr(db.find(accession).entry, column) == value
+
 
 class TestSDRFEncodedQueries:
     """SDRF writes a cell line as NT=<name>;AC=<accession>; lookup must accept that form."""
