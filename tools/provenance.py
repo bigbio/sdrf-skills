@@ -41,6 +41,12 @@ bulk-update or manual-edit needs a reason for every group. ``check`` recomputes 
 the version before the entry is at hand (``--base-sdrf`` with one changing entry added, or
 ``--diff-from``), and ``summary`` groups the changed cells by reason (the decision trail).
 
+An entry may carry a ``qc`` block (schema_version 3; ``append --qc <report.json>``): the metric values of
+``sdrf-tools qc`` for the entry's ``sha256_after``, so the entries of one record form a QC series that
+``summary`` prints. ``append`` validates the report against tools/schemas/qc-report.schema.json and
+refuses one whose ``artifact_sha256`` is not the digest of the SDRF it records; it never computes the
+metrics itself (that needs the template registry, which this module must not import).
+
 This module is stdlib-only, like the review gate, so the check runs in a CI job that installed
 the package with ``--no-deps``: it imports only the standard library, ``tools.json_schema``,
 ``tools.line_endings`` and ``tools.review_gate`` (and the stdlib-only modules ``manifest_errors`` loads when it runs).
@@ -69,6 +75,8 @@ from tools.review_gate import DELETED_DIGEST, artifact_digest
 SCHEMA_VERSION = 2
 #: The entry_version of every entry `append` writes: the values and reasons rules apply to it.
 ENTRY_VERSION = 2
+#: The schema_version a record needs once any entry has a qc block.
+QC_SCHEMA_VERSION = 3
 RECORD_SUFFIX = ".provenance.json"
 EVIDENCE_SUFFIX = ".evidence.json"
 SDRF_SUFFIXES = (".sdrf.tsv", ".sdrf")
@@ -192,6 +200,12 @@ def rule_errors(record: dict[str, Any]) -> list[str]:
             if extra:
                 errors.append(f"{where}.changes has {', '.join(extra)}, which only an entry with entry_version "
                               f"{ENTRY_VERSION} may have")
+        if "qc" in entry:
+            if record["schema_version"] < QC_SCHEMA_VERSION:
+                errors.append(f"{where}.qc needs schema_version {QC_SCHEMA_VERSION}")
+            if entry["qc"]["artifact_sha256"] != entry["sha256_after"]:
+                errors.append(f"{where}.qc.artifact_sha256 does not equal its sha256_after; the QC report describes "
+                              "another version of the SDRF")
         if entry["index"] != i:
             errors.append(f"{where}.index is {entry['index']}; entries must be numbered 0, 1, 2, ... in order")
         moment = parse_time(entry["recorded_at"])
@@ -1381,6 +1395,7 @@ def append(
     keep_evidence_digest: bool = False,
     reasons: Iterable[dict[str, Any]] = (),
     reason_default: dict[str, Any] | None = None,
+    qc: str | Path | None = None,
     messages: list[str] | None = None,
 ) -> tuple[Path, dict[str, Any]]:
     """Append one entry (creating the record if needed) and write the record back.
@@ -1418,7 +1433,11 @@ def append(
     warning goes to `messages` (`provenance summary` counts its cells as unrecorded). Defaults: a person's
     manual-edit gets its note, a stamp ``{"rule": "stamp"}``, and the groups of a person's first
     correction cite the claims of the minimal manifest (``correction-1`` ...). A finding reason must
-    also be in `addresses`, and a claim reason must name a claim id of the evidence manifest."""
+    also be in `addresses`, and a claim reason must name a claim id of the evidence manifest.
+
+    `qc` is a report of `sdrf-tools qc --json` for the SDRF as it is now: it must pass the qc-report
+    schema and its artifact_sha256 must be the SDRF's digest; the entry stores its metric values
+    (`qc_block`) and the record gets schema_version 3."""
     sdrf = Path(sdrf)
     record_file = Path(record_path) if record_path else record_path_for(sdrf)
     evidence_file = Path(evidence) if evidence else evidence_path_for(sdrf)
@@ -1440,16 +1459,19 @@ def append(
         described = stamp_tail_digests(record)
         last = f"entries[{len(record['entries']) - 1}]"
         created = False
-        raised = record["schema_version"] != SCHEMA_VERSION
-        record["schema_version"] = SCHEMA_VERSION
+        old_version = record["schema_version"]
     else:
         record = {"schema_version": SCHEMA_VERSION, "dataset": dataset or dataset_for(sdrf),
                   "artifact": sdrf.name, "entries": []}
-        raised = False
+        old_version = None
         before = sdrf_digest(start) if start else None
         described = {before} if before else set()
         last = f"the published SDRF {start}"
         created = True
+    qc_entry = qc_block(qc, digest) if qc else None
+    target_version = max(record["schema_version"], SCHEMA_VERSION, QC_SCHEMA_VERSION if qc_entry else 0)
+    raised = old_version is not None and old_version != target_version
+    record["schema_version"] = target_version
     person = step == "manual-edit" and actor.get("kind") == "human"
     restore = (f"restore the sidecars from main (git checkout upstream/main -- {record_file} {evidence_file}; "
                "delete them if main has none)")
@@ -1624,10 +1646,12 @@ def append(
     if unreasoned and "changes" in entry:
         notes.append(unreasoned)
     if raised:
-        notes.append(f"{record_file}: schema_version raised to {SCHEMA_VERSION}; its entries are unchanged")
+        notes.append(f"{record_file}: schema_version raised to {target_version}; its entries are unchanged")
     addresses = list(addresses)
     if addresses:
         entry["addresses"] = addresses
+    if qc_entry:
+        entry["qc"] = qc_entry
     if cost:
         entry["cost"] = cost
     if note:
@@ -1643,6 +1667,43 @@ def append(
     if messages is not None:
         messages.extend(notes)
     return record_file, entry
+
+
+def qc_block(report_path: str | Path, digest: str) -> dict[str, Any]:
+    """The qc block of an entry from a `sdrf-tools qc --json` report of the SDRF with content digest `digest`."""
+    path = Path(report_path)
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise ProvenanceInputError(f"cannot read QC report {path}: {exc}") from exc
+    try:
+        report = json.loads(raw.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ProvenanceInputError(f"QC report {path} is not JSON: {exc}") from exc
+    errors = schema_errors(load_schema("qc-report"), report)
+    if errors:
+        raise ProvenanceInputError(f"QC report {path} is not valid (run sdrf-tools qc --json again): "
+                                   + "; ".join(errors[:10]))
+    if report["artifact_sha256"] != digest:
+        raise ProvenanceInputError(
+            f"QC report {path} describes sha256 {report['artifact_sha256'][:12]}, not the SDRF this entry records "
+            f"({digest[:12]}): run sdrf-tools qc on the SDRF as it is now")
+    return {
+        "metric_version": report["metric_version"],
+        "artifact_sha256": report["artifact_sha256"],
+        "templates": [{"name": t["name"], "version": t["version"]} for t in report["templates"]],
+        "values": {name: metric["value"] for name, metric in report["metrics"].items()},
+        # what ran: a pass with parse_sdrf not run, or a structural ontology share, is not the same
+        # observation as a full or OLS-checked one, so the series must say which it was
+        "context": {
+            "ontology_mode": report["metrics"]["ontology.valid"]["mode"],
+            "validators": {name: report["metrics"]["validation"][name]["status"] for name in ("check", "parse_sdrf")},
+            **({"pins_not_honoured": report["metrics"]["validation"]["parse_sdrf"]["pins_not_honoured"]}
+               if report["metrics"]["validation"]["parse_sdrf"].get("pins_not_honoured") else {}),
+        },
+        "report_sha256": content_digest(raw),
+        **({"evidence_sha256": report["evidence_manifest"]["sha256"]} if report["evidence_manifest"] else {}),
+    }
 
 
 def _row_ranges(rows: list[int]) -> str:
@@ -1818,6 +1879,8 @@ class RecordSummary:
     cells_unverifiable_values: int = 0
     #: With `trail`: every group and omitted bucket, with its entry, actor and reason.
     trail: list[dict[str, Any]] | None = None
+    #: The qc block of every entry that has one: {entry, step, actor, metric_version, values}.
+    qc: list[dict[str, Any]] = field(default_factory=list)
 
     @classmethod
     def of(cls, path: str, record: dict[str, Any], manifest: dict[str, Any] | None = None,
@@ -1887,6 +1950,10 @@ class RecordSummary:
             cells_by_reason_kind=dict(kinds),
             cells_unverifiable_values=unverifiable,
             trail=lines if trail else None,
+            qc=[{"entry": i, "step": e["step"], "actor": _actor_label(e["actor"]),
+                 "metric_version": e["qc"]["metric_version"], "values": e["qc"]["values"],
+                 **({"context": e["qc"]["context"]} if "context" in e["qc"] else {})}
+                for i, e in enumerate(entries) if "qc" in e],
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -1907,6 +1974,27 @@ class RecordSummary:
         lines.append(f"    unrecorded (no reason in the record): {unrecorded} cells")
         if self.cells_unverifiable_values:
             lines.append(f"    cells whose values the record does not hold: {self.cells_unverifiable_values}")
+        return lines
+
+    def _render_qc(self) -> list[str]:
+        if not self.qc:
+            return []
+        names = list(dict.fromkeys(name for item in self.qc for name in item["values"]))
+        lines = ["  qc series (" + ", ".join(sorted({item["metric_version"] for item in self.qc})) + "):"]
+        for item in self.qc:
+            shown = []
+            for name in names:
+                value = item["values"].get(name)
+                text = ("-" if value is None else ("pass" if value else "FAIL") if isinstance(value, bool)
+                        else f"{value:.3f}")
+                shown.append(f"{name} {text}")
+            context = item.get("context")
+            if context:
+                v = context["validators"]
+                pins = (f"; parse_sdrf did not honour {', '.join(context['pins_not_honoured'])}"
+                        if context.get("pins_not_honoured") else "")
+                shown.append(f"[ontology {context['ontology_mode']}; check {v['check']}, parse_sdrf {v['parse_sdrf']}{pins}]")
+            lines.append(f"    entries[{item['entry']}] {item['step']} by {item['actor']}: " + ", ".join(shown))
         return lines
 
     def _render_trail(self) -> list[str]:
@@ -1941,6 +2029,7 @@ class RecordSummary:
         for category, counts in self.findings.items():
             lines.append(f"  findings {category}: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
         lines += self._render_decisions()
+        lines += self._render_qc()
         if self.trail is not None:
             lines += self._render_trail()
         return "\n".join(lines)

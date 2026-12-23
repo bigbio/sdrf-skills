@@ -39,9 +39,11 @@ git submodule update --init --recursive     # restore pinned state (what you usu
 git submodule update --remote --recursive   # advance to upstream tip; leaves a dirty gitlink
 
 # tools CLI: `sdrf-tools` console script after `pip install -e .`; `python -m tools` also works from the repo root
-sdrf-tools --help   # check, structure, contract, build, score, fix, benchmark, massive-files,
+sdrf-tools --help   # check, structure, contract, build, score, completeness, qc, fix, benchmark, massive-files,
                          # verify, cellline, review-gate, reconcile, audit-existing, curated,
                          # bruker-dia, search-params, manifest-scope, digest, provenance
+sdrf-tools qc X.sdrf.tsv --json -o qc.json   # QC metrics (qc/1, tools/qc.py); then
+sdrf-tools provenance append X.sdrf.tsv ... --qc qc.json   # stores them in the entry (schema_version 3)
 ```
 
 `python` is an alias to `python3` here, not a binary — skills invoke bare `python`, assuming an
@@ -56,14 +58,15 @@ activated env. Supported: Python 3.10/3.11/3.12 (CI matrix); `environment.yml` p
 1. `skills/` — 4 SKILL.md workflows. `sdrf-annotate` is a ~3.7k-word core plus `references/`
    files it reads on demand (gathering, sample and technical values, templates, validation, fix
    patterns, cellline, techrefine, review checks, reconcile, format rules, explaining, OLS lookup,
-   setup, planning, provenance);
+   setup, planning, provenance, qc);
    `references/format-rules.md` is the single canonical copy of the format rules; the two review-gate skills ship `references/review-contract.md` and
    `agents/openai.yaml`. A SKILL.md is resident every turn once invoked, so its length is a per-turn
    cost - keep cores short and put detail in `references/`.
 2. `tools/` — offline-first Python. `contract` and `build` are what `sdrf-annotate` runs (Steps 3
    and 6: the column contract of a template union, and the deterministic SDRF expander from
    `samples.tsv` + `technical.tsv`); `massive-files` (annotate, review) and `cellline lookup`
-   (annotate) are the other helpers a skill calls. `check`, `score`, `fix`, `benchmark`, and `verify` are called
+   (annotate) are the other helpers a skill calls; `rules` (annotate, contribute, adversarial review) checks
+   the curation rules of sdrf-annotated-datasets, which are stricter than the specification. `check`, `score`, `fix`, `benchmark`, and `verify` are called
    by **no skill** — reachable only by hand or from CI, which smoke-tests all subcommands.
    `massive-files` asks MassIVE's PROXI record for the dataset's FTP root and tries it first
    (`proxi_ftp_url`): a bare MSV yielded no root at all, and the ProteomeCentral route yields one with
@@ -86,7 +89,11 @@ entry, the rest counted in `changes.omitted`), and a revise / bulk-update / manu
 per value (`--reason COLUMN=finding:E:F+claim:ID`, `--reasons FILE`, `--reason-default`;
 `--reasons-template` prints the skeleton): some but not all is refused, none at all only warns (older
 callers such as the annotator pipeline pass none; `summary` counts those cells as unrecorded). `check --diff-from` / `--base-sdrf` re-derive the values
-from the real diff; `summary --trail` is the decision trail. `tools/provenance.py` is stdlib-only, like the review gate, so a `--no-deps` install can run the
+from the real diff; `summary --trail` is the decision trail. An entry may also carry a `qc` block: `append --qc <report>` stores the metric
+values of `sdrf-tools qc --json` (`tools/qc.py`, `metric_version` `qc/1`) after validating the report against
+`tools/schemas/qc-report.schema.json` and refusing one whose `artifact_sha256` is not the entry's `sha256_after`;
+the record then needs schema_version 3 (records without `qc` stay at 2), and `summary` prints the series.
+`provenance.py` only reads the report: computing it needs the template registry. `tools/provenance.py` is stdlib-only, like the review gate, so a `--no-deps` install can run the
 check in the datasets repository's CI.
 
 **Skill dependency graph.** `sdrf-annotate` is the hub: it calls `cellline` and `techrefine` while
