@@ -28,13 +28,18 @@ from pathlib import Path
 from typing import Any
 
 from tools.json_schema import (
+    _conflict_errors,
     _fold,
     _location_columns,
+    load_schema,
     manifest_errors,
     manifest_warnings,
+    schema_errors,
 )
 
 DISAGREEMENT = re.compile(r"\b(disagree\w*|contradict\w*|conflict\w*|discrepan\w*|inconsisten\w*)\b", re.IGNORECASE)
+NEGATED = re.compile(r"\b(no|not|without|nor|never)\s+(\w+\s+)?$", re.IGNORECASE)
+BOM = b"\xef\xbb\xbf"
 
 # Column-name fragments -> the rule their class follows (gather-context.md, Weighing the sources and 1.6). The label
 # column is left out on purpose: its reagent and plex are `search`, its channel map is `design`.
@@ -67,14 +72,48 @@ def suggested_rule(column: str) -> str | None:
     return None
 
 
-def _load(path: Path) -> dict[str, Any]:
-    try:
-        manifest = json.loads(path.read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError) as e:
-        raise BackfillError(f"cannot read {path}: {e}") from e
-    if not isinstance(manifest, dict) or not isinstance(manifest.get("claims"), list):
-        raise BackfillError(f"{path} is not an evidence manifest (no claims list)")
-    return manifest
+def _disagrees(text: str) -> bool:
+    """A disagreement word that is not negated ('no conflict', 'not inconsistent')."""
+    return any(not NEGATED.search(text[max(0, m.start() - 30):m.start()]) for m in DISAGREEMENT.finditer(text))
+
+
+class _File:
+    """A manifest as bytes on disk: its JSON, and the BOM, line ending and trailing whitespace to write back."""
+
+    def __init__(self, path: Path):
+        try:
+            raw = path.read_bytes()
+        except OSError as e:
+            raise BackfillError(f"cannot read {path}: {e}") from e
+        self.bom = raw.startswith(BOM)
+        try:
+            text = raw[len(BOM):].decode("utf-8") if self.bom else raw.decode("utf-8")
+        except UnicodeDecodeError as e:
+            raise BackfillError(f"cannot read {path}: {e}") from e
+        self.newline = "\r\n" if "\r\n" in text else "\n"
+        self.text = text.replace("\r\n", "\n")
+        try:
+            self.manifest = json.loads(self.text)
+        except ValueError as e:
+            raise BackfillError(f"cannot read {path}: {e}") from e
+        if not isinstance(self.manifest, dict) or not isinstance(self.manifest.get("claims"), list):
+            raise BackfillError(f"{path} is not an evidence manifest (no claims list)")
+
+    def layout(self) -> tuple[int | None, bool] | None:
+        """The json.dumps settings (indent, ensure_ascii) that reproduce the file, so that a backfill diff shows
+        only the added conflicts; None for a hand-formatted file no setting reproduces."""
+        body = self.text.rstrip()
+        for indent in (2, 1, 4, None):
+            for ensure_ascii in (False, True):
+                if json.dumps(self.manifest, indent=indent, ensure_ascii=ensure_ascii) == body:
+                    return indent, ensure_ascii
+        return None
+
+    def dump(self, manifest: dict[str, Any]) -> bytes:
+        indent, ensure_ascii = self.layout() or (2, False)
+        trailing = self.text[len(self.text.rstrip()):]
+        text = (json.dumps(manifest, indent=indent, ensure_ascii=ensure_ascii) + trailing).replace("\n", self.newline)
+        return (BOM if self.bom else b"") + text.encode("utf-8")
 
 
 def _texts(entries: Any) -> list[str]:
@@ -83,9 +122,19 @@ def _texts(entries: Any) -> list[str]:
     return [entry if isinstance(entry, str) else json.dumps(entry, ensure_ascii=False) for entry in entries]
 
 
+def _token(needle: str, haystack: str) -> bool:
+    """Whether the folded needle occurs in the folded haystack as a whole token (not inside a longer word)."""
+    needle = _fold(needle)
+    return bool(needle) and re.search(rf"(?<![\w\[]){re.escape(needle)}(?![\w\]])", _fold(haystack)) is not None
+
+
+def _header(text: str) -> str:
+    return re.sub(r"\s*([\[\]])\s*", r"\1", _fold(text))
+
+
 def _names(text: str, columns: list[str]) -> bool:
-    folded = re.sub(r"\s*([\[\]])\s*", r"\1", _fold(text))
-    return any(re.sub(r"\s*([\[\]])\s*", r"\1", _fold(column)) in folded for column in columns)
+    """Whether the text names one of the columns as a whole token (headers compared without inner spaces)."""
+    return any(_token(_header(column), _header(text)) for column in columns if column.strip())
 
 
 def manifest_files(paths: Iterable[str | Path]) -> list[Path]:
@@ -95,24 +144,33 @@ def manifest_files(paths: Iterable[str | Path]) -> list[Path]:
     return found
 
 
-def candidates(paths: Iterable[str | Path]) -> list[dict[str, Any]]:
-    """One worklist item per claim whose disagreement is described only in prose."""
+def _related(manifest: dict[str, Any], claim: dict[str, Any]) -> tuple[list[str], list[str]]:
+    columns = _location_columns(claim)
+    limitations = [t for t in _texts(manifest.get("limitations")) if _disagrees(t) and _names(t, columns)]
+    uncertainties = [t for t in _texts(manifest.get("uncertainties")) if _disagrees(t) and _names(t, columns)]
+    return limitations, uncertainties
+
+
+def candidates(paths: Iterable[str | Path], warnings: list[str] | None = None) -> list[dict[str, Any]]:
+    """One worklist item per claim whose disagreement is described only in prose. An unreadable manifest is
+    skipped, with a line in `warnings`."""
     items: list[dict[str, Any]] = []
     for path in manifest_files(paths):
-        manifest = _load(path)
+        try:
+            manifest = _File(path).manifest
+        except BackfillError as e:
+            if warnings is not None:
+                warnings.append(str(e))
+            continue
         sources = [s for s in manifest.get("sources", []) if isinstance(s, dict)]
-        limitations = [t for t in _texts(manifest.get("limitations")) if DISAGREEMENT.search(t)]
-        uncertainties = [t for t in _texts(manifest.get("uncertainties")) if DISAGREEMENT.search(t)]
         for index, claim in enumerate(manifest["claims"]):
             if not isinstance(claim, dict) or "conflict" in claim or not isinstance(claim.get("location"), str):
                 continue
-            columns = _location_columns(claim)
             evidence = claim.get("evidence") if isinstance(claim.get("evidence"), str) else ""
-            related_limitations = [t for t in limitations if _names(t, columns)]
-            related_uncertainties = [t for t in uncertainties if _names(t, columns)]
-            if not (DISAGREEMENT.search(evidence) or related_limitations or related_uncertainties):
+            limitations, uncertainties = _related(manifest, claim)
+            if not (_disagrees(evidence) or limitations or uncertainties):
                 continue
-            rules = {suggested_rule(column) for column in columns} - {None}
+            rules = {suggested_rule(column) for column in _location_columns(claim)} - {None}
             items.append({
                 "manifest": str(path),
                 "dataset": manifest.get("dataset"),
@@ -124,66 +182,103 @@ def candidates(paths: Iterable[str | Path]) -> list[dict[str, Any]]:
                 "sources": [{k: s.get(k) for k in ("id", "kind", "location")} for s in sources],
                 "evidence": evidence,
                 "locators": claim.get("locators", {}),
-                "limitations": related_limitations,
-                "uncertainties": related_uncertainties,
+                "limitations": limitations,
+                "uncertainties": uncertainties,
                 "suggested_rule": rules.pop() if len(rules) == 1 else None,
             })
     return items
 
 
-def _layout(original: str) -> tuple[int | None, bool] | None:
-    """The json.dumps settings (indent, ensure_ascii) that reproduce the original file, so that a backfill diff
-    shows only the added conflict; None for a hand-formatted file no setting reproduces."""
-    parsed = json.loads(original)
-    body = original.rstrip("\n")
-    for indent in (2, 1, 4, None):
-        for ensure_ascii in (False, True):
-            if json.dumps(parsed, indent=indent, ensure_ascii=ensure_ascii) == body:
-                return indent, ensure_ascii
-    return None
+def _conflict_schema() -> dict[str, Any]:
+    return load_schema("evidence-manifest")["properties"]["claims"]["items"]["properties"]["conflict"]
 
 
-def _dump(manifest: dict[str, Any], original: str) -> str:
-    """Write the manifest the way the original was written (indent, escaped or raw non-ASCII, final newline)."""
-    indent, ensure_ascii = _layout(original) or (2, False)
-    text = json.dumps(manifest, indent=indent, ensure_ascii=ensure_ascii)
-    return text + "\n" if original.endswith("\n") else text
+def _check(manifest: dict[str, Any], claim: dict[str, Any], conflict: dict[str, Any]) -> tuple[str | None, list[str]]:
+    """(reason to refuse, source ids to add to the claim). The conflict is checked on its own, so the checks
+    run even when the manifest already fails validation for another reason."""
+    errors = schema_errors(_conflict_schema(), conflict, "conflict")
+    if errors:
+        return "; ".join(errors), []
+    if not isinstance(claim.get("value"), str) or not isinstance(claim.get("source_ids"), list):
+        return "the claim has no string value or no source_ids list", []
+    sources = {s.get("id"): s for s in manifest.get("sources", []) if isinstance(s, dict)}
+    limitations, uncertainties = _related(manifest, claim)
+    # The text an observation may come from: what the worklist showed for this claim.
+    prose = " ".join([str(claim.get("evidence", "")), json.dumps(claim.get("locators", {}), ensure_ascii=False),
+                      *limitations, *uncertainties])
+    added: list[str] = []
+    for i, observation in enumerate(conflict["observations"]):
+        source_id, value = observation["source_id"], observation["value"]
+        if source_id not in sources:
+            return f"observations[{i}].source_id {source_id!a} is not in sources[].id", []
+        winner = _fold(value) == _fold(claim["value"]) == _fold(conflict["chosen"])
+        if not winner and not (_token(value, prose) and (len(_fold(value)) >= 2 or value.strip().isdigit())):
+            return (f"observations[{i}].value {value!a} is not a whole token of the claim's evidence, locators or "
+                    "the prose naming its column"), []
+        if source_id not in claim["source_ids"]:
+            named = [source_id, str(sources[source_id].get("location", ""))]
+            if not any(_token(name, prose) for name in named if name.strip()):
+                return (f"observations[{i}] cites {source_id!a}, which the claim does not cite and its text does not "
+                        "name"), []
+            if source_id not in added:
+                added.append(source_id)
+    patched = {**claim, "source_ids": [*claim["source_ids"], *added], "conflict": conflict}
+    errors = _conflict_errors({"claims": [patched]})
+    if errors:
+        return "; ".join(e.replace("claims[0].", "") for e in errors), []
+    return None, added
 
 
-def _grounded(value: str, corpus: str) -> bool:
-    return _fold(value) in corpus if value.strip() else False
+def _write(target: Path, data: bytes) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temp = target.with_name(f".{target.name}.backfill.tmp")
+    temp.write_bytes(data)
+    temp.replace(target)
 
 
 def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None, root: str | Path | None = None,
           in_place: bool = False, allow_reformat: bool = False) -> dict[str, Any]:
-    """Apply proposals; return a report. With out_dir, patched manifests are written under it at their path
-    relative to root (default: the current directory); with in_place, over the originals. A hand-formatted
-    manifest that json.dumps cannot reproduce is refused unless allow_reformat (it would be rewritten with
-    indent 2, so the diff would show more than the added conflicts)."""
+    """Apply proposals; return a report. Every manifest must be an *.evidence.json under root (default: the
+    current directory). With out_dir, patched manifests are written under it at their path relative to root; with
+    in_place, over the originals (through a temporary file). A hand-formatted manifest json.dumps cannot reproduce
+    is refused unless allow_reformat (it would be rewritten with indent 2). Problems with one manifest or one
+    proposal are refusals in the report; nothing aborts the batch."""
     if (out_dir is None) == (not in_place):
         raise BackfillError("give exactly one of out_dir or in_place")
     root_path = Path(root).resolve() if root else Path.cwd().resolve()
-    by_manifest: dict[str, list[dict[str, Any]]] = {}
-    for proposal in proposals:
-        by_manifest.setdefault(str(proposal.get("manifest")), []).append(proposal)
     report: dict[str, Any] = {"applied": [], "refused": [], "no_conflict": 0, "written": []}
-    for manifest_path, items in sorted(by_manifest.items()):
-        path = Path(manifest_path)
-        manifest = _load(path)
-        original_text = path.read_text(encoding="utf-8-sig")
-        if not allow_reformat and _layout(original_text) is None:
-            report["refused"].extend({"manifest": manifest_path, "claim_index": p.get("claim_index"),
-                                      "reason": "hand-formatted manifest: writing it would reformat the whole file "
-                                                "(pass --allow-reformat to accept that)"}
+    by_manifest: dict[Path, list[dict[str, Any]]] = {}
+    for proposal in proposals:
+        name = proposal.get("manifest")
+        if not isinstance(name, str) or not name.endswith(".evidence.json"):
+            report["refused"].append({"manifest": name, "claim_index": proposal.get("claim_index"),
+                                      "reason": "manifest must be the path of an *.evidence.json file"})
+            continue
+        by_manifest.setdefault(Path(name).resolve(), []).append(proposal)
+    for path, items in sorted(by_manifest.items()):
+        def refuse_all(reason: str, path: Path = path, items: list[dict[str, Any]] = items) -> None:
+            report["refused"].extend({"manifest": str(path), "claim_index": p.get("claim_index"), "reason": reason}
                                      for p in items if p.get("decision") != "none")
             report["no_conflict"] += sum(1 for p in items if p.get("decision") == "none")
+
+        if not path.is_relative_to(root_path):
+            refuse_all(f"not under the root {root_path} (pass --root)")
             continue
+        try:
+            file = _File(path)
+        except BackfillError as e:
+            refuse_all(str(e))
+            continue
+        if not allow_reformat and file.layout() is None:
+            refuse_all("hand-formatted manifest: writing it would reformat the whole file "
+                       "(pass --allow-reformat to accept that)")
+            continue
+        manifest = file.manifest
         before = set(manifest_errors(manifest))
-        known = {s.get("id") for s in manifest.get("sources", []) if isinstance(s, dict)}
-        corpus_parts = _texts(manifest.get("limitations")) + _texts(manifest.get("uncertainties"))
         changed: list[dict[str, Any]] = []
         for proposal in items:
-            where = {"manifest": manifest_path, "claim_index": proposal.get("claim_index")}
+            index = proposal.get("claim_index")
+            where = {"manifest": str(path), "claim_index": index}
             if proposal.get("decision") == "none":
                 report["no_conflict"] += 1
                 continue
@@ -191,11 +286,10 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
             def refuse(reason: str, where: dict[str, Any] = where) -> None:
                 report["refused"].append({**where, "reason": reason})
 
-            index = proposal.get("claim_index")
             if proposal.get("decision") != "conflict" or not isinstance(proposal.get("conflict"), dict):
                 refuse("decision must be 'none' or 'conflict' with a conflict object")
                 continue
-            if not isinstance(index, int) or not 0 <= index < len(manifest["claims"]):
+            if type(index) is not int or not 0 <= index < len(manifest["claims"]):
                 refuse("claim_index is not a claim of this manifest")
                 continue
             claim = manifest["claims"][index]
@@ -203,37 +297,23 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
                 refuse("the claim at claim_index has another location: the manifest changed since the worklist")
                 continue
             if "conflict" in claim:
-                refuse("the claim already has a conflict")
+                refuse("the claim already has a conflict (or two proposals name it)")
                 continue
-            conflict = proposal["conflict"]
-            observations = conflict.get("observations") if isinstance(conflict.get("observations"), list) else []
-            corpus = _fold(" ".join([str(claim.get("value", "")), str(claim.get("evidence", "")),
-                                     json.dumps(claim.get("locators", {}), ensure_ascii=False), *corpus_parts]))
-            ungrounded = [o.get("value") for o in observations
-                          if isinstance(o, dict) and not (isinstance(o.get("value"), str)
-                                                          and _grounded(o["value"], corpus))]
-            if ungrounded:
-                refuse(f"observed value(s) not found in the manifest's text: {', '.join(map(ascii, ungrounded))}")
+            reason, added = _check(manifest, claim, proposal["conflict"])
+            if reason:
+                refuse(reason)
                 continue
-            cited = [o.get("source_id") for o in observations if isinstance(o, dict)]
-            unknown = [s for s in cited if s not in known]
-            if unknown:
-                refuse(f"source id(s) not in sources[].id: {', '.join(map(ascii, unknown))}")
-                continue
-            patched_claim = dict(claim)
-            added = [s for s in dict.fromkeys(cited) if s not in claim.get("source_ids", [])]
+            patched = {**claim, "conflict": proposal["conflict"]}
             if added:
-                patched_claim["source_ids"] = [*claim.get("source_ids", []), *added]
-            patched_claim["conflict"] = conflict
-            trial = dict(manifest)
-            trial["claims"] = [*manifest["claims"][:index], patched_claim, *manifest["claims"][index + 1:]]
+                patched["source_ids"] = [*claim["source_ids"], *added]
+            trial = {**manifest, "claims": [*manifest["claims"][:index], patched, *manifest["claims"][index + 1:]]}
             new_errors = sorted(set(manifest_errors(trial)) - before)
             if new_errors:
                 refuse("the patched manifest has new schema errors: " + "; ".join(new_errors))
                 continue
             manifest = trial
-            entry = {**where, "location": claim["location"], "rule": conflict.get("rule"),
-                     "status": conflict.get("status")}
+            entry = {**where, "location": claim["location"], "rule": proposal["conflict"].get("rule"),
+                     "status": proposal["conflict"].get("status")}
             if added:
                 entry["added_source_ids"] = added
             changed.append(entry)
@@ -241,9 +321,12 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
             continue
         warnings = [w for w in manifest_warnings(manifest)
                     if any(w.startswith(f"claims[{c['claim_index']}].conflict") for c in changed)]
-        target = path if in_place else Path(out_dir) / path.resolve().relative_to(root_path)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(_dump(manifest, original_text), encoding="utf-8")
+        target = path if in_place else Path(out_dir).resolve() / path.relative_to(root_path)
+        try:
+            _write(target, file.dump(manifest))
+        except OSError as e:
+            refuse_all(f"cannot write {target}: {e}")
+            continue
         report["applied"].extend(changed)
         report["written"].append({"path": str(target), "warnings": warnings})
     return report
@@ -258,13 +341,17 @@ def _read_jsonl(path: str) -> list[dict[str, Any]]:
     for number, line in enumerate(text.splitlines(), 1):
         if line.strip():
             try:
-                items.append(json.loads(line))
+                item = json.loads(line)
             except ValueError as e:
                 raise BackfillError(f"{path} line {number}: {e}") from e
+            if not isinstance(item, dict):
+                raise BackfillError(f"{path} line {number}: a proposal must be a JSON object")
+            items.append(item)
     return items
 
 
 def run_cli(argv: list[str] | None = None) -> int:
+    """Exit 0: done; 1: some proposals were refused (the rest is written); 2: unusable input, nothing written."""
     import argparse
 
     parser = argparse.ArgumentParser(prog="sdrf-tools conflict-backfill", description=__doc__.split("\n\n")[0])
@@ -276,16 +363,22 @@ def run_cli(argv: list[str] | None = None) -> int:
     target = a.add_mutually_exclusive_group(required=True)
     target.add_argument("--out-dir", help="Write patched manifests here, at their path relative to --root")
     target.add_argument("--in-place", action="store_true", help="Overwrite the original manifests")
-    a.add_argument("--root", default=None, help="Root the manifest paths are taken relative to (default: cwd)")
+    a.add_argument("--root", default=None,
+                   help="Only manifests under this directory are written; --out-dir mirrors paths from here "
+                        "(default: the current directory)")
     a.add_argument("--allow-reformat", action="store_true",
                    help="Also write hand-formatted manifests, re-indented with 2 spaces")
     args = parser.parse_args(argv)
+    if args.command == "candidates":
+        warnings: list[str] = []
+        for item in candidates(args.paths, warnings):
+            print(json.dumps(item, ensure_ascii=False))
+        for warning in warnings:
+            print(f"warning: skipped {warning}", file=sys.stderr)
+        return 0
     try:
-        if args.command == "candidates":
-            for item in candidates(args.paths):
-                print(json.dumps(item, ensure_ascii=False))
-            return 0
-        report = apply(_read_jsonl(args.proposals), out_dir=args.out_dir, root=args.root, in_place=args.in_place,
+        proposals = _read_jsonl(args.proposals)
+        report = apply(proposals, out_dir=args.out_dir, root=args.root, in_place=args.in_place,
                        allow_reformat=args.allow_reformat)
     except BackfillError as e:
         print(f"error: {e}", file=sys.stderr)

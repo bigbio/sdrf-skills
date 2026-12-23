@@ -7,7 +7,13 @@ import sys
 
 import pytest
 
-from tools.conflict_backfill import BackfillError, apply, candidates, run_cli, suggested_rule
+from tools.conflict_backfill import (
+    BackfillError,
+    apply,
+    candidates,
+    run_cli,
+    suggested_rule,
+)
 from tools.json_schema import manifest_errors
 
 
@@ -74,7 +80,7 @@ def test_candidates_find_prose_in_evidence_and_limitations(tmp_path):
 
 def test_candidates_skip_claims_that_already_have_a_conflict(tmp_path):
     path = _write(tmp_path)
-    apply([_proposal(path)], in_place=True)
+    apply([_proposal(path)], in_place=True, root=tmp_path)
     assert [i["claim_index"] for i in candidates([path])] == [2]
 
 
@@ -105,10 +111,15 @@ def test_none_decisions_write_nothing(tmp_path):
 @pytest.mark.parametrize("change,reason", [
     (lambda p: p.update(location="comment[instrument] rows 1-8"), "has another location"),
     (lambda p: p.update(claim_index=9), "not a claim of this manifest"),
-    (lambda p: p["conflict"]["observations"][1].update(value="Orbitrap Fusion"), "not found in the manifest's text"),
+    (lambda p: p["conflict"]["observations"][1].update(value="Orbitrap Fusion"), "not a whole token"),
+    (lambda p: p["conflict"]["observations"][1].update(value="Q"), "not a whole token"),
+    (lambda p: p.update(claim_index=True), "not a claim of this manifest"),
     (lambda p: p["conflict"]["observations"][1].update(source_id="pride-api"), "not in sources[].id"),
-    (lambda p: p["conflict"].update(chosen="Q Exactive HF"), "new schema errors"),
-    (lambda p: p["conflict"].pop("rule"), "new schema errors"),
+    (lambda p: p["conflict"].update(chosen="Q Exactive HF"), "differs from the claim's value"),
+    (lambda p: p["conflict"].pop("rule"), "rule is required"),
+    (lambda p: p["conflict"]["rejected"][0].update(source_id="paper"), "not in this conflict's observations"),
+    (lambda p: p["conflict"]["observations"][1].update(source_id="paper"), "does not name"),
+    (lambda p: p["conflict"].update(status="maybe"), "conflict.status must be one of"),
     (lambda p: p.update(decision="maybe"), "decision must be"),
 ])
 def test_bad_proposals_are_refused(tmp_path, change, reason):
@@ -123,18 +134,24 @@ def test_bad_proposals_are_refused(tmp_path, change, reason):
 
 def test_a_claim_that_already_has_a_conflict_is_refused(tmp_path):
     path = _write(tmp_path)
-    apply([_proposal(path)], in_place=True)
-    report = apply([_proposal(path)], in_place=True)
+    apply([_proposal(path)], in_place=True, root=tmp_path)
+    report = apply([_proposal(path)], in_place=True, root=tmp_path)
     assert "already has a conflict" in report["refused"][0]["reason"]
 
 
-def test_existing_errors_do_not_block_a_proposal(tmp_path):
-    """A manifest invalid for another reason (here an unknown claim id cited) still gets its conflict."""
+def test_existing_errors_do_not_block_a_proposal_nor_its_checks(tmp_path):
+    """A manifest invalid for another reason (as 354 published ones were, by their uncertainties shape) still gets
+    its conflict, and the conflict is still checked: manifest_errors stops at schema errors, so it cannot be used."""
     manifest = _manifest()
+    manifest["uncertainties"] = [{"column": "c", "reason": "r", "candidate_sources": "one string"}]
     manifest["claims"][0]["source_ids"] = ["nope"]
     path = _write(tmp_path, manifest)
     report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path)
     assert len(report["applied"]) == 1
+    bad = _proposal(path, chosen="TOTALLY DIFFERENT", rejected=[{"source_id": "zzz", "value": "nope"}])
+    del bad["conflict"]["rule"]
+    report = apply([bad], out_dir=tmp_path / "out2", root=tmp_path)
+    assert report["applied"] == [] and "differs from the claim's value" in report["refused"][0]["reason"]
 
 
 def test_hand_formatted_manifests_need_allow_reformat(tmp_path):
@@ -185,3 +202,66 @@ def test_sdrf_tools_dispatches_with_help(monkeypatch, capsys):
         main()
     assert exit_info.value.code == 0
     assert "candidates" in capsys.readouterr().out
+
+
+def test_crlf_and_bom_are_kept(tmp_path):
+    path = _write(tmp_path)
+    raw = b"\xef\xbb\xbf" + path.read_bytes().replace(b"\n", b"\r\n")
+    path.write_bytes(raw)
+    apply([_proposal(path)], in_place=True, root=tmp_path)
+    written = path.read_bytes()
+    assert written.startswith(b"\xef\xbb\xbf") and written.endswith(b"}\r\n")
+    assert b"\n" not in written.replace(b"\r\n", b"")
+    original_lines = raw.split(b"\r\n")
+    new_lines = written.split(b"\r\n")
+    assert len(new_lines) > len(original_lines) and new_lines[:20] == original_lines[:20]
+
+
+def test_one_manifest_under_two_path_spellings_keeps_both_conflicts(tmp_path, monkeypatch):
+    manifest = _manifest()
+    manifest["sources"].append({"id": "supplement", "kind": "supplementary", "location": "Table S1"})
+    path = _write(tmp_path, manifest)
+    monkeypatch.chdir(tmp_path)
+    relative = "datasets/PXD000001/PXD000001.evidence.json"
+    age = {"manifest": relative, "claim_index": 2, "location": "characteristics[age] rows 1-4",
+           "decision": "conflict", "conflict": {
+               "observations": [{"source_id": "supplement", "value": "cohort ages"},
+                                {"source_id": "paper", "value": "the paper text"}],
+               "chosen": "not available", "rule": "sample", "status": "unresolved"}}
+    report = apply([_proposal(path), age], out_dir="out")
+    written = json.loads((tmp_path / "out" / relative).read_text(encoding="utf-8"))
+    assert [i for i, c in enumerate(written["claims"]) if "conflict" in c] == [1, 2], report["refused"]
+
+
+def test_problems_with_one_manifest_do_not_abort_the_batch(tmp_path):
+    good = _write(tmp_path)
+    broken = tmp_path / "datasets" / "PXD000002" / "PXD000002.evidence.json"
+    broken.parent.mkdir(parents=True)
+    broken.write_text("{not json", encoding="utf-8")
+    outside = tmp_path.parent / "elsewhere.evidence.json"
+    proposals = [_proposal(broken), _proposal(outside), _proposal(good), {"manifest": "x.json", "decision": "none"}]
+    report = apply(proposals, out_dir=tmp_path / "out", root=tmp_path)
+    reasons = sorted(r["reason"].split(":")[0] for r in report["refused"])
+    assert len(report["applied"]) == 1 and len(reasons) == 3
+    assert any("not under the root" in r["reason"] for r in report["refused"])
+    assert any("cannot read" in r["reason"] for r in report["refused"])
+    assert any("*.evidence.json" in r["reason"] for r in report["refused"])
+
+
+def test_candidates_skip_unreadable_files_and_negated_words(tmp_path):
+    manifest = _manifest()
+    manifest["claims"][0]["evidence"] = "PRIDE and the paper show no conflict."
+    _write(tmp_path, manifest)
+    broken = tmp_path / "datasets" / "PXD000002" / "PXD000002.evidence.json"
+    broken.parent.mkdir(parents=True)
+    broken.write_text("{not json", encoding="utf-8")
+    warnings: list[str] = []
+    assert [i["claim_index"] for i in candidates([tmp_path], warnings)] == [1, 2]
+    assert len(warnings) == 1 and "PXD000002" in warnings[0]
+
+
+def test_cli_refuses_a_proposal_that_is_not_an_object(tmp_path, capsys):
+    proposals = tmp_path / "p.jsonl"
+    proposals.write_text("[1, 2]\n", encoding="utf-8")
+    assert run_cli(["apply", str(proposals), "--out-dir", str(tmp_path / "out")]) == 2
+    assert "must be a JSON object" in capsys.readouterr().err
