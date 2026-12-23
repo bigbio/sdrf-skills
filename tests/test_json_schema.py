@@ -347,6 +347,10 @@ def test_cli_schema_check_warns_on_a_finding_without_error_class(tmp_path, monke
     path.write_text(json.dumps(report), encoding="utf-8")
     assert _cli(monkeypatch, str(path)) == 0  # older reports stay valid
     assert "warning: findings[0] has no error_class (one of: record, " in capsys.readouterr().out
+    del report["summary"]
+    path.write_text(json.dumps(report), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 1  # the problems first
+    assert "error_class" not in capsys.readouterr().out
 
 
 def test_cli_schema_check_accepts_valid_manifest(tmp_path, monkeypatch, capsys):

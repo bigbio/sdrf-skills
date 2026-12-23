@@ -1660,13 +1660,9 @@ def append(
                                        "not have (a claim needs an id to be cited)")
     if unreasoned and "changes" in entry:
         notes.append(unreasoned)
-    # Findings may be malformed here: record_errors reports that below.
-    recorded = [f for f in entry.get("review", {}).get("findings", []) if isinstance(f, dict)]
-    unclassified = sum("error_class" not in f for f in recorded)
-    if unclassified:
-        notes.append(f"warning: {unclassified} of {len(recorded)} finding(s) have no error_class; `provenance summary` "
-                     f"counts them as {UNCLASSIFIED}")
-    if any("error_class" in f for f in recorded) and record["schema_version"] < ERROR_CLASS_SCHEMA_VERSION:
+    # Findings and addresses may be malformed here: record_errors reports that below, and only then come their notes.
+    classified = any(isinstance(f, dict) and "error_class" in f for f in entry.get("review", {}).get("findings", []))
+    if classified and record["schema_version"] < ERROR_CLASS_SCHEMA_VERSION:
         target_version = record["schema_version"] = ERROR_CLASS_SCHEMA_VERSION
         raised = old_version is not None
     if raised:
@@ -1674,11 +1670,6 @@ def append(
     addresses = list(addresses)
     if addresses:
         entry["addresses"] = addresses
-        silent = [f"{a['entry']}:{a['finding']}" for a in addresses if "resolution" not in a]
-        if silent:
-            notes.append(f"warning: --addresses {', '.join(silent)} give(s) no resolution, so `provenance summary` "
-                         "counts neither a fix nor a rejection; write ENTRY:FINDING=fixed (set-not-available, rejected, "
-                         "deferred)")
     if qc_entry:
         entry["qc"] = qc_entry
     if cost:
@@ -1690,6 +1681,15 @@ def append(
     errors = record_errors(record)
     if errors:
         raise ProvenanceInputError("the entry would make the record invalid: " + "; ".join(errors))
+    found = entry.get("review", {}).get("findings", [])
+    unclassified = sum("error_class" not in f for f in found)
+    if unclassified:
+        notes.append(f"warning: {unclassified} of {len(found)} finding(s) have no error_class; `provenance summary` "
+                     f"counts them as {UNCLASSIFIED}")
+    silent = [f"{a['entry']}:{a['finding']}" for a in addresses if "resolution" not in a]
+    if silent:
+        notes.append(f"warning: --addresses {', '.join(silent)} give(s) no resolution, so `provenance summary` counts "
+                     "neither a fix nor a rejection; write ENTRY:FINDING=fixed (set-not-available, rejected, deferred)")
     if new_manifest is not None:
         _write_atomic(evidence_file, new_manifest)
     _write_atomic(record_file, (json.dumps(record, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))

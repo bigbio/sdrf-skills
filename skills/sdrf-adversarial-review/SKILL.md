@@ -105,15 +105,16 @@ could not run.
    they add or contradict.
    Do the same with linked code or data repositories (GitHub, GitLab, Zenodo and others) when a sample assignment is
    inferred, `not available` or blocked.
-   Check [coverage by file and field](references/review-contract.md#evidence-for-individual-runs) even for constant columns. Treat unsupported or contradicted acquisition, search or sample assignments as at least `important`.
-   Check the [source conflicts](references/review-contract.md#source-conflicts): a disagreement between sources
-   recorded only in prose, or one you find that the manifest does not record, is `minor` (`important` when it
-   changes the value); a `conflict` under the wrong rule for its column is `important`. A value that does not
-   follow the rule's source order is not wrong for that reason: the order decides between sources, it does not
-   prove one right. It is `important` when you can show the value is wrong (`error_class` `weaker-source`), or
-   when the conflict's `note` gives no reason that holds (`record`); with such a reason and `status`
-   `unresolved` it is an open question, not a finding. An `unresolved` conflict whose value is neither a reserved word nor flagged in
-   `limitations` or `uncertainties` is `important`.
+   Check [coverage by file and field](references/review-contract.md#evidence-for-individual-runs) even for constant columns. Treat unsupported or contradicted acquisition, search or sample assignments as at least `important`; for a value on which sources disagree, the next point decides.
+   Check the [source conflicts](references/review-contract.md#source-conflicts), recorded or not:
+   - The value follows the rule's source order, but the disagreement is recorded only in prose or not at all: `minor`.
+   - The value goes against the order: `important`, unless it is an open question. It is one, and no finding, when
+     the manifest records the `conflict` as `unresolved` and its `note` gives a fact about this dataset, with its
+     source, that speaks against the higher source and that you can check. A general preference ("PRIDE is more
+     reliable") is no such fact, and none holds against a source that settles the value for its column class: a
+     raw header of that run (acquisition), the deposited parameter file of that search (search settings).
+   - A `conflict` under the wrong rule for its column, or an `unresolved` one whose value is neither a reserved word
+     nor flagged in `limitations` or `uncertainties`: `important`.
 4. **File mapping** — compare every `comment[data file]` with repository files;
    look for missing, duplicate, unmatched, or non-raw files.
    Check proposed aliases against hashes or acquisition records. For claims about quantitative results, verify the file or channel IDs in the quantitative export.

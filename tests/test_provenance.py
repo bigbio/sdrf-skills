@@ -463,7 +463,9 @@ def test_error_class_is_copied_and_raises_the_schema_version(tmp_path, monkeypat
     report.write_text(json.dumps(_classified_report(sdrf)), encoding="utf-8")
     first = json.loads(path.read_text(encoding="utf-8"))
     assert first["schema_version"] == 2
-    _, review = append(sdrf, step="review", actor=REVIEWER, review_report=report)
+    messages: list[str] = []
+    _, review = append(sdrf, step="review", actor=REVIEWER, review_report=report, messages=messages)
+    assert messages == [f"{path}: schema_version raised to 4; its entries are unchanged"]
     assert review["review"]["findings"][0]["error_class"] == "sample-mapping"
     record = json.loads(path.read_text(encoding="utf-8"))
     assert record["schema_version"] == 4 and record["entries"][0] == first["entries"][0]
@@ -491,6 +493,34 @@ def test_error_class_from_a_findings_file(tmp_path, monkeypatch):
     with pytest.raises(ProvenanceInputError, match="error_class"):
         append(sdrf, step="review", actor=REVIEWER, verdict="PASS", independent=True, findings=findings)
     assert json.loads(path.read_text(encoding="utf-8")) == record  # nothing written
+
+
+def test_new_record_with_an_error_class_is_not_called_raised(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    report = tmp_path / "report.json"
+    report.write_text(json.dumps(_classified_report(sdrf)), encoding="utf-8")
+    published = tmp_path / "published.sdrf.tsv"
+    published.write_bytes(sdrf.read_bytes())
+    messages: list[str] = []
+    path, _ = append(sdrf, step="review", actor=REVIEWER, review_report=report, base_sdrf=published, messages=messages)
+    assert json.loads(path.read_text(encoding="utf-8"))["schema_version"] == 4
+    assert not any("raised" in m for m in messages)
+
+
+@pytest.mark.parametrize("bad", [{"finding": 0}, {"entry": 0}, "1:0", None])
+def test_malformed_addresses_and_findings_are_input_errors(tmp_path, monkeypatch, bad):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    path, _ = append(sdrf, step="annotate", actor=AGENT)
+    before = path.read_bytes()
+    with pytest.raises(ProvenanceInputError, match="addresses"):
+        append(sdrf, step="annotate", actor=AGENT, addresses=[bad])
+    findings = tmp_path / "findings.json"
+    findings.write_text(json.dumps([bad]), encoding="utf-8")
+    with pytest.raises(ProvenanceInputError, match="findings"):
+        append(sdrf, step="review", actor=REVIEWER, verdict="FAIL", independent=True, findings=findings)
+    assert path.read_bytes() == before
 
 
 def test_append_warns_without_error_class_or_resolution(tmp_path, monkeypatch):
@@ -526,6 +556,8 @@ def test_summary_counts_error_classes_by_resolution(tmp_path):
     assert corpus.totals()["findings_by_error_class"] == {
         "sample-mapping": {"fixed": 1}, "unclassified": {"deferred": 2, "fixed": 1}}
     assert "findings per error class: sample-mapping fixed 1; unclassified deferred 2, fixed 1" in corpus.render()
+    _publish(tmp_path / "a", full_record())  # only older records: no line
+    assert "error class" not in summarise([tmp_path]).render()
 
 
 def _times(monkeypatch):

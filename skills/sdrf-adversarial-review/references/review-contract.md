@@ -99,7 +99,7 @@ Optional: `confidence` (0 to 1, when the caller asks) and `coverage` (copied fro
     {
       "severity": "minor",
       "category": "annotation_tool",
-      "error_class": "omission",
+      "error_class": "spec-format",
       "location": "comment[sdrf annotation tool]",
       "message": "Optional annotation-tool provenance is absent.",
       "evidence": "The active template marks this column optional."
@@ -134,26 +134,25 @@ Give every finding one `error_class`: how the value went wrong. `category` says 
 
 | `error_class` | the finding is that |
 |---|---|
-| `record` | the SDRF value is right or not in question; the evidence manifest or provenance record is wrong or incomplete (a disagreement recorded nowhere, a claim that cites the wrong source) |
-| `sample-mapping` | a sample, run, file or channel is matched to the wrong sample, or the sample has no real identity (`run_0005`) |
-| `design-structure` | replicate, fraction, pooling or factor structure does not describe the experiment |
-| `spec-format` | the meaning is right but the form is wrong: `NT=/AC=` encoding, column, template, `not available` against `not applicable` |
+| `record` | the SDRF value stands; the evidence manifest or provenance record is wrong or incomplete (a disagreement recorded nowhere, a claim that cites the wrong source) |
+| `sample-mapping` | a sample, run, file or channel belongs to another sample or preparation, or a sample has no name of its own (`run_0005`, two samples under one name, one sample under two) |
+| `design-structure` | replicate, fraction, pooling or factor structure does not describe the experiment, or rows of a multiplex are missing |
+| `spec-format` | the content is right but its form or place is wrong: `NT=/AC=` encoding, two terms in one cell, a value that stood in another column (for both columns), `not available` against `not applicable`, a missing column whose right content is a reserved word or fixed by the template |
 | `wrong-accession` | label and accession name different terms (UNIMOD:1 against UNIMOD:21) |
 | `term-granularity` | the concept is right but coarser or finer than the evidence supports |
-| `omission` | a source gives the value, and the SDRF has a reserved word, an empty cell or no column for it |
-| `weaker-source` | the value comes from a source that a better one contradicts, and you can show that it is wrong |
+| `omission` | a source gives the value, and it stands nowhere in the SDRF: a reserved word, an empty cell or no column |
+| `weaker-source` | the value comes from a source that a better one contradicts, and it is no open question (SKILL.md, pass 3) |
 | `source-misread` | the source the value rests on says something else |
-| `unsupported-value` | no source gives the value: invented, defaulted, or inferred without saying so |
+| `unsupported-value` | no source gives the value, or you cannot name the one it rests on: invented, defaulted, or inferred without saying so |
 | `other` | none of these; say in `message` what it is |
 
-The source order is a rule for deciding, not proof of which source is right. A value that does not follow it is
-therefore no error by itself: `weaker-source` needs evidence that the value is wrong, such as a raw-file header or
-the deposited parameter file. Without that it is an open question, which the manifest records as an `unresolved`
-conflict.
+The source order is a rule for deciding, not proof of which source is right. A value that goes against it for a
+checkable reason is an open question, which the manifest records as an `unresolved` conflict; it is not an error and
+gets no finding.
 
-The class says what you found. Whether the finding was right shows only in how it is resolved (`fixed`,
-`set-not-available` or `rejected` in a later entry), so statistics on errors count resolved findings only.
-`schema-check` warns on a finding without a class.
+The class says what you found, not that the finding was right. Only a later entry's resolution says that: a finding is
+a confirmed error once it is `fixed` or `set-not-available`; `rejected` means it was none. Minor findings that no later
+entry addresses stay `open` and count as neither. `schema-check` warns on a finding without a class.
 
 ## Provenance record
 

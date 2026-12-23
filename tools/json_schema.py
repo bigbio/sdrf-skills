@@ -254,22 +254,23 @@ skills/sdrf-annotate/references/gather-context.md, Weighing the sources; ids in 
 warning, not an error, so a manifest written against a newer list still validates."""
 
 ERROR_CLASSES = {
-    "record": "the SDRF value is right or not in question; the evidence manifest or provenance record is wrong or incomplete",
-    "sample-mapping": "a sample, run, file or channel is matched to the wrong sample, or the sample has no real identity (run_0005)",
-    "design-structure": "replicate, fraction, pooling or factor structure does not describe the experiment",
-    "spec-format": "right meaning, wrong form: encoding, column, template, or not available against not applicable",
+    "record": "the SDRF value stands; the evidence manifest or provenance record is wrong or incomplete",
+    "sample-mapping": "a sample, run, file or channel belongs to another sample or preparation, or a sample has no name of its own",
+    "design-structure": "replicate, fraction, pooling or factor structure does not describe the experiment, or multiplex rows are missing",
+    "spec-format": "right content, wrong form or place: encoding, column, template, or not available against not applicable",
     "wrong-accession": "label and accession name different terms",
     "term-granularity": "right concept, wrong level: coarser or finer than the evidence supports",
-    "omission": "a source gives the value; the SDRF has a reserved word, an empty cell or no column for it",
-    "weaker-source": "the value comes from a source that a better one contradicts, and it is shown to be wrong",
+    "omission": "a source gives the value, and it stands nowhere in the SDRF",
+    "weaker-source": "the value comes from a source that a better one contradicts, and it is no open question",
     "source-misread": "the source the value rests on says something else",
-    "unsupported-value": "no source gives the value: invented, defaulted or inferred without saying so",
+    "unsupported-value": "no source gives the value, or none can be named: invented, defaulted or inferred without saying so",
     "other": "none of the above; the finding's message says what it is",
 }
 """`findings[].error_class` of a review report and a provenance record: how the value went wrong, next to `category`
 (what the finding is about), `severity` and `location`. The first class that fits applies, in this order. The enums in
 review-report.schema.json and provenance-record.schema.json repeat the ids. The class says what the reviewer found,
-not that the finding was right: only its resolution (fixed, set-not-available, rejected) does."""
+not that the finding was right: a finding is a confirmed error once a later entry resolves it as fixed or
+set-not-available."""
 
 
 def report_warnings(report: Any) -> list[str]:

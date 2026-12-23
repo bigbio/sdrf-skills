@@ -339,7 +339,7 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
         from tools.json_schema import manifest_warnings
         for warning in manifest_warnings(document):
             print(f"warning: {warning}")
-    if schema == "review-report":
+    if schema == "review-report" and not errors:
         from tools.json_schema import report_warnings
         for warning in report_warnings(document):
             print(f"warning: {warning}")
@@ -1061,7 +1061,8 @@ def main() -> None:
                     help="Verdict of a review without a report file")
     pa.add_argument("--independent", action="store_true", help="With --verdict: the reviewer was independent")
     pa.add_argument("--findings", default=None,
-                    help="JSON list of findings (severity, category, location; resolution defaults to open)")
+                    help="JSON list of findings (severity, category, location, optional error_class; resolution "
+                         "defaults to open). With --review-report it replaces the report's findings, classes included")
     pa.add_argument("--columns", nargs="+", default=None, help="Columns this step changed")
     pa.add_argument("--cells-changed", type=int, default=None, help="Number of cells this step changed")
     pa.add_argument("--runs", nargs="+", default=None, help="Data files of the changed rows")
