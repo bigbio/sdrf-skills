@@ -158,6 +158,60 @@
                 "enum": ["direct", "inferred"]
               }
             }
+          },
+          "conflict": {
+            "description": "Sources that disagree about this value, and how the disagreement was settled. Record one whenever two cited sources give different values; prose in evidence alone cannot be checked. rule names the column class whose source order applies (skills/sdrf-annotate/references/gather-context.md, Weighing the sources and section 1.6); sdrf-tools schema-check lists the rule ids and checks the cross-references.",
+            "type": "object",
+            "required": ["observations", "chosen", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "observations": {
+                "description": "What each source says, one entry per source and value. Every source_id must be one of this claim's source_ids.",
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": ["source_id", "value"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "source_id": {"type": "string", "pattern": "\\S"},
+                    "locator": {
+                      "description": "Exact place of the value in the source (section, table cell, file and line).",
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "value": {"description": "The value as the source gives it.", "type": "string"}
+                  }
+                }
+              },
+              "chosen": {
+                "description": "The value taken. It must equal the claim's value (case and runs of whitespace are ignored); with status unresolved it is usually a reserved word.",
+                "type": "string"
+              },
+              "rejected": {
+                "description": "The values not taken and their sources. Required when status is resolved and the observations differ; each entry must repeat an observation (same source_id and value) whose value is not the chosen one.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["source_id", "value"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "source_id": {"type": "string", "pattern": "\\S"},
+                    "value": {"type": "string"}
+                  }
+                }
+              },
+              "rule": {
+                "description": "Id of the column class whose source order applies: sample, acquisition, search, design, or an override, specification or correction (sdrf-tools schema-check warns on any other value). Required when the observations differ, also when status is unresolved: it names the order that failed to settle the value.",
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "status": {
+                "description": "resolved: the rule's source order decided the value. unresolved: it did not (sources of the same rank disagree, or the higher one is ambiguous); give the claim a reserved word or list the column under limitations or uncertainties.",
+                "enum": ["resolved", "unresolved"]
+              },
+              "note": {"description": "Why the rule applies, or what would settle an unresolved conflict.", "type": "string", "pattern": "\\S"}
+            }
           }
         }
       }
@@ -166,6 +220,19 @@
       "description": "Evidence that was unavailable or weaker than the values need.",
       "type": "array",
       "items": {"type": "string", "pattern": "\\S"}
+    },
+    "uncertainties": {
+      "description": "Columns whose value rests on weak or conflicting evidence, for a person to settle (e.g. a value inferred from file names). candidate_sources names what could settle it: source ids or sources not yet read.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["column", "reason"],
+        "properties": {
+          "column": {"description": "One SDRF column header.", "type": "string", "pattern": "\\S"},
+          "reason": {"type": "string", "pattern": "\\S"},
+          "candidate_sources": {"type": "array", "items": {"type": "string", "pattern": "\\S"}}
+        }
+      }
     }
   }
 }

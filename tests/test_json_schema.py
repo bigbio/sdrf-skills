@@ -510,6 +510,264 @@ def test_annotate_step_9_5_names_the_manifest_schema(tmp_path, monkeypatch, caps
     assert _cli(monkeypatch, str(path), "--schema", "evidence-manifest") == 1
 
 
+# --- claims[].conflict and uncertainties (issue #249) ---
+
+def _conflict_manifest() -> dict:
+    """The contract example with a resolved instrument conflict between the raw header and the archive."""
+    manifest = _manifest()
+    manifest["sources"].append({"id": "raw", "kind": "raw-file", "location": "ftp://example/run1.raw"})
+    manifest["claims"].append({
+        "id": "instrument",
+        "location": "comment[instrument] rows 1-12",
+        "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+        "source_ids": ["raw", "pride"],
+        "evidence": "Raw header names Q Exactive HF-X; PRIDE lists Q Exactive HF.",
+        "conflict": {
+            "observations": [
+                {"source_id": "raw", "locator": "run1.raw header", "value": "Q Exactive HF-X"},
+                {"source_id": "pride", "locator": "instruments", "value": "Q Exactive HF"},
+            ],
+            "chosen": "NT=Q Exactive HF-X;AC=MS:1002877",
+            "rejected": [{"source_id": "pride", "value": "Q Exactive HF"}],
+            "rule": "acquisition",
+            "status": "resolved",
+        },
+    })
+    manifest["uncertainties"] = [
+        {"column": "factor value[disease]", "reason": "group read from file names", "candidate_sources": ["paper"]}
+    ]
+    return manifest
+
+
+def _conflict(manifest: dict) -> dict:
+    return manifest["claims"][-1]["conflict"]
+
+
+def test_conflict_manifest_is_valid_without_warnings():
+    manifest = _conflict_manifest()
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_manifest_without_conflicts_has_no_warnings():
+    assert json_schema.manifest_warnings(_manifest()) == []
+    assert json_schema.manifest_warnings(_scoped_manifest()) == []
+
+
+def test_conflict_validator_agrees_with_reference_implementation():
+    jsonschema = pytest.importorskip("jsonschema")
+    validator = jsonschema.Draft202012Validator(load_schema("evidence-manifest"))
+    schema = load_schema("evidence-manifest")
+    for document in (_conflict_manifest(), _with(_conflict_manifest(), [], "claims", -1, "conflict", "observations")):
+        assert (schema_errors(schema, document) == []) == validator.is_valid(document)
+
+
+@pytest.mark.parametrize("mutate,message", [
+    (lambda c: c.update(observations=c["observations"][:1]), "observations must have at least 2 item(s)"),
+    (lambda c: c.pop("status"), "conflict.status is required"),
+    (lambda c: c.update(status="open"), "conflict.status must be one of"),
+    (lambda c: c.update(reason="x"), "conflict.reason is not allowed"),
+    (lambda c: c["observations"][0].pop("value"), "observations[0].value is required"),
+    (lambda c: c["rejected"][0].update(why="x"), "rejected[0].why is not allowed"),
+])
+def test_conflict_shape_is_checked(mutate, message):
+    manifest = _conflict_manifest()
+    mutate(_conflict(manifest))
+    assert any(message in error for error in manifest_errors(manifest)), manifest_errors(manifest)
+
+
+@pytest.mark.parametrize("mutate,message", [
+    (lambda c: c["observations"][1].update(source_id="paper"),
+     "observations[1].source_id 'paper' is not in this claim's source_ids"),
+    (lambda c: c["rejected"][0].update(source_id="raw2"),
+     "rejected[0].source_id 'raw2' is not in this conflict's observations"),
+    (lambda c: c.update(chosen="Q Exactive HF"), "chosen 'Q Exactive HF' differs from the claim's value"),
+    (lambda c: c.pop("rule"), "rule is required when the observations differ"),
+    (lambda c: c.pop("rejected"), "rejected is required when the observations differ and status is resolved"),
+    (lambda c: c.update(rejected=[]), "rejected is required when the observations differ and status is resolved"),
+])
+def test_conflict_cross_references_are_errors(mutate, message):
+    manifest = _conflict_manifest()
+    mutate(_conflict(manifest))
+    assert any(message in error for error in manifest_errors(manifest)), manifest_errors(manifest)
+
+
+def test_chosen_ignores_case_and_whitespace():
+    manifest = _conflict_manifest()
+    _conflict(manifest)["chosen"] = "  nt=q exactive  HF-X;AC=MS:1002877 "
+    assert manifest_errors(manifest) == []
+
+
+def test_agreeing_observations_need_no_rule_but_warn():
+    manifest = _conflict_manifest()
+    conflict = _conflict(manifest)
+    conflict["observations"][1]["value"] = "q exactive  hf-x"
+    del conflict["rule"], conflict["rejected"]
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == [
+        "claims[1].conflict: all observations give the same value, so there is no conflict to record"
+    ]
+
+
+def test_unknown_rule_is_a_warning_not_an_error():
+    manifest = _conflict_manifest()
+    _conflict(manifest)["rule"] = "newest-wins"
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == [
+        "claims[1].conflict.rule 'newest-wins' is not one of: " + ", ".join(json_schema.CONFLICT_RULES)
+    ]
+
+
+def test_rule_ids_are_documented_in_the_skill():
+    text = (REPO / "skills" / "sdrf-annotate" / "references" / "gather-context.md").read_text(encoding="utf-8")
+    for rule in json_schema.CONFLICT_RULES:
+        assert f"`{rule}`" in text, rule
+
+
+def _unresolved(manifest: dict, value: str) -> dict:
+    manifest["claims"][-1]["value"] = value
+    conflict = _conflict(manifest)
+    conflict.update(status="unresolved", chosen=value)
+    del conflict["rejected"]
+    return manifest
+
+
+def test_unresolved_conflict_with_a_reserved_word_is_quiet():
+    manifest = _unresolved(_conflict_manifest(), "not available")
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_unresolved_conflict_with_a_value_warns_unless_flagged():
+    manifest = _unresolved(_conflict_manifest(), "NT=Q Exactive HF;AC=MS:1002523")
+    assert manifest_errors(manifest) == []
+    [warning] = json_schema.manifest_warnings(manifest)
+    assert "is unresolved" in warning and "'comment[instrument]'" in warning
+    flagged_limitation = copy.deepcopy(manifest)
+    flagged_limitation["limitations"].append("Comment [instrument]: raw header and PRIDE disagree")
+    assert json_schema.manifest_warnings(flagged_limitation) == []
+    flagged_uncertainty = copy.deepcopy(manifest)
+    flagged_uncertainty["uncertainties"].append({"column": "comment[instrument]", "reason": "HF or HF-X"})
+    assert json_schema.manifest_warnings(flagged_uncertainty) == []
+
+
+def test_unresolved_conflict_reads_the_column_from_scope():
+    manifest = _unresolved(_conflict_manifest(), "x")
+    manifest["claims"][-1]["location"] = "instrument for all runs"
+    manifest["claims"][-1]["scope"] = {"column": "comment[instrument]", "all_rows": True, "expected_rows": 12,
+                                       "basis": "direct"}
+    manifest["artifact_sha256"] = "a" * 64
+    manifest["uncertainties"].append({"column": "comment[instrument]", "reason": "HF or HF-X"})
+    assert [e for e in manifest_errors(manifest) if "conflict" in e] == []
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_unresolved_conflict_with_differing_values_still_needs_a_rule():
+    manifest = _unresolved(_conflict_manifest(), "not available")
+    del _conflict(manifest)["rule"]
+    assert manifest_errors(manifest) == ["claims[1].conflict.rule is required when the observations differ"]
+
+
+@pytest.mark.parametrize("entry,message", [
+    ({"reason": "r"}, "uncertainties[0].column is required"),
+    ({"column": "c"}, "uncertainties[0].reason is required"),
+    ({"column": "c", "reason": "r", "candidate_sources": "paper"}, "candidate_sources must be an array"),
+])
+def test_uncertainties_shape(entry, message):
+    manifest = _with(_manifest(), [entry], "uncertainties")
+    assert any(message in error for error in manifest_errors(manifest)), manifest_errors(manifest)
+
+
+def test_uncertainties_may_omit_candidate_sources():
+    assert manifest_errors(_with(_manifest(), [{"column": "c", "reason": "r"}], "uncertainties")) == []
+
+
+def test_warnings_skip_a_manifest_with_schema_errors():
+    manifest = _conflict_manifest()
+    _conflict(manifest)["rule"] = "newest-wins"
+    del manifest["claims"][-1]["evidence"]
+    assert manifest_errors(manifest)
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_cli_schema_check_prints_conflict_warnings(tmp_path, monkeypatch, capsys):
+    manifest = _conflict_manifest()
+    _conflict(manifest)["rule"] = "newest-wins"
+    path = tmp_path / "PXD000001.evidence.json"
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 0
+    out = capsys.readouterr().out
+    assert "warning: claims[1].conflict.rule 'newest-wins'" in out
+    assert "valid evidence-manifest" in out
+
+
+def test_cli_schema_check_fails_on_conflict_errors(tmp_path, monkeypatch, capsys):
+    manifest = _conflict_manifest()
+    _conflict(manifest)["chosen"] = "Q Exactive HF"
+    path = tmp_path / "PXD000001.evidence.json"
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert _cli(monkeypatch, str(path), "--schema", "evidence-manifest") == 1
+    assert "differs from the claim's value" in capsys.readouterr().out
+
+
+def test_gather_context_conflict_example_is_valid():
+    text = (REPO / "skills" / "sdrf-annotate" / "references" / "gather-context.md").read_text(encoding="utf-8")
+    section = text.split("### 1.6 ", 1)[1]
+    claim = json.loads(re.search(r"```json\n(.*?)```", section, flags=re.DOTALL).group(1))
+    manifest = _manifest()
+    manifest["sources"].append({"id": "raw", "kind": "raw-file", "location": "run1.raw"})
+    manifest["claims"].append(claim)
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_review_contract_links_the_conflict_section():
+    text = CONTRACT.read_text(encoding="utf-8")
+    assert "gather-context.md#16-record-every-disagreement-between-sources-as-a-conflict" in text
+
+
+@pytest.mark.parametrize("rejected,message", [
+    ({"source_id": "pride", "value": "Orbitrap Fusion"}, "rejected[0].value 'Orbitrap Fusion' is not what observations give for 'pride'"),
+    ({"source_id": "raw", "value": "NT=Q Exactive HF-X;AC=MS:1002877"}, "is not what observations give for 'raw'"),
+])
+def test_rejected_must_repeat_an_observation(rejected, message):
+    manifest = _conflict_manifest()
+    _conflict(manifest)["rejected"] = [rejected]
+    assert any(message in error for error in manifest_errors(manifest)), manifest_errors(manifest)
+
+
+def test_rejected_cannot_be_the_chosen_value():
+    manifest = _conflict_manifest()
+    conflict = _conflict(manifest)
+    conflict["observations"][0]["value"] = conflict["chosen"]
+    conflict["rejected"] = [{"source_id": "raw", "value": conflict["chosen"]}]
+    assert any("is the chosen value" in error for error in manifest_errors(manifest)), manifest_errors(manifest)
+
+
+def test_unresolved_warning_reads_every_column_of_the_location():
+    manifest = _unresolved(_conflict_manifest(), "x")
+    manifest["claims"][-1]["location"] = "characteristics[organism], comment[instrument] rows 1-12"
+    assert len(json_schema.manifest_warnings(manifest)) == 1
+    manifest["uncertainties"].append({"column": "comment [instrument]", "reason": "HF or HF-X"})
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_unresolved_warning_reads_an_anchor_column():
+    manifest = _unresolved(_conflict_manifest(), "x")
+    manifest["claims"][-1]["location"] = "source name, rows 1-12"
+    [warning] = json_schema.manifest_warnings(manifest)
+    assert "'source name'" in warning
+    manifest["uncertainties"].append({"column": "source name", "reason": "two sample sheets disagree"})
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_manifest_warnings_is_defined_once():
+    # A second branch adding its own `def manifest_warnings` merges without a textual conflict, and the later
+    # definition silently replaces the earlier one. New advisories go into private helpers.
+    source = (REPO / "tools" / "json_schema.py").read_text(encoding="utf-8")
+    assert source.count("\ndef manifest_warnings(") == 1
+
+
 def test_cli_schema_check_warns_on_unlisted_source_kind(tmp_path, monkeypatch, capsys):
     path = tmp_path / "PXD000001.evidence.json"
     path.write_text(json.dumps(_with(_manifest(), "pr evidence index", "sources", 0, "kind")), encoding="utf-8")
@@ -535,3 +793,11 @@ def test_source_kind_warning_escapes_the_value():
     (warning,) = manifest_warnings(manifest)
     assert warning.isascii() and "\n" not in warning
     assert "'caf\\xe9\\nfake: valid'" in warning
+
+
+def test_manifest_warnings_combines_source_kinds_and_conflicts():
+    manifest = _conflict_manifest()
+    manifest["sources"][0]["kind"] = "pr evidence index"
+    _conflict(manifest)["rule"] = "newest-wins"
+    warnings = json_schema.manifest_warnings(manifest)
+    assert [w.split(" ", 1)[0] for w in warnings] == ["sources[0].kind", "claims[1].conflict.rule"]

@@ -16,7 +16,7 @@ on the triggers of 1.3d.
 ### Weighing the sources
 
 When two sources disagree, cite both in the manifest and take the value of the higher one for the
-column's class. A higher source that is silent does not outrank a lower one that answers.
+column's class; record the disagreement as a `conflict` on the claim ([1.6](#16-record-every-disagreement-between-sources-as-a-conflict)). A higher source that is silent does not outrank a lower one that answers.
 
 | Column class | Columns | Order, highest first |
 |---|---|---|
@@ -445,3 +445,54 @@ If the user is targeting blood-plasma projects:
 - if the accession is already present in the local plasma collection, refine the existing SDRF instead of creating a duplicate target
 
 If **no PXD** but an experiment description, skip to Step 2.
+
+### 1.6 Record every disagreement between sources as a `conflict`
+
+When two sources give different values for a cell (the raw header and PRIDE name different instruments,
+`mqpar.xml` and Methods different tolerances, the supplement and the paper text a different age), the
+precedence decides the value and the evidence manifest records the disagreement on the claim as a
+structured `conflict` entry, not only in prose in `evidence` or `limitations`. A reviewer, and
+`sdrf-tools schema-check`, can then see what each source said, which value won and by which rule.
+
+The `rule` is one of these fixed ids (`CONFLICT_RULES` in `tools/json_schema.py`; `schema-check` warns on any
+other). The first four name the column classes of [Weighing the sources](#weighing-the-sources), whose order
+decides the value; the last two override the sources.
+
+| rule | for |
+|---|---|
+| `sample` | the Sample metadata class |
+| `acquisition` | the Acquisition class |
+| `search` | the Search settings class, including label reagent and plex |
+| `design` | the Design and run mapping class, including which channel belongs to which sample |
+| `specification` | a value the SDRF specification or template fixes, whatever a source says |
+| `correction` | a value a person corrected (e.g. in a pull request), over the sources it corrects |
+
+```json
+{
+  "location": "comment[instrument] rows 1-12",
+  "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+  "source_ids": ["raw", "pride"],
+  "evidence": "run1.raw header names Q Exactive HF-X; PRIDE lists Q Exactive HF",
+  "conflict": {
+    "observations": [
+      {"source_id": "raw", "locator": "run1.raw instrument header", "value": "Q Exactive HF-X"},
+      {"source_id": "pride", "locator": "instruments", "value": "Q Exactive HF"}
+    ],
+    "chosen": "NT=Q Exactive HF-X;AC=MS:1002877",
+    "rejected": [{"source_id": "pride", "value": "Q Exactive HF"}],
+    "rule": "acquisition",
+    "status": "resolved"
+  }
+}
+```
+
+- Every `observations[].source_id` is one of the claim's `source_ids` (so cite the rejected source too),
+  `chosen` is the claim's `value`, and each `rejected` entry repeats an observation that was not chosen. When
+  the observations differ, `rule` is required, and with `status: resolved` so is `rejected`. `schema-check`
+  fails on any of these.
+- `status: unresolved` when the rule's order does not settle it (two sources of the same rank disagree, or the
+  higher one is ambiguous); `rule` still names the column class: write a reserved word where the column allows one, or list the column in `limitations` or
+  `uncertainties` (`{"column", "reason", "candidate_sources"}`), so a person can settle it. `schema-check`
+  warns otherwise.
+- A value inferred only from file names, or another last-resort source, goes under `uncertainties` even when
+  nothing contradicts it.
