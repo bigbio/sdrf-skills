@@ -261,8 +261,8 @@ ERROR_CLASSES = {
     "wrong-accession": "label and accession name different terms",
     "term-granularity": "right concept, wrong level: coarser or finer than the evidence supports",
     "omission": "a source gives the value, and it stands nowhere in the SDRF",
-    "weaker-source": "the value comes from a source that a better one contradicts, and it is no open question",
-    "source-misread": "the source the value rests on says something else",
+    "weaker-source": "the value comes from a source that a better one contradicts or a fact refutes, and it is no open question",
+    "source-misread": "the source the value rests on gives another value",
     "unsupported-value": "no source gives the value, or none can be named: invented, defaulted or inferred without saying so",
     "other": "none of the above; the finding's message says what it is",
 }

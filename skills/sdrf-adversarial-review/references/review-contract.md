@@ -98,11 +98,11 @@ Optional: `confidence` (0 to 1, when the caller asks) and `coverage` (copied fro
   "findings": [
     {
       "severity": "minor",
-      "category": "annotation_tool",
-      "error_class": "spec-format",
-      "location": "comment[sdrf annotation tool]",
-      "message": "Optional annotation-tool provenance is absent.",
-      "evidence": "The active template marks this column optional."
+      "category": "organism_part",
+      "error_class": "term-granularity",
+      "location": "characteristics[organism part] rows 1-24",
+      "message": "'lung' is right but coarser than the paper.",
+      "evidence": "Methods, Samples: 'left lower lobe of the lung'."
     }
   ]
 }
@@ -137,13 +137,13 @@ Give every finding one `error_class`: how the value went wrong. `category` says 
 | `record` | the SDRF value stands; the evidence manifest or provenance record is wrong or incomplete (a disagreement recorded nowhere, a claim that cites the wrong source) |
 | `sample-mapping` | a sample, run, file or channel belongs to another sample or preparation, or a sample has no name of its own (`run_0005`, two samples under one name, one sample under two) |
 | `design-structure` | replicate, fraction, pooling or factor structure does not describe the experiment, or rows of a multiplex are missing |
-| `spec-format` | the content is right but its form or place is wrong: `NT=/AC=` encoding, two terms in one cell, a value that stood in another column (for both columns), `not available` against `not applicable`, a missing column whose right content is a reserved word or fixed by the template |
+| `spec-format` | the content is right but its form or place is wrong: `NT=/AC=` encoding, two terms in one cell, a value in the wrong column (one finding, not also an `omission` where it belongs), `not available` against `not applicable`, a missing column whose right content is a reserved word or fixed by the template |
 | `wrong-accession` | label and accession name different terms (UNIMOD:1 against UNIMOD:21) |
 | `term-granularity` | the concept is right but coarser or finer than the evidence supports |
 | `omission` | a source gives the value, and it stands nowhere in the SDRF: a reserved word, an empty cell or no column |
-| `weaker-source` | the value comes from a source that a better one contradicts, and it is no open question (SKILL.md, pass 3) |
-| `source-misread` | the source the value rests on says something else |
-| `unsupported-value` | no source gives the value, or you cannot name the one it rests on: invented, defaulted, or inferred without saying so |
+| `weaker-source` | the value comes from a source that a better one contradicts, or a fact about this dataset refutes, and it is no open question (SKILL.md, pass 3); a missing `conflict` entry is part of this finding |
+| `source-misread` | the source the value rests on gives another value |
+| `unsupported-value` | no source gives the value (a cited one that is silent included), or you cannot name the one it rests on: invented, defaulted, or inferred without saying so |
 | `other` | none of these; say in `message` what it is |
 
 The source order is a rule for deciding, not proof of which source is right. A value that goes against it for a

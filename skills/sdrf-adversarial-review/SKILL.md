@@ -107,12 +107,16 @@ could not run.
    inferred, `not available` or blocked.
    Check [coverage by file and field](references/review-contract.md#evidence-for-individual-runs) even for constant columns. Treat unsupported or contradicted acquisition, search or sample assignments as at least `important`; for a value on which sources disagree, the next point decides.
    Check the [source conflicts](references/review-contract.md#source-conflicts), recorded or not:
+   - Evidence shows that the value is wrong, whatever the order says: `important`.
    - The value follows the rule's source order, but the disagreement is recorded only in prose or not at all: `minor`.
    - The value goes against the order: `important`, unless it is an open question. It is one, and no finding, when
      the manifest records the `conflict` as `unresolved` and its `note` gives a fact about this dataset, with its
      source, that speaks against the higher source and that you can check. A general preference ("PRIDE is more
      reliable") is no such fact, and none holds against a source that settles the value for its column class: a
-     raw header of that run (acquisition), the deposited parameter file of that search (search settings).
+     raw header of that run (acquisition; but a hybrid's header may name only its front end), the deposited
+     parameter file of that search (search settings).
+   - The order does not settle it (sources of one rank disagree, or the higher one is ambiguous) and no
+     `unresolved` conflict records it: `important`.
    - A `conflict` under the wrong rule for its column, or an `unresolved` one whose value is neither a reserved word
      nor flagged in `limitations` or `uncertainties`: `important`.
 4. **File mapping** — compare every `comment[data file]` with repository files;
