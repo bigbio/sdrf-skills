@@ -866,6 +866,9 @@ def test_conflict_summary_counts_conflicts_and_uncertainties():
     manifest = _unresolved(_conflict_manifest(), "not available")
     assert json_schema.conflict_summary(manifest) == (
         "conflicts: 1 (1 unresolved: 'comment[instrument]'); uncertainties: 1")
+    manifest["claims"][-1]["location"] = "comment[instrument], characteristics[organism part] rows 1-2"
+    assert json_schema.conflict_summary(manifest) == (
+        "conflicts: 1 (1 unresolved: 'characteristics[organism part]', 'comment[instrument]'); uncertainties: 1")
     del manifest["claims"][-1]["evidence"]
     assert json_schema.conflict_summary(manifest) is None
 
@@ -884,5 +887,7 @@ def test_skills_wire_the_conflict_checks():
     assert "### Source conflicts" in CONTRACT.read_text(encoding="utf-8")
     provenance_ref = (skills / "sdrf-annotate" / "references" / "provenance.md").read_text(encoding="utf-8")
     assert "--require-review --require-reasons" in provenance_ref
+    assert "--require-review --require-reasons --base-sdrf" in provenance_ref
+    assert "--require-review --require-reasons` must" in (skills / "sdrf-annotate" / "SKILL.md").read_text(encoding="utf-8")
     assert "**Source conflicts**" in (skills / "sdrf-contribute" / "SKILL.md").read_text(encoding="utf-8")
     assert "`conflict`" in (skills / "sdrf-campaign" / "SKILL.md").read_text(encoding="utf-8")

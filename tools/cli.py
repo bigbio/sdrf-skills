@@ -236,35 +236,44 @@ def cmd_massive_files(args: argparse.Namespace) -> int:
     return run_cli(argv)
 
 
-def bundle_version() -> str | None:
-    """The sdrf-skills bundle the skills ran from: the plugin version, plus the commit when the bundle is a git
-    checkout (e.g. '0.3.0+g1a2b3c4', with '.dirty' for local changes). None when neither is readable.
+def bundle_version(root: Path | None = None) -> str | None:
+    """The sdrf-skills bundle the skills ran from: the plugin version, plus the commit when the bundle itself is a
+    git checkout (e.g. '0.3.0+g1a2b3c4'; '.dirty' when skills/ has uncommitted changes, '.unchecked' when that
+    could not be determined). None outside a bundle (no .claude-plugin/plugin.json next to tools/, as in a
+    non-editable install), so the commit of a repository that merely contains the install is never reported.
 
     An agent following an sdrf-* skill gets this as its actor.version, so a recorded change can be tied to the
     skill text that produced it, not only to the model."""
     import json
+    import os
     import subprocess
 
-    root = Path(__file__).resolve().parent.parent
+    root = (root or Path(__file__).resolve().parent.parent).resolve()
     try:
         version = json.loads((root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")).get("version")
     except (OSError, ValueError):
-        version = None
-    commit = None
-    try:
-        out = subprocess.run(["git", "-C", str(root), "rev-parse", "--short", "HEAD"], capture_output=True,
-                             check=False, text=True, timeout=5)
-        if out.returncode == 0 and out.stdout.strip():
-            commit = "g" + out.stdout.strip()
-            dirty = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=no"],
-                                   capture_output=True, check=False, text=True, timeout=5)
-            if dirty.returncode == 0 and dirty.stdout.strip():
-                commit += ".dirty"
-    except (OSError, subprocess.SubprocessError):
-        pass
-    if version and commit:
-        return f"{version}+{commit}"
-    return version or commit
+        return None
+    if not isinstance(version, str) or not version.strip():
+        return None
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+    def git(*args: str) -> str | None:
+        try:
+            out = subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=False, text=True,
+                                 timeout=5, env=env)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return out.stdout.strip() if out.returncode == 0 else None
+
+    top = git("rev-parse", "--show-toplevel")
+    if not top or Path(top).resolve() != root:
+        return version
+    commit = git("rev-parse", "--short", "HEAD")
+    if not commit:
+        return version
+    status = git("status", "--porcelain", "--untracked-files=no", "--", "skills")
+    suffix = ".unchecked" if status is None else (".dirty" if status else "")
+    return f"{version}+g{commit}{suffix}"
 
 
 def cmd_schema_check(args: argparse.Namespace) -> int:

@@ -305,7 +305,7 @@ def conflict_summary(manifest: Any) -> str | None:
     unresolved = [claim for claim in conflicts if claim["conflict"]["status"] == "unresolved"]
     columns = sorted({column for claim in unresolved for column in _location_columns(claim)})
     line = f"conflicts: {len(conflicts)} ({len(unresolved)} unresolved"
-    line += f": {', '.join(columns)!a})" if columns else ")"
+    line += f": {', '.join(ascii(column) for column in columns)})" if columns else ")"
     return line + f"; uncertainties: {len(manifest.get('uncertainties', []))}"
 
 

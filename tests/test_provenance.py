@@ -1925,7 +1925,8 @@ def test_require_reasons_fails_an_agent_change_without_reasons(tmp_path, monkeyp
     assert check(sdrf).problems == []
     report = check(sdrf, require_reasons=True)
     assert report.problems == [("entries[2] (revise by agent sdrf-annotate) records no reason for its changes; "
-                                "--require-reasons needs one per changed value")]
+                                "--require-reasons needs them: append with --reason / --reasons (with --diff-from) "
+                                "or --reason-default SPEC")]
     assert any("1 entry record no reason for their changes (entries 4)" in r for r in report.remarks)
     assert _cli(monkeypatch, "provenance", "check", str(sdrf), "--require-reasons") == 1
     assert _cli(monkeypatch, "provenance", "check", str(sdrf)) == 0
@@ -1958,12 +1959,61 @@ def test_skill_agents_record_the_bundle_version(tmp_path, monkeypatch):
     assert record["entries"][1]["actor"]["version"] == "given"
 
 
-def test_bundle_version_without_git(monkeypatch):
+def _git(cwd, *args):
+    subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True,
+                   env={"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+                        "GIT_COMMITTER_EMAIL": "t@t", "PATH": "/usr/bin:/bin:/usr/local/bin", "HOME": "/tmp"})
+
+
+def _bundle(root):
+    (root / ".claude-plugin").mkdir(parents=True)
+    (root / ".claude-plugin" / "plugin.json").write_text('{"version": "9.9.9"}')
+    (root / "skills").mkdir()
+    (root / "skills" / "SKILL.md").write_text("a")
+    (root / "README.md").write_text("r")
+    return root
+
+
+def test_bundle_version_needs_a_bundle(tmp_path):
+    from tools.cli import bundle_version
+
+    assert bundle_version(tmp_path) is None  # no plugin.json: e.g. a non-editable install in site-packages
+    assert bundle_version(_bundle(tmp_path / "b")) == "9.9.9"  # a bundle that is no git checkout
+
+
+def test_bundle_version_ignores_an_enclosing_repository(tmp_path):
+    """A bundle copied into the user's project must not report the project's commit."""
+    from tools.cli import bundle_version
+
+    _git(tmp_path, "init", "-q")
+    (tmp_path / "x").write_text("x")
+    _git(tmp_path, "add", "x")
+    _git(tmp_path, "commit", "-qm", "project")
+    assert bundle_version(_bundle(tmp_path / "vendor" / "sdrf-skills")) == "9.9.9"
+
+
+def test_bundle_version_of_a_checkout_marks_changed_skills(tmp_path):
+    from tools.cli import bundle_version
+
+    root = _bundle(tmp_path / "b")
+    _git(root, "init", "-q")
+    _git(root, "add", ".")
+    _git(root, "commit", "-qm", "c")
+    clean = bundle_version(root)
+    assert clean.startswith("9.9.9+g") and not clean.endswith(".dirty")
+    (root / "README.md").write_text("changed")
+    assert bundle_version(root) == clean  # only skills/ counts
+    (root / "skills" / "SKILL.md").write_text("changed")
+    assert bundle_version(root) == clean + ".dirty"
+
+
+def test_bundle_version_without_git(tmp_path, monkeypatch):
     from tools import cli
+
+    root = _bundle(tmp_path / "b")
 
     def no_git(*args, **kwargs):
         raise OSError("git not installed")
 
     monkeypatch.setattr(subprocess, "run", no_git)
-    assert cli.bundle_version() == json.loads(
-        (Path(__file__).resolve().parent.parent / ".claude-plugin" / "plugin.json").read_text())["version"]
+    assert cli.bundle_version(root) == "9.9.9"

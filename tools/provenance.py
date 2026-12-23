@@ -594,7 +594,8 @@ def _check_values(report: CheckReport, entries: list[dict[str, Any]], sdrf: Path
         agents = [i for i in unreasoned if entries[i]["actor"]["kind"] == "agent"]
         for i in agents:
             report.problems.append(f"entries[{i}] ({entries[i]['step']} by agent {entries[i]['actor']['name']}) "
-                                   "records no reason for its changes; --require-reasons needs one per changed value")
+                                   "records no reason for its changes; --require-reasons needs them: append with "
+                                   "--reason / --reasons (with --diff-from) or --reason-default SPEC")
         unreasoned = [i for i in unreasoned if i not in agents]
     if unreasoned:
         report.remarks.append(f"{len(unreasoned)} entr{'y' if len(unreasoned) == 1 else 'ies'} record no reason for "

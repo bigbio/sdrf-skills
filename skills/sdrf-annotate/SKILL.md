@@ -521,7 +521,7 @@ Otherwise, before Step 10:
    instead: list each open finding under `limitations`, give the status `REVIEW_FAILED` and go
    to Step 10; do not commit or contribute the SDRF.
 6. **Enforce the gate**: `sdrf-tools review-gate gate --cwd <repo-root>` must exit 0 with the
-   current hash approved, and `sdrf-tools provenance check <PXD>.sdrf.tsv --require-review` must
+   current hash approved, and `sdrf-tools provenance check <PXD>.sdrf.tsv --require-review --require-reasons` must
    pass (for an update, with the same `--base-sdrf` as the first append), before Step 10 reports a
    passed gate, before any commit, and before contribution. With `REVIEW_FAILED` or
    `REVIEW_PENDING_EXTERNAL` they do not pass, by design (outside git there is no gate; the
