@@ -15,7 +15,9 @@ sdrf-tools schema-check /tmp/backfilled/<path>/<PXD>.evidence.json             #
 ```
 
 `apply` writes nothing for a refused proposal and exits 1 when any was refused, with the reason on
-stderr; 2 means the proposals file was unusable and nothing was written. It writes only manifests under
+stderr; 2 means the proposals file was unusable and nothing was written. It lists every `unresolved` entry it
+wrote (`unresolved:` lines and the count in its summary): `schema-check` warns on one only when its column is not
+already flagged, so take that list to a person. It writes only manifests under
 `--root` (default: the current directory), keeps each file's layout, BOM and line endings so the diff shows
 only the new entries, and refuses a hand-formatted file unless `--allow-reformat`. It also refuses a
 manifest that already fails `sdrf-tools schema-check` unless `--allow-invalid`: a pull request touching it

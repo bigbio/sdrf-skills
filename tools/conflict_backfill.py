@@ -87,6 +87,7 @@ class _File:
             raw = path.read_bytes()
         except (OSError, ValueError) as e:  # ValueError: e.g. an embedded null byte in the path
             raise BackfillError(f"cannot read {path}: {e}") from e
+        self.raw = raw
         self.bom = raw.startswith(BOM)
         try:
             text = raw[len(BOM):].decode("utf-8") if self.bom else raw.decode("utf-8")
@@ -386,8 +387,13 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
             continue
         warnings = [w for w in manifest_warnings(manifest)
                     if any(w.startswith(f"claims[{c['claim_index']}].conflict") for c in changed)]
-        target = path if in_place else Path(out_dir).resolve() / path.relative_to(root_path)
+        out_root = Path(out_dir).resolve() if out_dir is not None else None
+        target = path if in_place else out_root / path.relative_to(root_path)
         try:
+            if in_place and path.read_bytes() != file.raw:
+                raise OSError("the file changed while the batch ran; nothing written, run apply again")
+            if out_root is not None and not target.parent.resolve().is_relative_to(out_root):
+                raise OSError(f"{target.parent} leads outside --out-dir (a linked directory?)")
             _write(target, file.dump(manifest))
         except OSError as e:
             report["refused"].extend({**{k: c[k] for k in ("manifest", "claim_index")},
@@ -395,6 +401,8 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
             continue
         report["applied"].extend(changed)
         report["written"].append({"path": str(target), "warnings": warnings})
+        # Listed on their own: schema-check warns on an unresolved conflict only when its column is not flagged.
+        report.setdefault("unresolved", []).extend(c for c in changed if c.get("status") == "unresolved")
     return report
 
 
@@ -452,10 +460,14 @@ def run_cli(argv: list[str] | None = None) -> int:
         print(f"error: {e}", file=sys.stderr)
         return 2
     print(json.dumps({"applied": len(report["applied"]), "refused": len(report["refused"]),
-                      "no_conflict": report["no_conflict"], "manifests_written": len(report["written"])}))
+                      "no_conflict": report["no_conflict"], "manifests_written": len(report["written"]),
+                      "unresolved": len(report.get("unresolved", []))}))
     for item in report["refused"]:
         print(f"refused: {item['manifest']} claims[{item['claim_index']}]: {item['reason']}", file=sys.stderr)
     for item in report["written"]:
         for warning in item["warnings"]:
             print(f"warning: {item['path']}: {warning}", file=sys.stderr)
+    for item in report.get("unresolved", []):
+        print(f"unresolved: {item['manifest']} claims[{item['claim_index']}] {item['location']}: for a person or "
+              "a re-annotation", file=sys.stderr)
     return 1 if report["refused"] else 0

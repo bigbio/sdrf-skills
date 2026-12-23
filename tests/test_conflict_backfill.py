@@ -192,7 +192,7 @@ def test_cli_round_trip(tmp_path, monkeypatch, capsys):
                                      "decision": "none"}) + "\n", encoding="utf-8")
     assert run_cli(["apply", str(proposals), "--out-dir", "out"]) == 0
     assert json.loads(capsys.readouterr().out.splitlines()[0]) == {
-        "applied": 1, "refused": 0, "no_conflict": 1, "manifests_written": 1}
+        "applied": 1, "refused": 0, "no_conflict": 1, "manifests_written": 1, "unresolved": 0}
     assert (tmp_path / "out" / "datasets" / "PXD000001" / "PXD000001.evidence.json").exists()
 
 
@@ -414,3 +414,42 @@ def test_undecodable_proposals_file_exits_2(tmp_path, capsys):
     proposals.write_bytes(b"\xff\xfe not utf-8\n")
     assert run_cli(["apply", str(proposals), "--out-dir", str(tmp_path / "out")]) == 2
     assert "cannot read" in capsys.readouterr().err
+
+
+def test_in_place_refuses_a_file_changed_during_the_batch(tmp_path, monkeypatch):
+    from tools import conflict_backfill
+
+    path = _write(tmp_path)
+    real_warnings = conflict_backfill.manifest_warnings
+
+    def warnings_while_someone_saves(manifest):
+        path.write_text(path.read_text(encoding="utf-8") + " ", encoding="utf-8")  # another editor saves
+        return real_warnings(manifest)
+
+    monkeypatch.setattr(conflict_backfill, "manifest_warnings", warnings_while_someone_saves)
+    report = apply([_proposal(path)], in_place=True, root=tmp_path)
+    assert report["applied"] == [] and "changed while the batch ran" in report["refused"][0]["reason"]
+
+
+def test_out_dir_writes_stay_inside_out_dir(tmp_path):
+    path = _write(tmp_path)
+    out = tmp_path / "out"
+    (out / "datasets").mkdir(parents=True)
+    (out / "datasets" / "PXD000001").symlink_to(path.parent)  # a linked directory back to the originals
+    original = path.read_bytes()
+    report = apply([_proposal(path)], out_dir=out, root=tmp_path)
+    assert "outside --out-dir" in report["refused"][0]["reason"] and path.read_bytes() == original
+
+
+def test_unresolved_entries_are_listed_even_without_a_warning(tmp_path, capsys):
+    manifest = _manifest()
+    manifest["limitations"].append("comment[instrument]: raw header and PRIDE disagree")  # flags the column
+    path = _write(tmp_path, manifest)
+    proposal = _proposal(path, status="unresolved")
+    del proposal["conflict"]["rejected"]
+    proposals = tmp_path / "p.jsonl"
+    proposals.write_text(json.dumps(proposal) + "\n", encoding="utf-8")
+    assert run_cli(["apply", str(proposals), "--out-dir", str(tmp_path / "out"), "--root", str(tmp_path)]) == 0
+    captured = capsys.readouterr()
+    assert json.loads(captured.out.splitlines()[0])["unresolved"] == 1
+    assert "unresolved: " in captured.err and "warning:" not in captured.err
