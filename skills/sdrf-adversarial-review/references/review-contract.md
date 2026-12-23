@@ -44,6 +44,12 @@ next to the SDRF as `<PXD>.evidence.json`.
 The manifest is provenance, not proof. Re-open cited sources and check that
 they support the stated granularity.
 
+A claim whose sources disagree carries a `conflict`: what each source said (`observations`), the value
+taken (`chosen`), the values not taken (`rejected`), the precedence `rule` that decided it and a `status`
+(`resolved` or `unresolved`). The top-level `uncertainties` list (`column`, `reason`, `candidate_sources`)
+names columns a person should settle. Rule ids, the precedence behind them and an example:
+[gather-context.md §1.6](../../sdrf-annotate/references/gather-context.md#16-record-every-disagreement-between-sources-as-a-conflict).
+
 ### Evidence for individual runs
 
 `manifest-coverage` checks whether a claim names a column. A single claim can cover the column while its source supports only two of 36 files.

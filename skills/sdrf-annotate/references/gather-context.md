@@ -379,3 +379,53 @@ If the user is targeting blood-plasma projects:
 - if the accession is already present in the local plasma collection, refine the existing SDRF instead of creating a duplicate target
 
 If **no PXD** but an experiment description, skip to Step 2.
+
+### 1.6 Record every disagreement between sources as a `conflict`
+
+When two sources give different values for a cell (the raw header and PRIDE name different instruments,
+`mqpar.xml` and Methods different tolerances, the supplement and the paper text a different age), the
+precedence decides the value and the evidence manifest records the disagreement on the claim as a
+structured `conflict` entry, not only in prose in `evidence` or `limitations`. A reviewer, and
+`sdrf-tools schema-check`, can then see what each source said, which value won and by which rule.
+
+The `rule` is one of these fixed ids (`CONFLICT_RULES` in `tools/json_schema.py`; `schema-check` warns on any
+other). The first four are the column classes by which sources are weighed; a higher source that is silent does not
+outrank a lower one that answers.
+
+| rule | applies to | order, highest first |
+|---|---|---|
+| `sample` | organism, organism part, cell type, cell line, disease, sex, age, developmental stage, ethnicity, individual | the authors' per-sample table (supplement, repository, design file) > paper text > archive sample protocol > archive structured fields |
+| `acquisition` | instrument, collision energy, dissociation method, acquisition method, MS2 mass analyzer | raw-file header > paper Methods > archive protocols > archive structured fields |
+| `search` | modification parameters, cleavage agent, mass tolerances, label reagent and plex | deposited parameter file > paper Methods > archive data-processing protocol > archive structured fields |
+| `design` | label channels, source name, replicates, fractions, factor values, data file links | the authors' design, sample or channel sheet > paper > archive protocols > reconstruction from result tables > file names |
+| `specification` | a value the SDRF specification or template fixes | the specification, whatever a source says |
+| `correction` | a value a person corrected (e.g. in a pull request) | the correction, over the sources it corrects |
+
+```json
+{
+  "location": "comment[instrument] rows 1-12",
+  "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+  "source_ids": ["raw", "pride"],
+  "evidence": "run1.raw header names Q Exactive HF-X; PRIDE lists Q Exactive HF",
+  "conflict": {
+    "observations": [
+      {"source_id": "raw", "locator": "run1.raw instrument header", "value": "Q Exactive HF-X"},
+      {"source_id": "pride", "locator": "instruments", "value": "Q Exactive HF"}
+    ],
+    "chosen": "NT=Q Exactive HF-X;AC=MS:1002877",
+    "rejected": [{"source_id": "pride", "value": "Q Exactive HF"}],
+    "rule": "acquisition",
+    "status": "resolved"
+  }
+}
+```
+
+- Every `observations[].source_id` is one of the claim's `source_ids` (so cite the rejected source too), and
+  `chosen` is the claim's `value`. When the observations differ, `rule` is required, and with `status:
+  resolved` so is `rejected`. `schema-check` fails on any of these.
+- `status: unresolved` when no rule settles it (two sources of the same rank disagree, or the higher one is
+  ambiguous): write a reserved word where the column allows one, or list the column in `limitations` or
+  `uncertainties` (`{"column", "reason", "candidate_sources"}`), so a person can settle it. `schema-check`
+  warns otherwise.
+- A value inferred only from file names, or another last-resort source, goes under `uncertainties` even when
+  nothing contradicts it.
