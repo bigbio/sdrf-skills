@@ -70,6 +70,7 @@ Run `parse_sdrf validate-sdrf` once with all active templates together (one `-t`
 sdrf-tools structure <artifact>
 sdrf-tools check <artifact>
 sdrf-tools score <artifact>
+sdrf-tools rules <artifact>   # curation rules of sdrf-annotated-datasets: organism part, label
 ```
 
 If the repository tools are not importable from the target project, invoke them
@@ -79,6 +80,7 @@ from the loaded plugin:
 sdrf-tools structure <artifact>
 sdrf-tools check <artifact>
 sdrf-tools score <artifact>
+sdrf-tools rules <artifact>   # curation rules of sdrf-annotated-datasets: organism part, label
 ```
 
 Do not mark `deterministic_validation` as passing when required validation

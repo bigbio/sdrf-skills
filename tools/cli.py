@@ -2,6 +2,7 @@
 
 Usage:
   python -m tools check <file.sdrf.tsv>          # hallucination check
+  python -m tools rules <file.sdrf.tsv>           # curation rules: organism part, label
   python -m tools structure <file.sdrf.tsv>       # structural invariants
   python -m tools score <file.sdrf.tsv>           # quality scoring
   python -m tools completeness <sdrf...> [--json]  # distance from template completeness (completeness/1)
@@ -125,6 +126,11 @@ def cmd_score(args: argparse.Namespace) -> int:
     report = score_sdrf(args.sdrf_file)
     print(report.summary())
     return 0
+
+
+def cmd_rules(args: argparse.Namespace) -> int:
+    from tools.sample_rules import main as rules_main
+    return rules_main(args.sdrf_file, record=args.record, files=args.files, offline=args.offline, as_json=args.json)
 
 
 def cmd_completeness(args: argparse.Namespace) -> int:
@@ -704,6 +710,16 @@ def main() -> None:
     p.add_argument("--offline", action="store_true")
     p.add_argument("--spec", default=None)
 
+    # rules
+    p = subparsers.add_parser(
+        "rules", help="Curation rules of sdrf-annotated-datasets: organism part and label (exit 1 on a blocker)"
+    )
+    p.add_argument("sdrf_file")
+    p.add_argument("--record", default=None, help="PRIDE project JSON (quantificationMethods, identifiedPTMStrings)")
+    p.add_argument("--files", default=None, help="evidence/files.json; its mqpar.xml urls are read")
+    p.add_argument("--offline", action="store_true", help="Classify organisms from the offline table only")
+    p.add_argument("--json", action="store_true")
+
     # structure
     p = subparsers.add_parser(
         "structure", help="Check SDRF structural invariants (acquisition, templates, column order)"
@@ -1125,6 +1141,7 @@ def main() -> None:
 
     commands = {
         "check": cmd_check,
+        "rules": cmd_rules,
         "structure": cmd_structure,
         "contract": cmd_contract,
         "build": cmd_build,

@@ -33,7 +33,8 @@ MULTICELLULAR = "multicellular"
 UNICELLULAR = "unicellular"
 METAGENOME = "metagenome"
 
-BLOCKED = {"not available", "", "cell culture", "cell", "cells", "cell line", "primary cell"}
+BLOCKED = {"not available", "", "cell culture", "cell", "cells", "cell line", "primary cell", "culture medium",
+           "cell suspension culture"}
 WHOLE_MULTICELLULAR = "multicellular organism"
 
 # NCBITaxon clades. A lineage is the set of taxon ids from the root to the organism.
@@ -147,6 +148,7 @@ def check_organism_part(source, taxonomy: Taxonomy, celllines=None) -> list[Find
         return [Finding(RULE, BLOCKER, f"The SDRF has no {COLUMN} column.", column=COLUMN)]
 
     grouped: OrderedDict[tuple, Finding] = OrderedDict()
+    origins: dict[str, str | None] = {}  # one cell-line lookup per distinct name
 
     def add(level: str, message: str, row: int, suggestion: str | None = None) -> None:
         finding = grouped.setdefault((level, message, suggestion), Finding(RULE, level, message, [], COLUMN, suggestion))
@@ -157,11 +159,13 @@ def check_organism_part(source, taxonomy: Taxonomy, celllines=None) -> list[Find
         organism = _first(sdrf, row, "characteristics[organism]")
         material = _first(sdrf, row, "characteristics[material type]").lower()
         line = _first(sdrf, row, "characteristics[cell line]")
-        origin = _tissue_of_origin(celllines, line)
+        if line not in origins:
+            origins[line] = _tissue_of_origin(celllines, line)
+        origin = origins[line]
         for key in keys:
             value = _name(row.get(key, ""))
             low = value.lower()
-            if low in BLOCKED:
+            if low in BLOCKED or _names_line(low, line):
                 if origin:
                     add(BLOCKER, f"`{value or 'empty'}` is not an organism part; cell line {line} comes from "
                         f"{origin.lower()} (Cellosaurus).", number, origin.lower())
@@ -197,6 +201,14 @@ def _tissue_of_origin(celllines, line: str) -> str | None:
         return None
     part = (match.entry.organism_part or "").strip()
     return part if part and part.lower() not in ("not available", "not applicable") else None
+
+
+def _names_line(value: str, line: str) -> bool:
+    """An organism part that is the cell line's own name, with or without `cell`/`cells`: `HeLa cell` for HeLa."""
+    if not line or line.lower() in ("not available", "not applicable"):
+        return False
+    key = lambda text: re.sub(r"[^a-z0-9]", "", re.sub(r"\s+cells?$", "", text.lower()))  # noqa: E731
+    return bool(key(value)) and key(value) == key(line)
 
 
 def _same_place(value: str, origin: str) -> bool:

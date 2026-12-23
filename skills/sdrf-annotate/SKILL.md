@@ -425,7 +425,7 @@ Add `--use_ols_cache_only` when there is no network. Use the templates from Step
 `-t` flags validate against their union. Then run `sdrf-tools structure <PXD>.sdrf.tsv` and
 `parse_sdrf convert-openms -s <PXD>.sdrf.tsv -t2` in a scratch directory: the conversion
 quantms performs rejects files that validate cleanly (see
-[references/validation.md](references/validation.md)). Append each command, its output and its
+[references/validation.md](references/validation.md)). For an SDRF meant for bigbio/sdrf-annotated-datasets, also run `sdrf-tools rules <PXD>.sdrf.tsv --record evidence/pride.json` (the record when it exists). It checks the corpus's curation rules, which are stricter than the specification: `characteristics[organism part]` is never `not available` or a placeholder such as `cell culture` (find the tissue in the paper, the record or the supplement, or say the dataset needs manual curation), and a label-free SDRF must not be contradicted by its modifications, labelling characteristics, the record or a MaxQuant parameter file. A blocker (exit status 1) is fixed before contributing. Append each command, its output and its
 exit code to `<PXD>.validation.txt`, every round.
 
 If it reports errors:
@@ -577,7 +577,8 @@ You were given a `.sdrf.tsv`, not an accession. Review it; do not rebuild it.
    the record as in Step 1 (offline: whatever is in `evidence/`). If this is a pull request, read the
    diff to see what changed.
 2. **Validate.** `parse_sdrf validate-sdrf -s <file> -t <t1> [-t ...] --use_ols_cache_only`, then
-   `sdrf-tools structure <file>` and `sdrf-tools check <file> --offline`
+   `sdrf-tools structure <file>` and `sdrf-tools check <file> --offline`, and for a file of
+   sdrf-annotated-datasets `sdrf-tools rules <file>` (its curation rules for organism part and label)
    ([references/validation.md](references/validation.md) has the full checklist). Collect every error
    and warning; do not fix anything yet.
 3. **Reconcile and cross-reference.** `sdrf-tools reconcile <file> --record <project.json>

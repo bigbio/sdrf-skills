@@ -63,7 +63,8 @@ activated env. Supported: Python 3.10/3.11/3.12 (CI matrix); `environment.yml` p
 2. `tools/` — offline-first Python. `contract` and `build` are what `sdrf-annotate` runs (Steps 3
    and 6: the column contract of a template union, and the deterministic SDRF expander from
    `samples.tsv` + `technical.tsv`); `massive-files` (annotate, review) and `cellline lookup`
-   (annotate) are the other helpers a skill calls. `check`, `score`, `fix`, `benchmark`, and `verify` are called
+   (annotate) are the other helpers a skill calls; `rules` (annotate, contribute, adversarial review) checks
+   the curation rules of sdrf-annotated-datasets, which are stricter than the specification. `check`, `score`, `fix`, `benchmark`, and `verify` are called
    by **no skill** — reachable only by hand or from CI, which smoke-tests all subcommands.
    `massive-files` asks MassIVE's PROXI record for the dataset's FTP root and tries it first
    (`proxi_ftp_url`): a bare MSV yielded no root at all, and the ProteomeCentral route yields one with

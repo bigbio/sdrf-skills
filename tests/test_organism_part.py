@@ -239,3 +239,16 @@ def test_ols_client_ancestor_ids_accept_the_underscore_form(monkeypatch):
     client = OLSClient()
     monkeypatch.setattr(client, "_get", lambda endpoint, params=None: {"_embedded": {"terms": [{"obo_id": "NCBITaxon:2"}]}})
     assert client.get_ancestor_ids("NCBITaxon_562") == {2, 562}
+
+
+@pytest.mark.parametrize("value", ["culture medium", "cell suspension culture"])
+def test_culture_terms_are_blockers(value):
+    assert levels(check(sdrf([("homo sapiens", value)]))) == ["blocker"]
+
+
+@pytest.mark.parametrize("value", ["HeLa cell", "hela", "HeLa cells"])
+def test_the_cell_line_named_as_its_own_organism_part_is_a_blocker(celllines, value):
+    text = sdrf([("homo sapiens", value)], extra=[("characteristics[cell line]", ["HeLa"])])
+    findings = check(text, celllines)
+    assert levels(findings) == ["blocker"]
+    assert findings[0].suggestion.lower() == "cervix"

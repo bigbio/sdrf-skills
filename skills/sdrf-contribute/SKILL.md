@@ -94,6 +94,10 @@ Before contributing, the SDRF must pass validation:
    ```bash
    parse_sdrf validate-sdrf -s {source_path}/{FILE} -t ms-proteomics -t human
    ```
+   Then run the corpus's curation rules, stricter than the specification (organism part never `not available` or a placeholder; no contradicted label-free claim). Exit status 1 means a blocker to fix first:
+   ```bash
+   sdrf-tools rules {source_path}/{FILE} --record {source_path}/evidence/pride.json
+   ```
    Run the target repository's **SDRF review gate** separately before pushing. It also checks coordinate collisions and ragged rows. If a heuristic disagrees with the documented design, record both results and the supporting evidence. Resolve the discrepancy before claiming a clean review.
 
    **Zero-deletion & 2-dot upstream diff guard (mandatory before push and PR):**
@@ -301,6 +305,7 @@ else
 ### Validation
 - [ ] Validated with `parse_sdrf validate-sdrf` (all declared templates together)
 - [ ] Passed the repository SDRF review gate
+- [ ] `sdrf-tools rules` reports no blocker (organism part, label)
 - [ ] Ontology terms verified via OLS
 - [ ] Coordinate rows unique; no ragged rows
 - [ ] Clean 2-dot diff against `upstream/main` (`datasets/{PXD}/` only, zero deletions)
