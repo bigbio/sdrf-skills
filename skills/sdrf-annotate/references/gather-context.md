@@ -215,6 +215,8 @@ Do this before you infer a value or a sample-to-file link from file names or dat
    - `https://www.ebi.ac.uk/biostudies/api/v1/studies/S-E<PMCID>` lists the files (`path`), and
      `https://www.ebi.ac.uk/biostudies/files/S-E<PMCID>/<path>` serves each one. It often has the files of papers
      that are not open access.
+   - `https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=<PMCID>.` lists the files of papers in the PMC
+     open-access set; append a listed key to the host to get the file. It had recent papers that the two routes above lack.
    - the publisher's page. Do not get around a login or a bot check.
 3. **Check that they belong to this paper** (title or authors in the file, or the file size the article gives).
 4. **Open every sheet of every Excel file**, also the legend sheet, and the tables in Word and PDF files. A results
