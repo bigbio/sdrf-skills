@@ -160,7 +160,7 @@
             }
           },
           "conflict": {
-            "description": "Sources that disagree about this value, and how the disagreement was settled. Record one whenever two cited sources give different values; prose in evidence alone cannot be checked. rule names the column class of the precedence table that decided it (skills/sdrf-annotate/references/gather-context.md, Weighing the sources); sdrf-tools schema-check lists the rule ids and checks the cross-references.",
+            "description": "Sources that disagree about this value, and how the disagreement was settled. Record one whenever two cited sources give different values; prose in evidence alone cannot be checked. rule names the column class whose source order applies (skills/sdrf-annotate/references/gather-context.md section 1.6); sdrf-tools schema-check lists the rule ids and checks the cross-references.",
             "type": "object",
             "required": ["observations", "chosen", "status"],
             "additionalProperties": false,
@@ -189,7 +189,7 @@
                 "type": "string"
               },
               "rejected": {
-                "description": "The values not taken and their sources. Required when status is resolved and the observations differ; every source_id must occur in observations.",
+                "description": "The values not taken and their sources. Required when status is resolved and the observations differ; each entry must repeat an observation (same source_id and value) whose value is not the chosen one.",
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -202,12 +202,12 @@
                 }
               },
               "rule": {
-                "description": "Id of the precedence rule applied: sample, acquisition, search, design, specification or correction (sdrf-tools schema-check warns on any other value). Required when the observations differ.",
+                "description": "Id of the column class whose source order applies: sample, acquisition, search, design, or an override, specification or correction (sdrf-tools schema-check warns on any other value). Required when the observations differ, also when status is unresolved: it names the order that failed to settle the value.",
                 "type": "string",
                 "pattern": "\\S"
               },
               "status": {
-                "description": "resolved: the rule decided the value. unresolved: no rule decided it; give the claim a reserved word or list the column under limitations or uncertainties.",
+                "description": "resolved: the rule's source order decided the value. unresolved: it did not (sources of the same rank disagree, or the higher one is ambiguous); give the claim a reserved word or list the column under limitations or uncertainties.",
                 "enum": ["resolved", "unresolved"]
               },
               "note": {"description": "Why the rule applies, or what would settle an unresolved conflict.", "type": "string", "pattern": "\\S"}

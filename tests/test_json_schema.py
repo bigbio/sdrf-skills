@@ -724,3 +724,45 @@ def test_gather_context_conflict_example_is_valid():
 def test_review_contract_links_the_conflict_section():
     text = CONTRACT.read_text(encoding="utf-8")
     assert "gather-context.md#16-record-every-disagreement-between-sources-as-a-conflict" in text
+
+
+@pytest.mark.parametrize("rejected,message", [
+    ({"source_id": "pride", "value": "Orbitrap Fusion"}, "rejected[0].value 'Orbitrap Fusion' is not what observations give for 'pride'"),
+    ({"source_id": "raw", "value": "NT=Q Exactive HF-X;AC=MS:1002877"}, "is not what observations give for 'raw'"),
+])
+def test_rejected_must_repeat_an_observation(rejected, message):
+    manifest = _conflict_manifest()
+    _conflict(manifest)["rejected"] = [rejected]
+    assert any(message in error for error in manifest_errors(manifest)), manifest_errors(manifest)
+
+
+def test_rejected_cannot_be_the_chosen_value():
+    manifest = _conflict_manifest()
+    conflict = _conflict(manifest)
+    conflict["observations"][0]["value"] = conflict["chosen"]
+    conflict["rejected"] = [{"source_id": "raw", "value": conflict["chosen"]}]
+    assert any("is the chosen value" in error for error in manifest_errors(manifest)), manifest_errors(manifest)
+
+
+def test_unresolved_warning_reads_every_column_of_the_location():
+    manifest = _unresolved(_conflict_manifest(), "x")
+    manifest["claims"][-1]["location"] = "characteristics[organism], comment[instrument] rows 1-12"
+    assert len(json_schema.manifest_warnings(manifest)) == 1
+    manifest["uncertainties"].append({"column": "comment [instrument]", "reason": "HF or HF-X"})
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_unresolved_warning_reads_an_anchor_column():
+    manifest = _unresolved(_conflict_manifest(), "x")
+    manifest["claims"][-1]["location"] = "source name, rows 1-12"
+    [warning] = json_schema.manifest_warnings(manifest)
+    assert "'source name'" in warning
+    manifest["uncertainties"].append({"column": "source name", "reason": "two sample sheets disagree"})
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_manifest_warnings_is_defined_once():
+    # A second branch adding its own `def manifest_warnings` merges without a textual conflict, and the later
+    # definition silently replaces the earlier one. New advisories go into private helpers.
+    source = (REPO / "tools" / "json_schema.py").read_text(encoding="utf-8")
+    assert source.count("\ndef manifest_warnings(") == 1

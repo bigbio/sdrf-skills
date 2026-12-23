@@ -394,12 +394,15 @@ outrank a lower one that answers.
 
 | rule | applies to | order, highest first |
 |---|---|---|
-| `sample` | organism, organism part, cell type, cell line, disease, sex, age, developmental stage, ethnicity, individual | the authors' per-sample table (supplement, repository, design file) > paper text > archive sample protocol > archive structured fields |
+| `sample` | organism, organism part, cell type, cell line, disease, sex, age, developmental stage, ethnicity, individual | the authors' per-sample table (supplement, repository, design file) > paper text > archive sample protocol > archive structured fields; age, sex and ethnicity only from per-sample evidence |
 | `acquisition` | instrument, collision energy, dissociation method, acquisition method, MS2 mass analyzer | raw-file header > paper Methods > archive protocols > archive structured fields |
 | `search` | modification parameters, cleavage agent, mass tolerances, label reagent and plex | deposited parameter file > paper Methods > archive data-processing protocol > archive structured fields |
-| `design` | label channels, source name, replicates, fractions, factor values, data file links | the authors' design, sample or channel sheet > paper > archive protocols > reconstruction from result tables > file names |
+| `design` | label channels, source name, replicates, fractions, factor values, data file links | the authors' design or sample sheet or channel table > paper > archive protocols > reconstruction from result tables > file names |
 | `specification` | a value the SDRF specification or template fixes | the specification, whatever a source says |
 | `correction` | a value a person corrected (e.g. in a pull request) | the correction, over the sources it corrects |
+
+The label column spans two classes: which reagent and plex were used is `search`; which channel belongs to
+which sample is `design`.
 
 ```json
 {
@@ -420,11 +423,12 @@ outrank a lower one that answers.
 }
 ```
 
-- Every `observations[].source_id` is one of the claim's `source_ids` (so cite the rejected source too), and
-  `chosen` is the claim's `value`. When the observations differ, `rule` is required, and with `status:
-  resolved` so is `rejected`. `schema-check` fails on any of these.
-- `status: unresolved` when no rule settles it (two sources of the same rank disagree, or the higher one is
-  ambiguous): write a reserved word where the column allows one, or list the column in `limitations` or
+- Every `observations[].source_id` is one of the claim's `source_ids` (so cite the rejected source too),
+  `chosen` is the claim's `value`, and each `rejected` entry repeats an observation that was not chosen. When
+  the observations differ, `rule` is required, and with `status: resolved` so is `rejected`. `schema-check`
+  fails on any of these.
+- `status: unresolved` when the rule's order does not settle it (two sources of the same rank disagree, or the
+  higher one is ambiguous); `rule` still names the column class: write a reserved word where the column allows one, or list the column in `limitations` or
   `uncertainties` (`{"column", "reason", "candidate_sources"}`), so a person can settle it. `schema-check`
   warns otherwise.
 - A value inferred only from file names, or another last-resort source, goes under `uncertainties` even when
