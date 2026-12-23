@@ -488,6 +488,12 @@ decides the value; the last two override the sources.
 }
 ```
 
+- A conflict covers exactly the cells of its claim: the column and rows in `location`, or the cells of its
+  `scope` (`all_rows`, or runs by `comment[data file]`, label or assay name), which `sdrf-tools manifest-scope`
+  checks cell by cell. When sources disagree for the whole column, one claim over all rows carries the
+  conflict. When they disagree only for some cells (one raw file, one donor's age), give those cells their own
+  claim (its `location` naming them, or a `scope` listing them) with its own `conflict`. A claim holds one `conflict`: cells with different
+  disagreements need separate claims.
 - Every `observations[].source_id` is one of the claim's `source_ids` (so cite the rejected source too),
   `chosen` is the claim's `value`, and each `rejected` entry repeats an observation that was not chosen. When
   the observations differ, `rule` is required, and with `status: resolved` so is `rejected`. `schema-check`

@@ -849,3 +849,13 @@ def test_cleavage_agent_follows_the_preparation_rule():
     }
     assert manifest_errors(manifest) == []
     assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_scoped_claim_can_carry_a_conflict_for_one_run():
+    manifest = _conflict_manifest()
+    claim = manifest["claims"][-1]
+    claim["location"] = "comment[instrument] for run3.raw"
+    claim["scope"] = {"column": "comment[instrument]", "runs": [{"data_file": "run3.raw"}], "basis": "direct"}
+    manifest["artifact_sha256"] = "a" * 64
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == []
