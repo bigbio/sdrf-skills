@@ -78,8 +78,9 @@ The table below is where each engine keeps them, for a file the reader does not 
 | Spectronaut / SpectroMine | `*_ExperimentSetupOverview_*.txt` (BGS/Biognosys export), `*_AnalysisLog.txt`; `.psar` / exported settings (UTF-16 strings) | `Pulsar Search\Modifications` block: `Fixed Modifications::` / `Variable Modifications: :` (same `Name (residues)` spelling as MaxQuant) |
 
 **Proteome Discoverer `.msf` — read it, never download a multi-GB one.** `.msf`/`.pdResult` are SQLite
-databases and routinely multi-GB (10.5 GB in the case below). A small one (tens of MB):
-download it and run `sdrf-tools search-params`. A large one: read it with HTTP
+databases and routinely multi-GB (10.5 GB in the case below). Open one only on the gather-context 1.3d trigger
+for parameters inside binary result files (modifications or tolerances only from prose, an unclear position or
+label, or paper and archive disagreeing). A small one (tens of MB): download it and run `sdrf-tools search-params`. A large one: read it with HTTP
 byte-range requests over the SQLite pages, the same way you range-read a ZIP central
 directory. The `Workflows` table stores each processing node's XML, which names every
 modification verbatim with its purpose, its UNIMOD id and its target:
@@ -120,7 +121,8 @@ did not happen and contradicts the search you just read.
   `Fixed` merely because the wet-lab reagent is unstated (§5.2.1, PXD048052).
   Silence about the prep is not evidence of no alkylation. When the deposited
   search params and the paper's Methods disagree, the search params win
-  (precedence: raw > Methods > PRIDE).
+  (search settings: deposited parameter file > paper Methods > PRIDE data-processing protocol >
+  PRIDE fields; see Weighing the sources in gather-context.md).
 - **Cell-line identity is a research task, not a lookup.** Pierce HeLa digest
   standard is **HeLa S3** (`CVCL_0058`), not parental HeLa (`CVCL_0030`);
   ATCC-purchased Jurkat is the **E6-1 clone** (`CVCL_0367`), not the naive

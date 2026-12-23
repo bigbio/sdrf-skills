@@ -24,7 +24,7 @@ Answer the three questions below **before any other tool call**. Getting them wr
 a ten-turn annotation into a fifty-turn one, because the workflow below assumes lookups that
 may not exist here and you will spend turns discovering that one failed call at a time.
 
-**1. Is the record already on disk?** If the working directory holds an `evidence/`
+**1. Is the record already on disk?** If the working directory holds a non-empty `evidence/`
 directory, or the user handed you the PRIDE record, file list and paper as files, then the
 record is already gathered: skip Steps 1.1, 1.2 and 1.3 (record, file list, paper text) and read
 those files instead. Whether you are offline depends on the network (question 2), not on
@@ -32,25 +32,28 @@ those files instead. Whether you are offline depends on the network (question 2)
 
 - **With the network** (a pipeline or `sdrf-tools fetch` wrote `evidence/` for you), you are
   **not** offline. Still read the other sources of the fixed list in Step 1: the supplement
-  (1.3b), the linked code and data repositories (1.3c) and the deposited result and search files
-  (1.3d). They are where the sample table, the run-to-sample map and the search settings usually are.
+  (1.3b), the linked code and data repositories (1.3c) and the small deposited parameter and design
+  files (1.3d). They are where the sample table, the run-to-sample map and the search settings usually are.
   If `manuscript.txt` is missing while `pride.json` lists a publication, or says `ABSTRACT ONLY` or
-  `NOT IN EUROPE PMC`, run the 1.3 recovery routes first. A repository host you cannot reach is a
+  `NOT IN EUROPE PMC`, run the 1.3 recovery routes first, with the DOI and PubMed ID from the
+  `references` of `pride.json` (`doi`, `pubmedID`; resolve the PMCID from them). A repository host you cannot reach is a
   limitation to record, not offline mode.
 - **Without the network** you are in **offline mode**. Treat the files as the whole of the
-  available record, skip Steps 0.5 and 1.1-1.3d, and do not call MCP tools or search the web.
+  available record: skip Step 0.5 and every fetch of Steps 1.1-1.3d, but still read any supplement,
+  repository or search file that is already in `evidence/`. Do not call MCP tools or search the web.
   Offline mode is always unattended (question 3), so do not ask the user a question. Where the
   evidence is silent, write an explicit reserved word (below) rather than inferring a value from
   what is typical.
 
 **2. Which lookups do you actually have?** Check once, in a single turn, and remember the
-answer: the network (`curl -s -o /dev/null -m 10 -w '%{http_code}' https://www.ebi.ac.uk/`: `000` means no
-network, any HTTP status means network), MCP tools for PRIDE/Europe PMC/OLS, and `parse_sdrf` on the PATH. Do not re-probe
+answer: the network (`for u in https://www.ebi.ac.uk/ https://github.com/; do curl -s -o /dev/null -m 10 -w '%{http_code} ' "$u"; done`:
+you have no network only when both print `000`; one unreachable host is a limitation to record), MCP tools for PRIDE/Europe PMC/OLS, and `parse_sdrf` on the PATH. Do not re-probe
 later. If a class of lookup is missing, use the offline substitute named below instead of
 retrying it.
 
-**Network but no MCP tools?** Run `sdrf-tools fetch <PXD>` once and read the `evidence/` it
-writes in place of Steps 1.1-1.3. This is not offline mode: you still have the network, so run
+**Network but no MCP tools?** If there is no `evidence/` yet, or it is empty, run `sdrf-tools fetch <PXD>` once and read the
+`evidence/` it writes in place of Steps 1.1-1.3 (it refuses a directory that is not empty: never run it over a
+record that is already there). This is not offline mode: you still have the network, so run
 Step 0.5 (`sdrf-tools curated <PXD>`), look terms up with `sdrf-tools ols` and `sdrf-tools verify`,
 and validate with ontology checks. If `manuscript.txt` says `ABSTRACT ONLY`, try the 1.3 recovery
 routes. `files.json` gives each deposited file's URL. A failed fetch writes nothing; follow its message.
@@ -183,20 +186,25 @@ audit, the report format and the unattended default.
 
 > **Record on disk (Step 0):** the record is already in `evidence/` (`pride.json`, `files.json`,
 > `manuscript.txt` when a paper exists): read those instead of 1.1-1.3. With the network, still read
-> the supplement, the linked repositories and the deposited result and search files (below). Offline,
-> read only `evidence/` and fetch nothing.
+> the supplement, the linked repositories and the small deposited parameter and design files (below).
+> Offline, read only `evidence/` and fetch nothing.
 
 Read every source of this fixed list for every dataset, whatever the experiment, before you infer a
 value, write `not available` or BLOCK. Which column a source settles depends on what the authors put
 there, so do not skip a source because you expect it to hold nothing:
 
-1. the PRIDE project record and the run list (raw files only — a deposited SDRF is never consulted);
+1. the PRIDE project record (with its protocols) and the full file list with names and sizes (only raw
+   files go into the SDRF; a deposited SDRF is never consulted, and a community SDRF on PRIDE is no evidence);
 2. the publication: Methods, Results, figure and table legends, Data and Code Availability;
 3. **its supplementary files, every sheet of every Excel file and the tables in Word and PDF files**;
 4. **every code and data repository the paper, the supplement or the record links to** (GitHub,
    GitLab, Zenodo, figshare, OSF, Dryad and others), when there is one;
-5. **the deposited result and search files**, in the archive and in those repositories: search
-   parameter files, experimental design and run lists, and the headers of result tables.
+5. **the small deposited parameter and design files** (up to about 10 MB): search parameters,
+   experimental design, sample sheets and run lists, in the archive and in those repositories.
+
+Larger result files, raw-file headers and, as a last resort, a whole raw file are read only when a
+named question stays open after these five (1.3d lists the triggers). When sources disagree, the
+weighting by column class in [references/gather-context.md](references/gather-context.md) decides.
 
 Then BioSamples where the deposit maps sources, and the plasma guard when the study is plasma.
 The archive's structured fields (`instruments`, `diseases`, `organismParts`) are submitter

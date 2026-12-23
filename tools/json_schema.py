@@ -142,6 +142,35 @@ def schema_errors(schema: dict[str, Any] | bool, instance: Any, path: str = "") 
     return errors
 
 
+SOURCE_KINDS = (
+    "repository", "publication", "supplementary", "code-repository", "data-repository", "search-output",
+    "raw-file", "biosample", "ontology", "specification", "correction",
+)
+"""The fixed `sources[].kind` values (skills/sdrf-annotate/references/gather-context.md). Another value is a
+warning, not an error, so that manifests written before the list existed stay valid."""
+
+
+def manifest_warnings(manifest: Any) -> list[str]:
+    """Advisories that do not make a manifest invalid (`sdrf-tools schema-check` prints them): source kinds,
+    then conflict entries. Keep this the single entry point and add new advisories as private helpers: a
+    second definition would silently replace this one (tests/test_json_schema.py checks there is one)."""
+    return _kind_warnings(manifest) + _conflict_warnings(manifest)
+
+
+def _kind_warnings(manifest: Any) -> list[str]:
+    """A source kind outside SOURCE_KINDS."""
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("sources"), list):
+        return []
+    warnings = []
+    for index, source in enumerate(manifest["sources"]):
+        kind = source.get("kind") if isinstance(source, dict) else None
+        if isinstance(kind, str) and kind not in SOURCE_KINDS:
+            # ascii() quotes and escapes the value, so a kind with control or non-ASCII characters can neither
+            # break the diagnostic line nor fail on an ASCII-only stdout.
+            warnings.append(f"sources[{index}].kind {ascii(kind)} is not one of: {', '.join(SOURCE_KINDS)}")
+    return warnings
+
+
 def manifest_errors(manifest: Any) -> list[str]:
     """Schema errors of an evidence manifest, plus the rules a JSON Schema cannot state: claims that
     cite a source id the manifest does not define, locator keys that are not cited sources, the
@@ -219,7 +248,7 @@ CONFLICT_RULES = {
     "correction": "a person's correction (e.g. in a pull request) overrides the sources it corrects",
 }
 """The `claims[].conflict.rule` ids: the column class whose source order applies (the precedence table in
-skills/sdrf-annotate/references/gather-context.md section 1.6), plus two overrides. Another id is a
+skills/sdrf-annotate/references/gather-context.md, Weighing the sources; ids in section 1.6), plus two overrides. Another id is a
 warning, not an error, so a manifest written against a newer list still validates."""
 
 RESERVED_WORDS = ("not available", "not applicable")
@@ -281,13 +310,6 @@ def _location_columns(claim: dict[str, Any]) -> list[str]:
 
 def _header(text: str) -> str:
     return re.sub(r"\s*([\[\]])\s*", r"\1", _fold(text))
-
-
-def manifest_warnings(manifest: Any) -> list[str]:
-    """Advisories that do not make a manifest invalid (`sdrf-tools schema-check` prints them). Keep this the
-    single entry point and add new advisories as private helpers: a second definition would silently replace
-    this one (tests/test_json_schema.py checks there is one)."""
-    return _conflict_warnings(manifest)
 
 
 def _conflict_warnings(manifest: Any) -> list[str]:

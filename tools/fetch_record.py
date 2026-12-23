@@ -77,7 +77,7 @@ def _https(url: str) -> str:
 
 
 def file_evidence(accession: str, files: list[dict]) -> dict:
-    raw, other, urls = [], [], {}
+    raw, other, urls, sizes = [], [], {}, {}
     for f in files:
         name = f.get("fileName") or ""
         if not name:
@@ -87,6 +87,9 @@ def file_evidence(accession: str, files: list[dict]) -> dict:
             raise FetchError(f"PRIDE file list for {accession} contains '{name}' of {owners}")
         category = (f.get("fileCategory") or {}).get("value", "")
         (raw if is_vendor_raw(name, category) else other).append(name)
+        size = f.get("fileSizeBytes")
+        if isinstance(size, int) and not isinstance(size, bool) and size >= 0:
+            sizes[name] = size
         for loc in f.get("publicFileLocations") or []:
             if loc.get("name") == "FTP Protocol" and loc.get("value"):
                 urls[name] = _https(loc["value"])
@@ -96,7 +99,8 @@ def file_evidence(accession: str, files: list[dict]) -> dict:
             f"has an empty PRIDE file list: try `sdrf-tools massive-files {accession}` or "
             f"`sdrf-tools iprox-files {accession}`"
         )
-    evidence = {"accession": accession, "files": sorted(raw), "other_files": sorted(other), "urls": urls}
+    evidence = {"accession": accession, "files": sorted(raw), "other_files": sorted(other), "urls": urls,
+                "sizes": sizes}
     if not raw:
         peaks = sorted(n for n in other if _unarchived(n).endswith(_PEAK_LIST_SUFFIXES))
         if not peaks:

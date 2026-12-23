@@ -766,3 +766,38 @@ def test_manifest_warnings_is_defined_once():
     # definition silently replaces the earlier one. New advisories go into private helpers.
     source = (REPO / "tools" / "json_schema.py").read_text(encoding="utf-8")
     assert source.count("\ndef manifest_warnings(") == 1
+
+
+def test_cli_schema_check_warns_on_unlisted_source_kind(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "PXD000001.evidence.json"
+    path.write_text(json.dumps(_with(_manifest(), "pr evidence index", "sources", 0, "kind")), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 0
+    out = capsys.readouterr().out
+    assert "warning: sources[0].kind 'pr evidence index' is not one of" in out
+    assert "valid evidence-manifest" in out
+
+
+def test_listed_source_kinds_raise_no_warning():
+    from tools.json_schema import SOURCE_KINDS, manifest_warnings
+
+    manifest = _manifest()
+    manifest["sources"] = [{"id": k, "kind": k, "location": "x"} for k in SOURCE_KINDS]
+    assert manifest_warnings(manifest) == []
+    assert manifest_warnings({"sources": "bad"}) == []
+
+
+def test_source_kind_warning_escapes_the_value():
+    from tools.json_schema import manifest_warnings
+
+    manifest = _with(_manifest(), "caf\u00e9\nfake: valid", "sources", 0, "kind")
+    (warning,) = manifest_warnings(manifest)
+    assert warning.isascii() and "\n" not in warning
+    assert "'caf\\xe9\\nfake: valid'" in warning
+
+
+def test_manifest_warnings_combines_source_kinds_and_conflicts():
+    manifest = _conflict_manifest()
+    manifest["sources"][0]["kind"] = "pr evidence index"
+    _conflict(manifest)["rule"] = "newest-wins"
+    warnings = json_schema.manifest_warnings(manifest)
+    assert [w.split(" ", 1)[0] for w in warnings] == ["sources[0].kind", "claims[1].conflict.rule"]
