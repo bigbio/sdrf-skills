@@ -318,21 +318,35 @@ def _sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.;!?])\s+|\n+", text) if s.strip()]
 
 
-NEGATION = re.compile(r"\b(not|no|never|nor|unlike|without|except|neither|instead of|rather than)\b|n't\b")
+NEGATION = re.compile(r"\b(not|no|never|nor|unlike|without|except|neither|instead of|rather than|correct\w*|revis\w*|"
+                      r"replac\w*|updat\w*|chang\w*|amend\w*|wrong\w*|and|or|but|while|whereas|vs|versus)\b|n't\b")
+# Words that refer to some source although they are no alias of the manifest's sources: in the value's clause they
+# make it contested, so an unknown source cannot hand its value to a known one.
+OTHER_SOURCES = ("author", "authors", "submitter", "submitters", "supplement", "supplementary", "table",
+                 "proteomexchange", "spreadsheet", "sheet", "figure", "reviewer", "annotator", "curator")
 
 
 def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, parts: list[str]) -> str | None:
     """The word by which the prose attributes value to the source, or None. Each part (evidence, a limitation, an
     uncertainty) is split into sentences, and each sentence into clauses at commas, semicolons and colons, on its
-    own. In a clause holding the value, the mentions of sources (an id, a file name from a location, a class word)
-    must all be words that fit this source and no other, and no negation may stand between the nearest of them and
-    the value. 'PRIDE lists X while the publication is silent', 'PRIDE reports 33 runs (paper Table 1: 32)',
-    'PRIDE, unlike the paper, lists 32' and 'the paper does not report 33' give nothing to the paper."""
+    own. In a clause holding the value, every mention of a source (an id, a file name from a location, a class
+    word, a word such as 'authors' or 'Table' that refers to some source) must be a word that fits this source and
+    no other; the nearest one must come before the value, with no negation, correction or coordinator ('and',
+    'while', 'but') in between. 'PRIDE lists X while the publication is silent', 'PRIDE reports 33 runs (paper
+    Table 1: 32)', 'PRIDE, unlike the paper, lists 32', 'the paper does not report 33' and 'Supplementary Table
+    S2 gives 33 and the paper 32' give nothing to the paper."""
     owners: dict[str, set[str]] = {}
     for k, s in sources.items():
         for w in {k, *_aliases(s)}:
             if w.strip():
-                owners.setdefault(_fold(w), set()).add(k)
+                for form in {_fold(w), _fold(w) + "s"} if w[-1:].isalpha() else {_fold(w)}:
+                    owners.setdefault(form, set()).add(k)
+    for w in OTHER_SOURCES:
+        owners.setdefault(w, {"?"})
+
+    def within(inner: tuple[int, int], outer: list[tuple[int, int]]) -> bool:
+        return any(o[0] <= inner[0] and inner[1] <= o[1] and o != inner for o in outer)
+
     for part in parts:
         for sentence in _sentences(part):
             for clause in re.split(r"[,;:]\s", sentence + " "):
@@ -341,16 +355,21 @@ def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, p
                 if not values:
                     continue
                 mentions = [(span, word) for word in owners for span in _token_spans(word, folded)]
+                # 'header' inside 'raw header' is one mention, not two
+                spans = [m for m, _ in mentions]
+                mentions = [(m, w) for m, w in mentions if not within(m, spans)]
                 inside = [w for m, w in mentions if any(v[0] <= m[0] and m[1] <= v[1] for v in values)]
                 if any(owners[w] != {source_id} for w in inside):
                     continue  # the value itself names another source ('PRIDE lists 32')
                 outside = [(m, w) for m, w in mentions if not any(v[0] <= m[0] and m[1] <= v[1] for v in values)]
                 if not outside or any(owners[w] != {source_id} for _, w in outside):
                     continue
-                for v_start, v_end in values:
-                    (m_start, m_end), word = min(outside, key=lambda mw: max(v_start - mw[0][1], mw[0][0] - v_end, 0))
-                    between = folded[min(m_end, v_end):max(m_start, v_start)]
-                    if not NEGATION.search(between):
+                for v_start, _ in values:
+                    before = [(m, w) for m, w in outside if m[1] <= v_start]
+                    if not before:
+                        continue
+                    (_, m_end), word = max(before, key=lambda mw: mw[0][1])
+                    if not NEGATION.search(folded[m_end:v_start]):
                         return word
     return None
 

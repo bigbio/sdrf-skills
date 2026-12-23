@@ -299,6 +299,11 @@ def test_attribution_needs_one_sentence_and_one_source(tmp_path, change, reason)
     ("PRIDE, unlike the paper, lists 32 runs.", "32"),  # the paper is in another clause
     ("The paper does not report 33; PRIDE does.", "33"),  # negated
     ("The paper reports 32 rather than 33.", "33"),  # negated
+    ("Supplementary Table S2 gives 33 and the paper 32.", "33"),  # an unknown source, the paper after the value
+    ("ProteomeXchange lists 33 while the paper reports 32.", "33"),
+    ("The authors' spreadsheet has 33 and the paper 32.", "33"),
+    ("33 runs per the submitters and 32 per the paper.", "33"),
+    ("The paper corrects the count of 33 to 32.", "33"),  # a correction
 ])
 def test_attribution_refuses_contested_clauses(sentence, value):
     from tools.conflict_backfill import _attribute
