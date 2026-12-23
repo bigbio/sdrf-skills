@@ -250,3 +250,14 @@ def test_an_excel_supplement_is_read_and_its_rows_can_be_quoted():
     answer = {"map": [{"channel": "TMT126", "sample": "patient 7", "source": "supp/Table_S1.xlsx",
                        "quote": "TMT126 patient 7"}]}
     assert len(ce.verify(answer, out)["map"]) == 1
+
+
+def test_a_sample_sheet_after_large_matrices_is_kept():
+    from tests.test_office_text import xlsx
+    matrix = [["protein" * 10, i] for i in range(1500)]
+    book = xlsx({f"M{n}": matrix for n in range(5)} | {"Samples": [["TMT126", "patient 7"]]})
+    page = _resp(content=_zip({"Table_S1.xlsx": book}))
+    out = ce.gather("PXD1", get=lambda url: page,
+                    fetch=lambda acc: {"pride.json": "{}", "manuscript.txt": "PMC1234567"})
+    assert len(out["supp/Table_S1.xlsx"]) <= ce.MAX_FILE
+    assert "TMT126\tpatient 7" in ce.excerpts(out)
