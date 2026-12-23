@@ -85,7 +85,7 @@ class _File:
     def __init__(self, path: Path):
         try:
             raw = path.read_bytes()
-        except OSError as e:
+        except (OSError, ValueError) as e:  # ValueError: e.g. an embedded null byte in the path
             raise BackfillError(f"cannot read {path}: {e}") from e
         self.bom = raw.startswith(BOM)
         try:
@@ -93,6 +93,8 @@ class _File:
         except UnicodeDecodeError as e:
             raise BackfillError(f"cannot read {path}: {e}") from e
         self.newline = "\r\n" if "\r\n" in text else "\n"
+        # Mixed line endings cannot be written back as they were: layout() then reports a hand-formatted file.
+        self.mixed = "\r\n" in text and "\n" in text.replace("\r\n", "")
         self.text = text.replace("\r\n", "\n")
         try:
             self.manifest = json.loads(self.text)
@@ -103,7 +105,9 @@ class _File:
 
     def layout(self) -> tuple[int | None, bool] | None:
         """The json.dumps settings (indent, ensure_ascii) that reproduce the file, so that a backfill diff shows
-        only the added conflicts; None for a hand-formatted file no setting reproduces."""
+        only the added conflicts; None for a hand-formatted file no setting reproduces, or mixed line endings."""
+        if self.mixed:
+            return None
         body = self.text.rstrip()
         # An ASCII-only file matches both; keep it ASCII, so a new non-ASCII note is escaped as the producer did.
         order = (True, False) if body.isascii() else (False, True)
@@ -130,7 +134,9 @@ def _token(needle: str, haystack: str) -> bool:
     """Whether the folded needle occurs in the folded haystack as a whole token: not inside a longer word, and not
     inside a longer number ('10 Da' is not in '0.10 Da', '10' is not in '10.5 ppm')."""
     needle = _fold(needle)
-    pattern = rf"(?<![\w\[])(?<!\d[.,])(?<!\w[-/]){re.escape(needle)}(?![\w\]])(?![.,]\d)(?![-/]\w)"
+    # A number keeps its sign and exponent: '20 °C' is not in '-20 °C', '5 ppm' is not in '1e+5 ppm'.
+    signed = r"(?<![-+\u2212])(?<![eE])" if needle[:1].isdigit() else ""
+    pattern = rf"(?<![\w\[])(?<!\d[.,])(?<!\w[-/]){signed}{re.escape(needle)}(?![\w\]])(?![.,]\d)(?![-/]\w)"
     return bool(needle) and re.search(pattern, _fold(haystack)) is not None
 
 
@@ -200,8 +206,16 @@ def candidates(paths: Iterable[str | Path], warnings: list[str] | None = None) -
                 "limitations": limitations,
                 "uncertainties": uncertainties,
                 "suggested_rule": rules.pop() if len(rules) == 1 else None,
+                "claim_sha256": claim_digest(claim),
             })
     return items
+
+
+def claim_digest(claim: Any) -> str:
+    """SHA-256 of the claim as the worklist saw it (canonical JSON), so apply can tell that it changed since."""
+    import hashlib
+
+    return hashlib.sha256(json.dumps(claim, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def _conflict_schema() -> dict[str, Any]:
@@ -222,7 +236,8 @@ def _check(manifest: dict[str, Any], claim: dict[str, Any], conflict: dict[str, 
     sources = _sources(manifest)
     limitations, uncertainties = _related(manifest, claim)
     # The text an observation may come from: what the worklist showed for this claim.
-    prose = " ".join([str(claim.get("evidence", "")), json.dumps(claim.get("locators", {}), ensure_ascii=False),
+    locators = claim.get("locators") if isinstance(claim.get("locators"), dict) else {}
+    prose = " ".join([str(claim.get("evidence", "")), *(str(v) for v in locators.values()),
                       *limitations, *uncertainties])
     added: list[str] = []
     for i, observation in enumerate(conflict["observations"]):
@@ -286,7 +301,13 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
             report["refused"].append({"manifest": name, "claim_index": proposal.get("claim_index"),
                                       "reason": "manifest must be the path of an *.evidence.json file"})
             continue
-        by_manifest.setdefault(Path(name).resolve(), []).append(proposal)
+        try:
+            resolved = Path(name).resolve()
+        except (OSError, ValueError) as e:
+            report["refused"].append({"manifest": name, "claim_index": proposal.get("claim_index"),
+                                      "reason": f"invalid manifest path: {e}"})
+            continue
+        by_manifest.setdefault(resolved, []).append(proposal)
     for path, items in sorted(by_manifest.items()):
         def refuse_all(reason: str, path: Path = path, items: list[dict[str, Any]] = items) -> None:
             report["refused"].extend({"manifest": str(path), "claim_index": p.get("claim_index"), "reason": reason}
@@ -334,6 +355,9 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
                     or claim.get("location") != proposal.get("location"):
                 refuse("the claim at claim_index has another location: the manifest changed since the worklist")
                 continue
+            if "claim_sha256" in proposal and proposal["claim_sha256"] != claim_digest(claim):
+                refuse("the claim changed since the worklist (claim_sha256 differs): write the proposal again")
+                continue
             if "conflict" in claim:
                 refuse("the claim already has a conflict (or two proposals name it)")
                 continue
@@ -377,7 +401,7 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
 def _read_jsonl(path: str) -> list[dict[str, Any]]:
     try:
         text = sys.stdin.read() if path == "-" else Path(path).read_text(encoding="utf-8")
-    except OSError as e:
+    except (OSError, UnicodeDecodeError) as e:
         raise BackfillError(f"cannot read {path}: {e}") from e
     items = []
     for number, line in enumerate(text.splitlines(), 1):

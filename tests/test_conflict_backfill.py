@@ -356,3 +356,61 @@ def test_an_ascii_file_stays_ascii(tmp_path):
     proposal = _proposal(path, note="tolerance 5 \u00b5m")
     apply([proposal], in_place=True, root=tmp_path)
     assert path.read_bytes().isascii() and "\\u00b5" in path.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("needle,haystack,found", [
+    ("20 °C", "PRIDE contradicts it with -20 °C", False), ("5 ppm", "a tolerance of 1e+5 ppm", False),
+    ("20 °C", "the paper gives 20 °C.", True), ("-20 °C", "PRIDE gives -20 °C", True),
+])
+def test_token_keeps_signs_and_exponents(needle, haystack, found):
+    from tools.conflict_backfill import _token
+
+    assert _token(needle, haystack) is found
+
+
+def test_locator_keys_do_not_ground_a_value(tmp_path):
+    manifest = _manifest()
+    manifest["sources"].append({"id": "hdrdump", "kind": "raw-file", "location": "dump.txt"})
+    manifest["claims"][1]["locators"] = {"raw": "scan header line 3", "hdrdump": "instruments"}
+    manifest["claims"][1]["source_ids"] = ["raw", "hdrdump"]
+    path = _write(tmp_path, manifest)
+    proposal = _proposal(path)
+    proposal["conflict"]["observations"][1]["value"] = "hdrdump"
+    proposal["conflict"]["rejected"][0]["value"] = "hdrdump"
+    report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
+    assert "not a whole token" in report["refused"][0]["reason"]
+
+
+def test_mixed_line_endings_need_allow_reformat(tmp_path):
+    path = _write(tmp_path)
+    raw = path.read_bytes()
+    first, _, rest = raw.partition(b"\n")
+    path.write_bytes(first + b"\r\n" + rest)  # one CRLF, the rest LF
+    report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path)
+    assert "hand-formatted" in report["refused"][0]["reason"]
+
+
+def test_an_invalid_path_is_a_refusal(tmp_path):
+    good = _write(tmp_path)
+    bad = _proposal(good)
+    bad["manifest"] = str(tmp_path / "bad\x00.evidence.json")
+    report = apply([bad, _proposal(good)], out_dir=tmp_path / "out", root=tmp_path)
+    assert len(report["applied"]) == 1 and "invalid manifest path" in report["refused"][0]["reason"]
+
+
+def test_a_claim_changed_since_the_worklist_is_refused(tmp_path):
+    path = _write(tmp_path)
+    [item, _] = candidates([path])
+    proposal = {**_proposal(path), "claim_sha256": item["claim_sha256"]}
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    manifest["claims"][1]["evidence"] += " PRIDE has since been corrected; no conflict remains."
+    path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
+    assert "claim changed since the worklist" in report["refused"][0]["reason"]
+
+
+def test_undecodable_proposals_file_exits_2(tmp_path, capsys):
+    proposals = tmp_path / "p.jsonl"
+    proposals.write_bytes(b"\xff\xfe not utf-8\n")
+    assert run_cli(["apply", str(proposals), "--out-dir", str(tmp_path / "out")]) == 2
+    assert "cannot read" in capsys.readouterr().err
