@@ -475,7 +475,7 @@ Otherwise, before Step 10:
    `sdrf-tools schema-check --print-schema evidence-manifest` prints (fields explained in
    [../sdrf-adversarial-review/references/review-contract.md](../sdrf-adversarial-review/references/review-contract.md)):
    exact source URLs or local paths, every claim's `location` naming the column header and then
-   the rows, unavailable evidence marked as such. Do not invent citations. Where sources disagree, record a `conflict` on the claim ([references/gather-context.md](references/gather-context.md) §1.6). For acquisition and search settings, include [evidence for individual runs](../sdrf-adversarial-review/references/review-contract.md#evidence-for-individual-runs). Then run two checks:
+   the rows, unavailable evidence marked as such. Do not invent citations. Where sources disagree, record a `conflict` on the claim ([references/gather-context.md](references/gather-context.md) §1.6): before the checks, go through every disagreement you met in Steps 1-5 and make sure each has one. For acquisition and search settings, include [evidence for individual runs](../sdrf-adversarial-review/references/review-contract.md#evidence-for-individual-runs). Then run two checks:
    1. `sdrf-tools schema-check --schema evidence-manifest <PXD>.evidence.json` must pass. It checks
       the manifest's shape (name the schema: without it the check picks one from the document).
    2. `sdrf-tools manifest-coverage <file.sdrf.tsv> <PXD>.evidence.json` must exit 0. It lists each
@@ -521,7 +521,7 @@ Otherwise, before Step 10:
    instead: list each open finding under `limitations`, give the status `REVIEW_FAILED` and go
    to Step 10; do not commit or contribute the SDRF.
 6. **Enforce the gate**: `sdrf-tools review-gate gate --cwd <repo-root>` must exit 0 with the
-   current hash approved, and `sdrf-tools provenance check <PXD>.sdrf.tsv --require-review` must
+   current hash approved, and `sdrf-tools provenance check <PXD>.sdrf.tsv --require-review --require-reasons` must
    pass (for an update, with the same `--base-sdrf` as the first append), before Step 10 reports a
    passed gate, before any commit, and before contribution. With `REVIEW_FAILED` or
    `REVIEW_PENDING_EXTERNAL` they do not pass, by design (outside git there is no gate; the

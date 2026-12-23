@@ -106,6 +106,11 @@ could not run.
    Do the same with linked code or data repositories (GitHub, GitLab, Zenodo and others) when a sample assignment is
    inferred, `not available` or blocked.
    Check [coverage by file and field](references/review-contract.md#evidence-for-individual-runs) even for constant columns. Treat unsupported or contradicted acquisition, search or sample assignments as at least `important`.
+   Check the [source conflicts](references/review-contract.md#source-conflicts): a disagreement between sources
+   recorded only in prose, or one you find that the manifest does not record, is `minor` (`important` when it
+   changes the value); a `conflict` decided against the rule's source order, or under the wrong rule for its
+   column, is `important`; an `unresolved` conflict whose value is neither a reserved word nor flagged in
+   `limitations` or `uncertainties` is `important`.
 4. **File mapping** — compare every `comment[data file]` with repository files;
    look for missing, duplicate, unmatched, or non-raw files.
    Check proposed aliases against hashes or acquisition records. For claims about quantitative results, verify the file or channel IDs in the quantitative export.

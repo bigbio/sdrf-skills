@@ -878,6 +878,59 @@ def test_scoped_claim_can_carry_a_conflict_for_one_run():
     assert json_schema.manifest_warnings(manifest) == []
 
 
+def test_conflict_summary_counts_conflicts_and_uncertainties():
+    assert json_schema.conflict_summary(_manifest()) == "conflicts: 0 (0 unresolved); uncertainties: 0"
+    manifest = _unresolved(_conflict_manifest(), "not available")
+    assert json_schema.conflict_summary(manifest) == (
+        "conflicts: 1 (1 unresolved: 'comment[instrument]'); uncertainties: 1")
+    manifest["claims"][-1]["location"] = "comment[instrument], characteristics[organism part] rows 1-2"
+    assert json_schema.conflict_summary(manifest) == (
+        "conflicts: 1 (1 unresolved: 'characteristics[organism part]', 'comment[instrument]'); uncertainties: 1")
+    del manifest["claims"][-1]["evidence"]
+    assert json_schema.conflict_summary(manifest) is None
+
+
+def test_cli_schema_check_prints_the_conflict_summary(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "PXD000001.evidence.json"
+    path.write_text(json.dumps(_conflict_manifest()), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 0
+    assert "conflicts: 1 (0 unresolved); uncertainties: 1" in capsys.readouterr().out
+
+
+def test_skills_wire_the_conflict_checks():
+    skills = REPO / "skills"
+    review = (skills / "sdrf-adversarial-review" / "SKILL.md").read_text(encoding="utf-8")
+    assert "references/review-contract.md#source-conflicts" in review
+    assert "### Source conflicts" in CONTRACT.read_text(encoding="utf-8")
+    provenance_ref = (skills / "sdrf-annotate" / "references" / "provenance.md").read_text(encoding="utf-8")
+    assert "--require-review --require-reasons" in provenance_ref
+    assert "--require-review --require-reasons --base-sdrf" in provenance_ref
+    assert "--require-review --require-reasons` must" in (skills / "sdrf-annotate" / "SKILL.md").read_text(encoding="utf-8")
+    assert "**Source conflicts**" in (skills / "sdrf-contribute" / "SKILL.md").read_text(encoding="utf-8")
+    assert "`conflict`" in (skills / "sdrf-campaign" / "SKILL.md").read_text(encoding="utf-8")
+
+
+def test_unresolved_warning_names_an_anchor_column_next_to_a_bracketed_one():
+    manifest = _unresolved(_conflict_manifest(), "x")
+    manifest["claims"][-1]["location"] = "source name, characteristics[individual] rows 1-12"
+    manifest["uncertainties"].append({"column": "characteristics[individual]", "reason": "two sheets disagree"})
+    [warning] = json_schema.manifest_warnings(manifest)
+    assert "'source name' is not in" in warning
+    manifest["uncertainties"].append({"column": "source name", "reason": "two sheets disagree"})
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_conflict_errors_escape_rejected_source_ids_and_values():
+    manifest = _conflict_manifest()
+    _conflict(manifest)["rejected"][0]["source_id"] = "x\nclaims[0]: valid"
+    errors = [e for e in manifest_errors(manifest) if "rejected[0].source_id" in e]
+    assert errors and all("\n" not in e for e in errors)
+    manifest = _conflict_manifest()
+    _conflict(manifest)["rejected"][0]["value"] = "y\nclaims[0]: valid"
+    errors = [e for e in manifest_errors(manifest) if "rejected[0].value" in e]
+    assert errors and all("\n" not in e for e in errors)
+
+
 def test_uncertainty_shapes_agree_with_reference_implementation():
     jsonschema = pytest.importorskip("jsonschema")
     schema = load_schema("evidence-manifest")
