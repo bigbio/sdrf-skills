@@ -92,7 +92,11 @@ could not run.
    label, accession, ontology family, obsolescence, and justified specificity.
 3. **Source evidence** — challenge every nontrivial biological and technical
    claim against PRIDE, publication, supplementary data, or raw-file evidence.
-   Flag per-sample values inferred only from cohort summaries.
+   Flag per-sample values inferred only from cohort summaries. If the paper has supplementary files and the
+   manifest neither lists them as a source nor says why not, open them (Excel sheets included) and report what
+   they add or contradict.
+   Do the same with linked code or data repositories (GitHub, GitLab, Zenodo and others) when a sample assignment is
+   inferred, `not available` or blocked.
    Check [coverage by file and field](references/review-contract.md#evidence-for-individual-runs) even for constant columns. Treat unsupported or contradicted acquisition, search or sample assignments as at least `important`.
 4. **File mapping** — compare every `comment[data file]` with repository files;
    look for missing, duplicate, unmatched, or non-raw files.

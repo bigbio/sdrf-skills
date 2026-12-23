@@ -10,7 +10,7 @@ Run `sdrf-tools channel-evidence <PXD> --out evidence --model <model id>` agains
 URL in `SDRF_LLM_BASE_URL`, key in `LITELLM_API_KEY`). Without `--model` it only gathers; read `evidence/channel_bundle.txt`, write your answer as the JSON that file asks for,
 and check it with `sdrf-tools channel-evidence <PXD> --out evidence --answer answer.json`.
 
-What it does for you: it fetches the paper, the paper's supplementary text files and the deposit's small design files
+What it does for you: it fetches the paper, the paper's supplementary tables (text, Excel, Word) and the deposit's small design files
 (MaxQuant parameter files, sample sheets), cuts them to the passages that name channels, labels each passage with its
 source id, and keeps only the answer entries whose `quote` is copied word for word from the source the entry names
 and itself names both the channel and the sample (or condition) the entry assigns. Read `evidence/channel_map.json`:
@@ -47,9 +47,10 @@ Work the ladder in order, and record in the report which rungs you checked:
    `StudyInformation.txt` as a bare `"Sample"` with empty groups), SpectroMine
    likewise. A generic label in all channels of all files means **no map**.
 3. **Europe PMC supplementary** —
-   `https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/supplementaryFiles`.
+   `https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/supplementaryFiles`; if that gives no zip, BioStudies
+   (see 1.3b in [gather-context.md](gather-context.md)).
 4. **External repositories cited in the Data Availability / Code Availability
-   statement** (Step 1.4) — the rung most often skipped:
+   statement** (Steps 1.3c and 1.4) — the rung most often skipped:
 
 | Repository | Where to look |
 |---|---|
@@ -58,6 +59,8 @@ Work the ladder in order, and record in the report which rungs you checked:
 | OSF | `https://api.osf.io/v2/nodes/<node_id>/files/` |
 | Dryad | `https://datadryad.org/api/v2/datasets/doi%3A<encoded DOI>` |
 | GitHub | the analysis repo — `annotation.csv`, layout/design files, the SCeptre/SCoPE2 config |
+| GitLab (also self-hosted) | `https://<host>/api/v4/projects/<group%2Fproject>/repository/tree?recursive=true&per_page=100` |
+| Mendeley Data, Bitbucket, Codeberg, institute repositories | the file list on the page or its API |
 
    Look for layout and sort files by name: `label_layout`, `sort_layout`,
    `sample_layout`, `file_sample_mapping`, `annotation.csv`, FACS exports, or a

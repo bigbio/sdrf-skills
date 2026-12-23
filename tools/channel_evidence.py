@@ -4,7 +4,7 @@ For a smaller model (or a hurried agent) the hard part of Step 6.1 is not readin
 inventing. This module does the looking and the checking; the model only reads a short, labelled bundle and answers in
 a fixed shape.
 
-- ``gather``    the evidence texts: the PRIDE record, the paper, the paper's supplementary text files (Europe PMC) and
+- ``gather``    the evidence texts: the PRIDE record, the paper, the paper's supplementary tables (text, Excel, Word; Europe PMC) and
                 the small design-like files of the deposit (MaxQuant parameter and design files, sample sheets).
 - ``excerpts``  only the passages that mention channels, labels or sample layout, each tagged with its source id.
 - ``prompt``    the question and the answer contract for the model.
@@ -27,10 +27,12 @@ from typing import Callable
 import requests
 
 from tools import fetch_record
+from tools.office_text import OFFICE_SUFFIXES, office_text
 
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 SUPPLEMENT_SUFFIXES = (".txt", ".tsv", ".csv", ".xml")
 DESIGN_NAME = re.compile(r"(mqpar|experimentaldesign|summary|design|layout|sample|annotation|metadata|\.sdrf)", re.I)
+MAX_OFFICE = 30_000_000  # bytes of one Excel or Word supplement; a larger one is skipped
 MAX_FILE = 400_000  # bytes read from one supplementary or deposit file
 CHUNK = 65_536  # bytes per streamed read
 MAX_TEXT = 120_000  # characters kept per source before excerpting
@@ -70,9 +72,11 @@ def _get(url: str) -> requests.Response:
 
 
 def _fetch_supplements(pmcid: str, get: Callable[[str], requests.Response], prefix: str = "supp/") -> dict[str, str]:
-    """Text-like files of the paper's Europe PMC supplementary zip, named ``<prefix><file>``."""
+    """Text, Excel and Word files of the paper's Europe PMC supplementary zip, named ``<prefix><file>``."""
     r = get(f"{EPMC}/{pmcid}/supplementaryFiles")
     if r.status_code != 200 or not r.content:  # a zip has to be read whole
+        return {}
+    if not zipfile.is_zipfile(io.BytesIO(r.content)):  # Europe PMC answers some papers with an XML error and status 200
         return {}
     out: dict[str, str] = {}
     with zipfile.ZipFile(io.BytesIO(r.content)) as z:
@@ -80,6 +84,10 @@ def _fetch_supplements(pmcid: str, get: Callable[[str], requests.Response], pref
             name = info.filename.rsplit("/", 1)[-1]
             if name.lower().endswith(SUPPLEMENT_SUFFIXES) and info.file_size <= MAX_FILE * 5:
                 out[f"{prefix}{name}"] = z.read(info)[:MAX_FILE].decode("utf-8", "replace")
+            elif name.lower().endswith(OFFICE_SUFFIXES) and info.file_size <= MAX_OFFICE:
+                text = office_text(name, z.read(info))
+                if text:
+                    out[f"{prefix}{name}"] = text[:MAX_FILE]
     return out
 
 

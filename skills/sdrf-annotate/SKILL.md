@@ -175,8 +175,9 @@ audit, the report format and the unattended default.
 > `manuscript.txt` when a paper exists). Read those; do not fetch anything.
 
 Otherwise gather, in this order: the PRIDE project record; the run list (raw files only — a
-deposited SDRF is never consulted); the publication and its Methods; sample metadata from the
-paper; BioSamples where the deposit maps sources; and the plasma guard when the study is plasma.
+deposited SDRF is never consulted); the publication and its Methods; **its supplementary files,
+Excel included** (the sample table is often only there); the code and data repositories they link to (GitHub, GitLab,
+Zenodo and others) when a question is still open; sample metadata from all of them; BioSamples where the deposit maps sources; and the plasma guard when the study is plasma.
 The archive's structured fields (`instruments`, `diseases`, `organismParts`) are submitter
 dropdowns, not the record — the title, the protocol prose and the run names outrank them.
 Read [references/gather-context.md](references/gather-context.md) for each source's endpoint,
