@@ -242,6 +242,9 @@ sample-to-file link, a group, a replicate or a donor value open. Do it before yo
    README, `metadata`, `annotation`, `design`, `samples`, `layout`, `manifest` tables, configuration files, and the
    analysis scripts and notebooks. A script often holds the map as code, for example a vector of group names or a
    pattern that splits the run names. Read scripts; do not run them.
+   In a label-free dataset search them for the raw file names, or the part of the name that varies: search
+   configurations, MaxQuant or DIA-NN run lists and sample tables link each run to its group, and scripts often spell
+   out the abbreviations used in the names.
 3. **Check that it belongs to this dataset**: the accession, the paper or the raw file names must occur in it. Search
    a repository service by accession or title only if no source gives a link, and treat a hit as a candidate until
    this check passes.
