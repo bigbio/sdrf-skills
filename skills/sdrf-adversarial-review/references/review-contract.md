@@ -44,11 +44,15 @@ next to the SDRF as `<PXD>.evidence.json`.
 The manifest is provenance, not proof. Re-open cited sources and check that
 they support the stated granularity.
 
+### Source conflicts
+
 A claim whose sources disagree carries a `conflict`: what each source said (`observations`), the value
 taken (`chosen`), the values not taken (`rejected`), the precedence `rule` that decided it and a `status`
 (`resolved` or `unresolved`). The top-level `uncertainties` list (`column`, `reason`, `candidate_sources`)
 names columns a person should settle. Rule ids, the precedence behind them and an example:
 [gather-context.md §1.6](../../sdrf-annotate/references/gather-context.md#16-record-every-disagreement-between-sources-as-a-conflict).
+
+- **Reviewer.** `sdrf-tools schema-check <PXD>.evidence.json` prints a summary line (`conflicts: N (M unresolved: columns); uncertainties: K`) and a warning for each unknown rule or unflagged unresolved conflict. Re-open the sources of every conflict and check the observations and the order the rule gives; look for disagreements the manifest records only in prose or not at all. Severities: SKILL.md, pass 3.
 
 ### Evidence for individual runs
 

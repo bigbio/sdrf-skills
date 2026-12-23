@@ -298,6 +298,8 @@ else
 ### Evidence
 {Key sample and run mappings, sources for disputed settings, and any limitations or CI dependencies, summarised from `<stem>.evidence.json`. Local sources it cites (`evidence/...`) and the review reports the provenance record refers to are not part of this PR.}
 
+**Source conflicts**: {the `conflicts: ...; uncertainties: ...` line `sdrf-tools schema-check <stem>.evidence.json` prints; name each unresolved conflict and each uncertainty with its column, so the maintainer sees what a person still has to settle}
+
 ### Validation
 - [ ] Validated with `parse_sdrf validate-sdrf` (all declared templates together)
 - [ ] Passed the repository SDRF review gate

@@ -859,3 +859,30 @@ def test_scoped_claim_can_carry_a_conflict_for_one_run():
     manifest["artifact_sha256"] = "a" * 64
     assert manifest_errors(manifest) == []
     assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_conflict_summary_counts_conflicts_and_uncertainties():
+    assert json_schema.conflict_summary(_manifest()) == "conflicts: 0 (0 unresolved); uncertainties: 0"
+    manifest = _unresolved(_conflict_manifest(), "not available")
+    assert json_schema.conflict_summary(manifest) == (
+        "conflicts: 1 (1 unresolved: 'comment[instrument]'); uncertainties: 1")
+    del manifest["claims"][-1]["evidence"]
+    assert json_schema.conflict_summary(manifest) is None
+
+
+def test_cli_schema_check_prints_the_conflict_summary(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "PXD000001.evidence.json"
+    path.write_text(json.dumps(_conflict_manifest()), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 0
+    assert "conflicts: 1 (0 unresolved); uncertainties: 1" in capsys.readouterr().out
+
+
+def test_skills_wire_the_conflict_checks():
+    skills = REPO / "skills"
+    review = (skills / "sdrf-adversarial-review" / "SKILL.md").read_text(encoding="utf-8")
+    assert "references/review-contract.md#source-conflicts" in review
+    assert "### Source conflicts" in CONTRACT.read_text(encoding="utf-8")
+    provenance_ref = (skills / "sdrf-annotate" / "references" / "provenance.md").read_text(encoding="utf-8")
+    assert "--require-review --require-reasons" in provenance_ref
+    assert "**Source conflicts**" in (skills / "sdrf-contribute" / "SKILL.md").read_text(encoding="utf-8")
+    assert "`conflict`" in (skills / "sdrf-campaign" / "SKILL.md").read_text(encoding="utf-8")

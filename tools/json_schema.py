@@ -296,6 +296,19 @@ def _conflict_errors(manifest: dict[str, Any]) -> list[str]:
     return errors
 
 
+def conflict_summary(manifest: Any) -> str | None:
+    """One line counting the manifest's conflicts (and how many are unresolved, with their claims' columns) and
+    its uncertainties, for a pull request description. None for a manifest with schema errors."""
+    if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
+        return None
+    conflicts = [claim for claim in manifest["claims"] if "conflict" in claim]
+    unresolved = [claim for claim in conflicts if claim["conflict"]["status"] == "unresolved"]
+    columns = sorted({column for claim in unresolved for column in _location_columns(claim)})
+    line = f"conflicts: {len(conflicts)} ({len(unresolved)} unresolved"
+    line += f": {', '.join(columns)!a})" if columns else ")"
+    return line + f"; uncertainties: {len(manifest.get('uncertainties', []))}"
+
+
 def _location_columns(claim: dict[str, Any]) -> list[str]:
     """The columns a claim is about: scope.column, else every bracketed header in its location, else the
     location up to its first comma or 'row(s)' (an anchor column such as 'source name')."""

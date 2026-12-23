@@ -17,6 +17,8 @@ Pass the actor on every call:
   environment). Recording it is intended: the record is the dataset's audit trail, and a curator
   needs to know which model produced or reviewed each version. Never guess or infer a model from
   your own behaviour. Add `--effort` only when the runtime states a reasoning-effort setting.
+- Leave `--version` out: for an `sdrf-*` agent it defaults to the sdrf-skills bundle version (plus the commit
+  of a git checkout), which records the skill text that produced the change.
 - Pass `--model unknown` only when you cannot or may not give the ID, and say why in `--note`,
   starting with `model unknown:`, for example `--note "model unknown: the runtime does not report
   it"`. If your environment's own instructions forbid model identifiers in files that are committed
@@ -43,7 +45,9 @@ The moments follow SKILL.md Step 9.5:
 - **Give a reason for every changed value** (`revise`, `bulk-update` and `manual-edit`). With some
   reasons but not all, `append` exits 2 and lists the values without one; with none at all it
   still writes the entry (so older callers keep working) but warns, and `summary` counts those
-  cells as unrecorded. A reason is `finding:ENTRY:FINDING`, `claim:ID`,
+  cells as unrecorded. Do not rely on that: `provenance check --require-reasons` (Before Step 10)
+  fails a `revise` of yours that records none, because the reasons are what tie a change to the finding and
+  the claim behind it. A reason is `finding:ENTRY:FINDING`, `claim:ID`,
   `rule:ID` or `note:TEXT`, joined with `+` (`note:` takes the rest). Rule of thumb: the finding
   that triggered the change plus the claim that justified the new value, for example
   `--reason 'characteristics[age]=finding:1:0+claim:age-1'`. A finding must also be in
@@ -87,7 +91,7 @@ The moments follow SKILL.md Step 9.5:
 ## Before Step 10
 
 ```bash
-sdrf-tools provenance check <PXD>.sdrf.tsv --require-review
+sdrf-tools provenance check <PXD>.sdrf.tsv --require-review --require-reasons
 # updating a published file: pass the same base as the first append
 sdrf-tools provenance check <PXD>.sdrf.tsv --require-review --base-sdrf <published copy> [--base-record <published record>]
 # optional: compare the last repair's recorded values with the real diff

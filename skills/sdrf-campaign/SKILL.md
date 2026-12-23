@@ -349,7 +349,9 @@ against the deposit record. A change is retained only when all four hold:
 1. the score does not drop and validation does not regress;
 2. `reconcile` reports no new finding;
 3. every changed cell cites where the value came from (manuscript section, supplementary table,
-   deposited search output, run name);
+   deposited search output, run name), and a value taken over a source that says otherwise carries a
+   `conflict` on its claim in the evidence manifest (sdrf-annotate gather-context.md §1.6; the screening
+   TSV of Phase 3 is not an SDRF and records none);
 4. the change is not a blank becoming a value without such a citation. `not available` is a valid
    result, and a wrong specific value is worse for reuse than an honest blank.
 

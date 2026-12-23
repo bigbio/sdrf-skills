@@ -1910,3 +1910,60 @@ def test_a_claim_reason_reads_a_followed_manifest_with_a_byte_order_mark(tmp_pat
     assert followed["artifact_sha256"] == artifact_digest(sdrf)
     record = json.loads(sdrf.with_name("PXD000001.provenance.json").read_text(encoding="utf-8"))
     assert record["entries"][-1]["step"] == "manual-edit"
+
+
+def test_require_reasons_fails_an_agent_change_without_reasons(tmp_path, monkeypatch):
+    """--require-reasons turns an agent's unreasoned revise into a problem; a pipeline's stays a remark."""
+    sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
+    append(sdrf, step="revise", actor=AGENT, diff_from=before,
+           addresses=[parse_address("1:0=fixed"), parse_address("1:F2=fixed")])
+    append(sdrf, step="review", actor=REVIEWER, verdict="PASS", independent=True)
+    rows = [list(r) for r in csv_rows(sdrf)]
+    rows[0][2] = "male"
+    write_sdrf(sdrf, rows, V_HEADER)
+    append(sdrf, step="bulk-update", actor=STAMPER, changes={"columns": ["characteristics[sex]"], "cells_changed": 1})
+    assert check(sdrf).problems == []
+    report = check(sdrf, require_reasons=True)
+    assert report.problems == [("entries[2] (revise by agent sdrf-annotate) records no reason for its changes; "
+                                "--require-reasons needs one per changed value")]
+    assert any("1 entry record no reason for their changes (entries 4)" in r for r in report.remarks)
+    assert _cli(monkeypatch, "provenance", "check", str(sdrf), "--require-reasons") == 1
+    assert _cli(monkeypatch, "provenance", "check", str(sdrf)) == 0
+
+
+def test_require_reasons_passes_an_agent_change_with_reasons(tmp_path, monkeypatch):
+    sdrf, before = _annotated_and_failed(tmp_path, monkeypatch)
+    append(sdrf, step="revise", actor=AGENT, diff_from=before, addresses=[parse_address("1:0=fixed")],
+           reason_default={"finding": {"entry": 1, "finding": 0}})
+    assert check(sdrf, require_reasons=True).problems == []
+
+
+def test_skill_agents_record_the_bundle_version(tmp_path, monkeypatch):
+    from tools.cli import bundle_version
+
+    _times(monkeypatch)
+    sdrf = _two_versions(tmp_path)
+    agent = ["--actor-kind", "agent", "--actor-name", "sdrf-annotate", "--role", "producer", "--model", "m"]
+    assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "annotate", *agent) == 0
+    record = json.loads(sdrf.with_name("PXD000001.provenance.json").read_text(encoding="utf-8"))
+    version = bundle_version()
+    assert version and version.split("+")[0] == json.loads(
+        (Path(__file__).resolve().parent.parent / ".claude-plugin" / "plugin.json").read_text())["version"]
+    assert record["entries"][0]["actor"]["version"] == version
+    reviewer = ["--actor-kind", "agent", "--actor-name", "sdrf-adversarial-review", "--role", "reviewer",
+                "--model", "m", "--version", "given"]
+    assert _cli(monkeypatch, "provenance", "append", str(sdrf), "--step", "review", *reviewer,
+                "--verdict", "PASS", "--independent") == 0
+    record = json.loads(sdrf.with_name("PXD000001.provenance.json").read_text(encoding="utf-8"))
+    assert record["entries"][1]["actor"]["version"] == "given"
+
+
+def test_bundle_version_without_git(monkeypatch):
+    from tools import cli
+
+    def no_git(*args, **kwargs):
+        raise OSError("git not installed")
+
+    monkeypatch.setattr(subprocess, "run", no_git)
+    assert cli.bundle_version() == json.loads(
+        (Path(__file__).resolve().parent.parent / ".claude-plugin" / "plugin.json").read_text())["version"]
