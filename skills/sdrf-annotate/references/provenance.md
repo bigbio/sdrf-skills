@@ -62,12 +62,14 @@ The moments follow SKILL.md Step 9.5:
   and pass it with `--reasons`. A reason that matches no changed value is refused (a typo, or a
   stale file).
 - `--review-report` copies the verdict, the reviewer's independence, the report file's digest and
-  each finding's severity, category and location (resolution `open`); not its message or evidence.
+  each finding's severity, category, `error_class` and location (resolution `open`); not its message or
+  evidence. The first `error_class` raises the record to `schema_version` 4.
   The report's `artifact_sha256` must be the current digest: record the review before you change
   anything.
 - `--addresses ENTRY:FINDING=RESOLUTION` says what the repair did with each finding of an earlier
   review entry. FINDING is the finding's position in that entry (0, 1, ...). Always give RESOLUTION:
-  without it the finding counts only as `addressed`, never as fixed. RESOLUTION is `fixed`,
+  without it the finding counts only as `addressed`, never as fixed (`append` warns), and error statistics
+  count only findings known to be right. RESOLUTION is `fixed`,
   `set-not-available` (the value became `not available`), `rejected` (you pushed back with
   counter-evidence; say why in `--note`) or `deferred` (listed under the manifest's `limitations`).
   A blocker or important finding that no later entry addresses stays open, and

@@ -108,8 +108,11 @@ could not run.
    Check [coverage by file and field](references/review-contract.md#evidence-for-individual-runs) even for constant columns. Treat unsupported or contradicted acquisition, search or sample assignments as at least `important`.
    Check the [source conflicts](references/review-contract.md#source-conflicts): a disagreement between sources
    recorded only in prose, or one you find that the manifest does not record, is `minor` (`important` when it
-   changes the value); a `conflict` decided against the rule's source order, or under the wrong rule for its
-   column, is `important`; an `unresolved` conflict whose value is neither a reserved word nor flagged in
+   changes the value); a `conflict` under the wrong rule for its column is `important`. A value that does not
+   follow the rule's source order is not wrong for that reason: the order decides between sources, it does not
+   prove one right. It is `important` when you can show the value is wrong (`error_class` `weaker-source`), or
+   when the conflict's `note` gives no reason that holds (`record`); with such a reason and `status`
+   `unresolved` it is an open question, not a finding. An `unresolved` conflict whose value is neither a reserved word nor flagged in
    `limitations` or `uncertainties` is `important`.
 4. **File mapping** — compare every `comment[data file]` with repository files;
    look for missing, duplicate, unmatched, or non-raw files.
@@ -135,6 +138,9 @@ and a correction criterion. Classify it as:
 - `blocker`: invalid, unsafe, fabricated, or structurally unusable.
 - `important`: required before contribution or completion.
 - `minor`: useful improvement that does not block approval.
+
+Also give it one `error_class`, how the value went wrong
+([the list](references/review-contract.md#error-class-of-a-finding)).
 
 ### 5. Decide and record
 

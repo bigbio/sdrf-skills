@@ -253,6 +253,34 @@ CONFLICT_RULES = {
 skills/sdrf-annotate/references/gather-context.md, Weighing the sources; ids in section 1.6), plus two overrides. Another id is a
 warning, not an error, so a manifest written against a newer list still validates."""
 
+ERROR_CLASSES = {
+    "record": "the SDRF value is right or not in question; the evidence manifest or provenance record is wrong or incomplete",
+    "sample-mapping": "a sample, run, file or channel is matched to the wrong sample, or the sample has no real identity (run_0005)",
+    "design-structure": "replicate, fraction, pooling or factor structure does not describe the experiment",
+    "spec-format": "right meaning, wrong form: encoding, column, template, or not available against not applicable",
+    "wrong-accession": "label and accession name different terms",
+    "term-granularity": "right concept, wrong level: coarser or finer than the evidence supports",
+    "omission": "a source gives the value; the SDRF has a reserved word, an empty cell or no column for it",
+    "weaker-source": "the value comes from a source that a better one contradicts, and it is shown to be wrong",
+    "source-misread": "the source the value rests on says something else",
+    "unsupported-value": "no source gives the value: invented, defaulted or inferred without saying so",
+    "other": "none of the above; the finding's message says what it is",
+}
+"""`findings[].error_class` of a review report and a provenance record: how the value went wrong, next to `category`
+(what the finding is about), `severity` and `location`. The first class that fits applies, in this order. The enums in
+review-report.schema.json and provenance-record.schema.json repeat the ids. The class says what the reviewer found,
+not that the finding was right: only its resolution (fixed, set-not-available, rejected) does."""
+
+
+def report_warnings(report: Any) -> list[str]:
+    """Problems of a valid review report worth a look, not errors, so reports written before the classes stay valid."""
+    findings = report.get("findings") if isinstance(report, dict) else None
+    if not isinstance(findings, list):
+        return []
+    return [f"findings[{i}] has no error_class (one of: {', '.join(ERROR_CLASSES)})"
+            for i, finding in enumerate(findings) if isinstance(finding, dict) and "error_class" not in finding]
+
+
 RESERVED_WORDS = ("not available", "not applicable")
 
 

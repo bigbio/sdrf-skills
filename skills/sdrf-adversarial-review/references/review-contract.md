@@ -99,6 +99,7 @@ Optional: `confidence` (0 to 1, when the caller asks) and `coverage` (copied fro
     {
       "severity": "minor",
       "category": "annotation_tool",
+      "error_class": "omission",
       "location": "comment[sdrf annotation tool]",
       "message": "Optional annotation-tool provenance is absent.",
       "evidence": "The active template marks this column optional."
@@ -126,20 +127,48 @@ for values that assert more than the cited evidence supports. If you could not
 perform that pass, the verdict is `FAIL`, not a passing report with the check
 left out.
 
+### Error class of a finding
+
+Give every finding one `error_class`: how the value went wrong. `category` says what the finding is about,
+`severity` how much it matters. Take the first class below that fits; two separate mistakes are two findings.
+
+| `error_class` | the finding is that |
+|---|---|
+| `record` | the SDRF value is right or not in question; the evidence manifest or provenance record is wrong or incomplete (a disagreement recorded nowhere, a claim that cites the wrong source) |
+| `sample-mapping` | a sample, run, file or channel is matched to the wrong sample, or the sample has no real identity (`run_0005`) |
+| `design-structure` | replicate, fraction, pooling or factor structure does not describe the experiment |
+| `spec-format` | the meaning is right but the form is wrong: `NT=/AC=` encoding, column, template, `not available` against `not applicable` |
+| `wrong-accession` | label and accession name different terms (UNIMOD:1 against UNIMOD:21) |
+| `term-granularity` | the concept is right but coarser or finer than the evidence supports |
+| `omission` | a source gives the value, and the SDRF has a reserved word, an empty cell or no column for it |
+| `weaker-source` | the value comes from a source that a better one contradicts, and you can show that it is wrong |
+| `source-misread` | the source the value rests on says something else |
+| `unsupported-value` | no source gives the value: invented, defaulted, or inferred without saying so |
+| `other` | none of these; say in `message` what it is |
+
+The source order is a rule for deciding, not proof of which source is right. A value that does not follow it is
+therefore no error by itself: `weaker-source` needs evidence that the value is wrong, such as a raw-file header or
+the deposited parameter file. Without that it is an open question, which the manifest records as an `unresolved`
+conflict.
+
+The class says what you found. Whether the finding was right shows only in how it is resolved (`fixed`,
+`set-not-available` or `rejected` in a later entry), so statistics on errors count resolved findings only.
+`schema-check` warns on a finding without a class.
+
 ## Provenance record
 
 The caller, not the reviewer, records each review in the SDRF's provenance record
 (`<PXD>.provenance.json`) with `sdrf-tools provenance append --step review
 --review-report <report.json>`, PASS or FAIL, so write the report JSON for either
 verdict. The entry takes `verdict`, `reviewer_context.independent`, the report
-file's digest, and each finding's `severity`, `category` and `location` (resolution
+file's digest, and each finding's `severity`, `category`, `error_class` and `location` (resolution
 `open`); `message` and `evidence` stay in the report. The report's
 `artifact_sha256` must still be the SDRF's digest when the entry is appended, so
 the caller records the review before the SDRF changes; later entries record how
 each finding was resolved. Give each finding a `location` precise enough to find
 again (column and rows, or the data files), and write `category` as a short,
 stable slug (`sample_assignment`, `file_mapping`, `acquisition`, `search_settings`,
-`organism`, ...): `sdrf-tools provenance summary` counts findings by it.
+`organism`, ...): `sdrf-tools provenance summary` counts findings by it and by `error_class`.
 
 On a re-review, the repair's `revise` entry lists each changed value with its
 reason (`sdrf-tools provenance summary <record> --trail`). When a change cites a

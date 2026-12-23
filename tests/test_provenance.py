@@ -449,6 +449,85 @@ def _review_report(sdrf: Path, verdict="FAIL") -> dict:
             "checks": checks, "findings": findings}
 
 
+def _classified_report(sdrf: Path, error_class="sample-mapping", **kwargs) -> dict:
+    report = _review_report(sdrf, **kwargs)
+    report["findings"][0]["error_class"] = error_class
+    return report
+
+
+def test_error_class_is_copied_and_raises_the_schema_version(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    path, _ = append(sdrf, step="annotate", actor=AGENT)
+    report = tmp_path / "report.json"
+    report.write_text(json.dumps(_classified_report(sdrf)), encoding="utf-8")
+    first = json.loads(path.read_text(encoding="utf-8"))
+    assert first["schema_version"] == 2
+    _, review = append(sdrf, step="review", actor=REVIEWER, review_report=report)
+    assert review["review"]["findings"][0]["error_class"] == "sample-mapping"
+    record = json.loads(path.read_text(encoding="utf-8"))
+    assert record["schema_version"] == 4 and record["entries"][0] == first["entries"][0]
+    assert record_errors(record) == []
+    # A later entry without a class keeps the version.
+    append(sdrf, step="annotate", actor=AGENT, addresses=[parse_address("1:0=rejected")], note="Table 1 agrees")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    assert record["schema_version"] == 4
+    record["schema_version"] = 3
+    assert record_errors(record) == ["entries[1].review.findings[0].error_class needs schema_version 4"]
+
+
+def test_error_class_from_a_findings_file(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    path, _ = append(sdrf, step="annotate", actor=AGENT)
+    findings = tmp_path / "findings.json"
+    finding = {"severity": "minor", "category": "x", "location": "y", "error_class": "omission"}
+    findings.write_text(json.dumps([finding]), encoding="utf-8")
+    append(sdrf, step="review", actor=REVIEWER, verdict="PASS", independent=True, findings=findings)
+    record = json.loads(path.read_text(encoding="utf-8"))
+    assert record["schema_version"] == 4
+    assert record["entries"][1]["review"]["findings"] == [{**finding, "resolution": "open"}]
+    findings.write_text(json.dumps([{**finding, "error_class": "source-order"}]), encoding="utf-8")
+    with pytest.raises(ProvenanceInputError, match="error_class"):
+        append(sdrf, step="review", actor=REVIEWER, verdict="PASS", independent=True, findings=findings)
+    assert json.loads(path.read_text(encoding="utf-8")) == record  # nothing written
+
+
+def test_append_warns_without_error_class_or_resolution(tmp_path, monkeypatch):
+    _times(monkeypatch)
+    sdrf = write_sdrf(tmp_path / "PXD000001.sdrf.tsv")
+    path, _ = append(sdrf, step="annotate", actor=AGENT)
+    report = tmp_path / "report.json"
+    report.write_text(json.dumps(_review_report(sdrf)), encoding="utf-8")
+    messages: list[str] = []
+    append(sdrf, step="review", actor=REVIEWER, review_report=report, messages=messages)
+    assert len(messages) == 1 and "1 of 1 finding(s) have no error_class" in messages[0]
+    assert json.loads(path.read_text(encoding="utf-8"))["schema_version"] == 2
+    messages.clear()
+    append(sdrf, step="annotate", actor=AGENT, addresses=[parse_address("1:0")], note="n", messages=messages)
+    assert len(messages) == 1 and "--addresses 1:0 give(s) no resolution" in messages[0]
+    messages.clear()
+    append(sdrf, step="review", actor=REVIEWER, verdict="PASS", independent=True, messages=messages)
+    assert messages == []
+
+
+def test_summary_counts_error_classes_by_resolution(tmp_path):
+    doc = full_record()
+    doc["schema_version"] = 4
+    doc["entries"][1]["review"]["findings"][0]["error_class"] = "sample-mapping"
+    _publish(tmp_path / "a", doc)
+    _publish(tmp_path / "b", {**full_record(), "dataset": "PXD000002"})
+    corpus = summarise([tmp_path])
+    classified, older = (next(s for s in corpus.records if s.dataset == d) for d in ("PXD000001", "PXD000002"))
+    assert classified.findings_by_error_class == {"sample-mapping": {"fixed": 1}, "unclassified": {"deferred": 1}}
+    assert "  error class sample-mapping: fixed 1" in classified.render()
+    assert older.findings_by_error_class == {"unclassified": {"deferred": 1, "fixed": 1}}
+    assert "error class" not in older.render()
+    assert corpus.totals()["findings_by_error_class"] == {
+        "sample-mapping": {"fixed": 1}, "unclassified": {"deferred": 2, "fixed": 1}}
+    assert "findings per error class: sample-mapping fixed 1; unclassified deferred 2, fixed 1" in corpus.render()
+
+
 def _times(monkeypatch):
     ticks = iter(f"2026-12-21T10:00:{s:02d}Z" for s in range(60))
     monkeypatch.setattr(provenance, "now_utc", lambda: next(ticks))
@@ -1372,7 +1451,7 @@ V2_SCHEMA_CASES = {
     "rule with spaces": _v2(("entries", 2, "changes", "reason"), {"rule": "Fix Organism"}),
     "group without to": _v2(("entries", 2, "changes", "values", 1, "to"), _DELETE),
     "header false": _v2(("entries", 2, "changes", "values", 1, "header"), False),
-    "schema version 4": _v2(("schema_version",), 4),
+    "schema version 5": _v2(("schema_version",), 5),
     "entry version 1": _v2(("entries", 0, "entry_version"), 1),
     "omitted without cells": _v2(("entries", 2, "changes", "omitted"), [{"column": "source name", "groups": 1}]),
 }

@@ -13,6 +13,7 @@ import pytest
 
 from tools import json_schema, review_gate
 from tools.json_schema import (
+    ERROR_CLASSES,
     SCHEMAS,
     check_supported,
     load_schema,
@@ -316,6 +317,36 @@ def _cli(monkeypatch, *argv: str) -> int:
     with pytest.raises(SystemExit) as exit_info:
         main()
     return exit_info.value.code
+
+
+def test_error_classes_agree_everywhere():
+    """The ids are stated once in code and repeated in two schemas and the reviewer's table, in the same order."""
+    report = load_schema("review-report")["properties"]["findings"]["items"]["properties"]["error_class"]
+    entry = load_schema("provenance-record")["properties"]["entries"]["items"]["properties"]
+    record = entry["review"]["properties"]["findings"]["items"]["properties"]["error_class"]
+    contract = CONTRACT.read_text(encoding="utf-8")
+    table = contract.split("### Error class of a finding", 1)[1].split("## Provenance record", 1)[0]
+    ids = [line.split("`")[1] for line in table.splitlines() if line.startswith("| `") and "error_class" not in line]
+    assert report["enum"] == record["enum"] == ids == list(ERROR_CLASSES)
+
+
+def test_report_with_unknown_error_class_is_refused():
+    report = _report()
+    report["findings"] = [{"severity": "minor", "category": "c", "location": "l", "message": "m", "evidence": "e",
+                           "error_class": "source-order"}]
+    assert any("error_class" in e for e in schema_errors(load_schema("review-report"), report))
+
+
+def test_cli_schema_check_warns_on_a_finding_without_error_class(tmp_path, monkeypatch, capsys):
+    report = _report()
+    path = tmp_path / "report.json"
+    path.write_text(json.dumps(report), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 0
+    assert "warning" not in capsys.readouterr().out
+    del report["findings"][0]["error_class"]
+    path.write_text(json.dumps(report), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 0  # older reports stay valid
+    assert "warning: findings[0] has no error_class (one of: record, " in capsys.readouterr().out
 
 
 def test_cli_schema_check_accepts_valid_manifest(tmp_path, monkeypatch, capsys):

@@ -505,6 +505,9 @@ decides the value; the last two override the sources.
   higher one is ambiguous); `rule` still names the column class: write a reserved word where the column allows one, or list the column in `limitations` or
   `uncertainties` (`{"column", "reason", "candidate_sources"}`), so a person can settle it. `schema-check`
   warns otherwise.
+- The order decides between sources; it does not prove which one is right. When you have a reason to write the
+  lower-ranked value (the higher one is in a unit the column cannot hold, or fits no run), write it, set
+  `status: unresolved` and give the reason in the conflict's `note`. Without a reason, follow the order.
 - Published manifests that describe a disagreement only in prose: [conflict-backfill.md](conflict-backfill.md).
 - A value inferred only from file names, or another last-resort source, goes under `uncertainties` even when
   nothing contradicts it.

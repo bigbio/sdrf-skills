@@ -339,6 +339,10 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
         from tools.json_schema import manifest_warnings
         for warning in manifest_warnings(document):
             print(f"warning: {warning}")
+    if schema == "review-report":
+        from tools.json_schema import report_warnings
+        for warning in report_warnings(document):
+            print(f"warning: {warning}")
     if not errors:
         print(f"{args.file}: valid {schema}")
         if schema == "evidence-manifest":
