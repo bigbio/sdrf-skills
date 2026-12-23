@@ -85,9 +85,9 @@ def _fetch_supplements(pmcid: str, get: Callable[[str], requests.Response], pref
             if name.lower().endswith(SUPPLEMENT_SUFFIXES) and info.file_size <= MAX_FILE * 5:
                 out[f"{prefix}{name}"] = z.read(info)[:MAX_FILE].decode("utf-8", "replace")
             elif name.lower().endswith(OFFICE_SUFFIXES) and info.file_size <= MAX_OFFICE:
-                text = office_text(name, z.read(info))
+                text = office_text(name, z.read(info), limit=MAX_FILE)
                 if text:
-                    out[f"{prefix}{name}"] = text[:MAX_FILE]
+                    out[f"{prefix}{name}"] = text
     return out
 
 

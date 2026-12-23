@@ -52,6 +52,13 @@ def test_every_sheet_is_read_and_an_empty_cell_keeps_its_column():
     assert text.split("\n") == ["## sheet: Legend", "Table S1", "## sheet: Patients", "ID\tAge\tSex", "P1\t\tF", "P2\t61\tM"]
 
 
+def test_a_limit_is_shared_so_that_a_small_last_sheet_stays_whole():
+    sheets = {f"Matrix{n}": [["protein", i] for i in range(200)] for n in range(4)}
+    text = ot.office_text("S1.xlsx", xlsx(sheets | {"Samples": [["TMT126", "patient 7"]]}), limit=1000)
+    assert len(text) <= 1000 and text.count("[sheet cut here]") == 4
+    assert text.endswith("## sheet: Samples\nTMT126\tpatient 7")
+
+
 def test_a_large_sheet_does_not_hide_the_next_one(monkeypatch):
     monkeypatch.setattr(ot, "MAX_SHEET", 50)
     text = ot.office_text("S1.xlsx", xlsx({"Matrix": [["protein", i] for i in range(100)], "Samples": [["P1", "tumor"]]}))
