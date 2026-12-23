@@ -146,6 +146,19 @@ class OLSClient:
 
         return self._api_term_to_term(data)
 
+    def get_ancestor_ids(self, accession: str) -> set[int]:
+        """Numeric ids of an NCBITaxon term and all its ancestors, e.g. {1, 2, 561, 562} for NCBITaxon:562."""
+        accession = accession.replace("_", ":", 1)  # /search reports short_form as NCBITaxon_562
+        iri = f"http://purl.obolibrary.org/obo/{accession.replace(':', '_')}"
+        encoded_iri = urllib.parse.quote(urllib.parse.quote(iri, safe=""))
+        data = self._get(f"/ontologies/ncbitaxon/terms/{encoded_iri}/hierarchicalAncestors", {"size": 1000})
+        ids = {int(accession.split(":")[1])}
+        for term in data.get("_embedded", {}).get("terms", []):
+            obo_id = str(term.get("obo_id") or "")
+            if obo_id.startswith("NCBITaxon:") and obo_id[10:].isdigit():
+                ids.add(int(obo_id[10:]))
+        return ids
+
     def get_term_by_search(self, accession: str) -> OLSTerm | None:
         """Fallback: search for an accession via the search endpoint."""
         ontology_id, _ = self._split_accession(accession)
