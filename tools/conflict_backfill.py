@@ -279,14 +279,16 @@ ALIASES_BY_KIND = (
 )
 REPOSITORIES = ("pride", "iprox", "massive", "jpost", "panorama")
 # A file name in a source's location ('report.log.txt', 'evidence/pride.json', 'mqpar.xml'); web pages are left out.
-FILE_NAME = re.compile(r"[\w.+-]*\w\.(?:txt|json|xml|log|tsv|csv|pdf|xlsx?|docx?|zip|mzid|mztab|params?|cfg)\b",
+FILE_NAME = re.compile(r"[\w.+-]*\w\.(?:txt|json|xml|log|tsv|csv|pdf|xlsx?|docx?|zip|mzid|mztab|pepxml|params?|cfg)\b",
                        re.IGNORECASE)
+# Words for a search-result format, from the extension of a file name in the location ('the set-1 mzid').
+FORMAT_WORDS = {"mzid": ("mzid", "mzidentml"), "pepxml": ("pepxml",), "pep.xml": ("pepxml",), "mztab": ("mztab",)}
 FILE_LIST = re.compile(r"file[-_ ]?list|(?<![a-z])files(?![a-z])", re.IGNORECASE)
 
 
 def _aliases(source: dict[str, Any]) -> set[str]:
-    """Words that name this source in prose: the file names in its location, its class words, and for a repository
-    record the repository's name. A file list ('pride-files', 'deposit-file-list', a location in files.json) is not
+    """Words that name this source in prose: the file names in its location and their search-result format, its
+    class words, and for a repository record the repository's name. A file list ('pride-files', 'deposit-file-list', a location in files.json) is not
     the record, so it gets no class words."""
     location = str(source.get("location", ""))
     files = set(FILE_NAME.findall(location))
@@ -294,6 +296,9 @@ def _aliases(source: dict[str, Any]) -> set[str]:
     if FILE_LIST.search(kind) or FILE_LIST.search(ident) or any(FILE_LIST.search(f) for f in files):
         return files
     names = set(files)
+    for name in files:
+        lower = name.lower()
+        names |= {w for ext, words in FORMAT_WORDS.items() if lower.endswith("." + ext) for w in words}
     tokens = [t for t in re.split(r"[^a-z]+", kind) if t]
     if "supplement" not in kind and "supplementary" not in tokens:
         for fragment, words in ALIASES_BY_KIND:

@@ -328,6 +328,8 @@ def test_class_words_follow_kind_tokens_and_the_repository():
     assert "parameter file" not in _aliases({"id": "a", "kind": "research-article"})
     assert "raw header" in _aliases({"id": "r", "kind": "raw-file", "location": "run1.raw"})
     assert _aliases({"id": "runs", "kind": "repository", "location": "evidence/files.json"}) == {"files.json"}
+    assert {"mzid", "mzidentml"} <= _aliases({"id": "m", "kind": "search-output", "location": "ftp://x/a.mzid.gz"})
+    assert "pepxml" in _aliases({"id": "p", "kind": "search-output", "location": "ftp://x/SPLib1_01.pepxml (TPP)"})
 
 
 def test_attribution_by_file_name_and_not_to_a_file_list(tmp_path):

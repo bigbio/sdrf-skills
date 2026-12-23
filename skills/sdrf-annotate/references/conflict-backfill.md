@@ -50,7 +50,7 @@ proposal whose claim has changed since the worklist), then add one of:
     source and no other source of the manifest. Such words are a file name from its location (`report.log.txt`),
     a word for its kind (`paper`, `manuscript`, `publication`, `Methods` for a publication; `record`, `deposit`,
     `dropdown` for a repository record, plus the repository's name, never for a file list; `raw header`,
-    `instrument method` for a raw file; `parameter file` for search output). "PRIDE lists Q Exactive HF while the
+    `instrument method` for a raw file; `parameter file` for search output, and its format: `mzid`, `pepXML`, `mzTab`). "PRIDE lists Q Exactive HF while the
     publication is silent" gives the value to PRIDE. `apply` reports the word as `attributed`, for the spot check.
     Otherwise it refuses the proposal. Add a `locator` when the text gives one.
   - `chosen`: the claim's `value`, unchanged.
