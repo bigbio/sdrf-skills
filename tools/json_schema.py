@@ -271,16 +271,16 @@ def _conflict_errors(manifest: dict[str, Any]) -> list[str]:
         where = f"claims[{index}].conflict"
         for obs_index, observation in enumerate(conflict["observations"]):
             if observation["source_id"] not in claim["source_ids"]:
-                errors.append(f"{where}.observations[{obs_index}].source_id '{observation['source_id']}' "
+                errors.append(f"{where}.observations[{obs_index}].source_id {observation['source_id']!a} "
                               "is not in this claim's source_ids")
         for rej_index, rejected in enumerate(conflict.get("rejected", [])):
             said = {_fold(o["value"]) for o in conflict["observations"] if o["source_id"] == rejected["source_id"]}
             if not said:
-                errors.append(f"{where}.rejected[{rej_index}].source_id '{rejected['source_id']}' "
+                errors.append(f"{where}.rejected[{rej_index}].source_id {rejected['source_id']!a} "
                               "is not in this conflict's observations")
             elif _fold(rejected["value"]) not in said:
                 errors.append(f"{where}.rejected[{rej_index}].value {rejected['value']!a} is not what "
-                              f"observations give for '{rejected['source_id']}'")
+                              f"observations give for {rejected['source_id']!a}")
             elif _fold(rejected["value"]) == _fold(conflict["chosen"]):
                 errors.append(f"{where}.rejected[{rej_index}].value {rejected['value']!a} is the chosen value")
         if _fold(conflict["chosen"]) != _fold(claim["value"]):
@@ -305,7 +305,13 @@ def _location_columns(claim: dict[str, Any]) -> list[str]:
                                                 flags=re.IGNORECASE)]
     if headers:
         return headers
-    return [re.split(r",|\s+rows?\b", location, maxsplit=1, flags=re.IGNORECASE)[0].strip()]
+    fragment = re.split(r",|\s+rows?\b", location, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+    return [fragment or location.strip()]
+
+
+def _mentions(text: str, column: str) -> bool:
+    """Whether text names the column as a whole token, so 'age' is not found in 'storage'."""
+    return re.search(rf"(?<![\w\[]){re.escape(column)}(?![\w\]])", text) is not None
 
 
 def _header(text: str) -> str:
@@ -333,7 +339,8 @@ def _conflict_warnings(manifest: Any) -> list[str]:
             warnings.append(f"{where}: all observations give the same value, so there is no conflict to record")
         if conflict["status"] == "unresolved" and _fold(claim["value"]) not in RESERVED_WORDS:
             columns = [_header(column) for column in _location_columns(claim)]
-            if not any(column in uncertain or column in flagged for column in columns):
+            unflagged = [c for c in columns if c not in uncertain and not _mentions(flagged, c)]
+            if unflagged:
                 warnings.append(f"{where} is unresolved, but the claim's value {claim['value']!a} is not a "
-                                f"reserved word and {', '.join(columns)!a} is not in limitations or uncertainties")
+                                f"reserved word and {', '.join(unflagged)!a} is not in limitations or uncertainties")
     return warnings

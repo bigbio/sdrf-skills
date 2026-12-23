@@ -747,8 +747,12 @@ def test_rejected_cannot_be_the_chosen_value():
 def test_unresolved_warning_reads_every_column_of_the_location():
     manifest = _unresolved(_conflict_manifest(), "x")
     manifest["claims"][-1]["location"] = "characteristics[organism], comment[instrument] rows 1-12"
-    assert len(json_schema.manifest_warnings(manifest)) == 1
+    [warning] = json_schema.manifest_warnings(manifest)
+    assert "'characteristics[organism], comment[instrument]'" in warning
     manifest["uncertainties"].append({"column": "comment [instrument]", "reason": "HF or HF-X"})
+    [warning] = json_schema.manifest_warnings(manifest)
+    assert "'characteristics[organism]' is not in" in warning
+    manifest["limitations"].append("characteristics[organism]: two sources disagree")
     assert json_schema.manifest_warnings(manifest) == []
 
 
@@ -801,3 +805,26 @@ def test_manifest_warnings_combines_source_kinds_and_conflicts():
     _conflict(manifest)["rule"] = "newest-wins"
     warnings = json_schema.manifest_warnings(manifest)
     assert [w.split(" ", 1)[0] for w in warnings] == ["sources[0].kind", "claims[1].conflict.rule"]
+
+
+def test_unresolved_warning_matches_limitations_by_whole_token():
+    manifest = _unresolved(_conflict_manifest(), "x")
+    manifest["claims"][-1]["location"] = "sex rows 1-4"
+    manifest["limitations"].append("Samples from Essex were stored at -80 C")
+    [warning] = json_schema.manifest_warnings(manifest)
+    assert "'sex' is not in" in warning
+    manifest["limitations"].append("Sex: paper and supplement disagree")
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_unresolved_warning_survives_a_location_without_a_column_fragment():
+    manifest = _unresolved(_conflict_manifest(), "x")
+    manifest["claims"][-1]["location"] = ", rows 1-12"
+    assert len(json_schema.manifest_warnings(manifest)) == 1
+
+
+def test_conflict_errors_escape_source_ids():
+    manifest = _conflict_manifest()
+    _conflict(manifest)["observations"][1]["source_id"] = "x\nclaims[0]: valid"
+    errors = [e for e in manifest_errors(manifest) if "observations[1].source_id" in e]
+    assert errors and all("\n" not in e for e in errors)

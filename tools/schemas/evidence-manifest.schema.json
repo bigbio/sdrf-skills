@@ -82,7 +82,7 @@
           },
           "value": {"type": "string"},
           "source_ids": {
-            "description": "Ids from sources[].id that support the value.",
+            "description": "Ids from sources[].id that support the value. On a claim with a conflict it also lists the sources whose value was rejected; their roles are in conflict.observations and conflict.rejected.",
             "type": "array",
             "minItems": 1,
             "items": {"type": "string", "pattern": "\\S"}
@@ -202,7 +202,7 @@
                 }
               },
               "rule": {
-                "description": "Id of the column class whose source order applies: sample, acquisition, search, design, or an override, specification or correction (sdrf-tools schema-check warns on any other value). Required when the observations differ, also when status is unresolved: it names the order that failed to settle the value.",
+                "description": "Id of the column class whose source order applies: sample, acquisition, search, design, or an override, specification or correction (sdrf-tools schema-check warns on any other value). Required when the observations differ (also for an unresolved conflict, where it names the order that failed to settle the value).",
                 "type": "string",
                 "pattern": "\\S"
               },
