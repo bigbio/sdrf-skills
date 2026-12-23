@@ -304,6 +304,10 @@ def test_attribution_needs_one_sentence_and_one_source(tmp_path, change, reason)
     ("The authors' spreadsheet has 33 and the paper 32.", "33"),
     ("33 runs per the submitters and 32 per the paper.", "33"),
     ("The paper corrects the count of 33 to 32.", "33"),  # a correction
+    ("The paper cites an earlier study that used 33 runs.", "33"),  # third parties
+    ("The paper cites PXD000123 with 33 runs.", "33"),
+    ("The paper reuses the 33 runs of Smith et al.", "33"),
+    ("The paper describes PXD000123 with 33 runs.", "33"),
 ])
 def test_attribution_refuses_contested_clauses(sentence, value):
     from tools.conflict_backfill import _attribute

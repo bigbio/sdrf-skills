@@ -48,7 +48,8 @@ proposal whose claim has changed since the worklist), then add one of:
     the text names it (its id or location), or describes it: in the clause (between commas, semicolons and
     colons) of the evidence, a limitation or an uncertainty that holds the value, every source mention must be a
     word that fits this source and no other source of the manifest (words such as `authors`, `Table`,
-    `ProteomeXchange` count as some other source), the nearest one must come before the value, and no negation,
+    `ProteomeXchange`, `study`, `et al.`, and an accession or DOI not in the source's location count as some
+    other source), the nearest one must come before the value, and no negation,
     correction or coordinator (`not`, `unlike`, `corrects`, `and`, `while`, ...) may stand between. Such words are a file name from its location (`report.log.txt`),
     a word for its kind (`paper`, `manuscript`, `publication`, `Methods` for a publication; `record`, `deposit`,
     `dropdown` for a repository record, plus the repository's name, never for a file list; `raw header`,

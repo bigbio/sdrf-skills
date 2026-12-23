@@ -319,11 +319,15 @@ def _sentences(text: str) -> list[str]:
 
 
 NEGATION = re.compile(r"\b(not|no|never|nor|unlike|without|except|neither|instead of|rather than|correct\w*|revis\w*|"
-                      r"replac\w*|updat\w*|chang\w*|amend\w*|wrong\w*|and|or|but|while|whereas|vs|versus)\b|n't\b")
+                      r"replac\w*|updat\w*|chang\w*|amend\w*|wrong\w*|cit\w*|reus\w*|et al|and|or|but|while|whereas|vs|"
+                      r"versus)\b|n't\b")
 # Words that refer to some source although they are no alias of the manifest's sources: in the value's clause they
 # make it contested, so an unknown source cannot hand its value to a known one.
 OTHER_SOURCES = ("author", "authors", "submitter", "submitters", "supplement", "supplementary", "table",
-                 "proteomexchange", "spreadsheet", "sheet", "figure", "reviewer", "annotator", "curator")
+                 "proteomexchange", "spreadsheet", "sheet", "figure", "reviewer", "annotator", "curator", "study",
+                 "studies", "dataset", "datasets", "et al")
+# An accession or DOI in the value's clause that is not in the target source's location is another source.
+ACCESSION = re.compile(r"\b(?:pxd|msv|ipx|pmc|pmid|rpxd|jpst)\s*:?\s*\d{4,}|\b10\.\d{4,}/\S+", re.IGNORECASE)
 
 
 def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, parts: list[str]) -> str | None:
@@ -353,6 +357,9 @@ def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, p
                 folded = _fold(clause)
                 values = _token_spans(value, folded)
                 if not values:
+                    continue
+                own = _fold(str(sources[source_id].get("location", "")))
+                if any(_fold(a) not in own for a in ACCESSION.findall(clause)):
                     continue
                 mentions = [(span, word) for word in owners for span in _token_spans(word, folded)]
                 # 'header' inside 'raw header' is one mention, not two
