@@ -526,3 +526,12 @@ def test_listed_source_kinds_raise_no_warning():
     manifest["sources"] = [{"id": k, "kind": k, "location": "x"} for k in SOURCE_KINDS]
     assert manifest_warnings(manifest) == []
     assert manifest_warnings({"sources": "bad"}) == []
+
+
+def test_source_kind_warning_escapes_the_value():
+    from tools.json_schema import manifest_warnings
+
+    manifest = _with(_manifest(), "caf\u00e9\nfake: valid", "sources", 0, "kind")
+    (warning,) = manifest_warnings(manifest)
+    assert warning.isascii() and "\n" not in warning
+    assert "'caf\\xe9\\nfake: valid'" in warning

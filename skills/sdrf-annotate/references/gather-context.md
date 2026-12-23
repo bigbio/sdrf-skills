@@ -314,6 +314,9 @@ The files the authors' own analysis wrote are a record of how they ran it. Find 
 (`other_files` in `evidence/files.json`, which carries no category, with each file's URL in `urls`; in the live 1.2
 list PRIDE marks them `SEARCH`, `RESULT` or `OTHER`; MassIVE `other/` and `search/`) and in the repositories of 1.3c.
 Read the names and sizes first: they already show the search software and often the fraction and replicate layout.
+Sizes are in `sizes` of `files.json` (written by `sdrf-tools fetch`) or in the live 1.2 list (`fileSizeBytes`); for a
+file with no size there, take `Content-Length` from `curl -sI <url>`. A file whose size you cannot learn counts as
+large: read it only on a trigger, by bounded range reads.
 Reading costs grow fast (a raw file is often 1 GB or more, a search archive often several GB), so go in stages and
 stop once the question is answered.
 
@@ -338,7 +341,8 @@ Never download all raw files of a dataset, or a multi-GB archive, to look throug
 **Bounded reads.** A server can ignore a range request and send the whole file. Cut every partial read off on your
 side: `curl -s -r 0-65535 <url> | head -c 65536` for the start of a file. Before you read archive members by range,
 check that the server answers a range request with `206 Partial Content` (or sends `Accept-Ranges: bytes`), for
-example `curl -s -o /dev/null -w '%{http_code}' -r 0-0 <url>`; if it does not, the archive cannot be read in parts.
+example `curl -s -r 0-0 -D - <url> | head -c 4096 | head -n 1` (the status line; the pipe closes after 4 kB even
+when the server ignores the range); if it does not, the archive cannot be read in parts.
 The 206 check is for `https://` URLs. For an `ftp://` URL (MassIVE) use an https mirror where there is one, or
 count a `curl -s -r 0-0 <url> | head -c 2 | wc -c` that prints `1` as range support.
 

@@ -78,8 +78,9 @@ The table below is where each engine keeps them, for a file the reader does not 
 | Spectronaut / SpectroMine | `*_ExperimentSetupOverview_*.txt` (BGS/Biognosys export), `*_AnalysisLog.txt`; `.psar` / exported settings (UTF-16 strings) | `Pulsar Search\Modifications` block: `Fixed Modifications::` / `Variable Modifications: :` (same `Name (residues)` spelling as MaxQuant) |
 
 **Proteome Discoverer `.msf` — read it, never download a multi-GB one.** `.msf`/`.pdResult` are SQLite
-databases and routinely multi-GB (10.5 GB in the case below). A small one (tens of MB):
-download it and run `sdrf-tools search-params`. A large one: read it with HTTP
+databases and routinely multi-GB (10.5 GB in the case below). Open one only on the gather-context 1.3d trigger
+for parameters inside binary result files (modifications or tolerances only from prose, an unclear position or
+label, or paper and archive disagreeing). A small one (tens of MB): download it and run `sdrf-tools search-params`. A large one: read it with HTTP
 byte-range requests over the SQLite pages, the same way you range-read a ZIP central
 directory. The `Workflows` table stores each processing node's XML, which names every
 modification verbatim with its purpose, its UNIMOD id and its target:

@@ -24,7 +24,7 @@ Answer the three questions below **before any other tool call**. Getting them wr
 a ten-turn annotation into a fifty-turn one, because the workflow below assumes lookups that
 may not exist here and you will spend turns discovering that one failed call at a time.
 
-**1. Is the record already on disk?** If the working directory holds an `evidence/`
+**1. Is the record already on disk?** If the working directory holds a non-empty `evidence/`
 directory, or the user handed you the PRIDE record, file list and paper as files, then the
 record is already gathered: skip Steps 1.1, 1.2 and 1.3 (record, file list, paper text) and read
 those files instead. Whether you are offline depends on the network (question 2), not on
@@ -35,8 +35,8 @@ those files instead. Whether you are offline depends on the network (question 2)
   (1.3b), the linked code and data repositories (1.3c) and the small deposited parameter and design
   files (1.3d). They are where the sample table, the run-to-sample map and the search settings usually are.
   If `manuscript.txt` is missing while `pride.json` lists a publication, or says `ABSTRACT ONLY` or
-  `NOT IN EUROPE PMC`, run the 1.3 recovery routes first, with the DOI, PMID or PMCID from the
-  `publications` of `pride.json`. A repository host you cannot reach is a
+  `NOT IN EUROPE PMC`, run the 1.3 recovery routes first, with the DOI and PubMed ID from the
+  `references` of `pride.json` (`doi`, `pubmedID`; resolve the PMCID from them). A repository host you cannot reach is a
   limitation to record, not offline mode.
 - **Without the network** you are in **offline mode**. Treat the files as the whole of the
   available record: skip Step 0.5 and every fetch of Steps 1.1-1.3d, but still read any supplement,
@@ -51,7 +51,7 @@ you have no network only when both print `000`; one unreachable host is a limita
 later. If a class of lookup is missing, use the offline substitute named below instead of
 retrying it.
 
-**Network but no MCP tools?** If there is no `evidence/` yet, run `sdrf-tools fetch <PXD>` once and read the
+**Network but no MCP tools?** If there is no `evidence/` yet, or it is empty, run `sdrf-tools fetch <PXD>` once and read the
 `evidence/` it writes in place of Steps 1.1-1.3 (it refuses a directory that is not empty: never run it over a
 record that is already there). This is not offline mode: you still have the network, so run
 Step 0.5 (`sdrf-tools curated <PXD>`), look terms up with `sdrf-tools ols` and `sdrf-tools verify`,

@@ -158,7 +158,9 @@ def manifest_warnings(manifest: Any) -> list[str]:
     for index, source in enumerate(manifest["sources"]):
         kind = source.get("kind") if isinstance(source, dict) else None
         if isinstance(kind, str) and kind not in SOURCE_KINDS:
-            warnings.append(f"sources[{index}].kind '{kind}' is not one of: {', '.join(SOURCE_KINDS)}")
+            # ascii() quotes and escapes the value, so a kind with control or non-ASCII characters can neither
+            # break the diagnostic line nor fail on an ASCII-only stdout.
+            warnings.append(f"sources[{index}].kind {ascii(kind)} is not one of: {', '.join(SOURCE_KINDS)}")
     return warnings
 
 

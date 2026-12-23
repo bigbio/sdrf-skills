@@ -54,7 +54,7 @@ values were not verified from raw files.
 ### Mode A — Refine from PRIDE (recommended for PXD datasets)
 Downloads raw files from PRIDE, analyzes them, and refines the SDRF.
 ```bash
-techsdrf refine -p PXD###### -s input.sdrf.tsv -o refined.sdrf.tsv -v
+techsdrf refine -p PXD###### -s input.sdrf.tsv -n 1 -o refined.sdrf.tsv -v
 ```
 **Use when**: The user has a PXD accession and an SDRF file to refine.
 
@@ -82,8 +82,9 @@ defaults, except `-n 1` in Mode A):
 - Read [headers or run logs](technical-values.md#56-verify-acquisition-values-by-file) first: a bounded header read
   (gather-context 1.3d) settles most acquisition values without downloading a raw file.
 - Mode A downloads whole raw files, which gather-context 1.3d allows only as a last resort. Then always pass
-  `-n 1` (also unattended), and say in the claim why the header did not settle the value. To cover a second
-  instrument or method group, download one of its files by hand and run Mode B on it.
+  `-n 1` (also unattended), and say in the claim why the header did not settle the value. Cover any other
+  instrument or method group with bounded header reads, never a second whole file; what they leave open goes
+  under `uncertainties`.
 - With local files (Mode B), use `-n 3` (default), `-n 5`, `-n 10` or `-a` to explore the methods. Check which
   fractions, batches and methods the sample covers. Never use `-a` in Mode A.
 
