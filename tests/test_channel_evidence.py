@@ -232,3 +232,21 @@ def test_a_bundle_only_run_removes_the_map_of_an_earlier_run(tmp_path):
     (tmp_path / "o" / "channel_map.json").write_text("{}")
     assert ce.run("PXD1", tmp_path / "o", sources=SRC) == 0
     assert not (tmp_path / "o" / "channel_map.json").exists()
+
+
+def test_an_answer_of_europe_pmc_that_is_no_zip_gives_no_supplement():
+    page = _resp(content=b"<?xml version='1.0'?><error>not available</error>")
+    out = ce.gather("PXD1", get=lambda url: page,
+                    fetch=lambda acc: {"pride.json": "{}", "manuscript.txt": "PMC1234567"})
+    assert set(out) == {"record", "paper"}
+
+
+def test_an_excel_supplement_is_read_and_its_rows_can_be_quoted():
+    from tests.test_office_text import xlsx
+    book = xlsx({"Samples": [["Channel", "Sample"], ["TMT126", "patient 7"]]})
+    page = _resp(content=_zip({"Table_S1.xlsx": book}))
+    out = ce.gather("PXD1", get=lambda url: page,
+                    fetch=lambda acc: {"pride.json": "{}", "manuscript.txt": "PMC1234567"})
+    answer = {"map": [{"channel": "TMT126", "sample": "patient 7", "source": "supp/Table_S1.xlsx",
+                       "quote": "TMT126 patient 7"}]}
+    assert len(ce.verify(answer, out)["map"]) == 1
