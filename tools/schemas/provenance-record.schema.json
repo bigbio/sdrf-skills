@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SDRF provenance record",
-  "description": "Append-only history of one SDRF: one entry per step that produced, reviewed or changed it, with the content digest before and after. Published next to the SDRF as <stem>.provenance.json. `sdrf-tools provenance check` also enforces the rules a JSON Schema cannot state: entry order, the digest chain, review entries that leave the file unchanged, the columns a stamp may change, references between entries, and (for entries with entry_version 2) the cell values and reasons in `changes`. New keys need a schema_version bump: schema_version 2 added entry_version, changes.values, changes.omitted and changes.reason, schema_version 3 added the optional qc block (`provenance append --qc`), and records with schema_version 1 or 2 stay valid.",
+  "description": "Append-only history of one SDRF: one entry per step that produced, reviewed or changed it, with the content digest before and after. Published next to the SDRF as <stem>.provenance.json. `sdrf-tools provenance check` also enforces the rules a JSON Schema cannot state: entry order, the digest chain, review entries that leave the file unchanged, the columns a stamp may change, references between entries, and (for entries with entry_version 2) the cell values and reasons in `changes`. New keys need a schema_version bump: schema_version 2 added entry_version, changes.values, changes.omitted and changes.reason, schema_version 3 added the optional qc block (`provenance append --qc`), schema_version 4 the optional error_class of a finding, and records with an older schema_version stay valid.",
   "type": "object",
   "required": [
     "schema_version",
@@ -12,11 +12,12 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "description": "1; 2 once any entry has entry_version 2; 3 once any entry has qc. `provenance append` writes 2 (3 with --qc) and raises an older record without changing its entries.",
+      "description": "1; 2 once any entry has entry_version 2; 3 once any entry has qc; 4 once any finding has error_class. `provenance append` writes 2 (3 with --qc, 4 with an error_class) and raises an older record without changing its entries.",
       "enum": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     "dataset": {
@@ -196,6 +197,22 @@
                       "description": "As the reviewer gave it, e.g. sample_assignment or file_mapping. Summaries group by it.",
                       "type": "string",
                       "pattern": "\\S"
+                    },
+                    "error_class": {
+                      "description": "How the value went wrong, as the reviewer classified it (ERROR_CLASSES in tools/json_schema.py). It is confirmed only by the finding's resolution. Needs schema_version 4.",
+                      "enum": [
+                        "record",
+                        "sample-mapping",
+                        "design-structure",
+                        "spec-format",
+                        "wrong-accession",
+                        "term-granularity",
+                        "omission",
+                        "weaker-source",
+                        "source-misread",
+                        "unsupported-value",
+                        "other"
+                      ]
                     },
                     "location": {
                       "type": "string",

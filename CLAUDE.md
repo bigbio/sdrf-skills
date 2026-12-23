@@ -92,7 +92,10 @@ callers such as the annotator pipeline pass none; `summary` counts those cells a
 from the real diff; `summary --trail` is the decision trail. An entry may also carry a `qc` block: `append --qc <report>` stores the metric
 values of `sdrf-tools qc --json` (`tools/qc.py`, `metric_version` `qc/1`) after validating the report against
 `tools/schemas/qc-report.schema.json` and refusing one whose `artifact_sha256` is not the entry's `sha256_after`;
-the record then needs schema_version 3 (records without `qc` stay at 2), and `summary` prints the series.
+the record then needs schema_version 3 (without `qc` or an `error_class`, `append` writes 2), and `summary` prints the series. A review
+finding may carry an `error_class` (`ERROR_CLASSES` in `tools/json_schema.py`, repeated as the enum of both schemas and
+the table in `review-contract.md`; schema_version 4): how the value went wrong, next to the free-text `category`.
+`summary` counts it per resolution; only `fixed` / `set-not-available` findings are confirmed errors.
 `provenance.py` only reads the report: computing it needs the template registry. `tools/provenance.py` is stdlib-only, like the review gate, so a `--no-deps` install can run the
 check in the datasets repository's CI.
 

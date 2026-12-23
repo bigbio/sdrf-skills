@@ -16,7 +16,7 @@ on the triggers of 1.3d.
 ### Weighing the sources
 
 When two sources disagree, cite both in the manifest and take the value of the higher one for the
-column's class; record the disagreement as a `conflict` on the claim ([1.6](#16-record-every-disagreement-between-sources-as-a-conflict)). A higher source that is silent does not outrank a lower one that answers.
+column's class, unless a fact about this dataset speaks against it (1.6); record the disagreement as a `conflict` on the claim ([1.6](#16-record-every-disagreement-between-sources-as-a-conflict)). A higher source that is silent does not outrank a lower one that answers.
 
 | Column class | Columns | Order, highest first |
 |---|---|---|
@@ -505,6 +505,11 @@ decides the value; the last two override the sources.
   higher one is ambiguous); `rule` still names the column class: write a reserved word where the column allows one, or list the column in `limitations` or
   `uncertainties` (`{"column", "reason", "candidate_sources"}`), so a person can settle it. `schema-check`
   warns otherwise.
+- The order decides between sources; it does not prove which one is right. Write the lower-ranked value only when a
+  fact about this dataset speaks against the higher one (the Methods describe a different experiment of the paper,
+  the author table lists another cohort). Then set `status: unresolved`, give the fact and its source in the
+  conflict's `note`, and list the column in `limitations` or `uncertainties`. A general preference for a source is no
+  such fact: follow the order.
 - Published manifests that describe a disagreement only in prose: [conflict-backfill.md](conflict-backfill.md).
 - A value inferred only from file names, or another last-resort source, goes under `uncertainties` even when
   nothing contradicts it.

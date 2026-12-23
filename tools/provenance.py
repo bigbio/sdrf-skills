@@ -47,6 +47,12 @@ An entry may carry a ``qc`` block (schema_version 3; ``append --qc <report.json>
 refuses one whose ``artifact_sha256`` is not the digest of the SDRF it records; it never computes the
 metrics itself (that needs the template registry, which this module must not import).
 
+A finding may carry an ``error_class`` (schema_version 4; ``ERROR_CLASSES`` in tools/json_schema.py), copied
+from the review report: how the value went wrong, as opposed to ``category``, what the finding is about.
+``summary`` counts the classes per resolution, findings without one as ``unclassified``. A class is what the
+reviewer claimed; a finding is a confirmed error only once a later entry resolves it as ``fixed`` or
+``set-not-available``.
+
 This module is stdlib-only, like the review gate, so the check runs in a CI job that installed
 the package with ``--no-deps``: it imports only the standard library, ``tools.json_schema``,
 ``tools.line_endings`` and ``tools.review_gate`` (and the stdlib-only modules ``manifest_errors`` loads when it runs).
@@ -77,6 +83,10 @@ SCHEMA_VERSION = 2
 ENTRY_VERSION = 2
 #: The schema_version a record needs once any entry has a qc block.
 QC_SCHEMA_VERSION = 3
+#: The schema_version a record needs once any finding has an error_class.
+ERROR_CLASS_SCHEMA_VERSION = 4
+#: How `summary` counts findings without an error_class.
+UNCLASSIFIED = "unclassified"
 RECORD_SUFFIX = ".provenance.json"
 EVIDENCE_SUFFIX = ".evidence.json"
 SDRF_SUFFIXES = (".sdrf.tsv", ".sdrf")
@@ -206,6 +216,10 @@ def rule_errors(record: dict[str, Any]) -> list[str]:
             if entry["qc"]["artifact_sha256"] != entry["sha256_after"]:
                 errors.append(f"{where}.qc.artifact_sha256 does not equal its sha256_after; the QC report describes "
                               "another version of the SDRF")
+        if record["schema_version"] < ERROR_CLASS_SCHEMA_VERSION:
+            errors.extend(f"{where}.review.findings[{k}].error_class needs schema_version {ERROR_CLASS_SCHEMA_VERSION}"
+                          for k, finding in enumerate(entry.get("review", {}).get("findings", []))
+                          if "error_class" in finding)
         if entry["index"] != i:
             errors.append(f"{where}.index is {entry['index']}; entries must be numbered 0, 1, 2, ... in order")
         moment = parse_time(entry["recorded_at"])
@@ -1282,6 +1296,7 @@ def _review_from_report(report_path: Path, digest: str) -> dict[str, Any]:
         "report_sha256": artifact_digest(report_path),
         "findings": [
             {"severity": f["severity"].lower(), "category": f["category"], "location": f["location"],
+             **({"error_class": f["error_class"]} if "error_class" in f else {}),
              "resolution": "open"}
             for f in report["findings"]
         ],
@@ -1294,7 +1309,7 @@ def _findings_from_file(path: Path) -> list[dict[str, Any]]:
         findings = findings["findings"]
     if not isinstance(findings, list):
         raise ProvenanceInputError(f"{path} must hold a list of findings")
-    keep = {"id", "severity", "category", "location", "claim_ids", "resolution", "resolved_in"}
+    keep = {"id", "severity", "category", "error_class", "location", "claim_ids", "resolution", "resolved_in"}
     return [{"resolution": "open", **{k: v for k, v in f.items() if k in keep}} if isinstance(f, dict) else f
             for f in findings]
 
@@ -1437,7 +1452,7 @@ def append(
 
     `qc` is a report of `sdrf-tools qc --json` for the SDRF as it is now: it must pass the qc-report
     schema and its artifact_sha256 must be the SDRF's digest; the entry stores its metric values
-    (`qc_block`) and the record gets schema_version 3."""
+    (`qc_block`) and the record gets schema_version 3; a finding with an error_class raises it to 4."""
     sdrf = Path(sdrf)
     record_file = Path(record_path) if record_path else record_path_for(sdrf)
     evidence_file = Path(evidence) if evidence else evidence_path_for(sdrf)
@@ -1645,6 +1660,11 @@ def append(
                                        "not have (a claim needs an id to be cited)")
     if unreasoned and "changes" in entry:
         notes.append(unreasoned)
+    # Findings and addresses may be malformed here: record_errors reports that below, and only then come their notes.
+    classified = any(isinstance(f, dict) and "error_class" in f for f in entry.get("review", {}).get("findings", []))
+    if classified and record["schema_version"] < ERROR_CLASS_SCHEMA_VERSION:
+        target_version = record["schema_version"] = ERROR_CLASS_SCHEMA_VERSION
+        raised = old_version is not None
     if raised:
         notes.append(f"{record_file}: schema_version raised to {target_version}; its entries are unchanged")
     addresses = list(addresses)
@@ -1661,6 +1681,15 @@ def append(
     errors = record_errors(record)
     if errors:
         raise ProvenanceInputError("the entry would make the record invalid: " + "; ".join(errors))
+    found = entry.get("review", {}).get("findings", [])
+    unclassified = sum("error_class" not in f for f in found)
+    if unclassified:
+        notes.append(f"warning: {unclassified} of {len(found)} finding(s) have no error_class; `provenance summary` "
+                     f"counts them as {UNCLASSIFIED}")
+    silent = [f"{a['entry']}:{a['finding']}" for a in addresses if "resolution" not in a]
+    if silent:
+        notes.append(f"warning: --addresses {', '.join(silent)} give(s) no resolution, so `provenance summary` counts "
+                     "neither a fix nor a rejection; write ENTRY:FINDING=fixed (set-not-available, rejected, deferred)")
     if new_manifest is not None:
         _write_atomic(evidence_file, new_manifest)
     _write_atomic(record_file, (json.dumps(record, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
@@ -1869,6 +1898,8 @@ class RecordSummary:
     #: Manual-edit entries by a person after the last independent PASS review (`human_edits_after_review`).
     human_edits_after_review: list[int]
     findings: dict[str, dict[str, int]]
+    #: error_class (or `unclassified`) -> resolution -> count.
+    findings_by_error_class: dict[str, dict[str, int]]
     cells_changed: int
     #: One item per distinct reason over all entries: {reason, kind, label, cells, columns, entries}.
     decisions: list[dict[str, Any]] = field(default_factory=list)
@@ -1894,10 +1925,12 @@ class RecordSummary:
             if "model" in actor:
                 models[actor["role"]].add(actor["model"])
         findings: dict[str, Counter[str]] = defaultdict(Counter)
+        classes: dict[str, Counter[str]] = defaultdict(Counter)
         resolutions = effective_resolutions(record)
         for (i, k), resolution in resolutions.items():
-            category = entries[i]["review"]["findings"][k]["category"].strip().lower()
-            findings[category][resolution] += 1
+            finding = entries[i]["review"]["findings"][k]
+            findings[finding["category"].strip().lower()][resolution] += 1
+            classes[finding.get("error_class", UNCLASSIFIED)][resolution] += 1
         reviews = [e for e in entries if e["step"] == "review"]
         decisions: dict[str, dict[str, Any]] = {}
         kinds: Counter[str] = Counter({kind: 0 for kind in REASON_KINDS})
@@ -1945,6 +1978,7 @@ class RecordSummary:
             final_reviewed=reviewed_final(record) is not None,
             human_edits_after_review=human_edits_after_review(record),
             findings={c: dict(sorted(r.items())) for c, r in sorted(findings.items())},
+            findings_by_error_class={c: dict(sorted(r.items())) for c, r in sorted(classes.items())},
             cells_changed=sum(e.get("changes", {}).get("cells_changed", 0) for e in entries),
             decisions=sorted(decisions.values(), key=lambda d: (-d["cells"], d["label"])),
             cells_by_reason_kind=dict(kinds),
@@ -2028,6 +2062,9 @@ class RecordSummary:
         lines.append(f"  cells changed (as recorded): {self.cells_changed}")
         for category, counts in self.findings.items():
             lines.append(f"  findings {category}: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+        if set(self.findings_by_error_class) - {UNCLASSIFIED}:  # an older record has nothing to show
+            for error_class, counts in self.findings_by_error_class.items():
+                lines.append(f"  error class {error_class}: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
         lines += self._render_decisions()
         lines += self._render_qc()
         if self.trail is not None:
@@ -2047,6 +2084,7 @@ class CorpusSummary:
         producing: dict[str, set[str]] = defaultdict(set)
         reviewing: dict[str, set[str]] = defaultdict(set)
         findings: dict[str, Counter[str]] = defaultdict(Counter)
+        classes: dict[str, Counter[str]] = defaultdict(Counter)
         rounds: Counter[int] = Counter()
         for summary in self.records:
             for model in summary.models.get("producer", []):
@@ -2056,6 +2094,8 @@ class CorpusSummary:
             rounds[summary.rounds] += 1
             for category, counts in summary.findings.items():
                 findings[category].update(counts)
+            for error_class, counts in summary.findings_by_error_class.items():
+                classes[error_class].update(counts)
         reviewed = sum(s.final_reviewed for s in self.records)
         # A dataset counts as reviewed when the final content of every one of its records was.
         dataset_reviewed: dict[str, bool] = {}
@@ -2084,6 +2124,7 @@ class CorpusSummary:
             "datasets_final_content_human_edited_after_review_share": (
                 round(human_datasets / len(dataset_reviewed), 4) if dataset_reviewed else None),
             "findings_by_category": {c: dict(sorted(r.items())) for c, r in sorted(findings.items())},
+            "findings_by_error_class": {c: dict(sorted(r.items())) for c, r in sorted(classes.items())},
             "findings_fixed_by_category": {c: r["fixed"] for c, r in sorted(findings.items()) if r.get("fixed")},
             "cells_changed": sum(s.cells_changed for s in self.records),
             "cells_changed_by_reason_kind": by_kind,
@@ -2118,6 +2159,10 @@ class CorpusSummary:
                                ("findings_fixed_by_category", "findings fixed per category")):
                 if t[key]:
                     lines.append(f"  {title}: " + ", ".join(f"{k} {v}" for k, v in t[key].items()))
+            if set(t["findings_by_error_class"]) - {UNCLASSIFIED}:
+                lines.append("  findings per error class: " + "; ".join(
+                    f"{c} " + ", ".join(f"{k} {v}" for k, v in r.items())
+                    for c, r in t["findings_by_error_class"].items()))
             lines.append(f"  cells changed: {t['cells_changed']}")
             if t["cells_with_recorded_reason_share"] is not None:
                 lines.append("  cells changed per reason kind: " + ", ".join(

@@ -62,12 +62,14 @@ The moments follow SKILL.md Step 9.5:
   and pass it with `--reasons`. A reason that matches no changed value is refused (a typo, or a
   stale file).
 - `--review-report` copies the verdict, the reviewer's independence, the report file's digest and
-  each finding's severity, category and location (resolution `open`); not its message or evidence.
+  each finding's severity, category, `error_class` and location (resolution `open`); not its message or
+  evidence. The first `error_class` raises the record to `schema_version` 4.
   The report's `artifact_sha256` must be the current digest: record the review before you change
   anything.
 - `--addresses ENTRY:FINDING=RESOLUTION` says what the repair did with each finding of an earlier
   review entry. FINDING is the finding's position in that entry (0, 1, ...). Always give RESOLUTION:
-  without it the finding counts only as `addressed`, never as fixed. RESOLUTION is `fixed`,
+  without it the finding counts only as `addressed`, never as fixed (`append` warns), and only
+  `fixed` and `set-not-available` findings count as confirmed errors. RESOLUTION is `fixed`,
   `set-not-available` (the value became `not available`), `rejected` (you pushed back with
   counter-evidence; say why in `--note`) or `deferred` (listed under the manifest's `limitations`).
   A blocker or important finding that no later entry addresses stays open, and
@@ -109,7 +111,7 @@ sdrf-tools provenance append <PXD>.sdrf.tsv --step revise ... --qc <scratch>/qc.
   minimal manifest, so a report made before that `append` has null evidence metrics. `qc` warns when
   the manifest's `artifact_sha256` names another SDRF version (`describes_artifact: false`).
 - The entry gets a `qc` block (`metric_version`, the templates scored, each metric's value, the
-  report's digest) and the record `schema_version` 3; records and entries without `qc` stay valid.
+  report's digest) and the record at least `schema_version` 3; records and entries without `qc` stay valid.
   Never write or edit the block by hand.
 - `sdrf-tools provenance summary <record>` prints the series, one line per entry with a `qc` block.
 - `--qc` is optional: a step with no report is recorded as before.
