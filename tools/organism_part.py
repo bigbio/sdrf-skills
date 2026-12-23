@@ -200,7 +200,7 @@ def _tissue_of_origin(celllines, line: str) -> str | None:
     if match.entry is None or match.match_type not in ("exact", "synonym"):
         return None
     part = (match.entry.organism_part or "").strip()
-    return part if part and part.lower() not in ("not available", "not applicable") else None
+    return part if part and part.lower() not in ("not available", "not applicable", "unknown") else None
 
 
 def _names_line(value: str, line: str) -> bool:

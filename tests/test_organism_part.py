@@ -252,3 +252,22 @@ def test_the_cell_line_named_as_its_own_organism_part_is_a_blocker(celllines, va
     findings = check(text, celllines)
     assert levels(findings) == ["blocker"]
     assert findings[0].suggestion.lower() == "cervix"
+
+
+class OneLineDatabase:
+    """A cell-line database holding one line, for origins the curated table writes as placeholders."""
+
+    def __init__(self, origin):
+        from tools.cellline_db import CellLineEntry, MatchResult
+        entry = CellLineEntry.from_row({"cell line": "X1", "organism": "homo sapiens", "organism part": origin})
+        self.result = MatchResult(query="X1", entry=entry, match_type="exact", confidence=1.0, matched_name="X1")
+
+    def find(self, query):
+        return self.result
+
+
+def test_an_unknown_tissue_of_origin_gives_no_suggestion():
+    text = sdrf([("homo sapiens", "cell culture")], extra=[("characteristics[cell line]", ["X1"])])
+    findings = check(text, OneLineDatabase("unknown"))
+    assert levels(findings) == ["blocker"]
+    assert findings[0].suggestion is None
