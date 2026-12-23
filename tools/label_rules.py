@@ -58,7 +58,7 @@ def record_classes(record):
     """Labelling classes in the structured fields of a PRIDE record (a path or a dict)."""
     try:
         rec = json.loads(Path(record).read_text()) if not isinstance(record, dict) else record
-        methods = [str(q.get("name", "")) for q in rec.get("quantificationMethods") or []]
+        methods = [str(q.get("name", "")) if isinstance(q, dict) else str(q) for q in rec.get("quantificationMethods") or []]
         names = methods + [str(p.get("name", p)) if isinstance(p, dict) else str(p) for p in rec.get("identifiedPTMStrings") or []]
     except Exception:  # noqa: BLE001 - an unreadable record states nothing
         return set()
@@ -67,17 +67,20 @@ def record_classes(record):
 
 
 def mqpar_classes(xml_bytes):
-    """Labelling classes set in a MaxQuant mqpar.xml: isobaric labels, or SILAC labels/multiplicity above 1."""
+    """Labelling classes set in a MaxQuant mqpar.xml: isobaric labels (`IsobaricLabelInfo` of MaxQuant 1.6+, or strings),
+    or SILAC or dimethyl states (`labelMods`, older `labels`) or a multiplicity above 1."""
     try:
         root = ET.fromstring(xml_bytes)
-    except ET.ParseError:
+    except (ET.ParseError, LookupError):  # LookupError: an encoding Python does not know
         return set()
     found = set()
     for group in root.iter("parameterGroup"):
         iso = [s.text for s in group.findall("./isobaricLabels/string") if s.text and s.text.strip()]
+        iso += [t.text for info in group.findall("./isobaricLabels/IsobaricLabelInfo")
+                for t in (info.find("internalLabel"), info.find("terminalLabel")) if t is not None and t.text and t.text.strip()]
         if iso:
             found |= label_classes(" ".join(iso)) or {"tmt"}
-        labels = [s.text for s in group.findall("./labels/string") if s.text and s.text.strip()]
+        labels = [s.text for tag in ("labels", "labelMods") for s in group.findall(f"./{tag}/string") if s.text and s.text.strip()]
         mult = (group.findtext("multiplicity") or "1").strip()
         if any(DIMETHYL.search(x) for x in labels):
             found.add("dimethyl")
@@ -159,7 +162,7 @@ def position_problems(sdrf):
 
 def position_findings(sdrf):
     """[(check id, message)] for modification cells written in a way the search engines misread, one message each:
-    a reagent (TMT and iTRAQ always, dimethyl in a labelled SDRF) on the protein N-terminus only, in TA= or PP=;
+    a reagent (TMT and iTRAQ always, dimethyl with dimethyl channels) on the protein N-terminus only, in TA= or PP=;
     a reagent on residues with PP=Any N-term in one cell (read as N-term K, not lysines plus N-termini; dimethyl only with dimethyl channels);
     a protein terminus in both TA= and PP=; a channel term (AC=PRIDE:...) written as a modification;
     a SILAC heavy or medium channel without any Label: modification (the conversion then assumes Arg10/Arg6).
@@ -167,7 +170,6 @@ def position_findings(sdrf):
     TA= with residues or the Unimod site N-term/C-term, and the position in PP=, pass."""
     head, rows = _read(sdrf)
     li = [i for i, h in enumerate(head) if h == "comment[label]"]
-    labelled = bool(li) and bool(rows) and not all(is_label_free(r[i]) for r in rows for i in li if i < len(r))
     mi = [i for i, h in enumerate(head) if h == "comment[modification parameters]"]
     dimethyl_channels = any(DIMETHYL.search(r[i]) for r in rows for i in li if i < len(r))
     out = []
@@ -178,7 +180,7 @@ def position_findings(sdrf):
             out.append(("label.channel-term", f"`{cell}` is a channel or method term, not a modification: it belongs in comment[label]; "
                                               "declare the reagent's UNIMOD modification here instead"))
         elif (pp == "protein n-term" or "protein n-term" in ta.lower()) and (
-                REAGENT.search(name) or (labelled and DIMETHYL.search(name))):
+                REAGENT.search(name) or (dimethyl_channels and DIMETHYL.search(name))):
             out.append(("label.reagent-protein-nterm", f"`{cell}`: {name} labels every peptide N-terminus after digestion, but this declares the "
                                                        "protein N-terminus only; declare PP=Any N-term (TA=K as its own column)"))
         elif pp == "any n-term" and residues(ta) and (REAGENT.search(name) or (dimethyl_channels and DIMETHYL.search(name))):

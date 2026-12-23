@@ -96,7 +96,7 @@ Before contributing, the SDRF must pass validation:
    ```
    Then run the corpus's curation rules, stricter than the specification (organism part never `not available` or a placeholder; no contradicted label-free claim). Exit status 1 means a blocker to fix first:
    ```bash
-   sdrf-tools rules {source_path}/{FILE} --record {source_path}/evidence/pride.json
+   sdrf-tools rules {source_path}/{FILE} --record {source_path}/evidence/pride.json --files {source_path}/evidence/files.json
    ```
    Run the target repository's **SDRF review gate** separately before pushing. It also checks coordinate collisions and ragged rows. If a heuristic disagrees with the documented design, record both results and the supporting evidence. Resolve the discrepancy before claiming a clean review.
 

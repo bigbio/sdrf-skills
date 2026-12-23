@@ -318,3 +318,52 @@ def test_position_findings_name_the_check_of_each_finding(tmp_path):
     ids = sorted(cid for cid, _ in sdrf_label.position_findings(p))
     assert ids == ["label.reagent-position", "label.reagent-protein-nterm"]
     assert set(ids) <= sdrf_label.CHECK_IDS
+
+
+# Review fixes: the MaxQuant forms deposited parameter files use, iProX string methods, unreadable encodings,
+# and a dimethyl PTM in a TMT study.
+TMTPRO_MQPAR = ("<MaxQuantParams><parameterGroups><parameterGroup><multiplicity>1</multiplicity>"
+                "<labelMods><string></string></labelMods><isobaricLabels>"
+                "<IsobaricLabelInfo><internalLabel>TMTpro16plex-Lys126C</internalLabel>"
+                "<terminalLabel>TMTpro16plex-Nter126C</terminalLabel></IsobaricLabelInfo>"
+                "</isobaricLabels></parameterGroup></parameterGroups></MaxQuantParams>")
+
+
+def test_maxquant_isobaric_label_info_gives_the_tmt_class():
+    # the form MaxQuant 1.6+ writes, e.g. the deposited mqpar.xml of PXD063466
+    assert sdrf_label.mqpar_classes(TMTPRO_MQPAR.encode()) == {"tmt"}
+
+
+def test_maxquant_silac_states_in_label_mods_give_the_silac_class():
+    xml = ("<MaxQuantParams><parameterGroups><parameterGroup><multiplicity>2</multiplicity>"
+           "<labelMods><string></string><string>Arg10;Lys8</string></labelMods></parameterGroup>"
+           "</parameterGroups></MaxQuantParams>")
+    assert sdrf_label.mqpar_classes(xml.encode()) == {"silac"}
+
+
+def test_maxquant_dimethyl_states_in_label_mods_give_the_dimethyl_class():
+    xml = ("<MaxQuantParams><parameterGroups><parameterGroup><multiplicity>2</multiplicity>"
+           "<labelMods><string>DimethLys0;DimethNter0</string><string>DimethLys4;DimethNter4</string></labelMods>"
+           "</parameterGroup></parameterGroups></MaxQuantParams>")
+    assert sdrf_label.mqpar_classes(xml.encode()) == {"dimethyl"}
+
+
+def test_a_light_only_label_mods_entry_gives_no_class():
+    xml = ("<MaxQuantParams><parameterGroups><parameterGroup><multiplicity>1</multiplicity>"
+           "<labelMods><string></string></labelMods><isobaricLabels></isobaricLabels></parameterGroup>"
+           "</parameterGroups></MaxQuantParams>")
+    assert sdrf_label.mqpar_classes(xml.encode()) == set()
+
+
+def test_an_unknown_xml_encoding_states_nothing():
+    assert sdrf_label.mqpar_classes(b'<?xml version="1.0" encoding="bogus"?><MaxQuantParams/>') == set()
+
+
+def test_quantification_methods_written_as_strings_are_read():
+    # the iProX record builder writes quantificationMethods as plain strings
+    assert sdrf_label.record_classes({"quantificationMethods": ["TMT-labeled proteomics"]}) == {"tmt"}
+
+
+def test_dimethyl_ptm_on_the_protein_n_terminus_of_a_tmt_study_is_fine(tmp_path):
+    cell = "NT=Dimethyl;AC=UNIMOD:36;PP=Protein N-term;MT=Variable"
+    assert sdrf_label.position_problems(sdrf(tmp_path, [("s1", TMT, cell, "a.raw")])) == []

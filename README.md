@@ -155,7 +155,7 @@ cell-line enrichment, MassIVE fallback, and the review gate). Run them via the u
 
 ```bash
 sdrf-tools check  file.sdrf.tsv          # hallucinated terms / UNIMOD swaps; OLS errors and Cellosaurus-only cell lines are notes, not failures
-sdrf-tools rules  file.sdrf.tsv [--record pride.json]  # curation rules of sdrf-annotated-datasets (organism part, label); exit 1 on a blocker
+sdrf-tools rules  file.sdrf.tsv [--record pride.json] [--files files.json] [--offline]  # curation rules of sdrf-annotated-datasets (organism part, label); exit 1 on a blocker
 sdrf-tools score  file.sdrf.tsv          # quality score (0-100, 5 dimensions)
 sdrf-tools completeness file.sdrf.tsv [--json]  # distance from template completeness: missing columns, cells to fill, 0..1 score (completeness/1)
 sdrf-tools fix    file.sdrf.tsv -o out.tsv

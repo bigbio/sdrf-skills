@@ -271,3 +271,28 @@ def test_an_unknown_tissue_of_origin_gives_no_suggestion():
     findings = check(text, OneLineDatabase("unknown"))
     assert levels(findings) == ["blocker"]
     assert findings[0].suggestion is None
+
+
+# Review fixes: red and green seaweeds, and a cell line given by its Cellosaurus accession.
+@pytest.mark.parametrize("lineage", [
+    {1, 131567, 2759, 2763, 2806, 2769},   # Chondrus crispus (Florideophyceae)
+    {1, 131567, 2759, 2763, 2797, 2798},   # Porphyra (Bangiophyceae)
+    {1, 131567, 2759, 33090, 3041, 33103, 3118},  # Ulva lactuca (Ulvophyceae)
+])
+def test_seaweeds_are_multicellular(lineage):
+    assert kind_from_lineage(lineage) == MULTICELLULAR
+
+
+def test_chlamydomonas_stays_unicellular():
+    assert kind_from_lineage({1, 131567, 2759, 33090, 3041, 3166, 3052, 3055}) == UNICELLULAR
+
+
+def test_a_local_alias_with_an_accession_still_gets_the_tissue_of_origin(celllines):
+    text = sdrf([("homo sapiens", "cell culture")], extra=[("characteristics[cell line]", ["NT=lab hela;AC=CVCL_0030"])])
+    findings = check(text, celllines)
+    assert levels(findings) == ["blocker"] and findings[0].suggestion.lower() == "cervix"
+
+
+def test_the_cell_line_name_is_a_blocker_when_the_line_is_given_by_accession(celllines):
+    text = sdrf([("homo sapiens", "HeLa")], extra=[("characteristics[cell line]", ["CVCL_0030"])])
+    assert levels(check(text, celllines)) == ["blocker"]

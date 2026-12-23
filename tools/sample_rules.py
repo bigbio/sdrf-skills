@@ -21,8 +21,9 @@ from tools.organism_part import check_organism_part, default_taxonomy
 ROW_LIMIT = 12
 
 
-def run_rules(sdrf, record=None, files=None, taxonomy=None, celllines=None) -> list[Finding]:
-    """Organism-part and label findings for one SDRF. `files` is evidence/files.json (its mqpar.xml urls are read)."""
+def run_rules(sdrf, record=None, files=None, taxonomy=None, celllines=None, offline=False) -> list[Finding]:
+    """Organism-part and label findings for one SDRF. `files` is evidence/files.json: its mqpar.xml urls are read,
+    except offline."""
     if taxonomy is None:
         taxonomy = default_taxonomy()
     if celllines is None:
@@ -30,7 +31,7 @@ def run_rules(sdrf, record=None, files=None, taxonomy=None, celllines=None) -> l
 
         celllines = CellLineDatabase()
         celllines.load()
-    params = params_classes(files) if files else None
+    params = params_classes(files) if files and not offline else None
     return check_organism_part(str(sdrf), taxonomy=taxonomy, celllines=celllines) + label_findings(sdrf, record, params)
 
 
@@ -52,7 +53,7 @@ def render_markdown(findings: list[Finding]) -> str:
 
 
 def main(sdrf, record=None, files=None, offline=False, as_json=False) -> int:
-    findings = run_rules(sdrf, record=record, files=files, taxonomy=default_taxonomy(offline_only=offline))
+    findings = run_rules(sdrf, record=record, files=files, taxonomy=default_taxonomy(offline_only=offline), offline=offline)
     if as_json:
         print(json.dumps([f.to_dict() for f in findings], indent=1))
     else:

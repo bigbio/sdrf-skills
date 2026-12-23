@@ -74,3 +74,15 @@ def test_cli_rules_exits_0_when_clean(tmp_path, monkeypatch, capsys):
     p = write(tmp_path, ("s1", "homo sapiens", "liver", LF, CARB))
     assert run_cli(["rules", str(p), "--offline"], monkeypatch) == 0
     assert "No finding" in capsys.readouterr().out
+
+
+def test_offline_rules_do_not_download_the_parameter_files(tmp_path, monkeypatch):
+    import tools.sample_rules as sample_rules
+
+    def no_network(*a, **k):
+        raise AssertionError("read the parameter files offline")
+    monkeypatch.setattr(sample_rules, "params_classes", no_network)
+    files = tmp_path / "files.json"
+    files.write_text(json.dumps({"files": ["a.raw"], "other_files": ["mqpar.xml"], "urls": {"mqpar.xml": "https://example.org/mqpar.xml"}}))
+    p = write(tmp_path, ("s1", "homo sapiens", "liver", LF, CARB))
+    assert run_rules(p, files=files, taxonomy=TAXA, offline=True) == []

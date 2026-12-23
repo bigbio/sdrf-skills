@@ -45,6 +45,9 @@ _MULTICELLULAR_CLADES = {
     147538,  # Pezizomycotina (filamentous ascomycetes)
     5302,    # Agaricomycotina (mushrooms)
     2870,    # Phaeophyceae (brown algae)
+    2806,    # Florideophyceae (red seaweeds)
+    2797,    # Bangiophyceae (Porphyra, Pyropia)
+    33103,   # Ulvophyceae (green seaweeds)
 }
 # Yeast clades inside a multicellular clade
 _UNICELLULAR_EXCEPTIONS = {
@@ -135,9 +138,10 @@ def _name(cell: str) -> str:
     return (match.group(1) if match else cell).strip()
 
 
-def _first(sdrf: SDRFFile, row: dict[str, str], name: str) -> str:
+def _first(sdrf: SDRFFile, row: dict[str, str], name: str, raw: bool = False) -> str:
     keys = sdrf.all_keys_for_name(name)
-    return _name(row.get(keys[0], "")) if keys else ""
+    cell = row.get(keys[0], "") if keys else ""
+    return cell.strip() if raw else _name(cell)
 
 
 def check_organism_part(source, taxonomy: Taxonomy, celllines=None) -> list[Finding]:
@@ -148,7 +152,7 @@ def check_organism_part(source, taxonomy: Taxonomy, celllines=None) -> list[Find
         return [Finding(RULE, BLOCKER, f"The SDRF has no {COLUMN} column.", column=COLUMN)]
 
     grouped: OrderedDict[tuple, Finding] = OrderedDict()
-    origins: dict[str, str | None] = {}  # one cell-line lookup per distinct name
+    lines: dict[str, tuple[str | None, set[str]]] = {}  # one cell-line lookup per distinct cell
 
     def add(level: str, message: str, row: int, suggestion: str | None = None) -> None:
         finding = grouped.setdefault((level, message, suggestion), Finding(RULE, level, message, [], COLUMN, suggestion))
@@ -158,14 +162,15 @@ def check_organism_part(source, taxonomy: Taxonomy, celllines=None) -> list[Find
     for number, row in enumerate(sdrf.rows, start=1):
         organism = _first(sdrf, row, "characteristics[organism]")
         material = _first(sdrf, row, "characteristics[material type]").lower()
-        line = _first(sdrf, row, "characteristics[cell line]")
-        if line not in origins:
-            origins[line] = _tissue_of_origin(celllines, line)
-        origin = origins[line]
+        line_cell = _first(sdrf, row, "characteristics[cell line]", raw=True)
+        line = _name(line_cell)
+        if line_cell not in lines:
+            lines[line_cell] = _cell_line(celllines, line_cell)
+        origin, line_names = lines[line_cell]
         for key in keys:
             value = _name(row.get(key, ""))
             low = value.lower()
-            if low in BLOCKED or _names_line(low, line):
+            if low in BLOCKED or any(_names_line(low, name) for name in {line, *line_names}):
                 if origin:
                     add(BLOCKER, f"`{value or 'empty'}` is not an organism part; cell line {line} comes from "
                         f"{origin.lower()} (Cellosaurus).", number, origin.lower())
@@ -192,15 +197,20 @@ def check_organism_part(source, taxonomy: Taxonomy, celllines=None) -> list[Find
     return list(grouped.values())
 
 
-def _tissue_of_origin(celllines, line: str) -> str | None:
-    """The cell-line database's organism part for an exact or synonym match, else None."""
-    if not celllines or not line or line.lower() in ("not available", "not applicable"):
-        return None
-    match = celllines.find(line)
+def _cell_line(celllines, cell: str) -> tuple[str | None, set[str]]:
+    """(tissue of origin, names) of the cell-line database entry for an exact or synonym match, else (None, set()).
+
+    The whole cell goes to the database, which prefers the accession of `NT=<alias>;AC=CVCL_...` to a local alias.
+    """
+    if not celllines or not cell or _name(cell).lower() in ("not available", "not applicable"):
+        return None, set()
+    match = celllines.find(cell)
     if match.entry is None or match.match_type not in ("exact", "synonym"):
-        return None
-    part = (match.entry.organism_part or "").strip()
-    return part if part and part.lower() not in ("not available", "not applicable", "unknown") else None
+        return None, set()
+    entry = match.entry
+    names = {n for n in (entry.cell_line, entry.cellosaurus_name, *entry.synonyms) if n and n != "not available"}
+    part = (entry.organism_part or "").strip()
+    return (part if part and part.lower() not in ("not available", "not applicable", "unknown") else None), names
 
 
 def _names_line(value: str, line: str) -> bool:
