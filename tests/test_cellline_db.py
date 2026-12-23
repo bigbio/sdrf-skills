@@ -254,6 +254,10 @@ class TestBundledDatabase:
         ("CVCL_3079", "disease", "Gallbladder carcinoma"),  # NOZ, was bladder
         ("CVCL_1992", "disease", "Melanoma"),  # COLO 699 is a CHL-1 derivative
         ("CVCL_2889", "disease", "Alk-negative anaplastic large cell lymphoma"),  # DL-40, was ALK-positive
+        ("CVCL_0660", "disease", "Non-cancerous"),  # Hs 172.T, a fibroblast line, was bladder carcinoma
+        ("CVCL_5540", "disease", "Non-cancerous"),  # IOSE-364, was ovarian carcinoma
+        ("CVCL_3962", "disease", "Melanoma"),  # LN-464, was "Glioblastoma; Melanoma"
+        ("CVCL_0069", "age", "60Y"),  # SK-MEL-2, was 6Y
         ("CVCL_1463", "organism_part", "Cervix"),  # NCI-H1341, was lung
         ("CVCL_1056", "sex", "Male"),  # A-498, was female
         ("CVCL_0360", "sex", "Male"),  # JAR comes from the male fetus, not from the mother
