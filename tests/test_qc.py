@@ -619,3 +619,11 @@ class TestEdgeCases:
         ev = manifest(tmp_path, sdrf, [claim("characteristics[organism]")])
         _, entry = append(sdrf, step="annotate", actor=AGENT, qc=qc_file(tmp_path, sdrf))
         assert entry["qc"]["evidence_sha256"] == artifact_digest(ev) == entry["evidence_sha256"]
+
+
+def test_validation_aggregate():
+    def v(c, p):
+        return qc.validation({"status": c}, {"status": p})["value"]
+    assert v("pass", "pass") is True and v("pass", "not run") is True
+    assert v("pass", "fail") is False and v("fail", "error") is False
+    assert v("pass", "error") is None and v("error", "not run") is None and v("not run", "not run") is None

@@ -28,7 +28,7 @@ file, unknown template, unreadable manifest). The JSON layout is fixed by
 | `completeness.phenotype` | the same formula over organism part, disease, cell type, cell line, sex, age, developmental stage, ancestry category (ethnicity), individual |
 | `reanalysis.identification` | share of rows with a usable value in every column a re-search needs: organism, instrument, cleavage agent, modification parameters, precursor and fragment mass tolerance, dissociation method, label, fraction identifier, data file |
 | `reanalysis.quantification` | share of rows with label, source name, assay name, data file, biological and technical replicate, and a value in every factor value column (at least one) |
-| `validation` | `sdrf-tools check` (in-process) and `parse_sdrf validate-sdrf` (when installed): true when every validator that ran passed; errors and warnings per validator |
+| `validation` | `sdrf-tools check` (in-process) and `parse_sdrf validate-sdrf` (when installed): true when every validator that ran passed, false when one failed, null when none ran or one crashed or timed out; errors and warnings per validator |
 | `ontology.valid` | share of ontology values that are well formed (offline): `NT=` and `AC=` both present, `AC` a `PREFIX:ID` from the column's ontologies, a UNIMOD accession with its known label, characteristics as bare labels. With `--ols`: share verified against OLS |
 | `design.checks` | true when the row-uniqueness key is unique, every factor value column varies, every run has a source name, and each (data file, label) pair is one row |
 | `evidence.coverage` | share of non-sentinel values that an evidence-manifest claim covers (`manifest-coverage` rules) |

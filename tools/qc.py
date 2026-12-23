@@ -30,7 +30,8 @@ Metrics (METRIC_VERSION = ``qc/1``)
     ``sdrf-tools check`` run in-process (offline unless ``--ols``), plus ``parse_sdrf
     validate-sdrf`` when it is installed (``--skip-ontology`` unless ``--ols``). A validator that
     is not installed or not wanted is recorded as ``not run`` and never fails the metric.
-    ``value`` is true when every validator that ran passed.
+    ``value`` is true when every validator that ran passed, false when one failed, and null when none
+    ran or one crashed or timed out.
 ``ontology.valid``
     Per distinct value per column. Without ``--ols`` a structural check (``mode: structural``):
     a column whose value form is ``NT=<name>;AC=<accession>`` must carry both, an accession of the
@@ -359,8 +360,16 @@ def run_parse_sdrf(path: str, templates: list[str], ols: bool, enabled: bool = T
 
 
 def validation(check: dict[str, Any], parse: dict[str, Any]) -> dict[str, Any]:
-    ran = [v for v in (check, parse) if v["status"] in ("pass", "fail")]
-    return {"value": all(v["status"] == "pass" for v in ran) if ran else None,
+    statuses = [v["status"] for v in (check, parse)]
+    # A failure decides; a validator that crashed or timed out leaves the result undecided (null), never
+    # a pass; `not run` (not installed, or not wanted) is left out.
+    if "fail" in statuses:
+        result: bool | None = False
+    elif "error" in statuses or "pass" not in statuses:
+        result = None
+    else:
+        result = True
+    return {"value": result,
             "check": check, "parse_sdrf": parse}
 
 
