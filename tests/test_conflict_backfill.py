@@ -308,6 +308,7 @@ def test_attribution_needs_one_sentence_and_one_source(tmp_path, change, reason)
     ("The paper cites PXD000123 with 33 runs.", "33"),
     ("The paper reuses the 33 runs of Smith et al.", "33"),
     ("The paper describes PXD000123 with 33 runs.", "33"),
+    ("The publication does not identify the instrument in its Methods as 33.", "33"),  # negation before an alias
 ])
 def test_attribution_refuses_contested_clauses(sentence, value):
     from tools.conflict_backfill import _attribute

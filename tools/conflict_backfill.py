@@ -375,8 +375,10 @@ def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, p
                     before = [(m, w) for m, w in outside if m[1] <= v_start]
                     if not before:
                         continue
-                    (_, m_end), word = max(before, key=lambda mw: mw[0][1])
-                    if not NEGATION.search(folded[m_end:v_start]):
+                    _, word = max(before, key=lambda mw: mw[0][1])
+                    # From the first mention on: 'the publication does not identify it in its Methods as X'
+                    first_end = min(m[1] for m, _ in before)
+                    if not NEGATION.search(folded[first_end:v_start]):
                         return word
     return None
 
