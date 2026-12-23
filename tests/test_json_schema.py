@@ -670,8 +670,11 @@ def test_unresolved_conflict_with_differing_values_still_needs_a_rule():
 
 @pytest.mark.parametrize("entry,message", [
     ({"reason": "r"}, "uncertainties[0].column is required"),
-    ({"column": "c"}, "uncertainties[0].reason is required"),
-    ({"column": "c", "reason": "r", "candidate_sources": "paper"}, "candidate_sources must be an array"),
+    ({"column": " "}, "uncertainties[0].column must not be blank"),
+    ({"column": "c", "candidate_sources": ["paper", " "]}, "candidate_sources[1] must not be blank"),
+    ({"column": "c", "candidate_sources": 3}, "candidate_sources must be an array or string"),
+    (" ", "uncertainties[0] must not be blank"),
+    (7, "uncertainties[0] must be an object or string"),
 ])
 def test_uncertainties_shape(entry, message):
     manifest = _with(_manifest(), [entry], "uncertainties")
@@ -680,6 +683,20 @@ def test_uncertainties_shape(entry, message):
 
 def test_uncertainties_may_omit_candidate_sources():
     assert manifest_errors(_with(_manifest(), [{"column": "c", "reason": "r"}], "uncertainties")) == []
+
+
+@pytest.mark.parametrize("entry", [
+    # Shapes found in published manifests of sdrf-annotated-datasets (e4d4c7d): 354 of 1993 manifests use one.
+    {"column": "comment[instrument]", "reason": "r", "candidate_sources": "instrument methods in the RAW files"},
+    "Carbamidomethyl (C) is annotated as Variable because both sources say variable; a reviewer may prefer Fixed.",
+    {"column": "comment[instrument]", "status": "resolved", "resolution": "read the RAW headers"},
+    {"column": "characteristics[disease]", "conflict": "two panels fit", "why_unresolved": "no table",
+     "sdrf_value": "not available", "candidate_sources": "Table 1"},
+])
+def test_published_uncertainty_shapes_stay_valid(entry):
+    manifest = _with(_conflict_manifest(), [entry], "uncertainties")
+    assert manifest_errors(manifest) == []
+    json_schema.manifest_warnings(_unresolved(manifest, "x"))  # a string entry must not break the warnings
 
 
 def test_warnings_skip_a_manifest_with_schema_errors():
@@ -912,3 +929,13 @@ def test_conflict_errors_escape_rejected_source_ids_and_values():
     _conflict(manifest)["rejected"][0]["value"] = "y\nclaims[0]: valid"
     errors = [e for e in manifest_errors(manifest) if "rejected[0].value" in e]
     assert errors and all("\n" not in e for e in errors)
+
+
+def test_uncertainty_shapes_agree_with_reference_implementation():
+    jsonschema = pytest.importorskip("jsonschema")
+    schema = load_schema("evidence-manifest")
+    validator = jsonschema.Draft202012Validator(schema)
+    for entry in ({"column": "c", "candidate_sources": "x"}, "text", " ", 7, {"reason": "r"},
+                  {"column": "c", "candidate_sources": ["a", " "]}, {"column": "c", "candidate_sources": 3}):
+        document = _with(_manifest(), [entry], "uncertainties")
+        assert (schema_errors(schema, document) == []) == validator.is_valid(document), entry
