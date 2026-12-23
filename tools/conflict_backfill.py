@@ -284,25 +284,30 @@ FILE_NAME = re.compile(r"[\w.+-]*\w\.(?:txt|json|xml|log|tsv|csv|pdf|xlsx?|docx?
 # Words for a search-result format, from the extension of a file name in the location ('the set-1 mzid').
 FORMAT_WORDS = {"mzid": ("mzid", "mzidentml"), "pepxml": ("pepxml",), "pep.xml": ("pepxml",), "mztab": ("mztab",)}
 FILE_LIST = re.compile(r"file[-_ ]?list|(?<![a-z])files(?![a-z])", re.IGNORECASE)
+# A location that is a file list: a /files endpoint or a listing, not one that only mentions 'the RAW files'.
+LIST_LOCATION = re.compile(r"/files(?:/all)?/?(?:[\s)]|$)|file[-_ ]?list", re.IGNORECASE)
 
 
 def _aliases(source: dict[str, Any]) -> set[str]:
     """Words that name this source in prose: the file names in its location and their search-result format, its
-    class words, and for a repository record the repository's name. A file list ('pride-files', 'deposit-file-list', a location in files.json) is not
-    the record, so it gets no class words."""
+    class words, and for a repository record the repository's name. A file list ('pride-files', 'deposit-file-list',
+    a location in files.json or at /files) or another file that is not a raw file ('deposited-file') is not the
+    record, so it gets no class words."""
     location = str(source.get("location", ""))
     files = set(FILE_NAME.findall(location))
     kind, ident = str(source.get("kind", "")).lower(), str(source.get("id", "")).lower()
-    if FILE_LIST.search(kind) or FILE_LIST.search(ident) or any(FILE_LIST.search(f) for f in files):
+    tokens = [t for t in re.split(r"[^a-z]+", kind) if t]
+    if FILE_LIST.search(kind) or FILE_LIST.search(ident) or LIST_LOCATION.search(location) \
+            or any(FILE_LIST.search(f) for f in files) or ("file" in tokens and "raw" not in tokens):
         return files
     names = set(files)
     for name in files:
         lower = name.lower()
         names |= {w for ext, words in FORMAT_WORDS.items() if lower.endswith("." + ext) for w in words}
-    tokens = [t for t in re.split(r"[^a-z]+", kind) if t]
     if "supplement" not in kind and "supplementary" not in tokens:
         for fragment, words in ALIASES_BY_KIND:
-            if any(t.startswith(fragment) for t in tokens):
+            # 'deposit' only as a whole token: 'deposited search result' is no record.
+            if any(t == fragment if fragment == "deposit" else t.startswith(fragment) for t in tokens):
                 names |= set(words)
                 if fragment in ("repository", "record", "deposit"):
                     names |= {r for r in REPOSITORIES if r in ident or r in location.lower()}
@@ -313,37 +318,40 @@ def _sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.;!?])\s+|\n+", text) if s.strip()]
 
 
+NEGATION = re.compile(r"\b(not|no|never|nor|unlike|without|except|neither|instead of|rather than)\b|n't\b")
+
+
 def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, parts: list[str]) -> str | None:
     """The word by which the prose attributes value to the source, or None. Each part (evidence, a limitation, an
-    uncertainty) is split into sentences on its own. In a sentence holding the value, every mention of any source
-    (its id, a file name from its location, a class word) is found; the mention nearest to the value must be a
-    word that fits this source and no other. 'PRIDE lists Q Exactive HF while the publication is silent' therefore
-    gives Q Exactive HF to PRIDE, never to the publication."""
-    words = {k: {k, *_aliases(s)} for k, s in sources.items()}
+    uncertainty) is split into sentences, and each sentence into clauses at commas, semicolons and colons, on its
+    own. In a clause holding the value, the mentions of sources (an id, a file name from a location, a class word)
+    must all be words that fit this source and no other, and no negation may stand between the nearest of them and
+    the value. 'PRIDE lists X while the publication is silent', 'PRIDE reports 33 runs (paper Table 1: 32)',
+    'PRIDE, unlike the paper, lists 32' and 'the paper does not report 33' give nothing to the paper."""
     owners: dict[str, set[str]] = {}
-    for k, ws in words.items():
-        for w in ws:
+    for k, s in sources.items():
+        for w in {k, *_aliases(s)}:
             if w.strip():
                 owners.setdefault(_fold(w), set()).add(k)
     for part in parts:
         for sentence in _sentences(part):
-            folded = _fold(sentence)
-            values = _token_spans(value, folded)
-            if not values:
-                continue
-            mentions = [(span, word) for word in owners for span in _token_spans(word, folded)]
-            # A mention inside the value itself ('Orbitrap' in a file name) is no mention of a source.
-            mentions = [(m, w) for m, w in mentions if not any(m[0] < v[1] and v[0] < m[1] for v in values)]
-            if not mentions:
-                continue
-            distance = {}
-            for (m_start, m_end), word in mentions:
-                d = min(max(v[0] - m_end, m_start - v[1], 0) for v in values)
-                distance[word] = min(d, distance.get(word, d))
-            nearest = min(distance.values())
-            closest = {w for w, d in distance.items() if d == nearest}
-            if all(owners[w] == {source_id} for w in closest):
-                return min(closest, key=lambda w: (-len(w), w))
+            for clause in re.split(r"[,;:]\s", sentence + " "):
+                folded = _fold(clause)
+                values = _token_spans(value, folded)
+                if not values:
+                    continue
+                mentions = [(span, word) for word in owners for span in _token_spans(word, folded)]
+                inside = [w for m, w in mentions if any(v[0] <= m[0] and m[1] <= v[1] for v in values)]
+                if any(owners[w] != {source_id} for w in inside):
+                    continue  # the value itself names another source ('PRIDE lists 32')
+                outside = [(m, w) for m, w in mentions if not any(v[0] <= m[0] and m[1] <= v[1] for v in values)]
+                if not outside or any(owners[w] != {source_id} for _, w in outside):
+                    continue
+                for v_start, v_end in values:
+                    (m_start, m_end), word = min(outside, key=lambda mw: max(v_start - mw[0][1], mw[0][0] - v_end, 0))
+                    between = folded[min(m_end, v_end):max(m_start, v_start)]
+                    if not NEGATION.search(between):
+                        return word
     return None
 
 

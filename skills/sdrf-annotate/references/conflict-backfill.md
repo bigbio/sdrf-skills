@@ -45,13 +45,15 @@ proposal whose claim has changed since the worklist), then add one of:
     `sources[].id` of the manifest that the text attributes the value to; `value` must be a span of the
     claim's evidence, locators or the prose naming its column, copied as written (`apply` refuses a value
     it cannot find there as a whole token). A source the claim does not cite is added to its `source_ids` when
-    the text names it (its id or location), or describes it: in a sentence of the evidence, a limitation or an
-    uncertainty that holds the value, the source mention nearest to the value must be a word that fits this
-    source and no other source of the manifest. Such words are a file name from its location (`report.log.txt`),
+    the text names it (its id or location), or describes it: in the clause (between commas, semicolons and
+    colons) of the evidence, a limitation or an uncertainty that holds the value, every source mention must be a
+    word that fits this source and no other source of the manifest, and no negation (`not`, `unlike`,
+    `rather than`, ...) may stand between it and the value. Such words are a file name from its location (`report.log.txt`),
     a word for its kind (`paper`, `manuscript`, `publication`, `Methods` for a publication; `record`, `deposit`,
     `dropdown` for a repository record, plus the repository's name, never for a file list; `raw header`,
     `instrument method` for a raw file; `parameter file` for search output, and its format: `mzid`, `pepXML`, `mzTab`). "PRIDE lists Q Exactive HF while the
-    publication is silent" gives the value to PRIDE. `apply` reports the word as `attributed`, for the spot check.
+    publication is silent", "PRIDE reports 33 runs (paper Table 1: 32)" and "PRIDE, unlike the paper, lists 32"
+    give nothing to the paper. `apply` reports the word as `attributed`, for the spot check.
     Otherwise it refuses the proposal. Add a `locator` when the text gives one.
   - `chosen`: the claim's `value`, unchanged.
   - `rejected`: the observations that were not taken.
@@ -94,8 +96,9 @@ Never invent a value, a source or a resolution the manifest does not state. When
 - Have a person spot-check a sample of the entries against the prose before a batch leaves `sandbox/`,
   in particular that each value belongs to the source it is attributed to: `apply` checks that a value
   occurs in the text as a whole token, not which source the text gives it to (except for a source it adds
-  by a describing word, which must be the mention nearest to the value; check the `attributed` entries first,
-  as "the paper's search parameter file gives 10 ppm" still reads as the parameter file). It does not check the chosen
+  by a describing word, which must be the only source mentioned in the value's clause; check the `attributed`
+  entries first, as "the paper's search parameter file gives 10 ppm" still reads as the parameter file). A
+  source named by its id or location anywhere in the text is added without that clause check. It does not check the chosen
   value's source beyond requiring that the claim already cites it, nor `locator` and `note`, and a shorter
   name is still grounded by a longer one that continues with a space ("Q Exactive" in "Q Exactive HF").
   `apply` refuses: fewer than two distinct values, an unknown `rule`, `resolved` with every observation

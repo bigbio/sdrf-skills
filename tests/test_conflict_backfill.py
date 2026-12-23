@@ -293,6 +293,29 @@ def test_attribution_needs_one_sentence_and_one_source(tmp_path, change, reason)
     assert report["applied"] == [] and reason in report["refused"][0]["reason"]
 
 
+@pytest.mark.parametrize("sentence,value", [
+    ("The paper reports 33, but PRIDE lists 32.", "PRIDE lists 32"),  # the value names another source
+    ("PRIDE reports 33 runs (paper Table 1: 32).", "33"),  # two sources in the value's clause
+    ("PRIDE, unlike the paper, lists 32 runs.", "32"),  # the paper is in another clause
+    ("The paper does not report 33; PRIDE does.", "33"),  # negated
+    ("The paper reports 32 rather than 33.", "33"),  # negated
+])
+def test_attribution_refuses_contested_clauses(sentence, value):
+    from tools.conflict_backfill import _attribute
+    sources = {"pride": {"id": "pride", "kind": "repository"}, "pub": {"id": "pub", "kind": "publication"}}
+    assert _attribute(sources, "pub", value, [sentence]) is None
+
+
+@pytest.mark.parametrize("sentence,value,word", [
+    ("The publication's methods (line 89) say 33; the deposit's own text was preferred.", "33", "methods"),
+    ("PRIDE lists 32 runs, and the paper reports 33.", "33", "paper"),
+])
+def test_attribution_accepts_a_clear_clause(sentence, value, word):
+    from tools.conflict_backfill import _attribute
+    sources = {"pride": {"id": "pride", "kind": "repository"}, "pub": {"id": "pub", "kind": "publication"}}
+    assert _attribute(sources, "pub", value, [sentence]) == word
+
+
 @pytest.mark.parametrize("evidence,limitation,locators", [
     # PRIDE is the mention nearest to the value, not the publication
     ("The raw header names Q Exactive HF-X, and PRIDE lists Q Exactive HF while the publication is silent.", None,
@@ -326,8 +349,12 @@ def test_class_words_follow_kind_tokens_and_the_repository():
     assert _attribute({"iprox-record": iprox, "raw": {"id": "raw", "kind": "raw-file"}}, "iprox-record", "32",
                       ["PRIDE lists 32 runs."]) is None
     assert "parameter file" not in _aliases({"id": "a", "kind": "research-article"})
-    assert "raw header" in _aliases({"id": "r", "kind": "raw-file", "location": "run1.raw"})
+    assert "raw header" in _aliases({"id": "r", "kind": "raw-file", "location": "method in the deposited RAW files"})
     assert _aliases({"id": "runs", "kind": "repository", "location": "evidence/files.json"}) == {"files.json"}
+    assert _aliases({"id": "r", "kind": "repository", "location": "https://x/projects/PXD1/files"}) == set()
+    assert "record" not in _aliases({"id": "d", "kind": "deposited search result (PRIDE-generated mzTab)"})
+    assert "record" not in _aliases({"id": "d", "kind": "deposited-file"})
+    assert "record" in _aliases({"id": "sub", "kind": "deposit", "location": "evidence/sub.json"})
     assert {"mzid", "mzidentml"} <= _aliases({"id": "m", "kind": "search-output", "location": "ftp://x/a.mzid.gz"})
     assert "pepxml" in _aliases({"id": "p", "kind": "search-output", "location": "ftp://x/SPLib1_01.pepxml (TPP)"})
 
