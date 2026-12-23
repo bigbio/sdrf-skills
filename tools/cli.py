@@ -16,6 +16,7 @@ Usage:
   python -m tools massive-files <PXD|MSV|task>     # MassIVE raw/acquisition file resolver
   python -m tools iprox-files <PXD|IPX>            # iProX raw file resolver
   python -m tools review-gate <command>             # independent-review receipt gate
+  python -m tools conflict-backfill candidates|apply # structured conflicts for prose disagreements
   python -m tools schema-check <file.json>          # evidence manifest / review report vs. its JSON Schema
   python -m tools manifest-coverage <sdrf> <manifest> # columns with values but no evidence claim
   python -m tools manifest-scope <sdrf> <manifest>  # cells each scoped claim resolves to, and value mismatches
@@ -372,6 +373,12 @@ def cmd_review_gate(args: argparse.Namespace) -> int:
     return run_cli(args.review_gate_args)
 
 
+def cmd_conflict_backfill(args: argparse.Namespace) -> int:
+    from tools.conflict_backfill import run_cli
+
+    return run_cli(args.conflict_backfill_args)
+
+
 def cmd_manifest_coverage(args: argparse.Namespace) -> int:
     import json
 
@@ -712,6 +719,12 @@ def cmd_npx_to_sdrf(args: argparse.Namespace) -> int:
 
 
 def main() -> None:
+    # Commands that parse their own arguments: argparse.REMAINDER does not take a leading option such as --help.
+    passthrough = {"review-gate": "tools.review_gate", "conflict-backfill": "tools.conflict_backfill"}
+    if len(sys.argv) > 1 and sys.argv[1] in passthrough:
+        import importlib
+
+        sys.exit(importlib.import_module(passthrough[sys.argv[1]]).run_cli(sys.argv[2:]))
     parser = argparse.ArgumentParser(
         prog="python -m tools",
         description="SDRF annotation tools — hallucination detection, quality scoring, auto-fixing",
@@ -917,6 +930,14 @@ def main() -> None:
         add_help=False,
     )
     p.add_argument("review_gate_args", nargs=argparse.REMAINDER)
+
+    # conflict-backfill
+    p = subparsers.add_parser(
+        "conflict-backfill",
+        help="List evidence-manifest claims with a source disagreement in prose, and apply checked conflict entries",
+        add_help=False,
+    )
+    p.add_argument("conflict_backfill_args", nargs=argparse.REMAINDER)
 
     # schema-check
     p = subparsers.add_parser(
@@ -1200,6 +1221,7 @@ def main() -> None:
         "fetch": cmd_fetch,
         "channel-evidence": cmd_channel_evidence,
         "review-gate": cmd_review_gate,
+        "conflict-backfill": cmd_conflict_backfill,
         "schema-check": cmd_schema_check,
         "manifest-coverage": cmd_manifest_coverage,
         "manifest-scope": cmd_manifest_scope,
