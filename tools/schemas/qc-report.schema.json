@@ -77,7 +77,8 @@
       ],
       "required": [
         "path",
-        "sha256"
+        "sha256",
+        "describes_artifact"
       ],
       "additionalProperties": false,
       "properties": {
@@ -88,6 +89,13 @@
         "sha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
+        },
+        "describes_artifact": {
+          "description": "Whether the manifest's artifact_sha256 equals artifact_sha256; null when the manifest names no digest.",
+          "type": [
+            "boolean",
+            "null"
+          ]
         }
       }
     },

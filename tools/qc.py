@@ -67,6 +67,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -184,8 +185,15 @@ class Table:
 
     @classmethod
     def read(cls, path: str | Path) -> Table:
+        import csv
+
         from tools.sdrf_parser import parse_sdrf
-        sdrf = parse_sdrf(str(path))
+        try:
+            sdrf = parse_sdrf(str(path))
+        except UnicodeDecodeError as e:
+            raise QCError(f"{path}: not UTF-8 text ({e.reason} at byte {e.start})") from e
+        except csv.Error as e:
+            raise QCError(f"{path}: cannot be read as TSV ({e})") from e
         keys: dict[str, list[str]] = {}
         headers: list[tuple[str, str, str]] = []
         for i, col in enumerate(sdrf.columns):
@@ -261,7 +269,9 @@ def _completeness_metrics(path: str, templates: list[str] | None) -> tuple[dict[
         }
     info = {
         "templates_source": report.templates_source,
-        "templates": [{"name": t["name"], "version": t["scored_version"]} for t in report.templates],
+        # one entry per (name, version): a file may declare one template in several versions
+        "templates": [dict(t) for t in dict.fromkeys(
+            (("name", t["name"]), ("version", t["scored_version"])) for t in report.templates)],
         "rows": report.rows,
     }
     return metrics, info
@@ -480,18 +490,23 @@ def design_checks(table: Table) -> dict[str, Any]:
     rows = table.rows
     missing_key = [c for c in ROW_KEY if c not in table.keys]
     dup = _duplicates([tuple(table.first(r, c) for c in ROW_KEY) for r in rows])
-    checks.append({"name": "row_uniqueness", "passed": dup == 0,
+    checks.append({"name": "row_uniqueness", "passed": dup == 0 if rows else None,
                    "detail": f"{dup} row(s) repeat the key ({', '.join(ROW_KEY)})"
                    + (f"; absent: {', '.join(missing_key)}" if missing_key else "")})
     factors = table.factor_columns
-    if not factors:
+    if not rows:
+        checks.append({"name": "factor_values_vary", "passed": None, "detail": "no data rows"})
+    elif not factors:
         checks.append({"name": "factor_values_vary", "passed": None, "detail": "no factor value column"})
     else:
-        constant = [f for f in factors if len({v.strip() for r in rows for v in table.cells(r, f)}) < 2]
+        constant = [f for f in factors if len({v.strip().lower() for r in rows for v in table.cells(r, f)}) < 2]
         checks.append({"name": "factor_values_vary", "passed": not constant,
                        "detail": ("constant: " + ", ".join(constant)) if constant else
                        f"{len(factors)} factor value column(s) vary"})
-    if "comment[data file]" not in table.keys:
+    if not rows:
+        checks.append({"name": "runs_have_source_name", "passed": None, "detail": "no data rows"})
+        checks.append({"name": "one_row_per_run_and_channel", "passed": None, "detail": "no data rows"})
+    elif "comment[data file]" not in table.keys:
         checks.append({"name": "runs_have_source_name", "passed": False, "detail": "no comment[data file] column"})
         checks.append({"name": "one_row_per_run_and_channel", "passed": None, "detail": "no comment[data file] column"})
     else:
@@ -522,17 +537,17 @@ def evidence_coverage(path: str, table: Table, manifest_path: Path) -> dict[str,
     except ManifestError as e:
         return _no_manifest(str(e))
     def count(columns: list[str]) -> int:
-        total = 0
-        for column in columns:
-            low = column.strip().lower()
-            total += sum(1 for r in table.rows for v in table.cells(r, low)
-                         if v.strip() and v.strip().lower() not in _SENTINELS)
-        return total
-    covered = count(report.covered)
-    gaps = count([g.column for g in report.gaps])
+        return sum(1 for column in columns for r in table.rows for v in table.cells(r, column)
+                   if v.strip() and v.strip().lower() not in _SENTINELS)
+    # Decided per lower-cased header: Table pools the case variants of a header, while check_coverage
+    # lists each spelling; a header counts as covered when a claim covers any of its spellings.
+    covered_names = list(dict.fromkeys(c.strip().lower() for c in report.covered))
+    gap_names = [g for g in dict.fromkeys(g.column.strip().lower() for g in report.gaps) if g not in covered_names]
+    covered = count(covered_names)
+    gaps = count(gap_names)
     total = covered + gaps
     return {"value": _r(covered / total) if total else None, "values": total, "covered_values": covered,
-            "covered_columns": len(report.covered), "gap_columns": [g.column for g in report.gaps]}
+            "covered_columns": len(covered_names), "gap_columns": gap_names}
 
 
 def evidence_primary(manifest: dict[str, Any]) -> dict[str, Any]:
@@ -561,19 +576,32 @@ def _texts(items: Any) -> list[str]:
     out = []
     for item in items:
         out.append(item if isinstance(item, str) else json.dumps(item, ensure_ascii=False))
-    return [re.sub(r"\s+", " ", t.lower()) for t in out]
+    return [re.sub(r"\s*([\[\]])\s*", r"\1", re.sub(r"\s+", " ", t.lower())) for t in out]
 
 
-def _named(header: str, inner: str, texts: list[str]) -> bool:
+def _named(header: str, inner: str, texts: list[str], others: Iterable[str] = ()) -> bool:
+    """Whether a text names the column: its header, or its inner name as whole words. A longer column
+    name that contains the inner name ('organism part' for 'organism') does not count. A heuristic."""
     plain = re.sub(r"\s*([\[\]])\s*", r"\1", header)
-    word = re.compile(r"(?<![a-z0-9])" + re.escape(inner) + r"(?![a-z0-9])") if inner else None
-    return any(plain in t or (word is not None and word.search(t)) for t in texts)
+    if not inner:
+        return any(plain in t for t in texts)
+    longer = [o for o in others if o != inner and inner in o]
+    word = re.compile(r"(?<![a-z0-9])" + re.escape(inner) + r"(?![a-z0-9])")
+    for t in texts:
+        if plain in t:
+            return True
+        for o in sorted(longer, key=len, reverse=True):
+            t = t.replace(o, " ")
+        if word.search(t):
+            return True
+    return False
 
 
 def reserved_not_available(table: Table, manifest: dict[str, Any] | None) -> dict[str, Any]:
     total = na = explained = 0
     texts = None if manifest is None else _texts(manifest.get("limitations")) + _texts(manifest.get("uncertainties"))
     per_column: dict[str, int] = {}
+    inners = [i for _, _, i in table.headers]
     for header, _, inner in table.headers:
         n_col = 0
         for row in table.rows:
@@ -584,7 +612,7 @@ def reserved_not_available(table: Table, manifest: dict[str, Any] | None) -> dic
         if n_col:
             per_column[header] = n_col
             na += n_col
-            if texts is not None and _named(header, inner, texts):
+            if texts is not None and _named(header, inner, texts, inners):
                 explained += n_col
     out: dict[str, Any] = {
         "value": _r(na / total) if total else None, "cells": total, "not_available": na,
@@ -633,7 +661,10 @@ def compute(path: str | Path, templates: list[str] | None = None, manifest: str 
         if not isinstance(manifest_doc, dict):
             raise QCError(f"evidence manifest {manifest_path} is not a JSON object")
         from tools.line_endings import content_digest
-        manifest_info = {"path": str(manifest_path), "sha256": content_digest(manifest_path.read_bytes())}
+        bound = manifest_doc.get("artifact_sha256")
+        manifest_info = {"path": str(manifest_path), "sha256": content_digest(manifest_path.read_bytes()),
+                         # does the manifest say it describes this SDRF? null when it names no digest
+                         "describes_artifact": (bound == sdrf_digest(path)) if isinstance(bound, str) else None}
     elif manifest:
         raise QCError(f"evidence manifest not found: {manifest_path}")
     if manifest_doc is None:
@@ -680,6 +711,9 @@ def render_text(report: dict[str, Any]) -> str:
     lines = [(f"{report['artifact']}: QC ({report['metric_version']}), {report['rows']} row(s), "
               f"sha256 {report['artifact_sha256'][:12]}"),
              f"  templates ({report['templates_source']}): {tmpl}"]
+    ev = report["evidence_manifest"]
+    if ev and ev["describes_artifact"] is False:
+        lines.append(f"  warning: {ev['path']} has an artifact_sha256 of another SDRF version")
     for name in METRIC_NAMES:
         metric = m[name]
         extra = ""
@@ -693,6 +727,8 @@ def render_text(report: dict[str, Any]) -> str:
             extra = f"  failed: {', '.join(failed)}" if failed else ""
         elif name.startswith("reanalysis."):
             extra = f"  {metric['rows_complete']}/{metric['rows']} rows"
+        elif name == "evidence.primary" and metric.get("unknown_kind"):
+            extra = f"  {metric['unknown_kind']} claim(s) cite no known source kind"
         elif name == "reserved.not_available" and metric.get("explained_share") is not None:
             extra = f"  explained {metric['explained_share']:.3f}"
         elif metric.get("reason"):
@@ -717,7 +753,11 @@ def main(path: str, templates: list[str] | None = None, manifest: str | None = N
         return 2
     text = json.dumps(report, indent=1, ensure_ascii=False)
     if out:
-        Path(out).write_text(text + "\n", encoding="utf-8")
+        try:
+            Path(out).write_text(text + "\n", encoding="utf-8")
+        except OSError as e:
+            print(f"error: cannot write {out}: {e}", file=sys.stderr)
+            return 2
     if as_json:
         print(text)
     else:

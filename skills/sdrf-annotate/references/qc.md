@@ -32,8 +32,8 @@ file, unknown template, unreadable manifest). The JSON layout is fixed by
 | `ontology.valid` | share of ontology values that are well formed (offline): `NT=` and `AC=` both present, `AC` a `PREFIX:ID` from the column's ontologies, a UNIMOD accession with its known label, characteristics as bare labels. With `--ols`: share verified against OLS |
 | `design.checks` | true when the row-uniqueness key is unique, every factor value column varies, every run has a source name, and each (data file, label) pair is one row |
 | `evidence.coverage` | share of non-sentinel values that an evidence-manifest claim covers (`manifest-coverage` rules) |
-| `evidence.primary` | share of claims that cite a primary source kind (not `ontology` or `specification`) and are not `scope.basis: inferred` |
-| `reserved.not_available` | share of `not available` cells; `explained_share`: the share of those whose column a manifest `limitations` or `uncertainties` entry names |
+| `evidence.primary` | share of claims that cite a primary source kind (not `ontology` or `specification`) and are not `scope.basis: inferred`; a source `kind` outside the fixed list ([gather-context.md](gather-context.md)) counts under `unknown_kind` and lowers the share |
+| `reserved.not_available` | share of `not available` cells; `explained_share`: the share of those whose column a manifest `limitations` or `uncertainties` entry names (by header, or by its inner name as whole words; a heuristic) |
 
 Within a class, the class's required columns form `F_req` and its recommended and optional columns
 `F_rec`; a class column the templates do not define is listed under `not_in_templates` and not

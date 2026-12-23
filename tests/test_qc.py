@@ -13,10 +13,10 @@ import pytest
 
 pytest.importorskip("sdrf_pipelines")
 
-from tools import provenance, qc  # noqa: E402
-from tools.json_schema import SCHEMAS, load_schema, schema_errors  # noqa: E402
-from tools.provenance import ProvenanceInputError, append, record_errors, summarise  # noqa: E402
-from tools.review_gate import artifact_digest  # noqa: E402
+from tools import provenance, qc
+from tools.json_schema import SCHEMAS, load_schema, schema_errors
+from tools.provenance import ProvenanceInputError, append, record_errors, summarise
+from tools.review_gate import artifact_digest
 
 REPO = Path(__file__).resolve().parent.parent
 MS = "proteomic profiling by mass spectrometry"
@@ -546,3 +546,76 @@ def test_provenance_stays_stdlib_only():
     tree = ast.parse((REPO / "tools" / "provenance.py").read_text())
     imported = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
     assert "tools.qc" not in imported and "tools.template_completeness" not in imported
+
+
+# ---------------------------------------------------------------------------
+# Edge cases found in review
+# ---------------------------------------------------------------------------
+
+class TestEdgeCases:
+    def test_not_utf8_is_an_error_not_a_crash(self, tmp_path):
+        path = tmp_path / "x.sdrf.tsv"
+        path.write_bytes(b"source name\tcharacteristics[organism]\nCaf\xe9\tHomo sapiens\n")
+        with pytest.raises(qc.QCError, match="not UTF-8"):
+            run(path)
+        proc = subprocess.run([sys.executable, "-m", "tools", "qc", str(path), "--no-parse-sdrf"],
+                              capture_output=True, text=True, cwd=REPO, check=False)
+        assert proc.returncode == 2 and "not UTF-8" in proc.stderr and "Traceback" not in proc.stderr
+
+    def test_unwritable_out_is_exit_2(self, tmp_path, capsys):
+        assert qc.main(str(write(tmp_path, FULL)), parse_sdrf=False, out=str(tmp_path / "no" / "qc.json")) == 2
+        assert "cannot write" in capsys.readouterr().err
+
+    def test_header_only_file(self, tmp_path):
+        path = tmp_path / "PXD000001.sdrf.tsv"
+        path.write_text("\t".join(FULL) + "\n", encoding="utf-8")
+        r = run(path)
+        assert r["rows"] == 0
+        assert value(r, "design.checks") is None
+        assert value(r, "reanalysis.identification") is None
+        assert schema_errors(load_schema("qc-report"), r) == []
+
+    def test_factor_case_variants_are_one_value(self, tmp_path):
+        r = run(write(tmp_path, changed(**{"factor value[disease]": ["normal", "Normal"]})))
+        checks = {c["name"]: c["passed"] for c in r["metrics"]["design.checks"]["checks"]}
+        assert checks["factor_values_vary"] is False
+
+    def test_template_declared_in_two_versions_is_listed_once(self, tmp_path):
+        path = tmp_path / "two.sdrf.tsv"
+        cols = list(FULL.items())
+        cols.insert(len(cols) - 1, ("comment[sdrf template]", ["NT=ms-proteomics;VV=v1.1.0", "NT=ms-proteomics;VV=v2.0.0"]))
+        lines = ["\t".join(h for h, _ in cols)] + ["\t".join(v[i] for _, v in cols) for i in range(2)]
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        r = run(path)
+        assert r["templates"] == [{"name": "ms-proteomics", "version": "2.0.0"}]
+
+    def test_coverage_pools_header_case_variants(self, tmp_path):
+        cols = list(FULL.items())
+        cols.insert(len(cols) - 1, ("Comment[Modification Parameters]", ["NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable"] * 2))
+        sdrf = write(tmp_path, cols)
+        manifest(tmp_path, sdrf, [claim("comment[modification parameters]")])
+        cov = run(sdrf)["metrics"]["evidence.coverage"]
+        assert cov["covered_values"] == 4  # two spellings x two rows, each counted once
+        assert "comment[modification parameters]" not in cov["gap_columns"]
+
+    def test_longer_column_name_does_not_explain_a_shorter_one(self):
+        others = ["organism", "organism part"]
+        assert not qc._named("characteristics[organism]", "organism", ["organism part was not reported"], others)
+        assert qc._named("characteristics[organism part]", "organism part", ["organism part was not reported"], others)
+        assert qc._named("characteristics[age]", "age", ["characteristics [age] missing"], ["age"])
+
+    def test_manifest_bound_to_another_version_is_flagged(self, tmp_path):
+        sdrf = write(tmp_path, FULL)
+        manifest(tmp_path, sdrf, [claim("characteristics[organism]")], artifact_sha256="0" * 64)
+        r = run(sdrf)
+        assert r["evidence_manifest"]["describes_artifact"] is False
+        assert "artifact_sha256 of another SDRF version" in qc.render_text(r)
+        manifest(tmp_path, sdrf, [claim("characteristics[organism]")], artifact_sha256=artifact_digest(sdrf))
+        assert run(sdrf)["evidence_manifest"]["describes_artifact"] is True
+
+    def test_provenance_block_keeps_the_manifest_digest(self, tmp_path, monkeypatch):
+        monkeypatch.setenv(provenance.NOW_ENV, "2026-12-21T10:00:00Z")
+        sdrf = write(tmp_path, FULL)
+        ev = manifest(tmp_path, sdrf, [claim("characteristics[organism]")])
+        _, entry = append(sdrf, step="annotate", actor=AGENT, qc=qc_file(tmp_path, sdrf))
+        assert entry["qc"]["evidence_sha256"] == artifact_digest(ev) == entry["evidence_sha256"]

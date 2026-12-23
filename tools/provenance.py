@@ -1682,6 +1682,7 @@ def qc_block(report_path: str | Path, digest: str) -> dict[str, Any]:
         "templates": [{"name": t["name"], "version": t["version"]} for t in report["templates"]],
         "values": {name: metric["value"] for name, metric in report["metrics"].items()},
         "report_sha256": content_digest(raw),
+        **({"evidence_sha256": report["evidence_manifest"]["sha256"]} if report["evidence_manifest"] else {}),
     }
 
 

@@ -98,6 +98,11 @@ sdrf-tools provenance append <PXD>.sdrf.tsv --step revise ... --qc <scratch>/qc.
   a report whose `artifact_sha256` is not the SDRF's digest (run `qc` again after any change). Keep
   the report out of the dataset folder; the entry stores its values, and `qc` recomputes them from
   the SDRF in git history.
+- The block keeps the digest of the manifest `qc` read (`qc.evidence_sha256`). `append` itself may
+  rewrite the manifest afterwards: a `manual-edit` or `bulk-update` moves its `artifact_sha256` (the
+  claims, and so the evidence metrics, stay the same), and a person's first correction writes a
+  minimal manifest, so a report made before that `append` has null evidence metrics. `qc` warns when
+  the manifest's `artifact_sha256` names another SDRF version (`describes_artifact: false`).
 - The entry gets a `qc` block (`metric_version`, the templates scored, each metric's value, the
   report's digest) and the record `schema_version` 3; records and entries without `qc` stay valid.
   Never write or edit the block by hand.
