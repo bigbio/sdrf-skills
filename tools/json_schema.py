@@ -152,7 +152,14 @@ warning, not an error, so that manifests written before the list existed stay va
 
 
 def manifest_warnings(manifest: Any) -> list[str]:
-    """Advisories that do not make a manifest invalid: a source kind outside SOURCE_KINDS."""
+    """Advisories that do not make a manifest invalid (`sdrf-tools schema-check` prints them): source kinds,
+    then conflict entries. Keep this the single entry point and add new advisories as private helpers: a
+    second definition would silently replace this one (tests/test_json_schema.py checks there is one)."""
+    return _kind_warnings(manifest) + _conflict_warnings(manifest)
+
+
+def _kind_warnings(manifest: Any) -> list[str]:
+    """A source kind outside SOURCE_KINDS."""
     if not isinstance(manifest, dict) or not isinstance(manifest.get("sources"), list):
         return []
     warnings = []
@@ -167,8 +174,8 @@ def manifest_warnings(manifest: Any) -> list[str]:
 
 def manifest_errors(manifest: Any) -> list[str]:
     """Schema errors of an evidence manifest, plus the rules a JSON Schema cannot state: claims that
-    cite a source id the manifest does not define, locator keys that are not cited sources, and the
-    scope rules of `sdrf-tools manifest-scope` (which apply only to claims that have `scope`)."""
+    cite a source id the manifest does not define, locator keys that are not cited sources, the
+    cross-references of `conflict` entries, and the scope rules of `sdrf-tools manifest-scope` (which apply only to claims that have `scope`)."""
     errors = schema_errors(load_schema("evidence-manifest"), manifest)
     if errors or not isinstance(manifest, dict):
         return errors
@@ -180,7 +187,7 @@ def manifest_errors(manifest: Any) -> list[str]:
         for source_id in claim.get("locators", {}):
             if source_id not in claim["source_ids"]:
                 errors.append(f"claims[{index}].locators has key '{source_id}', which is not in this claim's source_ids")
-    return errors + _scope_errors(manifest)
+    return errors + _conflict_errors(manifest) + _scope_errors(manifest)
 
 
 def _scope_errors(manifest: dict[str, Any]) -> list[str]:
@@ -231,3 +238,111 @@ def _scope_errors(manifest: dict[str, Any]) -> list[str]:
     if scoped and "artifact_sha256" not in manifest:
         errors.append("artifact_sha256 is required when a claim has scope")
     return errors
+
+
+CONFLICT_RULES = {
+    "sample": "sample metadata: the authors' per-sample table > paper text > archive sample protocol > archive structured fields",
+    "acquisition": "acquisition: raw-file header > paper Methods > archive protocols > archive structured fields",
+    "search": "search settings, label reagent and plex: deposited parameter file > paper Methods > archive data-processing protocol > archive structured fields",
+    "preparation": "preparation (cleavage agent): paper Methods > archive sample protocol > deposited parameter file (a check only; a different search rule is recorded separately) > archive structured fields",
+    "design": "design and run mapping: the authors' design, sample or channel sheet > paper > archive protocols > reconstruction from result tables > file names",
+    "specification": "the SDRF specification or template fixes the value, whatever the sources say",
+    "correction": "a person's correction (e.g. in a pull request) overrides the sources it corrects",
+}
+"""The `claims[].conflict.rule` ids: the column class whose source order applies (the precedence table in
+skills/sdrf-annotate/references/gather-context.md, Weighing the sources; ids in section 1.6), plus two overrides. Another id is a
+warning, not an error, so a manifest written against a newer list still validates."""
+
+RESERVED_WORDS = ("not available", "not applicable")
+
+
+def _fold(value: str) -> str:
+    """Case and runs of whitespace do not make two values differ."""
+    return " ".join(value.split()).casefold()
+
+
+def _conflict_errors(manifest: dict[str, Any]) -> list[str]:
+    """Cross-references inside `claims[].conflict` that a JSON Schema cannot state. These are errors: a
+    conflict entry that contradicts its own claim, or cites a source the claim does not, records nothing
+    a reviewer can trust."""
+    errors: list[str] = []
+    for index, claim in enumerate(manifest["claims"]):
+        conflict = claim.get("conflict")
+        if conflict is None:
+            continue
+        where = f"claims[{index}].conflict"
+        for obs_index, observation in enumerate(conflict["observations"]):
+            if observation["source_id"] not in claim["source_ids"]:
+                errors.append(f"{where}.observations[{obs_index}].source_id {observation['source_id']!a} "
+                              "is not in this claim's source_ids")
+        for rej_index, rejected in enumerate(conflict.get("rejected", [])):
+            said = {_fold(o["value"]) for o in conflict["observations"] if o["source_id"] == rejected["source_id"]}
+            if not said:
+                errors.append(f"{where}.rejected[{rej_index}].source_id {rejected['source_id']!a} "
+                              "is not in this conflict's observations")
+            elif _fold(rejected["value"]) not in said:
+                errors.append(f"{where}.rejected[{rej_index}].value {rejected['value']!a} is not what "
+                              f"observations give for {rejected['source_id']!a}")
+            elif _fold(rejected["value"]) == _fold(conflict["chosen"]):
+                errors.append(f"{where}.rejected[{rej_index}].value {rejected['value']!a} is the chosen value")
+        if _fold(conflict["chosen"]) != _fold(claim["value"]):
+            errors.append(f"{where}.chosen {conflict['chosen']!a} differs from the claim's value "
+                          f"{claim['value']!a}")
+        distinct = {_fold(observation["value"]) for observation in conflict["observations"]}
+        if len(distinct) > 1:
+            if "rule" not in conflict:
+                errors.append(f"{where}.rule is required when the observations differ")
+            if conflict["status"] == "resolved" and not conflict.get("rejected"):
+                errors.append(f"{where}.rejected is required when the observations differ and status is resolved")
+    return errors
+
+
+def _location_columns(claim: dict[str, Any]) -> list[str]:
+    """The columns a claim is about: scope.column, else every bracketed header in its location, else the
+    location up to its first comma or 'row(s)' (an anchor column such as 'source name')."""
+    if isinstance(claim.get("scope"), dict):
+        return [claim["scope"]["column"]]
+    location = claim["location"]
+    headers = [m.group(0) for m in re.finditer(r"(characteristics|comment|factor value)\s*\[[^\]]*\]", location,
+                                                flags=re.IGNORECASE)]
+    if headers:
+        return headers
+    fragment = re.split(r",|\s+rows?\b", location, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+    return [fragment or location.strip()]
+
+
+def _mentions(text: str, column: str) -> bool:
+    """Whether text names the column as a whole token, so 'age' is not found in 'storage'."""
+    return re.search(rf"(?<![\w\[]){re.escape(column)}(?![\w\]])", text) is not None
+
+
+def _header(text: str) -> str:
+    return re.sub(r"\s*([\[\]])\s*", r"\1", _fold(text))
+
+
+def _conflict_warnings(manifest: Any) -> list[str]:
+    """A conflict rule outside CONFLICT_RULES, a conflict whose observations all agree, and an unresolved
+    conflict whose claim carries a value that is neither a reserved word nor flagged in limitations or
+    uncertainties. Returns nothing for a manifest with schema errors."""
+    if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
+        return []
+    warnings: list[str] = []
+    flagged = " ".join(_header(text) for text in manifest.get("limitations", []))
+    uncertain = {_header(entry["column"]) for entry in manifest.get("uncertainties", [])}
+    for index, claim in enumerate(manifest["claims"]):
+        conflict = claim.get("conflict")
+        if conflict is None:
+            continue
+        where = f"claims[{index}].conflict"
+        rule = conflict.get("rule")
+        if rule is not None and rule not in CONFLICT_RULES:
+            warnings.append(f"{where}.rule {rule!a} is not one of: {', '.join(CONFLICT_RULES)}")
+        if len({_fold(observation["value"]) for observation in conflict["observations"]}) == 1:
+            warnings.append(f"{where}: all observations give the same value, so there is no conflict to record")
+        if conflict["status"] == "unresolved" and _fold(claim["value"]) not in RESERVED_WORDS:
+            columns = [_header(column) for column in _location_columns(claim)]
+            unflagged = [c for c in columns if c not in uncertain and not _mentions(flagged, c)]
+            if unflagged:
+                warnings.append(f"{where} is unresolved, but the claim's value {claim['value']!a} is not a "
+                                f"reserved word and {', '.join(unflagged)!a} is not in limitations or uncertainties")
+    return warnings

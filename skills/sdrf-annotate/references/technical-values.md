@@ -48,7 +48,7 @@ Open the deposited search files before writing the columns. They often contain b
 
 Map each configuration or parameter export to the experiments and runs it covers. For tolerances, check the search stage (first or main), analyzer, units and scope of any optimization. Verify implicit units against the exporting software version.
 
-Prefer the applicable deposited setting when the manuscript disagrees and cite both. Use Methods to fill a gap only for the same workflow and when consistent with the deposit. If results contradict the paper without revealing the configured value, document the conflict and leave the value unavailable where allowed. Measured errors, software defaults and observed PTMs alone cannot establish search tolerances or fixed and variable modification roles.
+Prefer the applicable deposited setting when the manuscript disagrees and cite both, as a `conflict` on the claim with `rule: search` ([gather-context.md](gather-context.md) §1.6). Use Methods to fill a gap only for the same workflow and when consistent with the deposit. If results contradict the paper without revealing the configured value, record the conflict with `status: unresolved` and leave the value unavailable where allowed. Measured errors, software defaults and observed PTMs alone cannot establish search tolerances or fixed and variable modification roles.
 
 **Run the reader, do not write a parser.** Download the small search file (they are KB, not
 GB - except PD, below) and run:
@@ -135,7 +135,7 @@ did not happen and contradicts the search you just read.
 
 ### 5.3 Cleavage agent
 
-Use preparation evidence for `comment[cleavage agent details]`. For example, an unspecific search on endogenous peptides can accompany a protocol with no digestion. Record the search rule separately when it differs from the preparation.
+Use preparation evidence for `comment[cleavage agent details]`. For example, an unspecific search on endogenous peptides can accompany a protocol with no digestion. Record the search rule separately when it differs from the preparation; a disagreement between sources about the enzyme used is a `conflict` with `rule: preparation` ([gather-context.md](gather-context.md) §1.6).
 
 ```text
 searchClasses(query="Trypsin", ontologyId="ms")
