@@ -666,16 +666,41 @@ class TestReviewFindings:
         assert qc.main(str(sdrf), parse_sdrf=False, out=str(ev)) == 2
         assert ev.read_bytes() == raw
 
-    def test_sdrf_changed_while_running_is_refused(self, tmp_path, monkeypatch):
+    def test_metrics_and_digest_come_from_one_snapshot(self, tmp_path, monkeypatch):
         sdrf = write(tmp_path, FULL)
-        original = qc.design_checks
+        expected = artifact_digest(sdrf)
+        original_design = qc.design_checks
+        seen = []
 
-        def edit_then_check(table):
+        def edit(table):  # the file changes while qc runs; the metrics keep reading the snapshot
             sdrf.write_text(sdrf.read_text().replace("40Y", "41Y"))
-            return original(table)
-        monkeypatch.setattr(qc, "design_checks", edit_then_check)
-        with pytest.raises(qc.QCError, match="changed while"):
-            run(sdrf)
+            seen.append(table.path)
+            return original_design(table)
+        monkeypatch.setattr(qc, "design_checks", edit)
+        r = run(sdrf)
+        assert artifact_digest(sdrf) != expected  # the edit happened
+        assert r["artifact_sha256"] == expected and r["artifact"] == str(sdrf)
+        assert seen and seen[0] != str(sdrf)  # metrics read the private copy, not the file
+        assert schema_errors(load_schema("qc-report"), r) == []
+
+    def test_manifest_snapshot_reports_the_original_path(self, tmp_path):
+        sdrf = write(tmp_path, FULL)
+        ev = manifest(tmp_path, sdrf, [claim("characteristics[organism]")])
+        r = run(sdrf)
+        assert r["evidence_manifest"]["path"] == str(ev)
+        assert r["evidence_manifest"]["sha256"] == artifact_digest(ev)
+
+    def test_source_kind_of_wrong_type(self, tmp_path):
+        sdrf = write(tmp_path, FULL)
+        manifest(tmp_path, sdrf, [claim("characteristics[organism]")],
+                 sources=[{"id": "paper", "kind": ["publication"], "location": "x"}])
+        p = run(sdrf)["metrics"]["evidence.primary"]
+        assert (p["claims"], p["primary"], p["unknown_kind"]) == (1, 0, 1)
+
+    def test_not_applicable_is_not_a_factor_level(self, tmp_path):
+        r = run(write(tmp_path, changed(**{"factor value[disease]": ["normal", "not applicable"]})))
+        checks = {c["name"]: c["passed"] for c in r["metrics"]["design.checks"]["checks"]}
+        assert checks["factor_values_vary"] is False
 
     @pytest.mark.skipif(sys.platform == "win32", reason="shell script stands in for parse_sdrf")
     def test_parse_sdrf_crash_is_error_not_fail(self, tmp_path, monkeypatch):

@@ -52,8 +52,9 @@ reporting an error (a crash) is `error`, not `fail`.
 
 The provenance `qc` block keeps, next to the values, which checks produced them (`context`: the
 ontology mode and each validator's status), so a pass with `parse_sdrf` not run is not read as a
-full pass. `qc` refuses to write a report when the SDRF or the manifest changed while it ran, and
-refuses an `-o` path that is one of its inputs.
+full pass. `qc` reads the SDRF and the manifest once into a private copy and computes every metric and
+digest from that copy, so an edit while it runs cannot mix two versions; it refuses an `-o` path
+that is one of its inputs.
 
 ## What the numbers do not say
 

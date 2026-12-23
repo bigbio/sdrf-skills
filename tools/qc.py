@@ -532,7 +532,8 @@ def design_checks(table: Table) -> dict[str, Any]:
         checks.append({"name": "factor_values_vary", "passed": None, "detail": "no factor value column"})
     else:
         constant = [f for f in factors
-                    if len({v.strip().lower() for r in rows for v in table.cells(r, f) if _usable(v)}) < 2]
+                    if len({v.strip().lower() for r in rows for v in table.cells(r, f)
+                            if _usable(v) and v.strip().lower() != "not applicable"}) < 2]
         checks.append({"name": "factor_values_vary", "passed": not constant,
                        "detail": ("constant: " + ", ".join(constant)) if constant else
                        f"{len(factors)} factor value column(s) vary"})
@@ -589,8 +590,8 @@ def _list(value: Any) -> list[Any]:
 
 def evidence_primary(manifest: dict[str, Any]) -> dict[str, Any]:
     # Shapes the schema rejects (sources: 1, a non-string id) are read as absent: schema-check owns the shape.
-    kinds = {s.get("id"): s.get("kind") for s in _list(manifest.get("sources"))
-             if isinstance(s, dict) and isinstance(s.get("id"), str)}
+    kinds = {s.get("id"): (s.get("kind") if isinstance(s.get("kind"), str) else None)
+             for s in _list(manifest.get("sources")) if isinstance(s, dict) and isinstance(s.get("id"), str)}
     claims = [c for c in _list(manifest.get("claims")) if isinstance(c, dict)]
     primary = inferred = secondary = unknown = 0
     for claim in claims:
@@ -682,13 +683,34 @@ def default_manifest(sdrf: str | Path) -> Path:
 
 def compute(path: str | Path, templates: list[str] | None = None, manifest: str | Path | None = None,
             ols: bool = False, parse_sdrf: bool = True) -> dict[str, Any]:
-    from tools.provenance import sdrf_digest
+    """The report for the SDRF at `path`. Every metric reads the files several times (the table,
+    completeness, the validators, coverage), so each input is read once into a private snapshot and all
+    metrics and digests come from the snapshot: an edit while qc runs cannot mix two versions."""
+    import tempfile
     path = str(path)
     if not Path(path).is_file():
         raise QCError(f"no such file: {path}")
-    # The metrics read the files several times (the table, completeness, the validators, coverage); the
-    # digests are taken first and checked again at the end, so a report never pairs one version's
-    # digest with another version's metrics.
+    manifest_path = Path(manifest) if manifest else default_manifest(path)
+    if manifest and not manifest_path.is_file():
+        raise QCError(f"evidence manifest not found: {manifest_path}")
+    with tempfile.TemporaryDirectory(prefix="sdrf-qc-") as tmp:
+        snap = Path(tmp) / Path(path).name
+        snap.write_bytes(Path(path).read_bytes())
+        snap_manifest: Path | None = None
+        if manifest_path.is_file():
+            snap_manifest = Path(tmp) / ("manifest-" + manifest_path.name)
+            snap_manifest.write_bytes(manifest_path.read_bytes())
+        report = _compute(str(snap), templates, snap_manifest, ols, parse_sdrf)
+    report["artifact"] = path
+    if report["evidence_manifest"] is not None:
+        report["evidence_manifest"]["path"] = str(manifest_path)
+    return report
+
+
+def _compute(path: str, templates: list[str] | None, manifest_path: Path | None, ols: bool,
+             parse_sdrf: bool) -> dict[str, Any]:
+    from tools.line_endings import content_digest
+    from tools.provenance import sdrf_digest
     digest = sdrf_digest(path)
     table = Table.read(path)
     metrics, info = _completeness_metrics(path, templates)
@@ -700,11 +722,9 @@ def compute(path: str | Path, templates: list[str] | None = None, manifest: str 
     metrics["ontology.valid"] = ontology_ols(hreport) if ols else ontology_structural(table, names)
     metrics["design.checks"] = design_checks(table)
 
-    manifest_path = Path(manifest) if manifest else default_manifest(path)
     manifest_doc: dict[str, Any] | None = None
     manifest_info: dict[str, Any] | None = None
-    from tools.line_endings import content_digest
-    if manifest_path.is_file():
+    if manifest_path is not None:
         try:
             raw = manifest_path.read_bytes()
             manifest_doc = json.loads(raw.decode("utf-8-sig"))
@@ -716,21 +736,15 @@ def compute(path: str | Path, templates: list[str] | None = None, manifest: str 
         manifest_info = {"path": str(manifest_path), "sha256": content_digest(raw),
                          # does the manifest say it describes this SDRF? null when it names no digest
                          "describes_artifact": (bound == digest) if isinstance(bound, str) else None}
-    elif manifest:
-        raise QCError(f"evidence manifest not found: {manifest_path}")
     if manifest_doc is None:
         metrics["evidence.coverage"] = _no_manifest("no evidence manifest")
         metrics["evidence.primary"] = _no_manifest("no evidence manifest")
     else:
+        assert manifest_path is not None
         metrics["evidence.coverage"] = evidence_coverage(path, table, manifest_path)
         metrics["evidence.primary"] = evidence_primary(manifest_doc)
     metrics["reserved.not_available"] = reserved_not_available(table, manifest_doc)
 
-    if sdrf_digest(path) != digest:
-        raise QCError(f"{path} changed while the metrics were computed; run qc again")
-    if manifest_info is not None and (not manifest_path.is_file()
-                                      or content_digest(manifest_path.read_bytes()) != manifest_info["sha256"]):
-        raise QCError(f"{manifest_path} changed while the metrics were computed; run qc again")
     return {
         "schema_version": SCHEMA_VERSION,
         "metric_version": METRIC_VERSION,
