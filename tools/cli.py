@@ -780,7 +780,8 @@ def main() -> None:
                         "SDRF, when it exists)")
     p.add_argument("--ols", action="store_true",
                    help="Check ontology values against OLS (network) instead of the offline structural check, "
-                        "and let parse_sdrf validate ontology terms")
+                        "and let parse_sdrf validate ontology terms. Like `sdrf-tools check` online, this sends "
+                        "cell values to OLS, UNIMOD and, for cell lines OLS lacks, Cellosaurus")
     p.add_argument("--no-parse-sdrf", action="store_true",
                    help="Do not run parse_sdrf even when it is installed (validation records it as not run)")
     p.add_argument("--json", action="store_true",

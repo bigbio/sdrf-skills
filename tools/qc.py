@@ -128,6 +128,7 @@ COLUMN_CLASSES: dict[str, tuple[str, ...]] = {
     ),
 }
 FACTOR_WILDCARD = "factor value[*]"
+_CLASS_INNERS = {c.split("[", 1)[1].rstrip("]") if "[" in c else c for cols in COLUMN_CLASSES.values() for c in cols}
 
 #: The row-uniqueness coordinate of CLAUDE.md invariant 10.
 ROW_KEY = (
@@ -183,6 +184,8 @@ class Table:
     keys: dict[str, list[str]]
     #: (lower-cased header, column type, inner name) per distinct header, in file order
     headers: list[tuple[str, str, str]]
+    #: row keys of columns with an empty header: no metric scores them, but they are data cells
+    blank_keys: list[str]
 
     @classmethod
     def read(cls, path: str | Path) -> Table:
@@ -197,14 +200,16 @@ class Table:
             raise QCError(f"{path}: cannot be read as TSV ({e})") from e
         keys: dict[str, list[str]] = {}
         headers: list[tuple[str, str, str]] = []
+        blank: list[str] = []
         for i, col in enumerate(sdrf.columns):
             low = col.raw_name.strip().lower()
             if not low:
+                blank.append(sdrf.key_for_column(i))
                 continue
             if low not in keys:
                 headers.append((low, col.col_type, col.inner_name.strip().lower()))
             keys.setdefault(low, []).append(sdrf.key_for_column(i))
-        return cls(str(path), sdrf.rows, keys, headers)
+        return cls(str(path), sdrf.rows, keys, headers, blank)
 
     def cells(self, row: dict[str, str], name: str) -> list[str]:
         return [row.get(k, "") for k in self.keys.get(name, [])]
@@ -339,8 +344,12 @@ def run_parse_sdrf(path: str, templates: list[str], ols: bool, enabled: bool = T
         return {"status": "not run", "errors": None, "warnings": None,
                 "reason": "parse_sdrf is not installed (pip install 'sdrf-pipelines[ontology]')"}
     cmd = [exe, "validate-sdrf", "--sdrf_file", path]
-    for t in templates:
-        cmd += ["--template", t.split("@")[0]]
+    # parse_sdrf takes template names only and validates against the release it ships; a pinned
+    # version (name@1.1.0) is therefore recorded as not honoured, never presented as validated
+    names = list(dict.fromkeys(t.split("@")[0] for t in templates))
+    pins_dropped = [t for t in templates if "@" in t]
+    for t in names:
+        cmd += ["--template", t]
     if not ols:
         cmd.append("--skip-ontology")
     try:
@@ -350,13 +359,19 @@ def run_parse_sdrf(path: str, templates: list[str], ols: bool, enabled: bool = T
     lines = (proc.stdout + "\n" + proc.stderr).splitlines()
     errors = [ln for ln in lines if ln.lstrip().startswith("ERROR")]
     warnings = [ln for ln in lines if ln.lstrip().startswith("WARNING")]
-    if proc.returncode not in (0, 1):
+    crashed = any(ln.startswith("Traceback (most recent call last)") for ln in lines)
+    # exit 1 is a validation failure only when the validator reported one; a Python crash also exits 1
+    if crashed or proc.returncode not in (0, 1) or (proc.returncode == 1 and not errors):
         return {"status": "error", "errors": len(errors), "warnings": len(warnings),
-                "reason": f"parse_sdrf exited with {proc.returncode}",
-                "messages": [ln.strip() for ln in lines if ln.strip()][-MAX_LISTED:]}
-    failed = proc.returncode != 0 or bool(errors)
-    return {"status": "fail" if failed else "pass", "errors": len(errors), "warnings": len(warnings),
-            "ontology": "checked" if ols else "skipped", "messages": [ln.strip() for ln in errors][:MAX_LISTED]}
+                "reason": f"parse_sdrf exited with {proc.returncode}" + (" (traceback)" if crashed else
+                                                                         " without reporting an error"),
+                "templates": names, "messages": [ln.strip() for ln in lines if ln.strip()][-MAX_LISTED:]}
+    result = {"status": "fail" if errors else "pass", "errors": len(errors), "warnings": len(warnings),
+              "ontology": "checked" if ols else "skipped", "templates": names,
+              "messages": [ln.strip() for ln in errors][:MAX_LISTED]}
+    if pins_dropped:
+        result["pins_not_honoured"] = pins_dropped
+    return result
 
 
 def validation(check: dict[str, Any], parse: dict[str, Any]) -> dict[str, Any]:
@@ -472,9 +487,17 @@ def ontology_ols(report) -> dict[str, Any]:
     if report is None:
         return {"value": None, "mode": "ols", "checked": 0, "valid": 0, "unchecked": 0, "problems": [],
                 "problems_total": 0, "reason": "sdrf-tools check failed"}
-    issues = report.total_issues
-    valid = len(report.verified)
-    checked = valid + issues
+    # The report's lists overlap (a term OLS resolves can also be from the wrong ontology): classify each
+    # (column, accession or label) once, as invalid when any issue names it.
+    def key(column: str, accession: str | None, label: str | None) -> tuple[str, str]:
+        return (column, (accession or label or "").strip().upper())
+    bad = ({key(h.column, h.accession, h.label) for h in report.hallucinated}
+           | {key(m.column, m.accession, None) for m in report.mismatched}
+           | {key(w.column, w.accession, w.label) for w in report.wrong_ontology}
+           | {key(u.column, u.wrong_accession, None) for u in report.unimod_swaps})
+    good = {key(v.column, v.accession, v.label) for v in report.verified} - bad
+    valid = len(good)
+    checked = len(good | bad)
     problems = ([f"{h.column}: {h.accession} '{h.label}' not found" for h in report.hallucinated]
                 + [f"{m.column}: expected '{m.expected_label}', got '{m.actual_label}'" for m in report.mismatched]
                 + [f"{w.column}: '{w.label}' from the wrong ontology" for w in report.wrong_ontology]
@@ -508,7 +531,8 @@ def design_checks(table: Table) -> dict[str, Any]:
     elif not factors:
         checks.append({"name": "factor_values_vary", "passed": None, "detail": "no factor value column"})
     else:
-        constant = [f for f in factors if len({v.strip().lower() for r in rows for v in table.cells(r, f)}) < 2]
+        constant = [f for f in factors
+                    if len({v.strip().lower() for r in rows for v in table.cells(r, f) if _usable(v)}) < 2]
         checks.append({"name": "factor_values_vary", "passed": not constant,
                        "detail": ("constant: " + ", ".join(constant)) if constant else
                        f"{len(factors)} factor value column(s) vary"})
@@ -559,12 +583,18 @@ def evidence_coverage(path: str, table: Table, manifest_path: Path) -> dict[str,
             "covered_columns": len(covered_names), "gap_columns": gap_names}
 
 
+def _list(value: Any) -> list[Any]:
+    return value if isinstance(value, list) else []
+
+
 def evidence_primary(manifest: dict[str, Any]) -> dict[str, Any]:
-    kinds = {s.get("id"): s.get("kind") for s in manifest.get("sources") or [] if isinstance(s, dict)}
-    claims = [c for c in manifest.get("claims") or [] if isinstance(c, dict)]
+    # Shapes the schema rejects (sources: 1, a non-string id) are read as absent: schema-check owns the shape.
+    kinds = {s.get("id"): s.get("kind") for s in _list(manifest.get("sources"))
+             if isinstance(s, dict) and isinstance(s.get("id"), str)}
+    claims = [c for c in _list(manifest.get("claims")) if isinstance(c, dict)]
     primary = inferred = secondary = unknown = 0
     for claim in claims:
-        cited = [kinds.get(sid) for sid in claim.get("source_ids") or []]
+        cited = [kinds.get(sid) for sid in _list(claim.get("source_ids")) if isinstance(sid, str)]
         scope = claim.get("scope") if isinstance(claim.get("scope"), dict) else {}
         if scope.get("basis") == "inferred":
             inferred += 1
@@ -594,7 +624,8 @@ def _named(header: str, inner: str, texts: list[str], others: Iterable[str] = ()
     plain = re.sub(r"\s*([\[\]])\s*", r"\1", header)
     if not inner:
         return any(plain in t for t in texts)
-    longer = [o for o in others if o != inner and inner in o]
+    vocabulary = set(others) | set(COLUMN_ONTOLOGY_MAP) | _CLASS_INNERS
+    longer = [o for o in vocabulary if o != inner and inner in o]
     word = re.compile(r"(?<![a-z0-9])" + re.escape(inner) + r"(?![a-z0-9])")
     for t in texts:
         if plain in t:
@@ -623,6 +654,12 @@ def reserved_not_available(table: Table, manifest: dict[str, Any] | None) -> dic
             na += n_col
             if texts is not None and _named(header, inner, texts, inners):
                 explained += n_col
+    for row in table.rows:  # columns with an empty header: data cells no column name can explain
+        for k in table.blank_keys:
+            total += 1
+            if row.get(k, "").strip().lower() == "not available":
+                na += 1
+                per_column["(empty header)"] = per_column.get("(empty header)", 0) + 1
     out: dict[str, Any] = {
         "value": _r(na / total) if total else None, "cells": total, "not_available": na,
         "columns": per_column,
@@ -649,6 +686,10 @@ def compute(path: str | Path, templates: list[str] | None = None, manifest: str 
     path = str(path)
     if not Path(path).is_file():
         raise QCError(f"no such file: {path}")
+    # The metrics read the files several times (the table, completeness, the validators, coverage); the
+    # digests are taken first and checked again at the end, so a report never pairs one version's
+    # digest with another version's metrics.
+    digest = sdrf_digest(path)
     table = Table.read(path)
     metrics, info = _completeness_metrics(path, templates)
     names = [t["name"] for t in info["templates"]] if not templates else list(templates)
@@ -662,18 +703,19 @@ def compute(path: str | Path, templates: list[str] | None = None, manifest: str 
     manifest_path = Path(manifest) if manifest else default_manifest(path)
     manifest_doc: dict[str, Any] | None = None
     manifest_info: dict[str, Any] | None = None
+    from tools.line_endings import content_digest
     if manifest_path.is_file():
         try:
-            manifest_doc = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+            raw = manifest_path.read_bytes()
+            manifest_doc = json.loads(raw.decode("utf-8-sig"))
         except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
             raise QCError(f"cannot read evidence manifest {manifest_path}: {e}") from e
         if not isinstance(manifest_doc, dict):
             raise QCError(f"evidence manifest {manifest_path} is not a JSON object")
-        from tools.line_endings import content_digest
         bound = manifest_doc.get("artifact_sha256")
-        manifest_info = {"path": str(manifest_path), "sha256": content_digest(manifest_path.read_bytes()),
+        manifest_info = {"path": str(manifest_path), "sha256": content_digest(raw),
                          # does the manifest say it describes this SDRF? null when it names no digest
-                         "describes_artifact": (bound == sdrf_digest(path)) if isinstance(bound, str) else None}
+                         "describes_artifact": (bound == digest) if isinstance(bound, str) else None}
     elif manifest:
         raise QCError(f"evidence manifest not found: {manifest_path}")
     if manifest_doc is None:
@@ -684,11 +726,16 @@ def compute(path: str | Path, templates: list[str] | None = None, manifest: str 
         metrics["evidence.primary"] = evidence_primary(manifest_doc)
     metrics["reserved.not_available"] = reserved_not_available(table, manifest_doc)
 
+    if sdrf_digest(path) != digest:
+        raise QCError(f"{path} changed while the metrics were computed; run qc again")
+    if manifest_info is not None and (not manifest_path.is_file()
+                                      or content_digest(manifest_path.read_bytes()) != manifest_info["sha256"]):
+        raise QCError(f"{manifest_path} changed while the metrics were computed; run qc again")
     return {
         "schema_version": SCHEMA_VERSION,
         "metric_version": METRIC_VERSION,
         "artifact": path,
-        "artifact_sha256": sdrf_digest(path),
+        "artifact_sha256": digest,
         "rows": info["rows"],
         "templates_source": info["templates_source"],
         "templates": info["templates"],
@@ -762,6 +809,11 @@ def main(path: str, templates: list[str] | None = None, manifest: str | None = N
         return 2
     text = json.dumps(report, indent=1, ensure_ascii=False)
     if out:
+        inputs = [Path(path)] + ([Path(report["evidence_manifest"]["path"])] if report["evidence_manifest"] else [])
+        target = Path(out).resolve()
+        if any(target == p.resolve() for p in inputs):
+            print(f"error: -o {out} is an input of this report; write the report elsewhere", file=sys.stderr)
+            return 2
         try:
             Path(out).write_text(text + "\n", encoding="utf-8")
         except OSError as e:

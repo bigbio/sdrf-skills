@@ -44,7 +44,16 @@ Changing a class, a rule or a formula gets a new `metric_version`: values of dif
 not comparable.
 
 `validation` never fails because `parse_sdrf` is missing: it is recorded as `not run`. Without
-`--ols`, `parse_sdrf` runs with `--skip-ontology` and nothing goes to the network.
+`--ols`, `parse_sdrf` runs with `--skip-ontology` and nothing goes to the network. With `--ols`,
+cell values go to OLS, UNIMOD and, for a cell line OLS lacks, Cellosaurus, as with `sdrf-tools check`.
+`parse_sdrf` takes template names only and validates against the release it ships: a pinned
+`-t name@version` is listed under `pins_not_honoured`. A `parse_sdrf` run that exits without
+reporting an error (a crash) is `error`, not `fail`.
+
+The provenance `qc` block keeps, next to the values, which checks produced them (`context`: the
+ontology mode and each validator's status), so a pass with `parse_sdrf` not run is not read as a
+full pass. `qc` refuses to write a report when the SDRF or the manifest changed while it ran, and
+refuses an `-o` path that is one of its inputs.
 
 ## What the numbers do not say
 

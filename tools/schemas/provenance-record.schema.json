@@ -591,6 +591,49 @@
                 "description": "Content digest of the evidence manifest the evidence metrics read, when there was one. It may differ from the entry's evidence_sha256 when append itself rewrote the manifest (a manual-edit or bulk-update moving artifact_sha256, or a person's first correction writing a minimal manifest).",
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$"
+              },
+              "context": {
+                "description": "Which checks produced the values: the ontology.valid mode (structural offline, or ols) and the status of each validator (pass, fail, not run, error). Values with different contexts are different observations.",
+                "type": "object",
+                "required": [
+                  "ontology_mode",
+                  "validators"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "ontology_mode": {
+                    "enum": [
+                      "structural",
+                      "ols"
+                    ]
+                  },
+                  "validators": {
+                    "type": "object",
+                    "required": [
+                      "check",
+                      "parse_sdrf"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "check": {
+                        "enum": [
+                          "pass",
+                          "fail",
+                          "not run",
+                          "error"
+                        ]
+                      },
+                      "parse_sdrf": {
+                        "enum": [
+                          "pass",
+                          "fail",
+                          "not run",
+                          "error"
+                        ]
+                      }
+                    }
+                  }
+                }
               }
             }
           },

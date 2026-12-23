@@ -275,7 +275,8 @@ class TestOntology:
         def fake(path, verify_online=True, **_):
             assert verify_online is True
             report = hallucination.HallucinationReport(file_path=str(path))
-            report.verified = [hallucination.VerifiedTerm(column="c", accession="MS:1", label="x", ontology="MS")] * 3
+            report.verified = [hallucination.VerifiedTerm(column="c", accession=f"MS:{n}", label="x", ontology="MS")
+                               for n in (10, 11, 12)]
             report.hallucinated = [hallucination.HallucinatedTerm(column="c", accession="MS:2", label="y", rows=[1])]
             return report
         monkeypatch.setattr(hallucination, "detect_hallucinations", fake)
@@ -627,3 +628,99 @@ def test_validation_aggregate():
     assert v("pass", "pass") is True and v("pass", "not run") is True
     assert v("pass", "fail") is False and v("fail", "error") is False
     assert v("pass", "error") is None and v("error", "not run") is None and v("not run", "not run") is None
+
+
+# ---------------------------------------------------------------------------
+# Bot review findings
+# ---------------------------------------------------------------------------
+
+class TestReviewFindings:
+    def test_blank_header_cells_count_for_not_available(self, tmp_path):
+        path = tmp_path / "PXD000001.sdrf.tsv"
+        path.write_text("source name\t\tcomment[data file]\ns1\tnot available\ta.raw\n", encoding="utf-8")
+        na = qc.reserved_not_available(qc.Table.read(path), None)
+        assert (na["cells"], na["not_available"], na["value"]) == (3, 1, 0.3333)
+
+    def test_factor_with_one_known_level_does_not_vary(self, tmp_path):
+        r = run(write(tmp_path, changed(**{"factor value[disease]": ["normal", "not available"]})))
+        checks = {c["name"]: c["passed"] for c in r["metrics"]["design.checks"]["checks"]}
+        assert checks["factor_values_vary"] is False
+
+    def test_manifest_with_wrong_shapes_does_not_crash(self, tmp_path):
+        sdrf = write(tmp_path, FULL)
+        ev = sdrf.with_name("PXD000001.evidence.json")
+        ev.write_text(json.dumps({"sources": 1, "claims": [{"source_ids": 3}, {"source_ids": [1, "x"]}]}))
+        p = run(sdrf)["metrics"]["evidence.primary"]
+        assert p["claims"] == 2 and p["primary"] == 0
+
+    def test_absent_longer_name_still_masks(self):
+        assert not qc._named("characteristics[organism]", "organism", ["organism part was not reported"], ["organism"])
+
+    def test_out_path_that_is_an_input_is_refused(self, tmp_path, capsys):
+        sdrf = write(tmp_path, FULL)
+        before = sdrf.read_bytes()
+        assert qc.main(str(sdrf), parse_sdrf=False, out=str(sdrf)) == 2
+        assert sdrf.read_bytes() == before and "is an input" in capsys.readouterr().err
+        ev = manifest(tmp_path, sdrf, [claim("characteristics[organism]")])
+        raw = ev.read_bytes()
+        assert qc.main(str(sdrf), parse_sdrf=False, out=str(ev)) == 2
+        assert ev.read_bytes() == raw
+
+    def test_sdrf_changed_while_running_is_refused(self, tmp_path, monkeypatch):
+        sdrf = write(tmp_path, FULL)
+        original = qc.design_checks
+
+        def edit_then_check(table):
+            sdrf.write_text(sdrf.read_text().replace("40Y", "41Y"))
+            return original(table)
+        monkeypatch.setattr(qc, "design_checks", edit_then_check)
+        with pytest.raises(qc.QCError, match="changed while"):
+            run(sdrf)
+
+    @pytest.mark.skipif(sys.platform == "win32", reason="shell script stands in for parse_sdrf")
+    def test_parse_sdrf_crash_is_error_not_fail(self, tmp_path, monkeypatch):
+        bindir = tmp_path / "bin"
+        bindir.mkdir()
+        exe = bindir / "parse_sdrf"
+        exe.write_text("#!/bin/sh\necho 'Traceback (most recent call last):' >&2\necho 'RuntimeError: x' >&2\nexit 1\n")
+        exe.chmod(exe.stat().st_mode | stat.S_IEXEC)
+        monkeypatch.setenv("PATH", f"{bindir}{os.pathsep}{os.environ['PATH']}")
+        r = run(write(tmp_path, FULL), parse_sdrf=True)
+        assert r["metrics"]["validation"]["parse_sdrf"]["status"] == "error"
+        assert value(r, "validation") is None
+
+    @pytest.mark.skipif(sys.platform == "win32", reason="shell script stands in for parse_sdrf")
+    def test_pinned_template_is_reported_as_not_honoured(self, tmp_path, monkeypatch):
+        bindir = tmp_path / "bin"
+        bindir.mkdir()
+        exe = bindir / "parse_sdrf"
+        exe.write_text("#!/bin/sh\nexit 0\n")
+        exe.chmod(exe.stat().st_mode | stat.S_IEXEC)
+        monkeypatch.setenv("PATH", f"{bindir}{os.pathsep}{os.environ['PATH']}")
+        p = run(write(tmp_path, FULL, templates=[]), templates=["ms-proteomics@2.0.0"],
+                parse_sdrf=True)["metrics"]["validation"]["parse_sdrf"]
+        assert p["templates"] == ["ms-proteomics"] and p["pins_not_honoured"] == ["ms-proteomics@2.0.0"]
+
+    def test_ols_lists_overlap_counted_once(self, tmp_path, monkeypatch):
+        from tools import hallucination
+
+        def fake(path, verify_online=True, **_):
+            report = hallucination.HallucinationReport(file_path=str(path))
+            report.verified = [hallucination.VerifiedTerm(column="comment[instrument]", accession="UBERON:0002107",
+                                                          label="liver", ontology="UBERON")]
+            report.wrong_ontology = [hallucination.WrongOntologyTerm(
+                column="comment[instrument]", accession="UBERON:0002107", label="liver", expected_ontologies=["MS"],
+                actual_ontology="UBERON", rows=[1])]
+            return report
+        monkeypatch.setattr(hallucination, "detect_hallucinations", fake)
+        o = run(write(tmp_path, FULL), ols=True)["metrics"]["ontology.valid"]
+        assert (o["valid"], o["checked"], o["value"]) == (0, 1, 0.0)
+
+    def test_provenance_keeps_the_context(self, tmp_path, monkeypatch):
+        monkeypatch.setenv(provenance.NOW_ENV, "2026-12-21T10:00:00Z")
+        sdrf = write(tmp_path, FULL)
+        path, entry = append(sdrf, step="annotate", actor=AGENT, qc=qc_file(tmp_path, sdrf))
+        assert entry["qc"]["context"] == {"ontology_mode": "structural",
+                                          "validators": {"check": "pass", "parse_sdrf": "not run"}}
+        assert record_errors(json.loads(path.read_text())) == []
+        assert "[ontology structural; check pass, parse_sdrf not run]" in summarise([path]).render()
