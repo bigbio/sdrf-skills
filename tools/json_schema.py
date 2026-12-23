@@ -328,7 +328,7 @@ def _conflict_warnings(manifest: Any) -> list[str]:
         return []
     warnings: list[str] = []
     flagged = " ".join(_header(text) for text in manifest.get("limitations", []))
-    uncertain = {_header(entry["column"]) for entry in manifest.get("uncertainties", [])}
+    uncertain = {_header(entry["column"]) for entry in manifest.get("uncertainties", []) if isinstance(entry, dict)}
     for index, claim in enumerate(manifest["claims"]):
         conflict = claim.get("conflict")
         if conflict is None:
