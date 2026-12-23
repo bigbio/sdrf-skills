@@ -41,6 +41,8 @@ REAGENT = re.compile(r"tmt|itraq", re.I)
 TA_POSITION = re.compile(r"\b(protein|any) ([nc])-term", re.I)
 BARE_SILAC = re.compile(r"^(?:NT=)?\s*SILAC (heavy|medium)\s*(?:;|$)", re.I)
 LIMIT = 10
+CHECK_IDS = frozenset({"label.channel-term", "label.reagent-protein-nterm", "label.reagent-position", "label.terminus-both",
+                       "label.terminus-in-ta", "label.bare-silac", "label.label-free-but-labelled"})
 
 
 def label_classes(text):
@@ -114,6 +116,11 @@ def params_classes(files_json, fetch=fetch_url, limit=2):
     return found
 
 
+def residues(ta):
+    """The amino-acid sites of a TA= value, without the Unimod sites N-term/C-term or positions."""
+    return [t.strip() for t in ta.split(",") if t.strip() and not re.search(r"[nc]-?term", t, re.I)]
+
+
 def _read(sdrf):
     with open(sdrf, newline="", encoding="utf-8-sig", errors="replace") as fh:
         rows = list(csv.reader(fh, delimiter="\t"))
@@ -146,8 +153,14 @@ def problems(sdrf, record=None, params=None):
 
 
 def position_problems(sdrf):
-    """Modification cells written in a way the search engines misread, one message each:
+    """The messages of position_findings(), one per finding."""
+    return [text for _, text in position_findings(sdrf)]
+
+
+def position_findings(sdrf):
+    """[(check id, message)] for modification cells written in a way the search engines misread, one message each:
     a reagent (TMT and iTRAQ always, dimethyl in a labelled SDRF) on the protein N-terminus only, in TA= or PP=;
+    a reagent on residues with PP=Any N-term in one cell (read as N-term K, not lysines plus N-termini; dimethyl only with dimethyl channels);
     a protein terminus in both TA= and PP=; a channel term (AC=PRIDE:...) written as a modification;
     a SILAC heavy or medium channel without any Label: modification (the conversion then assumes Arg10/Arg6).
     a position written in TA= (TA=Protein N-term, TA=Any N-term), which the specification puts in PP=.
@@ -156,32 +169,40 @@ def position_problems(sdrf):
     li = [i for i, h in enumerate(head) if h == "comment[label]"]
     labelled = bool(li) and bool(rows) and not all(is_label_free(r[i]) for r in rows for i in li if i < len(r))
     mi = [i for i, h in enumerate(head) if h == "comment[modification parameters]"]
+    dimethyl_channels = any(DIMETHYL.search(r[i]) for r in rows for i in li if i < len(r))
     out = []
     for cell in sorted({r[i] for r in rows for i in mi if i < len(r)}):
         keys = {k.strip().upper(): v.strip() for k, v in (kv.split("=", 1) for kv in cell.split(";") if "=" in kv)}
         name, ta, pp = keys.get("NT", ""), keys.get("TA", ""), keys.get("PP", "").lower()
         if keys.get("AC", "").upper().startswith("PRIDE:"):
-            out.append(f"`{cell}` is a channel or method term, not a modification: it belongs in comment[label]; "
-                       "declare the reagent's UNIMOD modification here instead")
+            out.append(("label.channel-term", f"`{cell}` is a channel or method term, not a modification: it belongs in comment[label]; "
+                                              "declare the reagent's UNIMOD modification here instead"))
         elif (pp == "protein n-term" or "protein n-term" in ta.lower()) and (
                 REAGENT.search(name) or (labelled and DIMETHYL.search(name))):
-            out.append(f"`{cell}`: {name} labels every peptide N-terminus after digestion, but this declares the "
-                       "protein N-terminus only; declare PP=Any N-term (TA=K as its own column)")
+            out.append(("label.reagent-protein-nterm", f"`{cell}`: {name} labels every peptide N-terminus after digestion, but this declares the "
+                                                       "protein N-terminus only; declare PP=Any N-term (TA=K as its own column)"))
+        elif pp == "any n-term" and residues(ta) and (REAGENT.search(name) or (dimethyl_channels and DIMETHYL.search(name))):
+            sites = ",".join(residues(ta))
+            out.append(("label.reagent-position", f"`{cell}`: {name} labels every {sites} residue and every peptide N-terminus, but TA={ta} with "
+                                                  f"PP=Any N-term declares {sites} only at a peptide N-terminus (the conversion reads N-term {sites}); "
+                                                  f"declare the sites apart: TA={sites} in one column and PP=Any N-term without TA= in another, "
+                                                  f"or TA={sites},N-term"))
         elif pp and re.search(r"protein [nc]-term", ta, re.I):
-            out.append(f"`{cell}`: the terminus is in both TA= and PP=, which converts to an unknown modification "
-                       "name; keep TA= for amino acids (or N-term/C-term) and the position in PP=")
+            out.append(("label.terminus-both", f"`{cell}`: the terminus is in both TA= and PP=, which converts to an unknown modification "
+                                               "name; keep TA= for amino acids (or N-term/C-term) and the position in PP="))
         elif TA_POSITION.search(ta):
             where, end = TA_POSITION.search(ta).groups()
-            out.append(f"`{cell}`: the position is written in TA=; the specification puts residues (or the Unimod site "
-                       f"N-term/C-term) in TA= and the position in PP=: write PP={where.capitalize()} {end.upper()}-term, "
-                       "with TA= only for a residue (one column per position)")
+            out.append(("label.terminus-in-ta", f"`{cell}`: the position is written in TA=; the specification puts residues (or the Unimod site "
+                                                f"N-term/C-term) in TA= and the position in PP=: write PP={where.capitalize()} {end.upper()}-term, "
+                                                "with TA= only for a residue (one column per position)"))
     channels = {m.group(1).lower() for r in rows for i in li if i < len(r) for m in [BARE_SILAC.search(r[i])] if m}
     if channels and not any(re.search(r"NT=Label:", r[i], re.I) for r in rows for i in mi if i < len(r)):
-        out.append(f"SILAC {' and '.join(sorted(channels))} channels are used, but no Label: modification is declared, so "
-                   "the conversion assumes Arg10 (heavy) and Arg6 (medium); declare each heavy or medium label as its own "
-                   "column, e.g. NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable for Lys8 or "
-                   "NT=Label:13C(6)15N(4);AC=UNIMOD:267;TA=R;MT=Variable for Arg10, as the methods state")
+        out.append(("label.bare-silac", f"SILAC {' and '.join(sorted(channels))} channels are used, but no Label: modification is declared, so "
+                                        "the conversion assumes Arg10 (heavy) and Arg6 (medium); declare each heavy or medium label as its own "
+                                        "column, e.g. NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable for Lys8 or "
+                                        "NT=Label:13C(6)15N(4);AC=UNIMOD:267;TA=R;MT=Variable for Arg10, as the methods state"))
     return out
+
 
 
 BLOCKER_TEXT = ("Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row "
