@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import difflib
 import json
 import sys
 
@@ -45,6 +46,11 @@ def _write(tmp_path, manifest=None, indent=2, name="PXD000001"):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(manifest or _manifest(), indent=indent, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
+
+
+def _removed_lines(before: str, after: str) -> list[str]:
+    """Lines of before that after no longer has: a splice only adds lines, and adds a comma to the line it follows."""
+    return [line[2:] for line in difflib.ndiff(before.splitlines(), after.splitlines()) if line.startswith("- ")]
 
 
 def _proposal(path, **conflict):
@@ -118,7 +124,7 @@ def test_none_decisions_write_nothing(tmp_path):
     (lambda p: p["conflict"].update(chosen="Q Exactive HF"), "differs from the claim's value"),
     (lambda p: p["conflict"].pop("rule"), "rule is required"),
     (lambda p: p["conflict"]["rejected"][0].update(source_id="paper"), "not in this conflict's observations"),
-    (lambda p: p["conflict"]["observations"][1].update(source_id="paper"), "does not name"),
+    (lambda p: p["conflict"]["observations"][1].update(source_id="paper"), "no sentence of its text"),
     (lambda p: p["conflict"].update(status="maybe"), "conflict.status must be one of"),
     (lambda p: p.update(decision="maybe"), "decision must be"),
 ])
@@ -156,14 +162,245 @@ def test_existing_errors_do_not_block_a_proposal_nor_its_checks(tmp_path):
     assert report["applied"] == [] and "differs from the claim's value" in report["refused"][0]["reason"]
 
 
-def test_hand_formatted_manifests_need_allow_reformat(tmp_path):
+def test_hand_formatted_manifests_get_the_entries_spliced_in(tmp_path):
     path = _write(tmp_path)
-    text = path.read_text(encoding="utf-8").replace('"source_ids": [\n        "pride"\n      ]', '"source_ids": ["pride"]')
+    text = path.read_text(encoding="utf-8").replace('"source_ids": [\n        "raw"\n      ]', '"source_ids": ["raw"]')
     path.write_text(text, encoding="utf-8")
+    out = tmp_path / "out"
+    report = apply([_proposal(path)], out_dir=out, root=tmp_path)
+    assert len(report["applied"]) == 1 and report["refused"] == []
+    written = (out / "datasets" / "PXD000001" / "PXD000001.evidence.json").read_text(encoding="utf-8")
+    assert '"source_ids": ["raw", "pride"]' in written  # the inline array stays inline
+    patched = json.loads(written)
+    assert manifest_errors(patched) == [] and patched["claims"][1]["conflict"]["rule"] == "acquisition"
+    # Only two lines changed (the inline array, and the comma after the evidence); the rest are added lines.
+    assert [line.strip()[:12] for line in _removed_lines(text, written)] == ['"source_ids"', '"evidence": ']
+
+
+@pytest.mark.parametrize("layout", ["compact-claims", "crlf-bom", "tabs"])
+def test_splice_keeps_other_layouts(tmp_path, layout):
+    manifest = _manifest()
+    if layout == "compact-claims":  # each claim on one line
+        claims = ",\n    ".join(json.dumps(c, ensure_ascii=False) for c in manifest["claims"])
+        body = json.dumps({**manifest, "claims": ["@"]}, indent=2, ensure_ascii=False).replace('"@"', claims)
+        raw = body.encode("utf-8") + b"\n"
+    elif layout == "crlf-bom":
+        body = json.dumps(manifest, indent=3, ensure_ascii=False).replace('"raw"\n', '"raw" \n')
+        raw = b"\xef\xbb\xbf" + (body + "\n").replace("\n", "\r\n").encode("utf-8")
+    else:
+        body = json.dumps(manifest, indent="\t", ensure_ascii=False)
+        raw = (body + "\n").encode("utf-8")
+    path = tmp_path / "datasets" / "PXD000001" / "PXD000001.evidence.json"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(raw)
+    report = apply([_proposal(path)], in_place=True, root=tmp_path)
+    assert len(report["applied"]) == 1, report
+    after = path.read_bytes()
+    if layout == "crlf-bom":
+        assert after.startswith(b"\xef\xbb\xbf") and b"\n" not in after.replace(b"\r\n", b"")
+    patched = json.loads(after.decode("utf-8-sig"))
+    assert manifest_errors(patched) == [] and patched["claims"][1]["source_ids"] == ["raw", "pride"]
+    if layout == "compact-claims":
+        assert len(after.splitlines()) == len(raw.splitlines())  # the claim stays on its line
+    else:  # the last source id and the evidence line get a comma; every other line is added
+        assert len(_removed_lines(raw.decode("utf-8-sig"), after.decode("utf-8-sig"))) == 2
+    if layout == "tabs":
+        assert '\n\t\t\t\t"observations": [\n\t\t\t\t\t{' in after.decode("utf-8")
+
+
+@pytest.mark.parametrize("array,expected", [
+    ('[ "raw" , "paper" ]', '[ "raw" , "paper" , "pride" ]'),
+    ('[\n        "raw"\n      , "paper"\n      ]', '[\n        "raw"\n      , "paper"\n      , "pride"\n      ]'),
+    ('[]', '["pride"]'),
+])
+def test_splice_copies_the_array_separator(tmp_path, array, expected):
+    manifest = _manifest()
+    manifest["claims"][1]["source_ids"] = ["raw", "paper"] if array != "[]" else []
+    path = _write(tmp_path, manifest)
+    original = json.dumps(manifest["claims"][1]["source_ids"], indent=2).replace("\n", "\n      ")
+    text = path.read_text(encoding="utf-8").replace(f'"source_ids": {original}', f'"source_ids": {array}', 1)
+    text = text.replace('"dataset": ', '"dataset":  ', 1)  # hand-formatted, so the splice writes it
+    path.write_text(text, encoding="utf-8")
+    from tools.conflict_backfill import _File
+    file = _File(path)
+    patched = json.loads(json.dumps(file.manifest))
+    patched["claims"][1]["source_ids"].append("pride")
+    patched["claims"][1]["conflict"] = {"rule": "acquisition"}
+    written = file.dump(patched, [1]).decode("utf-8")
+    assert f'"source_ids": {expected}' in written and json.loads(written) == patched
+
+
+def test_allow_reformat_is_the_way_out_when_the_splice_fails(tmp_path, monkeypatch):
+    import tools.conflict_backfill as backfill
+    path = _write(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8").replace('"raw"\n', '"raw" \n', 1), encoding="utf-8")
+
+    def broken(*args):
+        raise BackfillError("cannot insert")
+    monkeypatch.setattr(backfill, "_splice", broken)
     report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path)
-    assert "hand-formatted" in report["refused"][0]["reason"]
+    assert "cannot insert" in report["refused"][0]["reason"]
     report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path, allow_reformat=True)
     assert len(report["applied"]) == 1
+
+
+def test_splice_handles_several_claims_in_one_manifest(tmp_path):
+    manifest = _manifest()
+    manifest["claims"][2]["evidence"] = "No per-sample age; the paper says adults, which contradicts PRIDE's 'child'."
+    path = _write(tmp_path, manifest)
+    path.write_text(path.read_text(encoding="utf-8").replace('"paper"\n      ]', '"paper"]'), encoding="utf-8")
+    second = {"manifest": str(path), "claim_index": 2, "location": "characteristics[age] rows 1-4",
+              "decision": "conflict", "conflict": {
+                  "observations": [{"source_id": "paper", "value": "adults"}, {"source_id": "pride", "value": "child"}],
+                  "chosen": "not available", "rule": "sample", "status": "unresolved"}}
+    report = apply([_proposal(path), second], in_place=True, root=tmp_path)
+    assert len(report["applied"]) == 2, report
+    patched = json.loads(path.read_text(encoding="utf-8"))
+    assert patched["claims"][2]["source_ids"] == ["paper", "pride"] and "conflict" in patched["claims"][1]
+
+
+def test_a_source_described_rather_than_named_is_attributed(tmp_path, capsys):
+    manifest = _manifest()
+    manifest["claims"][1]["evidence"] = ("The raw header names Q Exactive HF-X. The publication's Methods say "
+                                         "Q Exactive HF, which disagrees.")
+    path = _write(tmp_path, manifest)
+    proposal = _proposal(path)
+    proposal["conflict"]["observations"][1]["source_id"] = "paper"
+    proposal["conflict"]["rejected"][0]["source_id"] = "paper"
+    report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
+    assert len(report["applied"]) == 1, report
+    assert report["applied"][0]["added_source_ids"] == ["paper"]
+    assert report["applied"][0]["attributed"] == {"paper": "methods"}
+    proposals = tmp_path / "p.jsonl"
+    proposals.write_text(json.dumps(proposal) + "\n", encoding="utf-8")
+    assert run_cli(["apply", str(proposals), "--out-dir", str(tmp_path / "out2"), "--root", str(tmp_path)]) == 0
+    assert "attributed: " in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("change,reason", [
+    # the describing word and the value in different sentences
+    (lambda m: m["claims"][1].update(evidence="The publication disagrees. The raw header says Q Exactive HF-X, "
+                                              "not Q Exactive HF."), "no sentence of its text"),
+    # two publications: 'paper' fits both, so it attributes to neither
+    (lambda m: m["sources"].append({"id": "preprint", "kind": "publication", "location": "bioRxiv"}),
+     "no sentence of its text"),
+])
+def test_attribution_needs_one_sentence_and_one_source(tmp_path, change, reason):
+    manifest = _manifest()
+    manifest["claims"][1]["evidence"] = "The raw header names Q Exactive HF-X; the manuscript says Q Exactive HF."
+    change(manifest)
+    path = _write(tmp_path, manifest)
+    proposal = _proposal(path)
+    proposal["conflict"]["observations"][1]["source_id"] = "paper"
+    proposal["conflict"]["rejected"][0]["source_id"] = "paper"
+    report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
+    assert report["applied"] == [] and reason in report["refused"][0]["reason"]
+
+
+@pytest.mark.parametrize("sentence,value", [
+    ("The paper reports 33, but PRIDE lists 32.", "PRIDE lists 32"),  # the value names another source
+    ("PRIDE reports 33 runs (paper Table 1: 32).", "33"),  # two sources in the value's clause
+    ("PRIDE, unlike the paper, lists 32 runs.", "32"),  # the paper is in another clause
+    ("The paper does not report 33; PRIDE does.", "33"),  # negated
+    ("The paper reports 32 rather than 33.", "33"),  # negated
+    ("Supplementary Table S2 gives 33 and the paper 32.", "33"),  # an unknown source, the paper after the value
+    ("ProteomeXchange lists 33 while the paper reports 32.", "33"),
+    ("The authors' spreadsheet has 33 and the paper 32.", "33"),
+    ("33 runs per the submitters and 32 per the paper.", "33"),
+    ("The paper corrects the count of 33 to 32.", "33"),  # a correction
+    ("The paper cites an earlier study that used 33 runs.", "33"),  # third parties
+    ("The paper cites PXD000123 with 33 runs.", "33"),
+    ("The paper reuses the 33 runs of Smith et al.", "33"),
+    ("The paper describes PXD000123 with 33 runs.", "33"),
+    ("The publication does not identify the instrument in its Methods as 33.", "33"),  # negation before an alias
+    ("No publication reports 33.", "33"),  # negated subject
+    ("The publication says iProX reports 33.", "33"),  # a repository that is no source of the manifest
+    ("The publication describes PMC1234 with 33 runs.", "33"),  # PMC1234 is not the source's PMC12345
+])
+def test_attribution_refuses_contested_clauses(sentence, value):
+    from tools.conflict_backfill import _attribute
+    sources = {"pride": {"id": "pride", "kind": "repository"},
+               "pub": {"id": "pub", "kind": "publication", "location": "PMC12345"}}
+    assert _attribute(sources, "pub", value, [sentence]) is None
+
+
+@pytest.mark.parametrize("sentence,value,word", [
+    ("The publication's methods (line 89) say 33; the deposit's own text was preferred.", "33", "methods"),
+    ("PRIDE lists 32 runs, and the paper reports 33.", "33", "paper"),
+    ("The paper (PMC:12345) reports 33.", "33", "paper"),
+])
+def test_attribution_accepts_a_clear_clause(sentence, value, word):
+    from tools.conflict_backfill import _attribute
+    sources = {"pride": {"id": "pride", "kind": "repository"},
+               "pub": {"id": "pub", "kind": "publication", "location": "PMC12345"}}
+    assert _attribute(sources, "pub", value, [sentence]) == word
+
+
+@pytest.mark.parametrize("evidence,limitation,locators", [
+    # PRIDE is the mention nearest to the value, not the publication
+    ("The raw header names Q Exactive HF-X, and PRIDE lists Q Exactive HF while the publication is silent.", None,
+     None),
+    # an evidence without a final period does not run into the next limitation
+    ("The raw header names Q Exactive HF-X; PRIDE lists Q Exactive HF",
+     "comment[instrument]: the publication does not name the instrument, which contradicts nothing", None),
+    # locators are not prose for attribution
+    ("The raw header names Q Exactive HF-X; the old list gives Q Exactive HF, which disagrees.", None,
+     {"raw": "Methods section of the instrument log"}),
+])
+def test_attribution_goes_to_the_nearest_source_mention(tmp_path, evidence, limitation, locators):
+    manifest = _manifest()
+    manifest["claims"][1]["evidence"] = evidence
+    if limitation:
+        manifest["limitations"] = [limitation]
+    if locators:
+        manifest["claims"][1]["locators"] = locators
+    path = _write(tmp_path, manifest)
+    proposal = _proposal(path)
+    for key in ("observations", "rejected"):
+        proposal["conflict"][key][-1]["source_id"] = "paper"
+    report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
+    assert report["applied"] == [] and "no sentence of its text" in report["refused"][0]["reason"]
+
+
+def test_class_words_follow_kind_tokens_and_the_repository():
+    from tools.conflict_backfill import _aliases, _attribute
+    iprox = {"id": "iprox-record", "kind": "iprox-project-record", "location": "https://www.iprox.cn/page/project.html"}
+    assert "pride" not in _aliases(iprox) and "iprox" in _aliases(iprox) and "project.html" not in _aliases(iprox)
+    assert _attribute({"iprox-record": iprox, "raw": {"id": "raw", "kind": "raw-file"}}, "iprox-record", "32",
+                      ["PRIDE lists 32 runs."]) is None
+    assert "parameter file" not in _aliases({"id": "a", "kind": "research-article"})
+    assert "raw header" in _aliases({"id": "r", "kind": "raw-file", "location": "method in the deposited RAW files"})
+    assert _aliases({"id": "runs", "kind": "repository", "location": "evidence/files.json"}) == {"files.json"}
+    assert _aliases({"id": "r", "kind": "repository", "location": "https://x/projects/PXD1/files"}) == set()
+    assert _aliases({"id": "r", "kind": "repository", "location": "https://x/projects/PXD1/files?page=1"}) == set()
+    assert "record" not in _aliases({"id": "d", "kind": "deposited search result (PRIDE-generated mzTab)"})
+    assert "record" not in _aliases({"id": "d", "kind": "deposited-file"})
+    assert "record" in _aliases({"id": "sub", "kind": "deposit", "location": "evidence/sub.json"})
+    assert {"mzid", "mzidentml"} <= _aliases({"id": "m", "kind": "search-output", "location": "ftp://x/a.mzid.gz"})
+    assert "pepxml" in _aliases({"id": "p", "kind": "search-output", "location": "ftp://x/SPLib1_01.pepxml (TPP)"})
+
+
+def test_attribution_by_file_name_and_not_to_a_file_list(tmp_path):
+    manifest = _manifest()
+    manifest["sources"] += [{"id": "dia-log", "kind": "search-output", "location": "ftp://x/report.log.txt"},
+                            {"id": "pride-files", "kind": "repository", "location": "https://x/files (files.json)"}]
+    manifest["claims"][1]["evidence"] = "The raw header names Q Exactive HF-X; report.log.txt names Q Exactive HF."
+    path = _write(tmp_path, manifest)
+    proposal = _proposal(path)
+    for key in ("observations", "rejected"):
+        proposal["conflict"][key][-1]["source_id"] = "dia-log"
+    report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
+    assert report["applied"][0]["attributed"] == {"dia-log": "report.log.txt"}
+    # 'the record' names a repository record, never a file list: with the file list as the only repository-kind
+    # source, nothing else claims the word, so only the file-list rule refuses it
+    manifest["sources"][0]["kind"] = "other"
+    manifest["claims"][1]["evidence"] = "The raw header names Q Exactive HF-X; the record lists Q Exactive HF."
+    path = _write(tmp_path, manifest, name="PXD000002")
+    proposal = _proposal(path)
+    for key in ("observations", "rejected"):
+        proposal["conflict"][key][-1]["source_id"] = "pride-files"
+    report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
+    assert report["applied"] == [] and "no sentence of its text" in report["refused"][0]["reason"]
 
 
 def test_unresolved_conflict_is_written_with_its_warning(tmp_path):
@@ -387,7 +624,9 @@ def test_mixed_line_endings_need_allow_reformat(tmp_path):
     first, _, rest = raw.partition(b"\n")
     path.write_bytes(first + b"\r\n" + rest)  # one CRLF, the rest LF
     report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path)
-    assert "hand-formatted" in report["refused"][0]["reason"]
+    assert "mixed line endings" in report["refused"][0]["reason"]
+    report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path, allow_reformat=True)
+    assert len(report["applied"]) == 1
 
 
 def test_an_invalid_path_is_a_refusal(tmp_path):
