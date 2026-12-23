@@ -19,7 +19,9 @@ stderr; 2 means the proposals file was unusable and nothing was written. It list
 wrote (`unresolved:` lines and the count in its summary): `schema-check` warns on one only when its column is not
 already flagged, so take that list to a person. It writes only manifests under
 `--root` (default: the current directory), keeps each file's layout, BOM and line endings so the diff shows
-only the new entries, and refuses a hand-formatted file unless `--allow-reformat`. It also refuses a
+only the new entries: a file `json.dumps` cannot reproduce gets them inserted into its text, and the result must
+parse to exactly the patched manifest. Only a file with mixed line endings is refused, unless `--allow-reformat`
+re-indents it. It also refuses a
 manifest that already fails `sdrf-tools schema-check` unless `--allow-invalid`: a pull request touching it
 would fail the datasets repository's provenance gate, and the warnings below stay silent on it. Fix such a
 manifest first (most published ones fail only on the `uncertainties` shape, which the current schema accepts).
@@ -42,8 +44,13 @@ proposal whose claim has changed since the worklist), then add one of:
   - `observations`: one entry per source and value the text names. `source_id` must be a
     `sources[].id` of the manifest that the text attributes the value to; `value` must be a span of the
     claim's evidence, locators or the prose naming its column, copied as written (`apply` refuses a value
-    it cannot find there as a whole token, and a source the claim does not cite unless the text names it).
-    Add a `locator` when the text gives one.
+    it cannot find there as a whole token). A source the claim does not cite is added to its `source_ids` when
+    the text names it (its id or location), or describes it in the same sentence as the value by a word
+    that fits that source and no other source of the manifest: a file name from its location
+    (`report.log.txt`), or a word for its kind (`paper`, `manuscript`, `publication`, `Methods` for a
+    publication; `PRIDE`, `record`, `deposit`, `dropdown` for a repository record, never its file list;
+    `raw header` for a raw file; `parameter file` for search output). `apply` reports the word as
+    `attributed`, for the spot check. Otherwise it refuses the proposal. Add a `locator` when the text gives one.
   - `chosen`: the claim's `value`, unchanged.
   - `rejected`: the observations that were not taken.
   - `rule`: the `suggested_rule` when the text agrees with it, else the class the column belongs to.
@@ -84,7 +91,9 @@ Never invent a value, a source or a resolution the manifest does not state. When
   open review) pass.
 - Have a person spot-check a sample of the entries against the prose before a batch leaves `sandbox/`,
   in particular that each value belongs to the source it is attributed to: `apply` checks that a value
-  occurs in the text as a whole token, not which source the text gives it to. It does not check the chosen
+  occurs in the text as a whole token, not which source the text gives it to (except for a source it adds
+  by a describing word: that word and the value share a sentence; check the `attributed` entries first, as
+  "the paper's value, unlike PRIDE's" also puts both words in one sentence). It does not check the chosen
   value's source beyond requiring that the claim already cites it, nor `locator` and `note`, and a shorter
   name is still grounded by a longer one that continues with a space ("Q Exactive" in "Q Exactive HF").
   `apply` refuses: fewer than two distinct values, an unknown `rule`, `resolved` with every observation

@@ -12,7 +12,9 @@ Three stages; only the first and the last are code, because only reading the pro
    when an observed value does not occur in the manifest's own text (the claim's value and evidence, the
    limitations and the uncertainties), when it cites a source the manifest does not define, or when the patched
    manifest has a schema error the original did not have. Nothing else in the manifest changes, apart from adding
-   a cited source to the claim's source_ids when an observation needs it.
+   a source to the claim's source_ids when an observation needs it and the text names it, or describes it next
+   to the value by a word that fits no other source. A hand-formatted file gets the entries inserted into its
+   text rather than being re-serialized.
 
 The SDRF is never touched, so artifact_sha256 still matches and `sdrf-tools provenance check` passes as before.
 Stdlib only.
@@ -118,11 +120,108 @@ class _File:
                     return indent, ensure_ascii
         return None
 
-    def dump(self, manifest: dict[str, Any]) -> bytes:
-        indent, ensure_ascii = self.layout() or (2, False)
-        trailing = self.text[len(self.text.rstrip()):]
-        text = (json.dumps(manifest, indent=indent, ensure_ascii=ensure_ascii) + trailing).replace("\n", self.newline)
-        return (BOM if self.bom else b"") + text.encode("utf-8")
+    def dump(self, manifest: dict[str, Any], changed: Iterable[int] = (), reformat: bool = False) -> bytes:
+        """The patched file. A file json.dumps reproduces is dumped with its settings; any other is spliced: the
+        new entries go into the original text, so a hand-formatted file keeps its layout. reformat re-indents a
+        file the splice cannot handle (mixed line endings) with 2 spaces instead of refusing it."""
+        layout = self.layout()
+        if layout is not None:
+            text = json.dumps(manifest, indent=layout[0], ensure_ascii=layout[1]) + self.text[len(self.text.rstrip()):]
+        elif not self.mixed:
+            text = _splice(self.text, self.manifest, manifest, changed)
+        elif reformat:
+            text = json.dumps(manifest, indent=2, ensure_ascii=False) + self.text[len(self.text.rstrip()):]
+        else:
+            raise BackfillError("mixed line endings: writing would rewrite the whole file "
+                                "(pass --allow-reformat to accept that)")
+        return (BOM if self.bom else b"") + text.replace("\n", self.newline).encode("utf-8")
+
+
+_WS = re.compile(r"[ \t\n\r]*")
+_DECODER = json.JSONDecoder()
+
+
+def _scan(text: str, i: int) -> tuple[int, tuple[int, int, Any]]:
+    """Parse the JSON value at text[i:]; return (end, node). A node is (start, end, members): members is a dict of
+    key -> node for an object, a list of nodes for an array, None for a scalar. Positions index the text."""
+    i = _WS.match(text, i).end()
+    start, char = i, text[i:i + 1]
+    if char not in ("{", "["):
+        _, end = _DECODER.raw_decode(text, i)
+        return end, (start, end, None)
+    close = "}" if char == "{" else "]"
+    members: Any = {} if char == "{" else []
+    i = _WS.match(text, i + 1).end()
+    if text[i:i + 1] == close:
+        return i + 1, (start, i + 1, members)
+    while True:
+        if char == "{":
+            if text[i:i + 1] != '"':
+                raise ValueError(f"expected a key at {i}")
+            key, i = json.decoder.scanstring(text, i + 1)
+            i = _WS.match(text, i).end()
+            if text[i:i + 1] != ":":
+                raise ValueError(f"expected ':' at {i}")
+            i, node = _scan(text, i + 1)
+            members[key] = node
+        else:
+            i, node = _scan(text, i)
+            members.append(node)
+        i = _WS.match(text, i).end()
+        if text[i:i + 1] == ",":
+            i = _WS.match(text, i + 1).end()
+        elif text[i:i + 1] == close:
+            return i + 1, (start, i + 1, members)
+        else:
+            raise ValueError(f"expected ',' or {close!r} at {i}")
+
+
+def _line_indent(text: str, position: int) -> str:
+    line = text[text.rfind("\n", 0, position) + 1:position]
+    return line[:len(line) - len(line.lstrip(" \t"))]
+
+
+def _splice(text: str, before: dict[str, Any], after: dict[str, Any], changed: Iterable[int]) -> str:
+    """Insert each changed claim's new conflict (and its added source ids) into the original text, in the layout of
+    the surrounding lines, and check that the result parses to exactly the patched manifest."""
+    ensure_ascii = text.isascii()
+    try:
+        _, (_, _, root) = _scan(text, 0)
+        claims = root["claims"][2]
+        edits: list[tuple[int, int, str]] = []
+        for index in changed:
+            old, new = before["claims"][index], after["claims"][index]
+            start, _, members = claims[index]
+            added = new["source_ids"][len(old["source_ids"]):]
+            if added:
+                a_start, a_end, items = members["source_ids"]
+                if not items:
+                    edits.append((a_start, a_end, json.dumps(new["source_ids"], ensure_ascii=ensure_ascii)))
+                else:
+                    gap = text[items[0][1]:items[1][0]].lstrip(",") if len(items) > 1 else \
+                        text[a_start + 1:items[0][0]]
+                    gap = gap if "\n" in gap or len(items) > 1 else " "
+                    edits.append((items[-1][1], items[-1][1],
+                                  "".join("," + gap + json.dumps(v, ensure_ascii=ensure_ascii) for v in added)))
+            first_key = text[start + 1:].lstrip()
+            gap = text[start + 1:len(text) - len(first_key)]
+            last_end = max(node[1] for node in members.values())
+            if "\n" in gap:
+                own, inner = _line_indent(text, start), gap.rsplit("\n", 1)[1]
+                unit = inner[len(own):] if inner.startswith(own) and len(inner) > len(own) else "  "
+                value = json.dumps(new["conflict"], indent=unit, ensure_ascii=ensure_ascii).replace("\n", "\n" + inner)
+            else:
+                gap, value = " ", json.dumps(new["conflict"], ensure_ascii=ensure_ascii)
+            edits.append((last_end, last_end, f",{gap}\"conflict\": {value}"))
+        for e_start, e_end, insert in sorted(edits, key=lambda e: (e[0], e[1]), reverse=True):
+            text = text[:e_start] + insert + text[e_end:]
+        result = json.loads(text)
+    except (ValueError, KeyError, IndexError, TypeError) as e:
+        raise BackfillError(f"cannot insert into the hand-formatted file ({e}); pass --allow-reformat") from e
+    if result != after:
+        raise BackfillError("inserting into the hand-formatted file did not give the patched manifest; "
+                            "pass --allow-reformat")
+    return text
 
 
 def _texts(entries: Any) -> list[str]:
@@ -147,6 +246,54 @@ def _sources(manifest: dict[str, Any]) -> dict[str, dict[str, Any]]:
     if not isinstance(entries, list):
         return {}
     return {s["id"]: s for s in entries if isinstance(s, dict) and isinstance(s.get("id"), str)}
+
+
+# How manifests refer to a source without its id: words for its class, decided by the source's kind (a free-text
+# field: 'publication', 'repository', 'raw-file', 'search-output', 'search-parameters', ...). A word attributes a
+# value only when it fits exactly one of the manifest's sources (_attribute).
+ALIASES_BY_KIND = (
+    ("publication", ("paper", "manuscript", "publication", "article", "methods", "preprint")),
+    ("preprint", ("paper", "manuscript", "preprint")),
+    ("repository", ("pride", "iprox", "massive", "record", "deposit", "submission", "dropdown", "submitter")),
+    ("record", ("pride", "iprox", "massive", "record", "deposit", "submission", "dropdown", "submitter")),
+    ("raw", ("raw header", "raw headers", "raw file", "raw files", "instrument method")),
+    ("search", ("search output", "search results", "parameter file", "search parameters")),
+    ("parameter", ("parameter file", "search parameters")),
+)
+# A file name in a source's location ('report.log.txt', 'evidence/pride.json', 'mqpar.xml').
+FILE_NAME = re.compile(r"[\w.+-]*\w\.(?:txt|json|xml|log|tsv|csv|pdf|html?|xlsx?|docx?|zip|mzid|mztab|params?|cfg)\b",
+                       re.IGNORECASE)
+
+
+def _aliases(source: dict[str, Any]) -> set[str]:
+    """Words that name this source in prose: the file names in its location, and its class words. A file list
+    ('pride-files', kind repository) is not the record, so it gets no class words."""
+    location = str(source.get("location", ""))
+    names = set(FILE_NAME.findall(location))
+    kind, ident = str(source.get("kind", "")).lower(), str(source.get("id", "")).lower()
+    if "file" not in kind and "file" not in ident and "supplement" not in kind:
+        for fragment, words in ALIASES_BY_KIND:
+            if fragment in kind:
+                names |= set(words)
+    return names
+
+
+def _sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.;!?])\s+|\n+", text) if s.strip()]
+
+
+def _attribute(sources: dict[str, dict[str, Any]], source_id: str, value: str, prose: str) -> str | None:
+    """The word by which the prose attributes value to the source: a word naming this source and no other source of
+    the manifest, in the same sentence as the value. None when no sentence does."""
+    others = set().union(*(_aliases(s) for k, s in sources.items() if k != source_id)) if len(sources) > 1 else set()
+    taken = {_fold(o) for o in others}
+    words = sorted((w for w in _aliases(sources[source_id]) if _fold(w) not in taken), key=lambda w: (-len(w), w))
+    for sentence in _sentences(prose):
+        if _token(value, sentence):
+            for word in words:
+                if _token(word, sentence):
+                    return word
+    return None
 
 
 def _names(text: str, columns: list[str]) -> bool:
@@ -223,9 +370,12 @@ def _conflict_schema() -> dict[str, Any]:
     return load_schema("evidence-manifest")["properties"]["claims"]["items"]["properties"]["conflict"]
 
 
-def _check(manifest: dict[str, Any], claim: dict[str, Any], conflict: dict[str, Any]) -> tuple[str | None, list[str]]:
+def _check(manifest: dict[str, Any], claim: dict[str, Any], conflict: dict[str, Any],
+           attributed: dict[str, str] | None = None) -> tuple[str | None, list[str]]:
     """(reason to refuse, source ids to add to the claim). The conflict is checked on its own, so the checks
-    run even when the manifest already fails validation for another reason."""
+    run even when the manifest already fails validation for another reason. A source added because the prose
+    describes it rather than naming it goes into attributed (source id -> the describing word)."""
+    attributed = {} if attributed is None else attributed
     errors = schema_errors(_conflict_schema(), conflict, "conflict")
     if errors:
         return "; ".join(errors), []
@@ -252,8 +402,12 @@ def _check(manifest: dict[str, Any], claim: dict[str, Any], conflict: dict[str, 
         if source_id not in claim["source_ids"]:
             named = [source_id, str(sources[source_id].get("location", ""))]
             if not any(_token(name, prose) for name in named if name.strip()):
-                return (f"observations[{i}] cites {source_id!a}, which the claim does not cite and its text does not "
-                        "name"), []
+                word = _attribute(sources, source_id, value, prose)
+                if word is None:
+                    return (f"observations[{i}] cites {source_id!a}, which the claim does not cite, and no sentence "
+                            "of its text names it or describes it (by a word fitting no other source) next to the "
+                            "value"), []
+                attributed[source_id] = word
             if source_id not in added:
                 added.append(source_id)
     patched = {**claim, "source_ids": [*claim["source_ids"], *added], "conflict": conflict}
@@ -285,7 +439,8 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
     """Apply proposals; return a report. Every manifest must be an *.evidence.json under root (default: the
     current directory). With out_dir, patched manifests are written under it at their path relative to root; with
     in_place, over the originals (through a temporary file). A hand-formatted manifest json.dumps cannot reproduce
-    is refused unless allow_reformat (it would be rewritten with indent 2). A manifest that already fails
+    gets the new entries spliced into its text; one with mixed line endings is refused unless allow_reformat (it
+    would be rewritten with indent 2). A manifest that already fails
     `manifest_errors` is refused unless allow_invalid: a pull request that touches it would fail the datasets
     repository's provenance gate, and the conflict warnings stay silent on it. Problems with one manifest or one
     proposal are refusals in the report; nothing aborts the batch."""
@@ -323,10 +478,6 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
         except BackfillError as e:
             refuse_all(str(e))
             continue
-        if not allow_reformat and file.layout() is None:
-            refuse_all("hand-formatted manifest: writing it would reformat the whole file "
-                       "(pass --allow-reformat to accept that)")
-            continue
         manifest = file.manifest
         before = set(manifest_errors(manifest))
         if before and not allow_invalid:
@@ -362,8 +513,9 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
             if "conflict" in claim:
                 refuse("the claim already has a conflict (or two proposals name it)")
                 continue
+            attributed: dict[str, str] = {}
             try:
-                reason, added = _check(manifest, claim, proposal["conflict"])
+                reason, added = _check(manifest, claim, proposal["conflict"], attributed)
             except (KeyError, TypeError, AttributeError) as e:
                 reason, added = f"malformed claim ({type(e).__name__}: {e})", []
             if reason:
@@ -382,6 +534,8 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
                      "status": proposal["conflict"].get("status")}
             if added:
                 entry["added_source_ids"] = added
+            if attributed:
+                entry["attributed"] = attributed
             changed.append(entry)
         if not changed:
             continue
@@ -394,8 +548,8 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
                 raise OSError("the file changed while the batch ran; nothing written, run apply again")
             if out_root is not None and not target.parent.resolve().is_relative_to(out_root):
                 raise OSError(f"{target.parent} leads outside --out-dir (a linked directory?)")
-            _write(target, file.dump(manifest))
-        except OSError as e:
+            _write(target, file.dump(manifest, [c["claim_index"] for c in changed], reformat=allow_reformat))
+        except (OSError, BackfillError) as e:
             report["refused"].extend({**{k: c[k] for k in ("manifest", "claim_index")},
                                       "reason": f"cannot write {target}: {e}"} for c in changed)
             continue
@@ -441,7 +595,7 @@ def run_cli(argv: list[str] | None = None) -> int:
                    help="Only manifests under this directory are written; --out-dir mirrors paths from here "
                         "(default: the current directory)")
     a.add_argument("--allow-reformat", action="store_true",
-                   help="Also write hand-formatted manifests, re-indented with 2 spaces")
+                   help="Also write manifests with mixed line endings, re-indented with 2 spaces")
     a.add_argument("--allow-invalid", action="store_true",
                    help="Also write manifests that already fail validation (their PR would fail the provenance gate)")
     args = parser.parse_args(argv)
