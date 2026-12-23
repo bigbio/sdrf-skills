@@ -488,6 +488,9 @@ decides the value; the last two override the sources.
 }
 ```
 
+- Not every difference is a conflict: a digest enzyme against its search-rule variant (`Trypsin/P`), a finer
+  value written over a coarser field (`frontal cortex` over `Brain`), or two analyses of one deposit
+  ([conflict-backfill.md](conflict-backfill.md), Agreed readings).
 - A conflict covers exactly the cells of its claim: the column and rows in `location`, or the cells of its
   `scope` (`all_rows`, or runs by `comment[data file]`, label or assay name), which `sdrf-tools manifest-scope`
   checks cell by cell. When sources disagree for the whole column, one claim over all rows carries the
