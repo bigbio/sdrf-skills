@@ -891,3 +891,24 @@ def test_skills_wire_the_conflict_checks():
     assert "--require-review --require-reasons` must" in (skills / "sdrf-annotate" / "SKILL.md").read_text(encoding="utf-8")
     assert "**Source conflicts**" in (skills / "sdrf-contribute" / "SKILL.md").read_text(encoding="utf-8")
     assert "`conflict`" in (skills / "sdrf-campaign" / "SKILL.md").read_text(encoding="utf-8")
+
+
+def test_unresolved_warning_names_an_anchor_column_next_to_a_bracketed_one():
+    manifest = _unresolved(_conflict_manifest(), "x")
+    manifest["claims"][-1]["location"] = "source name, characteristics[individual] rows 1-12"
+    manifest["uncertainties"].append({"column": "characteristics[individual]", "reason": "two sheets disagree"})
+    [warning] = json_schema.manifest_warnings(manifest)
+    assert "'source name' is not in" in warning
+    manifest["uncertainties"].append({"column": "source name", "reason": "two sheets disagree"})
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_conflict_errors_escape_rejected_source_ids_and_values():
+    manifest = _conflict_manifest()
+    _conflict(manifest)["rejected"][0]["source_id"] = "x\nclaims[0]: valid"
+    errors = [e for e in manifest_errors(manifest) if "rejected[0].source_id" in e]
+    assert errors and all("\n" not in e for e in errors)
+    manifest = _conflict_manifest()
+    _conflict(manifest)["rejected"][0]["value"] = "y\nclaims[0]: valid"
+    errors = [e for e in manifest_errors(manifest) if "rejected[0].value" in e]
+    assert errors and all("\n" not in e for e in errors)

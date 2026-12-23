@@ -311,13 +311,13 @@ def conflict_summary(manifest: Any) -> str | None:
 
 
 def _location_columns(claim: dict[str, Any]) -> list[str]:
-    """The columns a claim is about: scope.column, else every bracketed header in its location, else the
-    location up to its first comma or 'row(s)' (an anchor column such as 'source name')."""
+    """The columns a claim is about: scope.column, else every bracketed header and anchor column (source name,
+    assay name, technology type) its location names, else the location up to its first comma or 'row(s)'."""
     if isinstance(claim.get("scope"), dict):
         return [claim["scope"]["column"]]
     location = claim["location"]
-    headers = [m.group(0) for m in re.finditer(r"(characteristics|comment|factor value)\s*\[[^\]]*\]", location,
-                                                flags=re.IGNORECASE)]
+    named = r"(characteristics|comment|factor value)\s*\[[^\]]*\]|\b(source name|assay name|technology type)\b"
+    headers = [m.group(0) for m in re.finditer(named, location, flags=re.IGNORECASE)]
     if headers:
         return headers
     fragment = re.split(r",|\s+rows?\b", location, maxsplit=1, flags=re.IGNORECASE)[0].strip()
