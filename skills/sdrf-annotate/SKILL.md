@@ -26,17 +26,26 @@ may not exist here and you will spend turns discovering that one failed call at 
 
 **1. Is the record already on disk?** If the working directory holds an `evidence/`
 directory, or the user handed you the PRIDE record, file list and paper as files, then the
-gathering is already done. You are in **offline mode**:
+record is already gathered: skip Steps 1.1, 1.2 and 1.3 (record, file list, paper text) and read
+those files instead. Whether you are offline depends on the network (question 2), not on
+`evidence/`:
 
-- Read those files, and treat them as the whole of the available record.
-- **Skip Steps 0.5, 1.1, 1.2 and 1.3 entirely.** There is nothing to fetch, and no
-  community repository to consult.
-- Do not call MCP tools and do not search the web. Offline mode is always unattended
-  (question 3), so do not ask the user a question. Where the evidence is silent, write an
-  explicit reserved word (below) rather than inferring a value from what is typical.
+- **With the network** (a pipeline or `sdrf-tools fetch` wrote `evidence/` for you), you are
+  **not** offline. Still read the other sources of the fixed list in Step 1: the supplement
+  (1.3b), the linked code and data repositories (1.3c) and the deposited result and search files
+  (1.3d). They are where the sample table, the run-to-sample map and the search settings usually are.
+  If `manuscript.txt` is missing while `pride.json` lists a publication, or says `ABSTRACT ONLY` or
+  `NOT IN EUROPE PMC`, run the 1.3 recovery routes first. A repository host you cannot reach is a
+  limitation to record, not offline mode.
+- **Without the network** you are in **offline mode**. Treat the files as the whole of the
+  available record, skip Steps 0.5 and 1.1-1.3d, and do not call MCP tools or search the web.
+  Offline mode is always unattended (question 3), so do not ask the user a question. Where the
+  evidence is silent, write an explicit reserved word (below) rather than inferring a value from
+  what is typical.
 
 **2. Which lookups do you actually have?** Check once, in a single turn, and remember the
-answer: MCP tools for PRIDE/Europe PMC/OLS, and `parse_sdrf` on the PATH. Do not re-probe
+answer: the network (`curl -s -o /dev/null -m 10 -w '%{http_code}' https://www.ebi.ac.uk/`: `000` means no
+network, any HTTP status means network), MCP tools for PRIDE/Europe PMC/OLS, and `parse_sdrf` on the PATH. Do not re-probe
 later. If a class of lookup is missing, use the offline substitute named below instead of
 retrying it.
 
@@ -53,7 +62,7 @@ it under `limitations`, and say plainly in your final report that the file was n
 machine-validated.
 
 **3. Can anyone answer a question?** You are in **unattended mode** when you are in offline
-mode (question 1), when the request says not to ask questions, or when `SDRF_UNATTENDED=1` is
+mode (question 1), when a pipeline wrote `evidence/` for you, when the request says not to ask questions, or when `SDRF_UNATTENDED=1` is
 set (no other value of the variable counts). Read it in the probe turn of question 2, for example
 `command -v parse_sdrf; echo "SDRF_UNATTENDED=${SDRF_UNATTENDED:-0}"`. In unattended mode:
 
@@ -155,13 +164,14 @@ every `provenance append` and `check`, and rename the files to `<stem>.*` before
 
 `samples.tsv`, `technical.tsv` and an optional `runs.tsv` (Steps 3-5) are working files, not outputs. Keep them until the
 review passes, because every fix edits them and rebuilds. `evidence/` holds the project record
-(`pride.json`, `files.json`, `manuscript.txt`) that the manifest cites. In offline mode it is
-input: do not change it.
+(`pride.json`, `files.json`, `manuscript.txt`) that the manifest cites. When it was written for you (by a
+pipeline, by `sdrf-tools fetch`, or offline) it is input: do not change those files. Save what you download (the
+supplement, repository and search files) under `evidence/` as new files.
 
 ## Step 0.5: Is the dataset already annotated? — STOP GATE
 
-> **Offline mode (Step 0):** skip — the community repository is not reachable. After
-> `sdrf-tools fetch` you are not offline: run this step.
+> **Offline mode (Step 0):** skip — the community repository is not reachable. With the network you are
+> not offline, even when a pipeline or `sdrf-tools fetch` wrote `evidence/`: run this step.
 
 Before annotating a PXD, enumerate its directory in the community repository (it may hold
 several suffixed SDRFs), audit any existing file against the deposit, and **let the user decide**
@@ -171,13 +181,24 @@ audit, the report format and the unattended default.
 
 ## Step 1: Gather the project record
 
-> **Offline mode (Step 0):** the record is already in `evidence/` (`pride.json`, `files.json`,
-> `manuscript.txt` when a paper exists). Read those; do not fetch anything.
+> **Record on disk (Step 0):** the record is already in `evidence/` (`pride.json`, `files.json`,
+> `manuscript.txt` when a paper exists): read those instead of 1.1-1.3. With the network, still read
+> the supplement, the linked repositories and the deposited result and search files (below). Offline,
+> read only `evidence/` and fetch nothing.
 
-Otherwise gather, in this order: the PRIDE project record; the run list (raw files only — a
-deposited SDRF is never consulted); the publication and its Methods; **its supplementary files,
-Excel included** (the sample table is often only there); the code and data repositories they link to (GitHub, GitLab,
-Zenodo and others) when a question is still open; sample metadata from all of them; BioSamples where the deposit maps sources; and the plasma guard when the study is plasma.
+Read every source of this fixed list for every dataset, whatever the experiment, before you infer a
+value, write `not available` or BLOCK. Which column a source settles depends on what the authors put
+there, so do not skip a source because you expect it to hold nothing:
+
+1. the PRIDE project record and the run list (raw files only — a deposited SDRF is never consulted);
+2. the publication: Methods, Results, figure and table legends, Data and Code Availability;
+3. **its supplementary files, every sheet of every Excel file and the tables in Word and PDF files**;
+4. **every code and data repository the paper, the supplement or the record links to** (GitHub,
+   GitLab, Zenodo, figshare, OSF, Dryad and others), when there is one;
+5. **the deposited result and search files**, in the archive and in those repositories: search
+   parameter files, experimental design and run lists, and the headers of result tables.
+
+Then BioSamples where the deposit maps sources, and the plasma guard when the study is plasma.
 The archive's structured fields (`instruments`, `diseases`, `organismParts`) are submitter
 dropdowns, not the record — the title, the protocol prose and the run names outrank them.
 Read [references/gather-context.md](references/gather-context.md) for each source's endpoint,
