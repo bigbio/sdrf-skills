@@ -147,10 +147,12 @@ def test_existing_errors_do_not_block_a_proposal_nor_its_checks(tmp_path):
     manifest["claims"][0]["source_ids"] = ["nope"]
     path = _write(tmp_path, manifest)
     report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path)
+    assert report["applied"] == [] and "already fails validation" in report["refused"][0]["reason"]
+    report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path, allow_invalid=True)
     assert len(report["applied"]) == 1
     bad = _proposal(path, chosen="TOTALLY DIFFERENT", rejected=[{"source_id": "zzz", "value": "nope"}])
     del bad["conflict"]["rule"]
-    report = apply([bad], out_dir=tmp_path / "out2", root=tmp_path)
+    report = apply([bad], out_dir=tmp_path / "out2", root=tmp_path, allow_invalid=True)
     assert report["applied"] == [] and "differs from the claim's value" in report["refused"][0]["reason"]
 
 
@@ -295,6 +297,62 @@ def test_malformed_sources_are_refusals_not_crashes(tmp_path, sources):
     bad = _write(tmp_path, manifest, name="PXD000002")
     good = _write(tmp_path)
     assert candidates([tmp_path])  # does not raise
-    report = apply([_proposal(bad), _proposal(good)], out_dir=tmp_path / "out", root=tmp_path)
+    report = apply([_proposal(bad), _proposal(good)], out_dir=tmp_path / "out", root=tmp_path, allow_invalid=True)
     assert len(report["applied"]) == 1 and report["applied"][0]["manifest"].endswith("PXD000001.evidence.json")
     assert "not in sources[].id" in report["refused"][0]["reason"]
+
+
+@pytest.mark.parametrize("change,reason", [
+    (lambda c: c.update(rejected=[{"source_id": "raw", "value": "Q Exactive HF-X"},
+                                  {"source_id": "pride", "value": "Q Exactive HF"}]), "every observation is rejected"),
+    (lambda c: c.update(rule="newest-wins"), "is not one of"),
+    (lambda c: c["observations"][1].update(value="q exactive  hf-x"), "do not disagree"),
+])
+def test_structurally_wrong_conflicts_are_refused(tmp_path, change, reason):
+    path = _write(tmp_path)
+    proposal = _proposal(path)
+    change(proposal["conflict"])
+    report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
+    assert report["applied"] == [] and reason in report["refused"][0]["reason"], report["refused"]
+
+
+def test_the_kept_source_must_already_support_the_claim(tmp_path):
+    """Swapping the roles (keeping PRIDE, rejecting the raw header) is refused: PRIDE does not support the value."""
+    path = _write(tmp_path)
+    proposal = _proposal(path, rejected=[{"source_id": "raw", "value": "Q Exactive HF-X"}])
+    report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
+    assert "must come from a source the claim already cites" in report["refused"][0]["reason"]
+
+
+def test_a_shorter_name_is_not_grounded_by_a_hyphenated_longer_one(tmp_path):
+    manifest = _manifest()
+    manifest["claims"][1]["evidence"] = "The raw header names Q Exactive HF-X; PRIDE contradicts it."
+    path = _write(tmp_path, manifest)
+    report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path)
+    assert report["applied"] == [] and "not a whole token" in report["refused"][0]["reason"]
+
+
+def test_malformed_claims_are_refusals(tmp_path):
+    manifest = _manifest()
+    manifest["claims"][1]["scope"] = {"basis": "direct"}  # no column
+    path = _write(tmp_path, manifest)
+    warnings: list[str] = []
+    candidates([path], warnings)
+    assert any("malformed claim" in w for w in warnings)
+    report = apply([_proposal(path)], out_dir=tmp_path / "out", root=tmp_path, allow_invalid=True)
+    assert report["applied"] == [] and "malformed claim" in report["refused"][0]["reason"]
+
+
+def test_out_dir_may_not_be_the_root(tmp_path):
+    with pytest.raises(BackfillError, match="overwrites the originals"):
+        apply([], out_dir=tmp_path, root=tmp_path)
+
+
+def test_an_ascii_file_stays_ascii(tmp_path):
+    manifest = _manifest()
+    path = tmp_path / "datasets" / "PXD000001" / "PXD000001.evidence.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(manifest, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    proposal = _proposal(path, note="tolerance 5 \u00b5m")
+    apply([proposal], in_place=True, root=tmp_path)
+    assert path.read_bytes().isascii() and "\\u00b5" in path.read_text(encoding="utf-8")

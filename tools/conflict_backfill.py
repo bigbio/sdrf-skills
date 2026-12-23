@@ -28,8 +28,10 @@ from pathlib import Path
 from typing import Any
 
 from tools.json_schema import (
+    CONFLICT_RULES,
     _conflict_errors,
     _fold,
+    _header,
     _location_columns,
     load_schema,
     manifest_errors,
@@ -103,8 +105,10 @@ class _File:
         """The json.dumps settings (indent, ensure_ascii) that reproduce the file, so that a backfill diff shows
         only the added conflicts; None for a hand-formatted file no setting reproduces."""
         body = self.text.rstrip()
+        # An ASCII-only file matches both; keep it ASCII, so a new non-ASCII note is escaped as the producer did.
+        order = (True, False) if body.isascii() else (False, True)
         for indent in (2, 1, 4, None):
-            for ensure_ascii in (False, True):
+            for ensure_ascii in order:
                 if json.dumps(self.manifest, indent=indent, ensure_ascii=ensure_ascii) == body:
                     return indent, ensure_ascii
         return None
@@ -126,7 +130,7 @@ def _token(needle: str, haystack: str) -> bool:
     """Whether the folded needle occurs in the folded haystack as a whole token: not inside a longer word, and not
     inside a longer number ('10 Da' is not in '0.10 Da', '10' is not in '10.5 ppm')."""
     needle = _fold(needle)
-    pattern = rf"(?<![\w\[])(?<!\d[.,]){re.escape(needle)}(?![\w\]])(?![.,]\d)"
+    pattern = rf"(?<![\w\[])(?<!\d[.,])(?<!\w[-/]){re.escape(needle)}(?![\w\]])(?![.,]\d)(?![-/]\w)"
     return bool(needle) and re.search(pattern, _fold(haystack)) is not None
 
 
@@ -136,10 +140,6 @@ def _sources(manifest: dict[str, Any]) -> dict[str, dict[str, Any]]:
     if not isinstance(entries, list):
         return {}
     return {s["id"]: s for s in entries if isinstance(s, dict) and isinstance(s.get("id"), str)}
-
-
-def _header(text: str) -> str:
-    return re.sub(r"\s*([\[\]])\s*", r"\1", _fold(text))
 
 
 def _names(text: str, columns: list[str]) -> bool:
@@ -177,10 +177,15 @@ def candidates(paths: Iterable[str | Path], warnings: list[str] | None = None) -
             if not isinstance(claim, dict) or "conflict" in claim or not isinstance(claim.get("location"), str):
                 continue
             evidence = claim.get("evidence") if isinstance(claim.get("evidence"), str) else ""
-            limitations, uncertainties = _related(manifest, claim)
+            try:
+                limitations, uncertainties = _related(manifest, claim)
+                rules = {suggested_rule(column) for column in _location_columns(claim)} - {None}
+            except (KeyError, TypeError, AttributeError) as e:
+                if warnings is not None:
+                    warnings.append(f"{path} claims[{index}]: malformed claim ({type(e).__name__}: {e})")
+                continue
             if not (_disagrees(evidence) or limitations or uncertainties):
                 continue
-            rules = {suggested_rule(column) for column in _location_columns(claim)} - {None}
             items.append({
                 "manifest": str(path),
                 "dataset": manifest.get("dataset"),
@@ -211,6 +216,9 @@ def _check(manifest: dict[str, Any], claim: dict[str, Any], conflict: dict[str, 
         return "; ".join(errors), []
     if not isinstance(claim.get("value"), str) or not isinstance(claim.get("source_ids"), list):
         return "the claim has no string value or no source_ids list", []
+    observations = conflict["observations"]
+    if len({_fold(o["value"]) for o in observations}) < 2:
+        return "the observations do not disagree (fewer than 2 distinct values): decide 'none'", []
     sources = _sources(manifest)
     limitations, uncertainties = _related(manifest, claim)
     # The text an observation may come from: what the worklist showed for this claim.
@@ -236,6 +244,16 @@ def _check(manifest: dict[str, Any], claim: dict[str, Any], conflict: dict[str, 
     errors = _conflict_errors({"claims": [patched]})
     if errors:
         return "; ".join(e.replace("claims[0].", "") for e in errors), []
+    if conflict.get("rule") not in CONFLICT_RULES:
+        return f"rule {conflict.get('rule')!a} is not one of: {', '.join(CONFLICT_RULES)}", []
+    rejected = {(r["source_id"], _fold(r["value"])) for r in conflict.get("rejected", [])}
+    kept = [o for o in observations if (o["source_id"], _fold(o["value"])) not in rejected]
+    if conflict["status"] == "resolved" and not kept:
+        return "status resolved but every observation is rejected: no source gives the chosen value", []
+    for o in kept:
+        if conflict["status"] == "resolved" and o["source_id"] not in claim["source_ids"]:
+            return (f"the kept observation from {o['source_id']!a} must come from a source the claim already cites "
+                    "as supporting its value"), []
     return None, added
 
 
@@ -247,15 +265,19 @@ def _write(target: Path, data: bytes) -> None:
 
 
 def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None, root: str | Path | None = None,
-          in_place: bool = False, allow_reformat: bool = False) -> dict[str, Any]:
+          in_place: bool = False, allow_reformat: bool = False, allow_invalid: bool = False) -> dict[str, Any]:
     """Apply proposals; return a report. Every manifest must be an *.evidence.json under root (default: the
     current directory). With out_dir, patched manifests are written under it at their path relative to root; with
     in_place, over the originals (through a temporary file). A hand-formatted manifest json.dumps cannot reproduce
-    is refused unless allow_reformat (it would be rewritten with indent 2). Problems with one manifest or one
+    is refused unless allow_reformat (it would be rewritten with indent 2). A manifest that already fails
+    `manifest_errors` is refused unless allow_invalid: a pull request that touches it would fail the datasets
+    repository's provenance gate, and the conflict warnings stay silent on it. Problems with one manifest or one
     proposal are refusals in the report; nothing aborts the batch."""
     if (out_dir is None) == (not in_place):
         raise BackfillError("give exactly one of out_dir or in_place")
     root_path = Path(root).resolve() if root else Path.cwd().resolve()
+    if out_dir is not None and Path(out_dir).resolve() == root_path:
+        raise BackfillError("--out-dir is the root itself: that overwrites the originals; use --in-place for that")
     report: dict[str, Any] = {"applied": [], "refused": [], "no_conflict": 0, "written": []}
     by_manifest: dict[Path, list[dict[str, Any]]] = {}
     for proposal in proposals:
@@ -285,6 +307,11 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
             continue
         manifest = file.manifest
         before = set(manifest_errors(manifest))
+        if before and not allow_invalid:
+            refuse_all(f"the manifest already fails validation ({min(before)}"
+                       + (f", and {len(before) - 1} more" if len(before) > 1 else "")
+                       + "): fix it first, or pass --allow-invalid")
+            continue
         changed: list[dict[str, Any]] = []
         for proposal in items:
             index = proposal.get("claim_index")
@@ -303,13 +330,17 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
                 refuse("claim_index is not a claim of this manifest")
                 continue
             claim = manifest["claims"][index]
-            if not isinstance(claim, dict) or claim.get("location") != proposal.get("location"):
+            if not isinstance(proposal.get("location"), str) or not isinstance(claim, dict) \
+                    or claim.get("location") != proposal.get("location"):
                 refuse("the claim at claim_index has another location: the manifest changed since the worklist")
                 continue
             if "conflict" in claim:
                 refuse("the claim already has a conflict (or two proposals name it)")
                 continue
-            reason, added = _check(manifest, claim, proposal["conflict"])
+            try:
+                reason, added = _check(manifest, claim, proposal["conflict"])
+            except (KeyError, TypeError, AttributeError) as e:
+                reason, added = f"malformed claim ({type(e).__name__}: {e})", []
             if reason:
                 refuse(reason)
                 continue
@@ -335,7 +366,8 @@ def apply(proposals: Iterable[dict[str, Any]], out_dir: str | Path | None = None
         try:
             _write(target, file.dump(manifest))
         except OSError as e:
-            refuse_all(f"cannot write {target}: {e}")
+            report["refused"].extend({**{k: c[k] for k in ("manifest", "claim_index")},
+                                      "reason": f"cannot write {target}: {e}"} for c in changed)
             continue
         report["applied"].extend(changed)
         report["written"].append({"path": str(target), "warnings": warnings})
@@ -378,6 +410,8 @@ def run_cli(argv: list[str] | None = None) -> int:
                         "(default: the current directory)")
     a.add_argument("--allow-reformat", action="store_true",
                    help="Also write hand-formatted manifests, re-indented with 2 spaces")
+    a.add_argument("--allow-invalid", action="store_true",
+                   help="Also write manifests that already fail validation (their PR would fail the provenance gate)")
     args = parser.parse_args(argv)
     if args.command == "candidates":
         warnings: list[str] = []
@@ -385,11 +419,11 @@ def run_cli(argv: list[str] | None = None) -> int:
             print(json.dumps(item, ensure_ascii=False))
         for warning in warnings:
             print(f"warning: skipped {warning}", file=sys.stderr)
-        return 0
+        return 1 if warnings else 0
     try:
         proposals = _read_jsonl(args.proposals)
         report = apply(proposals, out_dir=args.out_dir, root=args.root, in_place=args.in_place,
-                       allow_reformat=args.allow_reformat)
+                       allow_reformat=args.allow_reformat, allow_invalid=args.allow_invalid)
     except BackfillError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

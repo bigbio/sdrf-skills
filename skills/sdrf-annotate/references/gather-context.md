@@ -502,5 +502,6 @@ decides the value; the last two override the sources.
   higher one is ambiguous); `rule` still names the column class: write a reserved word where the column allows one, or list the column in `limitations` or
   `uncertainties` (`{"column", "reason", "candidate_sources"}`), so a person can settle it. `schema-check`
   warns otherwise.
+- Published manifests that describe a disagreement only in prose: [conflict-backfill.md](conflict-backfill.md).
 - A value inferred only from file names, or another last-resort source, goes under `uncertainties` even when
   nothing contradicts it.
