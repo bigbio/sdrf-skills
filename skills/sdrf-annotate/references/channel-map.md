@@ -50,7 +50,7 @@ Work the ladder in order, and record in the report which rungs you checked:
    `https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/supplementaryFiles`; if that gives no zip, BioStudies
    (see 1.3b in [gather-context.md](gather-context.md)).
 4. **External repositories cited in the Data Availability / Code Availability
-   statement** (Step 1.4) — the rung most often skipped:
+   statement** (Steps 1.3c and 1.4) — the rung most often skipped:
 
 | Repository | Where to look |
 |---|---|
@@ -59,6 +59,8 @@ Work the ladder in order, and record in the report which rungs you checked:
 | OSF | `https://api.osf.io/v2/nodes/<node_id>/files/` |
 | Dryad | `https://datadryad.org/api/v2/datasets/doi%3A<encoded DOI>` |
 | GitHub | the analysis repo — `annotation.csv`, layout/design files, the SCeptre/SCoPE2 config |
+| GitLab (also self-hosted) | `https://<host>/api/v4/projects/<group%2Fproject>/repository/tree?recursive=true&per_page=100` |
+| Mendeley Data, Bitbucket, Codeberg, institute repositories | the file list on the page or its API |
 
    Look for layout and sort files by name: `label_layout`, `sort_layout`,
    `sample_layout`, `file_sample_mapping`, `annotation.csv`, FACS exports, or a
