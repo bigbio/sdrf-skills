@@ -265,3 +265,36 @@ def test_cli_refuses_a_proposal_that_is_not_an_object(tmp_path, capsys):
     proposals.write_text("[1, 2]\n", encoding="utf-8")
     assert run_cli(["apply", str(proposals), "--out-dir", str(tmp_path / "out")]) == 2
     assert "must be a JSON object" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("needle,haystack,found", [
+    ("10 Da", "0.10 Da", False), ("10", "10.5 ppm", False), ("10", "1,10", False), ("20 ppm", "shows 20 ppm.", True),
+    ("Q Exactive HF", "lists Q Exactive HF, not", True), ("HF", "the HFX", False),
+])
+def test_token_respects_word_and_number_boundaries(needle, haystack, found):
+    from tools.conflict_backfill import _token
+
+    assert _token(needle, haystack) is found
+
+
+def test_a_decimal_does_not_ground_a_different_number(tmp_path):
+    manifest = _manifest()
+    manifest["claims"][1]["evidence"] = "The raw header names Q Exactive HF-X; PRIDE contradicts it (tolerance 0.10 Da)."
+    path = _write(tmp_path, manifest)
+    proposal = _proposal(path)
+    proposal["conflict"]["observations"][1]["value"] = "10 Da"
+    proposal["conflict"]["rejected"][0]["value"] = "10 Da"
+    report = apply([proposal], out_dir=tmp_path / "out", root=tmp_path)
+    assert report["applied"] == [] and "not a whole token" in report["refused"][0]["reason"]
+
+
+@pytest.mark.parametrize("sources", [None, "x", [None, {"id": ["unhashable"]}, {"id": "raw"}]])
+def test_malformed_sources_are_refusals_not_crashes(tmp_path, sources):
+    manifest = _manifest()
+    manifest["sources"] = sources
+    bad = _write(tmp_path, manifest, name="PXD000002")
+    good = _write(tmp_path)
+    assert candidates([tmp_path])  # does not raise
+    report = apply([_proposal(bad), _proposal(good)], out_dir=tmp_path / "out", root=tmp_path)
+    assert len(report["applied"]) == 1 and report["applied"][0]["manifest"].endswith("PXD000001.evidence.json")
+    assert "not in sources[].id" in report["refused"][0]["reason"]

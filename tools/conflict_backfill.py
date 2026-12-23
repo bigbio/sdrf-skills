@@ -123,9 +123,19 @@ def _texts(entries: Any) -> list[str]:
 
 
 def _token(needle: str, haystack: str) -> bool:
-    """Whether the folded needle occurs in the folded haystack as a whole token (not inside a longer word)."""
+    """Whether the folded needle occurs in the folded haystack as a whole token: not inside a longer word, and not
+    inside a longer number ('10 Da' is not in '0.10 Da', '10' is not in '10.5 ppm')."""
     needle = _fold(needle)
-    return bool(needle) and re.search(rf"(?<![\w\[]){re.escape(needle)}(?![\w\]])", _fold(haystack)) is not None
+    pattern = rf"(?<![\w\[])(?<!\d[.,]){re.escape(needle)}(?![\w\]])(?![.,]\d)"
+    return bool(needle) and re.search(pattern, _fold(haystack)) is not None
+
+
+def _sources(manifest: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """sources[] by id, skipping malformed entries (sources null, an entry not an object, an id not a string)."""
+    entries = manifest.get("sources")
+    if not isinstance(entries, list):
+        return {}
+    return {s["id"]: s for s in entries if isinstance(s, dict) and isinstance(s.get("id"), str)}
 
 
 def _header(text: str) -> str:
@@ -162,7 +172,7 @@ def candidates(paths: Iterable[str | Path], warnings: list[str] | None = None) -
             if warnings is not None:
                 warnings.append(str(e))
             continue
-        sources = [s for s in manifest.get("sources", []) if isinstance(s, dict)]
+        sources = list(_sources(manifest).values())
         for index, claim in enumerate(manifest["claims"]):
             if not isinstance(claim, dict) or "conflict" in claim or not isinstance(claim.get("location"), str):
                 continue
@@ -201,7 +211,7 @@ def _check(manifest: dict[str, Any], claim: dict[str, Any], conflict: dict[str, 
         return "; ".join(errors), []
     if not isinstance(claim.get("value"), str) or not isinstance(claim.get("source_ids"), list):
         return "the claim has no string value or no source_ids list", []
-    sources = {s.get("id"): s for s in manifest.get("sources", []) if isinstance(s, dict)}
+    sources = _sources(manifest)
     limitations, uncertainties = _related(manifest, claim)
     # The text an observation may come from: what the worklist showed for this claim.
     prose = " ".join([str(claim.get("evidence", "")), json.dumps(claim.get("locators", {}), ensure_ascii=False),
