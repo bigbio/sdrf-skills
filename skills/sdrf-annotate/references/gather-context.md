@@ -488,6 +488,9 @@ decides the value; the last two override the sources.
 }
 ```
 
+- Not every difference is a conflict: a digest enzyme against its search-rule variant (`Trypsin/P`), a finer
+  value written over a coarser field (`frontal cortex` over `Brain`), or two analyses of one deposit
+  ([conflict-backfill.md](conflict-backfill.md), Agreed readings).
 - A conflict covers exactly the cells of its claim: the column and rows in `location`, or the cells of its
   `scope` (`all_rows`, or runs by `comment[data file]`, label or assay name), which `sdrf-tools manifest-scope`
   checks cell by cell. When sources disagree for the whole column, one claim over all rows carries the
@@ -502,5 +505,6 @@ decides the value; the last two override the sources.
   higher one is ambiguous); `rule` still names the column class: write a reserved word where the column allows one, or list the column in `limitations` or
   `uncertainties` (`{"column", "reason", "candidate_sources"}`), so a person can settle it. `schema-check`
   warns otherwise.
+- Published manifests that describe a disagreement only in prose: [conflict-backfill.md](conflict-backfill.md).
 - A value inferred only from file names, or another last-resort source, goes under `uncertainties` even when
   nothing contradicts it.
