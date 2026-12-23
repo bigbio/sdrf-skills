@@ -1686,6 +1686,8 @@ def qc_block(report_path: str | Path, digest: str) -> dict[str, Any]:
         "context": {
             "ontology_mode": report["metrics"]["ontology.valid"]["mode"],
             "validators": {name: report["metrics"]["validation"][name]["status"] for name in ("check", "parse_sdrf")},
+            **({"pins_not_honoured": report["metrics"]["validation"]["parse_sdrf"]["pins_not_honoured"]}
+               if report["metrics"]["validation"]["parse_sdrf"].get("pins_not_honoured") else {}),
         },
         "report_sha256": content_digest(raw),
         **({"evidence_sha256": report["evidence_manifest"]["sha256"]} if report["evidence_manifest"] else {}),
@@ -1977,7 +1979,9 @@ class RecordSummary:
             context = item.get("context")
             if context:
                 v = context["validators"]
-                shown.append(f"[ontology {context['ontology_mode']}; check {v['check']}, parse_sdrf {v['parse_sdrf']}]")
+                pins = (f"; parse_sdrf did not honour {', '.join(context['pins_not_honoured'])}"
+                        if context.get("pins_not_honoured") else "")
+                shown.append(f"[ontology {context['ontology_mode']}; check {v['check']}, parse_sdrf {v['parse_sdrf']}{pins}]")
             lines.append(f"    entries[{item['entry']}] {item['step']} by {item['actor']}: " + ", ".join(shown))
         return lines
 

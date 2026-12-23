@@ -725,6 +725,16 @@ class TestReviewFindings:
         p = run(write(tmp_path, FULL, templates=[]), templates=["ms-proteomics@2.0.0"],
                 parse_sdrf=True)["metrics"]["validation"]["parse_sdrf"]
         assert p["templates"] == ["ms-proteomics"] and p["pins_not_honoured"] == ["ms-proteomics@2.0.0"]
+        r = run(write(tmp_path, FULL, templates=[]), templates=["ms-proteomics@2.0.0"], parse_sdrf=True)
+        assert "not ms-proteomics@2.0.0" in qc.render_text(r)
+        monkeypatch.setenv(provenance.NOW_ENV, "2026-12-21T10:00:00Z")
+        report = tmp_path / "pinned.json"
+        report.write_text(json.dumps(r))
+        sdrf = tmp_path / "PXD000001.sdrf.tsv"
+        path, entry = append(sdrf, step="annotate", actor=AGENT, qc=report)
+        assert entry["qc"]["context"]["pins_not_honoured"] == ["ms-proteomics@2.0.0"]
+        assert record_errors(json.loads(path.read_text())) == []
+        assert "parse_sdrf did not honour ms-proteomics@2.0.0" in summarise([path]).render()
 
     def test_ols_lists_overlap_counted_once(self, tmp_path, monkeypatch):
         from tools import hallucination

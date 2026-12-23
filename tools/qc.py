@@ -790,6 +790,9 @@ def render_text(report: dict[str, Any]) -> str:
         if name == "validation":
             extra = (f"  check {metric['check']['status']}, parse_sdrf {metric['parse_sdrf']['status']}"
                      + (f" ({metric['parse_sdrf']['errors']} error(s))" if metric["parse_sdrf"].get("errors") else ""))
+            if metric["parse_sdrf"].get("pins_not_honoured"):
+                extra += (" [parse_sdrf validated its shipped templates, not "
+                          + ", ".join(metric["parse_sdrf"]["pins_not_honoured"]) + "]")
         elif name == "ontology.valid":
             extra = f"  {metric['mode']}: {metric['valid']}/{metric['checked']} valid, {metric['unchecked']} unchecked"
         elif name == "design.checks":
