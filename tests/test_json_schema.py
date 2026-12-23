@@ -828,3 +828,24 @@ def test_conflict_errors_escape_source_ids():
     _conflict(manifest)["observations"][1]["source_id"] = "x\nclaims[0]: valid"
     errors = [e for e in manifest_errors(manifest) if "observations[1].source_id" in e]
     assert errors and all("\n" not in e for e in errors)
+
+
+def test_cleavage_agent_follows_the_preparation_rule():
+    # technical-values.md 5.3: comment[cleavage agent details] comes from preparation evidence, not the search.
+    assert "preparation" in json_schema.CONFLICT_RULES
+    text = (REPO / "skills" / "sdrf-annotate" / "references" / "gather-context.md").read_text(encoding="utf-8")
+    rows = {line.split("|")[1].strip(): line for line in text.splitlines() if line.startswith("| ")}
+    assert "cleavage agent" in rows["Preparation"]
+    assert "cleavage agent" not in rows["Search settings"]
+    manifest = _conflict_manifest()
+    claim = manifest["claims"][-1]
+    claim.update(location="comment[cleavage agent details] rows 1-12", value="NT=Trypsin;AC=MS:1001251")
+    claim["conflict"] = {
+        "observations": [{"source_id": "raw", "value": "Trypsin"}, {"source_id": "pride", "value": "Lys-C"}],
+        "chosen": "NT=Trypsin;AC=MS:1001251",
+        "rejected": [{"source_id": "pride", "value": "Lys-C"}],
+        "rule": "preparation",
+        "status": "resolved",
+    }
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == []

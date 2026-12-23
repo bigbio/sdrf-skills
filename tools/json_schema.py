@@ -243,6 +243,7 @@ CONFLICT_RULES = {
     "sample": "sample metadata: the authors' per-sample table > paper text > archive sample protocol > archive structured fields",
     "acquisition": "acquisition: raw-file header > paper Methods > archive protocols > archive structured fields",
     "search": "search settings, label reagent and plex: deposited parameter file > paper Methods > archive data-processing protocol > archive structured fields",
+    "preparation": "preparation (cleavage agent): paper Methods > archive sample protocol > deposited parameter file (a check only; a different search rule is recorded separately) > archive structured fields",
     "design": "design and run mapping: the authors' design, sample or channel sheet > paper > archive protocols > reconstruction from result tables > file names",
     "specification": "the SDRF specification or template fixes the value, whatever the sources say",
     "correction": "a person's correction (e.g. in a pull request) overrides the sources it corrects",

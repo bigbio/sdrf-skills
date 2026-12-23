@@ -22,7 +22,8 @@ column's class; record the disagreement as a `conflict` on the claim ([1.6](#16-
 |---|---|---|
 | Sample metadata | organism, organism part, cell type, cell line, disease, sex, age, developmental stage, ethnicity, individual | a per-sample table of the authors (supplement, repository, design file) > paper text > archive sample protocol > archive structured fields |
 | Acquisition | instrument, collision energy, dissociation method, acquisition method, MS2 mass analyzer | raw-file header > paper Methods > archive protocols > archive structured fields |
-| Search settings | modification parameters, cleavage agent, mass tolerances, label reagent and plex | deposited parameter file > paper Methods > archive data-processing protocol > archive structured fields |
+| Search settings | modification parameters, mass tolerances, label reagent and plex | deposited parameter file > paper Methods > archive data-processing protocol > archive structured fields |
+| Preparation | cleavage agent (the enzymes used to digest, [technical-values.md](technical-values.md) §5.3) | paper Methods > archive sample protocol > deposited parameter file (as a check: a different search rule is recorded separately, not written into the column) > archive structured fields |
 | Design and run mapping | label channels, source name, replicates, fractions, factor values, data file links | the authors' design or sample sheet or channel table > paper > archive protocols > reconstruction from result tables > file names (last; record it under `uncertainties`) |
 
 The label column spans two classes: which reagent and plex were used is a search setting; which channel
@@ -455,7 +456,7 @@ structured `conflict` entry, not only in prose in `evidence` or `limitations`. A
 `sdrf-tools schema-check`, can then see what each source said, which value won and by which rule.
 
 The `rule` is one of these fixed ids (`CONFLICT_RULES` in `tools/json_schema.py`; `schema-check` warns on any
-other). The first four name the column classes of [Weighing the sources](#weighing-the-sources), whose order
+other). The first five name the column classes of [Weighing the sources](#weighing-the-sources), whose order
 decides the value; the last two override the sources.
 
 | rule | for |
@@ -463,6 +464,7 @@ decides the value; the last two override the sources.
 | `sample` | the Sample metadata class |
 | `acquisition` | the Acquisition class |
 | `search` | the Search settings class, including label reagent and plex |
+| `preparation` | the Preparation class: the cleavage agent used to digest, where a different search rule is recorded separately |
 | `design` | the Design and run mapping class, including which channel belongs to which sample |
 | `specification` | a value the SDRF specification or template fixes, whatever a source says |
 | `correction` | a value a person corrected (e.g. in a pull request), over the sources it corrects |

@@ -135,7 +135,7 @@ did not happen and contradicts the search you just read.
 
 ### 5.3 Cleavage agent
 
-Use preparation evidence for `comment[cleavage agent details]`. For example, an unspecific search on endogenous peptides can accompany a protocol with no digestion. Record the search rule separately when it differs from the preparation.
+Use preparation evidence for `comment[cleavage agent details]`. For example, an unspecific search on endogenous peptides can accompany a protocol with no digestion. Record the search rule separately when it differs from the preparation; a disagreement between sources about the enzyme used is a `conflict` with `rule: preparation` ([gather-context.md](gather-context.md) §1.6).
 
 ```text
 searchClasses(query="Trypsin", ontologyId="ms")
