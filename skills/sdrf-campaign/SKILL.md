@@ -30,7 +30,9 @@ For study design and specimen descriptions, use this order in both phases:
 manuscript  >  deposit metadata (PRIDE/MassIVE structured fields + protocols)
 ```
 
-Prefer the paper to a conflicting project-level dropdown. Repository
+A per-sample table of the authors (supplement, repository, design file) ranks above the manuscript text for
+the sample it describes (sdrf-annotate gather-context.md, Weighing the sources). Prefer the paper to a
+conflicting project-level dropdown. Repository
 `instruments`, `organisms`, `diseases` and `organismParts` are submitter-chosen
 dropdowns: frequently empty, sometimes wrong, and occasionally not even the
 right kind of term. Measured failures from trusting them first:
@@ -396,8 +398,9 @@ polished by invention.
 
 Ordered by the precedence rule at the top of this file.
 
-**Sample metadata** — manuscript Methods; manuscript Results; supplementary
-sample tables; figure and table captions; then the repository sample description.
+**Sample metadata** — the authors' per-sample tables (supplement, repository, design file);
+manuscript Methods and Results; figure and table captions; then the repository sample description
+(the order of Weighing the sources in sdrf-annotate's gather-context.md).
 A cell line, disease or tissue must be **named in the evidence** before it is
 looked up in an ontology: a correct Cellosaurus lookup attached to a deposit
 whose record never mentions that line is still a fabrication.

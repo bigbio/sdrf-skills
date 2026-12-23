@@ -120,7 +120,8 @@ did not happen and contradicts the search you just read.
   `Fixed` merely because the wet-lab reagent is unstated (§5.2.1, PXD048052).
   Silence about the prep is not evidence of no alkylation. When the deposited
   search params and the paper's Methods disagree, the search params win
-  (precedence: raw > Methods > PRIDE).
+  (search settings: deposited parameter file > paper Methods > PRIDE data-processing protocol >
+  PRIDE fields; see Weighing the sources in gather-context.md).
 - **Cell-line identity is a research task, not a lookup.** Pierce HeLa digest
   standard is **HeLa S3** (`CVCL_0058`), not parental HeLa (`CVCL_0030`);
   ATCC-purchased Jurkat is the **E6-1 clone** (`CVCL_0367`), not the naive

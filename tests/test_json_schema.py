@@ -508,3 +508,21 @@ def test_annotate_step_9_5_names_the_manifest_schema(tmp_path, monkeypatch, caps
                                 "reports": []}), encoding="utf-8")
     assert _cli(monkeypatch, str(path)) == 0  # auto-detected as a completeness report
     assert _cli(monkeypatch, str(path), "--schema", "evidence-manifest") == 1
+
+
+def test_cli_schema_check_warns_on_unlisted_source_kind(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "PXD000001.evidence.json"
+    path.write_text(json.dumps(_with(_manifest(), "pr evidence index", "sources", 0, "kind")), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 0
+    out = capsys.readouterr().out
+    assert "warning: sources[0].kind 'pr evidence index' is not one of" in out
+    assert "valid evidence-manifest" in out
+
+
+def test_listed_source_kinds_raise_no_warning():
+    from tools.json_schema import SOURCE_KINDS, manifest_warnings
+
+    manifest = _manifest()
+    manifest["sources"] = [{"id": k, "kind": k, "location": "x"} for k in SOURCE_KINDS]
+    assert manifest_warnings(manifest) == []
+    assert manifest_warnings({"sources": "bad"}) == []

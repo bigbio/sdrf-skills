@@ -75,12 +75,17 @@ techsdrf info -s input.sdrf.tsv
 ## Step 3: Configure Analysis
 
 Help the user set the right options for their analysis (in unattended mode, keep the
-defaults):
+defaults, except `-n 1` in Mode A):
 
 ### 3.1 Number of files to analyze
 
-- Use `-n 3` (default), `-n 5` or `-n 10` to explore the methods in a sample. Check which fractions, batches and methods it covers.
-- Use `-a` for all files when feasible. For large deposits, [headers or run logs](technical-values.md#56-verify-acquisition-values-by-file) may supply the necessary evidence more cheaply.
+- Read [headers or run logs](technical-values.md#56-verify-acquisition-values-by-file) first: a bounded header read
+  (gather-context 1.3d) settles most acquisition values without downloading a raw file.
+- Mode A downloads whole raw files, which gather-context 1.3d allows only as a last resort. Then always pass
+  `-n 1` (also unattended), and say in the claim why the header did not settle the value. To cover a second
+  instrument or method group, download one of its files by hand and run Mode B on it.
+- With local files (Mode B), use `-n 3` (default), `-n 5`, `-n 10` or `-a` to explore the methods. Check which
+  fractions, batches and methods the sample covers. Never use `-a` in Mode A.
 
 Apply sampled settings only to the files actually examined or explicitly mapped to that method. Even a shared method cannot establish a shared acquisition date.
 
@@ -110,7 +115,7 @@ Assemble the command with all chosen options and present it to the user:
 techsdrf refine \
   -p PXD###### \
   -s input.sdrf.tsv \
-  -n 5 \
+  -n 1 \
   -o refined.sdrf.tsv \
   -v
 ```
