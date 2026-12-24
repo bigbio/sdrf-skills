@@ -84,6 +84,7 @@ def test_columns_named_normalises_dedupes_and_skips_placeholders():
     assert columns_named("Comment[Instrument], rows 1-3; comment [instrument]; factor value[time]; Source Name") == [
         "comment[instrument]", "factor value[time]", "source name"]
     assert columns_named("PXD1.evidence.json, limitations[7]") == []
+    assert columns_named("evidence/summary.txt") == []
     assert columns_named("factor value[...], characteristics[organism|disease]") == []
 
 
@@ -172,7 +173,8 @@ def test_a_finding_is_an_error_when_it_led_to_a_change(stats_of):
 
 
 def test_a_fixed_finding_without_a_column_counts_for_the_whole_file(stats_of):
-    a = stats_of(record(("annotate", actor(), {}), ("review", REVIEWER, review(finding("rows 3-9 are missing", "fixed")))))
+    a = stats_of(record(("annotate", actor(), {}), ("review", REVIEWER, review(
+        finding("rows 3-9 of evidence/summary.txt are missing", "fixed")))))
     assert a.models["model-a"].to_dict()["files_with_an_error_finding_by_column"] == {WHOLE_FILE: 1}
 
 
@@ -200,6 +202,16 @@ def test_draft_repairs_and_errors_that_passed_a_review_are_counted_apart(stats_o
     assert a["files_with_an_error"] == {BEFORE: 1, AFTER: 2}
     assert a["files_with_an_error_share"] == {BEFORE: 0.3333, AFTER: 0.6667}
     assert a["files_corrected_by_column"]["comment[label]"] == {"files": 3, AFTER: 2, "kinds": {"replaced": 3}}
+    assert a["files_looked_at_again_after_a_pass"] == 2 and "2 of 2" in stats.render()
+
+
+def test_a_bulk_update_and_its_review_are_no_second_look(stats_of):
+    pipeline = actor(kind="pipeline", name="orgpart")
+    passed = [("annotate", actor(), {}), ("review", REVIEWER, review(verdict="PASS"))]
+    bulk = changed(value("characteristics[organism part]", "cell culture", "blood"))
+    stats = stats_of(record(*passed), record(*passed, ("bulk-update", pipeline, bulk), ("review", REVIEWER, review(verdict="PASS"))),
+                     record(*passed, ("review", REVIEWER, review(verdict="PASS"))))
+    assert stats.models["model-a"].to_dict()["files_looked_at_again_after_a_pass"] == 1
 
 
 def test_an_error_in_a_file_another_model_started_stays_out_of_the_share(stats_of):
@@ -270,6 +282,8 @@ def test_left_out_values_of_added_rows_and_of_repeated_columns():
     entry = changed(value(mod, "NT=Oxidation", "NT=Acetyl", occurrence=1), header(mod, None, mod, occurrence=2))
     entry["changes"]["omitted"] = [{"column": mod, "occurrence": 2, "groups": 1, "cells": 1}]
     assert corrections(entry) == ({mod: {"not recorded"}}, {})
+    entry["changes"]["values"].append(value("source name", None, "S9"))
+    assert corrections(entry)[0] == {mod: {"not recorded"}, ROWS: {"rows added"}}
 
 
 def test_a_finding_is_not_corrected_by_added_rows(stats_of):

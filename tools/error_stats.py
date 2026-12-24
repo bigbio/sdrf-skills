@@ -3,8 +3,9 @@ provenance records to the entry that wrote it (`sdrf-tools provenance errors`).
 
 The unit is the file (one record): a wrong instrument in 3,000 rows is one error of one file, and an error that
 three review rounds report is still one file. An error repaired before a review passed the file is a draft that the
-process caught; one corrected after a PASS got through. They are counted apart, and only the second says how good the
-result was. Two kinds of evidence:
+process caught; one corrected after a PASS got through. They are counted apart. The second is a lower bound: only a
+file that somebody looked at again can show one, so it stands next to the number of those files. Two kinds of
+evidence:
 
 * findings - what a reviewer reported, and what became of it (`FINDING_STATES`). A finding is an error of the
   producer when a later entry says it was fixed, or addresses it and changed a column it names. That an entry only
@@ -63,7 +64,8 @@ WHOLE_FILE = "(manifest, record or whole file)"
 ROWS = "(rows)"
 #: When an error was corrected, relative to the first review that passed the file.
 PHASES = ("before a PASS", "after a PASS")
-_MANIFEST = re.compile(r"evidence|manifest|provenance|\bclaims?\b|limitation|uncertaint|\bsources?\[", re.IGNORECASE)
+_MANIFEST = re.compile(r"(?:evidence|provenance)\.json|\bmanifest|\bprovenance (?:record|entry)|\bclaims?\b|\blimitations?\b"
+                       r"|\buncertaint|\bsources?\[", re.IGNORECASE)
 _COLUMN = re.compile(r"(?:characteristics|comment|factor value)\s*\[[^\]]+\]|\b(?:source name|assay name|technology type)\b",
                      re.IGNORECASE)
 
@@ -166,9 +168,10 @@ def corrections(entry: dict[str, Any]) -> tuple[dict[str, set[str]], dict[str, s
                 pairs[column].add((next(iter(gone)), next(iter(come))))
         else:
             pairs[column] |= {(None, v) for v in come} | {(v, None) for v in gone}
-    # With rows added or removed, left-out values may be those rows, which name every column.
-    for column in left_out if ROWS not in kinds else ():
-        if not kinds.get(column):
+    # With rows added or removed, left-out values may be those rows, which name every column; a new column is a change.
+    new_columns = {column for column, _ in headers}
+    for column in left_out:
+        if not kinds.get(column) and (ROWS not in kinds or column in new_columns):
             kinds[column].add("not recorded")
     return {c: k for c, k in kinds.items() if k}, pairs
 
@@ -182,6 +185,18 @@ def _corrected_columns(entry: dict[str, Any]) -> set[str]:
 
 def _passed_before(entries: list[dict[str, Any]], i: int) -> str:
     return PHASES[any(e["step"] == "review" and e["review"]["verdict"] == "PASS" for e in entries[:i])]
+
+
+def _looked_at_again(entries: list[dict[str, Any]]) -> bool:
+    """Whether somebody reviewed or changed the file after its first PASS, other than a pipeline and the review of a
+    bulk update, which looks at the updated column only."""
+    passed = False
+    for i, entry in enumerate(entries):
+        if passed and entry["actor"]["kind"] != "pipeline" and (
+                entry["step"] in _CORRECTS or entry["step"] == "review" and entries[i - 1]["step"] != "bulk-update"):
+            return True
+        passed |= entry["step"] == "review" and entry["review"]["verdict"] == "PASS"
+    return False
 
 
 def _finding_states(record: dict[str, Any]) -> Iterable[tuple[int, int, dict[str, Any], str, list[str]]]:
@@ -235,6 +250,8 @@ class ModelErrors:
     errors: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
     #: Column -> files where it was corrected after a PASS.
     late_columns: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
+    #: Its files that somebody looked at again after the first PASS (`_looked_at_again`).
+    looked_at_again: set[str] = field(default_factory=set)
     #: Whether any review covers one of its files.
     reviewed: bool = False
     severities: Counter[str] = field(default_factory=Counter)
@@ -261,6 +278,7 @@ class ModelErrors:
             "files": len(self.files),
             "files_with_an_error": errors,
             "files_with_an_error_share": {p: round(n / len(self.files), 4) if rated else None for p, n in errors.items()},
+            "files_looked_at_again_after_a_pass": len(self.looked_at_again),
             "files_with_an_error_started_by_others": len(set().union(*self.errors.values()) - self.files),
             "files_failed_without_findings": len(self.failed_without_findings),
             "first_review": {r: dict(sorted(v.items())) for r, v in
@@ -291,9 +309,9 @@ def _joined(counts: dict[str, int]) -> str:
 
 
 NOTE = ("A file has an error when a finding on its SDRF was fixed, or a revise or manual-edit changed a value. Before a PASS: "
-        "the draft was repaired before any review passed it. After a PASS: the error got through a review. One decision "
-        "applied to many files counts in each. Compare two models only under the same reviewer: a stricter one finds more, "
-        "a format gate finds nothing, and content nobody reviewed looks clean.")
+        "the draft was repaired before any review passed it. After a PASS: a lower bound, because only a file somebody "
+        "looked at again can show an error. A file can count in both, and one decision applied to many files counts in each. "
+        "Compare two models only under the same reviewer: a stricter one finds more, a format gate finds nothing.")
 
 
 @dataclass
@@ -317,6 +335,8 @@ class ErrorStats:
         if author.model != UNKNOWN_ORIGIN and len(entries) > 1 and entries[1]["step"] == "review":
             author.first_review[producer_label(entries[1])][entries[1]["review"]["verdict"]] += 1
         author.reviewed |= bool(reviews)
+        if _looked_at_again(entries):
+            author.looked_at_again.add(path)
         if any(e["review"]["verdict"] == "FAIL" and not e["review"]["findings"] for e in reviews):
             author.failed_without_findings.add(path)
         for i, by, finding, state, columns in _finding_states(record):
@@ -381,15 +401,19 @@ class ErrorStats:
 
 
 def _table(shown: list[ModelErrors]) -> list[str]:
-    rows = [("files", "first review failed", "repaired before a PASS", "corrected after a PASS", "model; first reviewer")]
+    rows = [("files", "first review failed", "repaired before a PASS", "corrected after a PASS, of files looked at again",
+             "model; first reviewer")]
     for m in shown:
         verdicts = sum(m.first_review.values(), Counter())
         reviewers = Counter({r: sum(v.values()) for r, v in m.first_review.items()})
         n = sum(reviewers.values())
         who = min(reviewers, key=lambda r: (-reviewers[r], r)) if n else "-" if m.reviewed or not m.files else "nobody"
         d = m.to_dict()
-        errors, shares = d["files_with_an_error"], d["files_with_an_error_share"]
-        cells = [f"{errors[p]}" + (f" ({100 * shares[p]:.1f}%)" if shares[p] is not None else "") for p in PHASES]
+        before, after = d["files_with_an_error"].values()
+        share = d["files_with_an_error_share"][PHASES[0]]
+        # Content that was there before its record: the record starts with the correction, so there is no draft and no PASS.
+        cells = ["-", f"{len(set().union(*m.errors.values()) & m.files)} corrected"] if m.model == UNKNOWN_ORIGIN else [
+            f"{before}" + (f" ({100 * share:.1f}%)" if share is not None else ""), f"{after} of {len(m.looked_at_again)}"]
         rows.append((str(len(m.files)), f"{verdicts['FAIL']} of {n}" + ("*" if m.failed_without_findings else "") if n else "-",
                      *cells, f"{m.model}; {who}" + (f" ({reviewers[who]} of {n})" if len(reviewers) > 1 else "")))
     width = [max(len(r[c]) for r in rows) for c in range(len(rows[0]) - 1)]

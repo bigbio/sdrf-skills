@@ -94,8 +94,10 @@ The moments follow SKILL.md Step 9.5:
   errors over many records. Per producing model it counts the files with an error: a finding on the SDRF
   was fixed (or an entry that addresses it changed a column it names), or a `revise` or `manual-edit`
   changed a value. The error belongs to the last entry that wrote the column.
-  - `repaired before a PASS` is the draft, caught by the process; `corrected after a PASS` got through a
-    review, and says how good the result was. PASS means the review, not the publication.
+  - `repaired before a PASS` is the draft, caught by the process. `corrected after a PASS` is a lower bound
+    of what got through: only a file somebody looked at again can show an error, so read it against that
+    number ("0 of 0" means nobody checked again, not that the files are clean). PASS means the review, not
+    the publication.
   - Not errors: a `bulk-update`, findings on the manifest or record, and findings an entry only lists
     under `addresses`.
   - Compare two models only under the same reviewer: a model whose files only a format gate checked looks
