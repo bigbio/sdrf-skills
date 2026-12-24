@@ -303,6 +303,8 @@ class TestBundledDatabase:
     @pytest.mark.parametrize("name, accession", [
         ("PC-3", "CVCL_0035"),  # not the lung line JPC-3, which has PC-3 as a synonym
         ("pc-3 ", "CVCL_0035"),
+        ("PC3", "CVCL_0035"),
+        ("NT=PC 3", "CVCL_0035"),
         ("TT", "CVCL_1774"),  # not T-T (T.T)
         ("T-T", "CVCL_3174"),
         ("KM-H2", "CVCL_1330"),  # not KMH-2
@@ -313,6 +315,13 @@ class TestBundledDatabase:
         db.load()
         result = db.find(name)
         assert result.entry.cellosaurus_accession == accession and result.match_type == "exact"
+
+    def test_find_all_keeps_lines_apart_that_differ_in_a_separator(self):
+        db = CellLineDatabase()
+        db.load()
+        for queries in (["TT", "T-T"], ["T-T", "TT"]):
+            found = [r.entry.cellosaurus_name for r in db.find_all(queries)]
+            assert found == [{"TT": "TT", "T-T": "T.T"}[q] for q in queries]
 
     def test_every_line_is_found_under_its_own_name(self):
         db = CellLineDatabase()

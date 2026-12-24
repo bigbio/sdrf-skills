@@ -205,13 +205,13 @@ Translation steps:
 5. Multiple `DI` lines → the disease of the cells that were sampled: the tumour or leukemia, not the
    disease that preceded it (MOLM-13 and SKM-1 list an acute myeloid leukemia and the earlier
    myelodysplastic syndrome), a predisposition (TM-31: astrocytoma, not neurofibromatosis type 1) or
-   another condition of the donor (KATO III: gastric carcinoma, not Down syndrome). The order of the
-   lines says nothing. When a tumour line lists only a predisposition (UWB1.289: BRCA1 syndrome), or the
-   entry leaves it open, read the origin statement of the cell bank it links (`DR   DSMZ`, `ATCC`,
-   `RCB`) or the paper that describes the line. For a line that is no tumour (fibroblasts or iPSC of a
-   patient) the donor's condition is the value.
-   Among several terms for that same disease use the most specific one. Record the others in
-   `comment[disease history]` only if the template extends that column.
+   another condition of the donor (KATO III: gastric carcinoma, not Down syndrome). Among several terms
+   for that same disease use the most specific one. The order of the lines says nothing.
+   - When a tumour line lists only a predisposition (UWB1.289: BRCA1 syndrome), or the entry leaves it
+     open, read the origin statement of the cell bank it links (`DR   DSMZ`, `ATCC`, `RCB`) or the paper
+     that describes the line.
+   - For a line that is no tumour (fibroblasts or iPSC of a patient) the donor's condition is the value.
+   - Record the others in `comment[disease history]` only if the template extends that column.
 
 ### 4.4 Organism part and sampling site
 

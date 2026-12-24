@@ -299,9 +299,12 @@ class CellLineDatabase:
                     # Build search index
                     for name in entry.all_names():
                         self._index[self._normalize(name)] = entry.cell_line
-                    for name in (entry.cell_line, entry.cellosaurus_name):
-                        if name != "not available":
-                            self._literal.setdefault(name.strip().lower(), entry.cell_line)
+        # A line's own name beats the synonym of another line: "PC3" is PC-3, not JPC-3 (synonym PC-3).
+        for entry in self.entries.values():
+            for name in (entry.cell_line, entry.cellosaurus_name):
+                if name != "not available":
+                    self._index[self._normalize(name)] = entry.cell_line
+                    self._literal.setdefault(name.strip().lower(), entry.cell_line)
 
         # Load AI synonyms
         if synonyms_path:
@@ -374,8 +377,7 @@ class CellLineDatabase:
         query, is_accession = self._unwrap_query(query)
         norm = self._normalize(query)
 
-        # 1. Exact match via index. A line's own name, as written, comes first: without separators "TT" is
-        #    also T-T, and "PC-3" is a synonym of the lung line JPC-3.
+        # 1. Exact match via index. A line's own name, as written, comes first: without separators "TT" is also T-T.
         literal = query.strip().lower()
         if literal in self._literal or norm in self._index:
             key = self._literal.get(literal) or self._index[norm]
@@ -448,10 +450,10 @@ class CellLineDatabase:
         cache: dict[str, MatchResult] = {}
         results = []
         for q in queries:
-            norm = self._normalize(q)
-            if norm not in cache:
-                cache[norm] = self.find(q)
-            cached = cache[norm]
+            key = q.strip().lower()  # as written: TT and T-T are two lines
+            if key not in cache:
+                cache[key] = self.find(q)
+            cached = cache[key]
             # Preserve the original query text for each result
             results.append(MatchResult(
                 query=q,
