@@ -320,6 +320,8 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
             schema = "provenance-record"
         elif isinstance(document, dict) and str(document.get("metric_version", "")).startswith("qc/"):
             schema = "qc-report"
+        elif isinstance(document, dict) and str(document.get("metric_version", "")).startswith("survival/"):
+            schema = "survival-report"
         elif isinstance(document, dict) and "metric_version" in document:
             schema = "template-completeness"
         elif isinstance(document, dict) and "verdict" in document:
@@ -336,7 +338,7 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
         except ReviewGateError as e:
             print(f"error: {e}")
             return 2
-    elif schema in ("template-completeness", "qc-report"):
+    elif schema in ("template-completeness", "qc-report", "survival-report"):
         from tools.json_schema import load_schema, schema_errors
         errors = schema_errors(load_schema(schema), document)
     else:
@@ -885,7 +887,8 @@ def main() -> None:
     )
     p.add_argument("agent_sdrf", metavar="agent-sdrf", help="The SDRF as the agent left it")
     p.add_argument("curated_sdrf", metavar="curated-sdrf", help="A later version a curator corrected")
-    p.add_argument("--json", action="store_true", help="Machine-readable output")
+    p.add_argument("--json", action="store_true",
+                   help="Machine-readable output (schema: tools/schemas/survival-report.schema.json)")
 
     # fix
     p = subparsers.add_parser("fix", help="Auto-fix common SDRF errors")
@@ -1011,10 +1014,12 @@ def main() -> None:
         help="Check an evidence manifest or a review report against its JSON Schema (tools/schemas/)",
     )
     p.add_argument("file", nargs="?", help="JSON file to check")
-    schema_names = ["evidence-manifest", "provenance-record", "qc-report", "review-report", "template-completeness"]
+    schema_names = ["evidence-manifest", "provenance-record", "qc-report", "review-report", "survival-report",
+                    "template-completeness"]
     p.add_argument("--schema", choices=schema_names, default=None,
                    help="Schema to check against (default: provenance-record if the file has an entries list, "
-                        "qc-report if its metric_version starts with qc/, template-completeness if it has "
+                        "qc-report if its metric_version starts with qc/, survival-report if with survival/, "
+                        "template-completeness if it has "
                         "another metric_version, review-report if it has a verdict, else evidence-manifest)")
     p.add_argument("--print-schema", choices=schema_names, default=None,
                    help="Print this schema instead of checking a file")

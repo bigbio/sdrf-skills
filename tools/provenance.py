@@ -1917,7 +1917,8 @@ class RecordSummary:
     #: Number of revise entries: how many times the producer answered a review.
     revise_rounds: int = 0
     #: Producer models and actor versions (bundle version and commit) of the entries before the last qc
-    #: block, and the month of that block: the groups `CorpusSummary.qc_final` aggregates by.
+    #: block, the month of that block, and what the block observed (its context and templates): the
+    #: groups `CorpusSummary.qc_final` aggregates by. Not written by to_dict.
     qc_final_groups: dict[str, list[str]] = field(default_factory=dict)
 
     @classmethod
@@ -2003,7 +2004,9 @@ class RecordSummary:
         )
 
     def to_dict(self) -> dict[str, Any]:
-        return {k: v for k, v in self.__dict__.items() if not (k == "trail" and v is None)}
+        # qc_final_groups is internal: CorpusSummary.qc_final reports what it is used for
+        return {k: v for k, v in self.__dict__.items()
+                if not (k == "trail" and v is None) and k != "qc_final_groups"}
 
     def _render_decisions(self) -> list[str]:
         if not self.cells_changed and not self.decisions:
@@ -2157,15 +2160,17 @@ class CorpusSummary:
         }
 
     def qc_final(self) -> dict[str, Any]:
-        """The last qc block of each record, aggregated per metric_version (values of different versions are
-        not comparable): over all records and per group (QC_GROUPINGS). A record with several producer
-        models or versions counts in each of their groups."""
-        out: dict[str, Any] = {}
-        by_version: dict[str, list[RecordSummary]] = defaultdict(list)
+        """The last qc block of each record, aggregated per metric_version and per observation (the
+        block's context and templates; see _qc_observation): values of different versions or
+        observations are not comparable and are never averaged together. Within one, over all records
+        and per group (QC_GROUPINGS). Means are unweighted per record; a record with several producer
+        models or versions counts in each of their groups, so the groups need not add up to `all`."""
+        out: dict[str, dict[str, Any]] = {}
+        by_key: dict[tuple[str, str], list[RecordSummary]] = defaultdict(list)
         for summary in self.records:
             if summary.qc:
-                by_version[summary.qc[-1]["metric_version"]].append(summary)
-        for version, summaries in sorted(by_version.items()):
+                by_key[(summary.qc[-1]["metric_version"], summary.qc_final_groups["observation"][0])].append(summary)
+        for (version, observation), summaries in sorted(by_key.items()):
             result: dict[str, Any] = {"all": _qc_means([s.qc[-1] for s in summaries])}
             for grouping in QC_GROUPINGS:
                 groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -2173,7 +2178,7 @@ class CorpusSummary:
                     for group in s.qc_final_groups.get(grouping, ["none"]):
                         groups[group].append(s.qc[-1])
                 result[grouping] = {g: _qc_means(blocks) for g, blocks in sorted(groups.items())}
-            out[version] = result
+            out.setdefault(version, {})[observation] = result
         return out
 
     def to_dict(self) -> dict[str, Any]:
@@ -2237,7 +2242,27 @@ def _qc_final_groups(entries: list[dict[str, Any]]) -> dict[str, list[str]]:
         "producing_model": sorted({a["model"] for a in producers if "model" in a}) or ["none"],
         "producer_version": sorted({f"{a['name']} {a['version']}" for a in producers if "version" in a}) or ["none"],
         "month": [entries[last]["recorded_at"][:7]],
+        "observation": [_qc_observation(entries[last]["qc"])],
     }
+
+
+def _qc_observation(qc: dict[str, Any]) -> str:
+    """What a qc block observed, as a label: the ontology.valid mode, whether each validator ran (pass
+    and fail both mean it ran; `not run` and `error` are kept apart), pins parse_sdrf did not honour,
+    and the templates. The schema calls values with different contexts different observations, and
+    the templates set what completeness counts, so qc_final never averages across these labels. A
+    block from before the context was recorded is `context not recorded`."""
+    context = qc.get("context")
+    if context is None:
+        label = "context not recorded"
+    else:
+        ran = {name: "ran" if status in ("pass", "fail") else status
+               for name, status in context["validators"].items()}
+        label = f"ontology {context['ontology_mode']}; check {ran['check']}, parse_sdrf {ran['parse_sdrf']}"
+        if context.get("pins_not_honoured"):
+            label += "; parse_sdrf pins not honoured"
+    templates = sorted(f"{t['name']} {t['version']}" for t in qc.get("templates", []))
+    return label + "; templates " + (", ".join(templates) if templates else "none")
 
 
 #: The groupings of `CorpusSummary.qc_final`.
@@ -2262,11 +2287,13 @@ def _render_qc_final(qc_final: dict[str, Any]) -> list[str]:
                  for name, m in block["metrics"].items()]
         return f"{block['records']} record(s): " + ", ".join(shown)
     lines = []
-    for version, result in qc_final.items():
-        lines.append(f"  qc of the final entry ({version}), mean or pass share; all {means(result['all'])}")
-        for grouping in QC_GROUPINGS:
-            for group, block in result[grouping].items():
-                lines.append(f"    {grouping} {group}: {means(block)}")
+    for version, observations in qc_final.items():
+        for observation, result in observations.items():
+            lines.append(f"  qc of the final entry ({version}; {observation}), mean or pass share; "
+                         f"all {means(result['all'])}")
+            for grouping in QC_GROUPINGS:
+                for group, block in result[grouping].items():
+                    lines.append(f"    {grouping} {group}: {means(block)}")
     return lines
 
 

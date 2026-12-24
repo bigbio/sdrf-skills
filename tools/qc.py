@@ -65,10 +65,15 @@ Survival (SURVIVAL_VERSION = ``survival/1``)
 ``sdrf-tools survival <agent-sdrf> <curated-sdrf> [--json]`` compares two versions of one SDRF: the
 version an agent left and a later version a curator corrected. ``value`` is the share of the agent's
 values that the curator kept: cells of the agent version other than empty and ``not available`` whose
-value (surrounding space aside) is the same in the curated version. Rows and columns are matched as
-``provenance diff`` matches them (columns by name and occurrence, rows by data file and label), so
-reordering changes nothing; a cell in a row or column the curator removed counts as changed. Filled
-``not available`` cells and cells the curator added are counted apart; they do not lower the share.
+value (surrounding space aside) is the same in the curated version. Case counts: ``Liver`` to ``liver``
+is a change. Columns are matched by name and occurrence (case aside), so a renamed header counts every
+value of its column as changed. Rows are matched by data file and label, so reordered rows change
+nothing when both versions have a ``comment[data file]`` column; rows left over on both sides (for
+example after a corrected data file name) are paired in file order when both sides have the same
+number left over. Without a data file column on both sides, rows are matched by position, so
+reordering counts as change. A value in a row or column the curator removed counts as changed.
+Filled ``not available`` cells and cells the curator added are counted apart; they do not lower the
+share. The output is described by ``tools/schemas/survival-report.schema.json``.
 It is not part of the qc report: it needs a later version, so it is known only afterwards.
 """
 
@@ -89,6 +94,7 @@ from tools.column_ontology_map import COLUMN_ONTOLOGY_MAP, UNIMOD_KNOWN, WRONG_R
 METRIC_VERSION = "qc/1"
 SCHEMA_VERSION = 1
 SURVIVAL_VERSION = "survival/1"
+SURVIVAL_SCHEMA_VERSION = 1
 
 #: The column classes the metrics are computed over. They follow the column classes of the
 #: "Weighing the sources" table in skills/sdrf-annotate/references/gather-context.md (acquisition;
@@ -783,37 +789,67 @@ METRIC_NAMES = (
 # Survival: the share of an agent's values a later curated version kept
 # ---------------------------------------------------------------------------
 
+def _survival_rows(old: list[list[str]], new: list[list[str]], old_at: dict[tuple[str, int], int],
+                   new_at: dict[tuple[str, int], int]) -> list[tuple[list[str] | None, list[str] | None]]:
+    """(agent row, curated row) pairs; None where one side has no partner. Rows are matched by data file
+    (and label) as `provenance diff` matches them. Rows left over on both sides are then paired in file
+    order when both sides have the same number left over, so a corrected data file name compares the
+    row's other cells instead of counting the whole row as removed. Without a data file column on both
+    sides, rows are matched by position."""
+    from tools.provenance import DATA_FILE, LABEL, _labels_per_file, _row_keys
+    by_position = DATA_FILE not in old_at or DATA_FILE not in new_at
+    by_label = (not by_position and LABEL in old_at and LABEL in new_at
+                and _labels_per_file(old, old_at) == _labels_per_file(new, new_at))
+    old_rows = dict(zip(_row_keys(old, {} if by_position else old_at, by_label), old[1:]))
+    new_rows = dict(zip(_row_keys(new, {} if by_position else new_at, by_label), new[1:]))
+    pairs: list[tuple[list[str] | None, list[str] | None]] = [
+        (row, new_rows[key]) for key, row in old_rows.items() if key in new_rows]
+    old_left = [row for key, row in old_rows.items() if key not in new_rows]
+    new_left = [row for key, row in new_rows.items() if key not in old_rows]
+    if len(old_left) == len(new_left):
+        return pairs + list(zip(old_left, new_left))
+    return pairs + [(row, None) for row in old_left] + [(None, row) for row in new_left]
+
+
 def survival(agent: str | Path, curated: str | Path) -> dict[str, Any]:
     """`survival/1` of the agent version `agent` against the later curated version `curated`."""
-    from tools.provenance import ProvenanceInputError, _compare, _read_table, column_name, sdrf_digest
+    from tools.provenance import ProvenanceInputError, _cell, _column_keys, _read_table, sdrf_digest
     for path in (agent, curated):
         if not Path(path).is_file():
             raise QCError(f"no such file: {path}")
     try:
-        old = _read_table(Path(agent))
-        cmp = _compare(agent, curated)
+        old, new = _read_table(Path(agent)), _read_table(Path(curated))
     except ProvenanceInputError as e:
         raise QCError(str(e)) from e
+    if not old or not new:
+        raise QCError("cannot compare an empty SDRF")
+    old_keys, new_keys = _column_keys(old[0]), _column_keys(new[0])
+    old_at = {key: c for c, key in enumerate(old_keys)}
+    new_at = {key: c for c, key in enumerate(new_keys)}
+    names = {**dict(zip(new_keys, new[0])), **dict(zip(old_keys, old[0]))}
+    columns = old_keys + [key for key in new_keys if key not in old_at]
 
-    def kept_value(value: str | None) -> bool:
+    def is_value(value: str | None) -> bool:
         return value is not None and bool(value.strip()) and value.strip().lower() != "not available"
 
-    values = sum(kept_value(cell) for row in old[1:] for cell in row[:len(old[0])])
-    changed = removed = filled = added = 0
+    values = changed = removed = filled = added = 0
     per_column: dict[str, int] = {}
-    for key, _, was, now in cmp.cells:
-        if kept_value(was):
-            if now is not None and now.strip() == was.strip():
-                continue  # only surrounding space differs
-            changed += 1
-            removed += now is None
-            name = cmp.names[key]
-            per_column[name] = per_column.get(name, 0) + 1
-        elif was is not None and was.strip().lower() == "not available":
-            filled += kept_value(now)
-        elif was is None or not was.strip():
-            added += kept_value(now)
+    for old_row, new_row in _survival_rows(old, new, old_at, new_at):
+        for key in columns:
+            was, now = _cell(old_row, old_at.get(key)), _cell(new_row, new_at.get(key))
+            if is_value(was):
+                values += 1
+                if now is not None and now.strip() == was.strip():
+                    continue  # kept (surrounding space aside)
+                changed += 1
+                removed += now is None
+                per_column[names[key]] = per_column.get(names[key], 0) + 1
+            elif was is not None and was.strip().lower() == "not available":
+                filled += is_value(now)
+            else:
+                added += is_value(now)
     return {
+        "schema_version": SURVIVAL_SCHEMA_VERSION,
         "metric_version": SURVIVAL_VERSION,
         "agent": str(agent), "agent_sha256": sdrf_digest(agent),
         "curated": str(curated), "curated_sha256": sdrf_digest(curated),
@@ -822,7 +858,7 @@ def survival(agent: str | Path, curated: str | Path) -> dict[str, Any]:
         "removed": removed,
         "not_available_filled": filled,
         "cells_added": added,
-        "changed_by_column": dict(sorted(per_column.items(), key=lambda item: (-item[1], column_name(item[0])))),
+        "changed_by_column": dict(sorted(per_column.items(), key=lambda item: (-item[1], item[0].strip().lower()))),
     }
 
 
