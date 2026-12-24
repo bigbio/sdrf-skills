@@ -344,8 +344,8 @@ def conflict_summary(manifest: Any) -> str | None:
 
 
 def observation_summary(manifest: Any) -> str | None:
-    """One line counting the claims with per-source `observations`, their entries, and the claims whose observations
-    give more than one value; None when no claim has observations or the manifest has schema errors, so the output
+    """One line counting the claims with per-source `observations`, their entries, and the claims without a
+    `conflict` whose observations give more than one value (each of these also gets a warning); None when no claim has observations or the manifest has schema errors, so the output
     for manifests without them does not change."""
     if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
         return None
@@ -353,22 +353,36 @@ def observation_summary(manifest: Any) -> str | None:
     if not observed:
         return None
     entries = sum(len(claim["observations"]) for claim in observed)
-    differing = sum(1 for claim in observed if len({_fold(o["value"]) for o in claim["observations"]}) > 1)
-    return f"observations: {len(observed)} claim(s), {entries} entries; {differing} claim(s) with differing values"
+    differing = sum(1 for claim in observed
+                    if "conflict" not in claim and len({_fold(o["value"]) for o in claim["observations"]}) > 1)
+    return (f"observations: {len(observed)} claim(s), {entries} entries; "
+            f"{differing} claim(s) with differing values and no conflict")
 
 
 def _observation_warnings(manifest: Any) -> list[str]:
-    """Claim observations that give more than one value on a claim without a `conflict`: either the sources
-    disagree and the disagreement belongs in `conflict`, or they give one value in different words. Returns nothing
-    for a manifest with schema errors."""
+    """Advisories on claim `observations`: an entry that repeats an earlier one (same source, same value); a claim
+    that also has a `conflict`, whose own observations are where each source's value belongs; and observations
+    that give more than one value on a claim without a `conflict` (either the sources disagree and the disagreement
+    belongs in `conflict`, or they give one value in different words). Returns nothing for a manifest with schema
+    errors."""
     if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
         return []
     warnings: list[str] = []
     for index, claim in enumerate(manifest["claims"]):
         observations = claim.get("observations")
-        if not observations or "conflict" in claim:
+        if not observations:
             continue
-        if len({_fold(observation["value"]) for observation in observations}) > 1:
+        seen: dict[tuple[str, str], int] = {}
+        for obs_index, observation in enumerate(observations):
+            key = (observation["source_id"], _fold(observation["value"]))
+            if key in seen:
+                warnings.append(f"claims[{index}].observations[{obs_index}] repeats observations[{seen[key]}]")
+            else:
+                seen[key] = obs_index
+        if "conflict" in claim:
+            warnings.append(f"claims[{index}] has both observations and a conflict; "
+                            "record what each source says in conflict.observations only")
+        elif len({_fold(observation["value"]) for observation in observations}) > 1:
             warnings.append(f"claims[{index}].observations give different values and the claim has no conflict; "
                             "if the sources disagree, record a conflict")
     return warnings

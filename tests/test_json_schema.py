@@ -1051,13 +1051,25 @@ def test_differing_observations_without_a_conflict_warn():
     )]
 
 
-def test_differing_observations_next_to_a_conflict_are_quiet():
+def test_observations_next_to_a_conflict_warn():
     manifest = _conflict_manifest()
     claim = manifest["claims"][-1]
     claim["observations"] = [{"source_id": "raw", "value": "Q Exactive HF-X"},
                              {"source_id": "pride", "value": "Q Exactive HF"}]
     assert manifest_errors(manifest) == []
-    assert json_schema.manifest_warnings(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == [(
+        f"claims[{len(manifest['claims']) - 1}] has both observations and a conflict; "
+        "record what each source says in conflict.observations only"
+    )]
+    assert json_schema.observation_summary(manifest) == (
+        "observations: 1 claim(s), 2 entries; 0 claim(s) with differing values and no conflict")
+
+
+def test_repeated_observation_warns():
+    manifest = _observed_manifest()
+    _observations(manifest).append({"source_id": "raw", "locator": "run2.raw header", "value": "q exactive hf-x"})
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == ["claims[1].observations[2] repeats observations[0]"]
 
 
 def test_observation_validator_agrees_with_reference_implementation():
@@ -1074,10 +1086,10 @@ def test_observation_summary():
     assert json_schema.observation_summary(_conflict_manifest()) is None
     manifest = _observed_manifest()
     assert json_schema.observation_summary(manifest) == (
-        "observations: 1 claim(s), 2 entries; 0 claim(s) with differing values")
+        "observations: 1 claim(s), 2 entries; 0 claim(s) with differing values and no conflict")
     _observations(manifest)[1]["value"] = "Q Exactive HF"
     assert json_schema.observation_summary(manifest) == (
-        "observations: 1 claim(s), 2 entries; 1 claim(s) with differing values")
+        "observations: 1 claim(s), 2 entries; 1 claim(s) with differing values and no conflict")
     del manifest["claims"][-1]["evidence"]
     assert json_schema.observation_summary(manifest) is None
 
