@@ -13,11 +13,11 @@ channels:
 dependencies:
   - python>=3.10,<3.13  # matches CI matrix (3.10 / 3.11 / 3.12 in tools-tests.yml)
   - sdrf-pipelines>=2.0.0 # parse_sdrf CLI for validation and pipeline conversion
-  - thermorawfileparser # for Thermo .raw files (optional; techsdrf skips .raw without it)
+  - thermorawfileparser # Thermo .raw to mzML, for prideQC without a native .NET reader (optional)
   - defusedxml          # hardened XML parsing for scripts/europepmc_fulltext.py
   - pyarrow             # tools/NPXtoSDRF.py
   - pip                 # explicit: conda warns if pip deps are listed without it
   - pip:
     - -e .[mcp]          # sdrf-tools console script + the bundled MCP server's deps (see pyproject.toml)
-    - git+https://github.com/bigbio/techsdrf.git  # /sdrf:techrefine; not on PyPI or any conda channel
-    # fallback if the git URL fails: git clone https://github.com/bigbio/techsdrf.git ../techsdrf && pip install ../techsdrf
+    # prideQC (raw-file verification) is not listed: it pins sdrf-pipelines<0.2. Install it apart:
+    #   uv tool install prideQC

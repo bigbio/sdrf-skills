@@ -145,8 +145,9 @@ def test_cli_doctor_reports_each_dependency(capsys):
     finally:
         sys.argv = argv
     out = capsys.readouterr().out
-    for what in ("parse_sdrf", "sdrf_pipelines importable", "sdrf-tools on PATH", "spec TERMS.tsv", "techsdrf"):
+    for what in ("parse_sdrf", "sdrf_pipelines importable", "sdrf-tools on PATH", "spec TERMS.tsv", "prideqc"):
         assert what in out
+    assert "techsdrf" not in out
 
 
 def test_contract_pins_a_template_version():

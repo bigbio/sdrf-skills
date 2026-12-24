@@ -36,7 +36,7 @@ directly as a separate task):
 ## Installation
 
 Then `pip install -e .` from the checkout gives you the `sdrf-tools` command (`pip install -e '.[mcp]'` adds the
-bundled MCP server's dependencies), and `sdrf-tools doctor` checks `parse_sdrf`, `sdrf-tools`, the spec submodule and `techsdrf`,
+bundled MCP server's dependencies), and `sdrf-tools doctor` checks `parse_sdrf`, `sdrf-tools`, the spec submodule and `prideqc`,
 and says what to install for anything missing.
 
 **Claude Code, in two lines** — no clone needed; the marketplace install fetches the `spec/`
@@ -48,7 +48,7 @@ submodules with it:
 ```
 
 Then run `sdrf-tools doctor`; if it reports something missing, `skills/sdrf-annotate/references/setup.md` has the
-install steps for `parse_sdrf` and `techsdrf`. The skills resolve `spec/`, `tools/` and `data/` against
+install steps for `parse_sdrf` and `prideqc`. The skills resolve `spec/`, `tools/` and `data/` against
 `$CLAUDE_PLUGIN_ROOT`, so you can work from any directory.
 
 **From a checkout** (for development, or for the other platforms below):
@@ -61,7 +61,9 @@ git clone --recurse-submodules https://github.com/bigbio/sdrf-skills
 # 2. Install the deterministic helper tools (conda recommended — includes thermorawfileparser):
 conda env create -f environment.yml && conda activate sdrf-skills
 # pip alternative (thermorawfileparser not on PyPI):
-#   pip install -r requirements.txt && pip install git+https://github.com/bigbio/techsdrf.git
+#   pip install -r requirements.txt
+# optional raw-file verification, in its own environment (prideQC pins sdrf-pipelines<0.2):
+#   uv tool install prideQC
 
 # 3. Point the skills at this checkout (they resolve spec/, tools/ and data/ against it).
 #    Run from the checkout; this writes its absolute path to your shell profile (in an image, use ENV):
@@ -74,7 +76,7 @@ Update the bundled spec any time with `git submodule update --remote --recursive
 and `data/` at `/opt/sdrf-skills`, with `sdrf-tools`, `parse_sdrf`, `git`, `curl` and `jq` on `PATH`.
 `SDRF_SKILLS_ROOT` and `CLAUDE_PLUGIN_ROOT` point at `/opt/sdrf-skills`. The `parse_sdrf` ontology
 cache is included, so validation works offline and as any user. The image installs the core
-dependencies from `pyproject.toml` without the `[mcp]` extra, and has no `techsdrf`. Tags: `X.Y.Z`,
+dependencies from `pyproject.toml` without the `[mcp]` extra, and has no `prideqc`. Tags: `X.Y.Z`,
 `X.Y` and `latest` for each release, `main` for the tip of `main`, and `sha-<commit>` for every build.
 To release, push a tag `vX.Y.Z` that matches the `version` in `.claude-plugin/plugin.json`; the
 workflow refuses any other tag.
@@ -102,7 +104,7 @@ Claude Code clones the repository with its submodules, so the SDRF spec data com
 Skills resolve bundled paths through `$CLAUDE_PLUGIN_ROOT`, so any working directory is fine — your
 SDRF files stay where they are. Setting `SDRF_SKILLS_ROOT` overrides the plugin's own copy for the
 skills; the hooks and the MCP server still run from the plugin copy, so keep both at the same version.
-Run `sdrf-tools doctor` (install notes: `sdrf-annotate/references/setup.md`) once for `parse_sdrf`/`techsdrf`, then
+Run `sdrf-tools doctor` (install notes: `sdrf-annotate/references/setup.md`) once for `parse_sdrf`/`prideqc`, then
 `/sdrf-skills:sdrf-annotate PXD######` or `/sdrf-skills:sdrf-annotate <file.sdrf.tsv>` (review mode).
 
 **From a working tree (development)**

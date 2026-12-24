@@ -1,6 +1,6 @@
 # SDRF skills — pip dependencies
 # Supported Python: >=3.10, <3.13 (matches CI matrix in .github/workflows/tools-tests.yml)
-# For Thermo .raw files, thermorawfileparser is not on PyPI; use conda:
+# To convert Thermo .raw files to mzML, thermorawfileparser is not on PyPI; use conda:
 #   conda install -c bioconda thermorawfileparser
 #
 # Install (from the sdrf-skills checkout; pip resolves "." against the current directory):
@@ -12,8 +12,8 @@
 #   pip install -e .
 # Keep the install editable: the tools read spec/ and data/ from the checkout.
 #
-# techsdrf: not on PyPI or any conda channel; install from git:
-#   pip install git+https://github.com/bigbio/techsdrf.git
-# (fallback if that fails: git clone https://github.com/bigbio/techsdrf.git ../techsdrf && pip install ../techsdrf)
+# prideQC (optional, raw-file verification) is not listed here: it pins sdrf-pipelines<0.2, which would
+# replace parse_sdrf 2.x. Install it in its own environment:
+#   uv tool install prideQC      (or: pipx install prideQC)
 
 -e .[mcp]
