@@ -170,6 +170,22 @@ class TestCellLineDatabase:
         assert result.entry is not None
         assert result.entry.cell_line == "HL-60"
 
+    def test_number_continued_is_not_a_synonym(self, mini_db: CellLineDatabase):
+        # HL-605 is not HL-60 (as Kasumi-10 is not Kasumi-1, SNU-17 not SNU-1)
+        result = mini_db.find("HL-605")
+        assert result.match_type not in ("exact", "synonym", "prefix")
+
+    def test_shorter_query_is_not_a_synonym(self, mini_db: CellLineDatabase):
+        # a query that is only the start of a name (BT54 vs BT-549) names another line or none
+        result = mini_db.find("BR_MCF")
+        assert result.match_type not in ("exact", "synonym", "prefix")
+
+    def test_modified_line_is_a_prefix_match(self, mini_db: CellLineDatabase):
+        result = mini_db.find("HeLa-GFP")
+        assert result.entry is not None and result.entry.cell_line == "HeLa"
+        assert result.match_type == "prefix"
+        assert result.confidence < 0.9
+
     def test_not_found(self, mini_db: CellLineDatabase):
         result = mini_db.find("COMPLETELY_FAKE_CELLLINE_12345")
         assert result.entry is None
