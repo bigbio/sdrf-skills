@@ -160,7 +160,7 @@ def check_organism_part(source, taxonomy: Taxonomy, celllines=None) -> list[Find
         return [Finding(RULE, BLOCKER, f"The SDRF has no {COLUMN} column.", column=COLUMN)]
 
     grouped: OrderedDict[tuple, Finding] = OrderedDict()
-    lines: dict[str, tuple[str | None, set[str]]] = {}  # one cell-line lookup per distinct cell
+    lines: dict[str, tuple[str | None, set[str], str]] = {}  # one cell-line lookup per distinct cell
 
     def add(level: str, message: str, row: int, suggestion: str | None = None) -> None:
         finding = grouped.setdefault((level, message, suggestion), Finding(RULE, level, message, [], COLUMN, suggestion))
@@ -174,7 +174,7 @@ def check_organism_part(source, taxonomy: Taxonomy, celllines=None) -> list[Find
         line = _name(line_cell)
         if line_cell not in lines:
             lines[line_cell] = _cell_line(celllines, line_cell)
-        origin, line_names = lines[line_cell]
+        origin, line_names, table_value = lines[line_cell]
         is_line = line.lower() not in ("", "not available", "not applicable")
         for key in keys:
             value = _name(row.get(key, ""))
@@ -209,28 +209,34 @@ def check_organism_part(source, taxonomy: Taxonomy, celllines=None) -> list[Find
                 if taxonomy.kind(organism) == UNICELLULAR:
                     add(BLOCKER, f"`multicellular organism` on {organism}, a unicellular organism: use `not applicable`.",
                         number)
-            elif origin and not _same_place(low, origin):
+            elif origin and not _same_place(low, origin) and not (table_value and _same_place(low, table_value)):
                 add(WARNING, f"`{value}` differs from the tissue of origin of cell line {line}, {origin} "
                     "(Cellosaurus); keep it only if the paper gives a more precise site of the primary tissue. A "
                     "metastatic site goes to characteristics[sampling site].", number, origin)
     return list(grouped.values())
 
 
-def _cell_line(celllines, cell: str) -> tuple[str | None, set[str]]:
-    """(tissue of origin as an UBERON label, names) of the database entry for an exact or synonym match, else
-    (None, set()).
+def _cell_line(celllines, cell: str) -> tuple[str | None, set[str], str]:
+    """(tissue of origin as an UBERON label, names, lower-cased table value) of the database entry for an exact or
+    synonym match, else (None, set(), "").
+
+    The table value is kept so that a row using it (`soft tissue` for HT-1080) is not warned about as a different
+    place from its UBERON label (`connective tissue`).
 
     The whole cell goes to the database, which prefers the accession of `NT=<alias>;AC=CVCL_...` to a local alias.
     """
     if not celllines or not cell or _name(cell).lower() in ("not available", "not applicable"):
-        return None, set()
+        return None, set(), ""
     match = celllines.find(cell)
     if match.entry is None or match.match_type not in ("exact", "synonym"):
-        return None, set()
+        return None, set(), ""
     entry = match.entry
     names = {n for n in (entry.cell_line, entry.cellosaurus_name, *entry.synonyms) if n and n != "not available"}
     term = uberon_organism_part(entry.organism_part)
-    return (term[0] if term else None), names
+    table_value = (entry.organism_part or "").strip().lower()
+    if table_value == "not available":
+        table_value = ""
+    return (term[0] if term else None), names, table_value
 
 
 def _names_line(value: str, line: str) -> bool:

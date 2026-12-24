@@ -354,3 +354,11 @@ def test_table_values_that_are_not_uberon_labels_are_suggested_as_uberon_labels(
 def test_a_label_inside_the_uberon_label_counts_as_the_same_place(celllines):
     text = sdrf([("homo sapiens", "cervix")], extra=[("characteristics[cell line]", ["HeLa"])])
     assert check(text, celllines) == []
+
+
+@pytest.mark.parametrize("line,value", [
+    ("HT-1080", "soft tissue"), ("FaDu", "head and neck"), ("SNU-245", "biliary tract"), ("CA46", "ascites"),
+])
+def test_the_table_value_itself_is_not_a_different_place(celllines, line, value):
+    text = sdrf([("homo sapiens", value)], extra=[("characteristics[cell line]", [line])])
+    assert check(text, celllines) == []
