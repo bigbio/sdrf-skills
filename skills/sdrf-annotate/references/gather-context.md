@@ -57,7 +57,7 @@ counted across datasets (`sdrf-tools schema-check` names any other value):
 read: the paper behind a paywall, a lookup that answered HTTP 429, a server that answered 500 or timed out,
 a dead link. Give `location` (the URL, DOI, PMCID or the tool, such as `sdrf-tools curated` or `OLS`) and
 `reason`, and where you know them `http_status`, `tried_at`, `attempts`, the `columns` the source would have
-informed, and the `fallback` you used (a source id where there is one). This is in addition to, not instead
+informed, and the `fallback` you used (its `sources[].id` where there is one, else a URL or a short phrase). This is in addition to, not instead
 of, a short `limitations` sentence when the gap weakens a value.
 
 `reason` is one of `rate-limited`, `server-error`, `timeout`, `offline` (transient: a later run may read
@@ -65,8 +65,14 @@ the source), `paywall`, `not-found`, `captcha` (permanent: it needs a person) or
 `note`). Do not store whether it is transient; `sdrf-tools unavailable <dir>` derives it and lists the
 datasets worth a re-run.
 
+In this example the paper was read as abstract only, so `sources` lists it under the id `abstract`:
+
 ```json
 {
+  "sources": [
+    {"id": "pride", "kind": "repository", "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD000001"},
+    {"id": "abstract", "kind": "publication", "location": "PMID:1"}
+  ],
   "unavailable": [
     {"location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1/fullTextXML", "reason": "server-error",
      "http_status": 500, "attempts": 2, "tried_at": "2026-12-24T10:15:00Z",

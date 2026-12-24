@@ -105,6 +105,8 @@ could not run.
    they add or contradict.
    Do the same with linked code or data repositories (GitHub, GitLab, Zenodo and others) when a sample assignment is
    inferred, `not available` or blocked.
+   Retry each transient [`unavailable`](references/review-contract.md#sources-not-read) entry once. A value backed
+   only by an unavailable source is unsupported.
    Check [coverage by file and field](references/review-contract.md#evidence-for-individual-runs) even for constant columns. Treat unsupported or contradicted acquisition, search or sample assignments as at least `important`; for a value on which sources disagree, the next point decides.
    Check the [source conflicts](references/review-contract.md#source-conflicts), recorded or not:
    - Evidence shows that the value is wrong, whatever the order says: `important`.

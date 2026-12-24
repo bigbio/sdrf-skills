@@ -109,7 +109,7 @@ xrefs), `derived-from`, `category`, `sex`, `age`, and `xref-list` (which
 includes CLO / BTO / EFO cross-references — see Step 4.1).
 
 If the API is unreachable (network blocked, rate-limited), fall back to 2b, and add an `unavailable` entry
-(`reason` `offline` or `rate-limited`, `fallback` the source you used) to the evidence manifest.
+(`reason` `offline` or `rate-limited`, `fallback` the `sources[].id` of the bulk-file source, e.g. `cellosaurus`) to the evidence manifest.
 
 ### 2b. Offline (bulk file)
 

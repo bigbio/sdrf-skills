@@ -128,7 +128,9 @@ def test_validator_agrees_with_reference_implementation():
     schema = load_schema("evidence-manifest")
     validator = jsonschema.Draft202012Validator(schema)
     documents = [_manifest(), _manifest(FULL_ENTRY), _manifest({"location": "x"}), _manifest({**FULL_ENTRY, "extra": 1}),
-                 _manifest({**FULL_ENTRY, "http_status": 600}), _manifest({**FULL_ENTRY, "tried_at": "yesterday"})]
+                 _manifest({**FULL_ENTRY, "http_status": 600}), _manifest({**FULL_ENTRY, "tried_at": "yesterday"}),
+                 _manifest({**FULL_ENTRY, "http_status": 500.0, "attempts": 2.0}),
+                 _manifest({**FULL_ENTRY, "http_status": 500.5}), _manifest({**FULL_ENTRY, "attempts": True})]
     for document in documents:
         assert (schema_errors(schema, document) == []) == validator.is_valid(document), document
 
@@ -168,6 +170,23 @@ def test_one_word_fallback_that_is_no_source_id_warns():
 def test_fallback_in_words_or_by_id_is_quiet():
     assert manifest_warnings(_manifest({**FULL_ENTRY, "fallback": "the abstract only"})) == []
     assert manifest_warnings(_manifest({**FULL_ENTRY, "fallback": "abstract"})) == []
+
+
+def test_url_or_identifier_fallback_is_quiet():
+    for fallback in ("https://cellosaurus.org", "doi:10.1/x", "PMC1/supplement"):
+        assert manifest_warnings(_manifest({**FULL_ENTRY, "fallback": fallback})) == [], fallback
+
+
+def test_other_without_note_warns():
+    assert manifest_warnings(_manifest({"location": "x", "reason": "other"})) == [
+        "unavailable[0] has reason 'other' and no note; say in note what went wrong"]
+    assert manifest_warnings(_manifest({"location": "x", "reason": "other", "note": "Empty PDF."})) == []
+
+
+def test_integral_float_counts_as_integer():
+    assert manifest_errors(_manifest({**FULL_ENTRY, "http_status": 500.0})) == []
+    assert manifest_errors(_manifest({**FULL_ENTRY, "http_status": 500.5})) == [
+        "unavailable[0].http_status must be an integer"]
 
 
 def test_repeated_entry_warns():
@@ -217,8 +236,8 @@ def test_schema_check_fails_on_a_bad_entry(tmp_path, monkeypatch, capsys):
 def test_gather_context_example_is_valid():
     text = (REPO / "skills" / "sdrf-annotate" / "references" / "gather-context.md").read_text(encoding="utf-8")
     block = next(json.loads(b) for b in re.findall(r"```json\n(.*?)```", text, flags=re.DOTALL) if '"unavailable"' in b)
-    manifest = _manifest()
-    manifest["unavailable"] = block["unavailable"]
+    manifest = {**_manifest(), "sources": block["sources"], "unavailable": block["unavailable"]}
+    manifest["claims"][0]["source_ids"] = ["pride"]
     assert manifest_errors(manifest) == []
     assert manifest_warnings(manifest) == []
 
@@ -234,7 +253,7 @@ def _corpus(root: Path) -> Path:
                                              dataset="PXD2"),
         "PXD3/PXD3.evidence.json": _manifest(dataset="PXD3"),
         "PXD4/PXD4.evidence.json": _manifest({"location": "sdrf-tools curated", "reason": "rate-limited",
-                                              "http_status": 429}, {"location": "OLS", "reason": "other"},
+                                              "http_status": 429}, {"location": "OLS", "reason": "other", "note": "empty answer"},
                                              dataset="PXD4"),
     }.items():
         path = corpus / name
@@ -326,6 +345,7 @@ def test_cli_text_output(tmp_path, monkeypatch, capsys):
     assert "by transience: 2 transient, 2 permanent, 1 unknown" in out
     assert "  transient  server-error  " + FULL_ENTRY["location"] + " (HTTP 500, 3 attempt(s), 2026-12-24T10:15:00Z)" in out
     assert "    columns: characteristics[age], characteristics[sex]\n    fallback: abstract" in out
+    assert "  unknown  other  OLS\n    note: empty answer" in out
     tail = out.split("re-run candidates (at least one transient entry): 2\n", 1)[1]
     assert "PXD1.evidence.json" in tail and "PXD4.evidence.json" in tail and "PXD2" not in tail
 

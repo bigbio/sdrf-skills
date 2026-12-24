@@ -61,7 +61,7 @@ The optional `unavailable` list names sources the producer tried and could not r
 
 - **Reviewer.** A transient entry (rate limit, server error, timeout, offline) may read now: try it once, and if it
   gives a value, check the claim against it. A value the manifest rests on a source listed only under `unavailable` is
-  unsupported. A gap that weakens a value needs a `limitations` sentence too.
+  unsupported. A gap that weakens a value needs a `limitations` sentence too. Severities: SKILL.md, pass 3.
 
 ### Evidence for individual runs
 

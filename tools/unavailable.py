@@ -73,6 +73,8 @@ class ManifestUnavailable:
                 lines.append(f"    columns: {', '.join(_shown(c) for c in entry['columns'])}")
             if "fallback" in entry:
                 lines.append(f"    fallback: {_shown(entry['fallback'])}")
+            if "note" in entry:
+                lines.append(f"    note: {_shown(entry['note'])}")
         return lines
 
 

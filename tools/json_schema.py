@@ -37,7 +37,8 @@ _TYPES = {
     "array": lambda v: isinstance(v, list),
     "string": lambda v: isinstance(v, str),
     "boolean": lambda v: isinstance(v, bool),
-    "integer": lambda v: isinstance(v, int) and not isinstance(v, bool),
+    # Draft 2020-12 counts a number with no fractional part, such as 500.0, as an integer.
+    "integer": lambda v: (isinstance(v, int) and not isinstance(v, bool)) or (isinstance(v, float) and v.is_integer()),
     "number": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
     "null": lambda v: v is None,
 }
@@ -499,8 +500,9 @@ def unavailable_summary(manifest: Any) -> str | None:
 
 def _unavailable_warnings(manifest: Any) -> list[str]:
     """A `fallback` written as one word that is not a sources[].id (a source used instead belongs in sources, where
-    claims can cite it), and an entry that repeats an earlier one (same location and reason). Returns nothing for a
-    manifest with schema errors."""
+    claims can cite it; a URL, DOI or other identifier with ':' or '/' is quiet), an `other` entry with no `note`, and
+    an entry that repeats an earlier one (same location and reason). Returns nothing for a manifest with schema
+    errors."""
     if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
         return []
     known = {source["id"] for source in manifest["sources"]}
@@ -508,9 +510,12 @@ def _unavailable_warnings(manifest: Any) -> list[str]:
     seen: dict[tuple[str, str], int] = {}
     for index, entry in enumerate(manifest.get("unavailable", [])):
         fallback = entry.get("fallback")
-        if fallback is not None and len(fallback.split()) == 1 and fallback.strip() not in known:
+        word = fallback.strip() if fallback is not None else None
+        if word is not None and len(word.split()) == 1 and word not in known and not any(c in word for c in ":/"):
             warnings.append(f"unavailable[{index}].fallback {fallback!a} is not a sources[].id; "
                             "cite the source used instead by its id, or describe it in words")
+        if entry["reason"] == "other" and not (entry.get("note") or "").strip():
+            warnings.append(f"unavailable[{index}] has reason 'other' and no note; say in note what went wrong")
         key = (entry["location"].strip(), entry["reason"])
         if key in seen:
             warnings.append(f"unavailable[{index}] repeats unavailable[{seen[key]}]")
