@@ -174,6 +174,7 @@ sdrf-tools digest file.sdrf.tsv          # content SHA-256 (CRLF and lone CR fol
 sdrf-tools provenance append file.sdrf.tsv --step review ... [--qc qc.json]  # add one step to file.provenance.json
 sdrf-tools provenance check file.sdrf.tsv --require-review     # record matches the file; final content reviewed
 sdrf-tools provenance summary datasets/                        # rounds, models, findings fixed, reasons: per record and corpus
+sdrf-tools provenance errors datasets/ --min-files 10           # which model makes which errors, by column and error class
 sdrf-tools doctor                        # is everything installed?
 sdrf-tools search-params mqpar.xml       # mods, enzyme, tolerances from a deposited search file
 sdrf-tools contract -t ms-proteomics -t human          # column contract of a template union
