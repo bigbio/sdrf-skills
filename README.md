@@ -170,6 +170,7 @@ sdrf-tools review-gate gate              # enforce independent-review receipts
 sdrf-tools schema-check PXD000001.evidence.json  # evidence manifest against its JSON Schema
 sdrf-tools manifest-coverage file.sdrf.tsv file.evidence.json  # columns with values but no evidence claim
 sdrf-tools manifest-scope file.sdrf.tsv file.evidence.json  # cells each scoped claim resolves to; value mismatches
+sdrf-tools unavailable datasets/ [--json]  # sources the manifests could not read, by reason; datasets worth a re-run
 sdrf-tools digest file.sdrf.tsv          # content SHA-256 (CRLF and lone CR folded to LF) for artifact_sha256
 sdrf-tools provenance append file.sdrf.tsv --step review ... [--qc qc.json]  # add one step to file.provenance.json
 sdrf-tools provenance check file.sdrf.tsv --require-review     # record matches the file; final content reviewed

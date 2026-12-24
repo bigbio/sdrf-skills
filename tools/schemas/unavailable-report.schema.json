@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDRF unavailable-sources report",
+  "description": "Output of `sdrf-tools unavailable --json`: the `unavailable` entries of evidence manifests, counted by reason and by transience, and the manifests with at least one transient entry (rerun_candidates). Code: tools/unavailable.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "metric_version",
+    "manifests",
+    "with_unavailable",
+    "entries",
+    "by_reason",
+    "by_transience",
+    "rerun_candidates",
+    "files",
+    "invalid",
+    "unreadable",
+    "empty_directories"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "metric_version": {
+      "description": "Identifies the counting rules and the transience mapping; any change to them gets a new version.",
+      "const": "unavailable/1"
+    },
+    "manifests": {
+      "description": "Valid manifests read.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "with_unavailable": {
+      "description": "Manifests with at least one unavailable entry.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "entries": {
+      "description": "Unavailable entries over all manifests.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "by_reason": {
+      "description": "Entries per reason; every reason is listed.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rate-limited": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "server-error": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeout": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paywall": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not-found": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "captcha": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "offline": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "other": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "rate-limited",
+        "server-error",
+        "timeout",
+        "paywall",
+        "not-found",
+        "captcha",
+        "offline",
+        "other"
+      ]
+    },
+    "by_transience": {
+      "description": "Entries per transience; every value is listed.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "transient": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "permanent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "transient",
+        "permanent",
+        "unknown"
+      ]
+    },
+    "rerun_candidates": {
+      "description": "Paths of the manifests with at least one transient entry.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "files": {
+      "description": "One item per manifest with unavailable entries.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "dataset",
+          "rerun",
+          "by_reason",
+          "by_transience",
+          "entries"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "dataset": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "rerun": {
+            "description": "At least one transient entry.",
+            "type": "boolean"
+          },
+          "by_reason": {
+            "description": "Entries per reason; only reasons that occur.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rate-limited": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "server-error": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "timeout": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "paywall": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "not-found": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "captcha": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "offline": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "other": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "by_transience": {
+            "description": "Entries per transience; only values that occur.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "transient": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "permanent": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "unknown": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "location",
+                "reason",
+                "transience"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "location": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "reason": {
+                  "enum": [
+                    "rate-limited",
+                    "server-error",
+                    "timeout",
+                    "paywall",
+                    "not-found",
+                    "captcha",
+                    "offline",
+                    "other"
+                  ]
+                },
+                "http_status": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 599
+                },
+                "tried_at": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})$"
+                },
+                "attempts": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "fallback": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "note": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "transience": {
+                  "description": "Derived from reason (TRANSIENT_REASONS in tools/json_schema.py).",
+                  "enum": [
+                    "transient",
+                    "permanent",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "invalid": {
+      "description": "Manifests not counted, with their schema problems.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "unreadable": {
+      "description": "Files that could not be read or parsed as JSON, with the reason.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "empty_directories": {
+      "description": "Directories given that hold no *.evidence.json.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

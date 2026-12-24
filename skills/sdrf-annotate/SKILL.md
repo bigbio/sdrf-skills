@@ -47,7 +47,7 @@ those files instead. Whether you are offline depends on the network (question 2)
 
 **2. Which lookups do you actually have?** Check once, in a single turn, and remember the
 answer: the network (`for u in https://www.ebi.ac.uk/ https://github.com/; do curl -s -o /dev/null -m 10 -w '%{http_code} ' "$u"; done`:
-you have no network only when both print `000`; one unreachable host is a limitation to record), MCP tools for PRIDE/Europe PMC/OLS, and `parse_sdrf` on the PATH. Do not re-probe
+you have no network only when both print `000`; one unreachable host is a limitation to record, with an `unavailable` entry in the evidence manifest), MCP tools for PRIDE/Europe PMC/OLS, and `parse_sdrf` on the PATH. Do not re-probe
 later. If a class of lookup is missing, use the offline substitute named below instead of
 retrying it.
 
@@ -475,7 +475,8 @@ Otherwise, before Step 10:
    `sdrf-tools schema-check --print-schema evidence-manifest` prints (fields explained in
    [../sdrf-adversarial-review/references/review-contract.md](../sdrf-adversarial-review/references/review-contract.md)):
    exact source URLs or local paths, every claim's `location` naming the column header and then
-   the rows, unavailable evidence marked as such. Do not invent citations. Where sources disagree, record a `conflict` on the claim ([references/gather-context.md](references/gather-context.md) §1.6): before the checks, go through every disagreement you met in Steps 1-5 and make sure each has one. For acquisition and search settings, include [evidence for individual runs](../sdrf-adversarial-review/references/review-contract.md#evidence-for-individual-runs). Then run two checks:
+   the rows, unavailable evidence marked as such: each source you tried and could not read gets an `unavailable`
+   entry ([references/gather-context.md](references/gather-context.md), Sources you could not read). Do not invent citations. Where sources disagree, record a `conflict` on the claim ([references/gather-context.md](references/gather-context.md) §1.6): before the checks, go through every disagreement you met in Steps 1-5 and make sure each has one. For acquisition and search settings, include [evidence for individual runs](../sdrf-adversarial-review/references/review-contract.md#evidence-for-individual-runs). Then run two checks:
    1. `sdrf-tools schema-check --schema evidence-manifest <PXD>.evidence.json` must pass. It checks
       the manifest's shape (name the schema: without it the check picks one from the document).
    2. `sdrf-tools manifest-coverage <file.sdrf.tsv> <PXD>.evidence.json` must exit 0. It lists each
