@@ -278,6 +278,13 @@ class TestBundledDatabase:
         ("CVCL_0660", "disease", "Non-cancerous"),  # Hs 172.T, a fibroblast line, was bladder carcinoma
         ("CVCL_5540", "disease", "Non-cancerous"),  # IOSE-364, was ovarian carcinoma
         ("CVCL_3962", "disease", "Melanoma"),  # LN-464, was "Glioblastoma; Melanoma"
+        # the disease the cells come from, not the patient's earlier disease or predisposition
+        ("CVCL_2119", "disease", "Adult acute monocytic leukemia"),  # MOLM-13, was myelodysplastic syndrome
+        ("CVCL_0098", "disease", "Adult acute myeloid leukemia"),  # SKM-1, was myelodysplastic syndrome
+        ("CVCL_2037", "disease", "Acute erythroid leukemia"),  # F-36P, was myelodysplastic syndrome
+        ("CVCL_7227", "disease", "Acute erythroid leukemia"),  # F-36E, was myelodysplastic syndrome
+        ("CVCL_6735", "disease", "Astrocytoma"),  # TM-31, was neurofibromatosis type 1
+        ("CVCL_1774", "disease", "Hereditary thyroid gland medullary carcinoma"),  # TT, was MEN 2
         ("CVCL_0069", "age", "60Y"),  # SK-MEL-2, was 6Y
         ("CVCL_1463", "organism_part", "Cervix"),  # NCI-H1341, was lung
         ("CVCL_1056", "sex", "Male"),  # A-498, was female
