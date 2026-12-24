@@ -9,8 +9,13 @@ rules check that policy; they are not specification checks.
     or synthetic material (characteristics[material type]). Where the organism cannot be classified it is a warning.
   - `multicellular organism` (UBERON:0000468) is a blocker on a unicellular organism: the term requires more than one
     cell.
-  - A cell line found in the curated cell-line database: a blocked value gets the database's tissue of origin as the
-    suggestion; a different anatomical value is a warning (the authors may give a more precise site).
+  - A cell-line row (characteristics[cell line] holds a line) takes the tissue of origin of the line: the primary
+    tissue, also for a line taken from a metastasis (MCF-7: breast; the metastatic site, pleural effusion, goes to
+    characteristics[sampling site]). A cell-type or culture term on such a row (`thyroid cancer cell`, `HeLa cells`,
+    `cultured cells`) is a blocker.
+  - A cell line found in the curated cell-line database: a blocked value gets the database's tissue of origin, as an
+    UBERON label, as the suggestion; a different anatomical value is a warning (the authors may give a more precise
+    site).
 
 Organisms are classified by NCBITaxon lineage (kind_from_lineage).
 """
@@ -23,6 +28,7 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Protocol
 
+from tools.cellline_db import uberon_organism_part
 from tools.findings import BLOCKER, WARNING, Finding
 from tools.sdrf_parser import SDRFFile, parse_sdrf
 
@@ -36,6 +42,8 @@ METAGENOME = "metagenome"
 BLOCKED = {"not available", "", "cell culture", "cell", "cells", "cell line", "primary cell", "culture medium",
            "cell suspension culture"}
 WHOLE_MULTICELLULAR = "multicellular organism"
+# A cell-type or culture phrase: `thyroid cancer cell`, `epithelial cells`, `cultured cells`, `cell line`.
+_CELL_TERM = re.compile(r"\bcells?\b(?! layer)|\bcultur(?:e|ed)\b")
 
 # NCBITaxon clades. A lineage is the set of taxon ids from the root to the organism.
 _METAGENOMES = {408169, 256318}  # "metagenomes", "metagenome"
@@ -167,21 +175,31 @@ def check_organism_part(source, taxonomy: Taxonomy, celllines=None) -> list[Find
         if line_cell not in lines:
             lines[line_cell] = _cell_line(celllines, line_cell)
         origin, line_names = lines[line_cell]
+        is_line = line.lower() not in ("", "not available", "not applicable")
         for key in keys:
             value = _name(row.get(key, ""))
             low = value.lower()
             if low in BLOCKED or any(_names_line(low, name) for name in {line, *line_names}):
                 if origin:
                     add(BLOCKER, f"`{value or 'empty'}` is not an organism part; cell line {line} comes from "
-                        f"{origin.lower()} (Cellosaurus).", number, origin.lower())
+                        f"{origin} (Cellosaurus).", number, origin)
                 else:
                     add(BLOCKER, f"`{value or 'empty'}` is not an organism part: find the tissue or fluid in the paper, "
                         "the repository record or the supplement, or send the SDRF to manual curation.", number)
+            elif is_line and _CELL_TERM.search(low):
+                hint = f"cell line {line} comes from {origin} (Cellosaurus)." if origin else (
+                    f"give the tissue of origin of cell line {line} (Cellosaurus, the paper or the supplement).")
+                add(BLOCKER, f"`{value}` is a cell type or culture term, not an organism part; it belongs in "
+                    f"characteristics[cell type]. On a cell-line row the organism part is the tissue of origin: {hint}",
+                    number, origin)
             elif low == "not applicable":
                 if material == "synthetic":
                     continue
                 kind = taxonomy.kind(organism)
-                if kind == MULTICELLULAR:
+                if kind == MULTICELLULAR and origin:
+                    add(BLOCKER, f"`not applicable` on cell line {line}: the organism part is its tissue of origin, "
+                        f"{origin} (Cellosaurus).", number, origin)
+                elif kind == MULTICELLULAR:
                     add(BLOCKER, f"`not applicable` on {organism}, a multicellular organism: give the anatomical part, "
                         "or `multicellular organism` for whole organisms.", number)
                 elif kind is None:
@@ -191,14 +209,16 @@ def check_organism_part(source, taxonomy: Taxonomy, celllines=None) -> list[Find
                 if taxonomy.kind(organism) == UNICELLULAR:
                     add(BLOCKER, f"`multicellular organism` on {organism}, a unicellular organism: use `not applicable`.",
                         number)
-            elif origin and not _same_place(low, origin.lower()):
-                add(WARNING, f"`{value}` differs from the tissue of origin of cell line {line}, {origin.lower()} "
-                    "(Cellosaurus); keep it only if the paper gives this site.", number, origin.lower())
+            elif origin and not _same_place(low, origin):
+                add(WARNING, f"`{value}` differs from the tissue of origin of cell line {line}, {origin} "
+                    "(Cellosaurus); keep it only if the paper gives a more precise site of the primary tissue. A "
+                    "metastatic site goes to characteristics[sampling site].", number, origin)
     return list(grouped.values())
 
 
 def _cell_line(celllines, cell: str) -> tuple[str | None, set[str]]:
-    """(tissue of origin, names) of the cell-line database entry for an exact or synonym match, else (None, set()).
+    """(tissue of origin as an UBERON label, names) of the database entry for an exact or synonym match, else
+    (None, set()).
 
     The whole cell goes to the database, which prefers the accession of `NT=<alias>;AC=CVCL_...` to a local alias.
     """
@@ -209,8 +229,8 @@ def _cell_line(celllines, cell: str) -> tuple[str | None, set[str]]:
         return None, set()
     entry = match.entry
     names = {n for n in (entry.cell_line, entry.cellosaurus_name, *entry.synonyms) if n and n != "not available"}
-    part = (entry.organism_part or "").strip()
-    return (part if part and part.lower() not in ("not available", "not applicable", "unknown") else None), names
+    term = uberon_organism_part(entry.organism_part)
+    return (term[0] if term else None), names
 
 
 def _names_line(value: str, line: str) -> bool:

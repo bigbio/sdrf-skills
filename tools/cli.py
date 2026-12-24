@@ -378,7 +378,7 @@ def cmd_iprox_files(args: argparse.Namespace) -> int:
 def cmd_cellline(args: argparse.Namespace) -> int:
     from pathlib import Path
 
-    from tools.cellline_db import CellLineDatabase, annotate_sdrf_celllines
+    from tools.cellline_db import CellLineDatabase, annotate_sdrf_celllines, organism_part_line
 
     if args.cellline_command == "lookup":
         db = CellLineDatabase()
@@ -391,7 +391,8 @@ def cmd_cellline(args: argparse.Namespace) -> int:
             print(f"Cellosaurus: {e.cellosaurus_name} ({e.cellosaurus_accession})")
             print(f"Organism: {e.organism}")
             print(f"Disease: {e.disease}")
-            print(f"Tissue: {e.organism_part}")
+            print(f"Organism part: {organism_part_line(e)}")
+            print(f"Sampling site: {e.sampling_site}")
             print(f"Cell type: {e.cell_type}")
             print(f"Age: {e.age}, Sex: {e.sex}")
             if e.synonyms:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import tempfile
 from pathlib import Path
 
@@ -14,6 +15,10 @@ from tools.cellline_db import (
     annotate_sdrf_celllines,
     estimate_developmental_stage,
     DEFAULT_DB_PATH,
+    NO_TISSUE,
+    UBERON_ORGANISM_PART,
+    organism_part_line,
+    uberon_organism_part,
 )
 
 
@@ -327,3 +332,44 @@ class TestSDRFEncodedQueries:
         """Only accessions lose fuzzy matching; misspelled names still resolve."""
         d = self.db()
         assert d.find("Hela").entry.cell_line == "HeLa"
+
+
+# --- tissue of origin as an UBERON label (bigbio/sdrf-skills#261) ---------------------------------
+
+
+class TestTissueOfOrigin:
+    @pytest.mark.parametrize("value,term", [
+        ("Cervix", ("uterine cervix", "UBERON:0000002")),
+        ("Haematopoietic and Lymphoid", ("hemolymphoid system", "UBERON:0002193")),
+        ("Soft Tissue", ("connective tissue", "UBERON:0002384")),
+        ("mouth", ("mouth", "UBERON:0000165")),
+        ("Kidney", ("kidney", "UBERON:0002113")),
+    ])
+    def test_table_values_map_to_uberon(self, value, term):
+        assert uberon_organism_part(value) == term
+
+    @pytest.mark.parametrize("value", ["not available", "Unknown", "", "not applicable"])
+    def test_placeholders_give_no_term(self, value):
+        assert uberon_organism_part(value) is None
+
+    def test_an_unmapped_value_comes_back_without_accession(self):
+        assert uberon_organism_part("Gallbladder") == ("gallbladder", None)
+
+    def test_every_value_of_the_bundled_table_is_mapped(self):
+        with DEFAULT_DB_PATH.open(encoding="utf-8") as handle:
+            values = {row["organism part"].strip().lower() for row in csv.DictReader(handle, delimiter="\t")}
+        assert values - set(UBERON_ORGANISM_PART) - NO_TISSUE == set()
+
+    def test_enrichment_uses_the_uberon_label(self):
+        entry = CellLineEntry(cell_line="HeLa", organism_part="Cervix")
+        assert entry.tissue_of_origin == "uterine cervix"
+        assert entry.to_enrichment_dict()["organism part"] == "uterine cervix"
+
+    def test_enrichment_of_an_unknown_tissue_is_not_available(self):
+        assert CellLineEntry(cell_line="X", organism_part="Unknown").to_enrichment_dict()["organism part"] == "not available"
+
+    def test_lookup_line_shows_label_accession_and_table_value(self):
+        assert organism_part_line(CellLineEntry(cell_line="HeLa", organism_part="Cervix")) == \
+            "uterine cervix (UBERON:0000002), table: Cervix"
+        assert organism_part_line(CellLineEntry(cell_line="A", organism_part="lung")) == "lung (UBERON:0002048)"
+        assert organism_part_line(CellLineEntry(cell_line="X", organism_part="Unknown")).startswith("not available")

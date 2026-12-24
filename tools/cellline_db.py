@@ -66,6 +66,70 @@ DEFAULT_SYNONYMS_PATH = _DATA_DIR / "ai-synonyms.tsv"
 # Data structures
 # ---------------------------------------------------------------------------
 
+#: UBERON term (label, accession) for each tissue of origin the curated table writes. The table uses
+#: cancer-registry site names ("Haematopoietic and Lymphoid", "Soft Tissue", "Cervix"); SDRF wants UBERON labels.
+#: "Soft Tissue" has no UBERON class: soft-tissue sarcomas arise in connective tissue.
+UBERON_ORGANISM_PART: dict[str, tuple[str, str]] = {
+    "adrenal gland": ("adrenal gland", "UBERON:0002369"),
+    "alveolar ridge": ("alveolar ridge", "UBERON:0004103"),
+    "alveolar ridgey": ("alveolar ridge", "UBERON:0004103"),
+    "ascites": ("ascitic fluid", "UBERON:0007795"),
+    "biliary tract": ("biliary tree", "UBERON:0001173"),
+    "bladder": ("urinary bladder", "UBERON:0001255"),
+    "blood": ("blood", "UBERON:0000178"),
+    "bone": ("bone element", "UBERON:0001474"),
+    "bone marrow": ("bone marrow", "UBERON:0002371"),
+    "brain": ("brain", "UBERON:0000955"),
+    "breast": ("breast", "UBERON:0000310"),
+    "cerebrospinal fluid": ("cerebrospinal fluid", "UBERON:0001359"),
+    "cervix": ("uterine cervix", "UBERON:0000002"),
+    "chest": ("chest", "UBERON:0001443"),
+    "colon": ("colon", "UBERON:0001155"),
+    "endometrium": ("endometrium", "UBERON:0001295"),
+    "esophagus": ("esophagus", "UBERON:0001043"),
+    "eye": ("eye", "UBERON:0000970"),
+    "haematopoietic and lymphoid": ("hemolymphoid system", "UBERON:0002193"),
+    "head and neck": ("craniocervical region", "UBERON:0007811"),
+    "kidney": ("kidney", "UBERON:0002113"),
+    "large intestine": ("large intestine", "UBERON:0000059"),
+    "larynx": ("larynx", "UBERON:0001737"),
+    "liver": ("liver", "UBERON:0002107"),
+    "lung": ("lung", "UBERON:0002048"),
+    "mouth": ("mouth", "UBERON:0000165"),
+    "ovary": ("ovary", "UBERON:0000992"),
+    "pancreas": ("pancreas", "UBERON:0001264"),
+    "peripheral nervous system": ("peripheral nervous system", "UBERON:0000010"),
+    "peritoneum": ("peritoneum", "UBERON:0002358"),
+    "placenta": ("placenta", "UBERON:0001987"),
+    "pleural effusion": ("pleural effusion", "UBERON:0000175"),
+    "prostate": ("prostate gland", "UBERON:0002367"),
+    "prostate gland": ("prostate gland", "UBERON:0002367"),
+    "right humerus": ("humerus", "UBERON:0000976"),
+    "skin": ("skin of body", "UBERON:0002097"),
+    "small intestine": ("small intestine", "UBERON:0002108"),
+    "soft tissue": ("connective tissue", "UBERON:0002384"),
+    "stomach": ("stomach", "UBERON:0000945"),
+    "testis": ("testis", "UBERON:0000473"),
+    "thyroid": ("thyroid gland", "UBERON:0002046"),
+    "uterus": ("uterus", "UBERON:0000995"),
+    "vulva": ("mammalian vulva", "UBERON:0000997"),
+}
+
+#: Tissue-of-origin values that say nothing: no organism part can be derived from them.
+NO_TISSUE = {"", "not available", "not applicable", "unknown"}
+
+
+def uberon_organism_part(value: str) -> tuple[str, str | None] | None:
+    """(UBERON label, accession) for a tissue of origin from the cell-line table, None for a placeholder.
+
+    A value outside UBERON_ORGANISM_PART comes back lower-cased with no accession: look it up in OLS before writing it.
+    """
+    low = (value or "").strip().lower()
+    if low in NO_TISSUE:
+        return None
+    return UBERON_ORGANISM_PART.get(low, (low, None))
+
+
 #: Cellosaurus accession, e.g. CVCL_0030. Exact identifier: never fuzzy-matched.
 ACCESSION_RE = re.compile(r"CVCL_[A-Z0-9]+", re.I)
 
@@ -114,6 +178,12 @@ class CellLineEntry:
             curated=row.get("curated", "not curated").strip(),
         )
 
+    @property
+    def tissue_of_origin(self) -> str | None:
+        """UBERON label of the line's primary tissue, the value for characteristics[organism part]; None if unknown."""
+        term = uberon_organism_part(self.organism_part)
+        return term[0] if term else None
+
     def all_names(self) -> list[str]:
         """Return all known names for this cell line (for matching)."""
         names = [self.cell_line]
@@ -131,7 +201,7 @@ class CellLineEntry:
             "cellosaurus accession": self.cellosaurus_accession,
             "bto cell line": self.bto_cell_line,
             "organism": self.organism,
-            "organism part": self.organism_part,
+            "organism part": self.tissue_of_origin or "not available",
             "sampling site": self.sampling_site,
             "age": self.age,
             "developmental stage": self.developmental_stage,
@@ -497,6 +567,15 @@ def estimate_developmental_stage(age_string: str) -> str:
 # CLI
 # ---------------------------------------------------------------------------
 
+def organism_part_line(entry: CellLineEntry) -> str:
+    """The lookup's organism-part line: UBERON label and accession of the tissue of origin, and the table's value."""
+    term = uberon_organism_part(entry.organism_part)
+    if term is None:
+        return f"not available (table: {entry.organism_part or 'empty'})"
+    label, accession = term
+    shown = f"{label} ({accession})" if accession else f"{label} (no UBERON accession; look it up in OLS)"
+    return shown if entry.organism_part.strip().lower() == label else f"{shown}, table: {entry.organism_part}"
+
 def main(argv: list[str] | None = None) -> int:
     """CLI entry point for cell line database tools."""
     import argparse
@@ -534,7 +613,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Cellosaurus: {result.entry.cellosaurus_name} ({result.entry.cellosaurus_accession})")
             print(f"Organism: {result.entry.organism}")
             print(f"Disease: {result.entry.disease}")
-            print(f"Tissue: {result.entry.organism_part}")
+            print(f"Organism part: {organism_part_line(result.entry)}")
+            print(f"Sampling site: {result.entry.sampling_site}")
             print(f"Cell type: {result.entry.cell_type}")
             print(f"Age: {result.entry.age}")
             print(f"Sex: {result.entry.sex}")
