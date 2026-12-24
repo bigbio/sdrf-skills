@@ -240,6 +240,44 @@
       "type": "array",
       "items": {"type": "string", "pattern": "\\S"}
     },
+    "unavailable": {
+      "description": "Optional. Sources the producer tried and could not read, one entry per source, so a later run can retry those that may work now. A limitations sentence still says how the gap weakens a value. Whether a failure is transient follows from reason and is not stored: rate-limited, server-error, timeout and offline are transient (worth a re-run); paywall, not-found and captcha are permanent; other is unknown (TRANSIENT_REASONS in tools/json_schema.py). `sdrf-tools unavailable` lists the re-run candidates of a corpus.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["location", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "location": {
+            "description": "What was tried: exact URL, DOI or PMCID, or the name of a tool or lookup (e.g. 'sdrf-tools curated', 'OLS').",
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reason": {
+            "description": "rate-limited: HTTP 429 or a quota. server-error: HTTP 5xx. timeout. paywall: closed access or a login. not-found: HTTP 404 or 410, a dead link or a private record. captcha: a bot check. offline: no network or the host is unreachable. other: say what in note.",
+            "enum": ["rate-limited", "server-error", "timeout", "paywall", "not-found", "captcha", "offline", "other"]
+          },
+          "http_status": {"description": "HTTP status of the last attempt, if there was one.", "type": "integer", "minimum": 100, "maximum": 599},
+          "tried_at": {
+            "description": "Date and time of the last attempt, ISO 8601 with Z or an offset.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})$"
+          },
+          "attempts": {"description": "How many times it was tried.", "type": "integer", "minimum": 1},
+          "columns": {
+            "description": "SDRF column headers whose values this source would have informed.",
+            "type": "array",
+            "items": {"type": "string", "pattern": "\\S"}
+          },
+          "fallback": {
+            "description": "What was used instead: a sources[].id where there is one, else a URL or a short phrase.",
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "note": {"description": "Free text. Required in practice for reason other: schema-check warns without it.", "type": "string", "pattern": "\\S"}
+        }
+      }
+    },
     "uncertainties": {
       "description": "Columns whose value rests on weak or conflicting evidence, for a person to settle (e.g. a value inferred from file names). Write {column, reason, candidate_sources}: candidate_sources names what could settle it (source ids or sources not yet read). Shapes already in published manifests stay valid: a plain string, candidate_sources as one string, an entry without reason (e.g. with status and resolution), and further keys.",
       "type": "array",

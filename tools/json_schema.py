@@ -1,5 +1,6 @@
 """Load and apply the JSON Schemas in tools/schemas/: the evidence manifest, the review report,
-the provenance record, the template-completeness report, the QC report and the survival report.
+the provenance record, the template-completeness report, the QC report, the survival report and the
+unavailable report.
 
 The review gate runs under a bare ``python3`` from a Claude Code Stop hook, so this module is
 stdlib-only. It implements the subset of JSON Schema (draft 2020-12) the bundled schemas use and
@@ -10,6 +11,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +23,7 @@ SCHEMAS = {
     "template-completeness": SCHEMA_DIR / "template-completeness.schema.json",
     "qc-report": SCHEMA_DIR / "qc-report.schema.json",
     "survival-report": SCHEMA_DIR / "survival-report.schema.json",
+    "unavailable-report": SCHEMA_DIR / "unavailable-report.schema.json",
 }
 NON_BLANK = r"\S"
 
@@ -34,7 +37,8 @@ _TYPES = {
     "array": lambda v: isinstance(v, list),
     "string": lambda v: isinstance(v, str),
     "boolean": lambda v: isinstance(v, bool),
-    "integer": lambda v: isinstance(v, int) and not isinstance(v, bool),
+    # Draft 2020-12 counts a number with no fractional part, such as 500.0, as an integer.
+    "integer": lambda v: (isinstance(v, int) and not isinstance(v, bool)) or (isinstance(v, float) and v.is_integer()),
     "number": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
     "null": lambda v: v is None,
 }
@@ -154,9 +158,10 @@ warning, not an error, so that manifests written before the list existed stay va
 
 def manifest_warnings(manifest: Any) -> list[str]:
     """Advisories that do not make a manifest invalid (`sdrf-tools schema-check` prints them): source kinds,
-    then claim observations, then conflict entries. Keep this the single entry point and add new advisories as private helpers: a
+    then claim observations, then conflict entries, then unavailable sources. Keep this the single entry point and add new advisories as private helpers: a
     second definition would silently replace this one (tests/test_json_schema.py checks there is one)."""
-    return _kind_warnings(manifest) + _observation_warnings(manifest) + _conflict_warnings(manifest)
+    return (_kind_warnings(manifest) + _observation_warnings(manifest) + _conflict_warnings(manifest)
+            + _unavailable_warnings(manifest))
 
 
 def _kind_warnings(manifest: Any) -> list[str]:
@@ -176,7 +181,7 @@ def _kind_warnings(manifest: Any) -> list[str]:
 def manifest_errors(manifest: Any) -> list[str]:
     """Schema errors of an evidence manifest, plus the rules a JSON Schema cannot state: claims that
     cite a source id the manifest does not define, locator keys and observation source ids that are not
-    cited sources, the cross-references of `conflict` entries, and the scope rules of `sdrf-tools manifest-scope` (which apply only to claims that have `scope`)."""
+    cited sources, the cross-references of `conflict` entries, the scope rules of `sdrf-tools manifest-scope` (which apply only to claims that have `scope`), and the dates of `unavailable` entries."""
     errors = schema_errors(load_schema("evidence-manifest"), manifest)
     if errors or not isinstance(manifest, dict):
         return errors
@@ -192,7 +197,42 @@ def manifest_errors(manifest: Any) -> list[str]:
             if observation["source_id"] not in claim["source_ids"]:
                 errors.append(f"claims[{index}].observations[{obs_index}].source_id {observation['source_id']!a} "
                               "is not in this claim's source_ids")
+    for index, entry in enumerate(manifest.get("unavailable", [])):
+        if "tried_at" in entry and parse_iso_time(entry["tried_at"]) is None:
+            errors.append(f"unavailable[{index}].tried_at {entry['tried_at']!a} is not a valid date and time")
     return errors + _conflict_errors(manifest) + _scope_errors(manifest)
+
+
+TRANSIENT_REASONS = {
+    "rate-limited": True,
+    "server-error": True,
+    "timeout": True,
+    "paywall": False,
+    "not-found": False,
+    "captcha": False,
+    "offline": True,
+    "other": None,
+}
+"""`unavailable[].reason` -> whether the failure is transient: True (a later run may read the source), False (it will
+not, without a person: closed access, a dead link, a bot check) or None (`other`: unknown). Derived, never stored, so
+the mapping can change without rewriting manifests. The keys are the schema's enum, in its order."""
+
+
+def transience(reason: str) -> str:
+    """'transient', 'permanent' or 'unknown' for an `unavailable[].reason`."""
+    flag = TRANSIENT_REASONS.get(reason)
+    return "unknown" if flag is None else "transient" if flag else "permanent"
+
+
+def parse_iso_time(text: str) -> datetime | None:
+    """An ISO 8601 date and time with Z or an offset as an aware datetime, else None. Python 3.10's fromisoformat
+    takes no Z and only 3 or 6 fraction digits, so the Z is rewritten and the fraction dropped."""
+    text = re.sub(r"\.\d+(?=(Z|z|[+-]\d{2}:\d{2})$)", "", text)
+    try:
+        moment = datetime.fromisoformat(text[:-1] + "+00:00" if text.endswith(("Z", "z")) else text)
+    except ValueError:
+        return None
+    return moment if moment.tzinfo is not None else None
 
 
 def _scope_errors(manifest: dict[str, Any]) -> list[str]:
@@ -442,4 +482,43 @@ def _conflict_warnings(manifest: Any) -> list[str]:
             if unflagged:
                 warnings.append(f"{where} is unresolved, but the claim's value {claim['value']!a} is not a "
                                 f"reserved word and {', '.join(unflagged)!a} is not in limitations or uncertainties")
+    return warnings
+
+
+def unavailable_summary(manifest: Any) -> str | None:
+    """One line counting the manifest's `unavailable` entries by transience; None when it has none or has schema
+    errors, so the output for manifests without them does not change."""
+    if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
+        return None
+    entries = manifest.get("unavailable") or []
+    if not entries:
+        return None
+    kinds = [transience(entry["reason"]) for entry in entries]
+    return (f"unavailable: {len(entries)} source(s); {kinds.count('transient')} transient, "
+            f"{kinds.count('permanent')} permanent, {kinds.count('unknown')} unknown")
+
+
+def _unavailable_warnings(manifest: Any) -> list[str]:
+    """A `fallback` written as one word that is not a sources[].id (a source used instead belongs in sources, where
+    claims can cite it; a URL, DOI or other identifier with ':' or '/' is quiet), an `other` entry with no `note`, and
+    an entry that repeats an earlier one (same location and reason). Returns nothing for a manifest with schema
+    errors."""
+    if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
+        return []
+    known = {source["id"] for source in manifest["sources"]}
+    warnings: list[str] = []
+    seen: dict[tuple[str, str], int] = {}
+    for index, entry in enumerate(manifest.get("unavailable", [])):
+        fallback = entry.get("fallback")
+        word = fallback.strip() if fallback is not None else None
+        if word is not None and len(word.split()) == 1 and word not in known and not any(c in word for c in ":/"):
+            warnings.append(f"unavailable[{index}].fallback {fallback!a} is not a sources[].id; "
+                            "cite the source used instead by its id, or describe it in words")
+        if entry["reason"] == "other" and not (entry.get("note") or "").strip():
+            warnings.append(f"unavailable[{index}] has reason 'other' and no note; say in note what went wrong")
+        key = (entry["location"].strip(), entry["reason"])
+        if key in seen:
+            warnings.append(f"unavailable[{index}] repeats unavailable[{seen[key]}]")
+        else:
+            seen[key] = index
     return warnings

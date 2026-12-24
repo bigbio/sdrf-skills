@@ -54,6 +54,15 @@ names columns a person should settle. Rule ids, the precedence behind them and a
 
 - **Reviewer.** `sdrf-tools schema-check <PXD>.evidence.json` prints a summary line (`conflicts: N (M unresolved: 'column', ...); uncertainties: K`) and a warning for each unknown rule or unflagged unresolved conflict. When claims list per-source `observations`, a second line counts them (`observations: N claim(s), E entries; D claim(s) with differing values and no conflict`). Each of the D claims gets a warning, as do repeated entries and a claim that has both `observations` and a `conflict`. Observation values are the sources' own words; nothing checks them against the claim's `value`, so compare them by eye. Re-open the sources of every conflict and check the observations and the order the rule gives; look for disagreements the manifest records only in prose or not at all. Severities: SKILL.md, pass 3.
 
+### Sources not read
+
+The optional `unavailable` list names sources the producer tried and could not read, each with a `reason`
+(schema: `tools/schemas/evidence-manifest.schema.json`). `schema-check` prints a count line (`unavailable: N source(s); T transient, P permanent, U unknown`) when there are any.
+
+- **Reviewer.** A transient entry (rate limit, server error, timeout, offline) may read now: try it once, and if it
+  gives a value, check the claim against it. A value the manifest rests on a source listed only under `unavailable` is
+  unsupported. A gap that weakens a value needs a `limitations` sentence too. Severities: SKILL.md, pass 3.
+
 ### Evidence for individual runs
 
 `manifest-coverage` checks whether a claim names a column. A single claim can cover the column while its source supports only two of 36 files.

@@ -258,7 +258,8 @@ fetch sometimes 404s for papers that are open. Before settling for the abstract,
 exhaust `get_pdf_by_unpaywall`, the PMC HTML render, NCBI eutils, and a Europe
 PMC search on **the accession itself**. If the record lists no publication,
 search by title and authors; if that fails, decide from the repository record
-alone and say so in `evidence`.
+alone and say so in `evidence`. Each route that fails gets an `unavailable` entry
+([Sources you could not read](../sdrf-annotate/references/gather-context.md#sources-you-could-not-read)).
 
 A paper that merely *cites* an accession may only be reusing the data. Signals of
 reuse: the accession appears in a data-availability list among many; the paper

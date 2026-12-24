@@ -41,10 +41,11 @@ git submodule update --remote --recursive   # advance to upstream tip; leaves a 
 # tools CLI: `sdrf-tools` console script after `pip install -e .`; `python -m tools` also works from the repo root
 sdrf-tools --help   # check, structure, contract, build, score, completeness, qc, survival, fix, benchmark, massive-files,
                          # verify, cellline, review-gate, reconcile, audit-existing, curated,
-                         # bruker-dia, search-params, manifest-scope, digest, provenance, conflict-backfill
+                         # bruker-dia, search-params, manifest-scope, digest, provenance, conflict-backfill, unavailable
 sdrf-tools qc X.sdrf.tsv --json -o qc.json   # QC metrics (qc/1, tools/qc.py); then
 sdrf-tools provenance append X.sdrf.tsv ... --qc qc.json   # stores them in the entry (schema_version 3)
 sdrf-tools provenance errors datasets/ --min-files 10   # which model makes which errors (tools/error_stats.py)
+sdrf-tools unavailable datasets/   # manifests' unread sources by reason; transient ones are re-run candidates (tools/unavailable.py)
 ```
 
 `python` is an alias to `python3` here, not a binary — skills invoke bare `python`, assuming an
