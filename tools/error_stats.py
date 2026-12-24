@@ -2,17 +2,20 @@
 provenance records to the entry that wrote it (`sdrf-tools provenance errors`).
 
 The unit is the file (one record): a wrong instrument in 3,000 rows is one error of one file, and an error that
-three review rounds report is still one file. Two kinds of evidence are kept apart:
+three review rounds report is still one file. An error repaired before a review passed the file is a draft that the
+process caught; one corrected after a PASS got through. They are counted apart, and only the second says how good the
+result was. Two kinds of evidence:
 
 * findings - what a reviewer reported, and what became of it (`FINDING_STATES`). A finding is an error of the
   producer when a later entry says it was fixed, or addresses it and changed a column it names. That an entry only
-  lists a finding under `addresses` proves nothing: some pipelines list every finding of the review.
+  lists a finding under `addresses` proves nothing: some pipelines list every finding of the review. A finding on the
+  manifest or the record, or one that was fixed without a change to the SDRF, is counted apart.
 * corrections - the values a later `revise` or `manual-edit` changed, by kind (`CORRECTION_KINDS`). They need no
   finding. A `bulk-update` is counted apart: it applies a new convention to files that were right before.
 
 An error belongs to the last entry before it that wrote the column. An `annotate` entry writes every column, unless
 it changed nothing or lists its columns; every other step writes the columns in its `changes`. Content that was there
-before the record starts (an `import`, or a first entry that corrects a published file) has no known author. People
+before the record starts (an `import`, or a first entry that changes a published file) has no known author. People
 are one group: this measures annotation runs, not colleagues.
 """
 from __future__ import annotations
@@ -58,6 +61,9 @@ UNKNOWN_ORIGIN = "origin not recorded"
 PERSON = "a person"
 WHOLE_FILE = "(manifest, record or whole file)"
 ROWS = "(rows)"
+#: When an error was corrected, relative to the first review that passed the file.
+PHASES = ("before a PASS", "after a PASS")
+_MANIFEST = re.compile(r"evidence|manifest|provenance|\bclaims?\b|limitation|uncertaint|\bsources?\[", re.IGNORECASE)
 _COLUMN = re.compile(r"(?:characteristics|comment|factor value)\s*\[[^\]]+\]|\b(?:source name|assay name|technology type)\b",
                      re.IGNORECASE)
 
@@ -104,7 +110,14 @@ def _wrote(entry: dict[str, Any], column: str | None) -> bool:
 def writer(entries: list[dict[str, Any]], before: int, column: str | None) -> dict[str, Any] | None:
     """The entry whose version of `column` the content held just before entry `before`; None when the column was
     there before the record starts. Without a column: the last entry that wrote anything."""
-    return next((e for e in reversed(entries[:before]) if _wrote(e, column)), None)
+    for i in range(before - 1, -1, -1):
+        entry = entries[i]
+        # A first annotate of a published file that does not list its columns: nobody knows which it wrote.
+        if i == 0 and entry["step"] == "annotate" and entry["sha256_before"] is not None and "changes" not in entry:
+            return None
+        if _wrote(entry, column):
+            return entry
+    return None
 
 
 def _reserved(value: str) -> bool:
@@ -121,8 +134,10 @@ def corrections(entry: dict[str, Any]) -> tuple[dict[str, set[str]], dict[str, s
         return {c: {"not recorded"} for c in _changed_columns(entry)}, {}
     headers = {(column_name(g["column"]), g.get("occurrence", 0)) for g in changes["values"]
                if g.get("header") and None in (g["from"], g["to"])}
+    # Columns some of whose values the entry left out. An added or removed column is known from its header; the values
+    # of a repeated column cannot be compared as a set when some are missing.
     left_out = {column_name(b["column"]) for b in changes.get("omitted", [])
-                if (column_name(b["column"]), b.get("occurrence", 0)) not in headers}
+                if "occurrence" in b or (column_name(b["column"]), 0) not in headers}
     old: dict[str, Counter[str]] = defaultdict(Counter)
     new: dict[str, Counter[str]] = defaultdict(Counter)
     for group in changes["values"]:
@@ -151,39 +166,55 @@ def corrections(entry: dict[str, Any]) -> tuple[dict[str, set[str]], dict[str, s
                 pairs[column].add((next(iter(gone)), next(iter(come))))
         else:
             pairs[column] |= {(None, v) for v in come} | {(v, None) for v in gone}
-    for column in left_out:
+    # With rows added or removed, left-out values may be those rows, which name every column.
+    for column in left_out if ROWS not in kinds else ():
         if not kinds.get(column):
             kinds[column].add("not recorded")
     return {c: k for c, k in kinds.items() if k}, pairs
 
 
-def _finding_states(record: dict[str, Any]) -> Iterable[tuple[int, dict[str, Any], str, list[str]]]:
-    """(entry index, finding, state, the columns it is about) for every finding. When the entry that acts on a
-    finding changed some of the columns it names, it is about those: the others only say which rows are meant."""
+def _corrected_columns(entry: dict[str, Any]) -> set[str]:
+    """The columns whose values the entry changed. Added or removed rows change every column and say nothing about any."""
+    if "values" not in entry.get("changes", {}):
+        return _changed_columns(entry)
+    return set(corrections(entry)[0]) - {ROWS}
+
+
+def _passed_before(entries: list[dict[str, Any]], i: int) -> str:
+    return PHASES[any(e["step"] == "review" and e["review"]["verdict"] == "PASS" for e in entries[:i])]
+
+
+def _finding_states(record: dict[str, Any]) -> Iterable[tuple[int, int, dict[str, Any], str, list[str]]]:
+    """(index of the review, of the entry that acted on it, finding, state, the columns it is about) for every finding.
+    When the entry that acts on a finding changed some of the columns it names, it is about those: the others only
+    say which rows are meant. The state is `record` for a finding that says nothing about the SDRF."""
     entries = record["entries"]
-    acted: dict[tuple[int, int], dict[str, Any]] = {}
-    for entry in entries:
+    acted: dict[tuple[int, int], int] = {}
+    for j, entry in enumerate(entries):
         for address in entry.get("addresses", []):
             target = address["entry"]
             if 0 <= target < len(entries) and entries[target]["step"] == "review":
                 position = _finding_position(entries[target]["review"]["findings"], address["finding"])
                 if position is not None:
-                    acted.setdefault((target, position), entry)
+                    acted.setdefault((target, position), j)
     for (i, k), resolution in effective_resolutions(record).items():
         finding = entries[i]["review"]["findings"][k]
         named = columns_named(finding["location"])
-        by = acted.get((i, k))
-        changed = [c for c in named if by is not None and c in _changed_columns(by)]
-        if resolution in ("fixed", "set-not-available"):
-            state = "fixed"
+        by = acted.get((i, k), i)
+        changed = [c for c in named if by != i and c in _corrected_columns(entries[by])]
+        if finding.get("error_class") == RECORD_CLASS or (not named and _MANIFEST.search(finding["location"])):
+            state = "record"
+        elif resolution in ("fixed", "set-not-available"):
+            same = by != i and entries[by]["sha256_after"] == entries[i]["sha256_after"]
+            state = "record" if same else "fixed"
         elif resolution == "addressed":
             state = "corrected" if changed else "addressed"
         elif resolution == "open":
-            later = set().union(*(_changed_columns(e) for e in entries[i + 1:] if e["step"] in _CORRECTS))
+            later = set().union(*(_corrected_columns(e) for e in entries[i + 1:] if e["step"] in _CORRECTS))
             state = "column-changed" if later & set(named) else "reported"
         else:
             state = resolution
-        yield i, finding, state, changed or named
+        yield i, by, finding, state, changed or named
 
 
 @dataclass
@@ -196,10 +227,16 @@ class ModelErrors:
     first_review: dict[str, Counter[str]] = field(default_factory=lambda: defaultdict(Counter))
     #: Its files with a FAIL review that lists no finding: what was wrong is not in the record.
     failed_without_findings: set[str] = field(default_factory=set)
-    #: State -> number of findings, without class `record`.
+    #: State -> number of findings on the SDRF.
     findings: Counter[str] = field(default_factory=Counter)
-    #: Findings of class `record` that were acted on: the SDRF value stood.
+    #: Findings on the manifest or the record: the SDRF value stood.
     record_findings: int = 0
+    #: Phase -> files with an error finding or a correction in it.
+    errors: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
+    #: Column -> files where it was corrected after a PASS.
+    late_columns: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
+    #: Whether any review covers one of its files.
+    reviewed: bool = False
     severities: Counter[str] = field(default_factory=Counter)
     classes: Counter[str] = field(default_factory=Counter)
     #: Column -> files with an error finding about it.
@@ -211,33 +248,20 @@ class ModelErrors:
     #: Files a bulk update changed (not errors).
     bulk_updated: set[str] = field(default_factory=set)
 
-    @property
-    def error_files(self) -> set[str]:
-        return set().union(*self.finding_columns.values())
-
-    @property
-    def corrected_files(self) -> set[str]:
-        return set().union(*self.corrections.values())
-
-    @property
-    def files_with_an_error(self) -> set[str]:
-        """Its own files with an error finding or a correction: the numerator that belongs to `files`."""
-        return (self.error_files | self.corrected_files) & self.files
-
     def to_dict(self, top: int | None = None) -> dict[str, Any]:
         by_column: dict[str, dict[str, set[str]]] = defaultdict(dict)
         for (column, kind), files in self.corrections.items():
             by_column[column][kind] = files
         touched = {c: len(set().union(*k.values())) for c, k in by_column.items()}
-        own = self.files_with_an_error
+        # Of the content nobody signed, the corpus holds mostly the files that needed a correction: no rate.
+        rated = self.files and self.model != UNKNOWN_ORIGIN
+        errors = {phase: len(self.errors[phase] & self.files) for phase in PHASES}
         return {
             "model": self.model,
             "files": len(self.files),
-            "files_with_an_error": len(own),
-            "files_with_an_error_share": round(len(own) / len(self.files), 4) if self.files else None,
-            "files_with_an_error_finding": len(self.error_files & self.files),
-            "files_corrected": len(self.corrected_files & self.files),
-            "files_with_an_error_started_by_others": len((self.error_files | self.corrected_files) - self.files),
+            "files_with_an_error": errors,
+            "files_with_an_error_share": {p: round(n / len(self.files), 4) if rated else None for p, n in errors.items()},
+            "files_with_an_error_started_by_others": len(set().union(*self.errors.values()) - self.files),
             "files_failed_without_findings": len(self.failed_without_findings),
             "first_review": {r: dict(sorted(v.items())) for r, v in
                              sorted(self.first_review.items(), key=lambda x: (-sum(x[1].values()), x[0]))},
@@ -248,7 +272,8 @@ class ModelErrors:
             "files_with_an_error_finding_by_column": _ranked(
                 Counter({c: len(f) for c, f in self.finding_columns.items()}), top),
             "files_corrected_by_column": {
-                c: {"files": touched[c], **{k: len(by_column[c][k]) for k in CORRECTION_KINDS if k in by_column[c]}}
+                c: {"files": touched[c], PHASES[1]: len(self.late_columns.get(c, ())),
+                    "kinds": {k: len(by_column[c][k]) for k in CORRECTION_KINDS if k in by_column[c]}}
                 for c in sorted(by_column, key=lambda c: (-touched[c], c))[:top]},
             "corrected_values": [
                 {"column": c, "from": a, "to": b, "files": len(f)} for (c, a, b), f in
@@ -265,9 +290,10 @@ def _joined(counts: dict[str, int]) -> str:
     return ", ".join(f"{k} {n}" for k, n in counts.items())
 
 
-NOTE = ("A file has an error when a finding on it was fixed or corrected, or when a later step changed a value. Compare two "
-        "models only under the same reviewer: a stricter reviewer finds more, a format gate finds nothing, and content "
-        "nobody reviewed looks clean.")
+NOTE = ("A file has an error when a finding on its SDRF was fixed, or a revise or manual-edit changed a value. Before a PASS: "
+        "the draft was repaired before any review passed it. After a PASS: the error got through a review. One decision "
+        "applied to many files counts in each. Compare two models only under the same reviewer: a stricter one finds more, "
+        "a format gate finds nothing, and content nobody reviewed looks clean.")
 
 
 @dataclass
@@ -285,30 +311,29 @@ class ErrorStats:
         """Attribute the findings and corrections of one record."""
         self.records += 1
         entries = record["entries"]
-        starts = entries[0]["step"] == "import" or entries[0]["sha256_before"] is None or (
-            entries[0]["step"] == "annotate" and "changes" not in entries[0])
-        author = self.of(producer_label(entries[0] if starts else None))
+        author = self.of(producer_label(entries[0] if entries[0]["sha256_before"] is None else None))
         author.files.add(path)
         reviews = [e for e in entries if e["step"] == "review"]
         if author.model != UNKNOWN_ORIGIN and len(entries) > 1 and entries[1]["step"] == "review":
             author.first_review[producer_label(entries[1])][entries[1]["review"]["verdict"]] += 1
+        author.reviewed |= bool(reviews)
         if any(e["review"]["verdict"] == "FAIL" and not e["review"]["findings"] for e in reviews):
             author.failed_without_findings.add(path)
-        for i, finding, state, columns in _finding_states(record):
+        for i, by, finding, state, columns in _finding_states(record):
             # One finding counts once per model, also when it is about several columns of that model.
             blamed: dict[str, list[str]] = defaultdict(list)
             for column in columns or [None]:
                 blamed[producer_label(writer(entries, i, column))].append(column or WHOLE_FILE)
-            error_class = finding.get("error_class", UNCLASSIFIED)
             for model, theirs in blamed.items():
                 stats = self.of(model)
-                if error_class == RECORD_CLASS:
-                    stats.record_findings += state in ERROR_STATES
+                if state == "record":
+                    stats.record_findings += 1
                     continue
                 stats.findings[state] += 1
                 if state in ERROR_STATES:
                     stats.severities[finding["severity"].strip().lower()] += 1
-                    stats.classes[error_class] += 1
+                    stats.classes[finding.get("error_class", UNCLASSIFIED)] += 1
+                    stats.errors[_passed_before(entries, by)].add(path)
                     for column in theirs:
                         stats.finding_columns[column].add(path)
         for i, entry in enumerate(entries):
@@ -319,6 +344,10 @@ class ErrorStats:
             kinds, pairs = corrections(entry)
             for column, found in kinds.items():
                 stats = self.of(producer_label(writer(entries, i, None if column == ROWS else column)))
+                phase = _passed_before(entries, i)
+                stats.errors[phase].add(path)
+                if phase == PHASES[1]:
+                    stats.late_columns[column].add(path)
                 for kind in found:
                     stats.corrections[(column, kind)].add(path)
                 for was, now in pairs.get(column, ()):
@@ -326,7 +355,7 @@ class ErrorStats:
 
     def ranked(self, model: str | None = None, min_files: int = 0) -> list[ModelErrors]:
         return [m for m in sorted(self.models.values(), key=lambda m: (-len(m.files), -sum(m.findings.values()), m.model))
-                if len(m.files) >= min_files and (model is None or model.lower() in m.model)]
+                if len(m.files) >= min_files and (model is None or model.lower() in m.model.lower())]
 
     def to_dict(self, model: str | None = None, min_files: int = 0, top: int | None = None) -> dict[str, Any]:
         return {"records": self.records, "note": NOTE, "finding_states": FINDING_STATES, "invalid": self.invalid,
@@ -352,27 +381,27 @@ class ErrorStats:
 
 
 def _table(shown: list[ModelErrors]) -> list[str]:
-    rows = [("files", "first review failed", "corrected", "error finding", "either", "share", "model; first reviewer")]
+    rows = [("files", "first review failed", "repaired before a PASS", "corrected after a PASS", "model; first reviewer")]
     for m in shown:
         verdicts = sum(m.first_review.values(), Counter())
         reviewers = Counter({r: sum(v.values()) for r, v in m.first_review.items()})
         n = sum(reviewers.values())
-        who = "-" if m.model == UNKNOWN_ORIGIN else "nobody" if not n else min(reviewers, key=lambda r: (-reviewers[r], r))
+        who = min(reviewers, key=lambda r: (-reviewers[r], r)) if n else "-" if m.reviewed or not m.files else "nobody"
         d = m.to_dict()
-        rows.append((str(len(m.files)), f"{verdicts['FAIL']} of {n}" if n else "-", str(d["files_corrected"]),
-                     str(d["files_with_an_error_finding"]) + ("*" if m.failed_without_findings else ""),
-                     str(d["files_with_an_error"]), f"{100 * len(m.files_with_an_error) / len(m.files):.0f}%" if m.files else "-",
-                     f"{m.model}; {who}" + (f" ({reviewers[who]} of {n})" if len(reviewers) > 1 else "")))
+        errors, shares = d["files_with_an_error"], d["files_with_an_error_share"]
+        cells = [f"{errors[p]}" + (f" ({100 * shares[p]:.1f}%)" if shares[p] is not None else "") for p in PHASES]
+        rows.append((str(len(m.files)), f"{verdicts['FAIL']} of {n}" + ("*" if m.failed_without_findings else "") if n else "-",
+                     *cells, f"{m.model}; {who}" + (f" ({reviewers[who]} of {n})" if len(reviewers) > 1 else "")))
     width = [max(len(r[c]) for r in rows) for c in range(len(rows[0]) - 1)]
     lines = ["  ".join(cell.rjust(width[c]) for c, cell in enumerate(row[:-1])) + "  " + row[-1] for row in rows]
     if any(m.failed_without_findings for m in shown):
-        lines.append("* some of its failed reviews list no finding, so what they found is not in the record")
+        lines.append("* some failed reviews list no finding, so what they found is not in the record")
     return lines
 
 
 def _block(m: ModelErrors, top: int) -> list[str]:
     d = m.to_dict(top)
-    if not (d["findings"] or d["files_corrected_by_column"]):
+    if not (d["findings"] or d["record_findings"] or d["files_corrected_by_column"]):
         return []
     lines = ["", f"{m.model}: {d['files']} file(s) of its own"]
     if d["files_with_an_error_started_by_others"]:
@@ -380,17 +409,17 @@ def _block(m: ModelErrors, top: int) -> list[str]:
     lines += [f"  first review by {r}: {_joined(v)}" for r, v in list(d["first_review"].items())[:3]]
     if d["files_failed_without_findings"]:
         lines.append(f"  files with a failed review that lists no finding: {d['files_failed_without_findings']}")
-    if d["findings"]:
-        lines.append(f"  findings: {_joined(d['findings'])}"
-                     + (f"; and {d['record_findings']} on the manifest or record only" if d["record_findings"] else ""))
+    if d["findings"] or d["record_findings"]:
+        lines.append(f"  findings on the SDRF: {_joined(d['findings']) or 'none'}; on the manifest or record: {d['record_findings']}")
     for key, title in (("error_findings_by_severity", "error findings (fixed, corrected) by severity"),
                        ("error_findings_by_class", "error findings by class"),
                        ("files_with_an_error_finding_by_column", "files with an error finding, by column")):
         if d[key]:
             lines.append(f"  {title}: {_joined(d[key])}")
     if d["files_corrected_by_column"]:
-        lines.append("  files corrected later, by column:")
-        lines += [f"    {v.pop('files')} {c} ({_joined(v)})" for c, v in d["files_corrected_by_column"].items()]
+        lines.append("  files with a repaired or corrected column (of them after a PASS):")
+        lines += [f"    {v['files']} ({v[PHASES[1]]}) {c}: {_joined(v['kinds'])}" for c, v in
+                  d["files_corrected_by_column"].items()]
     if d["corrected_values"]:
         lines.append("  most frequent corrected values:")
         lines += [f"    {v['files']} {v['column']}: "

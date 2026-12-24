@@ -91,13 +91,17 @@ The moments follow SKILL.md Step 9.5:
   grouped by reason (finding with its category, severity and resolution; claim with its sources),
   and with `--trail` every changed value with its entry and reason.
 - `sdrf-tools provenance errors <dir> [--model TEXT] [--min-files N] [--json]` says which model makes which
-  errors over many records. Per producing model it counts files with an error: a finding on the file was
-  fixed, or an entry that addresses it changed a column it names, or a later `revise` or `manual-edit`
-  changed a value. The error belongs to the last entry that wrote the column. Not errors: a `bulk-update`,
-  findings of class `record`, and findings an entry only lists under `addresses` (`addressed`). Compare
-  two models only under the same reviewer; a model whose files only a format gate checked looks clean
-  because nobody read the content. The numbers are as good as the entries: give `--model`, an
-  `error_class` per finding and the outcome (`--addresses 1:0=fixed`), and list the findings of a FAIL.
+  errors over many records. Per producing model it counts the files with an error: a finding on the SDRF
+  was fixed (or an entry that addresses it changed a column it names), or a `revise` or `manual-edit`
+  changed a value. The error belongs to the last entry that wrote the column.
+  - `repaired before a PASS` is the draft, caught by the process; `corrected after a PASS` got through a
+    review, and says how good the result was. PASS means the review, not the publication.
+  - Not errors: a `bulk-update`, findings on the manifest or record, and findings an entry only lists
+    under `addresses`.
+  - Compare two models only under the same reviewer: a model whose files only a format gate checked looks
+    clean because nobody read the content. One maintainer decision applied to many files counts in each.
+  - The numbers are as good as the entries: give `--model`, an `error_class` per finding and the outcome
+    (`--addresses 1:0=fixed`), and list the findings of a FAIL.
 
 ## QC metrics on each entry
 

@@ -9,6 +9,7 @@ import pytest
 from tools.cli import main
 from tools.error_stats import (
     PERSON,
+    PHASES,
     ROWS,
     UNKNOWN_ORIGIN,
     WHOLE_FILE,
@@ -20,6 +21,7 @@ from tools.error_stats import (
 )
 
 D = [c * 64 for c in "abcdef"]
+BEFORE, AFTER = PHASES
 CHANGING = ("revise", "manual-edit", "bulk-update")
 
 
@@ -105,6 +107,14 @@ def test_an_error_belongs_to_the_last_writer_of_the_column():
     assert writer(entries, 3, None)["actor"] == B
 
 
+def test_a_stamp_writes_its_columns():
+    stamper = actor(kind="pipeline", name="stamper")
+    entries = record(("annotate", actor(), {}), ("stamp", stamper, changed(columns=["source name"])),
+                     ("review", REVIEWER, review()))["entries"]
+    assert writer(entries, 2, "source name")["actor"] == stamper
+    assert writer(entries, 2, "comment[label]")["actor"] == writer(entries, 2, None)["actor"] == actor()
+
+
 def test_an_annotate_that_changes_nothing_or_lists_its_columns_does_not_take_over_the_file():
     entries = record(("annotate", actor(), {}), ("annotate", B, {}), ("review", REVIEWER, review()))["entries"]
     assert writer(entries, 2, "comment[label]")["actor"] == actor()
@@ -118,14 +128,21 @@ def test_a_first_entry_that_corrects_a_published_file_is_not_blamed_for_it(stats
     stats = stats_of(record(("manual-edit", person, changed(value("characteristics[cell type]", "epithelial", "epithelial cell")))))
     assert set(stats.models) == {UNKNOWN_ORIGIN}
     origin = stats.models[UNKNOWN_ORIGIN].to_dict()
-    assert origin["files"] == origin["files_corrected"] == 1
+    assert origin["files"] == 1 and origin["files_with_an_error"] == {BEFORE: 1, AFTER: 0}
+    assert origin["files_with_an_error_share"] == {BEFORE: None, AFTER: None}  # only corrected files have such a record
+
+
+def test_a_first_annotate_of_a_published_file_has_no_known_author_either(stats_of):
+    stats = stats_of(record(("annotate", actor(), {}), ("review", REVIEWER, review(finding("characteristics[sex]", "fixed"))),
+                            start=D[1]))
+    assert stats.models[UNKNOWN_ORIGIN].files and "model-a" not in stats.models
 
 
 def test_an_imported_file_has_no_known_author(stats_of):
     stats = stats_of(record(("import", actor("unknown", "maintainer"), {}),
                             ("review", REVIEWER, review(finding("characteristics[disease]", "fixed"))), start=D[0]))
     origin = stats.models[UNKNOWN_ORIGIN].to_dict()
-    assert origin["files_with_an_error"] == 1 and origin["first_review"] == {}
+    assert origin["files_with_an_error"][BEFORE] == 1 and origin["first_review"] == {}
 
 
 # --- findings ---------------------------------------------------------------------------------------
@@ -136,7 +153,7 @@ def test_a_finding_is_an_error_when_it_led_to_a_change(stats_of):
         ("review", REVIEWER, review(
             finding("comment[instrument] rows 1-3", error_class="weaker-source"),
             finding("rows whose comment[data file] is x.raw: characteristics[sex]", severity="minor"),
-            finding("characteristics[age]"), finding("comment[label]"), finding("PXD1.evidence.json"),
+            finding("characteristics[age]"), finding("comment[label]"), finding("rows 3-9"),
             finding("characteristics[disease]"), finding("comment[fraction identifier]"))),
         ("revise", B, changed(
             value("comment[instrument]", "x", "y"), value("characteristics[age]", "1Y", "2Y"),
@@ -160,9 +177,29 @@ def test_a_fixed_finding_without_a_column_counts_for_the_whole_file(stats_of):
 
 
 def test_a_finding_on_the_record_is_no_error_of_the_sdrf(stats_of):
-    a = stats_of(record(("annotate", actor(), {}), ("review", REVIEWER, review(
-        finding("comment[label]", "fixed", error_class="record"))))).models["model-a"].to_dict()
-    assert a["files_with_an_error"] == 0 and a["findings"] == {} and a["record_findings"] == 1
+    stats = stats_of(record(
+        ("annotate", actor(), {}),
+        ("review", REVIEWER, review(finding("comment[label]", "fixed", error_class="record"),
+                                    finding("evidence manifest claim c1", "fixed"), finding("comment[instrument]"))),
+        # the manifest was repaired, the SDRF is the same
+        ("review", REVIEWER, review(verdict="PASS") | {"addresses": [{"entry": 1, "finding": 2, "resolution": "fixed"}]})))
+    a = stats.models["model-a"].to_dict()
+    assert a["files_with_an_error"] == {BEFORE: 0, AFTER: 0} and a["findings"] == {} and a["record_findings"] == 3
+    assert "on the manifest or record: 3" in stats.render()
+
+
+def test_draft_repairs_and_errors_that_passed_a_review_are_counted_apart(stats_of):
+    fix = changed(value("comment[label]", "x", "y"))
+    draft = record(("annotate", actor(), {}), ("review", REVIEWER, review()), ("revise", B, fix),
+                   ("review", REVIEWER, review(verdict="PASS")))
+    late = record(("annotate", actor(), {}), ("review", REVIEWER, review(verdict="PASS")),
+                  ("review", REVIEWER, review(finding("comment[label]"))),
+                  ("revise", B, {**fix, "addresses": [{"entry": 2, "finding": 0, "resolution": "fixed"}]}))
+    stats = stats_of(draft, late, late)
+    a = stats.models["model-a"].to_dict()
+    assert a["files_with_an_error"] == {BEFORE: 1, AFTER: 2}
+    assert a["files_with_an_error_share"] == {BEFORE: 0.3333, AFTER: 0.6667}
+    assert a["files_corrected_by_column"]["comment[label]"] == {"files": 3, AFTER: 2, "kinds": {"replaced": 3}}
 
 
 def test_an_error_in_a_file_another_model_started_stays_out_of_the_share(stats_of):
@@ -173,7 +210,8 @@ def test_an_error_in_a_file_another_model_started_stays_out_of_the_share(stats_o
         ("revise", actor(), changed(value("comment[label]", "y", "z"),
                                     addresses=[{"entry": 3, "finding": 0, "resolution": "fixed"}]))))
     b = stats.models["model-b"].to_dict()
-    assert (b["files"], b["files_with_an_error"], b["files_with_an_error_share"]) == (0, 0, None)
+    assert b["files"] == 0 and set(b["files_with_an_error"].values()) == {0}
+    assert set(b["files_with_an_error_share"].values()) == {None}
     assert b["files_with_an_error_started_by_others"] == 1
     assert "model-b" in stats.render()
 
@@ -181,7 +219,7 @@ def test_an_error_in_a_file_another_model_started_stays_out_of_the_share(stats_o
 def test_a_failed_review_without_findings_is_flagged(stats_of):
     stats = stats_of(record(("annotate", actor(), {}), ("review", REVIEWER, review())))
     assert stats.models["model-a"].to_dict()["files_failed_without_findings"] == 1
-    assert "0*" in stats.render()
+    assert "1 of 1*" in stats.render()
 
 
 # --- corrections ------------------------------------------------------------------------------------
@@ -223,22 +261,41 @@ def test_left_out_values_still_name_their_column():
     assert corrections(entry)[0] == {"source name": {"replaced"}, "characteristics[age]": {"not recorded"}}
 
 
+def test_left_out_values_of_added_rows_and_of_repeated_columns():
+    mod = "comment[modification parameters]"
+    rows = changed(value("source name", "S9", None), columns=["source name", "characteristics[age]"])
+    rows["changes"]["omitted"] = [{"column": "characteristics[age]", "groups": 30, "cells": 30}]
+    assert corrections(rows)[0] == {ROWS: {"rows removed"}}  # the left-out cells are the removed rows
+    # a shifted partner that was left out must not look like a replacement
+    entry = changed(value(mod, "NT=Oxidation", "NT=Acetyl", occurrence=1), header(mod, None, mod, occurrence=2))
+    entry["changes"]["omitted"] = [{"column": mod, "occurrence": 2, "groups": 1, "cells": 1}]
+    assert corrections(entry) == ({mod: {"not recorded"}}, {})
+
+
+def test_a_finding_is_not_corrected_by_added_rows(stats_of):
+    a = stats_of(record(("annotate", actor(), {}), ("review", REVIEWER, review(finding("characteristics[sex]"))),
+                        ("revise", B, changed(value("source name", None, "S9"), value("characteristics[sex]", None, "male"),
+                                              addresses=[{"entry": 1, "finding": 0}])))).models["model-a"].to_dict()
+    assert a["findings"] == {"addressed": 1}
+
+
 def test_corrections_count_files_not_cells(stats_of):
     fix = [value("comment[instrument]", "LTQ", "LTQ XL", cells=900), value("characteristics[sex]", "not available", "male")]
     new = [("annotate", actor(), {}), ("review", REVIEWER, review()), ("revise", B, changed(*fix))]
     old = [*new[:2], ("revise", B, changed(columns=["Comment[Instrument]"]))]
     a = stats_of(record(*new), record(*new), record(*old)).models["model-a"].to_dict()
-    assert a["files_corrected_by_column"] == {"comment[instrument]": {"files": 3, "replaced": 2, "not recorded": 1},
-                                              "characteristics[sex]": {"files": 2, "filled": 2}}
+    assert a["files_corrected_by_column"] == {
+        "comment[instrument]": {"files": 3, AFTER: 0, "kinds": {"replaced": 2, "not recorded": 1}},
+        "characteristics[sex]": {"files": 2, AFTER: 0, "kinds": {"filled": 2}}}
     assert {"column": "comment[instrument]", "from": "LTQ", "to": "LTQ XL", "files": 2} in a["corrected_values"]
-    assert a["files_with_an_error_share"] == 1.0
+    assert a["files_with_an_error_share"][BEFORE] == 1.0
 
 
 def test_a_bulk_update_is_no_error_of_the_producer(stats_of):
     a = stats_of(record(("annotate", actor(), {}), ("review", REVIEWER, review(verdict="PASS")),
                         ("bulk-update", actor(kind="pipeline", name="orgpart"),
                          changed(value("characteristics[organism part]", "cell culture", "blood"))))).models["model-a"].to_dict()
-    assert a["files_with_an_error"] == 0 and a["files_bulk_updated"] == 1
+    assert a["files_with_an_error"] == {BEFORE: 0, AFTER: 0} and a["files_bulk_updated"] == 1
 
 
 # --- command line -----------------------------------------------------------------------------------
@@ -261,6 +318,9 @@ def test_cli(tmp_path, capsys, monkeypatch):
     doc = json.loads(out)
     assert doc["records"] == 1 and [(m["model"], m["files"]) for m in doc["models"]] == [("model-a", 1)]
     assert "No model matches" in run(tmp_path, "--model", "nobody")[1]
+    named = record(("annotate", actor("unknown", name="Codex run"), {}), ("review", REVIEWER, review()))
+    (tmp_path / "two.provenance.json").write_text(json.dumps(named))
+    assert "Codex run (model not recorded)" in run(tmp_path, "--model", "codex")[1]
     assert run(tmp_path, "--top", "-1")[0] == 2
     (tmp_path / "bad.provenance.json").write_text("{}")
     code, out = run(tmp_path)
