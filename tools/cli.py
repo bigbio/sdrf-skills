@@ -787,6 +787,13 @@ def cmd_npx_to_sdrf(args: argparse.Namespace) -> int:
     return run_cli(argv)
 
 
+def _count(text: str) -> int:
+    value = int(text)
+    if value < 0:
+        raise argparse.ArgumentTypeError("must be 0 or more")
+    return value
+
+
 def main() -> None:
     # Commands that parse their own arguments: argparse.REMAINDER does not take a leading option such as --help.
     passthrough = {"review-gate": "tools.review_gate", "conflict-backfill": "tools.conflict_backfill"}
@@ -1169,13 +1176,13 @@ def main() -> None:
     ps.add_argument("--json", action="store_true", help="Machine-readable output")
     pe = prov_sub.add_parser(
         "errors",
-        help="Which model makes which errors: findings that were acted on and values corrected later, per producing "
+        help="Which model makes which errors: findings that led to a fix and values corrected later, per producing "
              "model, column and error class",
     )
     pe.add_argument("paths", nargs="+", help="Records, or directories searched for *.provenance.json")
     pe.add_argument("--model", help="Only models whose name contains this text")
-    pe.add_argument("--min-files", type=int, default=0, help="Only models that wrote at least this many files")
-    pe.add_argument("--top", type=int, default=10, help="Columns and values per model in the text output (default 10)")
+    pe.add_argument("--min-files", type=_count, default=0, help="Only models that wrote at least this many files")
+    pe.add_argument("--top", type=_count, default=10, help="Columns and values per model in the text output (default 10)")
     pe.add_argument("--json", action="store_true", help="Machine-readable output, not shortened")
 
     # reconcile

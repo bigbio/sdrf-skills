@@ -91,12 +91,13 @@ The moments follow SKILL.md Step 9.5:
   grouped by reason (finding with its category, severity and resolution; claim with its sources),
   and with `--trail` every changed value with its entry and reason.
 - `sdrf-tools provenance errors <dir> [--model TEXT] [--min-files N] [--json]` says which model makes which
-  errors over many records: per producing model the findings that were acted on (by severity, error class
-  and column) and the values a later `revise` or `manual-edit` changed. Counts are files, not cells. An
-  error belongs to the last entry that wrote the column; a `bulk-update` is not an error. A model whose
-  files only a format gate reviewed has no findings, not no errors: read the reviewer next to it, and
-  compare two models only under the same reviewer. This is why `--model`, `error_class` and
-  `--addresses ...=fixed` matter when you append.
+  errors over many records. Per producing model it counts files with an error: a finding on the file was
+  fixed, or an entry that addresses it changed a column it names, or a later `revise` or `manual-edit`
+  changed a value. The error belongs to the last entry that wrote the column. Not errors: a `bulk-update`,
+  findings of class `record`, and findings an entry only lists under `addresses` (`addressed`). Compare
+  two models only under the same reviewer; a model whose files only a format gate checked looks clean
+  because nobody read the content. The numbers are as good as the entries: give `--model`, an
+  `error_class` per finding and the outcome (`--addresses 1:0=fixed`), and list the findings of a FAIL.
 
 ## QC metrics on each entry
 
