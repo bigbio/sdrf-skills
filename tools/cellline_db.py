@@ -227,8 +227,8 @@ def suggestion_text(result: MatchResult) -> str:
     """What to add to "not found": the line with the closest name, with the warning that it is most often another one."""
     if not result.suggestion:
         return ""
-    return (f". The closest name belongs to {result.suggestion}, which is another line unless '{result.query}' is a misspelling: "
-            "look the name up in Cellosaurus")
+    return (f". The closest name belongs to {result.suggestion}, which is another line unless '{result.query}' is a "
+            "misspelling: look the name up in Cellosaurus")
 
 
 @dataclass
@@ -258,7 +258,8 @@ class AnnotationReport:
         if unmatched:
             lines.append(f"  Unmatched cell lines:")
             for m in unmatched[:10]:
-                lines.append(f"    - {m.query}" + (f" (closest name: {m.suggestion}; most often another line)" if m.suggestion else ""))
+                closest = f" (closest name: {m.suggestion}; most often another line)" if m.suggestion else ""
+                lines.append(f"    - {m.query}{closest}")
             if len(unmatched) > 10:
                 lines.append(f"    ... and {len(unmatched) - 10} more")
 
@@ -383,8 +384,9 @@ class CellLineDatabase:
         """Look up a cell line by name, accession, or synonym.
 
         Tries in order: exact match (names, also with "cell" after them, and synonyms), AI synonym, prefix (a known
-        name plus more text after a separator, but not a number). A name that only resembles a known one is no match; the result then carries it as
-        `suggestion`. An SDRF cell carrying ``NT=<name>;AC=<accession>`` is unwrapped first -- see _unwrap_query.
+        name plus more text after a separator, but not a number). A name that only resembles a known one is no match;
+        the result then carries that line as `suggestion`. An SDRF cell carrying ``NT=<name>;AC=<accession>`` is
+        unwrapped first -- see _unwrap_query.
         """
         if not query or query.lower() in ("not available", "not applicable"):
             return MatchResult(query=query, entry=None, match_type="none")
