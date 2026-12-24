@@ -239,9 +239,9 @@ cross-references and `SX` is the sex; neither gives the site.
 - `sdrf-tools rules` enforces this on cell-line rows: a culture phrase, a cell term, the line's name or
   `not applicable` in organism part is a blocker, with the tissue of origin as the suggestion when the line is
   in the cell-line table. A different anatomical value is a warning.
-- The cell-line table is not yet clean: 18 rows hold a derived-from site, not the primary tissue
-  (14 lymphoma, leukemia and myeloma lines with `Ascites`, D-283MED → `Peritoneum`, D-458MED → `Cerebrospinal Fluid`,
-  KM-H2 → `Pleural Effusion`). For these lines the lookup and the warning suggest the derived-from site.
+- The cell-line table is not yet clean: 17 rows hold a derived-from site, not the primary tissue
+  (15 lymphoma, leukemia and myeloma lines with `Ascites`, D-283MED → `Peritoneum`, D-458MED → `Cerebrospinal Fluid`).
+  For these lines the lookup and the warning suggest the derived-from site.
   Check the disease: a medulloblastoma line still gets `brain` in organism part.
 - Still open (bigbio/sdrf-skills#261): K562 (`bone marrow` or `blood`; the table says haematopoietic and
   lymphoid, printed as `hemolymphoid system`), iPSC/ESC lines without a source tissue, and lines with no site

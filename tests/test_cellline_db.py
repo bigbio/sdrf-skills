@@ -254,6 +254,11 @@ class TestAnnotateSdrfCelllines:
         summary = report.summary()
         assert "Cell Line Annotation Report" in summary
 
+    def test_report_summary_names_the_closest_line_of_a_misspelling(self, mini_db_path: Path):
+        _, report = annotate_sdrf_celllines("source name\tcharacteristics[cell line]\tassay name\ns1\tHeLla\trun1\n",
+                                            db_path=mini_db_path, synonyms_path=None)
+        assert "HeLla (closest name: HeLa; most often another line)" in report.summary()
+
 
 # ---------------------------------------------------------------------------
 # Smoke test: bundled database exists
@@ -309,6 +314,13 @@ class TestBundledDatabase:
         ("T-T", "CVCL_3174"),
         ("KM-H2", "CVCL_1330"),  # not KMH-2
         ("KMH-2", "CVCL_S641"),
+        # with "cell", as BTO and most SDRFs write it
+        ("KG-1 cell", "CVCL_0374"),  # not KG-1-C, which has KG-1 as a synonym
+        ("KG-1 cells", "CVCL_0374"),
+        ("TT cell", "CVCL_1774"),
+        ("T-T cell", "CVCL_3174"),
+        ("A3 cell", "CVCL_1061"),
+        ("H4 neuroglioma cell", "CVCL_1239"),  # the BTO name
     ])
     def test_a_lines_own_name_beats_the_name_of_another_line(self, name, accession):
         db = CellLineDatabase()
@@ -322,6 +334,12 @@ class TestBundledDatabase:
         for queries in (["TT", "T-T"], ["T-T", "TT"]):
             found = [r.entry.cellosaurus_name for r in db.find_all(queries)]
             assert found == [{"TT": "TT", "T-T": "T.T"}[q] for q in queries]
+
+    def test_a_prefix_prefers_a_lines_own_name_to_a_synonym(self):
+        db = CellLineDatabase()
+        db.load()
+        result = db.find("KG-1 GFP")
+        assert result.entry.cellosaurus_accession == "CVCL_0374" and result.match_type == "prefix"
 
     def test_every_line_is_found_under_its_own_name(self):
         db = CellLineDatabase()
@@ -366,6 +384,15 @@ class TestSDRFEncodedQueries:
     def test_unknown_accession_in_nt_ac_form_is_also_a_miss(self):
         d = self.db()
         assert d.find("NT=BLM;AC=CVCL_7035").entry is None
+
+    @pytest.mark.parametrize("name, line", [("HEL 299", "HEL"), ("HeLa 229 cell", "HeLa"), ("LoVo-92", "LoVo")])
+    def test_a_name_that_goes_on_with_a_number_is_another_line(self, name, line):
+        result = self.db().find(name)
+        assert result.entry is None and result.suggestion == line
+
+    def test_a_cell_type_is_no_line(self):
+        db = self.db()
+        assert [q for q in ("T cell", "B cells", "NK cell", "ES cell", "stem cell") if db.find(q).entry] == []
 
     @pytest.mark.parametrize("name", ["HMC3", "C2C12", "MRC-5 cell"])
     def test_a_similar_name_is_a_suggestion_not_a_match(self, name):
