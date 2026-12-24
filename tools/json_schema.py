@@ -1,5 +1,5 @@
 """Load and apply the JSON Schemas in tools/schemas/: the evidence manifest, the review report,
-the provenance record, the template-completeness report and the QC report.
+the provenance record, the template-completeness report, the QC report and the survival report.
 
 The review gate runs under a bare ``python3`` from a Claude Code Stop hook, so this module is
 stdlib-only. It implements the subset of JSON Schema (draft 2020-12) the bundled schemas use and
@@ -20,6 +20,7 @@ SCHEMAS = {
     "provenance-record": SCHEMA_DIR / "provenance-record.schema.json",
     "template-completeness": SCHEMA_DIR / "template-completeness.schema.json",
     "qc-report": SCHEMA_DIR / "qc-report.schema.json",
+    "survival-report": SCHEMA_DIR / "survival-report.schema.json",
 }
 NON_BLANK = r"\S"
 

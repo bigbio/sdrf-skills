@@ -114,6 +114,9 @@ sdrf-tools provenance append <PXD>.sdrf.tsv --step revise ... --qc <scratch>/qc.
   report's digest) and the record at least `schema_version` 3; records and entries without `qc` stay valid.
   Never write or edit the block by hand.
 - `sdrf-tools provenance summary <record>` prints the series, one line per entry with a `qc` block.
+  Over several records it also aggregates the last `qc` block of each record (`qc_final`), per
+  `metric_version` and observation (qc context and templates), by producing model, producer version
+  and month; see [qc.md](qc.md).
 - `--qc` is optional: a step with no report is recorded as before.
 
 ## Before Step 10

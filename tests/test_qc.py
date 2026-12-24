@@ -759,3 +759,232 @@ class TestReviewFindings:
                                           "validators": {"check": "pass", "parse_sdrf": "not run"}}
         assert record_errors(json.loads(path.read_text())) == []
         assert "[ontology structural; check pass, parse_sdrf not run]" in summarise([path]).render()
+
+
+# --- survival/1 -----------------------------------------------------------------------------------
+
+class TestSurvival:
+    def test_identical_versions_keep_every_value(self, tmp_path):
+        agent = write(tmp_path, FULL, name="agent.sdrf.tsv")
+        r = qc.survival(agent, write(tmp_path, FULL, name="curated.sdrf.tsv"))
+        assert r["metric_version"] == "survival/1"
+        assert (r["value"], r["changed"], r["unchanged"]) == (1.0, 0, r["values"])
+        assert r["agent_sha256"] == r["curated_sha256"]
+
+    def test_corrected_values_lower_the_share(self, tmp_path):
+        agent = write(tmp_path, FULL, name="agent.sdrf.tsv")
+        curated = write(tmp_path, changed(**{"characteristics[age]": ["41Y", "50Y"],
+                                             "characteristics[cell type]": ["kupffer cell"] * 2}),
+                        name="curated.sdrf.tsv")
+        r = qc.survival(agent, curated)
+        assert r["changed"] == 3 and r["removed"] == 0
+        assert r["changed_by_column"] == {"characteristics[cell type]": 2, "characteristics[age]": 1}
+        assert r["value"] == round((r["values"] - 3) / r["values"], 4)
+
+    def test_reordered_rows_and_surrounding_space_change_nothing(self, tmp_path):
+        agent = write(tmp_path, FULL, name="agent.sdrf.tsv")
+        flipped = {k: list(reversed(v)) for k, v in FULL.items()}
+        flipped["characteristics[organism part]"] = [" liver", "liver "]
+        r = qc.survival(agent, write(tmp_path, flipped, name="curated.sdrf.tsv"))
+        assert (r["value"], r["changed"]) == (1.0, 0)
+
+    def test_removed_column_counts_filled_and_added_cells_do_not(self, tmp_path):
+        cols = changed(**{"comment[collision energy]": ["not available"] * 2})
+        agent = write(tmp_path, cols, name="agent.sdrf.tsv")
+        curated_cols = {k: v for k, v in cols.items() if k != "characteristics[developmental stage]"}
+        curated_cols["comment[collision energy]"] = ["28 NCE", "not available"]
+        curated_cols["characteristics[mass]"] = ["1 ug"] * 2
+        r = qc.survival(agent, write(tmp_path, curated_cols, name="curated.sdrf.tsv"))
+        assert (r["changed"], r["removed"]) == (2, 2)
+        assert r["changed_by_column"] == {"characteristics[developmental stage]": 2}
+        assert (r["not_available_filled"], r["cells_added"]) == (1, 2)
+        # the agent's `not available` cells are not values
+        assert r["values"] == qc.survival(agent, agent)["values"]
+
+    def test_no_values_and_missing_file(self, tmp_path):
+        empty = tmp_path / "empty.sdrf.tsv"
+        empty.write_text("source name\tcomment[data file]\n\ta.raw\n")
+        assert qc.survival(empty, empty)["value"] == 1.0
+        blank = tmp_path / "blank.sdrf.tsv"
+        blank.write_text("source name\nnot available\n")
+        assert qc.survival(blank, blank)["value"] is None
+        with pytest.raises(qc.QCError, match="no such file"):
+            qc.survival(tmp_path / "nope.sdrf.tsv", blank)
+
+    def test_corrected_data_file_name_compares_the_rest_of_the_row(self, tmp_path):
+        rows = "source name\tcharacteristics[organism]\tcomment[data file]\n"
+        agent = tmp_path / "agent.sdrf.tsv"
+        agent.write_text(rows + "s1\tHomo sapiens\ta.raw\ns2\tHomo sapiens\tb.raw\n")
+        curated = tmp_path / "curated.sdrf.tsv"
+        curated.write_text(rows + "s1\tHomo sapiens\ta.RAW\ns2\tHomo sapiens\tb.raw\n")
+        r = qc.survival(agent, curated)
+        assert (r["values"], r["changed"], r["removed"], r["cells_added"]) == (6, 1, 0, 0)
+        assert r["value"] == round(5 / 6, 4)
+        assert r["changed_by_column"] == {"comment[data file]": 1}
+
+    def test_removed_channel_keeps_the_other_channels_matched_by_label(self, tmp_path):
+        rows = "source name\tcomment[data file]\tcomment[label]\n"
+        agent = tmp_path / "agent.sdrf.tsv"
+        agent.write_text(rows + "s1\ta.raw\tTMT126\ns2\ta.raw\tTMT127\n")
+        curated = tmp_path / "curated.sdrf.tsv"
+        curated.write_text(rows + "s2\ta.raw\tTMT127\n")
+        r = qc.survival(agent, curated)
+        assert (r["values"], r["changed"], r["removed"]) == (6, 3, 3)
+        assert r["value"] == 0.5
+
+    def test_removed_row_with_no_partner_counts_as_removed(self, tmp_path):
+        rows = "source name\tcomment[data file]\n"
+        agent = tmp_path / "agent.sdrf.tsv"
+        agent.write_text(rows + "s1\ta.raw\ns2\tb.raw\n")
+        curated = tmp_path / "curated.sdrf.tsv"
+        curated.write_text(rows + "s2\tb.raw\n")
+        r = qc.survival(agent, curated)
+        assert (r["values"], r["changed"], r["removed"]) == (4, 2, 2)
+
+    def test_without_data_file_column_rows_are_matched_by_position(self, tmp_path):
+        agent = tmp_path / "agent.sdrf.tsv"
+        agent.write_text("source name\tcharacteristics[sex]\ns1\tmale\ns2\tfemale\n")
+        curated = tmp_path / "curated.sdrf.tsv"
+        curated.write_text("source name\tcharacteristics[sex]\ns2\tfemale\ns1\tmale\n")
+        assert qc.survival(agent, curated)["value"] == 0.0
+
+    def test_case_and_header_renames_count_as_changes(self, tmp_path):
+        rows = "source name\t{}\tcomment[data file]\ns1\t{}\ta.raw\n"
+        agent = tmp_path / "agent.sdrf.tsv"
+        agent.write_text(rows.format("characteristics[organism part]", "Liver"))
+        curated = tmp_path / "curated.sdrf.tsv"
+        curated.write_text(rows.format("characteristics[organism part]", "liver"))
+        assert qc.survival(agent, curated)["changed"] == 1
+        curated.write_text(rows.format("characteristics[tissue]", "Liver"))
+        r = qc.survival(agent, curated)
+        assert (r["changed"], r["removed"], r["cells_added"]) == (1, 1, 1)
+
+    def test_report_matches_its_schema(self, tmp_path):
+        agent = write(tmp_path, FULL, name="agent.sdrf.tsv")
+        curated = write(tmp_path, changed(**{"characteristics[age]": ["41Y", "50Y"]}), name="curated.sdrf.tsv")
+        r = qc.survival(agent, curated)
+        assert schema_errors(load_schema("survival-report"), r) == []
+        assert schema_errors(load_schema("survival-report"), {**r, "value": 2}) != []
+
+    def test_cli(self, tmp_path):
+        agent = write(tmp_path, FULL, name="agent.sdrf.tsv")
+        curated = write(tmp_path, changed(**{"characteristics[age]": ["41Y", "50Y"]}), name="curated.sdrf.tsv")
+        proc = subprocess.run([sys.executable, "-m", "tools", "survival", str(agent), str(curated), "--json"],
+                              capture_output=True, text=True, cwd=REPO, check=False)
+        assert proc.returncode == 0, proc.stderr
+        assert json.loads(proc.stdout)["changed"] == 1
+        proc = subprocess.run([sys.executable, "-m", "tools", "survival", str(agent), str(curated)],
+                              capture_output=True, text=True, cwd=REPO, check=False)
+        assert proc.returncode == 0 and "characteristics[age]: 1" in proc.stdout
+        proc = subprocess.run([sys.executable, "-m", "tools", "survival", str(agent), str(tmp_path / "x.tsv")],
+                              capture_output=True, text=True, cwd=REPO, check=False)
+        assert proc.returncode == 2 and "no such file" in proc.stderr
+
+
+# --- corpus aggregation of the final qc blocks ---------------------------------------------------
+
+def _qc_record(dataset: str, model: str, version: str, month: str, values: dict, metric_version: str = "qc/1") -> dict:
+    actor = {**AGENT, "model": model, "version": version}
+    qc_block = {"metric_version": metric_version, "artifact_sha256": "b" * 64,
+                "templates": [{"name": "ms-proteomics", "version": "1.1.0"}], "values": values}
+    return {"schema_version": 3, "dataset": dataset, "artifact": f"{dataset}.sdrf.tsv", "entries": [
+        {"index": 0, "step": "annotate", "recorded_at": f"{month}-01T00:00:00Z", "actor": actor,
+         "sha256_before": None, "sha256_after": "a" * 64,
+         "qc": {**qc_block, "artifact_sha256": "a" * 64, "values": {k: 0.0 for k in values}}},
+        {"index": 1, "step": "revise", "recorded_at": f"{month}-02T00:00:00Z", "actor": actor,
+         "sha256_before": "a" * 64, "sha256_after": "b" * 64,
+         "changes": {"columns": ["source name"], "cells_changed": 1}, "qc": qc_block},
+    ]}
+
+
+NO_CONTEXT = "context not recorded; templates ms-proteomics 1.1.0"
+
+
+class TestQCFinal:
+    def corpus(self, *records):
+        return provenance.CorpusSummary(records=[provenance.RecordSummary.of(r["dataset"], r) for r in records])
+
+    def test_groups_the_last_block_per_record(self):
+        records = [
+            _qc_record("PXD1", "m-a", "1.0 (abc)", "2026-11", {"completeness": 0.5, "validation": True}),
+            _qc_record("PXD2", "m-a", "1.1 (def)", "2026-12", {"completeness": 1.0, "validation": False}),
+            _qc_record("PXD3", "m-b", "1.1 (def)", "2026-12", {"completeness": 0.75, "validation": None}),
+        ]
+        assert all(record_errors(r) == [] for r in records)
+        corpus = self.corpus(*records)
+        final = corpus.totals()["qc_final"]["qc/1"][NO_CONTEXT]
+        # the revise entry's block, not the annotate one (all zeros)
+        assert final["all"] == {"records": 3, "metrics": {"completeness": {"mean": 0.75, "n": 3},
+                                                          "validation": {"mean": 0.5, "n": 2}}}
+        assert final["producing_model"]["m-a"]["metrics"]["completeness"] == {"mean": 0.75, "n": 2}
+        assert final["producing_model"]["m-b"]["records"] == 1
+        assert set(final["producer_version"]) == {"sdrf-annotate 1.0 (abc)", "sdrf-annotate 1.1 (def)"}
+        assert final["month"]["2026-12"]["metrics"]["completeness"] == {"mean": 0.875, "n": 2}
+        text = corpus.render()
+        assert (f"qc of the final entry (qc/1; {NO_CONTEXT}), mean or pass share; "
+                "all 3 record(s): completeness 0.750") in text
+        assert "    month 2026-11: 1 record(s): completeness 0.500, validation 1.000" in text
+
+    def test_metric_versions_are_not_mixed_and_records_without_qc_are_left_out(self):
+        no_qc = _qc_record("PXD4", "m-a", "1.0", "2026-12", {})
+        for e in no_qc["entries"]:
+            del e["qc"]
+        corpus = self.corpus(_qc_record("PXD1", "m-a", "1.0", "2026-12", {"completeness": 0.5}),
+                             _qc_record("PXD2", "m-a", "1.0", "2026-12", {"completeness": 1.0}, "qc/2"), no_qc)
+        final = corpus.totals()["qc_final"]
+        assert set(final) == {"qc/1", "qc/2"}
+        assert final["qc/1"][NO_CONTEXT]["all"]["metrics"]["completeness"]["mean"] == 0.5
+        assert corpus.records[2].qc_final_groups == {}
+
+    def test_actor_without_model_or_version_is_grouped_as_none(self):
+        rec = _qc_record("PXD1", "m-a", "1.0", "2026-12", {"completeness": 0.5})
+        for e in rec["entries"]:
+            e["actor"] = {"kind": "pipeline", "name": "p", "role": "producer"}
+        groups = provenance.RecordSummary.of("x", rec).qc_final_groups
+        assert groups == {"producing_model": ["none"], "producer_version": ["none"], "month": ["2026-12"],
+                          "observation": [NO_CONTEXT]}
+
+    def test_no_qc_anywhere(self):
+        corpus = self.corpus(*[])
+        assert corpus.totals()["qc_final"] == {}
+
+    def test_different_contexts_and_templates_are_not_averaged_together(self):
+        def with_context(dataset, value, mode, parse_sdrf, templates=None):
+            rec = _qc_record(dataset, "m-a", "1.0", "2026-12", {"ontology.valid": value, "validation": True})
+            block = rec["entries"][-1]["qc"]
+            block["context"] = {"ontology_mode": mode, "validators": {"check": "pass", "parse_sdrf": parse_sdrf}}
+            if templates:
+                block["templates"] = templates
+            return rec
+
+        records = [
+            with_context("PXD1", 1.0, "structural", "pass"),
+            with_context("PXD2", 0.5, "structural", "fail"),  # fail ran too: same observation as pass
+            with_context("PXD3", 0.2, "ols", "pass"),
+            with_context("PXD4", 0.9, "structural", "not run"),
+            with_context("PXD5", 0.1, "structural", "pass", [{"name": "ms-proteomics", "version": "1.2.0"}]),
+        ]
+        assert all(record_errors(r) == [] for r in records)
+        final = self.corpus(*records).totals()["qc_final"]["qc/1"]
+        templ = "; templates ms-proteomics 1.1.0"
+        assert set(final) == {
+            "ontology structural; check ran, parse_sdrf ran" + templ,
+            "ontology ols; check ran, parse_sdrf ran" + templ,
+            "ontology structural; check ran, parse_sdrf not run" + templ,
+            "ontology structural; check ran, parse_sdrf ran; templates ms-proteomics 1.2.0",
+        }
+        both = final["ontology structural; check ran, parse_sdrf ran" + templ]["all"]
+        assert both["records"] == 2 and both["metrics"]["ontology.valid"] == {"mean": 0.75, "n": 2}
+
+    def test_internal_groups_are_not_in_the_record_json(self):
+        summary = provenance.RecordSummary.of("x", _qc_record("PXD1", "m-a", "1.0", "2026-12", {"completeness": 0.5}))
+        assert summary.qc_final_groups and "qc_final_groups" not in summary.to_dict()
+
+
+def test_schema_check_detects_a_survival_report(tmp_path):
+    agent = write(tmp_path, FULL, name="agent.sdrf.tsv")
+    report = tmp_path / "survival.json"
+    report.write_text(json.dumps(qc.survival(agent, agent)))
+    proc = subprocess.run([sys.executable, "-m", "tools", "schema-check", str(report)],
+                          capture_output=True, text=True, cwd=REPO, check=False)
+    assert proc.returncode == 0 and "survival-report" in proc.stdout + proc.stderr, proc.stdout + proc.stderr

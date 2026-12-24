@@ -159,6 +159,7 @@ sdrf-tools rules  file.sdrf.tsv [--record pride.json] [--files files.json] [--of
 sdrf-tools score  file.sdrf.tsv          # quality score (0-100, 5 dimensions)
 sdrf-tools completeness file.sdrf.tsv [--json]  # distance from template completeness: missing columns, cells to fill, 0..1 score (completeness/1)
 sdrf-tools qc file.sdrf.tsv --json -o qc.json  # QC metrics (qc/1): completeness by class, reanalysis readiness, validation, ontology, design, evidence
+sdrf-tools survival agent.sdrf.tsv curated.sdrf.tsv  # share of the agent's values a later curated version kept (survival/1)
 sdrf-tools fix    file.sdrf.tsv -o out.tsv
 sdrf-tools verify UNIMOD:1 --label Acetyl
 sdrf-tools ols "breast carcinoma" --ontology mondo  # label -> accession

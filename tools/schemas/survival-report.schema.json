@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDRF survival report",
+  "description": "Output of `sdrf-tools survival --json`: the share of an agent version's values that a later curated version of the same SDRF kept. Deterministic: the same two files and metric_version give the same document. Matching rules: the Survival section of tools/qc.py and skills/sdrf-annotate/references/qc.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "metric_version",
+    "agent",
+    "agent_sha256",
+    "curated",
+    "curated_sha256",
+    "value",
+    "values",
+    "unchanged",
+    "changed",
+    "removed",
+    "not_available_filled",
+    "cells_added",
+    "changed_by_column"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "metric_version": {
+      "description": "Identifies the matching and counting rules; any change to them gets a new version.",
+      "const": "survival/1"
+    },
+    "agent": {
+      "type": "string"
+    },
+    "agent_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "curated": {
+      "type": "string"
+    },
+    "curated_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "value": {
+      "description": "unchanged / values; null when the agent version has no values.",
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "values": {
+      "description": "Cells of the agent version other than empty and `not available`.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "unchanged": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "changed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "removed": {
+      "description": "Changed values that are in a row or column the curated version does not have.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "not_available_filled": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cells_added": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "changed_by_column": {
+      "description": "Header (as in the agent version) -> number of changed values.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  }
+}

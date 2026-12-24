@@ -56,6 +56,53 @@ full pass. `qc` reads the SDRF and the manifest once into a private copy and com
 digest from that copy, so an edit while it runs cannot mix two versions; it refuses an `-o` path
 that is one of its inputs.
 
+## Survival (`sdrf-tools survival`)
+
+```bash
+sdrf-tools survival agent.sdrf.tsv curated.sdrf.tsv          # e.g. git show <rev>:<path> > agent.sdrf.tsv
+sdrf-tools survival agent.sdrf.tsv curated.sdrf.tsv --json
+```
+
+`survival/1` compares the version an agent left with a later version a curator corrected. `value` is
+the share of the agent's values (cells other than empty and `not available`) that the curated
+version keeps, surrounding space aside. Case counts: `Liver` to `liver` is a change.
+
+- Columns are matched by name and occurrence, case aside. A renamed header counts every value of the
+  column as changed (and its cells in the new column as added).
+- Rows are matched by data file and label, as `provenance diff` matches them. With a
+  `comment[data file]` column on both sides, reordered rows change nothing. Rows left over on both
+  sides are then paired in file order when both sides have the same number left over. So a corrected
+  data file name changes one value, not the whole row. Without a data file column on both sides, rows
+  are matched by position, and reordering counts as change.
+- A value in a row or column the curator removed counts as changed (`removed`). A filled
+  `not available` (`not_available_filled`) and a cell the curator added (`cells_added`) are counted
+  apart and do not lower the share. `changed_by_column` shows where the curator corrected.
+
+The JSON output is described by `tools/schemas/survival-report.schema.json`. Survival works on one
+pair of files. To run it over the datasets repository, feed it pairs, for example from `git show`.
+It is not in the qc report: it needs a later version, so it is known only afterwards.
+
+## Over the corpus and the review
+
+`sdrf-tools provenance summary <dir>` reads every record under a directory. Next to the qc series of
+each record it reports:
+
+- `qc_final`: the last `qc` block of each record, per `metric_version` and per observation. The
+  observation is the block's `context` (ontology mode; for each validator whether it ran, `not run` or
+  `error`; pins parse_sdrf did not honour) and its templates. A pass and a fail both count as "ran".
+  Blocks without a context are `context not recorded`. Values of different versions or observations
+  are never averaged together. For each metric the mean over the records with a value; for
+  `validation` and `design.checks` the mean is the share that passed. The same per producing model,
+  per producer version (`actor.version`: for an sdrf-* agent the bundle version and commit) and per
+  month of the block. Means are per record, unweighted. A record with two producer models counts in
+  both groups, so the groups need not add up to the total.
+- `findings_by_severity` and `records_per_revise_rounds`, next to the existing verdict, review rounds and
+  findings by category and error class.
+
+`ontology.right` and `design.correct` are not computed: they are the reviewer's judgement, and the
+summary already counts the review's findings by category, severity and error class. A benchmark set of
+curated SDRFs to re-annotate is a choice for the maintainers, not a tool.
+
 ## What the numbers do not say
 
 They measure "more complete", not "more correct": a wrong value in a filled cell scores like a right
