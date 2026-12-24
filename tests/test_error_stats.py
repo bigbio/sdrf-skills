@@ -214,6 +214,36 @@ def test_a_bulk_update_and_its_review_are_no_second_look(stats_of):
     assert stats.models["model-a"].to_dict()["files_looked_at_again_after_a_pass"] == 1
 
 
+def test_every_file_corrected_after_a_pass_was_looked_at_again(stats_of):
+    pipeline = actor(kind="pipeline", name="fixer")
+    passed = [("annotate", actor(), {}), ("review", REVIEWER, review(verdict="PASS"))]
+    fix = changed(value("comment[label]", "x", "y"))
+    found = [("annotate", actor(), {}), ("review", REVIEWER, review(finding("comment[label]"), verdict="PASS"))]
+    stats = stats_of(
+        record(*passed, ("revise", pipeline, fix)), record(*passed, ("manual-edit", pipeline, fix)),
+        record(*passed, ("review", pipeline, review(finding("comment[label]", "fixed")))),
+        record(*found, ("bulk-update", pipeline, {**fix, "addresses": [{"entry": 1, "finding": 0, "resolution": "fixed"}]})),
+        record(*passed, ("review", pipeline, review(verdict="PASS"))))
+    a = stats.models["model-a"].to_dict()
+    assert a["files_with_an_error"][AFTER] == a["files_looked_at_again_after_a_pass"] == 4
+
+
+def test_resolved_in_names_the_entry_that_fixed_a_finding(stats_of):
+    """Another way than `addresses` to say it: the phase and the unchanged SDRF follow the fixing entry."""
+    fix = changed(value("comment[label]", "x", "y"))
+    late = record(("annotate", actor(), {}), ("review", REVIEWER, review(
+        finding("comment[label]", "fixed", resolved_in=2), verdict="PASS")), ("revise", B, fix))
+    same = record(("annotate", actor(), {}), ("review", REVIEWER, review(finding("comment[label]", "fixed", resolved_in=2))),
+                  ("review", REVIEWER, review(verdict="PASS")))
+    both = record(("annotate", actor(), {}), ("review", REVIEWER, review(
+        finding("comment[label]", "open", resolved_in=3), verdict="PASS")),
+        ("review", REVIEWER, review(verdict="PASS") | {"addresses": [{"entry": 1, "finding": 0, "resolution": "fixed"}]}),
+        ("revise", B, changed(value("comment[instrument]", "x", "y"))))
+    a = stats_of(late, same, both).models["model-a"].to_dict()
+    assert a["files_with_an_error"] == {BEFORE: 0, AFTER: 2}
+    assert a["findings"] == {"fixed": 1} and a["record_findings"] == 2
+
+
 def test_an_error_in_a_file_another_model_started_stays_out_of_the_share(stats_of):
     stats = stats_of(record(
         ("annotate", actor(), {}), ("review", REVIEWER, review()),

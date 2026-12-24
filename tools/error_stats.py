@@ -188,12 +188,12 @@ def _passed_before(entries: list[dict[str, Any]], i: int) -> str:
 
 
 def _looked_at_again(entries: list[dict[str, Any]]) -> bool:
-    """Whether somebody reviewed or changed the file after its first PASS, other than a pipeline and the review of a
-    bulk update, which looks at the updated column only."""
+    """Whether the file was corrected after its first PASS, by anyone, or somebody reviewed it again: not a pipeline, and
+    not the review of a bulk update, which looks at the updated column only."""
     passed = False
     for i, entry in enumerate(entries):
-        if passed and entry["actor"]["kind"] != "pipeline" and (
-                entry["step"] in _CORRECTS or entry["step"] == "review" and entries[i - 1]["step"] != "bulk-update"):
+        if passed and (entry["step"] in _CORRECTS or entry["step"] == "review" and entry["actor"]["kind"] != "pipeline"
+                       and entries[i - 1]["step"] != "bulk-update"):
             return True
         passed |= entry["step"] == "review" and entry["review"]["verdict"] == "PASS"
     return False
@@ -215,7 +215,7 @@ def _finding_states(record: dict[str, Any]) -> Iterable[tuple[int, int, dict[str
     for (i, k), resolution in effective_resolutions(record).items():
         finding = entries[i]["review"]["findings"][k]
         named = columns_named(finding["location"])
-        by = acted.get((i, k), i)
+        by = acted.get((i, k), finding.get("resolved_in", i))
         changed = [c for c in named if by != i and c in _corrected_columns(entries[by])]
         if finding.get("error_class") == RECORD_CLASS or (not named and _MANIFEST.search(finding["location"])):
             state = "record"
@@ -250,7 +250,7 @@ class ModelErrors:
     errors: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
     #: Column -> files where it was corrected after a PASS.
     late_columns: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
-    #: Its files that somebody looked at again after the first PASS (`_looked_at_again`).
+    #: Its files that were looked at again after the first PASS (`_looked_at_again`), so all with an error after it.
     looked_at_again: set[str] = field(default_factory=set)
     #: Whether any review covers one of its files.
     reviewed: bool = False
@@ -372,6 +372,9 @@ class ErrorStats:
                     stats.corrections[(column, kind)].add(path)
                 for was, now in pairs.get(column, ()):
                     stats.values[(column, was, now)].add(path)
+        # An error found by a second look of another kind, such as a pipeline review with a fixed finding.
+        if path in author.errors[PHASES[1]]:
+            author.looked_at_again.add(path)
 
     def ranked(self, model: str | None = None, min_files: int = 0) -> list[ModelErrors]:
         return [m for m in sorted(self.models.values(), key=lambda m: (-len(m.files), -sum(m.findings.values()), m.model))
