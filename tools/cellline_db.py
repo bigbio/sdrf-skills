@@ -266,6 +266,7 @@ class CellLineDatabase:
     def __init__(self):
         self.entries: dict[str, CellLineEntry] = {}  # keyed by cell_line name
         self._index: dict[str, str] = {}  # normalized_name -> cell_line key
+        self._literal: dict[str, str] = {}  # a line's own names as written, lower case -> cell_line key
         self._synonyms: dict[str, str] = {}  # AI synonym -> canonical name
 
     def load(
@@ -298,6 +299,9 @@ class CellLineDatabase:
                     # Build search index
                     for name in entry.all_names():
                         self._index[self._normalize(name)] = entry.cell_line
+                    for name in (entry.cell_line, entry.cellosaurus_name):
+                        if name != "not available":
+                            self._literal.setdefault(name.strip().lower(), entry.cell_line)
 
         # Load AI synonyms
         if synonyms_path:
@@ -370,9 +374,11 @@ class CellLineDatabase:
         query, is_accession = self._unwrap_query(query)
         norm = self._normalize(query)
 
-        # 1. Exact match via index
-        if norm in self._index:
-            key = self._index[norm]
+        # 1. Exact match via index. A line's own name, as written, comes first: without separators "TT" is
+        #    also T-T, and "PC-3" is a synonym of the lung line JPC-3.
+        literal = query.strip().lower()
+        if literal in self._literal or norm in self._index:
+            key = self._literal.get(literal) or self._index[norm]
             return MatchResult(
                 query=query,
                 entry=self.entries[key],

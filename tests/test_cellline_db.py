@@ -285,6 +285,9 @@ class TestBundledDatabase:
         ("CVCL_7227", "disease", "Acute erythroid leukemia"),  # F-36E, was myelodysplastic syndrome
         ("CVCL_6735", "disease", "Astrocytoma"),  # TM-31, was neurofibromatosis type 1
         ("CVCL_1774", "disease", "Hereditary thyroid gland medullary carcinoma"),  # TT, was MEN 2
+        ("CVCL_B079", "disease", "Ovarian serous adenocarcinoma"),  # UWB1.289, was the BRCA1 syndrome
+        ("CVCL_6895", "disease", "Colorectal carcinoma"),  # DiFi, was "...; Gardner syndrome"
+        ("CVCL_3088", "disease", "Colon carcinoma"),  # OUMS-23, was "...; Familial adenomatous polyposis"
         ("CVCL_0069", "age", "60Y"),  # SK-MEL-2, was 6Y
         ("CVCL_1463", "organism_part", "Cervix"),  # NCI-H1341, was lung
         ("CVCL_1056", "sex", "Male"),  # A-498, was female
@@ -295,6 +298,26 @@ class TestBundledDatabase:
         db = CellLineDatabase()
         db.load()
         assert getattr(db.find(accession).entry, column) == value
+
+
+    @pytest.mark.parametrize("name, accession", [
+        ("PC-3", "CVCL_0035"),  # not the lung line JPC-3, which has PC-3 as a synonym
+        ("pc-3 ", "CVCL_0035"),
+        ("TT", "CVCL_1774"),  # not T-T (T.T)
+        ("T-T", "CVCL_3174"),
+        ("KM-H2", "CVCL_1330"),  # not KMH-2
+        ("KMH-2", "CVCL_S641"),
+    ])
+    def test_a_lines_own_name_beats_the_name_of_another_line(self, name, accession):
+        db = CellLineDatabase()
+        db.load()
+        result = db.find(name)
+        assert result.entry.cellosaurus_accession == accession and result.match_type == "exact"
+
+    def test_every_line_is_found_under_its_own_name(self):
+        db = CellLineDatabase()
+        db.load()
+        assert [k for k, entry in db.entries.items() if db.find(k).entry is not entry] == []
 
 
 class TestSDRFEncodedQueries:
