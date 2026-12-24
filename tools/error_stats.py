@@ -8,9 +8,9 @@ file that somebody looked at again can show one, so it stands next to the number
 evidence:
 
 * findings - what a reviewer reported, and what became of it (`FINDING_STATES`). A finding is an error of the
-  producer when a later entry says it was fixed, or addresses it and changed a column it names. That an entry only
-  lists a finding under `addresses` proves nothing: some pipelines list every finding of the review. A finding on the
-  manifest or the record, or one that was fixed without a change to the SDRF, is counted apart.
+  producer when the record says it was fixed, or a later entry addresses it and changed a column it names. That an
+  entry only lists a finding under `addresses` proves nothing: some pipelines list every finding of the review. A
+  finding on the manifest or the record, or one that was fixed without a change to the SDRF, is counted apart.
 * corrections - the values a later `revise` or `manual-edit` changed, by kind (`CORRECTION_KINDS`). They need no
   finding. A `bulk-update` is counted apart: it applies a new convention to files that were right before.
 
@@ -42,7 +42,7 @@ from tools.provenance import (
 
 #: What became of a finding.
 FINDING_STATES = {
-    "fixed": "a later entry says it was fixed or set to not available",
+    "fixed": "the record says it was fixed or set to not available",
     "corrected": "a later entry addresses it, without saying how it ended, and changed a column it names",
     "addressed": "a later entry addresses it, but changed no column it names",
     "column-changed": "nothing addresses it, but a later entry changed a column it names",
@@ -215,7 +215,10 @@ def _finding_states(record: dict[str, Any]) -> Iterable[tuple[int, int, dict[str
     for (i, k), resolution in effective_resolutions(record).items():
         finding = entries[i]["review"]["findings"][k]
         named = columns_named(finding["location"])
-        by = acted.get((i, k), finding.get("resolved_in", i))
+        by = acted.get((i, k), i)
+        # As in effective_resolutions, an address counts only for a finding that its review left open.
+        if "resolved_in" in finding and (finding["resolution"] != "open" or (i, k) not in acted):
+            by = finding["resolved_in"]
         changed = [c for c in named if by != i and c in _corrected_columns(entries[by])]
         if finding.get("error_class") == RECORD_CLASS or (not named and _MANIFEST.search(finding["location"])):
             state = "record"

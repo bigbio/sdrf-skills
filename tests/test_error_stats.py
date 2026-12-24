@@ -228,6 +228,14 @@ def test_every_file_corrected_after_a_pass_was_looked_at_again(stats_of):
     assert a["files_with_an_error"][AFTER] == a["files_looked_at_again_after_a_pass"] == 4
 
 
+def test_a_pipeline_correction_of_another_models_column_is_a_second_look_too(stats_of):
+    fix, again = (changed(value("comment[label]", *v)) for v in (("x", "y"), ("y", "z")))
+    a = stats_of(record(("annotate", actor(), {}), ("review", REVIEWER, review()), ("revise", B, fix),
+                        ("review", REVIEWER, review(verdict="PASS")),
+                        ("revise", actor(kind="pipeline", name="fixer"), again))).models["model-a"].to_dict()
+    assert a["files_with_an_error"] == {BEFORE: 1, AFTER: 0} and a["files_looked_at_again_after_a_pass"] == 1
+
+
 def test_resolved_in_names_the_entry_that_fixed_a_finding(stats_of):
     """Another way than `addresses` to say it: the phase and the unchanged SDRF follow the fixing entry."""
     fix = changed(value("comment[label]", "x", "y"))
@@ -242,6 +250,15 @@ def test_resolved_in_names_the_entry_that_fixed_a_finding(stats_of):
     a = stats_of(late, same, both).models["model-a"].to_dict()
     assert a["files_with_an_error"] == {BEFORE: 0, AFTER: 2}
     assert a["findings"] == {"fixed": 1} and a["record_findings"] == 2
+
+
+def test_an_address_after_resolved_in_does_not_move_the_fix(stats_of):
+    stats = stats_of(record(
+        ("annotate", actor(), {}), ("review", REVIEWER, review(finding("comment[label]", "fixed", resolved_in=2))),
+        ("revise", B, changed(value("comment[label]", "x", "y"))), ("review", REVIEWER, review(verdict="PASS")),
+        ("review", REVIEWER, review(verdict="PASS") | {"addresses": [{"entry": 1, "finding": 0, "resolution": "fixed"}]})))
+    a = stats.models["model-a"].to_dict()
+    assert a["files_with_an_error"] == {BEFORE: 1, AFTER: 0} and a["findings"] == {"fixed": 1}
 
 
 def test_an_error_in_a_file_another_model_started_stays_out_of_the_share(stats_of):
