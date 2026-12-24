@@ -1,8 +1,7 @@
 """Cell line metadata database and annotation enrichment.
 
 Provides offline cell line lookup from the curated cl-annotations-db.tsv
-database, plus fuzzy matching for unrecognized cell line names. Integrates
-with the Cellosaurus REST API for live verification.
+database. Integrates with the Cellosaurus REST API for live verification.
 
 Ported from bigbio/sdrf-cellline-metadata-db (annotator.py + cl_db.py),
 rewritten to use stdlib only (no pandas, spacy, or sklearn).
@@ -130,7 +129,7 @@ def uberon_organism_part(value: str) -> tuple[str, str | None] | None:
     return UBERON_ORGANISM_PART.get(low, (low, None))
 
 
-#: Cellosaurus accession, e.g. CVCL_0030. Exact identifier: never fuzzy-matched.
+#: Cellosaurus accession, e.g. CVCL_0030. An exact identifier: no similar one is ever suggested.
 ACCESSION_RE = re.compile(r"CVCL_[A-Z0-9]+", re.I)
 
 
@@ -217,9 +216,19 @@ class MatchResult:
     """Result of looking up a cell line."""
     query: str
     entry: CellLineEntry | None
-    match_type: str = ""  # "exact", "synonym", "prefix", "fuzzy", "api", "none"
+    match_type: str = ""  # "exact", "synonym", "prefix", "none"
     confidence: float = 0.0
     matched_name: str = ""
+    #: Without a match: the line with the closest name. Most often another line; for a person to judge.
+    suggestion: str = ""
+
+
+def suggestion_text(result: MatchResult) -> str:
+    """What to add to "not found": the line with the closest name, with the warning that it is most often another one."""
+    if not result.suggestion:
+        return ""
+    return (f". The closest name belongs to {result.suggestion}, which is another line unless '{result.query}' is a "
+            "misspelling: look the name up in Cellosaurus")
 
 
 @dataclass
@@ -249,7 +258,8 @@ class AnnotationReport:
         if unmatched:
             lines.append(f"  Unmatched cell lines:")
             for m in unmatched[:10]:
-                lines.append(f"    - {m.query}")
+                closest = f" (closest name: {m.suggestion}; most often another line)" if m.suggestion else ""
+                lines.append(f"    - {m.query}{closest}")
             if len(unmatched) > 10:
                 lines.append(f"    ... and {len(unmatched) - 10} more")
 
@@ -266,6 +276,7 @@ class CellLineDatabase:
     def __init__(self):
         self.entries: dict[str, CellLineEntry] = {}  # keyed by cell_line name
         self._index: dict[str, str] = {}  # normalized_name -> cell_line key
+        self._literal: dict[str, str] = {}  # a line's own names as written, lower case -> cell_line key
         self._synonyms: dict[str, str] = {}  # AI synonym -> canonical name
 
     def load(
@@ -298,6 +309,18 @@ class CellLineDatabase:
                     # Build search index
                     for name in entry.all_names():
                         self._index[self._normalize(name)] = entry.cell_line
+        # A line's own name beats the synonym of another line: "PC3" is PC-3, not JPC-3 (synonym PC-3).
+        for entry in self.entries.values():
+            for name in (entry.cell_line, entry.cellosaurus_name):
+                if name != "not available":
+                    self._index[self._normalize(name)] = entry.cell_line
+                    self._literal.setdefault(name.strip().lower(), entry.cell_line)
+
+        # The BTO name ("KG-1 cell") is what most SDRFs write; it gives way to every other name.
+        for entry in self.entries.values():
+            if entry.bto_cell_line not in ("", "not available"):
+                self._index.setdefault(self._normalize(entry.bto_cell_line), entry.cell_line)
+                self._literal.setdefault(entry.bto_cell_line.lower(), entry.cell_line)
 
         # Load AI synonyms
         if synonyms_path:
@@ -360,9 +383,10 @@ class CellLineDatabase:
     def find(self, query: str) -> MatchResult:
         """Look up a cell line by name, accession, or synonym.
 
-        Tries in order: exact match (names and synonyms), AI synonym, prefix (a known name plus more text\n        after a separator), fuzzy match. An SDRF cell carrying
-        ``NT=<name>;AC=<accession>`` is unwrapped first, and a query that is an accession is never
-        fuzzy-matched -- see _unwrap_query.
+        Tries in order: exact match (names, also with "cell" after them, and synonyms), AI synonym, prefix (a known
+        name plus more text after a separator, but not a number). A name that only resembles a known one is no match;
+        the result then carries that line as `suggestion`. An SDRF cell carrying ``NT=<name>;AC=<accession>`` is
+        unwrapped first -- see _unwrap_query.
         """
         if not query or query.lower() in ("not available", "not applicable"):
             return MatchResult(query=query, entry=None, match_type="none")
@@ -370,9 +394,12 @@ class CellLineDatabase:
         query, is_accession = self._unwrap_query(query)
         norm = self._normalize(query)
 
-        # 1. Exact match via index
-        if norm in self._index:
-            key = self._index[norm]
+        # 1. Exact match via index. A line's own name, as written, comes first: without separators "TT" is also T-T.
+        #    SDRFs often write "TT cell".
+        literal = query.strip().lower()
+        bare = re.sub(r"\s+cells?$", "", literal)
+        key = self._literal.get(literal) or self._literal.get(bare) or self._index.get(norm)
+        if key:
             return MatchResult(
                 query=query,
                 entry=self.entries[key],
@@ -398,7 +425,10 @@ class CellLineDatabase:
         # 3. Prefix match: the query is a known name followed, at a token boundary, by more text
         #    ("HeLa-GFP", "HEK293-T-REx" -> the line it starts with). A query that only starts a name
         #    ("BT54" for BT-549) or continues its last token ("Kasumi-10", "SNU-17") names another line,
-        #    so it is not matched here. The result is labelled "prefix", not "synonym".
+        #    so it is not matched here; nor does one that goes on with a number ("HeLa 229", "HEL 299"), which is only
+        #    suggested. Of two equally long names a line's own beats a synonym: "KG-1 GFP" is KG-1, not KG-1-C.
+        #    The result is labelled "prefix", not "synonym".
+        numbered = ""
         if len(norm) >= 4 and not is_accession:
             best = None
             for key, entry in self.entries.items():
@@ -406,9 +436,12 @@ class CellLineDatabase:
                     norm_name = self._normalize(name)
                     if len(norm_name) >= 3 and len(norm) > len(norm_name) and norm.startswith(norm_name) \
                             and self._boundary_after(query, len(norm_name)):
-                        if best is None or len(norm_name) > best[0]:
-                            best = (len(norm_name), key, entry)
-            if best is not None:
+                        rank = (len(norm_name), name in (entry.cell_line, entry.cellosaurus_name))
+                        if best is None or rank > best[0]:
+                            best = (rank, key, entry)
+            if best is not None and re.match(r"\W*\d", norm[best[0][0]:]):
+                numbered = best[1]
+            elif best is not None:
                 return MatchResult(
                     query=query,
                     entry=best[2],
@@ -417,35 +450,23 @@ class CellLineDatabase:
                     matched_name=best[1],
                 )
 
-        # 4. Fuzzy match using difflib. Never for an accession: CVCL_ ids are exact identifiers,
-        #    so the nearest string is a different cell line, not a spelling of this one. An
-        #    accession the database does not hold has to come back as a miss.
-        if is_accession:
-            return MatchResult(query=query, entry=None, match_type="none")
-        all_names = list(self._index.keys())
-        close = difflib.get_close_matches(norm, all_names, n=1, cutoff=0.8)
-        if close:
-            key = self._index[close[0]]
-            ratio = difflib.SequenceMatcher(None, norm, close[0]).ratio()
-            return MatchResult(
-                query=query,
-                entry=self.entries[key],
-                match_type="fuzzy",
-                confidence=ratio,
-                matched_name=key,
-            )
-
-        return MatchResult(query=query, entry=None, match_type="none")
+        # 4. No match. The closest name is a suggestion for a person, never an answer: of 285 names in published SDRFs
+        #    that only resembled a name of this table, one was that line (HEL is not HeLa, H4 not SH-4).
+        #    An accession gets no suggestion: CVCL_ ids are exact identifiers.
+        close = [] if is_accession or numbered else difflib.get_close_matches(
+            self._normalize(bare), list(self._index), n=1, cutoff=0.8)
+        return MatchResult(query=query, entry=None, match_type="none",
+                           suggestion=numbered or (self._index[close[0]] if close else ""))
 
     def find_all(self, queries: list[str]) -> list[MatchResult]:
         """Look up multiple cell lines. Caches results for repeated queries."""
         cache: dict[str, MatchResult] = {}
         results = []
         for q in queries:
-            norm = self._normalize(q)
-            if norm not in cache:
-                cache[norm] = self.find(q)
-            cached = cache[norm]
+            key = q.strip().lower()  # as written: TT and T-T are two lines
+            if key not in cache:
+                cache[key] = self.find(q)
+            cached = cache[key]
             # Preserve the original query text for each result
             results.append(MatchResult(
                 query=q,
@@ -453,6 +474,7 @@ class CellLineDatabase:
                 match_type=cached.match_type,
                 confidence=cached.confidence,
                 matched_name=cached.matched_name,
+                suggestion=cached.suggestion,
             ))
         return results
 
@@ -620,7 +642,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Sex: {result.entry.sex}")
             print(f"Synonyms: {'; '.join(result.entry.synonyms[:10])}")
         else:
-            print(f"Cell line '{args.name}' not found in database")
+            print(f"Cell line '{args.name}' not found in database" + suggestion_text(result))
             return 1
 
     elif args.command == "annotate":

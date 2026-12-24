@@ -203,8 +203,16 @@ Translation steps:
 4. If the donor was healthy (Cellosaurus `DI` absent or "Normal tissue"), set
    `characteristics[disease]` to `normal` (per the `cell-lines` template
    guidance), not "not applicable".
-5. Multiple `DI` lines → use the most specific one; record the others in
-   `comment[disease history]` only if the template extends that column.
+5. Multiple `DI` lines → the disease of the cells that were sampled: the tumour or leukemia, not the
+   disease that preceded it (MOLM-13 and SKM-1 list an acute myeloid leukemia and the earlier
+   myelodysplastic syndrome), a predisposition (TM-31: astrocytoma, not neurofibromatosis type 1) or
+   another condition of the donor (KATO III: gastric carcinoma, not Down syndrome). Among several terms
+   for that same disease use the most specific one. The order of the lines says nothing.
+   - When a tumour line lists only a predisposition (UWB1.289: BRCA1 syndrome), or the entry leaves it
+     open, read the origin statement of the cell bank it links (`DR   DSMZ`, `ATCC`, `RCB`) or the paper
+     that describes the line.
+   - For a line that is no tumour (fibroblasts or iPSC of a patient) the donor's condition is the value.
+   - Record the others in `comment[disease history]` only if the template extends that column.
 
 ### 4.4 Organism part and sampling site
 
@@ -232,9 +240,9 @@ cross-references and `SX` is the sex; neither gives the site.
 - `sdrf-tools rules` enforces this on cell-line rows: a culture phrase, a cell term, the line's name or
   `not applicable` in organism part is a blocker, with the tissue of origin as the suggestion when the line is
   in the cell-line table. A different anatomical value is a warning.
-- The cell-line table is not yet clean: 18 rows hold a derived-from site, not the primary tissue
-  (14 lymphoma, leukemia and myeloma lines with `Ascites`, D-283MED → `Peritoneum`, D-458MED → `Cerebrospinal Fluid`,
-  KM-H2 → `Pleural Effusion`). For these lines the lookup and the warning suggest the derived-from site.
+- The cell-line table is not yet clean: 17 rows hold a derived-from site, not the primary tissue
+  (15 lymphoma, leukemia and myeloma lines with `Ascites`, D-283MED → `Peritoneum`, D-458MED → `Cerebrospinal Fluid`).
+  For these lines the lookup and the warning suggest the derived-from site.
   Check the disease: a medulloblastoma line still gets `brain` in organism part.
 - Still open (bigbio/sdrf-skills#261): K562 (`bone marrow` or `blood`; the table says haematopoietic and
   lymphoid, printed as `hemolymphoid system`), iPSC/ESC lines without a source tissue, and lines with no site

@@ -254,6 +254,11 @@ class TestAnnotateSdrfCelllines:
         summary = report.summary()
         assert "Cell Line Annotation Report" in summary
 
+    def test_report_summary_names_the_closest_line_of_a_misspelling(self, mini_db_path: Path):
+        _, report = annotate_sdrf_celllines("source name\tcharacteristics[cell line]\tassay name\ns1\tHeLla\trun1\n",
+                                            db_path=mini_db_path, synonyms_path=None)
+        assert "HeLla (closest name: HeLa; most often another line)" in report.summary()
+
 
 # ---------------------------------------------------------------------------
 # Smoke test: bundled database exists
@@ -278,6 +283,16 @@ class TestBundledDatabase:
         ("CVCL_0660", "disease", "Non-cancerous"),  # Hs 172.T, a fibroblast line, was bladder carcinoma
         ("CVCL_5540", "disease", "Non-cancerous"),  # IOSE-364, was ovarian carcinoma
         ("CVCL_3962", "disease", "Melanoma"),  # LN-464, was "Glioblastoma; Melanoma"
+        # the disease the cells come from, not the patient's earlier disease or predisposition
+        ("CVCL_2119", "disease", "Adult acute monocytic leukemia"),  # MOLM-13, was myelodysplastic syndrome
+        ("CVCL_0098", "disease", "Adult acute myeloid leukemia"),  # SKM-1, was myelodysplastic syndrome
+        ("CVCL_2037", "disease", "Acute erythroid leukemia"),  # F-36P, was myelodysplastic syndrome
+        ("CVCL_7227", "disease", "Acute erythroid leukemia"),  # F-36E, was myelodysplastic syndrome
+        ("CVCL_6735", "disease", "Astrocytoma"),  # TM-31, was neurofibromatosis type 1
+        ("CVCL_1774", "disease", "Hereditary thyroid gland medullary carcinoma"),  # TT, was MEN 2
+        ("CVCL_B079", "disease", "Ovarian serous adenocarcinoma"),  # UWB1.289, was the BRCA1 syndrome
+        ("CVCL_6895", "disease", "Colorectal carcinoma"),  # DiFi, was "...; Gardner syndrome"
+        ("CVCL_3088", "disease", "Colon carcinoma"),  # OUMS-23, was "...; Familial adenomatous polyposis"
         ("CVCL_0069", "age", "60Y"),  # SK-MEL-2, was 6Y
         ("CVCL_1463", "organism_part", "Cervix"),  # NCI-H1341, was lung
         ("CVCL_1056", "sex", "Male"),  # A-498, was female
@@ -288,6 +303,48 @@ class TestBundledDatabase:
         db = CellLineDatabase()
         db.load()
         assert getattr(db.find(accession).entry, column) == value
+
+
+    @pytest.mark.parametrize("name, accession", [
+        ("PC-3", "CVCL_0035"),  # not the lung line JPC-3, which has PC-3 as a synonym
+        ("pc-3 ", "CVCL_0035"),
+        ("PC3", "CVCL_0035"),
+        ("NT=PC 3", "CVCL_0035"),
+        ("TT", "CVCL_1774"),  # not T-T (T.T)
+        ("T-T", "CVCL_3174"),
+        ("KM-H2", "CVCL_1330"),  # not KMH-2
+        ("KMH-2", "CVCL_S641"),
+        # with "cell", as BTO and most SDRFs write it
+        ("KG-1 cell", "CVCL_0374"),  # not KG-1-C, which has KG-1 as a synonym
+        ("KG-1 cells", "CVCL_0374"),
+        ("TT cell", "CVCL_1774"),
+        ("T-T cell", "CVCL_3174"),
+        ("A3 cell", "CVCL_1061"),
+        ("H4 neuroglioma cell", "CVCL_1239"),  # the BTO name
+    ])
+    def test_a_lines_own_name_beats_the_name_of_another_line(self, name, accession):
+        db = CellLineDatabase()
+        db.load()
+        result = db.find(name)
+        assert result.entry.cellosaurus_accession == accession and result.match_type == "exact"
+
+    def test_find_all_keeps_lines_apart_that_differ_in_a_separator(self):
+        db = CellLineDatabase()
+        db.load()
+        for queries in (["TT", "T-T"], ["T-T", "TT"]):
+            found = [r.entry.cellosaurus_name for r in db.find_all(queries)]
+            assert found == [{"TT": "TT", "T-T": "T.T"}[q] for q in queries]
+
+    def test_a_prefix_prefers_a_lines_own_name_to_a_synonym(self):
+        db = CellLineDatabase()
+        db.load()
+        result = db.find("KG-1 GFP")
+        assert result.entry.cellosaurus_accession == "CVCL_0374" and result.match_type == "prefix"
+
+    def test_every_line_is_found_under_its_own_name(self):
+        db = CellLineDatabase()
+        db.load()
+        assert [k for k, entry in db.entries.items() if db.find(k).entry is not entry] == []
 
 
 class TestSDRFEncodedQueries:
@@ -328,10 +385,29 @@ class TestSDRFEncodedQueries:
         d = self.db()
         assert d.find("NT=BLM;AC=CVCL_7035").entry is None
 
-    def test_plain_names_still_fuzzy_match(self):
-        """Only accessions lose fuzzy matching; misspelled names still resolve."""
-        d = self.db()
-        assert d.find("Hela").entry.cell_line == "HeLa"
+    @pytest.mark.parametrize("name, line", [("HEL 299", "HEL"), ("HeLa 229 cell", "HeLa"), ("LoVo-92", "LoVo")])
+    def test_a_name_that_goes_on_with_a_number_is_another_line(self, name, line):
+        result = self.db().find(name)
+        assert result.entry is None and result.suggestion == line
+
+    def test_a_cell_type_is_no_line(self):
+        db = self.db()
+        assert [q for q in ("T cell", "B cells", "NK cell", "ES cell", "stem cell") if db.find(q).entry] == []
+
+    @pytest.mark.parametrize("name", ["HMC3", "C2C12", "MRC-5 cell"])
+    def test_a_similar_name_is_a_suggestion_not_a_match(self, name):
+        """A line the table does not hold must not come back as the line with the nearest spelling."""
+        result = self.db().find(name)
+        assert result.entry is None and result.match_type == "none" and result.suggestion
+        assert self.db().find("NT=BLM;AC=CVCL_7035").suggestion == ""
+
+    @pytest.mark.parametrize("name, accession", [
+        # published with the data of HeLa, NCI-H460, K-562, MCF-7, ETK-1, SNB-75 and SK-ES-1 (PXD030304); KG-1 as KG-1-C
+        ("HEL", "CVCL_0001"), ("H4", "CVCL_1239"), ("K5", "CVCL_1322"), ("RL", "CVCL_1660"), ("TK", "CVCL_3216"),
+        ("NB7", "CVCL_8824"), ("ES1", "CVCL_1198"), ("KG-1", "CVCL_0374"), ("KG1", "CVCL_0374"), ("KG-1-C", "CVCL_2971"),
+    ])
+    def test_short_names_have_their_own_row(self, name, accession):
+        assert self.db().find(name).entry.cellosaurus_accession == accession
 
 
 # --- tissue of origin as an UBERON label (bigbio/sdrf-skills#261) ---------------------------------
