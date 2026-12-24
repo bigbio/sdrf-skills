@@ -367,10 +367,20 @@ class TestSDRFEncodedQueries:
         d = self.db()
         assert d.find("NT=BLM;AC=CVCL_7035").entry is None
 
-    def test_plain_names_still_fuzzy_match(self):
-        """Only accessions lose fuzzy matching; misspelled names still resolve."""
-        d = self.db()
-        assert d.find("Hela").entry.cell_line == "HeLa"
+    @pytest.mark.parametrize("name", ["HMC3", "C2C12", "MRC-5 cell"])
+    def test_a_similar_name_is_a_suggestion_not_a_match(self, name):
+        """A line the table does not hold must not come back as the line with the nearest spelling."""
+        result = self.db().find(name)
+        assert result.entry is None and result.match_type == "none" and result.suggestion
+        assert self.db().find("NT=BLM;AC=CVCL_7035").suggestion == ""
+
+    @pytest.mark.parametrize("name, accession", [
+        # published with the data of HeLa, NCI-H460, K-562, MCF-7, ETK-1, SNB-75 and SK-ES-1 (PXD030304); KG-1 as KG-1-C
+        ("HEL", "CVCL_0001"), ("H4", "CVCL_1239"), ("K5", "CVCL_1322"), ("RL", "CVCL_1660"), ("TK", "CVCL_3216"),
+        ("NB7", "CVCL_8824"), ("ES1", "CVCL_1198"), ("KG-1", "CVCL_0374"), ("KG1", "CVCL_0374"), ("KG-1-C", "CVCL_2971"),
+    ])
+    def test_short_names_have_their_own_row(self, name, accession):
+        assert self.db().find(name).entry.cellosaurus_accession == accession
 
 
 # --- tissue of origin as an UBERON label (bigbio/sdrf-skills#261) ---------------------------------

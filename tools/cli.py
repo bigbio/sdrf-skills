@@ -389,7 +389,7 @@ def cmd_iprox_files(args: argparse.Namespace) -> int:
 def cmd_cellline(args: argparse.Namespace) -> int:
     from pathlib import Path
 
-    from tools.cellline_db import CellLineDatabase, annotate_sdrf_celllines, organism_part_line
+    from tools.cellline_db import CellLineDatabase, annotate_sdrf_celllines, organism_part_line, suggestion_text
 
     if args.cellline_command == "lookup":
         db = CellLineDatabase()
@@ -409,7 +409,7 @@ def cmd_cellline(args: argparse.Namespace) -> int:
             if e.synonyms:
                 print(f"Synonyms: {'; '.join(e.synonyms[:10])}")
         else:
-            print(f"'{args.name}' not found in database")
+            print(f"'{args.name}' not found in database" + suggestion_text(result))
             return 1
 
     elif args.cellline_command == "annotate":
