@@ -147,7 +147,7 @@ class MatchResult:
     """Result of looking up a cell line."""
     query: str
     entry: CellLineEntry | None
-    match_type: str = ""  # "exact", "synonym", "fuzzy", "api", "none"
+    match_type: str = ""  # "exact", "synonym", "prefix", "fuzzy", "api", "none"
     confidence: float = 0.0
     matched_name: str = ""
 
@@ -250,6 +250,18 @@ class CellLineDatabase:
         return re.sub(r"[\s\-_]+", "", name.strip().lower())
 
     @staticmethod
+    def _boundary_after(query: str, n: int) -> bool:
+        """True when the first ``n`` normalised characters of ``query`` end at a separator."""
+        seen = 0
+        for i, ch in enumerate(query.strip()):
+            if re.match(r"[\s\-_]", ch):
+                continue
+            if seen == n:
+                return bool(re.match(r"[\s\-_/.(:]", query.strip()[i - 1]))
+            seen += 1
+        return False
+
+    @staticmethod
     def _unwrap_query(query: str) -> tuple[str, bool]:
         """Return (what to look up, whether it is a Cellosaurus accession).
 
@@ -278,7 +290,7 @@ class CellLineDatabase:
     def find(self, query: str) -> MatchResult:
         """Look up a cell line by name, accession, or synonym.
 
-        Tries in order: exact match, synonym match, AI synonym, fuzzy match. An SDRF cell carrying
+        Tries in order: exact match (names and synonyms), AI synonym, prefix (a known name plus more text\n        after a separator), fuzzy match. An SDRF cell carrying
         ``NT=<name>;AC=<accession>`` is unwrapped first, and a query that is an accession is never
         fuzzy-matched -- see _unwrap_query.
         """
@@ -313,21 +325,27 @@ class CellLineDatabase:
                     matched_name=key,
                 )
 
-        # 3. Substring match in synonyms (only if query is long enough)
-        if len(norm) >= 4:
+        # 3. Prefix match: the query is a known name followed, at a token boundary, by more text
+        #    ("HeLa-GFP", "HEK293-T-REx" -> the line it starts with). A query that only starts a name
+        #    ("BT54" for BT-549) or continues its last token ("Kasumi-10", "SNU-17") names another line,
+        #    so it is not matched here. The result is labelled "prefix", not "synonym".
+        if len(norm) >= 4 and not is_accession:
+            best = None
             for key, entry in self.entries.items():
-                for syn in entry.synonyms:
-                    norm_syn = self._normalize(syn)
-                    # Only match if the query contains the full synonym or vice versa
-                    # and the shorter string is at least 4 chars
-                    if len(norm_syn) >= 4 and (norm == norm_syn or norm.startswith(norm_syn) or norm_syn.startswith(norm)):
-                        return MatchResult(
-                            query=query,
-                            entry=entry,
-                            match_type="synonym",
-                            confidence=0.9,
-                            matched_name=key,
-                        )
+                for name in entry.all_names():
+                    norm_name = self._normalize(name)
+                    if len(norm_name) >= 3 and len(norm) > len(norm_name) and norm.startswith(norm_name) \
+                            and self._boundary_after(query, len(norm_name)):
+                        if best is None or len(norm_name) > best[0]:
+                            best = (len(norm_name), key, entry)
+            if best is not None:
+                return MatchResult(
+                    query=query,
+                    entry=best[2],
+                    match_type="prefix",
+                    confidence=0.7,
+                    matched_name=best[1],
+                )
 
         # 4. Fuzzy match using difflib. Never for an accession: CVCL_ ids are exact identifiers,
         #    so the nearest string is a different cell line, not a spelling of this one. An
