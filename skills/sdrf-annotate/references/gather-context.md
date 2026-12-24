@@ -505,8 +505,10 @@ decides the value; the last two override the sources.
   (same entry shape as in `conflict`; not weighted). A reader can then tell which source gives the value and
   count the sources that agree. Each `source_id` must be one of the claim's `source_ids` (`schema-check` fails
   otherwise). Write each value as the source states it; `schema-check` does not compare it with the claim's
-  ontology-form `value`. If these observations give different values, `schema-check` warns: record the
-  disagreement as a `conflict` instead. A claim with a `conflict` keeps all observations there, not in a second
+  ontology-form `value`. If these observations give different values, `schema-check` warns. The warning
+  compares wording only: check whether the sources really disagree. A real disagreement goes in a `conflict`; a
+  finer value written next to a coarser one (`frontal cortex` and `brain`) or the same value in other words is no
+  conflict and stays in `observations`. A claim with a `conflict` keeps all observations there, not in a second
   `observations` list (`schema-check` warns), and repeated entries (same source and value) also warn.
 
   ```json

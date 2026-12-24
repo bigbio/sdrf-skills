@@ -343,6 +343,11 @@ def conflict_summary(manifest: Any) -> str | None:
     return line + f"; uncertainties: {len(manifest.get('uncertainties', []))}"
 
 
+def _differing_without_conflict(claim: dict[str, Any]) -> bool:
+    """Observations that give more than one value (folded) on a claim without a `conflict`."""
+    return "conflict" not in claim and len({_fold(o["value"]) for o in claim.get("observations") or []}) > 1
+
+
 def observation_summary(manifest: Any) -> str | None:
     """One line counting the claims with per-source `observations`, their entries, and the claims without a
     `conflict` whose observations give more than one value (each of these also gets a warning); None when no claim has observations or the manifest has schema errors, so the output
@@ -354,7 +359,7 @@ def observation_summary(manifest: Any) -> str | None:
         return None
     entries = sum(len(claim["observations"]) for claim in observed)
     differing = sum(1 for claim in observed
-                    if "conflict" not in claim and len({_fold(o["value"]) for o in claim["observations"]}) > 1)
+                    if _differing_without_conflict(claim))
     return (f"observations: {len(observed)} claim(s), {entries} entries; "
             f"{differing} claim(s) with differing values and no conflict")
 
@@ -382,7 +387,7 @@ def _observation_warnings(manifest: Any) -> list[str]:
         if "conflict" in claim:
             warnings.append(f"claims[{index}] has both observations and a conflict; "
                             "record what each source says in conflict.observations only")
-        elif len({_fold(observation["value"]) for observation in observations}) > 1:
+        elif _differing_without_conflict(claim):
             warnings.append(f"claims[{index}].observations give different values and the claim has no conflict; "
                             "if the sources disagree, record a conflict")
     return warnings
