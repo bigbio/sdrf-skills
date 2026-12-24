@@ -97,6 +97,25 @@
             "type": "object",
             "additionalProperties": {"type": "string", "pattern": "\\S"}
           },
+          "observations": {
+            "description": "Optional. What each cited source states for this value, one entry per source and value, so a reader can tell which source gives which value and count the sources that agree. The entries are not weighted. Every source_id must be one of this claim's source_ids. When the sources disagree, record the disagreement in conflict; schema-check warns when these observations give different values and the claim has no conflict.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["source_id", "value"],
+              "additionalProperties": false,
+              "properties": {
+                "source_id": {"type": "string", "pattern": "\\S"},
+                "locator": {
+                  "description": "Exact place of the value in the source (section, table cell, file and line).",
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "value": {"description": "The value as the source gives it.", "type": "string"}
+              }
+            }
+          },
           "scope": {
             "description": "The cells the value applies to, checked by `sdrf-tools manifest-scope`. Give exactly one of all_rows (with expected_rows) or runs. Unknown keys are rejected so a typo cannot silently change what a claim covers; adding a key to scope later therefore requires a schema_version bump.",
             "type": "object",

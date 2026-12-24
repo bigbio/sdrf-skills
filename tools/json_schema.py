@@ -153,9 +153,9 @@ warning, not an error, so that manifests written before the list existed stay va
 
 def manifest_warnings(manifest: Any) -> list[str]:
     """Advisories that do not make a manifest invalid (`sdrf-tools schema-check` prints them): source kinds,
-    then conflict entries. Keep this the single entry point and add new advisories as private helpers: a
+    then claim observations, then conflict entries. Keep this the single entry point and add new advisories as private helpers: a
     second definition would silently replace this one (tests/test_json_schema.py checks there is one)."""
-    return _kind_warnings(manifest) + _conflict_warnings(manifest)
+    return _kind_warnings(manifest) + _observation_warnings(manifest) + _conflict_warnings(manifest)
 
 
 def _kind_warnings(manifest: Any) -> list[str]:
@@ -174,8 +174,8 @@ def _kind_warnings(manifest: Any) -> list[str]:
 
 def manifest_errors(manifest: Any) -> list[str]:
     """Schema errors of an evidence manifest, plus the rules a JSON Schema cannot state: claims that
-    cite a source id the manifest does not define, locator keys that are not cited sources, the
-    cross-references of `conflict` entries, and the scope rules of `sdrf-tools manifest-scope` (which apply only to claims that have `scope`)."""
+    cite a source id the manifest does not define, locator keys and observation source ids that are not
+    cited sources, the cross-references of `conflict` entries, and the scope rules of `sdrf-tools manifest-scope` (which apply only to claims that have `scope`)."""
     errors = schema_errors(load_schema("evidence-manifest"), manifest)
     if errors or not isinstance(manifest, dict):
         return errors
@@ -187,6 +187,10 @@ def manifest_errors(manifest: Any) -> list[str]:
         for source_id in claim.get("locators", {}):
             if source_id not in claim["source_ids"]:
                 errors.append(f"claims[{index}].locators has key '{source_id}', which is not in this claim's source_ids")
+        for obs_index, observation in enumerate(claim.get("observations", [])):
+            if observation["source_id"] not in claim["source_ids"]:
+                errors.append(f"claims[{index}].observations[{obs_index}].source_id {observation['source_id']!a} "
+                              "is not in this claim's source_ids")
     return errors + _conflict_errors(manifest) + _scope_errors(manifest)
 
 
@@ -337,6 +341,37 @@ def conflict_summary(manifest: Any) -> str | None:
     line = f"conflicts: {len(conflicts)} ({len(unresolved)} unresolved"
     line += f": {', '.join(ascii(column) for column in columns)})" if columns else ")"
     return line + f"; uncertainties: {len(manifest.get('uncertainties', []))}"
+
+
+def observation_summary(manifest: Any) -> str | None:
+    """One line counting the claims with per-source `observations`, their entries, and the claims whose observations
+    give more than one value; None when no claim has observations or the manifest has schema errors, so the output
+    for manifests without them does not change."""
+    if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
+        return None
+    observed = [claim for claim in manifest["claims"] if "observations" in claim]
+    if not observed:
+        return None
+    entries = sum(len(claim["observations"]) for claim in observed)
+    differing = sum(1 for claim in observed if len({_fold(o["value"]) for o in claim["observations"]}) > 1)
+    return f"observations: {len(observed)} claim(s), {entries} entries; {differing} claim(s) with differing values"
+
+
+def _observation_warnings(manifest: Any) -> list[str]:
+    """Claim observations that give more than one value on a claim without a `conflict`: either the sources
+    disagree and the disagreement belongs in `conflict`, or they give one value in different words. Returns nothing
+    for a manifest with schema errors."""
+    if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
+        return []
+    warnings: list[str] = []
+    for index, claim in enumerate(manifest["claims"]):
+        observations = claim.get("observations")
+        if not observations or "conflict" in claim:
+            continue
+        if len({_fold(observation["value"]) for observation in observations}) > 1:
+            warnings.append(f"claims[{index}].observations give different values and the claim has no conflict; "
+                            "if the sources disagree, record a conflict")
+    return warnings
 
 
 def _location_columns(claim: dict[str, Any]) -> list[str]:
