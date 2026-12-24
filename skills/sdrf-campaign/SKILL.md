@@ -371,7 +371,7 @@ cohort description; per-sample `age`, `sex` and `ethnicity` need an individual-l
    repository`, not `no dataset` — keep the accession in play and note the limitation.
 2. **First round: `/sdrf-skills:sdrf-annotate <PXD>`.** That workflow already does everything the
    loop used to call separately: the contract, `samples.tsv`, `technical.tsv`, optional `runs.tsv`, `sdrf-tools build`,
-   cell-line lookup, raw-file verification with `techsdrf`, validation (at most two rounds),
+   cell-line lookup, raw-file verification with prideQC, validation (at most two rounds),
    `reconcile`, and — always — the fresh-context `sdrf-adversarial-review` with a hash-bound
    receipt (its Step 9.5). The result of round one is a reviewed file, or a report saying why not.
    An unattended campaign (sdrf-annotate Step 0 defines the mode) starts annotate in unattended mode.

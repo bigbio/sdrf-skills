@@ -183,7 +183,7 @@ Map each claimed value to the exact deposited filename. Native headers, embedded
 - **Date.** Use the acquisition timestamp or a run-specific log. Check what a vendor creation time represents and retain its field name and time zone when known. Filename prefixes, upload dates and search import timestamps can refer to other events.
 - **Method.** Check active scan events and overrides, including stepped collision energy, isolation width and resolving power. Distinguish programmed values from observations in executed scans. A method name alone can miss overrides.
 
-For optional RAW analysis with `techsdrf`, see [techrefine.md](techrefine.md). Record the files each source covers and any gaps in the evidence manifest (Step 9.5).
+For optional RAW analysis with prideQC, see [techrefine.md](techrefine.md). Record the files each source covers and any gaps in the evidence manifest (Step 9.5).
 
 **Bruker timsTOF / diaPASEF — the DIA windows are readable without any of that.**
 `analysis.tdf` inside a `.d` archive is a SQLite database, so one member of the ZIP

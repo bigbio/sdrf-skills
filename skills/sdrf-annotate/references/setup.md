@@ -24,9 +24,13 @@ command -v uv && uv --version
 command -v pip && pip --version
 ```
 
-- **Conda or mamba**: Recommended — best for thermorawfileparser (Thermo .raw files) via bioconda
-- **Pip**: Works for sdrf-pipelines and techsdrf; thermorawfileparser requires conda
+- **Conda or mamba**: Recommended — also gives thermorawfileparser (Thermo .raw to mzML) via bioconda
+- **Pip**: Works for sdrf-pipelines; thermorawfileparser requires conda
 - **uv**: Can install Python tools; same limitation as pip for thermorawfileparser
+
+prideQC (optional, raw-file verification) goes into its own environment, never the sdrf-skills one: it
+pins `sdrf-pipelines<0.2` and would replace `parse_sdrf` 2.x. Install it with `uv tool install prideQC`
+(or `pipx install prideQC`); see [techrefine.md](techrefine.md).
 
 ## Step 2: Provide Installation Commands
 
@@ -82,10 +86,10 @@ SKILL.md Step 0 says):
 ```bash
 sdrf-tools --help
 parse_sdrf --version
-techsdrf --version
+prideqc --version    # optional: raw-file verification
 ```
 
-If all three succeed, setup is complete.
+If the first two succeed, setup is complete; without `prideqc` the raw-file step is skipped.
 
 ## Step 4: Optional — Spec Submodule
 
@@ -134,13 +138,13 @@ Provide a clear summary:
 
 1. **Package manager detected**: conda / pip / uv
 2. **Commands to run**: (copy-paste block)
-3. **Verify**: parse_sdrf --version, techsdrf --version
+3. **Verify**: parse_sdrf --version, prideqc --version (optional)
 4. **Next**: Run /sdrf-skills:sdrf-annotate PXD###### or `/sdrf-skills:sdrf-annotate <file.sdrf.tsv>` (review mode) yourfile.sdrf.tsv
 
 ## If User Passes "check"
 
 When the user invokes `sdrf-tools doctor`, run the verification step and report status:
 - parse_sdrf: ✓ or ✗
-- techsdrf: ✓ or ✗
+- prideqc (optional): ✓ or ✗
 - spec/ submodule: present and init'd or not
 - Suggest fixes for any missing items

@@ -1,274 +1,167 @@
 # Reference: verifying technical metadata from the raw files (Step 5.6 of sdrf-annotate)
 
-# SDRF Technical Metadata Refinement Workflow
-
 > **Bundle paths.** `spec/`, `tools/` and `data/` ship with this skill, not with your working
 > directory. Resolve every such path below against the bundle root (`SDRF_SKILLS_ROOT`, else
 > `CLAUDE_PLUGIN_ROOT`, else your sdrf-skills checkout): `${SDRF_SKILLS_ROOT:-${CLAUDE_PLUGIN_ROOT}}/spec/sdrf-proteomics/TERMS.tsv`.
 > The helpers are the `sdrf-tools` command (install notes: `setup.md`; check with `sdrf-tools doctor`); no `PYTHONPATH` or bundle-root variable is needed to run them.
 > Files the user is annotating stay relative to the working directory.
 
-You are guiding the user through refining SDRF technical metadata using **techsdrf** —
-a CLI tool that downloads raw MS files, analyzes them with pyopenms, and auto-detects
-instrument parameters, mass tolerances, PTMs, and DDA/DIA mode.
+The raw files are read with **prideQC** ([PRIDE-Archive/prideQC](https://github.com/PRIDE-Archive/prideQC),
+PyPI `prideQC`, command `prideqc`). It reads mzML and vendor files with pyOpenMS and reports, per file, what
+the run shows: instrument, analyzer and ionization from the file's own CV terms, MS2 dissociation and
+collision energy, DDA or DIA, the MS2 resolution regime, measured mass error, and exploratory reporter-ion and
+mass-shift evidence. Every value carries a status, and that status decides what may go into the SDRF (Step 5).
 
-This workflow verifies and corrects technical columns that are often filled manually
-from PRIDE metadata or publications, which may be incomplete or inaccurate.
+Read [headers or run logs](technical-values.md#56-verify-acquisition-values-by-file) first: a bounded header
+read (gather-context 1.3d) settles most acquisition values without a download. prideQC is the next step, for
+the values a header leaves open.
 
-## Step 1: Check Prerequisites
+## Step 1: Prerequisites
 
-### 1.1 Verify techsdrf is installed
+### 1.1 prideQC, in its own environment
+
 ```bash
-techsdrf --version
-# If not installed (techsdrf is not on PyPI):
-pip install git+https://github.com/bigbio/techsdrf.git
+prideqc --version
+# If missing: install it isolated, never into the sdrf-skills environment
+uv tool install prideQC        # or: pipx install prideQC
 ```
 
-### 1.2 Verify raw file converters (as needed)
-- **Thermo .raw files**: ThermoRawFileParser is required
+prideQC 0.4 pins `sdrf-pipelines<0.2`. Installed next to sdrf-skills it would replace `parse_sdrf` 2.x, which
+validates SDRF 2.0.0 files. Keep it in its own environment, and validate with the `parse_sdrf` of sdrf-skills
+(Step 7), never with `prideqc check-sdrf`.
+
+### 1.2 Vendor files
+
+- **Thermo `.raw`**: read natively, through a .NET runtime of the same CPU architecture as Python. When the
+  reader reports that .NET was not found, set `DOTNET_ROOT`. When no matching runtime is available, convert to
+  mzML and run prideQC on the mzML:
   ```bash
-  conda install -c bioconda thermorawfileparser
+  thermorawfileparser -i run.raw -o mzml/ -f 2      # conda install -c bioconda thermorawfileparser
   ```
-- **Bruker .d / SCIEX .wiff files**: msconvert (ProteoWizard) is required
-  ```bash
-  # Check availability:
-  msconvert --help
-  ```
-  For Bruker DIA **isolation windows** specifically, no converter and no download
-  are needed — `sdrf-tools bruker-dia` range-reads `analysis.tdf` out of the
-  archive. See the Bruker section below.
+- **Bruker `.d` / `.d.zip`**: read natively; a `.d.zip` is extracted to a temporary folder. For the DIA
+  isolation windows alone, no download is needed (Bruker section below).
+- **SCIEX `.wiff` / `.wiff2`**: convert with `msconvert` (ProteoWizard) first.
 
-If converters are missing, inform the user which file types cannot be processed
-and suggest installation commands. techsdrf will skip files it cannot convert.
+prideQC joins its results to the SDRF on the exact file name. When you analyse a converted file
+(`run.mzML`), map it back to the deposited name (`run.raw`) in the claim.
 
-In unattended mode (SKILL.md Step 0), install nothing. If techsdrf or a needed converter is
-missing, skip this workflow and record that under `limitations`.
+In unattended mode (SKILL.md Step 0), install nothing. If prideQC or a needed reader is missing, skip this
+workflow and record that under `limitations`.
 
-## Step 2: Choose Refinement Mode
+## Step 2: Choose the mode
 
-Present the three modes and help the user choose. In unattended mode (SKILL.md Step 0),
-use Mode B when the raw files are already local, Mode A only when the request asks for raw-file
-verification, and otherwise skip this workflow and note under `limitations` that technical
-values were not verified from raw files.
+In unattended mode, use Mode B when the raw files are already local, Mode A only when the request asks for
+raw-file verification, and otherwise skip this workflow and note under `limitations` that technical values
+were not verified from raw files.
 
-### Mode A — Refine from PRIDE (recommended for PXD datasets)
-Downloads raw files from PRIDE, analyzes them, and refines the SDRF.
+### Mode A: one file from PRIDE
+
 ```bash
-techsdrf refine -p PXD###### -s input.sdrf.tsv -n 1 -o refined.sdrf.tsv -v
+prideqc analyze --accession PXD###### --file <exact deposited file name> \
+  --download-dir dl/ --output-dir qc/ --no-progress
 ```
-**Use when**: The user has a PXD accession and an SDRF file to refine.
 
-### Mode B — Refine from local files
-Points to a local directory of raw files instead of downloading from PRIDE.
+Always name exactly one `--file`, and never pass `--sdrf` to this command: with `--sdrf` and no `--file`,
+prideQC downloads every data file the SDRF lists. A whole raw file is the last resort of gather-context 1.3d:
+say in the claim why the header did not settle the value. Cover other instrument or method groups with
+bounded header reads, never a second whole file; what they leave open goes under `uncertainties`.
+
+### Mode B: local files
+
 ```bash
-techsdrf refine -d /path/to/raw/files -s input.sdrf.tsv -o refined.sdrf.tsv -v
-```
-**Use when**: The user already has raw files locally.
-
-### Mode C — Info only (inspect without refining)
-Inspects the current SDRF technical metadata without downloading or analyzing files.
-```bash
-techsdrf info -s input.sdrf.tsv
-```
-**Use when**: The user wants a quick check of what technical metadata is declared.
-
-## Step 3: Configure Analysis
-
-Help the user set the right options for their analysis (in unattended mode, keep the
-defaults, except `-n 1` in Mode A):
-
-### 3.1 Number of files to analyze
-
-- Read [headers or run logs](technical-values.md#56-verify-acquisition-values-by-file) first: a bounded header read
-  (gather-context 1.3d) settles most acquisition values without downloading a raw file.
-- Mode A downloads whole raw files, which gather-context 1.3d allows only as a last resort. Then always pass
-  `-n 1` (also unattended), and say in the claim why the header did not settle the value. Cover any other
-  instrument or method group with bounded header reads, never a second whole file; what they leave open goes
-  under `uncertainties`.
-- With local files (Mode B), use `-n 3` (default), `-n 5`, `-n 10` or `-a` to explore the methods. Check which
-  fractions, batches and methods the sample covers. Never use `-a` in Mode A.
-
-Apply sampled settings only to the files actually examined or explicitly mapped to that method. Even a shared method cannot establish a shared acquisition date.
-
-### 3.2 File type filter
-- `-t raw`: Thermo .raw files only
-- `-t d`: Bruker .d directories only
-- `-t wiff` or `-t wiff2`: SCIEX files only
-- If not specified, techsdrf processes all supported file types
-
-### 3.3 Tolerance unit
-- `-u ppm` (default): Report mass tolerances in parts per million
-- `-u Da`: Report mass tolerances in Daltons
-
-### 3.4 PTM detection
-- By default, techsdrf performs three tiers of PTM detection
-- `--skip-ptm`: Skip PTM detection (faster, use if only instrument/tolerance info needed)
-
-### 3.5 Keep downloaded files
-- `--keep-files`: Retain downloaded raw and converted mzML files after analysis
-- By default, files are cleaned up to save disk space
-
-## Step 4: Run techsdrf
-
-### 4.1 Present the full command
-Assemble the command with all chosen options and present it to the user:
-```bash
-techsdrf refine \
-  -p PXD###### \
-  -s input.sdrf.tsv \
-  -n 1 \
-  -o refined.sdrf.tsv \
-  -v
+prideqc analyze run01.raw run07.raw run12.raw --output-dir qc/ --workers 3 --no-progress
 ```
 
-### 4.2 Explain what happens
-The techsdrf pipeline runs these stages:
-1. **Download** — Fetches N raw files from PRIDE (or reads local files)
-2. **Convert** — Converts raw files to mzML using ThermoRawFileParser or msconvert
-3. **Analyze** — Parses mzML with pyopenms to extract instrument metadata, scan characteristics, and spectra
-4. **Detect** — Determines instrument model, acquisition mode, fragmentation, tolerances, labels, and PTMs
-5. **Compare** — Compares detected parameters against declared values in the SDRF
-6. **Refine** — Produces a refined SDRF with corrected/added technical metadata
+Pick files that cover the fractions, batches and methods of the dataset; three is a good start. Apply a
+value only to the files analysed or explicitly mapped to that method. Even a shared method cannot establish
+a shared acquisition date.
 
-### 4.3 The user runs the command
-The user executes the command in their terminal (in unattended mode, run it yourself).
-techsdrf produces:
-- Console output with detected parameters and comparison results
-- A refined SDRF file (if `-o` was specified)
+### Optional switches
 
-## Step 5: Interpret Results
+- `--estimate-mass-error`: measured precursor and fragment mass error, and a suggested tolerance from it.
+- `prideqc raw-evidence <files> --accession PXD###### -o raw-evidence.json`: a compact per-file packet with the
+  acquisition method, the MS2 resolution regime and centroid TMT reporter evidence, plus a `qc_packet_hash`
+  to cite in the manifest. It adds no dissociation or collision energy; take those from `analyze`.
+- `--estimate-mass-shifts`, `--diagnostics`: exploratory modification evidence (Step 5).
 
-Parse the techsdrf output and explain each detected parameter:
+## Step 3: Read the results
 
-### 5.1 Instrument detection
-| Detected Field | Source | Example |
-|---------------|--------|---------|
-| Instrument model | Raw file header | Q Exactive HF-X |
-| Serial number | Raw file header | Exactive Series slot #1234 |
-| Mass analyzer | Scan metadata | orbitrap |
+`analyze` writes `qc/annotations.tsv`, one row per file and field:
+`data_file, field, value, evidence, method, support, total, detail`. `evidence` is `observed` (recorded in the
+file), `inferred` (a heuristic over the spectra) or `unavailable` (prideQC declines to say).
 
-**What to check**: Does the detected model match what's in the SDRF? PRIDE often
-has generic names (e.g., "Q Exactive") while raw files have the specific model
-(e.g., "Q Exactive HF-X").
+| field | evidence | SDRF column | use |
+|---|---|---|---|
+| `instrument` | observed | `comment[instrument]` | the file's instrument CV term(s); one term is the model, several mean a mixed or unclear configuration |
+| `dissociation_ms2` | observed | `comment[dissociation method]` | method per MS2 scan count; beam-type CID `MS:1000422` is written `NT=HCD;AC=MS:1000422` |
+| `collision_energy_ms2` | observed | `comment[collision energy]` | recorded energies with units; several recorded values do not establish stepped energy within a scan |
+| `acquisition_method` (+ `_evidence`) | inferred | `comment[proteomics data acquisition method]` | DDA `PRIDE:0000627` or DIA `PRIDE:0000450`; abstains on sparse or mixed runs |
+| `mass_analyzers`, `ionization`, `instrument_serial_numbers` | observed | none | context; they distinguish instruments of one model |
+| `suggested_*_search_tolerance_*` | inferred | none | measured precision (with `--estimate-mass-error`), not the search setting |
+| `labeling_strategy`, `chromatography_type` | unavailable | none | prideQC does not assign labels or chemistry |
+| `ms_level_coverage` | observed | none | which MS levels the run has; MS3 points to an SPS-MS3 design |
 
-### 5.2 Acquisition mode
-| Detected Field | Method | Example |
-|---------------|--------|---------|
-| DDA vs DIA | Spectrum analysis | `NT=Data-dependent acquisition;AC=PRIDE:0000627` |
+`raw-evidence` adds `resolution.regime` (high- or low-resolution MS2) and `tmt_reporter_evidence`, which is
+marked `EXPLORATORY_NOT_FOR_AUTOMATIC_SDRF_WRITEBACK`.
 
-**What to check**: Is the acquisition method in the SDRF correct? Misclassification
-of DDA as DIA (or vice versa) affects which analysis pipelines can be used. Write the value in
-`comment[proteomics data acquisition method]` as a descendant of `PRIDE:0000659` — DDA `PRIDE:0000627`,
-DIA `PRIDE:0000450`; when techsdrf identifies a named DIA variant, prefer its specific accession
-(diaPASEF `NT=diaPASEF;AC=PRIDE:0000650`, SWATH `NT=SWATH MS;AC=PRIDE:0000447`); plain DIA `PRIDE:0000450`
-remains acceptable. There is no `comment[dia method]` column.
+## Step 4: Compare with the SDRF
 
-### 5.3 Fragmentation
-| Detected Field | Source | Example |
-|---------------|--------|---------|
-| Dissociation method | MS2 scan metadata | HCD |
-| Collision energy | Scan parameters | 28 NCE |
+For each technical column, compare the declared value with what each analysed file shows, and list:
 
-**What to check**: Does the SDRF declare the correct fragmentation method?
-Multiple methods may be used (e.g., HCD + EThcD for different scans).
+- **match**: the file confirms the value;
+- **conflict**: the file shows another value;
+- **missing**: the file shows a value the SDRF leaves empty or `not available`;
+- **more specific**: the file names a narrower term (PRIDE says "Q Exactive", the file says "Q Exactive HF-X").
 
-### 5.4 Mass tolerances
-| Detected Field | Method | Example |
-|---------------|--------|---------|
-| Precursor tolerance | Gaussian fitting (RunAssessor) + param-medic | 10 ppm |
-| Fragment tolerance | Gaussian fitting (RunAssessor) + param-medic | 20 ppm |
+Give each conflict and missing value the evidence for accepting or rejecting it.
 
-These estimates can prompt a check of the [deposited search settings](technical-values.md) (§5.2.1). Keep the configured search tolerances in the SDRF.
+## Step 5: Apply
 
-### 5.5 Labels
-| Detected Field | Method | Example |
-|---------------|--------|---------|
-| TMT/iTRAQ | Reporter ion detection (100-140 m/z) | TMT10plex |
-| SILAC | Known mass shift patterns | not detected |
+- **Observed** values may fill empty or `not available` cells of the files analysed, and may replace a
+  generic instrument with the specific model the file records. Any other conflict with the record or the
+  paper: keep the declared value, record the conflict under `limitations`, and say which source the reviewer
+  should trust.
+- **Inferred** acquisition method may fill an empty cell only when the record or the paper does not
+  contradict it; otherwise it goes under `uncertainties`.
+- **Measured mass error and suggested tolerances** never replace the configured search tolerances. Use them
+  only to question an implausible one ([technical values, §5.2.1](technical-values.md)).
+- **Exploratory evidence** (TMT reporter ions, labeling candidates, mass shifts, diagnostic ions) never sets a
+  label, a channel or a modification on its own. A search can allow a modification with no observed hits,
+  and a reporter ion can come from a labelled standard; resolve it against the sample and channel map and
+  the deposited search ([technical values, §5.2](technical-values.md)).
 
-Resolve unexpected shifts against the sample and channel map. Check for labeled internal standards in unlabeled study samples.
+Write accepted file-specific values into `runs.tsv`. Use `technical.tsv` only for values supported across
+every affected file. Cite each value in the manifest as a `raw-file` source: the deposited file name, the
+prideQC version (`prideqc --version`), the field and its evidence status, and for `raw-evidence` the
+`qc_packet_hash`. Rebuild, validate and repeat independent review (SKILL.md Steps 6, 9 and 9.5).
 
-### 5.6 PTM detection (three tiers)
-| Tier | Method | Example |
-|------|--------|---------|
-| 1. Reporter/diagnostic ions | Known ion signatures (100-140 m/z) | TMT reporter ions |
-| 2. Diagnostic ions + neutral losses | Characteristic fragment patterns | Phospho (H3PO4 loss at 97.98 Da) |
-| 3. Open mass shifts | Poisson-tested mass deltas | Oxidation (+15.995 Da) |
-
-A search can allow a modification with no observed hits, and a diagnostic ion can occur for a modification outside the search. Check discrepancies against the deposited search for search parameters and against sample evidence for top-down modifications ([technical values, §5.2](technical-values.md)).
-
-### 5.7 Comparison summary
-techsdrf reports each parameter with a status:
-- **MATCH** — SDRF value matches detected value
-- **MISMATCH** — SDRF value differs from detected value (flag for correction)
-- **MISSING_SDRF** — Detected in raw data but not declared in SDRF (flag for addition)
-- **IMPROVED** — Detected value is more specific than SDRF value (e.g., "Q Exactive" → "Q Exactive HF")
-
-List MISMATCH and MISSING_SDRF items with the evidence for accepting or rejecting each proposal.
-
-## Step 6: Apply Refinements
-
-### 6.1 If techsdrf produced a refined SDRF file
-Present the differences between original and refined SDRF:
-```text
-CHANGED: comment[instrument] — "Q Exactive" → "Q Exactive HF-X" (NT=Q Exactive HF-X;AC=MS:1002877)
-KEEP: comment[precursor mass tolerance] — configured 20 ppm, estimated 10 ppm
-ADDED:   comment[dissociation method] — "HCD" (was empty)
-KEEP: comment[modification parameters] col 3 — Phospho configured as variable, no hits observed
-```
-
-### 6.2 Let user approve/reject each change
-For each changed column:
-- Show the old value and the new value
-- Explain WHY techsdrf made this change (what evidence from raw data)
-- Let the user approve or reject the individual change
-
-In unattended mode (SKILL.md Step 0), accept only directly verified acquisition values for empty or `not available` cells on files techsdrf analyzed. Keep other declared values and record conflicts under `limitations`. Estimates and detected PTMs cannot override search parameters.
-
-Write accepted file-specific values into `runs.tsv`. Use `technical.tsv` only for values supported across every affected file. Rebuild, validate and repeat independent review (SKILL.md Steps 6, 9 and 9.5). Cite the source and file coverage in the manifest.
-
-### 6.3 If the user is working on an in-memory SDRF from `/sdrf-skills:sdrf-annotate`
-Show the proposed corrections with the files they cover:
+In interactive mode, show each proposed change with the files it covers and let the user accept or reject it:
 ```text
 For S1_IP_1.raw:
-  comment[instrument]: NT=Q Exactive HF-X;AC=MS:1002877
-  comment[dissociation method]: NT=HCD;AC=MS:1000422
+  comment[instrument]: "Q Exactive" -> NT=Q Exactive HF-X;AC=MS:1002877 (observed)
+  comment[dissociation method]: empty -> NT=HCD;AC=MS:1000422 (observed, 6103/6103 MS2 scans)
+  comment[precursor mass tolerance]: keep 20 ppm (measured precision 8 ppm; search setting stays)
 ```
 
-## Step 7: Post-Refinement
+`prideqc refine-sdrf-qc` and the SDRF-refinement switches of `analyze` write a refined SDRF with
+prideQC's own policy and validate it against the `sdrf-pipelines` 0.1 draft. Do not adopt that file. Take
+values from `annotations.tsv` as above, so that every change goes through the tables, the build and the review.
 
-### 7.1 Update spec to latest version
-Before validating, ensure the SDRF specification and templates are up to date:
+## Step 6: Validate
+
 ```bash
-git submodule update --remote --recursive
+parse_sdrf validate-sdrf --sdrf_file <PXD>.sdrf.tsv --template <template1> --template <template2>
 ```
-This pulls the latest column definitions (`spec/sdrf-proteomics/TERMS.tsv`) and
-template versions (`spec/sdrf-proteomics/sdrf-templates/templates.yaml`).
-Validation against outdated templates may miss new required columns or accept
-deprecated formats.
-In unattended mode (SKILL.md Step 0), skip this update and validate against the bundled spec.
 
-### 7.2 Validate with sdrf-pipelines
-**Always** run programmatic validation on the refined SDRF before presenting
-results to the user:
-```bash
-parse_sdrf validate-sdrf \
-  --sdrf_file refined.sdrf.tsv \
-  --template <template1> \
-  --template <template2>
-```
-Detect templates from `comment[sdrf template]` columns in the SDRF.
-If `parse_sdrf` is not installed, tell the user: `pip install sdrf-pipelines`
-
-If validation finds errors introduced by the refinement, fix them and re-run
-until validation passes (or only warnings remain).
-
-### 7.3 Contribute
-Report which files and fields were verified and any remaining gaps. For ProteomeXchange datasets, recommend `/sdrf-skills:sdrf-contribute` only after independent approval of the final file.
+Use the templates in the SDRF's `comment[sdrf template]` columns and the `parse_sdrf` of sdrf-skills. In
+interactive mode, `git submodule update --remote --recursive` first brings the spec up to date; in unattended
+mode validate against the bundled spec. Fix the errors a change introduced and validate again. Report which
+files and fields were verified and what remains open. For ProteomeXchange datasets, recommend
+`/sdrf-skills:sdrf-contribute` only after independent approval of the final file.
 
 ## Bruker timsTOF: DIA windows straight from `analysis.tdf`
 
-techsdrf needs the raw files converted; for **one** high-value table on Bruker
+prideQC reads the whole run; for **one** high-value table on Bruker
 `.d` data it is not needed at all, and neither is the download. `analysis.tdf`
 inside a `.d` archive is a plain SQLite database, and PRIDE's HTTPS mirror
 serves byte ranges — so the ZIP central directory can be read from the tail and
@@ -310,26 +203,10 @@ what the instrument did (bigbio/sdrf-templates, tracked from #33). Until it can,
 `not available` plus the measured table is the honest answer, and the table in
 the report is what makes the value recoverable later.
 
-## What techsdrf Detects
+## Important rules
 
-| Parameter | Detection Method |
-|-----------|-----------------|
-| Instrument model + serial | Raw file header parsing |
-| DDA vs DIA | Spectrum analysis (isolation window patterns) |
-| Fragmentation method (HCD/CID/ETD/EThcD) | MS2 scan metadata |
-| Precursor mass tolerance | Gaussian fitting (RunAssessor) + param-medic dual estimation |
-| Fragment mass tolerance | Gaussian fitting (RunAssessor) + param-medic dual estimation |
-| Labels (TMT/iTRAQ) | Reporter ion detection in 100-140 m/z range |
-| PTMs (phospho, glyco, etc.) | Diagnostic ions + neutral losses + open mass shifts |
-| Variable modifications | Open mass-shift analysis with Poisson statistical testing |
-
-## Important Rules
-
-- techsdrf requires actual raw MS files — it cannot refine from metadata alone
-- For Thermo .raw files, ThermoRawFileParser must be installed
-- Detected parameters are empirical — they reflect what's IN the raw data, not what was intended
-- Resolve PTM discrepancies as in §5.6. Document unexplained observations under `limitations`.
-- Always verify instrument ontology terms via OLS after techsdrf detection:
-  ```text
-  mcp OLS → searchClasses(query="Q Exactive HF-X", ontologyId="ms")
-  ```
+- prideQC needs the raw data; it cannot verify from metadata alone.
+- Values are what the run shows, not what was intended: a method file can be overridden at run time.
+- Verify every instrument term in OLS (`searchClasses(query="Q Exactive HF-X", ontologyId="ms")`), even when
+  prideQC gives the accession.
+- Keep prideQC out of the sdrf-skills environment (Step 1.1).

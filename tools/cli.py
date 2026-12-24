@@ -117,8 +117,8 @@ def cmd_doctor(args: argparse.Namespace) -> int:
                  "install sdrf-pipelines into the interpreter that runs sdrf-tools"))
     rows.append((shutil.which("sdrf-tools") is not None, "sdrf-tools on PATH", "pip install -e <sdrf-skills checkout>"))
     rows.append((resolve_terms_tsv(args.terms) is not None, "spec TERMS.tsv", "git submodule update --init --recursive"))
-    rows.append((shutil.which("techsdrf") is not None, "techsdrf (optional: raw-file verification)",
-                 "pip install git+https://github.com/bigbio/techsdrf.git"))
+    rows.append((shutil.which("prideqc") is not None, "prideqc (optional: raw-file verification)",
+                 "uv tool install prideQC  (its own environment: it pins sdrf-pipelines<0.2)"))
     for good, what, fix in rows:
         print(f"  {'ok ' if good else 'MISSING'}  {what}" + ("" if good else f"  ->  {fix}"))
     return 0 if rows[0][0] else 1
@@ -840,7 +840,7 @@ def main() -> None:
     p.add_argument("-o", "--output", required=True)
 
     # doctor
-    p = subparsers.add_parser("doctor", help="Check that parse_sdrf, sdrf-tools, the spec and techsdrf are available")
+    p = subparsers.add_parser("doctor", help="Check that parse_sdrf, sdrf-tools, the spec and prideqc are available")
     p.add_argument("--terms", default=None, help="Path to TERMS.tsv (default: bundled spec)")
 
     # score

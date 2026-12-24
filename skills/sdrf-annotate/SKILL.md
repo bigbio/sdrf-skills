@@ -345,7 +345,7 @@ plus what it could not map (look those up, do not guess); the acquisition method
 `PRIDE:0000659`, PRIDE-first. Read
 [references/technical-values.md](references/technical-values.md) for where each value lives
 in the deposit, and [references/techrefine.md](references/techrefine.md) to verify it from the raw
-files with `techsdrf`.
+files with prideQC.
 
 ## Step 6: Build the SDRF
 
