@@ -974,3 +974,144 @@ def test_uncertainty_shapes_agree_with_reference_implementation():
                   {"column": "c", "candidate_sources": ["a", " "]}, {"column": "c", "candidate_sources": 3}):
         document = _with(_manifest(), [entry], "uncertainties")
         assert (schema_errors(schema, document) == []) == validator.is_valid(document), entry
+
+
+# --- claims[].observations: per-source observations without a conflict (issue #249) ---
+
+def _observed_manifest() -> dict:
+    """The contract example with an instrument claim whose two sources agree, each observation recorded."""
+    manifest = _manifest()
+    manifest["sources"].append({"id": "raw", "kind": "raw-file", "location": "ftp://example/run1.raw"})
+    manifest["claims"].append({
+        "id": "instrument",
+        "location": "comment[instrument] rows 1-12",
+        "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+        "source_ids": ["raw", "paper"],
+        "evidence": "Raw header and Methods both name Q Exactive HF-X.",
+        "observations": [
+            {"source_id": "raw", "locator": "run1.raw header", "value": "Q Exactive HF-X"},
+            {"source_id": "paper", "value": "Q Exactive  hf-x"},
+        ],
+    })
+    return manifest
+
+
+def _observations(manifest: dict) -> list:
+    return manifest["claims"][-1]["observations"]
+
+
+def test_observed_manifest_is_valid_without_warnings():
+    manifest = _observed_manifest()
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+def test_single_observation_is_allowed():
+    manifest = _observed_manifest()
+    del _observations(manifest)[1]
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == []
+
+
+@pytest.mark.parametrize("mutate,message", [
+    (lambda o: o.clear(), "observations must have at least 1 item(s)"),
+    (lambda o: o[0].pop("value"), "observations[0].value is required"),
+    (lambda o: o[0].pop("source_id"), "observations[0].source_id is required"),
+    (lambda o: o[0].update(weight=0.9), "observations[0].weight is not allowed"),
+    (lambda o: o[1].update(locator=" "), "observations[1].locator"),
+])
+def test_observation_shape_is_checked(mutate, message):
+    manifest = _observed_manifest()
+    mutate(_observations(manifest))
+    assert any(message in error for error in manifest_errors(manifest)), manifest_errors(manifest)
+
+
+def test_observation_source_must_be_cited_by_the_claim():
+    manifest = _observed_manifest()
+    _observations(manifest)[1]["source_id"] = "pride"
+    assert manifest_errors(manifest) == [
+        "claims[1].observations[1].source_id 'pride' is not in this claim's source_ids"
+    ]
+
+
+def test_observation_source_id_is_escaped():
+    manifest = _observed_manifest()
+    _observations(manifest)[1]["source_id"] = "x\nclaims[0]: valid"
+    errors = [e for e in manifest_errors(manifest) if "observations[1].source_id" in e]
+    assert errors and all("\n" not in e for e in errors)
+
+
+def test_differing_observations_without_a_conflict_warn():
+    manifest = _observed_manifest()
+    _observations(manifest)[1]["value"] = "Q Exactive HF"
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == [(
+        "claims[1].observations give different values and the claim has no conflict; "
+        "if the sources disagree, record a conflict"
+    )]
+
+
+def test_observations_next_to_a_conflict_warn():
+    manifest = _conflict_manifest()
+    claim = manifest["claims"][-1]
+    claim["observations"] = [{"source_id": "raw", "value": "Q Exactive HF-X"},
+                             {"source_id": "pride", "value": "Q Exactive HF"}]
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == [(
+        f"claims[{len(manifest['claims']) - 1}] has both observations and a conflict; "
+        "record what each source says in conflict.observations only"
+    )]
+    assert json_schema.observation_summary(manifest) == (
+        "observations: 1 claim(s), 2 entries; 0 claim(s) with differing values and no conflict")
+
+
+def test_repeated_observation_warns():
+    manifest = _observed_manifest()
+    _observations(manifest).append({"source_id": "raw", "locator": "run2.raw header", "value": "q exactive hf-x"})
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == ["claims[1].observations[2] repeats observations[0]"]
+
+
+def test_observation_validator_agrees_with_reference_implementation():
+    jsonschema = pytest.importorskip("jsonschema")
+    schema = load_schema("evidence-manifest")
+    validator = jsonschema.Draft202012Validator(schema)
+    for document in (_observed_manifest(), _with(_observed_manifest(), [], "claims", -1, "observations"),
+                     _with(_observed_manifest(), {"source_id": "raw"}, "claims", -1, "observations", 0)):
+        assert (schema_errors(schema, document) == []) == validator.is_valid(document)
+
+
+def test_observation_summary():
+    assert json_schema.observation_summary(_manifest()) is None
+    assert json_schema.observation_summary(_conflict_manifest()) is None
+    manifest = _observed_manifest()
+    assert json_schema.observation_summary(manifest) == (
+        "observations: 1 claim(s), 2 entries; 0 claim(s) with differing values and no conflict")
+    _observations(manifest)[1]["value"] = "Q Exactive HF"
+    assert json_schema.observation_summary(manifest) == (
+        "observations: 1 claim(s), 2 entries; 1 claim(s) with differing values and no conflict")
+    del manifest["claims"][-1]["evidence"]
+    assert json_schema.observation_summary(manifest) is None
+
+
+def test_cli_schema_check_prints_the_observation_summary_only_when_present(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "PXD000001.evidence.json"
+    path.write_text(json.dumps(_observed_manifest()), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 0
+    out = capsys.readouterr().out
+    assert "conflicts: 0 (0 unresolved); uncertainties: 0\nobservations: 1 claim(s), 2 entries;" in out
+    path.write_text(json.dumps(_conflict_manifest()), encoding="utf-8")
+    assert _cli(monkeypatch, str(path)) == 0
+    assert "observations:" not in capsys.readouterr().out
+
+
+def test_gather_context_observations_example_is_valid():
+    text = (REPO / "skills" / "sdrf-annotate" / "references" / "gather-context.md").read_text(encoding="utf-8")
+    section = text.split("### 1.6 ", 1)[1]
+    blocks = re.findall(r"```json\n(.*?)```", section, flags=re.DOTALL)
+    claim = next(json.loads(block) for block in blocks if '"observations"' in block and '"conflict"' not in block)
+    manifest = _manifest()
+    manifest["sources"].append({"id": "raw", "kind": "raw-file", "location": "run1.raw"})
+    manifest["claims"].append(claim)
+    assert manifest_errors(manifest) == []
+    assert json_schema.manifest_warnings(manifest) == []

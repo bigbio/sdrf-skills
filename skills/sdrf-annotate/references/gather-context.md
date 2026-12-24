@@ -501,6 +501,28 @@ decides the value; the last two override the sources.
   `chosen` is the claim's `value`, and each `rejected` entry repeats an observation that was not chosen. When
   the observations differ, `rule` is required, and with `status: resolved` so is `rejected`. `schema-check`
   fails on any of these.
+- When the cited sources agree, the claim may say what each one states in its own optional `observations`
+  (same entry shape as in `conflict`; not weighted). A reader can then tell which source gives the value and
+  count the sources that agree. Each `source_id` must be one of the claim's `source_ids` (`schema-check` fails
+  otherwise). Write each value as the source states it; `schema-check` does not compare it with the claim's
+  ontology-form `value`. If these observations give different values, `schema-check` warns. The warning
+  compares wording only: check whether the sources really disagree. A real disagreement goes in a `conflict`; a
+  finer value written next to a coarser one (`frontal cortex` and `brain`) or the same value in other words is no
+  conflict and stays in `observations`. A claim with a `conflict` keeps all observations there, not in a second
+  `observations` list (`schema-check` warns), and repeated entries (same source and value) also warn.
+
+  ```json
+  {
+    "location": "comment[instrument] rows 1-12",
+    "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+    "source_ids": ["raw", "paper"],
+    "evidence": "run1.raw header and the paper's Methods both name Q Exactive HF-X",
+    "observations": [
+      {"source_id": "raw", "locator": "run1.raw instrument header", "value": "Q Exactive HF-X"},
+      {"source_id": "paper", "locator": "Methods, LC-MS/MS", "value": "Q Exactive HF-X"}
+    ]
+  }
+  ```
 - `status: unresolved` when the rule's order does not settle it (two sources of the same rank disagree, or the
   higher one is ambiguous); `rule` still names the column class: write a reserved word where the column allows one, or list the column in `limitations` or
   `uncertainties` (`{"column", "reason", "candidate_sources"}`), so a person can settle it. `schema-check`

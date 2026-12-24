@@ -153,9 +153,9 @@ warning, not an error, so that manifests written before the list existed stay va
 
 def manifest_warnings(manifest: Any) -> list[str]:
     """Advisories that do not make a manifest invalid (`sdrf-tools schema-check` prints them): source kinds,
-    then conflict entries. Keep this the single entry point and add new advisories as private helpers: a
+    then claim observations, then conflict entries. Keep this the single entry point and add new advisories as private helpers: a
     second definition would silently replace this one (tests/test_json_schema.py checks there is one)."""
-    return _kind_warnings(manifest) + _conflict_warnings(manifest)
+    return _kind_warnings(manifest) + _observation_warnings(manifest) + _conflict_warnings(manifest)
 
 
 def _kind_warnings(manifest: Any) -> list[str]:
@@ -174,8 +174,8 @@ def _kind_warnings(manifest: Any) -> list[str]:
 
 def manifest_errors(manifest: Any) -> list[str]:
     """Schema errors of an evidence manifest, plus the rules a JSON Schema cannot state: claims that
-    cite a source id the manifest does not define, locator keys that are not cited sources, the
-    cross-references of `conflict` entries, and the scope rules of `sdrf-tools manifest-scope` (which apply only to claims that have `scope`)."""
+    cite a source id the manifest does not define, locator keys and observation source ids that are not
+    cited sources, the cross-references of `conflict` entries, and the scope rules of `sdrf-tools manifest-scope` (which apply only to claims that have `scope`)."""
     errors = schema_errors(load_schema("evidence-manifest"), manifest)
     if errors or not isinstance(manifest, dict):
         return errors
@@ -187,6 +187,10 @@ def manifest_errors(manifest: Any) -> list[str]:
         for source_id in claim.get("locators", {}):
             if source_id not in claim["source_ids"]:
                 errors.append(f"claims[{index}].locators has key '{source_id}', which is not in this claim's source_ids")
+        for obs_index, observation in enumerate(claim.get("observations", [])):
+            if observation["source_id"] not in claim["source_ids"]:
+                errors.append(f"claims[{index}].observations[{obs_index}].source_id {observation['source_id']!a} "
+                              "is not in this claim's source_ids")
     return errors + _conflict_errors(manifest) + _scope_errors(manifest)
 
 
@@ -337,6 +341,56 @@ def conflict_summary(manifest: Any) -> str | None:
     line = f"conflicts: {len(conflicts)} ({len(unresolved)} unresolved"
     line += f": {', '.join(ascii(column) for column in columns)})" if columns else ")"
     return line + f"; uncertainties: {len(manifest.get('uncertainties', []))}"
+
+
+def _differing_without_conflict(claim: dict[str, Any]) -> bool:
+    """Observations that give more than one value (folded) on a claim without a `conflict`."""
+    return "conflict" not in claim and len({_fold(o["value"]) for o in claim.get("observations") or []}) > 1
+
+
+def observation_summary(manifest: Any) -> str | None:
+    """One line counting the claims with per-source `observations`, their entries, and the claims without a
+    `conflict` whose observations give more than one value (each of these also gets a warning); None when no claim has observations or the manifest has schema errors, so the output
+    for manifests without them does not change."""
+    if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
+        return None
+    observed = [claim for claim in manifest["claims"] if "observations" in claim]
+    if not observed:
+        return None
+    entries = sum(len(claim["observations"]) for claim in observed)
+    differing = sum(1 for claim in observed
+                    if _differing_without_conflict(claim))
+    return (f"observations: {len(observed)} claim(s), {entries} entries; "
+            f"{differing} claim(s) with differing values and no conflict")
+
+
+def _observation_warnings(manifest: Any) -> list[str]:
+    """Advisories on claim `observations`: an entry that repeats an earlier one (same source, same value); a claim
+    that also has a `conflict`, whose own observations are where each source's value belongs; and observations
+    that give more than one value on a claim without a `conflict` (either the sources disagree and the disagreement
+    belongs in `conflict`, or they give one value in different words). Returns nothing for a manifest with schema
+    errors."""
+    if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
+        return []
+    warnings: list[str] = []
+    for index, claim in enumerate(manifest["claims"]):
+        observations = claim.get("observations")
+        if not observations:
+            continue
+        seen: dict[tuple[str, str], int] = {}
+        for obs_index, observation in enumerate(observations):
+            key = (observation["source_id"], _fold(observation["value"]))
+            if key in seen:
+                warnings.append(f"claims[{index}].observations[{obs_index}] repeats observations[{seen[key]}]")
+            else:
+                seen[key] = obs_index
+        if "conflict" in claim:
+            warnings.append(f"claims[{index}] has both observations and a conflict; "
+                            "record what each source says in conflict.observations only")
+        elif _differing_without_conflict(claim):
+            warnings.append(f"claims[{index}].observations give different values and the claim has no conflict; "
+                            "if the sources disagree, record a conflict")
+    return warnings
 
 
 def _location_columns(claim: dict[str, Any]) -> list[str]:

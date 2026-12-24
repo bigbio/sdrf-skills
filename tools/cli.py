@@ -346,8 +346,11 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
     if not errors:
         print(f"{args.file}: valid {schema}")
         if schema == "evidence-manifest":
-            from tools.json_schema import conflict_summary
+            from tools.json_schema import conflict_summary, observation_summary
             print(conflict_summary(document))
+            observed = observation_summary(document)
+            if observed:
+                print(observed)
         return 0
     print(f"{args.file}: {len(errors)} problem(s) against the {schema} schema:")
     for error in errors:
