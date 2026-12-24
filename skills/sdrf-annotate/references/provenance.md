@@ -90,6 +90,13 @@ The moments follow SKILL.md Step 9.5:
 - `sdrf-tools provenance summary <record> [--trail]` shows the decision trail: the changed cells
   grouped by reason (finding with its category, severity and resolution; claim with its sources),
   and with `--trail` every changed value with its entry and reason.
+- `sdrf-tools provenance errors <dir> [--model TEXT] [--min-files N] [--json]` says which model makes which
+  errors over many records: per producing model the findings that were acted on (by severity, error class
+  and column) and the values a later `revise` or `manual-edit` changed. Counts are files, not cells. An
+  error belongs to the last entry that wrote the column; a `bulk-update` is not an error. A model whose
+  files only a format gate reviewed has no findings, not no errors: read the reviewer next to it, and
+  compare two models only under the same reviewer. This is why `--model`, `error_class` and
+  `--addresses ...=fixed` matter when you append.
 
 ## QC metrics on each entry
 

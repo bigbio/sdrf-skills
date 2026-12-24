@@ -22,7 +22,7 @@ Usage:
   python -m tools manifest-coverage <sdrf> <manifest> # columns with values but no evidence claim
   python -m tools manifest-scope <sdrf> <manifest>  # cells each scoped claim resolves to, and value mismatches
   python -m tools digest <file.sdrf.tsv>            # content SHA-256 (CRLF and lone CR folded to LF)
-  python -m tools provenance append|check|summary   # the SDRF's provenance record (<stem>.provenance.json)
+  python -m tools provenance append|check|summary|errors   # the SDRF's provenance record (<stem>.provenance.json)
   python -m tools audit-existing <file.sdrf.tsv>    # audit an already-annotated dataset
   python -m tools audit-corpus --root <bigbio> [--accessions list.txt]  # campaign/corpus triage
   python -m tools bruker-dia <url|path>             # DIA windows from Bruker analysis.tdf
@@ -501,6 +501,12 @@ def cmd_provenance(args: argparse.Namespace) -> int:
             corpus = summarise(args.paths, trail=args.trail)
             print(json.dumps(corpus.to_dict(), indent=2) if args.json else corpus.render())
             return corpus.exit_code
+        if args.provenance_command == "errors":
+            from tools.error_stats import collect
+            stats = collect(args.paths)
+            print(json.dumps(stats.to_dict(args.model, args.min_files), indent=2, ensure_ascii=False) if args.json
+                  else stats.render(args.model, args.min_files, args.top))
+            return stats.exit_code
         if args.reasons_template:
             if not args.diff_from:
                 print("error: --reasons-template needs --diff-from <the SDRF before the step>", file=sys.stderr)
@@ -1161,6 +1167,16 @@ def main() -> None:
     ps.add_argument("--trail", action="store_true",
                     help="Also list every changed-value group: entry, actor, column, from -> to, cells, reason")
     ps.add_argument("--json", action="store_true", help="Machine-readable output")
+    pe = prov_sub.add_parser(
+        "errors",
+        help="Which model makes which errors: findings that were acted on and values corrected later, per producing "
+             "model, column and error class",
+    )
+    pe.add_argument("paths", nargs="+", help="Records, or directories searched for *.provenance.json")
+    pe.add_argument("--model", help="Only models whose name contains this text")
+    pe.add_argument("--min-files", type=int, default=0, help="Only models that wrote at least this many files")
+    pe.add_argument("--top", type=int, default=10, help="Columns and values per model in the text output (default 10)")
+    pe.add_argument("--json", action="store_true", help="Machine-readable output, not shortened")
 
     # reconcile
     p = subparsers.add_parser(

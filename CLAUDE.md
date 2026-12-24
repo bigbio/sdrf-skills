@@ -44,6 +44,7 @@ sdrf-tools --help   # check, structure, contract, build, score, completeness, qc
                          # bruker-dia, search-params, manifest-scope, digest, provenance, conflict-backfill
 sdrf-tools qc X.sdrf.tsv --json -o qc.json   # QC metrics (qc/1, tools/qc.py); then
 sdrf-tools provenance append X.sdrf.tsv ... --qc qc.json   # stores them in the entry (schema_version 3)
+sdrf-tools provenance errors datasets/ --min-files 10   # which model makes which errors (tools/error_stats.py)
 ```
 
 `python` is an alias to `python3` here, not a binary — skills invoke bare `python`, assuming an
