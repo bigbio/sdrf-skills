@@ -791,21 +791,28 @@ METRIC_NAMES = (
 
 def _survival_rows(old: list[list[str]], new: list[list[str]], old_at: dict[tuple[str, int], int],
                    new_at: dict[tuple[str, int], int]) -> list[tuple[list[str] | None, list[str] | None]]:
-    """(agent row, curated row) pairs; None where one side has no partner. Rows are matched by data file
-    (and label) as `provenance diff` matches them. Rows left over on both sides are then paired in file
-    order when both sides have the same number left over, so a corrected data file name compares the
+    """(agent row, curated row) pairs; None where one side has no partner. Rows are matched in stages:
+    first by data file and label when both sides have a label column, so that removing one channel of a
+    multiplexed file keeps the other channels matched by identity; then the rows left over by data file
+    (and occurrence), as `provenance diff` matches them. Rows still left over on both sides are paired
+    in file order when both sides have the same number left, so a corrected data file name compares the
     row's other cells instead of counting the whole row as removed. Without a data file column on both
     sides, rows are matched by position."""
-    from tools.provenance import DATA_FILE, LABEL, _labels_per_file, _row_keys
+    from tools.provenance import DATA_FILE, LABEL, _row_keys
     by_position = DATA_FILE not in old_at or DATA_FILE not in new_at
-    by_label = (not by_position and LABEL in old_at and LABEL in new_at
-                and _labels_per_file(old, old_at) == _labels_per_file(new, new_at))
-    old_rows = dict(zip(_row_keys(old, {} if by_position else old_at, by_label), old[1:]))
-    new_rows = dict(zip(_row_keys(new, {} if by_position else new_at, by_label), new[1:]))
-    pairs: list[tuple[list[str] | None, list[str] | None]] = [
-        (row, new_rows[key]) for key, row in old_rows.items() if key in new_rows]
-    old_left = [row for key, row in old_rows.items() if key not in new_rows]
-    new_left = [row for key, row in new_rows.items() if key not in old_rows]
+    pairs: list[tuple[list[str] | None, list[str] | None]] = []
+    old_left, new_left = old[1:], new[1:]
+
+    def match(old_rows: list[list[str]], new_rows: list[list[str]], by_label: bool):
+        o_at, n_at = ({}, {}) if by_position else (old_at, new_at)
+        o = dict(zip(_row_keys([old[0], *old_rows], o_at, by_label), old_rows))
+        n = dict(zip(_row_keys([new[0], *new_rows], n_at, by_label), new_rows))
+        pairs.extend((row, n[key]) for key, row in o.items() if key in n)
+        return ([row for key, row in o.items() if key not in n], [row for key, row in n.items() if key not in o])
+
+    if not by_position and LABEL in old_at and LABEL in new_at:
+        old_left, new_left = match(old_left, new_left, True)
+    old_left, new_left = match(old_left, new_left, False)
     if len(old_left) == len(new_left):
         return pairs + list(zip(old_left, new_left))
     return pairs + [(row, None) for row in old_left] + [(None, row) for row in new_left]

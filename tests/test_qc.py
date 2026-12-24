@@ -822,6 +822,16 @@ class TestSurvival:
         assert r["value"] == round(5 / 6, 4)
         assert r["changed_by_column"] == {"comment[data file]": 1}
 
+    def test_removed_channel_keeps_the_other_channels_matched_by_label(self, tmp_path):
+        rows = "source name\tcomment[data file]\tcomment[label]\n"
+        agent = tmp_path / "agent.sdrf.tsv"
+        agent.write_text(rows + "s1\ta.raw\tTMT126\ns2\ta.raw\tTMT127\n")
+        curated = tmp_path / "curated.sdrf.tsv"
+        curated.write_text(rows + "s2\ta.raw\tTMT127\n")
+        r = qc.survival(agent, curated)
+        assert (r["values"], r["changed"], r["removed"]) == (6, 3, 3)
+        assert r["value"] == 0.5
+
     def test_removed_row_with_no_partner_counts_as_removed(self, tmp_path):
         rows = "source name\tcomment[data file]\n"
         agent = tmp_path / "agent.sdrf.tsv"
