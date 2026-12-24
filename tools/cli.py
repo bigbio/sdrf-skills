@@ -7,6 +7,7 @@ Usage:
   python -m tools score <file.sdrf.tsv>           # quality scoring
   python -m tools completeness <sdrf...> [--json]  # distance from template completeness (completeness/1)
   python -m tools qc <sdrf> [--manifest M] [--json] # QC metrics (qc/1) for a provenance entry
+  python -m tools survival <agent> <curated> [--json] # share of an agent's values a curator kept (survival/1)
   python -m tools fix <file.sdrf.tsv> [-o out]    # auto-fix
   python -m tools benchmark <PXD1> <file2> ...    # benchmark suite
   python -m tools verify <ACCESSION> [--label L]   # verify single term
@@ -144,6 +145,11 @@ def cmd_qc(args: argparse.Namespace) -> int:
     from tools.qc import main as qc_main
     return qc_main(args.sdrf_file, args.templates, args.manifest, ols=args.ols, parse_sdrf=not args.no_parse_sdrf,
                    as_json=args.json, out=args.out)
+
+
+def cmd_survival(args: argparse.Namespace) -> int:
+    from tools.qc import survival_main
+    return survival_main(args.agent_sdrf, args.curated_sdrf, as_json=args.json)
 
 
 def cmd_fix(args: argparse.Namespace) -> int:
@@ -872,6 +878,15 @@ def main() -> None:
                    help="Machine-readable output (schema: tools/schemas/qc-report.schema.json)")
     p.add_argument("-o", "--out", default=None, help="Also write the JSON report to this file")
 
+    # survival
+    p = subparsers.add_parser(
+        "survival",
+        help="Share of the values of an agent's SDRF version that a later curated version kept (survival/1)",
+    )
+    p.add_argument("agent_sdrf", metavar="agent-sdrf", help="The SDRF as the agent left it")
+    p.add_argument("curated_sdrf", metavar="curated-sdrf", help="A later version a curator corrected")
+    p.add_argument("--json", action="store_true", help="Machine-readable output")
+
     # fix
     p = subparsers.add_parser("fix", help="Auto-fix common SDRF errors")
     p.add_argument("sdrf_file")
@@ -1268,6 +1283,7 @@ def main() -> None:
         "score": cmd_score,
         "completeness": cmd_completeness,
         "qc": cmd_qc,
+        "survival": cmd_survival,
         "fix": cmd_fix,
         "benchmark": cmd_benchmark,
         "massive-files": cmd_massive_files,

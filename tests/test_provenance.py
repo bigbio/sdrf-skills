@@ -560,6 +560,28 @@ def test_summary_counts_error_classes_by_resolution(tmp_path):
     assert "error class" not in summarise([tmp_path]).render()
 
 
+def test_summary_counts_findings_by_severity_and_revise_rounds(tmp_path):
+    doc = full_record()
+    summary = summarise_one(doc)
+    assert summary.findings_by_severity == {"blocker": {"fixed": 1}, "minor": {"deferred": 1}}
+    assert summary.revise_rounds == 1
+    text = summary.render()
+    assert "  revise rounds: 1" in text and "  findings by severity blocker: fixed 1" in text
+    _publish(tmp_path / "a", doc)
+    _publish(tmp_path / "b", {**record(entry(0, "annotate", None, C)), "dataset": "PXD000002"})
+    corpus = summarise([tmp_path])
+    totals = corpus.totals()
+    assert totals["findings_by_severity"] == {"blocker": {"fixed": 1}, "minor": {"deferred": 1}}
+    assert totals["records_per_revise_rounds"] == {"0": 1, "1": 1}
+    assert totals["qc_final"] == {}
+    text = corpus.render()
+    assert "records per number of revise rounds: 0 1, 1 1" in text
+    assert "findings per severity: blocker fixed 1; minor deferred 1" in text
+    # a record without findings or revise entries prints neither line
+    assert "severity" not in summarise_one(record(entry(0, "annotate", None, A))).render()
+    assert "revise rounds" not in summarise_one(record(entry(0, "annotate", None, A))).render()
+
+
 def _times(monkeypatch):
     ticks = iter(f"2026-12-21T10:00:{s:02d}Z" for s in range(60))
     monkeypatch.setattr(provenance, "now_utc", lambda: next(ticks))

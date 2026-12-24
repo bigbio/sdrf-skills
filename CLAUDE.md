@@ -39,7 +39,7 @@ git submodule update --init --recursive     # restore pinned state (what you usu
 git submodule update --remote --recursive   # advance to upstream tip; leaves a dirty gitlink
 
 # tools CLI: `sdrf-tools` console script after `pip install -e .`; `python -m tools` also works from the repo root
-sdrf-tools --help   # check, structure, contract, build, score, completeness, qc, fix, benchmark, massive-files,
+sdrf-tools --help   # check, structure, contract, build, score, completeness, qc, survival, fix, benchmark, massive-files,
                          # verify, cellline, review-gate, reconcile, audit-existing, curated,
                          # bruker-dia, search-params, manifest-scope, digest, provenance, conflict-backfill
 sdrf-tools qc X.sdrf.tsv --json -o qc.json   # QC metrics (qc/1, tools/qc.py); then

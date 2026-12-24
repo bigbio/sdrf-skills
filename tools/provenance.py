@@ -1912,6 +1912,13 @@ class RecordSummary:
     trail: list[dict[str, Any]] | None = None
     #: The qc block of every entry that has one: {entry, step, actor, metric_version, values}.
     qc: list[dict[str, Any]] = field(default_factory=list)
+    #: Severity (lower-cased) -> resolution -> count, over every finding of every review.
+    findings_by_severity: dict[str, dict[str, int]] = field(default_factory=dict)
+    #: Number of revise entries: how many times the producer answered a review.
+    revise_rounds: int = 0
+    #: Producer models and actor versions (bundle version and commit) of the entries before the last qc
+    #: block, and the month of that block: the groups `CorpusSummary.qc_final` aggregates by.
+    qc_final_groups: dict[str, list[str]] = field(default_factory=dict)
 
     @classmethod
     def of(cls, path: str, record: dict[str, Any], manifest: dict[str, Any] | None = None,
@@ -1926,11 +1933,13 @@ class RecordSummary:
                 models[actor["role"]].add(actor["model"])
         findings: dict[str, Counter[str]] = defaultdict(Counter)
         classes: dict[str, Counter[str]] = defaultdict(Counter)
+        severities: dict[str, Counter[str]] = defaultdict(Counter)
         resolutions = effective_resolutions(record)
         for (i, k), resolution in resolutions.items():
             finding = entries[i]["review"]["findings"][k]
             findings[finding["category"].strip().lower()][resolution] += 1
             classes[finding.get("error_class", UNCLASSIFIED)][resolution] += 1
+            severities[finding["severity"].strip().lower()][resolution] += 1
         reviews = [e for e in entries if e["step"] == "review"]
         decisions: dict[str, dict[str, Any]] = {}
         kinds: Counter[str] = Counter({kind: 0 for kind in REASON_KINDS})
@@ -1988,6 +1997,9 @@ class RecordSummary:
                  "metric_version": e["qc"]["metric_version"], "values": e["qc"]["values"],
                  **({"context": e["qc"]["context"]} if "context" in e["qc"] else {})}
                 for i, e in enumerate(entries) if "qc" in e],
+            findings_by_severity={s: dict(sorted(r.items())) for s, r in sorted(severities.items())},
+            revise_rounds=sum(e["step"] == "revise" for e in entries),
+            qc_final_groups=_qc_final_groups(entries),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -2059,7 +2071,11 @@ class RecordSummary:
         if self.human_edits_after_review:
             lines.append("  final content has a person's edits that no review entry covers: entries "
                          + ", ".join(map(str, self.human_edits_after_review)))
+        if self.revise_rounds:
+            lines.append(f"  revise rounds: {self.revise_rounds}")
         lines.append(f"  cells changed (as recorded): {self.cells_changed}")
+        for severity, counts in self.findings_by_severity.items():
+            lines.append(f"  findings by severity {severity}: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
         for category, counts in self.findings.items():
             lines.append(f"  findings {category}: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
         if set(self.findings_by_error_class) - {UNCLASSIFIED}:  # an older record has nothing to show
@@ -2086,7 +2102,12 @@ class CorpusSummary:
         findings: dict[str, Counter[str]] = defaultdict(Counter)
         classes: dict[str, Counter[str]] = defaultdict(Counter)
         rounds: Counter[int] = Counter()
+        revise_rounds: Counter[int] = Counter()
+        severities: dict[str, Counter[str]] = defaultdict(Counter)
         for summary in self.records:
+            revise_rounds[summary.revise_rounds] += 1
+            for severity, counts in summary.findings_by_severity.items():
+                severities[severity].update(counts)
             for model in summary.models.get("producer", []):
                 producing[model].add(summary.dataset)
             for model in summary.models.get("reviewer", []):
@@ -2123,14 +2144,37 @@ class CorpusSummary:
             "datasets_final_content_human_edited_after_review": human_datasets,
             "datasets_final_content_human_edited_after_review_share": (
                 round(human_datasets / len(dataset_reviewed), 4) if dataset_reviewed else None),
+            "records_per_revise_rounds": {str(k): v for k, v in sorted(revise_rounds.items())},
             "findings_by_category": {c: dict(sorted(r.items())) for c, r in sorted(findings.items())},
+            "findings_by_severity": {c: dict(sorted(r.items())) for c, r in sorted(severities.items())},
             "findings_by_error_class": {c: dict(sorted(r.items())) for c, r in sorted(classes.items())},
             "findings_fixed_by_category": {c: r["fixed"] for c, r in sorted(findings.items()) if r.get("fixed")},
             "cells_changed": sum(s.cells_changed for s in self.records),
             "cells_changed_by_reason_kind": by_kind,
             "cells_with_recorded_reason_share": (
                 round((cells - by_kind["unrecorded"]) / cells, 4) if cells else None),
+            "qc_final": self.qc_final(),
         }
+
+    def qc_final(self) -> dict[str, Any]:
+        """The last qc block of each record, aggregated per metric_version (values of different versions are
+        not comparable): over all records and per group (QC_GROUPINGS). A record with several producer
+        models or versions counts in each of their groups."""
+        out: dict[str, Any] = {}
+        by_version: dict[str, list[RecordSummary]] = defaultdict(list)
+        for summary in self.records:
+            if summary.qc:
+                by_version[summary.qc[-1]["metric_version"]].append(summary)
+        for version, summaries in sorted(by_version.items()):
+            result: dict[str, Any] = {"all": _qc_means([s.qc[-1] for s in summaries])}
+            for grouping in QC_GROUPINGS:
+                groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+                for s in summaries:
+                    for group in s.qc_final_groups.get(grouping, ["none"]):
+                        groups[group].append(s.qc[-1])
+                result[grouping] = {g: _qc_means(blocks) for g, blocks in sorted(groups.items())}
+            out[version] = result
+        return out
 
     def to_dict(self) -> dict[str, Any]:
         return {"totals": self.totals(), "records": [s.to_dict() for s in self.records], "invalid": self.invalid,
@@ -2156,6 +2200,7 @@ class CorpusSummary:
             for key, title in (("datasets_per_producing_model", "datasets per producing model"),
                                ("datasets_per_reviewing_model", "datasets per reviewing model"),
                                ("records_per_review_rounds", "records per number of review rounds"),
+                               ("records_per_revise_rounds", "records per number of revise rounds"),
                                ("findings_fixed_by_category", "findings fixed per category")):
                 if t[key]:
                     lines.append(f"  {title}: " + ", ".join(f"{k} {v}" for k, v in t[key].items()))
@@ -2163,7 +2208,11 @@ class CorpusSummary:
                 lines.append("  findings per error class: " + "; ".join(
                     f"{c} " + ", ".join(f"{k} {v}" for k, v in r.items())
                     for c, r in t["findings_by_error_class"].items()))
+            if t["findings_by_severity"]:
+                lines.append("  findings per severity: " + "; ".join(
+                    f"{c} " + ", ".join(f"{k} {v}" for k, v in r.items()) for c, r in t["findings_by_severity"].items()))
             lines.append(f"  cells changed: {t['cells_changed']}")
+            lines += _render_qc_final(t["qc_final"])
             if t["cells_with_recorded_reason_share"] is not None:
                 lines.append("  cells changed per reason kind: " + ", ".join(
                     f"{k} {v}" for k, v in t["cells_changed_by_reason_kind"].items() if v)
@@ -2174,6 +2223,51 @@ class CorpusSummary:
                           + "\n".join(f"  - {e}" for e in errors))
         blocks += [f"no *{RECORD_SUFFIX} found under {path}" for path in self.empty]
         return "\n\n".join(blocks)
+
+
+def _qc_final_groups(entries: list[dict[str, Any]]) -> dict[str, list[str]]:
+    """The groups the last qc block of a record is aggregated by: the producer models and producer
+    versions (``actor.version``: for an sdrf-* agent the bundle version plus the commit) of the entries
+    up to it, and the month (YYYY-MM) it was recorded. Empty when no entry has a qc block."""
+    last = max((i for i, e in enumerate(entries) if "qc" in e), default=None)
+    if last is None:
+        return {}
+    producers = [e["actor"] for e in entries[: last + 1] if e["actor"]["role"] == "producer"]
+    return {
+        "producing_model": sorted({a["model"] for a in producers if "model" in a}) or ["none"],
+        "producer_version": sorted({f"{a['name']} {a['version']}" for a in producers if "version" in a}) or ["none"],
+        "month": [entries[last]["recorded_at"][:7]],
+    }
+
+
+#: The groupings of `CorpusSummary.qc_final`.
+QC_GROUPINGS = ("producing_model", "producer_version", "month")
+
+
+def _qc_means(blocks: list[dict[str, Any]]) -> dict[str, Any]:
+    """Per metric: the mean of the numeric values, or for a pass/fail metric the share that passed, over
+    the blocks that have a value; `n` per metric says how many had one."""
+    names = list(dict.fromkeys(name for block in blocks for name in block["values"]))
+    means: dict[str, Any] = {}
+    for name in names:
+        values = [b["values"].get(name) for b in blocks]
+        values = [float(v) for v in values if v is not None and not isinstance(v, str)]
+        means[name] = {"mean": round(sum(values) / len(values), 4) if values else None, "n": len(values)}
+    return {"records": len(blocks), "metrics": means}
+
+
+def _render_qc_final(qc_final: dict[str, Any]) -> list[str]:
+    def means(block: dict[str, Any]) -> str:
+        shown = [f"{name} {'-' if m['mean'] is None else format(m['mean'], '.3f')}"
+                 for name, m in block["metrics"].items()]
+        return f"{block['records']} record(s): " + ", ".join(shown)
+    lines = []
+    for version, result in qc_final.items():
+        lines.append(f"  qc of the final entry ({version}), mean or pass share; all {means(result['all'])}")
+        for grouping in QC_GROUPINGS:
+            for group, block in result[grouping].items():
+                lines.append(f"    {grouping} {group}: {means(block)}")
+    return lines
 
 
 def _count_sets(groups: dict[str, set[str]]) -> dict[str, int]:

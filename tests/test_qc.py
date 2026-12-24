@@ -759,3 +759,131 @@ class TestReviewFindings:
                                           "validators": {"check": "pass", "parse_sdrf": "not run"}}
         assert record_errors(json.loads(path.read_text())) == []
         assert "[ontology structural; check pass, parse_sdrf not run]" in summarise([path]).render()
+
+
+# --- survival/1 -----------------------------------------------------------------------------------
+
+class TestSurvival:
+    def test_identical_versions_keep_every_value(self, tmp_path):
+        agent = write(tmp_path, FULL, name="agent.sdrf.tsv")
+        r = qc.survival(agent, write(tmp_path, FULL, name="curated.sdrf.tsv"))
+        assert r["metric_version"] == "survival/1"
+        assert (r["value"], r["changed"], r["unchanged"]) == (1.0, 0, r["values"])
+        assert r["agent_sha256"] == r["curated_sha256"]
+
+    def test_corrected_values_lower_the_share(self, tmp_path):
+        agent = write(tmp_path, FULL, name="agent.sdrf.tsv")
+        curated = write(tmp_path, changed(**{"characteristics[age]": ["41Y", "50Y"],
+                                             "characteristics[cell type]": ["kupffer cell"] * 2}),
+                        name="curated.sdrf.tsv")
+        r = qc.survival(agent, curated)
+        assert r["changed"] == 3 and r["removed"] == 0
+        assert r["changed_by_column"] == {"characteristics[cell type]": 2, "characteristics[age]": 1}
+        assert r["value"] == round((r["values"] - 3) / r["values"], 4)
+
+    def test_reordered_rows_and_surrounding_space_change_nothing(self, tmp_path):
+        agent = write(tmp_path, FULL, name="agent.sdrf.tsv")
+        flipped = {k: list(reversed(v)) for k, v in FULL.items()}
+        flipped["characteristics[organism part]"] = [" liver", "liver "]
+        r = qc.survival(agent, write(tmp_path, flipped, name="curated.sdrf.tsv"))
+        assert (r["value"], r["changed"]) == (1.0, 0)
+
+    def test_removed_column_counts_filled_and_added_cells_do_not(self, tmp_path):
+        cols = changed(**{"comment[collision energy]": ["not available"] * 2})
+        agent = write(tmp_path, cols, name="agent.sdrf.tsv")
+        curated_cols = {k: v for k, v in cols.items() if k != "characteristics[developmental stage]"}
+        curated_cols["comment[collision energy]"] = ["28 NCE", "not available"]
+        curated_cols["characteristics[mass]"] = ["1 ug"] * 2
+        r = qc.survival(agent, write(tmp_path, curated_cols, name="curated.sdrf.tsv"))
+        assert (r["changed"], r["removed"]) == (2, 2)
+        assert r["changed_by_column"] == {"characteristics[developmental stage]": 2}
+        assert (r["not_available_filled"], r["cells_added"]) == (1, 2)
+        # the agent's `not available` cells are not values
+        assert r["values"] == qc.survival(agent, agent)["values"]
+
+    def test_no_values_and_missing_file(self, tmp_path):
+        empty = tmp_path / "empty.sdrf.tsv"
+        empty.write_text("source name\tcomment[data file]\n\ta.raw\n")
+        assert qc.survival(empty, empty)["value"] == 1.0
+        blank = tmp_path / "blank.sdrf.tsv"
+        blank.write_text("source name\nnot available\n")
+        assert qc.survival(blank, blank)["value"] is None
+        with pytest.raises(qc.QCError, match="no such file"):
+            qc.survival(tmp_path / "nope.sdrf.tsv", blank)
+
+    def test_cli(self, tmp_path):
+        agent = write(tmp_path, FULL, name="agent.sdrf.tsv")
+        curated = write(tmp_path, changed(**{"characteristics[age]": ["41Y", "50Y"]}), name="curated.sdrf.tsv")
+        proc = subprocess.run([sys.executable, "-m", "tools", "survival", str(agent), str(curated), "--json"],
+                              capture_output=True, text=True, cwd=REPO, check=False)
+        assert proc.returncode == 0, proc.stderr
+        assert json.loads(proc.stdout)["changed"] == 1
+        proc = subprocess.run([sys.executable, "-m", "tools", "survival", str(agent), str(curated)],
+                              capture_output=True, text=True, cwd=REPO, check=False)
+        assert proc.returncode == 0 and "characteristics[age]: 1" in proc.stdout
+        proc = subprocess.run([sys.executable, "-m", "tools", "survival", str(agent), str(tmp_path / "x.tsv")],
+                              capture_output=True, text=True, cwd=REPO, check=False)
+        assert proc.returncode == 2 and "no such file" in proc.stderr
+
+
+# --- corpus aggregation of the final qc blocks ---------------------------------------------------
+
+def _qc_record(dataset: str, model: str, version: str, month: str, values: dict, metric_version: str = "qc/1") -> dict:
+    actor = {**AGENT, "model": model, "version": version}
+    qc_block = {"metric_version": metric_version, "artifact_sha256": "b" * 64,
+                "templates": [{"name": "ms-proteomics", "version": "1.1.0"}], "values": values}
+    return {"schema_version": 3, "dataset": dataset, "artifact": f"{dataset}.sdrf.tsv", "entries": [
+        {"index": 0, "step": "annotate", "recorded_at": f"{month}-01T00:00:00Z", "actor": actor,
+         "sha256_before": None, "sha256_after": "a" * 64,
+         "qc": {**qc_block, "artifact_sha256": "a" * 64, "values": {k: 0.0 for k in values}}},
+        {"index": 1, "step": "revise", "recorded_at": f"{month}-02T00:00:00Z", "actor": actor,
+         "sha256_before": "a" * 64, "sha256_after": "b" * 64,
+         "changes": {"columns": ["source name"], "cells_changed": 1}, "qc": qc_block},
+    ]}
+
+
+class TestQCFinal:
+    def corpus(self, *records):
+        return provenance.CorpusSummary(records=[provenance.RecordSummary.of(r["dataset"], r) for r in records])
+
+    def test_groups_the_last_block_per_record(self):
+        records = [
+            _qc_record("PXD1", "m-a", "1.0 (abc)", "2026-11", {"completeness": 0.5, "validation": True}),
+            _qc_record("PXD2", "m-a", "1.1 (def)", "2026-12", {"completeness": 1.0, "validation": False}),
+            _qc_record("PXD3", "m-b", "1.1 (def)", "2026-12", {"completeness": 0.75, "validation": None}),
+        ]
+        assert all(record_errors(r) == [] for r in records)
+        corpus = self.corpus(*records)
+        final = corpus.totals()["qc_final"]["qc/1"]
+        # the revise entry's block, not the annotate one (all zeros)
+        assert final["all"] == {"records": 3, "metrics": {"completeness": {"mean": 0.75, "n": 3},
+                                                          "validation": {"mean": 0.5, "n": 2}}}
+        assert final["producing_model"]["m-a"]["metrics"]["completeness"] == {"mean": 0.75, "n": 2}
+        assert final["producing_model"]["m-b"]["records"] == 1
+        assert set(final["producer_version"]) == {"sdrf-annotate 1.0 (abc)", "sdrf-annotate 1.1 (def)"}
+        assert final["month"]["2026-12"]["metrics"]["completeness"] == {"mean": 0.875, "n": 2}
+        text = corpus.render()
+        assert "qc of the final entry (qc/1), mean or pass share; all 3 record(s): completeness 0.750" in text
+        assert "    month 2026-11: 1 record(s): completeness 0.500, validation 1.000" in text
+
+    def test_metric_versions_are_not_mixed_and_records_without_qc_are_left_out(self):
+        no_qc = _qc_record("PXD4", "m-a", "1.0", "2026-12", {})
+        for e in no_qc["entries"]:
+            del e["qc"]
+        corpus = self.corpus(_qc_record("PXD1", "m-a", "1.0", "2026-12", {"completeness": 0.5}),
+                             _qc_record("PXD2", "m-a", "1.0", "2026-12", {"completeness": 1.0}, "qc/2"), no_qc)
+        final = corpus.totals()["qc_final"]
+        assert set(final) == {"qc/1", "qc/2"}
+        assert final["qc/1"]["all"]["metrics"]["completeness"]["mean"] == 0.5
+        assert corpus.records[2].qc_final_groups == {}
+
+    def test_actor_without_model_or_version_is_grouped_as_none(self):
+        rec = _qc_record("PXD1", "m-a", "1.0", "2026-12", {"completeness": 0.5})
+        for e in rec["entries"]:
+            e["actor"] = {"kind": "pipeline", "name": "p", "role": "producer"}
+        groups = provenance.RecordSummary.of("x", rec).qc_final_groups
+        assert groups == {"producing_model": ["none"], "producer_version": ["none"], "month": ["2026-12"]}
+
+    def test_no_qc_anywhere(self):
+        corpus = self.corpus(*[])
+        assert corpus.totals()["qc_final"] == {}

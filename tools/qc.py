@@ -59,6 +59,17 @@ Metrics (METRIC_VERSION = ``qc/1``)
 
 The evidence metrics are ``null`` when there is no evidence manifest (``--manifest``, else the
 sibling ``<stem>.evidence.json``).
+
+Survival (SURVIVAL_VERSION = ``survival/1``)
+--------------------------------------------
+``sdrf-tools survival <agent-sdrf> <curated-sdrf> [--json]`` compares two versions of one SDRF: the
+version an agent left and a later version a curator corrected. ``value`` is the share of the agent's
+values that the curator kept: cells of the agent version other than empty and ``not available`` whose
+value (surrounding space aside) is the same in the curated version. Rows and columns are matched as
+``provenance diff`` matches them (columns by name and occurrence, rows by data file and label), so
+reordering changes nothing; a cell in a row or column the curator removed counts as changed. Filled
+``not available`` cells and cells the curator added are counted apart; they do not lower the share.
+It is not part of the qc report: it needs a later version, so it is known only afterwards.
 """
 
 from __future__ import annotations
@@ -77,6 +88,7 @@ from tools.column_ontology_map import COLUMN_ONTOLOGY_MAP, UNIMOD_KNOWN, WRONG_R
 
 METRIC_VERSION = "qc/1"
 SCHEMA_VERSION = 1
+SURVIVAL_VERSION = "survival/1"
 
 #: The column classes the metrics are computed over. They follow the column classes of the
 #: "Weighing the sources" table in skills/sdrf-annotate/references/gather-context.md (acquisition;
@@ -765,6 +777,72 @@ METRIC_NAMES = (
     "validation", "ontology.valid", "design.checks",
     "evidence.coverage", "evidence.primary", "reserved.not_available",
 )
+
+
+# ---------------------------------------------------------------------------
+# Survival: the share of an agent's values a later curated version kept
+# ---------------------------------------------------------------------------
+
+def survival(agent: str | Path, curated: str | Path) -> dict[str, Any]:
+    """`survival/1` of the agent version `agent` against the later curated version `curated`."""
+    from tools.provenance import ProvenanceInputError, _compare, _read_table, column_name, sdrf_digest
+    for path in (agent, curated):
+        if not Path(path).is_file():
+            raise QCError(f"no such file: {path}")
+    try:
+        old = _read_table(Path(agent))
+        cmp = _compare(agent, curated)
+    except ProvenanceInputError as e:
+        raise QCError(str(e)) from e
+
+    def kept_value(value: str | None) -> bool:
+        return value is not None and bool(value.strip()) and value.strip().lower() != "not available"
+
+    values = sum(kept_value(cell) for row in old[1:] for cell in row[:len(old[0])])
+    changed = removed = filled = added = 0
+    per_column: dict[str, int] = {}
+    for key, _, was, now in cmp.cells:
+        if kept_value(was):
+            if now is not None and now.strip() == was.strip():
+                continue  # only surrounding space differs
+            changed += 1
+            removed += now is None
+            name = cmp.names[key]
+            per_column[name] = per_column.get(name, 0) + 1
+        elif was is not None and was.strip().lower() == "not available":
+            filled += kept_value(now)
+        elif was is None or not was.strip():
+            added += kept_value(now)
+    return {
+        "metric_version": SURVIVAL_VERSION,
+        "agent": str(agent), "agent_sha256": sdrf_digest(agent),
+        "curated": str(curated), "curated_sha256": sdrf_digest(curated),
+        "value": _r((values - changed) / values) if values else None,
+        "values": values, "unchanged": values - changed, "changed": changed,
+        "removed": removed,
+        "not_available_filled": filled,
+        "cells_added": added,
+        "changed_by_column": dict(sorted(per_column.items(), key=lambda item: (-item[1], column_name(item[0])))),
+    }
+
+
+def survival_main(agent: str, curated: str, as_json: bool = False) -> int:
+    """Exit 0 when the share was computed, 2 when it could not be."""
+    try:
+        report = survival(agent, curated)
+    except (QCError, OSError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    if as_json:
+        print(json.dumps(report, indent=1, ensure_ascii=False))
+        return 0
+    print(f"{curated} kept {report['unchanged']} of {report['values']} value(s) of {agent}: "
+          f"survival ({report['metric_version']}) {_show(report['value'])}")
+    print(f"  changed {report['changed']} (in removed rows or columns: {report['removed']}); "
+          f"not available filled: {report['not_available_filled']}; cells added: {report['cells_added']}")
+    for name, n in list(report["changed_by_column"].items())[:MAX_LISTED]:
+        print(f"    {name}: {n}")
+    return 0
 
 
 def _show(value: Any) -> str:
