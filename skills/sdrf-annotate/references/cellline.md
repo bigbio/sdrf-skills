@@ -31,7 +31,7 @@ offline mode or needs to enrich many SDRFs in one pass.
 
 - A single cell line lookup ("What is HeLa?" / "Look up CVCL_0030").
 - Enriching an SDRF where `characteristics[cell line]` is filled but the
-  Cellosaurus-derivable columns (organism, disease, sampling site, sex,
+  Cellosaurus-derivable columns (organism, organism part, disease, sampling site, sex,
   ancestry, age, developmental stage, cellosaurus accession/name) are blank,
   generic, or inconsistent.
 - Resolving ambiguous cell line names raised by `/sdrf-skills:sdrf-annotate`,
@@ -60,7 +60,8 @@ listed in Step 2a.
 | `characteristics[cellosaurus accession]` | `AC` / `accession` | Cellosaurus (`CVCL_XXXX`) |
 | `characteristics[cellosaurus name]` | `ID` / `identifier` | Cellosaurus |
 | `characteristics[disease]` | `DI` / `disease-list` (NCIt / ORDO) | MONDO / EFO / DOID — translate via OLS xrefs |
-| `characteristics[sampling site]` | `DR` (derived-from-site) / `derived-from` | UBERON / BTO |
+| `characteristics[organism part]` | tissue of origin: `CC   Derived from site` / `derived-from-site-list` when the site type is `In situ`; for a `Metastatic` site, the primary tissue (from the disease, or `sdrf-tools cellline lookup`). See 4.4. | UBERON |
+| `characteristics[sampling site]` | `CC   Derived from site` / `derived-from-site-list` (the `site` value; its `xref-list` carries the UBERON term) | UBERON / BTO |
 | `characteristics[ancestry category]` | `OX` / `species-list` population annotation | HANCESTRO |
 | `characteristics[developmental stage]` | `AG` / `age` (donor age class) | EFO |
 
@@ -204,18 +205,39 @@ Translation steps:
 5. Multiple `DI` lines → use the most specific one; record the others in
    `comment[disease history]` only if the template extends that column.
 
-### 4.4 Sampling site / cell type
+### 4.4 Organism part and sampling site
 
-Cellosaurus `DR` and `SX` describe origin tissue/cell type.
+Cellosaurus gives the site the cells were taken from in `CC   Derived from site: <type>; <site>; UBERON=<id>.`
+(JSON: `derived-from-site-list[].site`, with `site-type` and an UBERON `xref-list`). The `DR` lines are
+cross-references and `SX` is the sex; neither gives the site.
 
-- `characteristics[sampling site]` ← UBERON term for the tissue. Use OLS
-  `searchClasses(query="<site>", ontologyId="uberon")`. Fall back to BTO if
-  UBERON has no exact match.
-- If the source is a fluid (blood, plasma, ascites), use the UBERON term for
-  the fluid; do not invent a tissue.
-- If origin is "embryonic kidney" or "fetal liver", set
-  `characteristics[developmental stage]` to `embryonic` / `fetal` (EFO terms)
-  alongside the sampling site.
+- `characteristics[organism part]` is the **tissue of origin**: the UBERON term of the primary tissue of the
+  line. HeLa → `uterine cervix`, HEK293 → `kidney`, A549 → `lung`. When the site type is `In situ`, the
+  derived-from site is the primary tissue. When it is `Metastatic`, take the primary tissue from the disease
+  (MCF-7, invasive breast carcinoma → `breast`) or from `sdrf-tools cellline lookup`, which prints it as an
+  UBERON label and accession.
+- `characteristics[sampling site]` ← the derived-from site when it differs from the organism part
+  (MCF-7 → `pleural effusion`). Use the UBERON term from the Cellosaurus `xref-list`; fall back to an OLS
+  search (`searchClasses(query="<site>", ontologyId="uberon")`), then BTO.
+- **Never** write `cell culture`, `cell line`, `cell`, `cells`, `primary cell`, the line's own name
+  (`HeLa cell`) or a cell-type term (`thyroid cancer cell`, `epithelial cell`) in organism part. A cell type
+  goes to `characteristics[cell type]`. PRIDE often lists `Cell culture` under organism parts: that is not a
+  submitter fact to copy; replace it with the tissue of origin.
+- **Primary cells** get the tissue of isolation: PBMC → `blood`.
+- If the source is a fluid (blood, ascites, pleural effusion), use the UBERON term for the fluid; do not
+  invent a tissue.
+- If origin is "embryonic kidney" or "fetal liver", set `characteristics[developmental stage]` to
+  `embryonic` / `fetal` (EFO terms) alongside the organism part.
+- `sdrf-tools rules` enforces this on cell-line rows: a culture phrase, a cell term, the line's name or
+  `not applicable` in organism part is a blocker, with the tissue of origin as the suggestion when the line is
+  in the cell-line table. A different anatomical value is a warning.
+- The cell-line table is not yet clean: 18 rows hold a derived-from site, not the primary tissue
+  (14 lymphoma, leukemia and myeloma lines with `Ascites`, D-283MED → `Peritoneum`, D-458MED → `Cerebrospinal Fluid`,
+  KM-H2 → `Pleural Effusion`). For these lines the lookup and the warning suggest the derived-from site.
+  Check the disease: a medulloblastoma line still gets `brain` in organism part.
+- Still open (bigbio/sdrf-skills#261): K562 (`bone marrow` or `blood`; the table says haematopoietic and
+  lymphoid, printed as `hemolymphoid system`), iPSC/ESC lines without a source tissue, and lines with no site
+  in Cellosaurus. Until decided, take the site the paper names and record the choice under `limitations`.
 
 ### 4.5 Sex
 

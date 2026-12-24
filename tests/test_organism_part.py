@@ -124,7 +124,7 @@ def test_cell_culture_on_a_known_cell_line_suggests_its_tissue_of_origin(celllin
     text = sdrf([("homo sapiens", "cell culture")], extra=[("characteristics[cell line]", ["HeLa"])])
     findings = check(text, celllines)
     assert levels(findings) == ["blocker"]
-    assert findings[0].suggestion.lower() == "cervix"
+    assert findings[0].suggestion == "uterine cervix"
 
 
 def test_a_cell_line_with_its_tissue_of_origin_passes(celllines):
@@ -251,7 +251,7 @@ def test_the_cell_line_named_as_its_own_organism_part_is_a_blocker(celllines, va
     text = sdrf([("homo sapiens", value)], extra=[("characteristics[cell line]", ["HeLa"])])
     findings = check(text, celllines)
     assert levels(findings) == ["blocker"]
-    assert findings[0].suggestion.lower() == "cervix"
+    assert findings[0].suggestion == "uterine cervix"
 
 
 class OneLineDatabase:
@@ -290,9 +290,75 @@ def test_chlamydomonas_stays_unicellular():
 def test_a_local_alias_with_an_accession_still_gets_the_tissue_of_origin(celllines):
     text = sdrf([("homo sapiens", "cell culture")], extra=[("characteristics[cell line]", ["NT=lab hela;AC=CVCL_0030"])])
     findings = check(text, celllines)
-    assert levels(findings) == ["blocker"] and findings[0].suggestion.lower() == "cervix"
+    assert levels(findings) == ["blocker"] and findings[0].suggestion == "uterine cervix"
 
 
 def test_the_cell_line_name_is_a_blocker_when_the_line_is_given_by_accession(celllines):
     text = sdrf([("homo sapiens", "HeLa")], extra=[("characteristics[cell line]", ["CVCL_0030"])])
     assert levels(check(text, celllines)) == ["blocker"]
+
+
+# --- cell-line rows: tissue of origin (bigbio/sdrf-skills#261) ------------------------------------
+
+@pytest.mark.parametrize("value", ["epithelial cell", "thyroid cancer cell", "Cultured cells", "cell culture supernatant",
+                                   "HeLa cell line"])
+def test_a_cell_or_culture_term_on_a_cell_line_row_is_a_blocker(celllines, value):
+    text = sdrf([("homo sapiens", value)], extra=[("characteristics[cell line]", ["HeLa"])])
+    findings = check(text, celllines)
+    assert levels(findings) == ["blocker"]
+    assert findings[0].suggestion == "uterine cervix"
+    assert "characteristics[cell type]" in findings[0].message
+
+
+def test_a_cell_term_on_an_unknown_cell_line_is_a_blocker_without_suggestion(celllines):
+    text = sdrf([("homo sapiens", "thyroid cancer cell")], extra=[("characteristics[cell line]", ["in-house TC-9"])])
+    findings = check(text, celllines)
+    assert levels(findings) == ["blocker"] and findings[0].suggestion is None
+
+
+def test_a_cell_term_without_a_cell_line_is_left_to_other_checks(celllines):
+    text = sdrf([("homo sapiens", "epithelial cell")], extra=[("characteristics[cell line]", ["not applicable"])])
+    assert check(text, celllines) == []
+
+
+def test_a_cell_layer_is_anatomy_not_a_cell_term():
+    text = sdrf([("homo sapiens", "ganglion cell layer of retina")], extra=[("characteristics[cell line]", ["in-house R1"])])
+    assert check(text) == []
+
+
+def test_not_applicable_on_a_known_cell_line_suggests_its_tissue_of_origin(celllines):
+    text = sdrf([("homo sapiens", "not applicable")], extra=[("characteristics[cell line]", ["HeLa"])])
+    findings = check(text, celllines)
+    assert levels(findings) == ["blocker"] and findings[0].suggestion == "uterine cervix"
+
+
+def test_a_metastatic_line_takes_its_primary_tissue(celllines):
+    text = sdrf([("homo sapiens", "breast")], extra=[("characteristics[cell line]", ["MCF7"])])
+    assert check(text, celllines) == []
+
+
+def test_the_metastatic_site_of_a_line_is_a_warning_pointing_to_sampling_site(celllines):
+    text = sdrf([("homo sapiens", "pleural effusion")], extra=[("characteristics[cell line]", ["MCF7"])])
+    findings = check(text, celllines)
+    assert levels(findings) == ["warning"] and findings[0].suggestion == "breast"
+    assert "characteristics[sampling site]" in findings[0].message
+
+
+@pytest.mark.parametrize("origin,label", [("Haematopoietic and Lymphoid", "hemolymphoid system"),
+                                          ("Soft Tissue", "connective tissue"), ("Skin", "skin of body")])
+def test_table_values_that_are_not_uberon_labels_are_suggested_as_uberon_labels(origin, label):
+    text = sdrf([("homo sapiens", "cell culture")], extra=[("characteristics[cell line]", ["X1"])])
+    assert check(text, OneLineDatabase(origin))[0].suggestion == label
+
+
+def test_a_label_inside_the_uberon_label_counts_as_the_same_place(celllines):
+    text = sdrf([("homo sapiens", "cervix")], extra=[("characteristics[cell line]", ["HeLa"])])
+    assert check(text, celllines) == []
+
+
+@pytest.mark.parametrize("line,value", [
+    ("HT-1080", "soft tissue"), ("FaDu", "head and neck"), ("SNU-245", "biliary tract"), ("CA46", "ascites"),
+])
+def test_the_table_value_itself_is_not_a_different_place(celllines, line, value):
+    text = sdrf([("homo sapiens", value)], extra=[("characteristics[cell line]", [line])])
+    assert check(text, celllines) == []
