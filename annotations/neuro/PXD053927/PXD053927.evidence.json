@@ -1,0 +1,432 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD053927.sdrf.tsv",
+ "dataset": "PXD053927",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD053927"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://europepmc.org/articles/PMC12232736"
+  },
+  {
+   "id": "supp1",
+   "kind": "supplementary",
+   "location": "evidence/supp/MOESM1.pdf"
+  },
+  {
+   "id": "codes",
+   "kind": "search-output",
+   "location": "evidence/Sample_Code.xlsx"
+  },
+  {
+   "id": "lfq",
+   "kind": "search-output",
+   "location": "evidence/LFQ_Proteomics_Result.xlsx"
+  },
+  {
+   "id": "oxi",
+   "kind": "search-output",
+   "location": "evidence/Oxi_Proteomics_Results.xlsx"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD053927/OT_210420_KP_COEN_BRC_017-02.raw"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[sample type] rows 1-71",
+   "value": "study sample",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "All 71 runs are participant CSF samples; no QC or standard runs are deposited."
+  },
+  {
+   "location": "characteristics[organism] rows 1-71",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Human ALS patients and healthy controls."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-71",
+   "value": "cerebrospinal fluid",
+   "source_ids": [
+    "pride",
+    "supp1"
+   ],
+   "evidence": "CSF from lumbar puncture."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-71",
+   "value": "1",
+   "source_ids": [
+    "codes"
+   ],
+   "evidence": "Each source name is one CSF sample (participant and visit) injected once per deposited file."
+  },
+  {
+   "location": "characteristics[disease] rows 1-71",
+   "value": "amyotrophic lateral sclerosis / normal",
+   "source_ids": [
+    "codes",
+    "lfq",
+    "supp1"
+   ],
+   "evidence": "Sample_Code.xlsx maps participant ID (file name number) to proteomics ID; IDs prefixed H are the healthy controls and M the ALS patients: the H and M counts per visit (20, 24, 15) equal Table S1 (HC visit 1 n=20, ALS n=24 and 15; HC visit 2 has 12 H files vs n=11 in Table S1). The result workbooks group the runs as H, H_2nd, M, M_2nd. File BRC_017-02 is not available."
+  },
+  {
+   "location": "characteristics[depletion] rows 1-71",
+   "value": "depletion",
+   "source_ids": [
+    "supp1",
+    "pride"
+   ],
+   "evidence": "Human-14 multi-affinity removal cartridge; low-abundance fraction analysed (retentate >3 kDa)."
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-71",
+   "value": "adult",
+   "source_ids": [
+    "supp1"
+   ],
+   "evidence": "Table S1: ages 36-82 years in all groups."
+  },
+  {
+   "location": "characteristics[individual] rows 1-71",
+   "value": "BRC-nnn",
+   "source_ids": [
+    "codes",
+    "pride"
+   ],
+   "evidence": "Participant number from the file name and Sample_Code.xlsx."
+  },
+  {
+   "location": "characteristics[visit] rows 1-71",
+   "value": "visit 1 / visit 2",
+   "source_ids": [
+    "codes",
+    "paper"
+   ],
+   "evidence": "Sample_Code.xlsx Visit column, except BRC-039 (see the claim for that row); files with _2nd are the second visit about four months later."
+  },
+  {
+   "id": "characteristics-visit-BRC-039",
+   "location": "characteristics[visit] rows 61-61",
+   "value": "visit 1",
+   "source_ids": [
+    "codes",
+    "supp1"
+   ],
+   "evidence": "Sample_Code.xlsx row 61 disagrees with itself. Visit 1 is kept: first COEN ID BRC-039, proteomics ID H039_RD and the file name all lack _2nd, and Table S1 healthy visit 1 n=20 needs this run.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "codes",
+      "locator": "row 61, columns A and D",
+      "value": "visit 1"
+     },
+     {
+      "source_id": "codes",
+      "locator": "row 61, columns E and F",
+      "value": "visit 2"
+     }
+    ],
+    "chosen": "visit 1",
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "The authors would have to confirm the visit of BRC-039."
+   }
+  },
+  {
+   "id": "factor-visit-BRC-039",
+   "location": "factor value[visit] rows 61-61",
+   "value": "visit 1",
+   "source_ids": [
+    "codes",
+    "supp1"
+   ],
+   "evidence": "Sample_Code.xlsx row 61 disagrees with itself. Visit 1 is kept: first COEN ID BRC-039, proteomics ID H039_RD and the file name all lack _2nd, and Table S1 healthy visit 1 n=20 needs this run.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "codes",
+      "locator": "row 61, columns A and D",
+      "value": "visit 1"
+     },
+     {
+      "source_id": "codes",
+      "locator": "row 61, columns E and F",
+      "value": "visit 2"
+     }
+    ],
+    "chosen": "visit 1",
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "The authors would have to confirm the visit of BRC-039."
+   }
+  },
+  {
+   "id": "disease-BRC-013_2nd",
+   "location": "characteristics[disease] rows 20-20",
+   "value": "normal",
+   "source_ids": [
+    "codes",
+    "lfq",
+    "oxi"
+   ],
+   "evidence": "Sample_Code.xlsx and the LFQ workbook label the second visit of participant 013 H013_2nd (healthy); the oxidation workbook labels it M013_2nd. Participant 013 is H013 (healthy) at visit 1.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "codes",
+      "locator": "row 21",
+      "value": "normal"
+     },
+     {
+      "source_id": "lfq",
+      "locator": "S1A column H013_2nd",
+      "value": "normal"
+     },
+     {
+      "source_id": "oxi",
+      "locator": "S2A Peptide column Intensity M013_2nd",
+      "value": "amyotrophic lateral sclerosis"
+     }
+    ],
+    "chosen": "normal",
+    "rejected": [
+     {
+      "source_id": "oxi",
+      "value": "amyotrophic lateral sclerosis"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The same person is healthy at visit 1; two of three sources agree."
+   }
+  },
+  {
+   "location": "factor value[disease] rows 1-71",
+   "value": "amyotrophic lateral sclerosis / normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Mirrors characteristics[disease]; the study compares ALS with healthy controls."
+  },
+  {
+   "location": "factor value[visit] rows 1-71",
+   "value": "visit 1 / visit 2",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The study compares the two visits."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-71",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "supp1",
+    "raw"
+   ],
+   "evidence": "Top 20 precursors per cycle fragmented; method name FTIT_120K_Top20_CID in the raw header."
+  },
+  {
+   "location": "comment[instrument] rows 1-71",
+   "value": "NT=Orbitrap Elite;AC=MS:1001910",
+   "source_ids": [
+    "supp1",
+    "pride",
+    "raw"
+   ],
+   "evidence": "Orbitrap Elite in Methods, PRIDE and raw header."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-71",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "supp1"
+   ],
+   "evidence": "Trypsin S-trap digestion; MaxQuant searched Trypsin/P, 2 missed cleavages."
+  },
+  {
+   "location": "comment[label] rows 1-71",
+   "value": "label free sample",
+   "source_ids": [
+    "supp1",
+    "pride"
+   ],
+   "evidence": "Label-free quantification (MaxQuant LFQ)."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-71",
+   "value": "1",
+   "source_ids": [
+    "supp1"
+   ],
+   "evidence": "Unfractionated single injection per sample."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-71",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "CID in the acquisition method name."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-71",
+   "value": "NT=radial ejection linear ion trap;AC=MS:1000083",
+   "source_ids": [
+    "supp1"
+   ],
+   "evidence": "MS/MS in the linear ion trap."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-71",
+   "value": "5 ppm",
+   "source_ids": [
+    "supp1",
+    "pride"
+   ],
+   "evidence": "MaxQuant main search tolerance 5 ppm (first search 10 ppm)."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-71",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "supp1"
+   ],
+   "evidence": "35 mM DTT."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-71",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "supp1"
+   ],
+   "evidence": "15 mM iodoacetamide before reduction; a second alkylation with 60 mM N-ethylmaleimide is encoded as a modification."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-71",
+   "value": "Carbamidomethyl C, Nethylmaleimide C, Oxidation C and M, Dioxidation C, Trioxidation C, Acetyl protein N-term (all variable)",
+   "source_ids": [
+    "supp1",
+    "pride",
+    "oxi"
+   ],
+   "evidence": "Methods list CAM, NEM, Ox(M) and N-terminal acetylation as variable; the deposited oxidation result workbook (S2A Peptide, S2F O3,O2) additionally reports Oxidation, Dioxidation and Trioxidation on Cys. Variable flag for the Cys oxidations is inferred: they occur on a subset of cysteines that also carry CAM or NEM.",
+   "id": "mods"
+  },
+  {
+   "location": "comment[data file] rows 1-71",
+   "value": "71 raw files",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Deposited file list."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-71",
+   "value": "v2.0.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-71",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Annotation tool."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-71",
+   "value": "ms-proteomics, human, clinical-metadata",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Template selection for a human clinical CSF cohort."
+  },
+  {
+   "location": "assay name rows 1-71",
+   "value": "file stem",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Raw file name."
+  },
+  {
+   "location": "technology type rows 1-71",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Mass spectrometry proteomics."
+  },
+  {
+   "location": "source name rows 1-71",
+   "value": "BRC-nnn[_2nd]",
+   "source_ids": [
+    "pride",
+    "codes"
+   ],
+   "evidence": "One per participant and visit, from the file name; see uncertainties for BRC-017-02."
+  }
+ ],
+ "limitations": [
+  "OT_210420_KP_COEN_BRC_017-02.raw cannot be assigned: Sample_Code.xlsx lists 041 (ALS, visit 1) and a re-digest of 013 visit 2 (healthy) as measured re-digests (_RD) without a file of their own, and 017 has no _RD entry. Its individual, disease and visit are not available.",
+  "No per-participant age or sex: Table S1 gives group summaries only.",
+  "BRC-013 visit 2 was measured twice according to the result workbooks (original and re-digest); only one file named 013_2nd is deposited, taken as that visit.",
+  "Table S1 reports n=11 healthy controls at visit 2 while 12 such files are deposited.",
+  "Fragment mass tolerance not reported and no mqpar.xml deposited; column omitted.",
+  "Visit of BRC-039 is unresolved within Sample_Code.xlsx row 61; visit 1 kept.",
+  "The oxidation workbook labels BRC-013 visit 2 M013_2nd while Sample_Code and LFQ say H013_2nd.",
+  "No technical replicate column: injection replicate structure is one file per sample except the unassigned 017-02.",
+  "Not machine-reviewed here: external adversarial review pending."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[visit]",
+   "reason": "BRC-039: Sample_Code.xlsx row 61 gives both visit 1 and visit 2 identifiers.",
+   "candidate_sources": [
+    "codes"
+   ]
+  },
+  {
+   "column": "factor value[visit]",
+   "reason": "Same BRC-039 disagreement.",
+   "candidate_sources": [
+    "codes"
+   ]
+  },
+  {
+   "column": "characteristics[individual]",
+   "reason": "BRC_017-02 identity unresolved (re-digest batch 2021-04-19/20).",
+   "candidate_sources": [
+    "codes",
+    "lfq"
+   ]
+  },
+  {
+   "column": "characteristics[disease]",
+   "reason": "Healthy/ALS status rests on the H/M prefix of the proteomics IDs matched against Table S1 group sizes.",
+   "candidate_sources": [
+    "codes",
+    "supp1"
+   ]
+  }
+ ]
+}
