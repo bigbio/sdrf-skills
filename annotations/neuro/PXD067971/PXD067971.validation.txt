@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD067971.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: ReNcell VM in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD067971.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD067971/PXD067971.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD067971/PXD067971.sdrf.tsv
+Factor columns: ['factor value[culture condition]', 'factor value[sampling time]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (8): dict_keys(['2D conventional culture|0 day', '2D conventional culture|3 day', '2D conventional culture|8 day', '2D conventional culture|18 day', '3D optimized culture|0 day', '3D optimized culture|3 day', '3D optimized culture|8 day', '3D optimized culture|18 day'])
+Files per condition: dict_values([48, 48, 48, 48, 48, 48, 48, 48])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 384 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 384 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 384 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 768 times.
+SUCCESS (WARNINGS=4): /home/user/sdrf-skills/annotations/neuro/PXD067971/PXD067971.sdrf.tsv
+exit 0
+$ sdrf-tools reconcile PXD067971.sdrf.tsv --record evidence/pride.json --accession PXD067971
+PXD067971: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD067971.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
