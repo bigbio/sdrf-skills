@@ -1,0 +1,17 @@
+$ parse_sdrf validate-sdrf -s PXD008979.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: affinity purification in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: BALB/cNctr-Npc1m1N/J crossed six generations into C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD008979.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD008979.sdrf.tsv -t2
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit 1
+$ sdrf-tools rules PXD008979.sdrf.tsv
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
