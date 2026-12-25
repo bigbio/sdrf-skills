@@ -1,0 +1,21 @@
+$ parse_sdrf validate-sdrf -s PXD034596-library.sdrf.tsv -t ms-proteomics -t human
+WARNING: Invalid value 'SN=SMA_I_1;SN=SMA_I_2;SN=SMA_II_1;SN=SMA_II_2;SN=SMA_II_3;SN=SMA_II_4;SN=SMA_II_5;SN=SMA_III_1;SN=SMA_III_2;SN=SMA_III_3;SN=SMA_III_4;SN=SMA_I_3;SN=SMA_I_4;SN=SMA_I_5;SN=control_1;SN=control_2;SN=control_3;SN=control_4;SN=control_5;SN=control_6;SN=control_7;SN=control_8;SN=control_9' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD034596-library.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD034596-library.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD034596-library.sdrf.tsv -t2
+PROCESSING: PXD034596-library.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]']
+Conditions (1): dict_keys(['Homo sapiens|skin of body|skin fibroblast|pooled|SN=SMA_I_1;SN=SMA_I_2;SN=SMA_II_1;SN=SMA_II_2;SN=SMA_II_3;SN=SMA_II_4;SN=SMA_II_5;SN=SMA_III_1;SN=SMA_III_2;SN=SMA_III_3;SN=SMA_III_4;SN=SMA_I_3;SN=SMA_I_4;SN=SMA_I_5;SN=control_1;SN=control_2;SN=control_3;SN=control_4;SN=control_5;SN=control_6;SN=control_7;SN=control_8;SN=control_9|not available|cell|not available|not available|not available'])
+Files per condition: dict_values([15])
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 15 times.
+SUCCESS (WARNINGS=1): PXD034596-library.sdrf.tsv
+exit 0

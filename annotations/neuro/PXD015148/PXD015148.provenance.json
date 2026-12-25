@@ -1,0 +1,60 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD015148",
+  "artifact": "PXD015148.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T17:53:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g213f287",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "c83d783718cc0772da37a961111e2ea25486e7b7471c2168331e63e37a510fc8",
+      "evidence_sha256": "d0107a3d24ffa6a64cada37603d099ba49fbfd9d809cd62a5536d3e6db7f85cb"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T19:16:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3757953",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "c83d783718cc0772da37a961111e2ea25486e7b7471c2168331e63e37a510fc8",
+      "sha256_after": "c83d783718cc0772da37a961111e2ea25486e7b7471c2168331e63e37a510fc8",
+      "evidence_sha256": "d0107a3d24ffa6a64cada37603d099ba49fbfd9d809cd62a5536d3e6db7f85cb",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "0e0e7f7c42fb7aab1a8bd36a99cd05a3195ccd3d2495a47e766c3f0dff6fee24",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "provenance",
+            "location": "evidence/raw_headers_34files.txt rows Ippocampo_12_DP_DMSO_022, Cervello_45_DP_022, Cervello_46_DP_023, Cervello_7_WT_008",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "age_assignment",
+            "location": "characteristics[age] rows 1-5,10-14 (DMSO DDA files)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
