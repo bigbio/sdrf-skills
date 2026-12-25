@@ -1,0 +1,25 @@
+$ parse_sdrf validate-sdrf -s PXD063500.sdrf.tsv  -t ms-proteomics -t vertebrates -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD063500.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD063500.sdrf.tsv --record evidence/pride.json --accession PXD063500
+PXD063500: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD063500.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD063500.sdrf.tsv -t2
+PROCESSING: ../../PXD063500.sdrf.tsv
+Factor columns: ['factor value[in vitro treatment]', 'factor value[mitochondria state]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or bre
+Conditions (7): dict_keys(['alpha-synuclein monomer|intact', 'alpha-synuclein fibrils|intact', 'buffer control|intact', 'buffer control|lysed', 'alpha-synuclein monomer|lysed', 'buffer control with Skp|lysed', 'alpha-synuclein monomer with Skp|lysed'])
+Files per condition: dict_values([4, 4, 4, 4, 4, 4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 28 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 28 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 28 times.
+SUCCESS (WARNINGS=3): ../../PXD063500.sdrf.tsv
+exit 0
