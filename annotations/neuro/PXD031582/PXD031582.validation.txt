@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD031582.sdrf.tsv  -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD031582.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD031582.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD031582.sdrf.tsv --record evidence/pride.json --accession PXD031582
+PXD031582: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin/P as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit 0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD031582/PXD031582.sdrf.tsv -t2
+Conditions (6): dict_keys(['no HA-tagged construct|not available|CLN3 interactome, HA-negative control IP', 'CLN3-innHA inducible overexpression|complete medium|CLN3 interactome, fed', 'CLN3-innHA inducible overexpression|prolonged serum starvation|CLN3 interactome, starved', 'no HA-tagged construct|not available|Lyso-IP, HA-negative control', 'CLN3 knockout; TMEM192-3xHA|not available|Lyso-IP, CLN3 KO', 'CLN3 wild type; TMEM192-3xHA|not available|Lyso-IP, CLN3 WT'])
+Files per condition: dict_values([3, 3, 3, 4, 4, 4])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 21 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 21 times.
+SUCCESS (WARNINGS=2): /home/user/sdrf-skills/annotations/neuro/PXD031582/PXD031582.sdrf.tsv
+exit 0
