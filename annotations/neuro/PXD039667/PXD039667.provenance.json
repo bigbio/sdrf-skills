@@ -1,0 +1,163 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD039667",
+  "artifact": "PXD039667.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T16:43:50Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g5311f54",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "2d0b8377a0c576b60b85edd985917d89f17b676a2c162a512a062bb10b6538f9",
+      "evidence_sha256": "4c73e9cef804352a8b21925aff24efb83b318c3371517aec81a800179d677c1c"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T17:07:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g5311f54",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "2d0b8377a0c576b60b85edd985917d89f17b676a2c162a512a062bb10b6538f9",
+      "sha256_after": "2d0b8377a0c576b60b85edd985917d89f17b676a2c162a512a062bb10b6538f9",
+      "evidence_sha256": "4c73e9cef804352a8b21925aff24efb83b318c3371517aec81a800179d677c1c",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "7ae0f504bec7dfee0b45db537757ce061a6d73ba3010514b0b3fb7af662dadab",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[collision energy] rows 1-8 (all DIA files)",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] rows 1-8",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T17:10:39Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g5311f54",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "2d0b8377a0c576b60b85edd985917d89f17b676a2c162a512a062bb10b6538f9",
+      "sha256_after": "85fbbf0905673b697f1223f08baa40be59c198028a8ce4b6ea50c6424197d21b",
+      "evidence_sha256": "045368f8dce975f9c32727f1c87ca239f5732a49406d1428ece0bb60875db575",
+      "changes": {
+        "columns": [
+          "comment[proteomics data acquisition method]",
+          "comment[collision energy]"
+        ],
+        "cells_changed": 16,
+        "runs": [
+          "20211130_AG_MCousin_Kate_DIA_WT_1.raw",
+          "20211130_AG_MCousin_Kate_DIA_WT_2.raw",
+          "20211130_AG_MCousin_Kate_DIA_WT_3.raw",
+          "20211130_AG_MCousin_Kate_DIA_WT_4.raw",
+          "20211130_AG_MCousin_Kate_DIA_HET_1.raw",
+          "20211130_AG_MCousin_Kate_DIA_HET_2.raw",
+          "20211130_AG_MCousin_Kate_DIA_HET_3.raw",
+          "20211130_AG_MCousin_Kate_DIA_HET_4.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": "Data-independent acquisition",
+            "to": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c21"
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": "25 NCE",
+            "to": "27 NCE",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c18"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T17:36:26Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g666c22d",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "85fbbf0905673b697f1223f08baa40be59c198028a8ce4b6ea50c6424197d21b",
+      "sha256_after": "85fbbf0905673b697f1223f08baa40be59c198028a8ce4b6ea50c6424197d21b",
+      "evidence_sha256": "045368f8dce975f9c32727f1c87ca239f5732a49406d1428ece0bb60875db575",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "fadd257b86e7246a6f0b00bcfd8273cfae9786f5f8ad9691beb4720b5b9aafa9",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "manifest_limitations",
+            "location": "PXD039667.evidence.json limitations and claim c29",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
