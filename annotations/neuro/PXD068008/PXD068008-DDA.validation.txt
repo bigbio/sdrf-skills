@@ -1,0 +1,21 @@
+$ parse_sdrf validate-sdrf -s PXD068008-DDA.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit=0
+$ sdrf-tools structure PXD068008-DDA.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s PXD068008-DDA.sdrf.tsv -t2
+Conditions (2): dict_keys(['not available', 'CAPN5 C81A-3xFLAG stable expression'])
+Files per condition: dict_values([3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 6 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 6 times.
+SUCCESS (WARNINGS=2): PXD068008-DDA.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD068008-DDA.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD068008-DDA.sdrf.tsv --record evidence/pride.json --accession PXD068008
+PXD068008: every annotated value agrees with the deposit record.
+exit=0
