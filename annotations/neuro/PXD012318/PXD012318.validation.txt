@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD012318.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: HEK293T in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit=0
+$ sdrf-tools structure PXD012318.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s ../../PXD012318.sdrf.tsv -t2
+PROCESSING: ../../PXD012318.sdrf.tsv
+Factor columns: ['factor value[genetic modification]', 'factor value[immunoprecipitation]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (4): dict_keys(['FLAG-tagged CXorf67 expression|FLAG-M2 affinity gel eluate', 'not available|FLAG-M2 affinity gel eluate', 'FLAG-tagged CXorf67 expression|mouse IgG agarose pre-clear eluate (background control)', 'not available|mouse IgG agarose pre-clear eluate (background control)'])
+Files per condition: dict_values([3, 1, 3, 1])
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 8 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 8 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 8 times.
+SUCCESS (WARNINGS=3): ../../PXD012318.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD012318.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD012318.sdrf.tsv --record evidence/pride.json --accession PXD012318
+PXD012318: every annotated value agrees with the deposit record.
+exit=0
