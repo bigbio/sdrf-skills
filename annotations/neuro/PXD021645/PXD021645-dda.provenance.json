@@ -1,0 +1,490 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD021645",
+  "artifact": "PXD021645-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T22:00:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga89d86f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "b2380670ac02b8d91707a4e1a6f5f216de12b5f03eea8026868f662e82cbb28c",
+      "evidence_sha256": "e5abb755e10fb1f150b5279a009ff91a73b0b7930a7114bf13ee6f127157c610"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:03:50Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gd16dbd3",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b2380670ac02b8d91707a4e1a6f5f216de12b5f03eea8026868f662e82cbb28c",
+      "sha256_after": "b2380670ac02b8d91707a4e1a6f5f216de12b5f03eea8026868f662e82cbb28c",
+      "evidence_sha256": "e5abb755e10fb1f150b5279a009ff91a73b0b7930a7114bf13ee6f127157c610",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "608c11451e86b27709a512eb12022ecd95f22bd37c48873b54fe8d058e5f75ad",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "disease",
+            "location": "characteristics[disease] rows 1-15 (certainly wrong for the 5 Braak stage I-II rows)",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_naming",
+            "location": "source name, all rows; cross-file with the sister proteome/phospho SDRF",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "individual",
+            "location": "characteristics[individual] for donor 034",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "supplementary",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T23:20:17Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g81cc7d4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "b2380670ac02b8d91707a4e1a6f5f216de12b5f03eea8026868f662e82cbb28c",
+      "sha256_after": "e9c2992fa954b1a3d8bb2118b94b60b02802aa9df151f2dca9417a217a000ff9",
+      "evidence_sha256": "fb7fd17b8b2cc7101a7f254a8ffcb2fdc8fe4182ec203d3c347bda3cfc1111ee",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[disease]",
+          "characteristics[individual]"
+        ],
+        "cells_changed": 26,
+        "runs": [
+          "ADI-II_019-206-CortezaEntorrinalCE-Phospho-18.wiff",
+          "ADI-II_025-206-CortezaEntorrinalCE-Phospho-14.wiff",
+          "ADI-II_034-1-206-CortezaEntorrinalCE-Phospho-6.wiff",
+          "ADI-II_064-206-CortezaEntorrinalCE-Phospho-10.wiff",
+          "ADI-II_095-206-CortezaEntorrinalCE-Phospho-2.wiff",
+          "ADIII-IV_021-206-CortezaEntorrinalCE-Phospho-11.wiff",
+          "ADIII-IV_092-206-CortezaEntorrinalCE-Phospho-15.wiff",
+          "ADIII-IV_127-206-CortezaEntorrinalCE-Phospho-3.wiff",
+          "ADIII-IV_136-206-CortezaEntorrinalCE-Phospho-19.wiff",
+          "ADIII-IV_142-206-CortezaEntorrinalCE-Phospho-7.wiff",
+          "ADV-VI_764-206-CortezaEntorrinalCE-Phospho-4.wiff",
+          "ADV-VI_768-206-CortezaEntorrinalCE-Phospho-8.wiff",
+          "ADV-VI_775-206-CortezaEntorrinalCE-Phospho-12.wiff",
+          "ADV-VI_785-206-CortezaEntorrinalCE-Phospho-16.wiff",
+          "ADV-VI_873-206-CortezaEntorrinalCE-Phospho-20.wiff"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "019_EC_phospho",
+            "to": "019_EC",
+            "cells": 1,
+            "runs": [
+              "ADI-II_019-206-CortezaEntorrinalCE-Phospho-18.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "021_EC_phospho",
+            "to": "021_EC",
+            "cells": 1,
+            "runs": [
+              "ADIII-IV_021-206-CortezaEntorrinalCE-Phospho-11.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "025_EC_phospho",
+            "to": "025_EC",
+            "cells": 1,
+            "runs": [
+              "ADI-II_025-206-CortezaEntorrinalCE-Phospho-14.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "034-1_EC_phospho",
+            "to": "034_EC",
+            "cells": 1,
+            "runs": [
+              "ADI-II_034-1-206-CortezaEntorrinalCE-Phospho-6.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "064_EC_phospho",
+            "to": "064_EC",
+            "cells": 1,
+            "runs": [
+              "ADI-II_064-206-CortezaEntorrinalCE-Phospho-10.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "092_EC_phospho",
+            "to": "092_EC",
+            "cells": 1,
+            "runs": [
+              "ADIII-IV_092-206-CortezaEntorrinalCE-Phospho-15.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "095_EC_phospho",
+            "to": "095_EC",
+            "cells": 1,
+            "runs": [
+              "ADI-II_095-206-CortezaEntorrinalCE-Phospho-2.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "127_EC_phospho",
+            "to": "127_EC",
+            "cells": 1,
+            "runs": [
+              "ADIII-IV_127-206-CortezaEntorrinalCE-Phospho-3.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "136_EC_phospho",
+            "to": "136_EC",
+            "cells": 1,
+            "runs": [
+              "ADIII-IV_136-206-CortezaEntorrinalCE-Phospho-19.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "142_EC_phospho",
+            "to": "142_EC",
+            "cells": 1,
+            "runs": [
+              "ADIII-IV_142-206-CortezaEntorrinalCE-Phospho-7.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "764_EC_phospho",
+            "to": "764_EC",
+            "cells": 1,
+            "runs": [
+              "ADV-VI_764-206-CortezaEntorrinalCE-Phospho-4.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "768_EC_phospho",
+            "to": "768_EC",
+            "cells": 1,
+            "runs": [
+              "ADV-VI_768-206-CortezaEntorrinalCE-Phospho-8.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "775_EC_phospho",
+            "to": "775_EC",
+            "cells": 1,
+            "runs": [
+              "ADV-VI_775-206-CortezaEntorrinalCE-Phospho-12.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "785_EC_phospho",
+            "to": "785_EC",
+            "cells": 1,
+            "runs": [
+              "ADV-VI_785-206-CortezaEntorrinalCE-Phospho-16.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "873_EC_phospho",
+            "to": "873_EC",
+            "cells": 1,
+            "runs": [
+              "ADV-VI_873-206-CortezaEntorrinalCE-Phospho-20.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "Alzheimer disease",
+            "to": "normal",
+            "cells": 5,
+            "runs": [
+              "ADI-II_019-206-CortezaEntorrinalCE-Phospho-18.wiff",
+              "ADI-II_025-206-CortezaEntorrinalCE-Phospho-14.wiff",
+              "ADI-II_034-1-206-CortezaEntorrinalCE-Phospho-6.wiff",
+              "ADI-II_064-206-CortezaEntorrinalCE-Phospho-10.wiff",
+              "ADI-II_095-206-CortezaEntorrinalCE-Phospho-2.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "Alzheimer disease",
+            "to": "not available",
+            "cells": 5,
+            "runs": [
+              "ADIII-IV_021-206-CortezaEntorrinalCE-Phospho-11.wiff",
+              "ADIII-IV_092-206-CortezaEntorrinalCE-Phospho-15.wiff",
+              "ADIII-IV_127-206-CortezaEntorrinalCE-Phospho-3.wiff",
+              "ADIII-IV_136-206-CortezaEntorrinalCE-Phospho-19.wiff",
+              "ADIII-IV_142-206-CortezaEntorrinalCE-Phospho-7.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "034-1",
+            "to": "034",
+            "cells": 1,
+            "runs": [
+              "ADI-II_034-1-206-CortezaEntorrinalCE-Phospho-6.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0
+        },
+        {
+          "entry": 1,
+          "finding": 1
+        },
+        {
+          "entry": 1,
+          "finding": 2
+        },
+        {
+          "entry": 1,
+          "finding": 3
+        }
+      ],
+      "note": "Disease follows paper Table 1 (I-II normal, III-IV not available, V-VI AD); one source name per specimen; donor 034 written consistently; supplements recorded as unavailable."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T23:20:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g81cc7d4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "e9c2992fa954b1a3d8bb2118b94b60b02802aa9df151f2dca9417a217a000ff9",
+      "sha256_after": "e9c2992fa954b1a3d8bb2118b94b60b02802aa9df151f2dca9417a217a000ff9",
+      "evidence_sha256": "fb7fd17b8b2cc7101a7f254a8ffcb2fdc8fe4182ec203d3c347bda3cfc1111ee",
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Records the resolutions of the round 1 findings handled in the preceding revise entry; SDRF unchanged."
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:31:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g0c4d876",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e9c2992fa954b1a3d8bb2118b94b60b02802aa9df151f2dca9417a217a000ff9",
+      "sha256_after": "e9c2992fa954b1a3d8bb2118b94b60b02802aa9df151f2dca9417a217a000ff9",
+      "evidence_sha256": "fb7fd17b8b2cc7101a7f254a8ffcb2fdc8fe4182ec203d3c347bda3cfc1111ee",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "eebbcd969f57742b6f001a4f2119ba83bcadf1b7b89d078d059f6eba166e04c7",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "replicate",
+            "location": "comment[technical replicate] column, all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "provenance",
+            "location": "provenance record entries 2 and 3",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD021653-dda.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ sdrf-tools structure PXD021653-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ sdrf-tools rules PXD021653-dda.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+$ sdrf-tools reconcile PXD021653-dda.sdrf.tsv --record evidence/pride.json --accession PXD021653
+PXD021653: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'TripleTOF 5600+', the annotation says 'TripleTOF 5600'  [TripleTOF 5600+]
+exit code: 0
+$ parse_sdrf convert-openms -s PXD021653-dda.sdrf.tsv -t2
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 15 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 15 times.
+SUCCESS (WARNINGS=3): /home/user/sdrf-skills/annotations/neuro/PXD021653/PXD021653-dda.sdrf.tsv
+exit code: 0

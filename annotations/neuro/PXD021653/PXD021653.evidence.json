@@ -1,0 +1,486 @@
+{
+ "uncertainties": [
+  {
+   "column": "characteristics[disease]",
+   "reason": "Stage III-IV donors are N or MCI in the paper and AD in the deposit; no donor to case key.",
+   "candidate_sources": [
+    "paper",
+    "pride"
+   ]
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "Fixed/variable inferred from the ion library content.",
+   "candidate_sources": [
+    "libmods"
+   ]
+  },
+  {
+   "column": "characteristics[individual]",
+   "reason": "Donor 034 is written 034-1 in the EC run names and 034 in the FC run names; taken as one donor (same stage group and run order 6).",
+   "candidate_sources": [
+    "files",
+    "headers"
+   ]
+  }
+ ],
+ "schema_version": 1,
+ "artifact": "PXD021653.sdrf.tsv",
+ "dataset": "PXD021653",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/PMC8549032.xml"
+  },
+  {
+   "id": "headers",
+   "kind": "raw-file",
+   "location": "evidence/wiff_headers.tsv"
+  },
+  {
+   "id": "libmods",
+   "kind": "search-output",
+   "location": "evidence/ionlibrary_mods.txt"
+  },
+  {
+   "id": "phos",
+   "kind": "search-output",
+   "location": "evidence/phosphosites_experiment_columns.txt"
+  },
+  {
+   "id": "ont",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-15",
+   "value": "<donor id>_FC",
+   "source_ids": [
+    "files",
+    "headers"
+   ],
+   "evidence": "Donor id and region taken from the run name; the wiff sample name is e.g. \"AD I-II_019-018\". The proteome and phosphopeptide-enriched preparations of one specimen share the source name; characteristics[enrichment process] separates them."
+  },
+  {
+   "location": "assay name rows 1-15",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One wiff file per run."
+  },
+  {
+   "location": "technology type rows 1-15",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Mass spectrometry proteomics deposit."
+  },
+  {
+   "location": "comment[data file] rows 1-15",
+   "value": "15 deposited wiff files",
+   "source_ids": [
+    "files",
+    "headers"
+   ],
+   "evidence": "Files without -Phospho; headers show a SWATH acquisition method with 37 SWATH experiments."
+  },
+  {
+   "location": "characteristics[sample type] rows 1-15",
+   "value": "study sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Individual brain extracts of cases (pooled library runs are not deposited as raw files)."
+  },
+  {
+   "location": "characteristics[organism] rows 1-15",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Post-mortem human brain."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-15",
+   "value": "Brodmann (1909) area 8",
+   "source_ids": [
+    "files",
+    "paper",
+    "ont"
+   ],
+   "evidence": "UBERON:0013539; run names say CortezaFrontalFC; paper: frontal cortex area 8."
+  },
+  {
+   "location": "characteristics[disease] rows 1-5 (Braak stage I-II)",
+   "value": "normal",
+   "source_ids": [
+    "paper",
+    "pride",
+    "files",
+    "ont"
+   ],
+   "evidence": "PATO:0000461. Paper Table 1: all five stage I-II cases (10-14) have clinical diagnosis N, cognitively normal. NFT pathology is kept in characteristics[disease staging].",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Table 1, cases 10-14",
+      "value": "normal"
+     },
+     {
+      "source_id": "pride",
+      "locator": "title, diseases field",
+      "value": "Alzheimer disease"
+     }
+    ],
+    "chosen": "normal",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Alzheimer disease"
+     }
+    ],
+    "status": "resolved",
+    "rule": "sample",
+    "note": "The per-case table outranks the dataset-level field and the AD file prefix."
+   }
+  },
+  {
+   "location": "characteristics[disease] rows 6-10 (Braak stage III-IV)",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "pride",
+    "files"
+   ],
+   "evidence": "Paper Table 1 cases 15-19 are N or MCI (none has dementia) and cannot be mapped to the donor ids; the deposit labels them AD.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Table 1, cases 10-14 and 15-19",
+      "value": "cognitively normal (I-II: all N; III-IV: 3 N, 2 MCI)"
+     },
+     {
+      "source_id": "pride",
+      "locator": "title, diseases field",
+      "value": "Alzheimer disease"
+     }
+    ],
+    "chosen": "not available",
+    "status": "unresolved",
+    "rule": "sample",
+    "note": "Which donor is MCI and which cognitively normal is not stated; a donor id to case number key would settle it."
+   }
+  },
+  {
+   "location": "characteristics[disease] rows 11-15 (Braak stage V-VI)",
+   "value": "Alzheimer disease",
+   "source_ids": [
+    "paper",
+    "pride",
+    "files",
+    "ont"
+   ],
+   "evidence": "MONDO:0004975. Paper Table 1 cases 20-24: Alzheimer dementia; deposit title and diseases field agree."
+  },
+  {
+   "location": "characteristics[disease staging] rows 1-15",
+   "value": "Braak stage I-II, III-IV or V-VI, 5 donors each, as in the run name",
+   "source_ids": [
+    "files",
+    "headers",
+    "paper"
+   ],
+   "evidence": "Run name prefix ADI-II / ADIII-IV / ADV-VI; paper: five cases per stage group (Braak NFT)."
+  },
+  {
+   "location": "factor value[disease staging] rows 1-15",
+   "value": "same as characteristics[disease staging]",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "The study compares NFT stages against middle-aged controls; the control runs are not in this deposit."
+  },
+  {
+   "location": "characteristics[material type] rows 1-15",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cortex tissue homogenates."
+  },
+  {
+   "location": "characteristics[enrichment process] rows 1-15",
+   "value": "not applicable",
+   "source_ids": [
+    "pride",
+    "headers",
+    "paper",
+    "ont"
+   ],
+   "evidence": "Total proteome SWATH runs without enrichment."
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-15",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Table 1: donors in these groups are 55-92 years old."
+  },
+  {
+   "location": "characteristics[individual] rows 1-15",
+   "value": "donor id from the run name",
+   "source_ids": [
+    "files",
+    "headers"
+   ],
+   "evidence": "Donor 034-1 (EC run name) is recorded as 034, as the FC run names write it. Same ids recur across phospho and proteome runs and across the EC and FC deposits. They are not the case numbers of paper Table 1."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-15",
+   "value": "1-5 within each stage group",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Five donors per stage group, numbered in order of donor id."
+  },
+  {
+   "location": "characteristics[pooled sample] rows 1-15",
+   "value": "not pooled",
+   "source_ids": [
+    "paper",
+    "headers"
+   ],
+   "evidence": "Individual protein extracts were run one by one; each sample name holds one donor id."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-15",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-15",
+   "value": "sdrf-skills",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool used."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-15",
+   "value": "templates used",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "ms-proteomics, human, clinical-metadata, dia-acquisition."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-15",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "headers",
+    "pride"
+   ],
+   "evidence": "PRIDE:0000450; SWATH method, 37 SWATH experiments in each log."
+  },
+  {
+   "location": "comment[instrument] rows 1-15",
+   "value": "TripleTOF 5600",
+   "source_ids": [
+    "headers",
+    "paper",
+    "pride"
+   ],
+   "evidence": "MS:1000932. Every wiff log names \"Mass Spectrometer: TripleTOF 5600\".",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "headers",
+      "value": "TripleTOF 5600"
+     },
+     {
+      "source_id": "paper",
+      "value": "TripleTOF 5600+"
+     }
+    ],
+    "chosen": "TripleTOF 5600",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "TripleTOF 5600+"
+     }
+    ],
+    "status": "resolved",
+    "rule": "acquisition",
+    "note": "Raw-file header preferred. The paper writes 5600+ for library and SWATH acquisition and 5600 for the phospho runs; all were made on computer TTOF5600."
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-15",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ont"
+   ],
+   "evidence": "MS:1001251; in-solution trypsin digestion."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-15",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "pride",
+    "paper",
+    "ont"
+   ],
+   "evidence": "PRIDE:0000608; 10 mM DTT, then 30 mM DTT."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-15",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "pride",
+    "paper",
+    "ont"
+   ],
+   "evidence": "PRIDE:0000599; 30 mM iodoacetamide."
+  },
+  {
+   "location": "comment[label] rows 1-15",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Label-free phosphoproteomics and SWATH-MS."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-15",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "One run per preparation; the fractionated pools built the library and are not deposited as raw files."
+  },
+  {
+   "location": "comment[acquisition date] rows 1-15",
+   "value": "per-run date",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "Creation time of the wiff container of each run (March 2020 SWATH, May 2020 phospho)."
+  },
+  {
+   "location": "comment[ms1 scan range] rows 1-15",
+   "value": "350m/z-1250m/z",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Survey / TOF MS scan 350-1250 m/z."
+  },
+  {
+   "location": "comment[ms2 scan range] rows 1-15",
+   "value": "230m/z-1800m/z",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Product ion scan range of the protocol."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-15",
+   "value": "10 ppm",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PeakView extraction/validation criterion: peptide mass tolerance lower than 10 ppm."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-15",
+   "value": "Carbamidomethyl C fixed; Oxidation M, Deamidated N/Q, Gln->pyro-Glu, Glu->pyro-Glu variable",
+   "source_ids": [
+    "libmods",
+    "ont"
+   ],
+   "evidence": "Modifications carried by the peptides of the deposited ion library (CAM, Oxi, Dea, PGQ, PGE); UNIMOD 4, 35, 7, 28, 27. The ProteinPilot parameter file is not deposited."
+  },
+  {
+   "location": "comment[scan window lower limit] rows 1-15",
+   "value": "450",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "37 windows covering 450-1000 Da."
+  },
+  {
+   "location": "comment[scan window upper limit] rows 1-15",
+   "value": "1000",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "37 windows covering 450-1000 Da."
+  },
+  {
+   "location": "comment[isolation window width] rows 1-15",
+   "value": "16",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Isolation width 16 Da (15 Da plus 1 Da overlap)."
+  }
+ ],
+ "limitations": [
+  "Age and sex per donor are not available: run names carry internal donor ids that do not match the case numbers of paper Table 1.",
+  "The middle-aged control group of the study has no runs in this deposit (run order numbers 1, 5, 9, 13, 17 are absent; the MaxQuant output has 20 experiments).",
+  "Disease follows paper Table 1: stage I-II normal, stage V-VI Alzheimer disease, stage III-IV not available (N or MCI, not mappable to donor ids) although the deposit labels all groups AD.",
+  "Paper supplementary tables S1-S6 were not read.",
+  "Fragment mass tolerance of the SWATH analysis is not stated, so parse_sdrf convert-openms fails on this file.",
+  "No ProteinPilot parameter export is deposited: the fixed or variable assignment of modifications rests only on which modifications occur in the deposited ion library."
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8549032/supplementaryFiles",
+   "reason": "server-error",
+   "http_status": 500,
+   "note": "supplementary tables S1-S6"
+  },
+  {
+   "location": "sdrf-tools curated PXD021653",
+   "reason": "other",
+   "note": "403 in this environment; the local clone of sdrf-annotated-datasets has no entry"
+  }
+ ]
+}

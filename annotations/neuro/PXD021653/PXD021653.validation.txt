@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD021653.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ sdrf-tools structure PXD021653.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ sdrf-tools rules PXD021653.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+$ sdrf-tools reconcile PXD021653.sdrf.tsv --record evidence/pride.json --accession PXD021653
+PXD021653: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'TripleTOF 5600+', the annotation says 'TripleTOF 5600'  [TripleTOF 5600+]
+exit code: 0
+$ parse_sdrf convert-openms -s PXD021653.sdrf.tsv -t2
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read fragment mass tolerance: not available
+exit code: 1

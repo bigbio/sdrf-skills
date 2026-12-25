@@ -1,0 +1,245 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD021645",
+  "artifact": "PXD021645.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T22:00:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga89d86f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "8f44a7bf64ffdd1382183cb34084d61cc574b002a97b5706812a127524df1c8d",
+      "evidence_sha256": "f2845dd63b6b1724eebc7357cc307c04cc756a845a264c0f6272409b6ada638f"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:03:50Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gd16dbd3",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "8f44a7bf64ffdd1382183cb34084d61cc574b002a97b5706812a127524df1c8d",
+      "sha256_after": "8f44a7bf64ffdd1382183cb34084d61cc574b002a97b5706812a127524df1c8d",
+      "evidence_sha256": "f2845dd63b6b1724eebc7357cc307c04cc756a845a264c0f6272409b6ada638f",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "0c45f2c753764c284978d4775455e72d840d9679da18bde687064d425bc72a4d",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "disease",
+            "location": "characteristics[disease] rows 1-15 (certainly wrong for the 5 Braak stage I-II rows)",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_naming",
+            "location": "source name, all rows; cross-file with the sister proteome/phospho SDRF",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "individual",
+            "location": "characteristics[individual] for donor 034",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "supplementary",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters] rows 1-15",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T23:20:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g81cc7d4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "8f44a7bf64ffdd1382183cb34084d61cc574b002a97b5706812a127524df1c8d",
+      "sha256_after": "f9a4a8505addbc000d2f122164664364bd2b57fddd19a2f7960349b538153a8c",
+      "evidence_sha256": "575b55c1b54332980c7bceed1a72d759b30fa053400b0efb25b7dca93e961b00",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[disease]",
+          "characteristics[individual]"
+        ],
+        "cells_changed": 12,
+        "runs": [
+          "ADI-II_019-206-CortezaEntorrinalCE-18.wiff",
+          "ADI-II_025-206-CortezaEntorrinalCE-14.wiff",
+          "ADI-II_034-1-206-CortezaEntorrinalCE-6.wiff",
+          "ADI-II_064-206-CortezaEntorrinalCE-10.wiff",
+          "ADI-II_095-206-CortezaEntorrinalCE-2.wiff",
+          "ADIII-IV_021-206-CortezaEntorrinalCE-11.wiff",
+          "ADIII-IV_092-206-CortezaEntorrinalCE-15.wiff",
+          "ADIII-IV_127-206-CortezaEntorrinalCE-3.wiff",
+          "ADIII-IV_136-206-CortezaEntorrinalCE-19.wiff",
+          "ADIII-IV_142-206-CortezaEntorrinalCE-7.wiff"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "034-1_EC",
+            "to": "034_EC",
+            "cells": 1,
+            "runs": [
+              "ADI-II_034-1-206-CortezaEntorrinalCE-6.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "Alzheimer disease",
+            "to": "normal",
+            "cells": 5,
+            "runs": [
+              "ADI-II_019-206-CortezaEntorrinalCE-18.wiff",
+              "ADI-II_025-206-CortezaEntorrinalCE-14.wiff",
+              "ADI-II_034-1-206-CortezaEntorrinalCE-6.wiff",
+              "ADI-II_064-206-CortezaEntorrinalCE-10.wiff",
+              "ADI-II_095-206-CortezaEntorrinalCE-2.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "Alzheimer disease",
+            "to": "not available",
+            "cells": 5,
+            "runs": [
+              "ADIII-IV_021-206-CortezaEntorrinalCE-11.wiff",
+              "ADIII-IV_092-206-CortezaEntorrinalCE-15.wiff",
+              "ADIII-IV_127-206-CortezaEntorrinalCE-3.wiff",
+              "ADIII-IV_136-206-CortezaEntorrinalCE-19.wiff",
+              "ADIII-IV_142-206-CortezaEntorrinalCE-7.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "034-1",
+            "to": "034",
+            "cells": 1,
+            "runs": [
+              "ADI-II_034-1-206-CortezaEntorrinalCE-6.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Disease follows paper Table 1 (I-II normal, III-IV not available, V-VI AD); donor 034 written consistently; supplements recorded as unavailable; modification assignment listed as limitation."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:31:02Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g0c4d876",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f9a4a8505addbc000d2f122164664364bd2b57fddd19a2f7960349b538153a8c",
+      "sha256_after": "f9a4a8505addbc000d2f122164664364bd2b57fddd19a2f7960349b538153a8c",
+      "evidence_sha256": "575b55c1b54332980c7bceed1a72d759b30fa053400b0efb25b7dca93e961b00",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "f1c924205808601ae64baa22aff37935aafd607979b1a7477e6fb19baa1afc4e",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "replicate",
+            "location": "comment[technical replicate] column, all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

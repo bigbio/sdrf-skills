@@ -1,0 +1,259 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD021653",
+  "artifact": "PXD021653.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T22:00:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga89d86f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "76468337ca327900da9f24b57e8d5fa30b43f984ae229a78b345bdc48254d15f",
+      "evidence_sha256": "de5eca0a127fafee9c4ab0af2591be83e6f220eb1fe31e2bae29b8a55c53a3fc"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:03:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gd16dbd3",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "76468337ca327900da9f24b57e8d5fa30b43f984ae229a78b345bdc48254d15f",
+      "sha256_after": "76468337ca327900da9f24b57e8d5fa30b43f984ae229a78b345bdc48254d15f",
+      "evidence_sha256": "de5eca0a127fafee9c4ab0af2591be83e6f220eb1fe31e2bae29b8a55c53a3fc",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "00800f390e76de319e0b64013246a580af37774d84a6badf9cd5cdbd7a9a78b3",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "disease",
+            "location": "characteristics[disease] rows 1-15 (certainly wrong for the 5 Braak stage I-II rows)",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_naming",
+            "location": "source name, all rows; cross-file with the sister proteome/phospho SDRF",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "individual",
+            "location": "characteristics[individual] for donor 034",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "supplementary",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters] rows 1-15",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T23:20:18Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g81cc7d4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "76468337ca327900da9f24b57e8d5fa30b43f984ae229a78b345bdc48254d15f",
+      "sha256_after": "9a19eecf36265ea1a271b8ddbe4a7fd3c7a05151ee54da3025fd34a3fec9faae",
+      "evidence_sha256": "57f26730c7ee0ff6617467ccbb28796ad37109974901d99a64519c9f1b6b09a1",
+      "changes": {
+        "columns": [
+          "characteristics[disease]"
+        ],
+        "cells_changed": 10,
+        "runs": [
+          "ADI-II_019-206-CortezaFrontalFC-18.wiff",
+          "ADI-II_025-206-CortezaFrontalFC-14.wiff",
+          "ADI-II_034-206-CortezaFrontalFC-6.wiff",
+          "ADI-II_064-206-CortezaFrontalFC-10.wiff",
+          "ADI-II_095-206-CortezaFrontalFC-2.wiff",
+          "ADIII-IV_021-206-CortezaFrontalFC-11.wiff",
+          "ADIII-IV_092-206-CortezaFrontalFC-15.wiff",
+          "ADIII-IV_127-206-CortezaFrontalFC-3.wiff",
+          "ADIII-IV_136-206-CortezaFrontalFC-19.wiff",
+          "ADIII-IV_142-206-CortezaFrontalFC-7.wiff"
+        ],
+        "values": [
+          {
+            "column": "characteristics[disease]",
+            "from": "Alzheimer disease",
+            "to": "normal",
+            "cells": 5,
+            "runs": [
+              "ADI-II_019-206-CortezaFrontalFC-18.wiff",
+              "ADI-II_025-206-CortezaFrontalFC-14.wiff",
+              "ADI-II_034-206-CortezaFrontalFC-6.wiff",
+              "ADI-II_064-206-CortezaFrontalFC-10.wiff",
+              "ADI-II_095-206-CortezaFrontalFC-2.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "Alzheimer disease",
+            "to": "not available",
+            "cells": 5,
+            "runs": [
+              "ADIII-IV_021-206-CortezaFrontalFC-11.wiff",
+              "ADIII-IV_092-206-CortezaFrontalFC-15.wiff",
+              "ADIII-IV_127-206-CortezaFrontalFC-3.wiff",
+              "ADIII-IV_136-206-CortezaFrontalFC-19.wiff",
+              "ADIII-IV_142-206-CortezaFrontalFC-7.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0
+        },
+        {
+          "entry": 1,
+          "finding": 1
+        },
+        {
+          "entry": 1,
+          "finding": 2
+        },
+        {
+          "entry": 1,
+          "finding": 3
+        },
+        {
+          "entry": 1,
+          "finding": 4
+        }
+      ],
+      "note": "Disease follows paper Table 1 (I-II normal, III-IV not available, V-VI AD); one source name per specimen; donor 034 written consistently; supplements recorded as unavailable."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T23:20:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g81cc7d4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "9a19eecf36265ea1a271b8ddbe4a7fd3c7a05151ee54da3025fd34a3fec9faae",
+      "sha256_after": "9a19eecf36265ea1a271b8ddbe4a7fd3c7a05151ee54da3025fd34a3fec9faae",
+      "evidence_sha256": "57f26730c7ee0ff6617467ccbb28796ad37109974901d99a64519c9f1b6b09a1",
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Records the resolutions of the round 1 findings handled in the preceding revise entry; SDRF unchanged."
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:31:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g0c4d876",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "9a19eecf36265ea1a271b8ddbe4a7fd3c7a05151ee54da3025fd34a3fec9faae",
+      "sha256_after": "9a19eecf36265ea1a271b8ddbe4a7fd3c7a05151ee54da3025fd34a3fec9faae",
+      "evidence_sha256": "57f26730c7ee0ff6617467ccbb28796ad37109974901d99a64519c9f1b6b09a1",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "e955667c6dcf8d68bc78f3a737cbee322f7473765c733280e3677435223c7c0c",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "replicate",
+            "location": "comment[technical replicate] column, all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "provenance",
+            "location": "provenance record entries 2 and 3",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
