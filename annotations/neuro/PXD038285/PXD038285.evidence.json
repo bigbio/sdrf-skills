@@ -1,0 +1,332 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD038285.sdrf.tsv",
+ "dataset": "PXD038285",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "mqparam",
+   "kind": "search-output",
+   "location": "evidence/mq/parameters.txt"
+  },
+  {
+   "id": "mqsum",
+   "kind": "search-output",
+   "location": "evidence/mq/summary.txt"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/TERMS.tsv"
+  },
+  {
+   "id": "s1",
+   "kind": "supplementary",
+   "location": "evidence/Table_1.xlsx"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Human vitreous."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "vitreous humor",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Vitreous collected at pars plana vitrectomy."
+  },
+  {
+   "location": "characteristics[disease] RPD rows (characteristics[disease] column)",
+   "value": "proliferative diabetic retinopathy",
+   "source_ids": [
+    "s1",
+    "mqsum",
+    "paper"
+   ],
+   "evidence": "Table S1: samples 514, 548, 723, 770 are DR/PDR, diagnosis PDR; MaxQuant experiment names PDR-<code>."
+  },
+  {
+   "location": "characteristics[disease] DMI rows (characteristics[disease] column)",
+   "value": "dry age related macular degeneration",
+   "source_ids": [
+    "s1",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Table S1 lists samples 181, 219, 515, 530 as AMD (LFQ); the paper's LFQ group is dry AMD (n=4) and it names dry AMD (VH 219). One Methods sentence and the PRIDE processing text call the group nAMD.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "dry age related macular degeneration"
+     },
+     {
+      "source_id": "pride",
+      "value": "neovascular AMD"
+     }
+    ],
+    "chosen": "dry age related macular degeneration",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "neovascular AMD"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Patient selection and results say dry AMD; Table S1 says AMD only for these four (it marks nAMD for another sample)."
+   }
+  },
+  {
+   "location": "characteristics[disease] MEM rows (characteristics[disease] column)",
+   "value": "epiretinal membrane",
+   "source_ids": [
+    "s1",
+    "paper"
+   ],
+   "evidence": "Table S1: samples 273, 361, 429, 445 are ERM (LFQ)."
+  },
+  {
+   "location": "characteristics[secondary disease] DMI rows and PDR-548",
+   "value": "epiretinal membrane",
+   "source_ids": [
+    "s1"
+   ],
+   "evidence": "Table S1 diagnosis: 'AMD with ERM' (181, 219, 515), 'AMD with ERM and VMT' (530), 'PDR with ERM' (548)."
+  },
+  {
+   "location": "characteristics[tertiary disease] row DMI-530",
+   "value": "vitreomacular traction syndrome",
+   "source_ids": [
+    "s1"
+   ],
+   "evidence": "530: AMD with ERM and VMT."
+  },
+  {
+   "location": "characteristics[secondary disease] PDR-514 and PDR-770 rows",
+   "value": "choroidal neovascularization (514); rubeosis iridis (770)",
+   "source_ids": [
+    "s1"
+   ],
+   "evidence": "514: PDR with CNVM and NVD; 770: PDR with NVI (iris neovascularization). NVD has no MONDO/EFO term and is not written."
+  },
+  {
+   "location": "characteristics[age] and characteristics[sex] all rows",
+   "value": "age and sex per sample number",
+   "source_ids": [
+    "s1"
+   ],
+   "evidence": "Table S1 columns Age and Gender, matched by sample number; 7 F and 5 M as in the paper."
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "s1"
+   ],
+   "evidence": "All ages 22-81 years."
+  },
+  {
+   "location": "source name and characteristics[individual] all rows",
+   "value": "group abbreviation + sample number",
+   "source_ids": [
+    "files",
+    "s1",
+    "mqsum"
+   ],
+   "evidence": "The number in each file name is the Table S1 sample number."
+  },
+  {
+   "location": "factor value[disease] all rows",
+   "value": "copy of characteristics[disease]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Comparison PDR, dry AMD, ERM."
+  },
+  {
+   "location": "characteristics[cell type] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cell-free fluid (centrifuged supernatant)."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-4 per group",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Four patients per group."
+  },
+  {
+   "location": "characteristics[depletion] all rows",
+   "value": "depletion",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Top14 abundant protein depletion columns."
+  },
+  {
+   "location": "assay name, technology type all rows",
+   "value": "file stem; proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "One run per wiff."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "deposited .wiff",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "PRIDE file list; each has a .wiff.scan companion."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "mqsum"
+   ],
+   "evidence": "Proteins were concentrated in the gel (not fractionated); one run per patient."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "TripleTOF 5600",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "SCIEX TripleTOF 5600; wiff headers of two files agree."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "mqsum"
+   ],
+   "evidence": "In-gel tryptic digestion (enzyme used); the search rule was Trypsin/P, 2 missed cleavages."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "LFQ."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "IDA mode."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "time-of-flight",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "TripleTOF 5600."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "20 ppm",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "MaxQuant search: 20 ppm precursor."
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "40 ppm",
+   "source_ids": [
+    "mqparam",
+    "paper"
+   ],
+   "evidence": "parameters.txt: MS/MS tol. (TOF) 40 ppm; the paper says 0.01 Da.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mqparam",
+      "value": "40 ppm"
+     },
+     {
+      "source_id": "paper",
+      "value": "0.01 Da"
+     }
+    ],
+    "chosen": "40 ppm",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "0.01 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "Deposited parameter file outranks the paper; the data are TOF."
+   }
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl fixed; Oxidation, Acetyl protein N-term, Gln->pyro-Glu, Glu->pyro-Glu variable",
+   "source_ids": [
+    "mqsum",
+    "paper"
+   ],
+   "evidence": "summary.txt variable and fixed modification columns."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "v2.0.0; ms-proteomics 2.0.0, human 1.1.0; sdrf-skills",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF metadata."
+  }
+ ],
+ "limitations": [
+  "Neovascularization of the disc (sample 514) has no MONDO/EFO term and is not written.",
+  "No source states the dissociation type (IDA rolling collision energy only), so no dissociation method is written.",
+  "Also searched with Mascot (25 ppm, 0.05 Da); the MaxQuant settings are recorded.",
+  "Neuro relevance is through retinal disease; the sample is vitreous humor, not nervous tissue."
+ ]
+}

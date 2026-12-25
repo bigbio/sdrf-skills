@@ -1,0 +1,500 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD038285",
+  "artifact": "PXD038285.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T22:04:46Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g5f9ad1b",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "e82455d7bd01a62fd64ed6556b94e41df3daa62433028dae492d6555e5a62322",
+      "evidence_sha256": "efa98adcd1a8d192a8bff573703ccd3a225902f32b0f7dbf117d149b6c7a64c6"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:17:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g81cc7d4",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e82455d7bd01a62fd64ed6556b94e41df3daa62433028dae492d6555e5a62322",
+      "sha256_after": "e82455d7bd01a62fd64ed6556b94e41df3daa62433028dae492d6555e5a62322",
+      "evidence_sha256": "efa98adcd1a8d192a8bff573703ccd3a225902f32b0f7dbf117d149b6c7a64c6",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "153fb6c17398b9f70eeab5a2283af80834be3048f150fa6c6ef1e146956bb1ef",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "demographics",
+            "location": "characteristics[age] and characteristics[sex], all 12 rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "disease",
+            "location": "characteristics[disease] rows 181D, 219D, 515D, 530D (and 514D, 548D, 770D)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "disease_evidence",
+            "location": "manifest claims for characteristics[disease] DMI and MEM rows; limitations; uncertainties",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "manifest: AMD subtype",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "dissociation",
+            "location": "comment[dissociation method] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T23:33:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gde89417",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "e82455d7bd01a62fd64ed6556b94e41df3daa62433028dae492d6555e5a62322",
+      "sha256_after": "1eb511fe3a73e8002fbcf3f0b8d9627f5a7be053955c978f7e88e985fd672237",
+      "evidence_sha256": "a41ab9eadb6aacacaaaa100d4f56dbab6be262a84b98cbdb970bc8df42cd6566",
+      "changes": {
+        "columns": [
+          "characteristics[age]",
+          "characteristics[sex]",
+          "characteristics[developmental stage]",
+          "characteristics[secondary disease]",
+          "characteristics[tertiary disease]"
+        ],
+        "cells_changed": 60,
+        "runs": [
+          "20190414_01_Fatima-LFQ_DMI-219D.wiff",
+          "20190414_03_Fatima-LFQ_MEM-361D.wiff",
+          "20190414_05_Fatima-LFQ_RPD-548D.wiff",
+          "20190414_07_Fatima-LFQ_DMI-530D.wiff",
+          "20190414_09_Fatima-LFQ_MEM-445D.wiff",
+          "20190414_11_Fatima-LFQ_RPD-514D.wiff",
+          "20190414_13_Fatima-LFQ_DMI-181D.wiff",
+          "20190414_15_Fatima-LFQ_MEM-429D.wiff",
+          "20190414_17_Fatima-LFQ_RPD-770D.wiff",
+          "20190414_19_Fatima-LFQ_DMI-515D.wiff",
+          "20190414_21_Fatima-LFQ_MEM-273D.wiff",
+          "20190414_23_Fatima-LFQ_RPD-723D.wiff"
+        ],
+        "values": [
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "74Y",
+            "cells": 2,
+            "runs": [
+              "20190414_05_Fatima-LFQ_RPD-548D.wiff",
+              "20190414_09_Fatima-LFQ_MEM-445D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "75Y",
+            "cells": 2,
+            "runs": [
+              "20190414_01_Fatima-LFQ_DMI-219D.wiff",
+              "20190414_15_Fatima-LFQ_MEM-429D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "77Y",
+            "cells": 2,
+            "runs": [
+              "20190414_03_Fatima-LFQ_MEM-361D.wiff",
+              "20190414_21_Fatima-LFQ_MEM-273D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "22Y",
+            "cells": 1,
+            "runs": [
+              "20190414_23_Fatima-LFQ_RPD-723D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "28Y",
+            "cells": 1,
+            "runs": [
+              "20190414_11_Fatima-LFQ_RPD-514D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "60Y",
+            "cells": 1,
+            "runs": [
+              "20190414_17_Fatima-LFQ_RPD-770D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "71Y",
+            "cells": 1,
+            "runs": [
+              "20190414_19_Fatima-LFQ_DMI-515D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "79Y",
+            "cells": 1,
+            "runs": [
+              "20190414_07_Fatima-LFQ_DMI-530D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "81Y",
+            "cells": 1,
+            "runs": [
+              "20190414_13_Fatima-LFQ_DMI-181D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[sex]",
+            "from": "not available",
+            "to": "female",
+            "cells": 7,
+            "runs": [
+              "20190414_01_Fatima-LFQ_DMI-219D.wiff",
+              "20190414_03_Fatima-LFQ_MEM-361D.wiff",
+              "20190414_11_Fatima-LFQ_RPD-514D.wiff",
+              "20190414_13_Fatima-LFQ_DMI-181D.wiff",
+              "20190414_19_Fatima-LFQ_DMI-515D.wiff",
+              "20190414_21_Fatima-LFQ_MEM-273D.wiff",
+              "20190414_23_Fatima-LFQ_RPD-723D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[sex]",
+            "from": "not available",
+            "to": "male",
+            "cells": 5,
+            "runs": [
+              "20190414_05_Fatima-LFQ_RPD-548D.wiff",
+              "20190414_07_Fatima-LFQ_DMI-530D.wiff",
+              "20190414_09_Fatima-LFQ_MEM-445D.wiff",
+              "20190414_15_Fatima-LFQ_MEM-429D.wiff",
+              "20190414_17_Fatima-LFQ_RPD-770D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": "not available",
+            "to": "adult",
+            "cells": 12,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[secondary disease]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[secondary disease]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[secondary disease]",
+            "from": null,
+            "to": "epiretinal membrane",
+            "cells": 5,
+            "runs": [
+              "20190414_01_Fatima-LFQ_DMI-219D.wiff",
+              "20190414_05_Fatima-LFQ_RPD-548D.wiff",
+              "20190414_07_Fatima-LFQ_DMI-530D.wiff",
+              "20190414_13_Fatima-LFQ_DMI-181D.wiff",
+              "20190414_19_Fatima-LFQ_DMI-515D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[secondary disease]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 5,
+            "runs": [
+              "20190414_03_Fatima-LFQ_MEM-361D.wiff",
+              "20190414_09_Fatima-LFQ_MEM-445D.wiff",
+              "20190414_15_Fatima-LFQ_MEM-429D.wiff",
+              "20190414_21_Fatima-LFQ_MEM-273D.wiff",
+              "20190414_23_Fatima-LFQ_RPD-723D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[secondary disease]",
+            "from": null,
+            "to": "choroidal neovascularization",
+            "cells": 1,
+            "runs": [
+              "20190414_11_Fatima-LFQ_RPD-514D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[secondary disease]",
+            "from": null,
+            "to": "rubeosis iridis",
+            "cells": 1,
+            "runs": [
+              "20190414_17_Fatima-LFQ_RPD-770D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[tertiary disease]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[tertiary disease]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[tertiary disease]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 11,
+            "runs": [
+              "20190414_01_Fatima-LFQ_DMI-219D.wiff",
+              "20190414_03_Fatima-LFQ_MEM-361D.wiff",
+              "20190414_05_Fatima-LFQ_RPD-548D.wiff",
+              "20190414_09_Fatima-LFQ_MEM-445D.wiff",
+              "20190414_11_Fatima-LFQ_RPD-514D.wiff",
+              "20190414_13_Fatima-LFQ_DMI-181D.wiff",
+              "20190414_15_Fatima-LFQ_MEM-429D.wiff",
+              "20190414_17_Fatima-LFQ_RPD-770D.wiff",
+              "20190414_19_Fatima-LFQ_DMI-515D.wiff",
+              "20190414_21_Fatima-LFQ_MEM-273D.wiff",
+              "20190414_23_Fatima-LFQ_RPD-723D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[tertiary disease]",
+            "from": null,
+            "to": "vitreomacular traction syndrome",
+            "cells": 1,
+            "runs": [
+              "20190414_07_Fatima-LFQ_DMI-530D.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Supplemental Table S1 read: age, sex, second diagnoses; disease groups now cite S1; nAMD/dry AMD conflict recorded. Dissociation method still absent: no source states it."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:46:46Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gde89417",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "1eb511fe3a73e8002fbcf3f0b8d9627f5a7be053955c978f7e88e985fd672237",
+      "sha256_after": "1eb511fe3a73e8002fbcf3f0b8d9627f5a7be053955c978f7e88e985fd672237",
+      "evidence_sha256": "a41ab9eadb6aacacaaaa100d4f56dbab6be262a84b98cbdb970bc8df42cd6566",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "c03fb0a914e573c850c4b795123880bb832ae9abf79234433baff0f7cc199de6",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "dissociation",
+            "location": "comment[dissociation method] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
