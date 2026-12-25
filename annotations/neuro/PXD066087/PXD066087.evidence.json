@@ -1,0 +1,946 @@
+{
+ "schema_version": 1,
+ "artifact_sha256": "b50b8176186d91da1d9d748c4eef3426c80eff5f889cec0dac507112fc8c3c4f",
+ "artifact": "PXD066087.sdrf.tsv",
+ "dataset": "PXD066087",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD066087",
+   "sha256": "f6c1fdeaa587f81af2f82b2bf0f9255aeab9fb7e013c689f25ba48837baaf16a"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "8da79860d838754b0cb9e69d11a9d51795eb2c8751c8474f83a1054fcb029716"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC12909865 / doi:10.1038/s41531-026-01261-7 (text and Fig. 3)",
+   "sha256": "277ba89f4337c9bb1b6be0b27493a4c3bcecc0213cb44b3aa52bbf7ab52522d5"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "PMC12909865 41531_2026_1261_MOESM1_ESM.docx",
+   "sha256": "aa011440d1115c0edddb77eb57222df3032e1706e93a5d936281086e2af85a4d"
+  },
+  {
+   "id": "rawhdr",
+   "kind": "raw-file",
+   "location": "20210218_PD_Retina_TMT10_SET01_FN5.raw and SET02_FN5.raw (ThermoRawFileParser 2.0.0.dev mzML, MS2)"
+  },
+  {
+   "id": "reporter",
+   "kind": "raw-file",
+   "location": "evidence/reporter_ions_FN5.txt (work/reporter_check.py on the MS2 spectra of the two FN5 raw files)",
+   "sha256": "868450e78fbf3923d7348b9e4d1e6661864765f33936e4808e61b2d07de54188"
+  },
+  {
+   "id": "pairs",
+   "kind": "raw-file",
+   "location": "evidence/reporter_pairs_SET01_FN5.txt (work/reporter_pairs.py)",
+   "sha256": "9c0d72a33d4f1d4054bb511ab5aafc1a0e2eb40ad9718a7d945c4c1358903fe2"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "OLS lookups via sdrf-tools ols"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "retina_pool_{WT,PD}_{6M,16M}; universal_standard",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "one pool of three retinas per group; 130C universal standard"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "6M WT: TMT126, TMT127N; 6M PD: TMT127C, TMT128N; 16M WT: TMT128C, TMT129N; 16M PD: TMT129C, TMT130N; universal standard: TMT130C",
+   "source_ids": [
+    "paper",
+    "reporter",
+    "pairs"
+   ],
+   "evidence": "Fig. 3A tube labels. The first 6M WT tube is printed 128N, which duplicates the second 6M PD tube; TMT126 is chosen because 126 carries reporter signal (median 0.091 of summed reporters, 98% of spectra) while 131 is empty (0.007), and per spectrum 126 pairs with 127N (median |ln ratio| 0.057, next closest channel 0.126) as two channels of one pool should; 128C/129N (0.072) and 129C/130N (0.063) pair likewise, 127C/128N less tightly (0.104, next 0.117).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "6M WT: 128N (printed), 127N; 6M PD: TMT127C, TMT128N; 16M WT: TMT128C, TMT129N; 16M PD: TMT129C, TMT130N; universal standard: TMT130C"
+     },
+     {
+      "source_id": "reporter",
+      "value": "6M WT: TMT126, TMT127N; 6M PD: TMT127C, TMT128N; 16M WT: TMT128C, TMT129N; 16M PD: TMT129C, TMT130N; universal standard: TMT130C"
+     }
+    ],
+    "chosen": "6M WT: TMT126, TMT127N; 6M PD: TMT127C, TMT128N; 16M WT: TMT128C, TMT129N; 16M PD: TMT129C, TMT130N; universal standard: TMT130C",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "6M WT: 128N (printed), 127N; 6M PD: TMT127C, TMT128N; 16M WT: TMT128C, TMT129N; 16M PD: TMT129C, TMT130N; universal standard: TMT130C"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "M83 and WT mice; the universal standard is assumed to be mouse"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "retina",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "retina; not available on universal_standard, whose composition no source states"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "Parkinson disease (M83 rows); normal (WT rows)",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "M83 A53T alpha-synuclein transgenic model of Parkinson disease vs age-matched WT"
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "6 and 16 months old"
+  },
+  {
+   "location": "characteristics[age] all rows",
+   "value": "6M; 16M",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "group age, Fig. 3A"
+  },
+  {
+   "location": "characteristics[genotype] all rows",
+   "value": "wild type; M83 transgenic (human A53T alpha-synuclein)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods, animals"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "each source is one pool; numbering 1 for every source"
+  },
+  {
+   "location": "characteristics[pooled sample] all rows",
+   "value": "pooled",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "equal amounts from three retinas per group; not available on universal_standard"
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "whole retina; not available on universal_standard"
+  },
+  {
+   "location": "factor value[disease] all rows",
+   "value": "as characteristics[disease]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "compared variable"
+  },
+  {
+   "location": "factor value[age] all rows",
+   "value": "as characteristics[age]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "compared variable"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "26 raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "file list"
+  },
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "build default"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "template default"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1-12 and 24 from the FN suffix",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "paper reports 12 pooled fractions; each set has 13 files, FN1-FN12 and FN24"
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "SET01=1; SET02=2",
+   "source_ids": [
+    "files",
+    "paper",
+    "reporter"
+   ],
+   "evidence": "Fig. 3B calls the two runs Replicate 1 and 2; their reporter ratios agree to three decimals, so the same labelled mix was measured twice"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "paper",
+    "rawhdr"
+   ],
+   "evidence": "top 15 data-dependent MS2"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "trypsin"
+  },
+  {
+   "id": "instrument-direct",
+   "location": "comment[instrument] direct",
+   "value": "NT=Q Exactive Plus;AC=MS:1002634",
+   "source_ids": [
+    "rawhdr",
+    "paper",
+    "pride"
+   ],
+   "evidence": "raw header and paper Methods name Q Exactive Plus",
+   "scope": {
+    "column": "comment[instrument]",
+    "basis": "direct",
+    "runs": [
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN5.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN5.raw",
+      "all_labels": true
+     }
+    ]
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "rawhdr",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
+    "status": "resolved",
+    "rule": "acquisition"
+   }
+  },
+  {
+   "id": "instrument-inferred",
+   "location": "comment[instrument] inferred",
+   "value": "NT=Q Exactive Plus;AC=MS:1002634",
+   "source_ids": [
+    "rawhdr",
+    "paper"
+   ],
+   "evidence": "raw header and paper Methods name Q Exactive Plus; inferred for files whose header was not read, same TMT set and acquisition series",
+   "scope": {
+    "column": "comment[instrument]",
+    "basis": "inferred",
+    "runs": [
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN1.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN10.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN11.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN12.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN2.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN24.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN3.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN4.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN6.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN7.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN8.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN9.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN1.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN10.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN11.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN12.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN2.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN24.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN3.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN4.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN6.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN7.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN8.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN9.raw",
+      "all_labels": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "dissociation-method-direct",
+   "location": "comment[dissociation method] direct",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "rawhdr",
+    "paper"
+   ],
+   "evidence": "filter string @hcd",
+   "scope": {
+    "column": "comment[dissociation method]",
+    "basis": "direct",
+    "runs": [
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN5.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN5.raw",
+      "all_labels": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "dissociation-method-inferred",
+   "location": "comment[dissociation method] inferred",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "rawhdr",
+    "paper"
+   ],
+   "evidence": "filter string @hcd; inferred for files whose header was not read, same TMT set and acquisition series",
+   "scope": {
+    "column": "comment[dissociation method]",
+    "basis": "inferred",
+    "runs": [
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN1.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN10.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN11.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN12.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN2.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN24.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN3.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN4.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN6.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN7.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN8.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN9.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN1.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN10.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN11.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN12.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN2.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN24.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN3.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN4.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN6.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN7.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN8.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN9.raw",
+      "all_labels": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "collision-energy-direct",
+   "location": "comment[collision energy] direct",
+   "value": "32 NCE",
+   "source_ids": [
+    "rawhdr",
+    "paper",
+    "pride"
+   ],
+   "evidence": "filter string hcd32.00; paper says 28",
+   "scope": {
+    "column": "comment[collision energy]",
+    "basis": "direct",
+    "runs": [
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN5.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN5.raw",
+      "all_labels": true
+     }
+    ]
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "rawhdr",
+      "value": "32 NCE"
+     },
+     {
+      "source_id": "paper",
+      "value": "28 NCE"
+     }
+    ],
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "28 NCE"
+     }
+    ],
+    "chosen": "32 NCE",
+    "status": "resolved",
+    "rule": "acquisition"
+   }
+  },
+  {
+   "id": "collision-energy-inferred",
+   "location": "comment[collision energy] inferred",
+   "value": "32 NCE",
+   "source_ids": [
+    "rawhdr",
+    "paper"
+   ],
+   "evidence": "filter string hcd32.00; paper says 28; inferred for files whose header was not read, same TMT set and acquisition series",
+   "scope": {
+    "column": "comment[collision energy]",
+    "basis": "inferred",
+    "runs": [
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN1.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN10.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN11.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN12.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN2.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN24.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN3.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN4.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN6.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN7.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN8.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN9.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN1.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN10.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN11.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN12.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN2.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN24.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN3.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN4.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN6.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN7.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN8.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN9.raw",
+      "all_labels": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ms2-mass-analyzer-direct",
+   "location": "comment[ms2 mass analyzer] direct",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "rawhdr",
+    "paper"
+   ],
+   "evidence": "FTMS MS2",
+   "scope": {
+    "column": "comment[ms2 mass analyzer]",
+    "basis": "direct",
+    "runs": [
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN5.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN5.raw",
+      "all_labels": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ms2-mass-analyzer-inferred",
+   "location": "comment[ms2 mass analyzer] inferred",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "rawhdr",
+    "paper"
+   ],
+   "evidence": "FTMS MS2; inferred for files whose header was not read, same TMT set and acquisition series",
+   "scope": {
+    "column": "comment[ms2 mass analyzer]",
+    "basis": "inferred",
+    "runs": [
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN1.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN10.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN11.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN12.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN2.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN24.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN3.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN4.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN6.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN7.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN8.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET01_FN9.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN1.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN10.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN11.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN12.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN2.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN24.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN3.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN4.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN6.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN7.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN8.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20210218_PD_Retina_TMT10_SET02_FN9.raw",
+      "all_labels": true
+     }
+    ]
+   }
+  },
+  {
+   "location": "comment[modification parameters] TMT6plex K and Any N-term, all rows",
+   "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "paper: static on K and peptide N-term; PRIDE protocol: variable",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed"
+     },
+     {
+      "source_id": "pride",
+      "value": "TMT variable"
+     }
+    ],
+    "chosen": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "TMT variable"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[modification parameters] Carbamidomethyl, Oxidation all rows",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed; NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Methods and PRIDE protocol"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "spec version"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, vertebrates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates used"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "bundle version"
+  }
+ ],
+ "limitations": [
+  "Fig. 3A prints an impossible duplicate label (128N) for one 6M WT channel; TMT126 is inferred by elimination plus reporter signal.",
+  "Composition of the universal standard is not stated, so its organism part, material type and pooled sample are not available. sdrf-tools rules reports a BLOCKER for a not-available organism part (curated-corpus policy, not a specification error): this SDRF needs manual curation or a submitter statement before it can enter datasets/.",
+  "TMT131 carries no sample and has no row.",
+  "Raw headers were read for the FN5 file of each set; instrument, dissociation, collision energy and analyzer are inferred for the other 24 files (the reviewer additionally read SET01 FN24 with the same result).",
+  "No search parameter file is deposited (only raw and unrelated .sld files); modifications rest on the paper Methods and the PRIDE protocol.",
+  "Sex and mouse background are not reported.",
+  "Precursor and fragment mass tolerances are not stated (only a 20 ppm reporter tolerance).",
+  "PRIDE also deposits unrelated .sld sequence files (GVHD).",
+  "Community repository lookup (sdrf-tools curated) failed with HTTP 403."
+ ],
+ "unavailable": [
+  {
+   "location": "sdrf-tools curated",
+   "reason": "other",
+   "http_status": 403,
+   "note": "HTTP 403 Forbidden through the proxy"
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[label]",
+   "reason": "TMT126 for one 6M WT channel is inferred",
+   "candidate_sources": [
+    "submitter channel table"
+   ]
+  },
+  {
+   "column": "comment[fraction identifier]",
+   "reason": "13 files per set against 12 fractions in the paper; FN24 identifier taken from the name",
+   "candidate_sources": [
+    "submitter"
+   ]
+  },
+  {
+   "column": "characteristics[organism]",
+   "reason": "universal standard composition assumed",
+   "candidate_sources": [
+    "submitter"
+   ]
+  }
+ ]
+}
