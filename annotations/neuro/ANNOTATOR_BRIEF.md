@@ -23,3 +23,4 @@ You annotate the datasets of one batch, one after another, fully, with the skill
 - If the samples are a sub-fraction (extracellular vesicles, synaptosomes, mitochondria, IP/pull-down, enrichment), an SDRF column must say so (e.g. `characteristics[sample material]`, enrichment process), with a manifest claim.
 - Never edit or remove provenance entries by hand, even your own mistake: stop and report it instead.
 - A channel or condition map inferred from the direction of results, correlations or reconstruction is not evidence: report BLOCKED instead.
+- The scratchpad root is shared between agents: keep helper scripts in your own dataset `work/` folder.
