@@ -1,0 +1,454 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD009578.sdrf.tsv",
+ "dataset": "PXD009578",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD009578"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC6107266 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "PRIDE raw files: header timestamps of all 24; embedded instrument method of QE638_MSQ_GBerridge20160620_7_OMS5_cblm_2.raw"
+  },
+  {
+   "id": "pep",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/07/PXD009578/interact.iproph.pep.xml (search_summary blocks, all 14 runs; script work/pall.py)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "SDRF-Proteomics 2.0.0 templates"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "one source per file-name group",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Seven groups encoded in the raw file names."
+  },
+  {
+   "location": "assay name all rows",
+   "value": "raw file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One run per file."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Rattus norvegicus (cerebellum groups); Homo sapiens (serum groups)",
+   "source_ids": [
+    "paper",
+    "files",
+    "pride"
+   ],
+   "evidence": "IP used rat cerebellum with human serum; 'serum' groups read as human serum without tissue."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "cerebellum; blood serum",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "'cblm' and 'serum' tokens."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "normal; myasthenia gravis; opsoclonus-myoclonus syndrome",
+   "source_ids": [
+    "files",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Rat tissue and healthy adult serum normal; MG and OMS serum rows carry the donor's diagnosis.",
+   "id": "disease"
+  },
+  {
+   "location": "characteristics[comorbidity] all rows",
+   "value": "neuroblastoma (OMS5 serum); not applicable otherwise",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Both sera used for the IP/MS discovery came from patients with neuroblastoma (Results); PRIDE disease field: neuroblastoma.",
+   "id": "comorb"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Each group is read as one pooled preparation."
+  },
+  {
+   "location": "characteristics[pooled sample] all rows",
+   "value": "pooled (healthy control serum)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "'pooled healthy control serum' used in the IP."
+  },
+  {
+   "location": "characteristics[age] all rows",
+   "value": "18D",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Postnatal day 18 rat cerebellum was used for IP; the gel figure legend says day 20.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "18D"
+     },
+     {
+      "source_id": "paper",
+      "value": "20D"
+     }
+    ],
+    "chosen": "18D",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "20D"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "postnatal; adult; child (OMS5 serum)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "P18 rat pups; healthy adult serum controls; the two discovery sera came from a 5-year-old and a 2-year-old.",
+   "id": "stage"
+  },
+  {
+   "location": "characteristics[serum source] all rows",
+   "value": "serum used per group",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "No-Ab, HC-adult, MG, OMS5 tokens."
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "rat cerebellum immunoprecipitate; serum",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "'cblm' runs are the cerebellum IPs; for the other runs only the submitters' file token 'serum' is recorded, their preparation is not described.",
+   "id": "material"
+  },
+  {
+   "location": "factor value[serum source] all rows",
+   "value": "copy of characteristics[serum source]",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "factor value[sample material] all rows",
+   "value": "copy of characteristics[sample material]",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Compared variable.",
+   "id": "material-f"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "24 .raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "PRIDE file list."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "No labelling."
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1-6",
+   "source_ids": [
+    "files",
+    "raw"
+   ],
+   "evidence": "Trailing run number; raw headers give one autosampler vial per group (BA1-BA7 for groups 1-7), so runs of a group are repeat injections."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Eluate fractions were pooled before digestion."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "raw",
+    "pride",
+    "paper"
+   ],
+   "evidence": "Full MS / dd-MS2 TopN 15."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "NT=Q Exactive;AC=MS:1001911",
+   "source_ids": [
+    "raw",
+    "pride",
+    "paper"
+   ],
+   "evidence": "Method of Q Exactive."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "'sequencing grade modified trypsin'."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "HCD."
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "28% NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "NCE 28 in the method."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "dd-MS2 resolution 17,500."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "20 ppm (14 runs in the search export); 10 ppm (10 runs)",
+   "source_ids": [
+    "pep",
+    "pride"
+   ],
+   "evidence": "Mascot parameters TOL=20 ppm in interact.iproph.pep.xml for the 14 runs it covers; the protocol states 10 ppm, used for the other 10.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pep",
+      "value": "20 ppm"
+     },
+     {
+      "source_id": "pride",
+      "value": "10 ppm"
+     }
+    ],
+    "chosen": "20 ppm (14 runs in the search export); 10 ppm (10 runs)",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "10 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "unresolved",
+    "note": "The export covers 14 of 24 runs and may be a different analysis from the one described."
+   },
+   "id": "ptol"
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.1 Da (14 runs); 0.5 Da (10 runs)",
+   "source_ids": [
+    "pep",
+    "pride"
+   ],
+   "evidence": "Mascot ITOL=0.1 Da in the export; protocol 0.5 Da.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pep",
+      "value": "0.1 Da"
+     },
+     {
+      "source_id": "pride",
+      "value": "0.5 Da"
+     }
+    ],
+    "chosen": "0.1 Da (14 runs); 0.5 Da (10 runs)",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "0.5 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "unresolved",
+    "note": "Same coverage limit."
+   },
+   "id": "ftol"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl (fixed C); variable in the export: Oxidation, protein N-term Acetyl, Gln->pyro-Glu, Glu->pyro-Glu, Ammonia-loss; variable in the protocol: Oxidation, Deamidated (N)",
+   "source_ids": [
+    "pep",
+    "pride"
+   ],
+   "evidence": "14 runs: union of Mascot, X!Tandem and OMSSA settings in the export; 10 runs: protocol.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pep",
+      "value": "Oxidation, Acetyl, pyro-Glu, Ammonia-loss"
+     },
+     {
+      "source_id": "pride",
+      "value": "Oxidation, Deamidated"
+     }
+    ],
+    "chosen": "Carbamidomethyl (fixed C); variable in the export: Oxidation, protein N-term Acetyl, Gln->pyro-Glu, Glu->pyro-Glu, Ammonia-loss; variable in the protocol: Oxidation, Deamidated (N)",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Oxidation, Deamidated"
+     }
+    ],
+    "rule": "search",
+    "status": "unresolved",
+    "note": "Per run."
+   },
+   "id": "mods"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Annotation tool."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Organism-neutral template because rat and human samples share the file."
+  }
+ ],
+ "limitations": [
+  "Dryad doi:10.5061/dryad.tq61224 (patient table, hit filtering, methods) returned 403, so the age and sex of the OMS5 donor are unknown.",
+  "The preparation of the 'serum' runs is not described; only the file token is recorded.",
+  "OMS5 is read as one of the two discovery sera (both from children with neuroblastoma).",
+  "Only ms-proteomics is declared because the file mixes rat and human material.",
+  "The IP eluates contain both human serum and rat proteins; organism names the main material of each sample."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "search export (14 runs) and protocol differ",
+   "candidate_sources": [
+    "submitters"
+   ]
+  },
+  {
+   "column": "comment[fragment mass tolerance]",
+   "reason": "search export (14 runs) and protocol differ",
+   "candidate_sources": [
+    "submitters"
+   ]
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "deposited search export and protocol differ",
+   "candidate_sources": [
+    "submitters",
+    "Dryad"
+   ]
+  },
+  {
+   "column": "characteristics[sample material]",
+   "reason": "preparation of serum runs not described",
+   "candidate_sources": [
+    "submitters",
+    "Dryad"
+   ]
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.tq61224",
+   "reason": "other",
+   "http_status": 403,
+   "note": "Forbidden",
+   "columns": [
+    "characteristics[age]",
+    "characteristics[disease]"
+   ]
+  }
+ ]
+}

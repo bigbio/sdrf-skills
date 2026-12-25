@@ -1,0 +1,38 @@
+$ parse_sdrf validate-sdrf -s PXD062722.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD062722.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD062722.sdrf.tsv --record evidence/pride.json --accession PXD062722
+PXD062722: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'timsTOF Pro 2', the annotation says 'TripleTOF 5600'  [timsTOF Pro 2]
+exit 0
+$ sdrf-tools rules PXD062722.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD062722.sdrf.tsv -t2 (in work/)
+exit 0
+$ parse_sdrf validate-sdrf -s PXD062722.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD062722.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD062722.sdrf.tsv --record evidence/pride.json --accession PXD062722
+PXD062722: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'timsTOF Pro 2', the annotation says 'TripleTOF 5600+'  [timsTOF Pro 2]
+exit 0
+$ sdrf-tools rules PXD062722.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD062722.sdrf.tsv -t2 (in work/)
+exit 0

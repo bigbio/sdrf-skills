@@ -1,0 +1,295 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD062722.sdrf.tsv",
+ "dataset": "PXD062722",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD062722"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC12291262 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12291262.1/40478_2025_2077_MOESM1_ESM.xlsx (evidence/supp/MOESM1.xlsx)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/01/PXD062722/ (all 44 .wiff files, embedded method and device strings)"
+  },
+  {
+   "id": "diann",
+   "kind": "search-output",
+   "location": "DIANN_SDtempcort_output.zip, first rows of DIANN_SDtempcort_output.tsv (range read)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "SDRF-Proteomics 2.0.0 templates"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "SD_<id> / NDC_<id>",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Group and number from the raw file names."
+  },
+  {
+   "location": "assay name all rows",
+   "value": "raw file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One run per file."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Post-mortem human brain."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "middle / inferior / superior temporal gyrus; temporal cortex",
+   "source_ids": [
+    "files",
+    "supp",
+    "paper"
+   ],
+   "evidence": "GTM/GTI/GTS in the file names, defined in Additional File 1. Four files without a region token are written as temporal cortex."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "donor counter within group",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Numbered by donor number (file names); two-hemisphere donors share a number."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "semantic dementia; normal",
+   "source_ids": [
+    "files",
+    "paper",
+    "pride"
+   ],
+   "evidence": "SD / NDC (non-demented control) in file names."
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "All cohort donors are 53-92 years."
+  },
+  {
+   "location": "characteristics[individual] all rows",
+   "value": "brain bank donor number",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Number token after the date in each file name, e.g. 1994_116."
+  },
+  {
+   "location": "factor value[disease] all rows",
+   "value": "semantic dementia; normal",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "44 .wiff files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "PRIDE file list (.wiff.scan companions)."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "One injection per sample, no fractions in the deposited runs."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "SWATH runs, no labels."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Method Micro_SWATH_130min with 40 SWATH experiments."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "NT=TripleTOF 5600+;AC=MS:1002584",
+   "source_ids": [
+    "raw",
+    "pride",
+    "paper",
+    "diann"
+   ],
+   "evidence": "All 44 wiff headers give Component ID TripleTOF 5600+; the paper, PRIDE and the DIA-NN output (.d run names) describe timsTOF Pro 2 data that are not the deposited raw files.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "NT=TripleTOF 5600+;AC=MS:1002584"
+     },
+     {
+      "source_id": "pride",
+      "value": "timsTOF Pro 2"
+     },
+     {
+      "source_id": "paper",
+      "value": "timsTOF Pro 2"
+     }
+    ],
+    "chosen": "NT=TripleTOF 5600+;AC=MS:1002584",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "timsTOF Pro 2"
+     },
+     {
+      "source_id": "paper",
+      "value": "timsTOF Pro 2"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   },
+   "id": "instrument"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "TripleTOF quadrupole collision cell."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "NT=time-of-flight;AC=MS:1000084",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "TripleTOF 5600+."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "In-gel trypsin digestion of the temporal cortex samples."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl (fixed, C); Oxidation (variable, M)",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Iodoacetamide alkylation and the DIA-NN settings of the paper (which searched the timsTOF runs)."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Annotation tool."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics v2.0.0; human v1.1.0; dia-acquisition v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates applied."
+  }
+ ],
+ "limitations": [
+  "The deposited raw files are SCIEX TripleTOF 5600+ SWATH runs (April 2021); the paper, PRIDE record and the deposited DIA-NN output describe a timsTOF Pro 2 dia-PASEF analysis whose .d files are not deposited. This SDRF describes the deposited .wiff files only.",
+  "Age and sex exist per donor in Additional File 1 but its Sample_ID numbering does not match the numbers in the raw file names, so they are 'not available'.",
+  "File names give 17 SD runs (paper: 18 SD donors) and 27 NDC runs, which are 25 NDC donors as in the paper.",
+  "Search settings (modifications) are from the timsTOF analysis; no tolerances are given for the SWATH runs.",
+  "SWATH window widths and collision energy were not decoded from the wiff method.",
+  "Files 2015_087 (li/RE) and 2016_056 (Li/RE) are read as two hemispheres of one donor."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[organism part]",
+   "reason": "region from file-name token; four files have none",
+   "candidate_sources": [
+    "submitters"
+   ]
+  },
+  {
+   "column": "characteristics[individual]",
+   "reason": "number tokens read as brain bank donor numbers ('198_029' may be a typo)",
+   "candidate_sources": [
+    "submitters"
+   ]
+  },
+  {
+   "column": "characteristics[disease]",
+   "reason": "group taken from file names only",
+   "candidate_sources": [
+    "submitters"
+   ]
+  }
+ ]
+}
