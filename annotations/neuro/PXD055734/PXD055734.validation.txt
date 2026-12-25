@@ -1,0 +1,51 @@
+$ parse_sdrf validate-sdrf -s PXD055734.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata
+Everything seems to be fine. Well done.
+exit=0
+$ sdrf-tools structure PXD055734.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s ../../PXD055734.sdrf.tsv -t2
+PROCESSING: ../../PXD055734.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[dissociation enzyme]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (8): dict_keys(['Alzheimer disease|collagenase type 3|large extracellular vesicles', 'Alzheimer disease|papain|large extracellular vesicles', 'Alzheimer disease|collagenase type 3|small extracellular vesicles', 'Alzheimer disease|papain|small extracellular vesicles', 'normal|collagenase type 3|large extracellular vesicles', 'normal|papain|large extracellular vesicles', 'normal|collagenase type 3|small extracellular vesicles', 'normal|papain|small extracellular vesicles'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=1): ../../PXD055734.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD055734.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD055734.sdrf.tsv --record evidence/pride.json --accession PXD055734
+PXD055734: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 12 of 24 run names mark a control arm, but every row asserts 'Alzheimer disease'  [CTRL-eLEVs-collagenase-1]
+exit=1
+--- round 2 (after review) ---
+$ parse_sdrf validate-sdrf -s PXD055734.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata
+Everything seems to be fine. Well done.
+exit=0
+$ sdrf-tools structure PXD055734.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s ../../PXD055734.sdrf.tsv -t2
+PROCESSING: ../../PXD055734.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[dissociation enzyme]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[braak stage]', 'characteristics[thal phase]']
+Conditions (8): dict_keys(['Alzheimer disease|collagenase type 3|large extracellular vesicles', 'Alzheimer disease|papain|large extracellular vesicles', 'Alzheimer disease|collagenase type 3|small extracellular vesicles', 'Alzheimer disease|papain|small extracellular vesicles', 'normal|collagenase type 3|large extracellular vesicles', 'normal|papain|large extracellular vesicles', 'normal|collagenase type 3|small extracellular vesicles', 'normal|papain|small extracellular vesicles'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=1): ../../PXD055734.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD055734.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD055734.sdrf.tsv --record evidence/pride.json --accession PXD055734
+PXD055734: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 12 of 24 run names mark a control arm, but every row asserts 'Alzheimer disease'  [CTRL-eLEVs-collagenase-1]
+exit=1

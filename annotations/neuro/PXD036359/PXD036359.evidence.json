@@ -1,0 +1,384 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD036359.sdrf.tsv",
+ "dataset": "PXD036359",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (PMID 38207106)"
+  },
+  {
+   "id": "setup",
+   "kind": "search-output",
+   "location": "evidence/dep/setup.txt"
+  },
+  {
+   "id": "summary",
+   "kind": "search-output",
+   "location": "evidence/dep/summary.txt (member txt/summary.txt of the deposited txt.zip)"
+  },
+  {
+   "id": "params",
+   "kind": "search-output",
+   "location": "evidence/dep/parameters.txt (member txt/parameters.txt of the deposited txt.zip)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "headers of the deposited raw files (URLs in evidence/files.json)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/search/cell-line (queried NCH421k, NCH644, NCH705, NCH711d)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics (templates ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0)"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10811755.1/ nn3c11427_si_001.xlsx, si_002.xlsx, si_003.pdf (searched for mock and donor data, then deleted)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-24",
+   "value": "names of setup.txt",
+   "source_ids": [
+    "setup"
+   ],
+   "evidence": "setup.txt condition names Sample01-Sample24"
+  },
+  {
+   "location": "comment[data file] rows 1-24",
+   "value": "24 raw files",
+   "source_ids": [
+    "summary",
+    "setup",
+    "files"
+   ],
+   "evidence": "summary.txt Raw file to Experiment (SampleNN); setup.txt SampleNN to condition; Sample25 (mock isolation, oecf3-TL0406-25.raw) is not in the SDRF"
+  },
+  {
+   "location": "assay name rows 1-24",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited file names"
+  },
+  {
+   "location": "technology type rows 1-24",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "fixed by ms-proteomics"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-24",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "one gel piece per sample; the MaxQuant Fraction numbers 1,11,..,81 only restrict match-between-runs to conditions (paper)"
+  },
+  {
+   "location": "comment[label] rows 1-24",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "label-free quantification"
+  },
+  {
+   "location": "characteristics[sample type] rows 1-24",
+   "value": "study sample",
+   "source_ids": [
+    "paper",
+    "setup"
+   ],
+   "evidence": "cell lysates and sEVs of the four lines"
+  },
+  {
+   "location": "characteristics[organism] rows 1-24",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "patient-derived glioblastoma stem-like cells"
+  },
+  {
+   "location": "characteristics[organism part] rows 1-24",
+   "value": "brain",
+   "source_ids": [
+    "cellosaurus",
+    "paper"
+   ],
+   "evidence": "Cellosaurus: derived from brain (NCH421k, NCH644); all lines derived from resected glioblastoma"
+  },
+  {
+   "location": "characteristics[cell type] rows 1-24",
+   "value": "glioblastoma multiforme cancer stem cell",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "primary glioblastoma stem-like cell lines"
+  },
+  {
+   "location": "characteristics[cell line] rows 1-24",
+   "value": "NCH421k, NCH644, NCH705, NCH711d",
+   "source_ids": [
+    "setup",
+    "paper"
+   ],
+   "evidence": "setup.txt condition names"
+  },
+  {
+   "location": "characteristics[cellosaurus accession] rows of NCH421k and NCH644",
+   "value": "CVCL_X910, CVCL_X914",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus records; NCH705 and NCH711d returned no record"
+  },
+  {
+   "location": "characteristics[cellosaurus name] rows of NCH421k and NCH644",
+   "value": "NCH421k, NCH644",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus records"
+  },
+  {
+   "location": "characteristics[disease] rows 1-24",
+   "value": "glioblastoma",
+   "source_ids": [
+    "paper",
+    "pride",
+    "cellosaurus"
+   ],
+   "evidence": "derived from glioblastoma patients"
+  },
+  {
+   "location": "characteristics[disease subtype] rows 1-24",
+   "value": "proneural (NCH421k, NCH644) / mesenchymal (NCH705, NCH711d)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Results: PN and MES lines"
+  },
+  {
+   "location": "characteristics[age] rows of NCH421k and NCH644",
+   "value": "66Y",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "donor age in both Cellosaurus records; unknown for NCH705 and NCH711d"
+  },
+  {
+   "location": "characteristics[sex] rows of NCH421k and NCH644",
+   "value": "male / female",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "NCH421k male, NCH644 female"
+  },
+  {
+   "location": "characteristics[developmental stage] rows of NCH421k and NCH644",
+   "value": "adult",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "donor age 66 years"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-24",
+   "value": "1-3",
+   "source_ids": [
+    "setup",
+    "paper"
+   ],
+   "evidence": "_1.._3 suffix; Figure 3: n = 3 biologically independent samples"
+  },
+  {
+   "location": "characteristics[sample material] rows 1-24",
+   "value": "whole cell lysate / small extracellular vesicles",
+   "source_ids": [
+    "setup",
+    "paper"
+   ],
+   "evidence": "Cells vs sEVs in setup.txt; sEVs by differential ultracentrifugation and iodixanol cushion"
+  },
+  {
+   "location": "factor value[cell line] rows 1-24",
+   "value": "as characteristics[cell line]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "comparison of lines"
+  },
+  {
+   "location": "factor value[sample material] rows 1-24",
+   "value": "as characteristics[sample material]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "sEVs vs cells"
+  },
+  {
+   "location": "factor value[disease subtype] rows 1-24",
+   "value": "as characteristics[disease subtype]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "PN vs MES"
+  },
+  {
+   "location": "comment[instrument] rows 1-24",
+   "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+   "source_ids": [
+    "paper",
+    "pride",
+    "raw"
+   ],
+   "evidence": "Methods; raw header"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-24",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "DDA mode"
+  },
+  {
+   "location": "comment[dissociation method] rows 1-24",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "NCE fragmentation on an Orbitrap Exploris 480, which fragments by HCD; HCD itself is not stated in the text"
+  },
+  {
+   "location": "comment[collision energy] rows 1-24",
+   "value": "26% NCE",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "26% NCE in both LC-MS setups"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-24",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "pride",
+    "summary"
+   ],
+   "evidence": "trypsin digestion; MaxQuant search rule Trypsin/P"
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-24",
+   "value": "20 ppm",
+   "source_ids": [
+    "params"
+   ],
+   "evidence": "MS/MS tol. (FTMS) 20 ppm"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-24",
+   "value": "Carbamidomethyl C fixed; Oxidation M and Acetyl protein N-term variable",
+   "source_ids": [
+    "summary"
+   ],
+   "evidence": "Variable and Fixed modifications per raw file"
+  },
+  {
+   "location": "comment[sdrf version] rows 1-24",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "specification version"
+  },
+  {
+   "location": "comment[sdrf template] rows 1-24",
+   "value": "ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates used to build"
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-24",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "producer"
+  },
+  {
+   "location": "comment[technical replicate] rows 1-24",
+   "value": "1",
+   "source_ids": [
+    "setup",
+    "summary"
+   ],
+   "evidence": "one raw file per sample, so a single injection each"
+  },
+  {
+   "location": "comment[acquisition date] rows 1-24",
+   "value": "2021-03-06..09 (TL0406) / 2021-05-05..06 (TL0439), per file",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "creation time in each raw file header"
+  },
+  {
+   "location": "comment[chromatography duration] rows 1-24",
+   "value": "9000 s (cells, FP_150min methods) / 5400 s (sEVs, IP_90min methods)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "method duration and method name in raw headers; for oecf3-TL0406-22.raw only the method name IP_90min was read"
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[dissociation method]",
+   "reason": "HCD follows from the instrument, not from a statement in the paper",
+   "candidate_sources": [
+    "raw"
+   ]
+  }
+ ],
+ "limitations": [
+  "The mock sEV isolation run oecf3-TL0406-25.raw (setup.txt Sample25) is left out of the SDRF: it is not a cell-line sample, and characteristics[cell line] permits no reserved word.",
+  "NCH705 and NCH711d have no Cellosaurus record; accession, name, age and sex are not available.",
+  "Precursor mass tolerance is not stated in the paper or parameters.txt.",
+  "Alkylation and reduction reagents of the in-gel digest are not stated (Shevchenko protocol cited).",
+  "Supporting files of the paper were searched (text): no description of the mock isolation and no age or sex for NCH705 and NCH711d.",
+  "factor value[sample material] is confounded with gradient length (150 min cells, 90 min sEVs); TL0439-1, -2, -4 are a later acquisition batch."
+ ]
+}
