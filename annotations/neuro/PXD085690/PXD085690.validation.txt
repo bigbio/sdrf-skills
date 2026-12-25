@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD085690.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: 7889SA in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: 7889SA APP WT/V717G in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: 7889SA PSEN1 WT/M233L in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: 7889SA PSEN2 WT/N141I in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: Neurobasal medium with Gem21 in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD085690.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD085690/PXD085690.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD085690/PXD085690.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[spaceflight condition]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]', 'characteristics[sample material]']
+Conditions (8): dict_keys(['wild type|ground control', 'wild type|spaceflight', 'APP WT/V717G|ground control', 'APP WT/V717G|spaceflight', 'PSEN1 WT/M233L|ground control', 'PSEN1 WT/M233L|spaceflight', 'PSEN2 WT/N141I|ground control', 'PSEN2 WT/N141I|spaceflight'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 24 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 24 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 24 times.
+SUCCESS (WARNINGS=3): /home/user/sdrf-skills/annotations/neuro/PXD085690/PXD085690.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD085690.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD085690.sdrf.tsv --record evidence/pride.json --accession PXD085690
+PXD085690: 1 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [iPSC]
+exit 0
