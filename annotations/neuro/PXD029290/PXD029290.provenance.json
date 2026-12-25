@@ -1,0 +1,237 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD029290",
+  "artifact": "PXD029290.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T20:34:53Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g9b4ee76",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "dbe3da427738b677beadec24c6ecd9e25158eb34303c340773bce7389e09037c",
+      "evidence_sha256": "9b21d68f57ae450aafbc173ce2edcb3ec7225958e5ba4e25e755c58c92707a7d"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T21:04:40Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g511c4fc",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "dbe3da427738b677beadec24c6ecd9e25158eb34303c340773bce7389e09037c",
+      "sha256_after": "dbe3da427738b677beadec24c6ecd9e25158eb34303c340773bce7389e09037c",
+      "evidence_sha256": "9b21d68f57ae450aafbc173ce2edcb3ec7225958e5ba4e25e755c58c92707a7d",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "ba39de261929cb4fe4081764bfcb2f0540da632d7fa1db1b3c09d4e0e6140698",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "source name, characteristics[individual, age, sex, developmental stage, genotype, survival time, last follow up, vital status] rows 1-36; manifest claims[0], limitations, uncertainties",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters], comment[precursor mass tolerance], comment[fragment mass tolerance] for TC753_180min.raw",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "sources[id=raw]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "chromatography",
+            "location": "comment[chromatography duration] TC753_180min.raw",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T21:14:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g9a501f4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "dbe3da427738b677beadec24c6ecd9e25158eb34303c340773bce7389e09037c",
+      "sha256_after": "8b99b83eb3d97b819b5f1575f188b63543ac460351763d5c4321670f477ffed0",
+      "evidence_sha256": "3723ab9dd5efced1436e6d9c5894db665ea0f2579a3afdc3a5c0a4e29d0a38bf",
+      "changes": {
+        "columns": [
+          "comment[precursor mass tolerance]",
+          "comment[fragment mass tolerance]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 7,
+        "runs": [
+          "TC753_180min.raw"
+        ],
+        "reason": {
+          "finding": {
+            "entry": 1,
+            "finding": 1
+          }
+        },
+        "values": [
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": "4.5 ppm",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "TC753_180min.raw"
+            ]
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": "20 ppm",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "TC753_180min.raw"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "TC753_180min.raw"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "TC753_180min.raw"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "TC753_180min.raw"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "TC753_180min.raw"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 4,
+            "from": "NT=GG;AC=UNIMOD:121;TA=K;MT=Variable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "TC753_180min.raw"
+            ]
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Manifest: TC to GBM_ link cited from exact LFQ value identity; raw source cites raw files; chromatography duration meaning noted. TC753_180min search settings set to not available."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T21:25:23Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gb8a18e0",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "8b99b83eb3d97b819b5f1575f188b63543ac460351763d5c4321670f477ffed0",
+      "sha256_after": "8b99b83eb3d97b819b5f1575f188b63543ac460351763d5c4321670f477ffed0",
+      "evidence_sha256": "3723ab9dd5efced1436e6d9c5894db665ea0f2579a3afdc3a5c0a4e29d0a38bf",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "089d6a3db9fcd7e0f3028707cf7ef8887b6a857631f884b6c8998c9868ce1ab1",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "manifest claims[0] (rows 1-36), source name rows TC1083_170704131503.raw and TC753_180min.raw",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "manifest claims for modification parameters and tolerances",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

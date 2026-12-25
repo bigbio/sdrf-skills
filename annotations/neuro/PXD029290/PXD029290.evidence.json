@@ -1,0 +1,334 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD029290.sdrf.tsv",
+ "dataset": "PXD029290",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "info",
+   "kind": "data-repository",
+   "location": "https://zenodo.org/records/5639569 (evidence/GBM_GLORY_sample_info.xlsx)"
+  },
+  {
+   "id": "lfq",
+   "kind": "data-repository",
+   "location": "https://zenodo.org/records/5639569 (evidence/GBM_GLORY_PROTEOMICS_LFQ.txt)"
+  },
+  {
+   "id": "mqpar",
+   "kind": "search-output",
+   "location": "evidence/mqpar.xml"
+  },
+  {
+   "id": "summary",
+   "kind": "search-output",
+   "location": "evidence/summary.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029290/ (TC*.raw headers and embedded methods of all 36 files, HTTP range reads)"
+  },
+  {
+   "id": "pg",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029290/proteinGroups.txt"
+  },
+  {
+   "id": "match",
+   "kind": "search-output",
+   "location": "evidence/zenodo_vs_proteinGroups_match.txt"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, characteristics[individual], assay name, comment[data file] rows 1-36",
+   "value": "GBM_<number> per raw file TC<number>",
+   "source_ids": [
+    "files",
+    "info",
+    "lfq",
+    "pg",
+    "match"
+   ],
+   "evidence": "For each of the 34 GBM_<number> columns of the Zenodo LFQ matrix, 100% of the non-zero values are identical to the values of LFQ intensity TC<number> in the deposited proteinGroups.txt (next best column at most 3.1%). GBM_1083 matches TC1083, not the repeat injection TC1083_170704131503. The sample sheet uses the same GBM_ identifiers."
+  },
+  {
+   "location": "characteristics[organism] rows 1-36",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Patient tumour samples."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-36",
+   "value": "brain",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Glioblastoma samples."
+  },
+  {
+   "location": "characteristics[disease] rows 1-36",
+   "value": "glioblastoma",
+   "source_ids": [
+    "info",
+    "paper"
+   ],
+   "evidence": "HISTOLOGICAL_DIAGNOSIS GBM; samples TC775, TC1630, TC1680 are absent from the sheet and rest on the GBM_ column names and the paper (glioblastoma samples for the model)."
+  },
+  {
+   "location": "characteristics[material type] rows 1-36",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Tumour tissue specimens."
+  },
+  {
+   "location": "characteristics[age], characteristics[sex] rows 1-36",
+   "value": "per sample",
+   "source_ids": [
+    "info"
+   ],
+   "evidence": "AGE and GENDER columns; not available for GBM_775, GBM_1630, GBM_1680."
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-36",
+   "value": "adult",
+   "source_ids": [
+    "info"
+   ],
+   "evidence": "Ages 30-80 years."
+  },
+  {
+   "location": "characteristics[genotype] rows 1-36",
+   "value": "IDH1 wild type / mutant",
+   "source_ids": [
+    "info"
+   ],
+   "evidence": "IDH1_STATUS-sequencing column."
+  },
+  {
+   "location": "characteristics[vital status], characteristics[survival time], characteristics[last follow up] rows 1-36",
+   "value": "per sample",
+   "source_ids": [
+    "info"
+   ],
+   "evidence": "OS_STATUS and OS_MONTHS: months are survival time when Dead, last follow-up when Alive."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-36",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "info"
+   ],
+   "evidence": "One tumour sample per individual."
+  },
+  {
+   "location": "comment[technical replicate] rows 1-36",
+   "value": "1; 2 for TC1083_170704131503 and TC753_180min",
+   "source_ids": [
+    "files",
+    "raw",
+    "summary"
+   ],
+   "evidence": "Two injections of GBM_1083 and of GBM_753 (90 and 180 min methods)."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-36",
+   "value": "data-dependent acquisition",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Full MS / dd-MS2 TopN method."
+  },
+  {
+   "location": "comment[instrument] rows 1-36",
+   "value": "Q Exactive Plus",
+   "source_ids": [
+    "raw",
+    "pride",
+    "paper"
+   ],
+   "evidence": "Instrument method of all 36 raw files.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     },
+     {
+      "source_id": "paper",
+      "value": "Q Exactive HF-X"
+     }
+    ],
+    "chosen": "Q Exactive Plus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     },
+     {
+      "source_id": "paper",
+      "value": "Q Exactive HF-X"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw header is the record of the run; the paper methods describe the atlas runs."
+   }
+  },
+  {
+   "location": "comment[collision energy] rows 1-36",
+   "value": "27 NCE",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "NCE 27 in all headers."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-36",
+   "value": "HCD",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "HCD cell."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-36",
+   "value": "orbitrap",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "MS2 in Orbitrap at 17,500."
+  },
+  {
+   "location": "comment[ms1 scan range] rows 1-36",
+   "value": "400m/z-1500m/z",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Full MS scan range."
+  },
+  {
+   "location": "comment[acquisition date] rows 1-36",
+   "value": "2017-07-01 to 2017-07-06",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Header creation time."
+  },
+  {
+   "location": "comment[chromatography duration] rows 1-36",
+   "value": "5412 s (10812 s for TC753_180min)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "MS method duration (90.20 min; 180.20 min for TC753_180min), not the LC gradient. In the TC753_180min method the acquisition experiment runs 0-120.2 min of the 180.2 min method."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-36",
+   "value": "Trypsin and Lys-C",
+   "source_ids": [
+    "pride",
+    "paper",
+    "summary"
+   ],
+   "evidence": "Trypsin/Lys-C mix digestion; MaxQuant searched Trypsin/P."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-36",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "8 mM DTT."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-36",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "300 mM iodoacetamide."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-36",
+   "value": "Carbamidomethyl fixed; Oxidation M, Acetyl protein N-term, Phospho STY, GG K variable",
+   "source_ids": [
+    "mqpar",
+    "summary"
+   ],
+   "evidence": "mqpar fixed and variable modification lists; applies to the 35 files listed in mqpar/summary, not TC753_180min (not available)."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-36",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "mainSearchTol 4.5; 35 searched files only, not available for TC753_180min."
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-36",
+   "value": "20 ppm",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "FTMS MatchTolerance 20 ppm; 35 searched files only, not available for TC753_180min."
+  },
+  {
+   "location": "comment[label], comment[fraction identifier], technology type, comment[sdrf template], comment[sdrf version], comment[sdrf annotation tool] rows 1-36",
+   "value": "label free, unfractionated",
+   "source_ids": [
+    "files",
+    "mqpar"
+   ],
+   "evidence": "Label-free; one file per sample."
+  }
+ ],
+ "limitations": [
+  "Proteomic preparation of this bulk cohort is taken from the single methods section; whether the tissue was frozen or FFPE is not stated.",
+  "GBM_775, GBM_1630 and GBM_1680 have no row in the sample sheet; demographics are not available. The sheet lists GBM_778 and GBM_810, which have no raw file.",
+  "TC753_180min.raw is not in the deposited MaxQuant search (summary.txt, mqpar.xml, proteinGroups.txt) and no source gives its search settings: modifications and tolerances are not available, so quantms conversion rejects that row until they are supplied.",
+  "Europe PMC supplementary files returned HTTP 500; supplementary data sheets were not read."
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8748638/supplementaryFiles",
+   "reason": "server-error",
+   "http_status": 500
+  }
+ ],
+ "uncertainties": []
+}
