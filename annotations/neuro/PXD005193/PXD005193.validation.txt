@@ -1,0 +1,30 @@
+$ parse_sdrf validate-sdrf -s PXD005193.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata
+WARNING: Term: child in column 'characteristics[developmental stage]', is not found in the given ontology list efo; it is a related, broad or narrow synonym of 'interstitial lung disease specific to childhood' (MONDO:0017014), not an exact one: use that label if it is the term you mean
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure PXD005193.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD005193.sdrf.tsv -t2
+PROCESSING: PXD005193.sdrf.tsv
+Factor columns: ['factor value[depletion]', 'factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[family identifier]']
+Conditions (4): dict_keys(['depletion|normal', 'depletion|autism', 'no depletion|normal', 'no depletion|autism'])
+Files per condition: dict_values([4, 5, 5, 6])
+SUCCESS (WARNINGS=0): PXD005193.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools rules PXD005193.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+$ sdrf-tools reconcile PXD005193.sdrf.tsv --record evidence/pride.json --accession PXD005193
+PXD005193: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+
