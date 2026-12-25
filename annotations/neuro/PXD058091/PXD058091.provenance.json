@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD058091",
+  "artifact": "PXD058091.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T16:43:50Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g5311f54",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "3b0c408b2f087932b58a91812da29c06736d87602a6a7287b9af435c403beac5",
+      "evidence_sha256": "83d8635efc9d8bae8a1692b440ebfdfe1497676bb9a1a3472a2e9be401829820"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T17:37:24Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gce990b4",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "3b0c408b2f087932b58a91812da29c06736d87602a6a7287b9af435c403beac5",
+      "sha256_after": "3b0c408b2f087932b58a91812da29c06736d87602a6a7287b9af435c403beac5",
+      "evidence_sha256": "83d8635efc9d8bae8a1692b440ebfdfe1497676bb9a1a3472a2e9be401829820",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "8085659983d20619f85010581f5ebf3762b6a791ab6bf02c8b5e3e7ae76fb4f0",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics (no age column), all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "strain",
+            "location": "characteristics[strain or breed] all rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_count",
+            "location": "source name / characteristics[biological replicate], PFF rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

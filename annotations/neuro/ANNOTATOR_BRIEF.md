@@ -19,3 +19,4 @@ You annotate the datasets of one batch, one after another, fully, with the skill
 - `sdrf-tools curated` fails here (403). For Step 0.5 look in the local clone `/home/user/bigbio/sdrf-annotated-datasets/{datasets,sandbox}/<PXD>`.
 - Paper not retrievable through Europe PMC: also try the PubMed MCP tool `get_full_text_article` (load it with ToolSearch) and bioRxiv preprints before blocking.
 - Disk is limited: after you have read them, delete downloaded RAW files and large archives or result tables (>20 MB); the manifest keeps their URL.
+- Read the deposited search parameters for modifications and tolerances, do not rely on the protocol text. For Proteome Discoverer `.msf`, `curl -r -16000000 <url>` is enough (`ProcessingNodeParameter` XML). List every variable modification searched.
