@@ -1,0 +1,298 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD010247.sdrf.tsv",
+ "dataset": "PXD010247",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (abstract only, PMID 30451371)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "work/method.json and work/raw_headers.json (embedded method and header date of all 22 raw files)"
+  },
+  {
+   "id": "mzid",
+   "kind": "search-output",
+   "location": "PRIDE 20189_02_10AMFileSize_2111394456ByteGBM-11.mzid.gz (evidence/dl/GBM-11.mzid.gz)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, characteristics[individual], characteristics[biological replicate] all rows",
+   "value": "15 GBM + 7 grade II-III",
+   "source_ids": [
+    "files",
+    "abstract"
+   ],
+   "evidence": "files GBM-1..15 and GII-III.1..7 match n=15 and n=7; one file per patient sample. Individual IDs replace the dot by an underscore."
+  },
+  {
+   "location": "assay name, comment[data file] all rows",
+   "value": "raw file names",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "file list"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS template"
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "human"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "brain",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "neurosurgical aspirates of brain tumours; organismParts Brain"
+  },
+  {
+   "location": "characteristics[disease], factor value[disease] all rows",
+   "value": "glioblastoma / glioma",
+   "source_ids": [
+    "abstract",
+    "files",
+    "pride"
+   ],
+   "evidence": "glioblastoma (GBM-*) versus glioma grade II-III (GII-III.*)"
+  },
+  {
+   "location": "characteristics[tumor grading] rows GBM-1..GBM-15",
+   "value": "Grade 4",
+   "source_ids": [
+    "abstract",
+    "pride"
+   ],
+   "evidence": "Glioblastoma, WHO grade IV glioma. Grade II versus III is not given per sample, so those rows are not available."
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "extracellular vesicles from neurosurgical aspirate fluid",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "EVs isolated from CUSA washings by ultracentrifugation and iodixanol density gradient (1.09-1.1 g/mL)"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "DDA",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "data-dependent TopN method"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "no labelling"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one file per sample"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Q Exactive Plus",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "instrument method header of all 22 files: Q Exactive Plus",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "chosen": "Q Exactive Plus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[dissociation method], comment[collision energy], comment[ms2 mass analyzer] all rows",
+   "value": "HCD, 27% NCE, orbitrap",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "raw method (N)CE nce: 27, MS2 resolution 17,500; the Q Exactive fragments by HCD",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "HCD nce 27"
+     },
+     {
+      "source_id": "pride",
+      "value": "CID, 10 ms activation"
+     }
+    ],
+    "chosen": "HCD, 27% NCE, orbitrap",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "CID, 10 ms activation"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "mzid"
+   ],
+   "evidence": "trypsin, up to 2 missed cleavages"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "5 variable modifications",
+   "source_ids": [
+    "mzid",
+    "pride"
+   ],
+   "evidence": "mzid ModificationParams: Carbamidomethyl C, Oxidation M, Glu->pyro-Glu, Gln->pyro-Glu, Ammonia-loss (peptide N-term), all fixedMod=false. The last three are X! Tandem N-terminal defaults. No fixed modification."
+  },
+  {
+   "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] all rows",
+   "value": "4 ppm, 0.1 Da",
+   "source_ids": [
+    "pride",
+    "mzid"
+   ],
+   "evidence": "protocol states Mascot and X! Tandem at 4 ppm and 0.10 Da. The mzid export protocol (Scaffold) states 2.0 ppm and 0.05 Da, but its own identifications reach 3.8 ppm at the 99th percentile, beyond a 2 ppm window.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "4 ppm / 0.1 Da"
+     },
+     {
+      "source_id": "mzid",
+      "value": "2 ppm / 0.05 Da"
+     }
+    ],
+    "chosen": "4 ppm, 0.1 Da",
+    "rejected": [
+     {
+      "source_id": "mzid",
+      "value": "2 ppm / 0.05 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "unresolved"
+   }
+  },
+  {
+   "location": "comment[reduction reagent], comment[alkylation reagent] all rows",
+   "value": "TCEP, iodoacetamide",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "sample processing protocol"
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2018-06",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "file header creation time"
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "metadata",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "annotation metadata"
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "protocol 4 ppm vs mzid 2 ppm",
+   "candidate_sources": [
+    "pride",
+    "mzid"
+   ]
+  },
+  {
+   "column": "comment[fragment mass tolerance]",
+   "reason": "protocol 0.1 Da vs mzid 0.05 Da",
+   "candidate_sources": [
+    "pride",
+    "mzid"
+   ]
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "doi:10.1002/pmic.201800157 full text and supplement",
+   "reason": "paywall"
+  }
+ ],
+ "limitations": [
+  "Paper not open access: age, sex and grade II versus III per patient are not available.",
+  "Only one of 22 mzid files (GBM-11) was read for search settings.",
+  "The deposited protocol text also differs from the raw methods in TopN (10 vs 20) and gradient length; the SDRF records neither.",
+  "Mass tolerances: see the conflict.",
+  "No injection replicates are deposited; technical replicate is left out."
+ ]
+}
