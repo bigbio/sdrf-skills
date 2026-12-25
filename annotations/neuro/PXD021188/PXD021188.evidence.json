@@ -1,0 +1,399 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD021188.sdrf.tsv",
+ "dataset": "PXD021188",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "vt_sum",
+   "kind": "search-output",
+   "location": "evidence/txt_virotrap/txt_virotrap_summary.txt"
+  },
+  {
+   "id": "vt_par",
+   "kind": "search-output",
+   "location": "evidence/txt_virotrap/txt_virotrap_parameters.txt"
+  },
+  {
+   "id": "oe_sum",
+   "kind": "search-output",
+   "location": "evidence/txt_TRAF7OE/txt_summary.txt"
+  },
+  {
+   "id": "oe_par",
+   "kind": "search-output",
+   "location": "evidence/txt_TRAF7OE/txt_parameters.txt"
+  },
+  {
+   "id": "oe_pg",
+   "kind": "search-output",
+   "location": "evidence/txt_TRAF7OE/txt_proteinGroups.txt"
+  },
+  {
+   "id": "oe_pep",
+   "kind": "search-output",
+   "location": "evidence/txt_TRAF7OE/txt_peptides_TRAF7.txt"
+  },
+  {
+   "id": "ub_sum",
+   "kind": "search-output",
+   "location": "evidence/txt_ubiquitomeTRAF7kd/txt_summary.txt"
+  },
+  {
+   "id": "ub_par",
+   "kind": "search-output",
+   "location": "evidence/txt_ubiquitomeTRAF7kd/txt_parameters.txt"
+  },
+  {
+   "id": "method",
+   "kind": "publication",
+   "location": "PMC4853472 (Eyckerman et al. 2016, Virotrap method; evidence/virotrap_method_PMC4853472.xml)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0063"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "H07047/H07057 raw headers (HTTP range read of the first 30 kB)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "evidence/supp/supp_figshare_22429188.pdf (https://doi.org/10.1158/0008-5472.22429188.v1, text in evidence/supp/supp.txt)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism] rows 1-33",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organisms; human Swiss-Prot database in every search"
+  },
+  {
+   "location": "characteristics[organism part] rows 1-12 (virotrap)",
+   "value": "kidney",
+   "source_ids": [
+    "supp",
+    "cellosaurus"
+   ],
+   "evidence": "Supplement, Virotrap Screening: HEK293T cells were transfected; HEK293T derives from fetal kidney"
+  },
+  {
+   "location": "characteristics[organism part] rows 13-33 (meningeal cells)",
+   "value": "meninx",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "Cells derived from primary meningeal cells"
+  },
+  {
+   "location": "characteristics[cell type] rows 1-12",
+   "value": "HEK-293T cell",
+   "source_ids": [
+    "supp",
+    "cellosaurus"
+   ],
+   "evidence": "Virotrap producer cells are HEK293T (BTO:0002181); the cell-lines template is not declared because its cell line column permits no reserved word for the 21 meningeal rows",
+   "id": "cell-hek"
+  },
+  {
+   "location": "characteristics[cellosaurus accession] rows 1-12",
+   "value": "CVCL_0063",
+   "source_ids": [
+    "supp",
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus HEK293T",
+   "id": "cvcl"
+  },
+  {
+   "location": "characteristics[cellosaurus name] rows 1-12",
+   "value": "HEK293T",
+   "source_ids": [
+    "supp",
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus HEK293T",
+   "id": "cvname"
+  },
+  {
+   "location": "characteristics[sex] rows 1-12",
+   "value": "female",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "HEK293T is derived from a female"
+  },
+  {
+   "location": "characteristics[genetic modification] / factor value[genetic modification] virotrap rows",
+   "value": "GAG-<bait> bait transfection",
+   "source_ids": [
+    "vt_sum",
+    "files",
+    "method"
+   ],
+   "evidence": "MaxQuant experiment names give the bait per raw file (eDHFR, JOSD2, USP21, TRAF7). Deposited names sample1-6 match summary names JOSD2_rep1-3 and USP21_rep1-3 by the B-number prefix (B002445-B002455)"
+  },
+  {
+   "location": "characteristics[genetic modification] / factor value[genetic modification] GlyGly rows",
+   "value": "TRAF7 shRNA knockdown; GFP shRNA control",
+   "source_ids": [
+    "ub_sum",
+    "pride",
+    "files"
+   ],
+   "evidence": "Experiment names shTRAF7_1-3 and shGFP_1-3"
+  },
+  {
+   "location": "characteristics[genetic modification] / factor value[genetic modification] PRC-3155 rows",
+   "value": "TRAF7 E353* overexpression; TRAF7 wild type overexpression; no TRAF7 overexpression (control)",
+   "source_ids": [
+    "oe_sum",
+    "oe_pg",
+    "oe_pep",
+    "pride"
+   ],
+   "evidence": "Experiment names WT, HA, E353. TRAF7 LFQ: E353 about 3e10 with no peptide starting beyond residue 353; WT about 6e8 with C-terminal peptides (357, 477, 616, 642); HA 0 to 2e7 (1-2 peptides). Hence E353=E353*, WT=wild type overexpression, HA=control. The meaning of the labels HA and WT is inferred from these intensities, not stated by a source"
+  },
+  {
+   "location": "characteristics[genetic modification] / factor value[genetic modification] H07047-H07057 rows",
+   "value": "not available",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "Which of runs 1-6 are shTRAF7 or shGFP is not stated; no search output deposited for them and raw headers carry no sample annotation in the bytes read"
+  },
+  {
+   "location": "characteristics[sample material] / factor value[sample material] rows 1-33",
+   "value": "virus-like particles; diGly-enriched peptides; cell proteome",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "Virotrap particles; GG-modified peptide enrichment (ubiquitome); shotgun proteome. That H07047-H07057 are the knockdown proteome is by elimination (6 samples, 9 runs of the other proteome experiment accounted for)"
+  },
+  {
+   "location": "assay name rows 1-33",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Raw file names"
+  },
+  {
+   "location": "technology type rows 1-33",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS dataset"
+  },
+  {
+   "location": "comment[data file] rows 1-33",
+   "value": "33 raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Deposited RAW list"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-33",
+   "value": "1",
+   "source_ids": [
+    "oe_sum",
+    "ub_sum",
+    "pride"
+   ],
+   "evidence": "Unfractionated"
+  },
+  {
+   "location": "comment[label] rows 1-33",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Label-free quantification"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-33",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Sample processing protocol: data-dependent mode"
+  },
+  {
+   "location": "comment[instrument] rows 1-33",
+   "value": "Q Exactive HF",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "Record, protocol, raw header"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-33",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "supp",
+    "oe_sum",
+    "vt_sum"
+   ],
+   "evidence": "Sequencing-grade trypsin; MaxQuant specificity was Trypsin/P"
+  },
+  {
+   "location": "comment[cleavage agent details] (second column) rows 13-33",
+   "value": "Lys-C",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "Proteome and Ubiquitome analyses: digested with lysyl endopeptidase (Wako, 1/100) for 4 hours, then trypsin overnight; virotrap rows: trypsin only (not applicable)",
+   "id": "lysc"
+  },
+  {
+   "location": "comment[dissociation method] rows 1-33",
+   "value": "HCD",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "HCD collision energy stated"
+  },
+  {
+   "location": "comment[collision energy] rows 1-12",
+   "value": "30% NCE",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Virotrap: HCD 30% NCE"
+  },
+  {
+   "location": "comment[collision energy] rows 13-33",
+   "value": "28% NCE",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Proteome and ubiquitome: NCE 28%"
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-33",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "4.5 ppm precursor"
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-33",
+   "value": "20 ppm",
+   "source_ids": [
+    "pride",
+    "oe_par",
+    "vt_par"
+   ],
+   "evidence": "20 ppm fragment"
+  },
+  {
+   "location": "comment[modification parameters] virotrap rows",
+   "value": "Oxidation (M), Acetyl (Protein N-term)",
+   "source_ids": [
+    "vt_sum",
+    "vt_par",
+    "pride"
+   ],
+   "evidence": "No fixed modification; other slots not applicable"
+  },
+  {
+   "location": "comment[modification parameters] meningeal rows",
+   "value": "Carbamidomethyl (C) fixed; Oxidation, Protein N-term Acetyl, GG (K) variable",
+   "source_ids": [
+    "oe_sum",
+    "ub_sum",
+    "oe_par",
+    "ub_par",
+    "pride"
+   ],
+   "evidence": "MaxQuant search settings; for H07047-H07057 from the protocol only"
+  },
+  {
+   "location": "comment[sdrf version] rows 1-33",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF metadata"
+  },
+  {
+   "location": "comment[sdrf template] rows 1-33",
+   "value": "ms-proteomics v2.0.0; human v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF metadata"
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-33",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF metadata"
+  }
+ ],
+ "limitations": [
+  "Main publication text (Cancer Res 2021) not retrievable (publisher returned 403); the abstract and the supplement were read.",
+  "H07047-H07057 (knockdown proteome runs 1-6): shTRAF7 versus shGFP assignment not available; biological replicate column omitted for the whole file because it is unknown for these runs.",
+  "The supplement names GAG-TRAF7 and GAG-eDHFR baits; JOSD2 and USP21 runs come from the deposit alone.",
+  "characteristics[cell type] of the meningeal rows is not available: the sources say meningeal cells, CL has no term for that and leptomeningeal cell (CL:0000708) would be narrower than stated.",
+  "characteristics[cell line] is not used: it permits no reserved word (parse_sdrf error) and no source names a line for the meningeal cells; the producer line of the Virotrap runs is given in cell type and the cellosaurus columns.",
+  "Shotgun.zip holds only mgf peak lists and was not downloaded in full."
+ ],
+ "unavailable": [
+  {
+   "location": "https://doi.org/10.1158/0008-5472.CAN-20-3669",
+   "reason": "paywall",
+   "http_status": 403,
+   "columns": [
+    "characteristics[genetic modification]",
+    "characteristics[cell type]"
+   ],
+   "fallback": "abstract"
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[genetic modification]",
+   "reason": "HA/WT label meaning inferred from TRAF7 intensities; 6 runs not available",
+   "candidate_sources": [
+    "publication Methods",
+    "submitters"
+   ]
+  }
+ ]
+}

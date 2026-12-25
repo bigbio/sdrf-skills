@@ -22,3 +22,4 @@ You annotate the datasets of one batch, one after another, fully, with the skill
 - Read the deposited search parameters for modifications and tolerances, do not rely on the protocol text. For Proteome Discoverer `.msf`, `curl -r -16000000 <url>` is enough (`ProcessingNodeParameter` XML). List every variable modification searched.
 - If the samples are a sub-fraction (extracellular vesicles, synaptosomes, mitochondria, IP/pull-down, enrichment), an SDRF column must say so (e.g. `characteristics[sample material]`, enrichment process), with a manifest claim.
 - Never edit or remove provenance entries by hand, even your own mistake: stop and report it instead.
+- A channel or condition map inferred from the direction of results, correlations or reconstruction is not evidence: report BLOCKED instead.
