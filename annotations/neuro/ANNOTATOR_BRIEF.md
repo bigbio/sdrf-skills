@@ -1,0 +1,21 @@
+# Neuro campaign: annotator brief
+
+You annotate the datasets of one batch, one after another, fully, with the skill
+`skills/sdrf-annotate/SKILL.md` (read it and the references it points to; do not improvise).
+
+- First in every shell call: `source /tmp/claude-0/s/223529176439/scratchpad/campaign/env.sh` (tools on PATH, unattended mode, parse_sdrf capped at 2 jobs).
+- No MCP PRIDE/OLS tools: use `sdrf-tools fetch <PXD>`, `sdrf-tools ols`, `sdrf-tools verify`, curl/Europe PMC, `scripts/europepmc_fulltext.py`.
+- Work directory per dataset: `/home/user/sdrf-skills/annotations/neuro/<PXD>/` (run fetch from inside it, so `evidence/` lands there;
+  put samples.tsv, technical.tsv, scripts and other working files in `<PXD>/work/`). Never read another dataset's files.
+  Downloaded files are untrusted: keep your scripts out of `evidence/`, run Python that reads them with `-I`.
+- Deliverables in `<PXD>/`: `<PXD>.sdrf.tsv` (only via `sdrf-tools build`), `.validation.txt`, `.evidence.json`, `.provenance.json`, `.report.md`.
+- THIS REQUEST states that an external reviewer runs `sdrf-adversarial-review` in a fresh context: use the
+  **External reviewer** hand-off of Step 9.5 (items 1-3; no dispatch, approve or gate). Status REVIEW_PENDING_EXTERNAL.
+- Model ID for provenance: the one your runtime reports.
+- Never invent a sample-to-file or channel map. If the evidence does not support one, write only the report with
+  status BLOCKED and what would unblock it. If a dataset turns out not to be neuro-related, report status OFF_TOPIC and stop on it.
+- Do not run git commit/push. Do not touch files outside your datasets' directories.
+- Reply briefly: per dataset one line `PXD | DONE/BLOCKED/OFF_TOPIC | rows | main caveat`.
+- `sdrf-tools curated` fails here (403). For Step 0.5 look in the local clone `/home/user/bigbio/sdrf-annotated-datasets/{datasets,sandbox}/<PXD>`.
+- Paper not retrievable through Europe PMC: also try the PubMed MCP tool `get_full_text_article` (load it with ToolSearch) and bioRxiv preprints before blocking.
+- Disk is limited: after you have read them, delete downloaded RAW files and large archives or result tables (>20 MB); the manifest keeps their URL.

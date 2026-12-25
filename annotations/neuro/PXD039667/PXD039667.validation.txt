@@ -1,0 +1,58 @@
+$ parse_sdrf validate-sdrf -s PXD039667.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD039667.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ mkdir -p work/om_PXD039667 && cd work/om_PXD039667 && parse_sdrf convert-openms -s ../../PXD039667.sdrf.tsv -t2
+PROCESSING: ../../PXD039667.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[subcellular fraction]']
+Conditions (2): dict_keys(['Dnm1+/+', 'Dnm1+/R237W'])
+Files per condition: dict_values([4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 8 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 8 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 8 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 8 times.
+SUCCESS (WARNINGS=4): ../../PXD039667.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD039667.sdrf.tsv --record evidence/pride.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD039667.sdrf.tsv --record evidence/pride.json --accession PXD039667
+PXD039667: every annotated value agrees with the deposit record.
+exit 0
+# round 2 (after external review)
+$ parse_sdrf validate-sdrf -s PXD039667.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD039667.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ mkdir -p work/om_PXD039667 && cd work/om_PXD039667 && parse_sdrf convert-openms -s ../../PXD039667.sdrf.tsv -t2
+PROCESSING: ../../PXD039667.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[subcellular fraction]']
+Conditions (2): dict_keys(['Dnm1+/+', 'Dnm1+/R237W'])
+Files per condition: dict_values([4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 8 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 8 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 8 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 8 times.
+SUCCESS (WARNINGS=4): ../../PXD039667.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD039667.sdrf.tsv --record evidence/pride.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD039667.sdrf.tsv --record evidence/pride.json --accession PXD039667
+PXD039667: every annotated value agrees with the deposit record.
+exit 0
