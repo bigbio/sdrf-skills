@@ -1,0 +1,65 @@
+$ parse_sdrf validate-sdrf -s PXD051918.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+ERROR: Value '32% NCE (MS2), 55% NCE (MS3)' does not match required pattern
+There were validation errors.
+exit 1
+
+$ sdrf-tools structure PXD051918.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ parse_sdrf convert-openms -s PXD051918.sdrf.tsv -t2
+PROCESSING: PXD051918.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]', 'characteristics[sample material]']
+Conditions (8): dict_keys(['empty vector transfected|not applicable', 'HA-wtSFPQ transfected|not applicable', 'HA-altSFPQ transfected|not applicable', 'HA-deltaNLS-SFPQ transfected|not applicable', 'empty vector transfected|Sodium Metaarsenite', 'HA-wtSFPQ transfected|Sodium Metaarsenite', 'HA-altSFPQ transfected|Sodium Metaarsenite', 'HA-deltaNLS-SFPQ transfected|Sodium Metaarsenite'])
+Files per condition: dict_values([32, 32, 32, 32, 32, 32, 32, 32])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 256 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 256 times.
+SUCCESS (WARNINGS=2): PXD051918.sdrf.tsv
+exit 0
+
+$ sdrf-tools rules PXD051918.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD051918.sdrf.tsv --record evidence/pride.json --accession PXD051918
+PXD051918: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Homo sapiens and never Mus musculus  [declared 'Mus musculus']
+exit 1
+
+$ parse_sdrf validate-sdrf -s PXD051918.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD051918.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ parse_sdrf convert-openms -s PXD051918.sdrf.tsv -t2
+PROCESSING: PXD051918.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]', 'characteristics[sample material]']
+Conditions (8): dict_keys(['empty vector transfected|not applicable', 'HA-wtSFPQ transfected|not applicable', 'HA-altSFPQ transfected|not applicable', 'HA-deltaNLS-SFPQ transfected|not applicable', 'empty vector transfected|Sodium Metaarsenite', 'HA-wtSFPQ transfected|Sodium Metaarsenite', 'HA-altSFPQ transfected|Sodium Metaarsenite', 'HA-deltaNLS-SFPQ transfected|Sodium Metaarsenite'])
+Files per condition: dict_values([32, 32, 32, 32, 32, 32, 32, 32])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 256 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 256 times.
+SUCCESS (WARNINGS=2): PXD051918.sdrf.tsv
+exit 0
+
+$ sdrf-tools rules PXD051918.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD051918.sdrf.tsv --record evidence/pride.json --accession PXD051918
+PXD051918: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Homo sapiens and never Mus musculus  [declared 'Mus musculus']
+exit 1
+
