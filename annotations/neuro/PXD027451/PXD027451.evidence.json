@@ -1,0 +1,383 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD027451.sdrf.tsv",
+ "dataset": "PXD027451",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "s3",
+   "kind": "supplementary",
+   "location": "evidence/supp/41593_2022_1191_MOESM3_ESM.xlsx"
+  },
+  {
+   "id": "pd",
+   "kind": "search-output",
+   "location": "evidence/pdResult_AnalysisDefinition.xml"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics (ms-proteomics 2.0.0, vertebrates)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-54",
+   "value": "genotype_fraction_antibody_replicate; reference_mixN",
+   "source_ids": [
+    "pd"
+   ],
+   "evidence": "One source per channel of each mix."
+  },
+  {
+   "location": "characteristics[organism] rows 1-54",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PS19 mouse brain."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-54",
+   "value": "brain",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "Brain extracts (UBERON:0000955). The 131 reference composition is not stated; brain is assumed for it."
+  },
+  {
+   "location": "characteristics[disease] rows 1-54",
+   "value": "tauopathy (PS19), normal (tau knockout)",
+   "source_ids": [
+    "pd",
+    "paper",
+    "ols"
+   ],
+   "evidence": "PS19 is a tauopathy model; knockout mice are non-diseased controls (MONDO:0005574 / PATO:0000461). Reference: not available."
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-54",
+   "value": "C57BL/6J",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "PS19 on the C57BL/6J background (Methods, Mice). Knockout background not stated."
+  },
+  {
+   "location": "characteristics[genotype] rows 1-54",
+   "value": "PS19 transgene | tau knockout",
+   "source_ids": [
+    "pd",
+    "paper"
+   ],
+   "evidence": "Study factor Genotype: Tau Tg / Tau KO; Tg = PS19 per Methods."
+  },
+  {
+   "location": "characteristics[age] rows 1-54",
+   "value": "3M for PS19",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Fig 1: SEC fractions from 3-month-old PS19 mice; knockout age not stated."
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-54",
+   "value": "adult for PS19",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "3-month-old mice."
+  },
+  {
+   "location": "characteristics[cell type] rows 1-54",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Bulk brain extract immunoprecipitate."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-54",
+   "value": "1-3 per condition",
+   "source_ids": [
+    "pd",
+    "paper"
+   ],
+   "evidence": "Three channels per genotype x fraction x antibody across the mixes; paper states n = 3."
+  },
+  {
+   "location": "characteristics[sec fraction] rows 1-54",
+   "value": "fraction 9 | fraction 17",
+   "source_ids": [
+    "paper",
+    "s3",
+    "pd"
+   ],
+   "evidence": "Study factor Treatment T/NT. Supplementary File 1 uses N channels (128N-130N) for the tau-seed (F9) comparison and C channels (128C-130C) for the monomer (F17) comparison; T samples are on N channels and NT on C channels."
+  },
+  {
+   "location": "characteristics[antibody] rows 1-54",
+   "value": "HT7 | IgG isotype control",
+   "source_ids": [
+    "pd",
+    "paper"
+   ],
+   "evidence": "Study factor Type: Tau Ab / Isotype; Methods: biotinylated HT7 vs IgG isotype."
+  },
+  {
+   "location": "assay name rows 1-54",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Run names."
+  },
+  {
+   "location": "technology type rows 1-54",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS."
+  },
+  {
+   "location": "comment[technical replicate] rows 1-54",
+   "value": "1|2",
+   "source_ids": [
+    "files",
+    "pd"
+   ],
+   "evidence": "Files named Rep1/Rep2 of each mix.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "locator": "file names _Rep1/_Rep2",
+      "value": "1|2"
+     },
+     {
+      "source_id": "pd",
+      "locator": "FileSet/File FractionNumber",
+      "value": "fraction 1|2"
+     }
+    ],
+    "chosen": "1|2",
+    "status": "unresolved",
+    "rule": "design",
+    "note": "Methods describe no offline fractionation and the files are named Rep; Proteome Discoverer numbers files added to a file set as fractions."
+   }
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-54",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "No prefractionation described."
+  },
+  {
+   "location": "comment[data file] rows 1-54",
+   "value": "RAW per mix and replicate",
+   "source_ids": [
+    "files",
+    "pd"
+   ],
+   "evidence": "FileSets of the study definition."
+  },
+  {
+   "location": "comment[label] rows 1-54",
+   "value": "TMT127N..TMT131",
+   "source_ids": [
+    "pd",
+    "paper"
+   ],
+   "evidence": "Study definition sample names; 126 void (no rows); 131 Control/reference."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-54",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-54",
+   "value": "ms-proteomics v2.0.0; vertebrates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Mouse MS."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-54",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-54",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods."
+  },
+  {
+   "location": "comment[instrument] rows 1-54",
+   "value": "Orbitrap Fusion Lumos",
+   "source_ids": [
+    "paper",
+    "pride",
+    "pd"
+   ],
+   "evidence": "Methods and file metadata."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-54",
+   "value": "Trypsin; Lys-C",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "trypsin/LysC on-bead digestion."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-54",
+   "value": "HCD",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "higher-energy collisional dissociation."
+  },
+  {
+   "location": "comment[collision energy] rows 1-54",
+   "value": "38% NCE",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "collision energy 38%."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-54",
+   "value": "orbitrap",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "detector type orbitrap."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-54",
+   "value": "10 ppm",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Search parameters."
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-54",
+   "value": "0.6 Da",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Search parameters."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-54",
+   "value": "CAM C fixed; TMT6plex K and N-term fixed; Oxidation M, Phospho STY variable",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Search parameters."
+  },
+  {
+   "location": "factor value[genotype] rows 1-54",
+   "value": "as characteristics[genotype]",
+   "source_ids": [
+    "pd"
+   ],
+   "evidence": "Study factor."
+  },
+  {
+   "location": "factor value[sec fraction] rows 1-54",
+   "value": "as characteristics[sec fraction]",
+   "source_ids": [
+    "pd",
+    "paper"
+   ],
+   "evidence": "Study factor."
+  },
+  {
+   "location": "factor value[antibody] rows 1-54",
+   "value": "as characteristics[antibody]",
+   "source_ids": [
+    "pd"
+   ],
+   "evidence": "Study factor."
+  }
+ ],
+ "limitations": [
+  "Tau knockout mice appear only in the deposited study definition; their strain, age and sex are not reported.",
+  "The paper says TMT10plex, the deposit TMT 11plex method; channel 131 is labelled TMT131.",
+  "Human AD/PSP brain samples in the paper are not part of the MS data.",
+  "sdrf-tools curated returned HTTP 403; the local clone has no entry."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[technical replicate]",
+   "reason": "Proteome Discoverer treats Rep1/Rep2 as fractions.",
+   "candidate_sources": [
+    "authors"
+   ]
+  },
+  {
+   "column": "characteristics[sec fraction]",
+   "reason": "T/NT to fraction 9/17 is inferred from channel use in Supplementary File 1.",
+   "candidate_sources": [
+    "authors",
+    "Supplemental Figure 1 of the core facility report"
+   ]
+  },
+  {
+   "column": "characteristics[age]",
+   "reason": "3 months is taken from the Fig 1 seeding experiments, not from the MS methods.",
+   "candidate_sources": [
+    "authors"
+   ]
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "Composition of the 131 reference channel is not stated.",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ]
+}

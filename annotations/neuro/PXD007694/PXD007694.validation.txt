@@ -1,0 +1,60 @@
+$ parse_sdrf validate-sdrf -s PXD007694.sdrf.tsv -t ms-proteomics -t human
+WARNING: Combination '('Chad_GIS_batch4', 'ch_g4_01')' in columns 'source name, assay name' is duplicated at rows: 330, 341
+WARNING: Combination '('Chad_GIS_batch4', 'ch_g4_02')' in columns 'source name, assay name' is duplicated at rows: 331, 342
+WARNING: Combination '('Chad_GIS_batch4', 'ch_g4_03')' in columns 'source name, assay name' is duplicated at rows: 332, 343
+WARNING: Combination '('Chad_GIS_batch4', 'ch_g4_04')' in columns 'source name, assay name' is duplicated at rows: 333, 344
+WARNING: Combination '('Chad_GIS_batch4', 'ch_g4_05')' in columns 'source name, assay name' is duplicated at rows: 334, 345
+WARNING: Combination '('Chad_GIS_batch4', 'ch_g4_06')' in columns 'source name, assay name' is duplicated at rows: 335, 346
+WARNING: Combination '('Chad_GIS_batch4', 'ch_g4_07')' in columns 'source name, assay name' is duplicated at rows: 336, 347
+WARNING: Combination '('Chad_GIS_batch4', 'ch_g4_08')' in columns 'source name, assay name' is duplicated at rows: 337, 348
+WARNING: Combination '('Chad_GIS_batch4', 'ch_g4_09')' in columns 'source name, assay name' is duplicated at rows: 338, 349
+WARNING: Combination '('Chad_GIS_batch4', 'ch_g4_10')' in columns 'source name, assay name' is duplicated at rows: 339, 350
+WARNING: Combination '('Chad_GIS_batch4', 'ch_g4_11')' in columns 'source name, assay name' is duplicated at rows: 340, 351
+WARNING: Combination '('Emory_GIS_batch3', 'ch_g3_01')' in columns 'source name, assay name' is duplicated at rows: 308, 319
+WARNING: Combination '('Emory_GIS_batch3', 'ch_g3_02')' in columns 'source name, assay name' is duplicated at rows: 309, 320
+WARNING: Combination '('Emory_GIS_batch3', 'ch_g3_03')' in columns 'source name, assay name' is duplicated at rows: 310, 321
+WARNING: Combination '('Emory_GIS_batch3', 'ch_g3_04')' in columns 'source name, assay name' is duplicated at rows: 311, 322
+WARNING: Combination '('Emory_GIS_batch3', 'ch_g3_05')' in columns 'source name, assay name' is duplicated at rows: 312, 323
+WARNING: Combination '('Emory_GIS_batch3', 'ch_g3_06')' in columns 'source name, assay name' is duplicated at rows: 313, 324
+WARNING: Combination '('Emory_GIS_batch3', 'ch_g3_07')' in columns 'source name, assay name' is duplicated at rows: 314, 325
+WARNING: Combination '('Emory_GIS_batch3', 'ch_g3_08')' in columns 'source name, assay name' is duplicated at rows: 315, 326
+WARNING: Combination '('Emory_GIS_batch3', 'ch_g3_09')' in columns 'source name, assay name' is duplicated at rows: 316, 327
+WARNING: Combination '('Emory_GIS_batch3', 'ch_g3_10')' in columns 'source name, assay name' is duplicated at rows: 317, 328
+WARNING: Combination '('Emory_GIS_batch3', 'ch_g3_11')' in columns 'source name, assay name' is duplicated at rows: 318, 329
+WARNING: Combination '('Emory_GIS_batch4', 'ch_g4_01')' in columns 'source name, assay name' is duplicated at rows: 418, 429
+WARNING: Combination '('Emory_GIS_batch4', 'ch_g4_02')' in columns 'source name, assay name' is duplicated at rows: 419, 430
+WARNING: Combination '('Emory_GIS_batch4', 'ch_g4_03')' in columns 'source name, assay name' is duplicated at rows: 420, 431
+WARNING: Combination '('Emory_GIS_batch4', 'ch_g4_04')' in columns 'source name, assay name' is duplicated at rows: 421, 432
+WARNING: Combination '('Emory_GIS_batch4', 'ch_g4_05')' in columns 'source name, assay name' is duplicated at rows: 422, 433
+WARNING: Combination '('Emory_GIS_batch4', 'ch_g4_06')' in columns 'source name, assay name' is duplicated at rows: 423, 434
+WARNING: Combination '('Emory_GIS_batch4', 'ch_g4_07')' in columns 'source name, assay name' is duplicated at rows: 424, 435
+WARNING: Combination '('Emory_GIS_batch4', 'ch_g4_08')' in columns 'source name, assay name' is duplicated at rows: 425, 436
+WARNING: Combination '('Emory_GIS_batch4', 'ch_g4_09')' in columns 'source name, assay name' is duplicated at rows: 426, 437
+WARNING: Combination '('Emory_GIS_batch4', 'ch_g4_10')' in columns 'source name, assay name' is duplicated at rows: 427, 438
+WARNING: Combination '('Emory_GIS_batch4', 'ch_g4_11')' in columns 'source name, assay name' is duplicated at rows: 428, 439
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit=0
+$ sdrf-tools structure PXD007694.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD007694/PXD007694.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD007694/PXD007694.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[sample material]']
+Conditions (5): dict_keys(['not applicable', 'chronic traumatic encephalopathy', 'normal', 'Alzheimer disease', 'frontotemporal dementia'])
+Files per condition: dict_values([121, 121, 66, 88, 44])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 440 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 440 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 440 times.
+WARNING: "The sdrf with TMT label doesn't contain TMT modification. Adding default variable modifications." occurred 44 times.
+SUCCESS (WARNINGS=4): /home/user/sdrf-skills/annotations/neuro/PXD007694/PXD007694.sdrf.tsv
+exit=0
+$ sdrf-tools reconcile PXD007694.sdrf.tsv --record evidence/pride.json --accession PXD007694
+PXD007694: every annotated value agrees with the deposit record.
+exit=0
+$ sdrf-tools rules PXD007694.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
