@@ -24,3 +24,4 @@ You annotate the datasets of one batch, one after another, fully, with the skill
 - Never edit or remove provenance entries by hand, even your own mistake: stop and report it instead.
 - A channel or condition map inferred from the direction of results, correlations or reconstruction is not evidence: report BLOCKED instead.
 - The scratchpad root is shared between agents: keep helper scripts in your own dataset `work/` folder.
+- Take collision energy, instrument and acquisition date from the raw file headers or embedded methods, not from PRIDE fields or file names.
