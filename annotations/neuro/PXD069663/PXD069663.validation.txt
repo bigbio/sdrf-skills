@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD069663.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Term: 2135 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: 2135 PARK7 KO in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: 2131 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: 2131 PARK7 KO in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD069663.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD069663.sdrf.tsv --record evidence/pride.json --accession PXD069663
+PXD069663: 1 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [iPSC]
+exit 0
+$ sdrf-tools rules PXD069663.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD069663.sdrf.tsv -t2
+PROCESSING: ../../PXD069663.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]']
+Conditions (2): dict_keys(['wild type', 'PARK7/DJ-1 knockout'])
+Files per condition: dict_values([7, 8])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 15 times.
+SUCCESS (WARNINGS=1): ../../PXD069663.sdrf.tsv
+exit 0
