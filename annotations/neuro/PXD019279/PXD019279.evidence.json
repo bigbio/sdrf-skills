@@ -1,0 +1,460 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD019279.sdrf.tsv",
+ "dataset": "PXD019279",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "mqpar",
+   "kind": "search-output",
+   "location": "evidence/mqpar.xml"
+  },
+  {
+   "id": "pdata",
+   "kind": "data-repository",
+   "location": "evidence/pData_from_R_package.csv (SN_proteome.RData, https://github.com/vladpetyuk/LewyBodies.SN.Proteomics.BottomUp.Pub)"
+  },
+  {
+   "id": "s1",
+   "kind": "data-repository",
+   "location": "evidence/supplementary_table_1.txt"
+  },
+  {
+   "id": "batch",
+   "kind": "data-repository",
+   "location": "evidence/bottom_up_sample_batch_assn.txt"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics (ms-proteomics 2.0.0, human 1.1.0)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-51",
+   "value": "SN_<sample id>",
+   "source_ids": [
+    "pdata"
+   ],
+   "evidence": "Study sample IDs."
+  },
+  {
+   "location": "characteristics[organism] rows 1-51",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Human."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-51",
+   "value": "substantia nigra",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "SN tissue punches (UBERON:0002038)."
+  },
+  {
+   "location": "characteristics[cell type] rows 1-51",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Bulk tissue."
+  },
+  {
+   "location": "characteristics[material type] rows 1-51",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Tissue biopsy."
+  },
+  {
+   "location": "characteristics[disease] rows 1-51",
+   "value": "synucleinopathy (LB cases) | normal (LB-negative controls)",
+   "source_ids": [
+    "paper",
+    "pdata",
+    "ols"
+   ],
+   "evidence": "Cases have nigral Lewy bodies; MONDO:0000510."
+  },
+  {
+   "location": "characteristics[phenotype] rows 1-51",
+   "value": "study design arm",
+   "source_ids": [
+    "pdata",
+    "paper",
+    "s1"
+   ],
+   "evidence": "subject.type case, control.1 (matched to the case on neuronal loss), control.2 (design arm intended without neuronal loss). Labels name the arm; the per-subject loss state is characteristics[pigmented neuronal loss score].",
+   "id": "phenotype",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Study design: controls with no neuronal loss",
+      "value": "control.2 has no neuronal loss"
+     },
+     {
+      "source_id": "s1",
+      "locator": "supplementary_table_1 pigmented_NL, 12Ct2",
+      "value": "12Ct2 scores 1"
+     }
+    ],
+    "chosen": "study design arm",
+    "status": "unresolved",
+    "rule": "design",
+    "note": "11Cs and 11Ct1 score 0 although the paper describes cases and control 1 as having neuronal loss; 12Ct2 scores 1 in the arm described as without. Labels therefore do not assert a loss state."
+   }
+  },
+  {
+   "location": "characteristics[matched group] rows 1-51",
+   "value": "1-19 triplet number",
+   "source_ids": [
+    "pdata"
+   ],
+   "evidence": "match.group; 17 matched triplets.",
+   "id": "match"
+  },
+  {
+   "location": "characteristics[homogenization batch] rows 1-51",
+   "value": "1|2",
+   "source_ids": [
+    "batch"
+   ],
+   "evidence": "HomogenizationBatch.",
+   "id": "homog"
+  },
+  {
+   "location": "comment[sample preparation batch] rows 1-51",
+   "value": "96-well plate column",
+   "source_ids": [
+    "batch",
+    "paper"
+   ],
+   "evidence": "PlateCol; the paper models plate column as a batch effect.",
+   "id": "plate"
+  },
+  {
+   "location": "factor value[phenotype] rows 1-51",
+   "value": "study group",
+   "source_ids": [
+    "pdata",
+    "paper"
+   ],
+   "evidence": "Compared groups."
+  },
+  {
+   "location": "characteristics[pigmented neuronal loss score] rows 1-51",
+   "value": "0-2",
+   "source_ids": [
+    "s1"
+   ],
+   "evidence": "pigmented_NL."
+  },
+  {
+   "location": "characteristics[postmortem interval] rows 1-51",
+   "value": "hours",
+   "source_ids": [
+    "pdata"
+   ],
+   "evidence": "pmi."
+  },
+  {
+   "location": "characteristics[age] rows 1-51",
+   "value": "years, truncated",
+   "source_ids": [
+    "pdata"
+   ],
+   "evidence": "age_death."
+  },
+  {
+   "location": "characteristics[sex] rows 1-51",
+   "value": "male | female",
+   "source_ids": [
+    "pdata"
+   ],
+   "evidence": "msex 1 male, 0 female."
+  },
+  {
+   "location": "characteristics[ancestry category] rows 1-51",
+   "value": "European ancestry",
+   "source_ids": [
+    "pdata",
+    "ols"
+   ],
+   "evidence": "race White, not Hispanic; HANCESTRO:0005."
+  },
+  {
+   "location": "characteristics[individual] rows 1-51",
+   "value": "sample id",
+   "source_ids": [
+    "pdata"
+   ],
+   "evidence": "51 distinct subjects (projid)."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-51",
+   "value": "1",
+   "source_ids": [
+    "pdata"
+   ],
+   "evidence": "One sample per subject."
+  },
+  {
+   "location": "characteristics[pooled sample] rows 1-51",
+   "value": "not pooled",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Individual samples."
+  },
+  {
+   "location": "assay name rows 1-51",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Run name."
+  },
+  {
+   "location": "technology type rows 1-51",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS."
+  },
+  {
+   "location": "comment[data file] rows 1-51",
+   "value": "Lewy2_<id>_...raw",
+   "source_ids": [
+    "files",
+    "mqpar"
+   ],
+   "evidence": "File name carries the sample id."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-51",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No prefractionation."
+  },
+  {
+   "location": "comment[technical replicate] rows 1-51",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "One injection per sample."
+  },
+  {
+   "location": "comment[label] rows 1-51",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "mqpar"
+   ],
+   "evidence": "LFQ."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-51",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-51",
+   "value": "ms-proteomics v2.0.0; human v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Human MS."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-51",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-51",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Data-dependent mode."
+  },
+  {
+   "location": "comment[instrument] rows 1-51",
+   "value": "Q Exactive",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "Paper: Q Exactive; a Q Exactive instrument method is embedded in the raw header of the 1Cs run.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Mass spectrometry methods",
+      "value": "Q Exactive"
+     },
+     {
+      "source_id": "pride",
+      "locator": "instruments",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "chosen": "Q Exactive",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-51",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "mqpar"
+   ],
+   "evidence": "Trypsin digestion (search: Trypsin/P)."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-51",
+   "value": "beam-type CID (HCD)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "HCD."
+  },
+  {
+   "location": "comment[collision energy] rows 1-51",
+   "value": "32% NCE",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "NCE 32%."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-51",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "mqpar",
+    "paper"
+   ],
+   "evidence": "mainSearchTol."
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-51",
+   "value": "20 ppm",
+   "source_ids": [
+    "mqpar",
+    "paper"
+   ],
+   "evidence": "FTMS MatchTolerance 20 ppm.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mqpar",
+      "locator": "msmsParams FTMS MatchTolerance",
+      "value": "20 ppm"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods (8 ppm equals centroidMatchTol)",
+      "value": "8 ppm"
+     }
+    ],
+    "chosen": "20 ppm",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "8 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-51",
+   "value": "DTT",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "10 mM DTT."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-51",
+   "value": "Iodoacetamide",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "Iodoacetamide."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-51",
+   "value": "Carbamidomethyl fixed; Oxidation M and Acetyl protein N-term variable",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "fixedModifications and variableModifications."
+  }
+ ],
+ "limitations": [
+  "Per-subject demographics come from the pData of the authors R package, not from the article supplement (not retrieved).",
+  "Phenotype labels name the study design arm; the pigmented neuronal loss score contradicts the arm description for 11Cs, 11Ct1 and 12Ct2.",
+  "Both control groups are annotated disease normal although some have neuronal loss, AD pathology or (one) a clinical PD flag.",
+  "sdrf-tools curated returned HTTP 403; the local clone has no entry."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[phenotype]",
+   "reason": "Per-subject neuronal loss scores disagree with the arm description for three subjects.",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ]
+}
