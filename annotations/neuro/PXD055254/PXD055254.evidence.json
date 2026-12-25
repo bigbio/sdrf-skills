@@ -1,0 +1,431 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD055254.sdrf.tsv",
+ "dataset": "PXD055254",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "pmcxml",
+   "kind": "publication",
+   "location": "evidence/pmc.xml"
+  },
+  {
+   "id": "sheet",
+   "kind": "repository",
+   "location": "evidence/Sample_List.xlsx"
+  },
+  {
+   "id": "diann",
+   "kind": "search-output",
+   "location": "evidence/diann_AGDP_2401.log.txt"
+  },
+  {
+   "id": "tdf",
+   "kind": "raw-file",
+   "location": "analysis.tdf of AGDP_2401_01_Slot2-31_1_10905.d.zip (read and then deleted)"
+  },
+  {
+   "id": "cello",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_AD15"
+  }
+ ],
+ "claims": [
+  {
+   "id": "map",
+   "location": "source name all rows",
+   "value": "per Sample_List",
+   "source_ids": [
+    "sheet",
+    "files"
+   ],
+   "evidence": "Sample_ID to Description sheet; Sample_ID matches the file name prefix"
+  },
+  {
+   "id": "org",
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Human iPSC cultures and human brain tissue"
+  },
+  {
+   "id": "op1",
+   "location": "characteristics[organism part] 3BTM_* rows (files AGDP_2401_01-24)",
+   "value": "cerebral cortex",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "3BTM is a cortical brain tissue model; this is the tissue modelled, not an anatomical source"
+  },
+  {
+   "id": "op2",
+   "location": "characteristics[organism part] fetal_brain rows (25-29) and brain_organoid rows (31_1-31_3)",
+   "value": "brain",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Fetal brain tissue; neural organoid"
+  },
+  {
+   "id": "op3",
+   "location": "characteristics[organism part] juvenile_brain rows (30_1-30_3)",
+   "value": "frontal pole",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cortical tissue from the frontal pole of one juvenile donor"
+  },
+  {
+   "id": "ct",
+   "location": "characteristics[cell type] 3BTM_* rows (files AGDP_2401_01-24)",
+   "value": "neuron; astrocyte; microglial cell",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Neurons + Astrocytes (+ Microglia) per sample description; iPSC-derived; other rows not available"
+  },
+  {
+   "id": "dis",
+   "location": "characteristics[disease] 3BTM_* rows (files AGDP_2401_01-24)",
+   "value": "normal",
+   "source_ids": [
+    "paper",
+    "cello"
+   ],
+   "evidence": "Paper uses 7889SA2 as a wild-type line (APP knock-in samples are not in this deposit); Cellosaurus annotates the parental iPSC line with familial AD risk and states the donor was not affected at sampling",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "normal"
+     },
+     {
+      "source_id": "cello",
+      "value": "Alzheimer disease 3"
+     }
+    ],
+    "chosen": "normal",
+    "rejected": [
+     {
+      "source_id": "cello",
+      "value": "Alzheimer disease 3"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Cellosaurus records the donor as unaffected at sampling; the paper treats the line as WT"
+   }
+  },
+  {
+   "id": "dis2",
+   "location": "characteristics[disease] brain_organoid rows (31_1-31_3) , fetal_brain rows (25-29) , juvenile_brain rows (30_1-30_3)",
+   "value": "normal (organoid); not available (brain donors)",
+   "source_ids": [
+    "paper",
+    "sheet"
+   ],
+   "evidence": "Organoid from healthy WT iPSC lines; donor health or cause of death not stated"
+  },
+  {
+   "id": "cl",
+   "location": "characteristics[ipsc line] 3BTM_* rows (files AGDP_2401_01-24)",
+   "value": "7889SA2 (CVCL_AD15)",
+   "source_ids": [
+    "pmcxml",
+    "paper"
+   ],
+   "evidence": "Data availability: PXD055254 is dataset 1, 3BTM maturation in SA2 line"
+  },
+  {
+   "id": "cvcl",
+   "location": "characteristics[ipsc line] 3BTM_* rows (files AGDP_2401_01-24)",
+   "value": "7889SA2 (CVCL_AD15)",
+   "source_ids": [
+    "paper",
+    "cello"
+   ],
+   "evidence": "7889SA2 is a single-cell clone of 7889SA (RRID CVCL_AD15)"
+  },
+  {
+   "id": "age1",
+   "location": "characteristics[age] 3BTM_* rows (files AGDP_2401_01-24)",
+   "value": "17Y8M",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Donor age of the parental iPSC line"
+  },
+  {
+   "id": "sex1",
+   "location": "characteristics[sex] 3BTM_* rows (files AGDP_2401_01-24)",
+   "value": "male",
+   "source_ids": [
+    "paper",
+    "cello"
+   ],
+   "evidence": "male 7889SA line"
+  },
+  {
+   "id": "fb",
+   "location": "characteristics[age] fetal_brain rows (25-29)",
+   "value": "17W for fetal sample 1; not available for samples 2 and 3",
+   "source_ids": [
+    "paper",
+    "sheet"
+   ],
+   "evidence": "Methods: FB sample 1 is GW 17; donors GW 15 and GW 17, assignment of samples 2 and 3 not stated"
+  },
+  {
+   "id": "fbsex",
+   "location": "characteristics[sex] fetal_brain rows (25-29)",
+   "value": "male",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Both fetal donors male"
+  },
+  {
+   "id": "jb",
+   "location": "characteristics[age] juvenile_brain rows (30_1-30_3)",
+   "value": "6Y",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "juvenile donor, 6 years, female"
+  },
+  {
+   "id": "jbs",
+   "location": "characteristics[sex] juvenile_brain rows (30_1-30_3)",
+   "value": "female",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "juvenile donor female"
+  },
+  {
+   "id": "dev",
+   "location": "characteristics[developmental stage] all rows",
+   "value": "late embryonic stage; juvenile stage; not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Sample class"
+  },
+  {
+   "id": "tr",
+   "location": "comment[technical replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Juvenile brain TR1-3 and organoid TR1-3 are technical replicates; fetal x.1/x.2 are two extractions of one sample; 3BTM replicates are independent experiments"
+  },
+  {
+   "id": "br",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-6",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "n = independent experiments; three fetal brain samples"
+  },
+  {
+   "id": "sm",
+   "location": "characteristics[sample material] all rows",
+   "value": "group description",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Sample list descriptions"
+  },
+  {
+   "id": "st",
+   "location": "characteristics[sampling time] all rows",
+   "value": "3 day; 3 month; 6 month; 90 day; not applicable",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Culture age; organoids collected on day 90"
+  },
+  {
+   "id": "mt",
+   "location": "characteristics[material type] all rows",
+   "value": "cell; tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "3D cultures and organoids vs brain tissue"
+  },
+  {
+   "id": "ind",
+   "location": "characteristics[individual] all rows",
+   "value": "cell line or brain donor label; not available for fetal samples 2 and 3",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Two fetal donors (GW15, GW17) for three fetal samples; only sample 1 is assigned (GW17)"
+  },
+  {
+   "id": "fv",
+   "location": "factor value[sample material] all rows",
+   "value": "group",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Compared variable"
+  },
+  {
+   "id": "fv2",
+   "location": "factor value[sampling time] all rows",
+   "value": "culture age",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Compared variable"
+  },
+  {
+   "id": "inst",
+   "location": "comment[instrument] all rows",
+   "value": "NT=timsTOF Pro;AC=MS:1003005",
+   "source_ids": [
+    "tdf",
+    "pride",
+    "paper"
+   ],
+   "evidence": "InstrumentName timsTOF Pro"
+  },
+  {
+   "id": "acq",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=diaPASEF;AC=PRIDE:0000650",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "DIA-PASEF method, 34 windows"
+  },
+  {
+   "id": "enz",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Lys-C and Trypsin",
+   "source_ids": [
+    "paper",
+    "diann"
+   ],
+   "evidence": "0.2 ug LysC and 0.2 ug trypsin; DIA-NN --cut K*,R*, 2 missed cleavages"
+  },
+  {
+   "id": "mod",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl protein N-term variable",
+   "source_ids": [
+    "diann",
+    "paper",
+    "pride"
+   ],
+   "evidence": "DIA-NN 1.8 log: unimod4, UniMod:35 on M and UniMod:1 on peptide N-term variable; data analysis section"
+  },
+  {
+   "id": "red",
+   "location": "comment[reduction reagent] all rows",
+   "value": "DTT",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "15 mM DTT"
+  },
+  {
+   "id": "alk",
+   "location": "comment[alkylation reagent] all rows",
+   "value": "iodoacetamide",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "60 mM iodoacetamide"
+  },
+  {
+   "id": "iw",
+   "location": "comment[isolation window width] all rows",
+   "value": "26",
+   "source_ids": [
+    "paper",
+    "tdf"
+   ],
+   "evidence": "34 windows of 26 m/z width"
+  },
+  {
+   "id": "sw",
+   "location": "comment[scan window lower limit] / comment[scan window upper limit] all rows",
+   "value": "350 / 1200",
+   "source_ids": [
+    "paper",
+    "tdf"
+   ],
+   "evidence": "350-1,200 (tdf windows 350-1201)"
+  },
+  {
+   "id": "lab",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LFQ"
+  },
+  {
+   "id": "fr",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Unfractionated"
+  }
+ ],
+ "limitations": [
+  "Donor of fetal samples 2 and 3 is not stated (two donors, three samples).",
+  "The iPSC line is kept in the custom column characteristics[ipsc line]: cell-lines columns refuse reserved words, which brain and organoid rows would need.",
+  "Organoid line used in dataset 1 (GM05399 or HPS0076/409B2) is not stated; age and sex not available.",
+  "Sample 24 (6 month, replicate 6) was excluded from the paper's analysis for failing QC; it is deposited and listed.",
+  "Mass tolerances were optimised by DIA-NN and are not given; collision energy (tdf: 20-59 eV ramp) not encoded.",
+  "Supplementary tables not read (publisher returned HTTP 503).",
+  "Organism part of the cultured 3BTMs and organoids is the tissue modelled."
+ ],
+ "unavailable": [
+  {
+   "location": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41593-026-02367-0/MediaObjects/41593_2026_2367_MOESM2_ESM.xlsx",
+   "reason": "server-error",
+   "http_status": 503,
+   "fallback": "sheet"
+  },
+  {
+   "location": "sdrf-tools curated PXD055254",
+   "reason": "other",
+   "note": "403 in this environment; local clone checked"
+  }
+ ]
+}

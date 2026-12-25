@@ -1,0 +1,372 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD058728.sdrf.tsv",
+ "dataset": "PXD058728",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "cfg",
+   "kind": "search-output",
+   "location": "evidence/diann/TotalLysate_msangel_task_503_report.log.txt"
+  },
+  {
+   "id": "ipstats",
+   "kind": "search-output",
+   "location": "evidence/diann/ABR_IP._msangel_task_522_report.stats.tsv"
+  },
+  {
+   "id": "tlstats",
+   "kind": "search-output",
+   "location": "evidence/diann/TotalLysate_msangel_task_503_report.stats.tsv"
+  },
+  {
+   "id": "tdf",
+   "kind": "raw-file",
+   "location": "analysis.tdf of tot_lysate_PSMC5_BN_6826.d.zip (read and then deleted)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "org",
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Human T cells"
+  },
+  {
+   "id": "op",
+   "location": "characteristics[organism part] all rows",
+   "value": "blood",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "T cells expanded from PBMC of peripheral blood"
+  },
+  {
+   "id": "ct",
+   "location": "characteristics[cell type] all rows",
+   "value": "T cell",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "T cells expanded with IL-2 and PHA-L"
+  },
+  {
+   "id": "dis",
+   "location": "characteristics[disease] rows of PSMC5 files except FEM1BPM",
+   "value": "neurodevelopmental disorder",
+   "source_ids": [
+    "files",
+    "tlstats",
+    "paper"
+   ],
+   "evidence": "Files named PSMC5 (BLG, BN, JS, NSH, LL); subjects with PSMC5 variants have syndromic NDD"
+  },
+  {
+   "id": "ctl",
+   "location": "characteristics[disease] rows of control files except FEM1BPM",
+   "value": "normal",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Files named controls; healthy donors"
+  },
+  {
+   "id": "fem",
+   "location": "characteristics[disease] FEM1BPM rows",
+   "value": "not available",
+   "source_ids": [
+    "files",
+    "tlstats",
+    "ipstats"
+   ],
+   "evidence": "FEM1BPM is in the PSMC5 group in the total lysate and among controls in the IP",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "tlstats",
+      "value": "PSMC5"
+     },
+     {
+      "source_id": "ipstats",
+      "value": "controls"
+     }
+    ],
+    "chosen": "not available",
+    "rejected": [
+     {
+      "source_id": "tlstats",
+      "value": "PSMC5"
+     },
+     {
+      "source_id": "ipstats",
+      "value": "controls"
+     }
+    ],
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "Needs the submitter's subject list"
+   }
+  },
+  {
+   "id": "gt",
+   "location": "characteristics[genotype] all rows",
+   "value": "PSMC5 variant; not available",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "PSMC5 group per file name; the variant of each subject initials is not given"
+  },
+  {
+   "id": "ind",
+   "location": "characteristics[individual] all rows except lysate_BLG",
+   "value": "file name subject codes",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Subject code in the file name"
+  },
+  {
+   "id": "blg",
+   "location": "characteristics[individual] lysate_BLG rows",
+   "value": "not available",
+   "source_ids": [
+    "files",
+    "tlstats",
+    "paper"
+   ],
+   "evidence": "The lysate run is BLG in the file name and BLG (LL) in the search report; the paper mentions a pooled lysate of S36 and S37",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "BLG"
+     },
+     {
+      "source_id": "tlstats",
+      "value": "BLG (LL)"
+     }
+    ],
+    "chosen": "not available",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "BLG"
+     },
+     {
+      "source_id": "tlstats",
+      "value": "BLG (LL)"
+     }
+    ],
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "The submitter's subject list would settle whether this is one subject, two subjects pooled, or an alias"
+   }
+  },
+  {
+   "id": "br",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-14",
+   "source_ids": [
+    "files",
+    "tlstats"
+   ],
+   "evidence": "One number per subject code; lysate_BLG has its own number (14) because it is not asserted to be the subject of the BLG immunopurifications"
+  },
+  {
+   "id": "tr",
+   "location": "comment[technical replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Lysate inj2/inj3 are re-injections; IP codes with suffix 1-3 (BLG1..LL3) taken as replicates of one subject, preparation vs injection level unknown"
+  },
+  {
+   "id": "sm",
+   "location": "characteristics[sample material] all rows",
+   "value": "total lysate or 20S immunopurification eluate",
+   "source_ids": [
+    "pride",
+    "paper",
+    "files"
+   ],
+   "evidence": "tot_lysate vs IP_MCP21 files"
+  },
+  {
+   "id": "ep",
+   "location": "characteristics[enrichment process] all rows",
+   "value": "immunoprecipitation; not applicable",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "MCP21 anti-alpha2 antibody cross-linked to Protein G beads"
+  },
+  {
+   "id": "mt",
+   "location": "characteristics[material type] all rows",
+   "value": "cell",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Expanded T cells"
+  },
+  {
+   "id": "fv",
+   "location": "factor value[disease] / factor value[sample material] all rows",
+   "value": "as characteristics",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Compared groups and two analyses"
+  },
+  {
+   "id": "inst",
+   "location": "comment[instrument] all rows",
+   "value": "NT=timsTOF SCP;AC=MS:1003231",
+   "source_ids": [
+    "tdf",
+    "pride",
+    "paper"
+   ],
+   "evidence": "InstrumentName timsTOF SCP"
+  },
+  {
+   "id": "acq",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=diaPASEF;AC=PRIDE:0000650",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "SCP_dia-PASEF_8x3_25Da method"
+  },
+  {
+   "id": "enz",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "cfg"
+   ],
+   "evidence": "Trypsin digest; DIA-NN --cut K*,R*, 2 missed cleavages"
+  },
+  {
+   "id": "mod",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Oxidation M variable",
+   "source_ids": [
+    "cfg"
+   ],
+   "evidence": "UniMod:4 fixed, UniMod:35 variable; no N-terminal acetylation searched"
+  },
+  {
+   "id": "red",
+   "location": "comment[reduction reagent] all rows",
+   "value": "TCEP",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "100 mM TCEP"
+  },
+  {
+   "id": "alk",
+   "location": "comment[alkylation reagent] all rows",
+   "value": "chloroacetamide",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "400 mM 2-chloroacetamide"
+  },
+  {
+   "id": "iw",
+   "location": "comment[isolation window width] all rows",
+   "value": "25",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "25 Th windows"
+  },
+  {
+   "id": "sw",
+   "location": "comment[scan window lower limit] / comment[scan window upper limit] all rows",
+   "value": "400 / 1000",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "Precursor range 400-1000 m/z"
+  },
+  {
+   "id": "lab",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Label free"
+  },
+  {
+   "id": "fr",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Unfractionated"
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[individual]",
+   "reason": "lysate_BLG may be one subject or a pool (BLG (LL))",
+   "candidate_sources": "submitter subject list"
+  }
+ ],
+ "limitations": [
+  "Subject codes are not mapped to the paper's subjects (S7, S14, S15...), so variant, age and sex are not available.",
+  "FEM1BPM group is contradictory between the two searches; disease not available.",
+  "The total lysate search labels one run 'BLG (LL)', so BLG and LL may be related (same subject or pool); IP runs BLG1-3 and LL1-3 are kept as separate subjects as named.",
+  "The paper says four patient samples (one pooled) while five PSMC5 codes occur in the files.",
+  "IP replicate level (separate immunopurification or re-injection) is unknown.",
+  "Mass tolerances were optimised automatically by DIA-NN and are omitted; collision energy ramp not encoded.",
+  "A submitter SDRF.tsv in the deposit was not opened."
+ ],
+ "unavailable": [
+  {
+   "location": "Nature Communications supplementary files of 10.1038/s41467-025-65556-8",
+   "reason": "other",
+   "note": "not read by the producer; the reviewer read the Europe PMC archive of PMC12658096 (Tables 2, 4, reporting summary) and found no code-to-subject mapping; publisher URLs return 503"
+  },
+  {
+   "location": "sdrf-tools curated PXD058728",
+   "reason": "other",
+   "note": "403 in this environment; local clone checked"
+  }
+ ]
+}

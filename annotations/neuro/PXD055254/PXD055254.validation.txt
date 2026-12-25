@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD055254.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD055254.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD055254.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD055254.sdrf.tsv -t2
+PROCESSING: ../../PXD055254.sdrf.tsv
+Factor columns: ['factor value[sample material]', 'factor value[sampling time]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[cell type].1', 'characteristics[cell type].2', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[ipsc line]']
+Conditions (7): dict_keys(['3D brain tissue model (3BTM), neurons + astrocytes|3 day', '3D brain tissue model (3BTM), neurons + astrocytes|3 month', '3D brain tissue model (3BTM), neurons + astrocytes + microglia|3 month', '3D brain tissue model (3BTM), neurons + astrocytes + microglia|6 month', 'fetal brain|not applicable', 'juvenile brain cortex (frontal pole)|not applicable', 'neural organoid (NO)|90 day'])
+Files per condition: dict_values([6, 6, 6, 6, 5, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 35 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 35 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 35 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 35 times.
+SUCCESS (WARNINGS=4): ../../PXD055254.sdrf.tsv
+exit 0

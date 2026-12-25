@@ -1,0 +1,188 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD058728",
+  "artifact": "PXD058728.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T20:15:48Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g3fa1e0c",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "77bbb6fb1d9cf48f7b3ed659859562864823365a4fb5c81c9807efa70a6be0a3",
+      "evidence_sha256": "7537f687896d8fd3f3a722f1b9c434847391559b62a0045064bcddd5843cabb6"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T20:46:47Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7b1ef9f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "77bbb6fb1d9cf48f7b3ed659859562864823365a4fb5c81c9807efa70a6be0a3",
+      "sha256_after": "77bbb6fb1d9cf48f7b3ed659859562864823365a4fb5c81c9807efa70a6be0a3",
+      "evidence_sha256": "7537f687896d8fd3f3a722f1b9c434847391559b62a0045064bcddd5843cabb6",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "2e9d465fded2dee67f442ee80d14a0b93c92c7c080931d835ece04a7ddf268bf",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "source name / characteristics[individual] lysate_BLG (tot_lysate_PSMC5_BLG_6827, inj2_6881, inj3_6882)",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sources",
+            "location": "evidence manifest sources; FEM1BPM conflict",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sources",
+            "location": "evidence manifest unavailable",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T21:02:25Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g511c4fc",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "77bbb6fb1d9cf48f7b3ed659859562864823365a4fb5c81c9807efa70a6be0a3",
+      "sha256_after": "c28daaaa11955b404760acc7533766b047375a74061ce6020efbfb61917b5968",
+      "evidence_sha256": "31e00c723f79683430ac172c166b43c9068e03ac330eae557a8beb9983866add",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]",
+          "characteristics[individual]"
+        ],
+        "cells_changed": 6,
+        "runs": [
+          "tot_lysate_PSMC5_BLG_6827.d.zip",
+          "tot_lysate_PSMC5_BLG_inj2_6881.d.zip",
+          "tot_lysate_PSMC5_BLG_inj3_6882.d.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "14",
+            "cells": 3,
+            "runs": [
+              "tot_lysate_PSMC5_BLG_6827.d.zip",
+              "tot_lysate_PSMC5_BLG_inj2_6881.d.zip",
+              "tot_lysate_PSMC5_BLG_inj3_6882.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "br"
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "BLG",
+            "to": "not available",
+            "cells": 3,
+            "runs": [
+              "tot_lysate_PSMC5_BLG_6827.d.zip",
+              "tot_lysate_PSMC5_BLG_inj2_6881.d.zip",
+              "tot_lysate_PSMC5_BLG_inj3_6882.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "blg"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "rejected"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "lysate_BLG subject recorded as unresolved conflict. 1:1 rejected: a deposited SDRF is not used as a source (skill rule) and the reviewer found it overturns no value. 1:2: unavailable note updated."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T21:22:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g96dae61",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "c28daaaa11955b404760acc7533766b047375a74061ce6020efbfb61917b5968",
+      "sha256_after": "c28daaaa11955b404760acc7533766b047375a74061ce6020efbfb61917b5968",
+      "evidence_sha256": "31e00c723f79683430ac172c166b43c9068e03ac330eae557a8beb9983866add",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "d50ef596f6d6b2f069c36b0a0c19af9e2adef110d83e98f723cbc711dee894a2",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "characteristics[individual], IP_BLG and IP_LL rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicate",
+            "location": "comment[technical replicate], IP rows with suffix 1-3",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
