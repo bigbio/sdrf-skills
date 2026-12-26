@@ -1,0 +1,424 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD060639.sdrf.tsv",
+ "dataset": "PXD060639",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (PMC13100022)"
+  },
+  {
+   "id": "data",
+   "kind": "supplementary",
+   "location": "https://static-content.springer.com/esm/art%3A10.1007%2Fs12015-026-11089-6/MediaObjects/12015_2026_11089_MOESM3_ESM.xlsx (also in the Europe PMC supplementaryFiles zip of PMC13100022; 82 MB, not kept)"
+  },
+  {
+   "id": "table1",
+   "kind": "supplementary",
+   "location": "evidence/supp/12015_2026_11089_MOESM5_ESM.pdf"
+  },
+  {
+   "id": "wiff",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk (deposited .wiff files of PXD060639; OLE headers in work/hdr.txt)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/sdrf-templates"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "S##_group_side",
+   "source_ids": [
+    "files",
+    "data"
+   ],
+   "evidence": "Deposited file names; the quantification workbook uses the same S01-S60 sample IDs under the same group headers"
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Rattus norvegicus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Wistar Han rats"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "brain",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Ipsilesional and contralesional brain tissue; cerebellum and brainstem removed before homogenisation"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "brain hypoxia - ischemia (lesioned groups), normal (control)",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Rice-Vannucci hypoxic-ischaemic lesion at P10; controls unlesioned. Applies to both hemispheres of lesioned animals."
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "juvenile stage",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Tissue collected at postnatal day 40"
+  },
+  {
+   "location": "characteristics[strain or breed] all rows",
+   "value": "Wistar Han",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Animals"
+  },
+  {
+   "location": "characteristics[age] all rows",
+   "value": "40D",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Brain Tissue Collection for Proteomic Analysis: P40"
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "frozen brain tissue"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-8 per group and side",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "One sample per animal per condition; 8 per group, 6 controls. Numbers follow S order; no contralateral/ipsilateral animal pairing is claimed."
+  },
+  {
+   "location": "source name group codes all rows",
+   "value": "group code as in the deposited file name",
+   "source_ids": [
+    "files",
+    "data",
+    "wiff"
+   ],
+   "evidence": "Which group each file belongs to",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "group code as in the deposited file name",
+      "locator": "file names; MOESM3 group headers"
+     },
+     {
+      "source_id": "wiff",
+      "value": "different group prefix in the acquisition path of 23 files",
+      "locator": "FileRec_Str stream, work/hdr.txt and work/cmp.py"
+     },
+     {
+      "source_id": "data",
+      "value": "group code as in the deposited file name",
+      "locator": "sheet Area - ions headers"
+     }
+    ],
+    "chosen": "group code as in the deposited file name",
+    "rejected": [
+     {
+      "source_id": "wiff",
+      "value": "different group prefix in the acquisition path of 23 files"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The header prefixes cannot be a group assignment (they would give 12 HIE_C and 2 MN_C sample numbers against 8 designed per group). The S number agrees in every file. The deposited names follow the S-number blocks used by the published analysis, and the published per-group statistics (Additional Table 1, APOE/AQP4/GFAP for ipsilateral groups) are reproduced exactly from the deposited values under those codes."
+   }
+  },
+  {
+   "location": "characteristics[cell therapy] rows MH_*",
+   "value": "SSH-preconditioned UC-MSC",
+   "source_ids": [
+    "paper",
+    "pride",
+    "table1",
+    "data",
+    "files"
+   ],
+   "evidence": "Proteomics groups are control, HIE, HIE+N-MSC and HIE+SSH-MSC (PRIDE description, abstract, Fig. 3). The values under file code MH_I reproduce the Additional Table 1 means and SDs labelled HIE+SSH-MSC (APOE 1.23923/0.276125, AQP4 1.26957/0.333612, relative to CT_I), computed with work/chk.py.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "code MH (the paper abbreviates mild-hypoxia cells as MH-MSC)",
+      "locator": "file names"
+     },
+     {
+      "source_id": "table1",
+      "value": "SSH-preconditioned UC-MSC",
+      "locator": "Additional Table 1, Figure 12 rows HIE+SSH-MSC"
+     },
+     {
+      "source_id": "pride",
+      "value": "SSH-preconditioned UC-MSC",
+      "locator": "projectDescription"
+     }
+    ],
+    "chosen": "SSH-preconditioned UC-MSC",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "code MH (the paper abbreviates mild-hypoxia cells as MH-MSC)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "MH in the deposit means the hypoxia-preconditioned arm, which the paper identifies as SSH; no mild-hypoxia arm was profiled."
+   }
+  },
+  {
+   "location": "characteristics[cell therapy] rows CT_*, HIE_*, MN_*",
+   "value": "PBS vehicle / naive UC-MSC",
+   "source_ids": [
+    "paper",
+    "table1",
+    "data"
+   ],
+   "evidence": "Controls and HIE got IV PBS; HIE+N-MSC got naive UC-MSC; MN_I values reproduce the N-MSC statistics"
+  },
+  {
+   "location": "factor value[cell therapy] all rows",
+   "value": "as characteristics",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "mirrors characteristics"
+  },
+  {
+   "location": "factor value[disease] all rows",
+   "value": "as characteristics",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "mirrors characteristics"
+  },
+  {
+   "location": "characteristics[brain side] all rows",
+   "value": "ipsilateral / contralateral",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "File suffix I / C; ipsilesional and contralesional tissue (left carotid ligation). Controls: the corresponding sides."
+  },
+  {
+   "location": "factor value[brain side] all rows",
+   "value": "ipsilateral / contralateral",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "File suffix I / C; ipsilesional and contralesional tissue (left carotid ligation). Controls: the corresponding sides."
+  },
+  {
+   "location": "characteristics[spiked compound] all rows",
+   "value": "CT=protein;QY=2 ug;CN=Green Fluorescent Protein;AC=P42212",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "2 ug recombinant GFP added to each sample as internal standard; UniProt P42212 (A. victoria GFP) assigned by the annotator"
+  },
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one run per assay"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS"
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1 or 2",
+   "source_ids": [
+    "files",
+    "wiff"
+   ],
+   "evidence": "files with _2nd are a second injection of the same sample"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "68 SWATH .wiff",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited list"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "gel sections pooled per sample before SWATH"
+  },
+  {
+   "location": "comment[fractionation method] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "pooled"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "spec"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, vertebrates, dia-acquisition",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "tool"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "paper",
+    "pride",
+    "wiff"
+   ],
+   "evidence": "SWATH, 168 windows (169 experiments)"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "TripleTOF 6600",
+   "source_ids": [
+    "paper",
+    "wiff"
+   ],
+   "evidence": "header TTOF6600"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "0.01 mg/mL trypsin overnight"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "no labelling"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type CID",
+   "source_ids": [
+    "paper",
+    "spec"
+   ],
+   "evidence": "TripleTOF quadrupole CID"
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "Dithiothreitol",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "3.1% DTT in sample buffer"
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Acrylamide",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "alkylated with 40% acrylamide"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Propionamide C fixed",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Derived from acrylamide alkylation; ProteinPilot search settings not deposited"
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2024-03-14 to 2024-03-27",
+   "source_ids": [
+    "wiff"
+   ],
+   "evidence": "OLE create time, per file in work/runs.tsv"
+  },
+  {
+   "location": "comment[scan window lower limit] all rows",
+   "value": "350",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "precursor range 350-1250"
+  },
+  {
+   "location": "comment[scan window upper limit] all rows",
+   "value": "1250",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "precursor range 350-1250"
+  }
+ ],
+ "limitations": [
+  "23 files carry a different group prefix in their internal acquisition path; deposited names are used (see conflict). The reproduction check covers ipsilateral groups only; contralateral assignment rests on deposited names and the workbook headers.",
+  "The DDA library runs (P1A-P8E gel bands of pooled samples) are excluded: their pool-to-condition map is not stated and the dia-acquisition template excludes DDA.",
+  "Animal pairing between hemispheres, per-animal sex and individual IDs are not given.",
+  "Precursor/fragment tolerances and variable modifications of the ProteinPilot search are not reported.",
+  "Isolation windows are overlapping and variable, collision energy not stated."
+ ]
+}

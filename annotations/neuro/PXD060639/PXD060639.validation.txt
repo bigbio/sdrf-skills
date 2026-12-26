@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD060639.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: Wistar Han in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD060639.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD060639.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD060639.sdrf.tsv --record evidence/pride.json --accession PXD060639
+PXD060639: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
+$ parse_sdrf convert-openms -s PXD060639.sdrf.tsv -t2
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 68 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 68 times.
+SUCCESS (WARNINGS=2): ../PXD060639.sdrf.tsv
+exit 0
