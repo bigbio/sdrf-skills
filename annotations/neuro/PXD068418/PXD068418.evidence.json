@@ -1,0 +1,450 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD068418.sdrf.tsv",
+ "dataset": "PXD068418",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "snemap",
+   "kind": "search-output",
+   "location": "evidence/search/sne_condition_map.txt"
+  },
+  {
+   "id": "snemods",
+   "kind": "search-output",
+   "location": "evidence/search/sne_modification_counts.txt"
+  },
+  {
+   "id": "tdf",
+   "kind": "raw-file",
+   "location": "evidence/tdf_global_metadata.tsv"
+  },
+  {
+   "id": "list15",
+   "kind": "repository",
+   "location": "evidence/run15_listing.tsv"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/README.adoc"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-8",
+   "value": "mouse_cerebellum_<SX|VX>_<1-4>",
+   "source_ids": [
+    "files",
+    "snemap",
+    "paper"
+   ],
+   "evidence": "One source per deposited run; submitter condition code verbatim, index by run order within the group."
+  },
+  {
+   "location": "assay name rows 1-8",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Default assay name from the data file name."
+  },
+  {
+   "location": "comment[data file] rows 1-8",
+   "value": "24NP078900NN_Slot2-NN_1_NNNNN.d.rar",
+   "source_ids": [
+    "files",
+    "tdf"
+   ],
+   "evidence": "8 deposited Bruker archives; SampleName in analysis.tdf equals the laboratory code (7 files read)."
+  },
+  {
+   "location": "technology type rows 1-8",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "DIA LC-MS/MS bottom-up analysis."
+  },
+  {
+   "location": "characteristics[organism] rows 1-8",
+   "value": "Mus musculus",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "C57BL/6 mice."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-8",
+   "value": "cerebellum",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "Cerebellar tissues were collected for proteomics; PRIDE lists the broader term brain.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Methods",
+      "value": "cerebellum"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sampleAttributes",
+      "value": "brain"
+     }
+    ],
+    "chosen": "cerebellum",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "brain"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "characteristics[material type] rows 1-8",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Homogenised cerebellar tissue."
+  },
+  {
+   "location": "characteristics[sample type] rows 1-8",
+   "value": "study sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "All runs are study samples."
+  },
+  {
+   "location": "characteristics[disease] rows 1-8",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "snemap"
+   ],
+   "evidence": "The paper compares saline and prenatal VPA offspring, but no source says which condition code (SX or VX) is which.",
+   "id": "disease"
+  },
+  {
+   "location": "characteristics[treatment] rows 1-8",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "snemap"
+   ],
+   "evidence": "Same: codes are not linked to saline or VPA by any source.",
+   "id": "treatment"
+  },
+  {
+   "location": "characteristics[sample group] rows 1-8",
+   "value": "SX (runs 09-12), VX (runs 13-16)",
+   "source_ids": [
+    "snemap"
+   ],
+   "evidence": "Condition field of each run in the deposited Spectronaut experiment, verbatim.",
+   "id": "group"
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-8",
+   "value": "juvenile stage",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "Weaned PND28, behaviour tests PND35-37, tissue collected afterwards; the stage term is derived from that age."
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-8",
+   "value": "C57BL/6",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "C57BL/6 mice."
+  },
+  {
+   "location": "characteristics[sex] rows 1-8",
+   "value": "male",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Male offspring."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-8",
+   "value": "1-4 per group",
+   "source_ids": [
+    "paper",
+    "snemap"
+   ],
+   "evidence": "Four male offspring per group for proteomics; index assigned by run order."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-8",
+   "value": "NT=diaPASEF;AC=PRIDE:0000650",
+   "source_ids": [
+    "paper",
+    "pride",
+    "tdf",
+    "ols"
+   ],
+   "evidence": "DIA on timsTOF; analysis.tdf holds DiaFrameMsMsWindows and MsMsType 9 frames."
+  },
+  {
+   "location": "comment[instrument] rows 1-8",
+   "value": "NT=timsTOF Pro 2;AC=MS:1003230",
+   "source_ids": [
+    "tdf",
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "InstrumentName in the 7 analysis.tdf files read (run 15 could not be extracted).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "tdf",
+      "locator": "GlobalMetadata InstrumentName",
+      "value": "NT=timsTOF Pro 2;AC=MS:1003230"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods",
+      "value": "timsTOF Pro"
+     },
+     {
+      "source_id": "pride",
+      "locator": "instruments",
+      "value": "timsTOF Pro"
+     }
+    ],
+    "chosen": "NT=timsTOF Pro 2;AC=MS:1003230",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "timsTOF Pro"
+     },
+     {
+      "source_id": "pride",
+      "value": "timsTOF Pro"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-8",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "snemap"
+   ],
+   "evidence": "Modified trypsin digestion; search enzyme trypsin."
+  },
+  {
+   "location": "comment[label] rows 1-8",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No labelling."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-8",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "One DIA run per sample; the ten high-pH fractions belong to library generation and are not deposited."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-8",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "Fragment ions were generated by CID."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-8",
+   "value": "NT=time-of-flight;AC=MS:1000084",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "Fragment ions scanned in TOF."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-8",
+   "value": "NT=1,4-dithiothreitol;AC=CHEBI:18320",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "10 mM DTT."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-8",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "paper",
+    "pride",
+    "snemods"
+   ],
+   "evidence": "Fixed carbamidomethyl (C); IAM alkylation."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-8",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride",
+    "snemods"
+   ],
+   "evidence": "Variable oxidation (M)."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-8",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride",
+    "snemods"
+   ],
+   "evidence": "Variable acetyl (protein N-term)."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-8",
+   "value": "NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride",
+    "snemods"
+   ],
+   "evidence": "Listed as variable by paper and PRIDE; no Gln->pyro-Glu peptide was found in the first 60 MB of the .sne."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-8",
+   "value": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride",
+    "snemods"
+   ],
+   "evidence": "Variable deamidation (NQ)."
+  },
+  {
+   "location": "comment[isolation window width] rows 1-8",
+   "value": "25",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "56 DIA windows of 25 m/z covering 452-1152 in the 7 analysis.tdf files read (not run 15). The paper states 32 windows over 302-1077 m/z, width 25."
+  },
+  {
+   "location": "comment[acquisition date] rows 1-8",
+   "value": "2024-04-27",
+   "source_ids": [
+    "tdf",
+    "list15"
+   ],
+   "evidence": "AcquisitionDateTime of 7 analysis.tdf files; run 15 from the dated acquisition folder name inside its archive."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-8",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-8",
+   "value": "ms-proteomics, vertebrates, dia-acquisition",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS, mouse, DIA."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-8",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Produced with sdrf-skills 0.3.0."
+  },
+  {
+   "location": "factor value[sample group] rows 1-8",
+   "value": "SX / VX",
+   "source_ids": [
+    "snemap"
+   ],
+   "evidence": "The submitter grouping compared.",
+   "id": "fv"
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-8",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "55 mM iodoacetamide.",
+   "id": "alk"
+  }
+ ],
+ "limitations": [
+  "Precursor and fragment tolerances are left out: the paper gives 50 ppm, 0.25 Da and 0.1 Da together, and Spectronaut sets tolerances dynamically.",
+  "Collision energy is left out: it ramps with ion mobility (27.9-45.1 eV over the DIA windows); the paper states 10 eV.",
+  "analysis.tdf of run 15 failed to extract, so its instrument and windows are taken to match the other seven.",
+  "The high-pH fractions used for the DDA library are not deposited."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[sample group]",
+   "reason": "The meaning of the condition codes SX and VX is not written out anywhere, so disease and treatment are not available.",
+   "candidate_sources": [
+    "submitters"
+   ]
+  },
+  {
+   "column": "characteristics[developmental stage]",
+   "reason": "Exact age at tissue collection and the stage term are not stated.",
+   "candidate_sources": [
+    "paper authors"
+   ]
+  }
+ ]
+}

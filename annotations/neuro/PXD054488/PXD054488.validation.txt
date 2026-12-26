@@ -1,0 +1,16 @@
+$ parse_sdrf validate-sdrf -s PXD054488.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: Wistar in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD054488.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+parse_sdrf convert-openms -s PXD054488.sdrf.tsv -t2 exit 0
+$ sdrf-tools rules PXD054488.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD054488.sdrf.tsv --record evidence/pride.json --accession PXD054488
+PXD054488: every annotated value agrees with the deposit record.
+exit 0
