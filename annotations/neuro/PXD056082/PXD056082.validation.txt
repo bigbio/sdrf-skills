@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD056082.sdrf.tsv -t ms-proteomics -t invertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: third instar larval stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: w1118 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sample material]', 'characteristics[sex]']
+Conditions (2): dict_keys(['rad50 knockout (rad50Δ5.1)', 'wild type (w1118)'])
+Files per condition: dict_values([3, 3])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 6 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+SUCCESS (WARNINGS=2): ../../PXD056082.sdrf.tsv
+exit 0
+$ sdrf-tools rules
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

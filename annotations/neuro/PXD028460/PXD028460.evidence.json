@@ -1,0 +1,360 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD028460.sdrf.tsv",
+ "dataset": "PXD028460",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "xlsx",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/08/PXD028460/gdap1_wt_vs_ko_isoquant_protein_quantification_report.xlsx"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "evidence/dl/hdr/ (_HEADER.TXT and _extern.inf extracted from https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/08/PXD028460/I200708_*.raw.zip)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0019 and CVCL_0030"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "SH-SY5Y_{ctrl|GDAP1-KD}_NN / HeLa_QC_standard",
+   "source_ids": [
+    "xlsx",
+    "hdr"
+   ],
+   "evidence": "ISOQuant 'project details' sheet lists sample_description 2020-044-01..10 per acquired_name; raw _HEADER.TXT Sample Description gives the same value; files 21 and 32 read IHeLa500ng/ul (500 ng/ul HeLa standard)"
+  },
+  {
+   "location": "assay name all rows",
+   "value": "raw file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited file names"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS dataset"
+  },
+  {
+   "location": "characteristics[sample type] all rows",
+   "value": "study sample / quality control sample",
+   "source_ids": [
+    "xlsx",
+    "hdr"
+   ],
+   "evidence": "HeLa runs are standard injections outside the ISOQuant sample list"
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "paper",
+    "cellosaurus"
+   ],
+   "evidence": "SH-SY5Y and HeLa are human cell lines"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "peripheral nervous system (SH-SY5Y rows); uterine cervix (HeLa rows)",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus tissue of origin of the cell lines"
+  },
+  {
+   "location": "characteristics[sampling site] all rows",
+   "value": "bone marrow (SH-SY5Y rows); not available (HeLa rows)",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "SH-SY5Y derived from a bone marrow metastasis"
+  },
+  {
+   "location": "characteristics[cell type] all rows",
+   "value": "neuroblast (SH-SY5Y); epithelial cell (HeLa)",
+   "source_ids": [
+    "cellosaurus",
+    "pride"
+   ],
+   "evidence": "neuroblastoma-derived line; HeLa is an epithelial cervical adenocarcinoma line"
+  },
+  {
+   "location": "characteristics[cell line] all rows",
+   "value": "SH-SY5Y / HeLa",
+   "source_ids": [
+    "paper",
+    "hdr"
+   ],
+   "evidence": "SH-SY5Y cell lines pLKO-NT and G4; IHeLa standard"
+  },
+  {
+   "location": "characteristics[cellosaurus accession] all rows",
+   "value": "CVCL_0019 / CVCL_0030",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "lookup"
+  },
+  {
+   "location": "characteristics[cellosaurus name] all rows",
+   "value": "SH-SY5Y / HeLa",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "lookup"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "neuroblastoma (SH-SY5Y); cervical adenocarcinoma (HeLa)",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "disease of the cell line; the study models CMT4A by knockdown, which is not the donor disease"
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "cell line",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "cultured cell lines"
+  },
+  {
+   "location": "characteristics[age] all rows",
+   "value": "4Y (SH-SY5Y); 31Y (HeLa)",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "donor age"
+  },
+  {
+   "location": "characteristics[sex] all rows",
+   "value": "female",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "donor sex"
+  },
+  {
+   "location": "characteristics[genetic modification] all rows",
+   "value": "non-targeting shRNA control (pLKO-NT) for samples 01,03,05,07,09; GDAP1 shRNA knockdown (G4) for 02,04,06,08,10; not applicable for HeLa",
+   "source_ids": [
+    "xlsx",
+    "paper"
+   ],
+   "evidence": "TOP3 sheet formulas: AVERAGE CTRL is computed from samples 01,03,05,07,09 and AVERAGE KD from 02,04,06,08,10; paper: SH-SY5Y lines pLKO-NT (control) and G4 (knockdown)"
+  },
+  {
+   "location": "factor value[genetic modification] all rows",
+   "value": "same as characteristics[genetic modification]",
+   "source_ids": [
+    "xlsx",
+    "paper"
+   ],
+   "evidence": "compared variable of the LFQ experiment"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-5 per group",
+   "source_ids": [
+    "xlsx",
+    "paper"
+   ],
+   "evidence": "five samples per group (odd numbers control, even knockdown)",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "xlsx",
+      "value": "1-5 per group"
+     },
+     {
+      "source_id": "paper",
+      "value": "three independent experiments, measured in quadruplicates"
+     }
+    ],
+    "chosen": "1-5 per group",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "three independent experiments, measured in quadruplicates"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved",
+    "note": "The deposited report lists ten distinct samples each injected three times; the figure legend wording does not match the file set."
+   }
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1-3 (samples); 1-2 (HeLa)",
+   "source_ids": [
+    "xlsx",
+    "paper",
+    "hdr"
+   ],
+   "evidence": "replicate_name suffix 1-3 ('All samples were analyzed in three technical replicates'); two HeLa injections"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "I200708_11..42.raw.zip",
+   "source_ids": [
+    "files",
+    "xlsx"
+   ],
+   "evidence": "deposited raw archives"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Synapt G2-S MS",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "_HEADER.TXT Instrument: SYNAPT G2-S"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "trypsin digestion and search"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "label-free quantification"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "xlsx"
+   ],
+   "evidence": "no fractionation; one run per replicate"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "paper",
+    "hdr"
+   ],
+   "evidence": "UDMSE data-independent acquisition; MS method 'IMSE ... .EXP'"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "paper",
+    "hdr"
+   ],
+   "evidence": "collision energy applied in the trap/transfer cells of a Synapt Q-TOF (CID)"
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "reduced with DTT"
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "alkylated with iodoacetamide"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Oxidation M variable",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "PLGS search settings in Methods; no search parameter file deposited"
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2020-07-09 to 2020-07-12",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "_HEADER.TXT Acquired Date of each file"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "specification version"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, human, cell-lines, dia-acquisition",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates used"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "annotation tool"
+  }
+ ],
+ "limitations": [
+  "Precursor and fragment mass tolerances are not stated (PLGS), so those columns are absent; no PLGS parameter file is deposited.",
+  "The paper's figure legend (three independent experiments, quadruplicates) does not match the deposited 10 samples x 3 injections.",
+  "Which of samples 01..10 come from which independent culture experiment is not stated.",
+  "HeLa rows are injection standards; their preparation is not described."
+ ]
+}

@@ -1,0 +1,418 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD035841-SILAC.sdrf.tsv",
+ "dataset": "PXD035841",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "si",
+   "kind": "supplementary",
+   "location": "evidence/si.txt (https://pmc-oa-opendata.s3.amazonaws.com/PMC10175720.1/pnas.2221045120.sapp.pdf)"
+  },
+  {
+   "id": "mq",
+   "kind": "search-output",
+   "location": "evidence/dl/ (MaxQuant parameter XML files under https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD035841/)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/raw_methods.tsv and evidence/raw_ce_batch2.tsv (embedded methods in the first 6 MB of each raw file under https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD035841/)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0145"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  }
+ ],
+ "claims": [
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited file names"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "*.raw",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited raw files"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "no fractionation"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Fusion Lumos",
+   "source_ids": [
+    "raw",
+    "si"
+   ],
+   "evidence": "raw embedded method and SI"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "si",
+    "mq"
+   ],
+   "evidence": "trypsin digestion; MaxQuant searched Trypsin/P"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "si",
+    "raw"
+   ],
+   "evidence": "DDA top speed"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "HCD",
+   "source_ids": [
+    "si",
+    "raw"
+   ],
+   "evidence": "stepped HCD"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "ion trap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Detector Type = IonTrap for MS2"
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "stepped NCE per run",
+   "source_ids": [
+    "raw",
+    "si"
+   ],
+   "evidence": "embedded method: retina batch-1 proteome and SILAC 25+/-5, retina batch-1 phospho 30+/-5, batch-2 proteome 15,20,25, batch-2 phospho 20,25,30",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "stepped NCE per run"
+     },
+     {
+      "source_id": "si",
+      "value": "20+/-5 (proteome), 25+/-5 (phospho)"
+     }
+    ],
+    "chosen": "stepped NCE per run",
+    "rejected": [
+     {
+      "source_id": "si",
+      "value": "20+/-5 (proteome), 25+/-5 (phospho)"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Per-file embedded methods outrank the protocol text."
+   }
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "per run",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "raw file header creation date"
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "mq",
+    "si"
+   ],
+   "evidence": "MaxQuant mainSearchTol 4.5 ppm",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mq",
+      "value": "4.5 ppm"
+     },
+     {
+      "source_id": "si",
+      "value": "20 ppm (initial precursor)"
+     }
+    ],
+    "chosen": "4.5 ppm",
+    "rejected": [
+     {
+      "source_id": "si",
+      "value": "20 ppm (initial precursor)"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "20 ppm is the MaxQuant first search; main search 4.5 ppm."
+   }
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.5 Da",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "0.5 Da for fragment ions"
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "10 mM DTT"
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Iodoacetic acid (IAC)",
+   "source_ids": [
+    "si",
+    "mq"
+   ],
+   "evidence": "SI states iodoacetic acid; MaxQuant searched Carbamidomethyl as fixed",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "si",
+      "value": "Iodoacetic acid (IAC)"
+     },
+     {
+      "source_id": "mq",
+      "value": "Carbamidomethyl fixed modification (iodoacetamide chemistry)"
+     }
+    ],
+    "chosen": "Iodoacetic acid (IAC)",
+    "rejected": [
+     {
+      "source_id": "mq",
+      "value": "Carbamidomethyl fixed modification (iodoacetamide chemistry)"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "The protocol names the reagent; the modification column records what was searched."
+   }
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; protein N-term Acetyl and Oxidation M variable; Label:13C(6)15N(4) R and 13C(6)15N(2) K",
+   "source_ids": [
+    "mq",
+    "si"
+   ],
+   "evidence": "MaxQuant parameter XML of each analysis"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "spec"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "templates used",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "tool"
+  },
+  {
+   "location": "source name all rows",
+   "value": "ARPE19_SILAC_{A|H2O2}_{light|heavy}",
+   "source_ids": [
+    "files",
+    "si"
+   ],
+   "evidence": "one source per channel of each of the two runs"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "SILAC light / SILAC heavy",
+   "source_ids": [
+    "si",
+    "mq"
+   ],
+   "evidence": "heavy 13C15N or light Lys/Arg, equal amounts of lysates mixed"
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "si",
+    "pride"
+   ],
+   "evidence": "ARPE-19 human cell line"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "pigmented layer of retina",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "derived from retinal pigment epithelium"
+  },
+  {
+   "location": "characteristics[cell type] all rows",
+   "value": "retinal pigment epithelial cell",
+   "source_ids": [
+    "cellosaurus",
+    "pride"
+   ],
+   "evidence": "cell type of the line"
+  },
+  {
+   "location": "characteristics[cell line] all rows",
+   "value": "ARPE-19",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "ARPE-19 cells"
+  },
+  {
+   "location": "characteristics[cellosaurus accession] all rows",
+   "value": "CVCL_0145",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "lookup"
+  },
+  {
+   "location": "characteristics[cellosaurus name] all rows",
+   "value": "ARPE-19",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "lookup"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "normal",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "non-disease-derived line"
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "19-year-old donor"
+  },
+  {
+   "location": "characteristics[age] all rows",
+   "value": "19Y",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "19-year-old donor"
+  },
+  {
+   "location": "characteristics[sex] all rows",
+   "value": "male",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "male donor"
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "cell line",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "cultured cells"
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "whole-cell lysate",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "cell pellets lysed in urea"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one run per condition"
+  }
+ ],
+ "limitations": [
+  "Which channel (light or heavy) is the stressed sample and which the control, and whether PDE inhibitor samples were in these mixtures, is not stated: treatment is 'not available' and there is no factor value.",
+  "The file name 'A' is not decoded (possibly atRAL); not used.",
+  "The MaxQuant XML of the SILAC analysis sets multiplicity 1 with labelMods Arg10;Lys8, while the SI says multiplicity two."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[treatment]",
+   "reason": "channel contents not stated",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ]
+}
