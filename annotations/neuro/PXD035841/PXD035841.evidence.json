@@ -1,0 +1,520 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD035841.sdrf.tsv",
+ "dataset": "PXD035841",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "si",
+   "kind": "supplementary",
+   "location": "evidence/si.txt (https://pmc-oa-opendata.s3.amazonaws.com/PMC10175720.1/pnas.2221045120.sapp.pdf)"
+  },
+  {
+   "id": "mq",
+   "kind": "search-output",
+   "location": "evidence/dl/ (MaxQuant parameter XML files under https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD035841/)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/raw_methods.tsv and evidence/raw_ce_batch2.tsv (embedded methods in the first 6 MB of each raw file under https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD035841/)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0145"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c0",
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited file names"
+  },
+  {
+   "id": "c1",
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS"
+  },
+  {
+   "id": "c2",
+   "location": "comment[data file] all rows",
+   "value": "*.raw",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited raw files"
+  },
+  {
+   "id": "c3",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "no fractionation"
+  },
+  {
+   "id": "c4",
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Fusion Lumos",
+   "source_ids": [
+    "raw",
+    "si"
+   ],
+   "evidence": "raw embedded method and SI"
+  },
+  {
+   "id": "c5",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "si",
+    "mq"
+   ],
+   "evidence": "trypsin digestion; MaxQuant searched Trypsin/P"
+  },
+  {
+   "id": "c6",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "si",
+    "raw"
+   ],
+   "evidence": "DDA top speed"
+  },
+  {
+   "id": "c7",
+   "location": "comment[dissociation method] all rows",
+   "value": "HCD",
+   "source_ids": [
+    "si",
+    "raw"
+   ],
+   "evidence": "stepped HCD"
+  },
+  {
+   "id": "c8",
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "ion trap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Detector Type = IonTrap for MS2"
+  },
+  {
+   "id": "c9",
+   "location": "comment[collision energy] all rows",
+   "value": "stepped NCE per run",
+   "source_ids": [
+    "raw",
+    "si"
+   ],
+   "evidence": "embedded method: retina batch-1 proteome and SILAC 25+/-5, retina batch-1 phospho 30+/-5, batch-2 proteome 15,20,25, batch-2 phospho 20,25,30",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "stepped NCE per run"
+     },
+     {
+      "source_id": "si",
+      "value": "20+/-5 (proteome), 25+/-5 (phospho)"
+     }
+    ],
+    "chosen": "stepped NCE per run",
+    "rejected": [
+     {
+      "source_id": "si",
+      "value": "20+/-5 (proteome), 25+/-5 (phospho)"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Per-file embedded methods outrank the protocol text."
+   }
+  },
+  {
+   "id": "c10",
+   "location": "comment[acquisition date] all rows",
+   "value": "per run",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "raw file header creation date"
+  },
+  {
+   "id": "c11",
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "mq",
+    "si"
+   ],
+   "evidence": "MaxQuant mainSearchTol 4.5 ppm",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mq",
+      "value": "4.5 ppm"
+     },
+     {
+      "source_id": "si",
+      "value": "20 ppm (initial precursor)"
+     }
+    ],
+    "chosen": "4.5 ppm",
+    "rejected": [
+     {
+      "source_id": "si",
+      "value": "20 ppm (initial precursor)"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "20 ppm is the MaxQuant first search; main search 4.5 ppm."
+   }
+  },
+  {
+   "id": "c12",
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.5 Da",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "0.5 Da for fragment ions"
+  },
+  {
+   "id": "c13",
+   "location": "comment[reduction reagent] all rows",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "10 mM DTT"
+  },
+  {
+   "id": "c14",
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Iodoacetic acid (IAC)",
+   "source_ids": [
+    "si",
+    "mq"
+   ],
+   "evidence": "SI states iodoacetic acid; MaxQuant searched Carbamidomethyl as fixed",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "si",
+      "value": "Iodoacetic acid (IAC)"
+     },
+     {
+      "source_id": "mq",
+      "value": "Carbamidomethyl fixed modification (iodoacetamide chemistry)"
+     }
+    ],
+    "chosen": "Iodoacetic acid (IAC)",
+    "rejected": [
+     {
+      "source_id": "mq",
+      "value": "Carbamidomethyl fixed modification (iodoacetamide chemistry)"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "The protocol names the reagent; the modification column records what was searched."
+   }
+  },
+  {
+   "id": "c15",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; protein N-term Acetyl and Oxidation M variable; Phospho H/S/T/Y in phospho runs only",
+   "source_ids": [
+    "mq",
+    "si"
+   ],
+   "evidence": "MaxQuant parameter XML of each analysis"
+  },
+  {
+   "id": "c16",
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "spec"
+  },
+  {
+   "id": "c17",
+   "location": "comment[sdrf template] all rows",
+   "value": "templates used",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates"
+  },
+  {
+   "id": "c18",
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "tool"
+  },
+  {
+   "id": "c19",
+   "location": "source name all rows",
+   "value": "retina_{group}{n}[_phospho]",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "file name codes"
+  },
+  {
+   "id": "c20",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "si",
+    "mq"
+   ],
+   "evidence": "label-free quantification of retina; the dataset's SILAC label belongs to the ARPE-19 runs, which are in PXD035841-SILAC.sdrf.tsv"
+  },
+  {
+   "id": "c21",
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "si",
+    "mq"
+   ],
+   "evidence": "mouse retina, mouse FASTA"
+  },
+  {
+   "id": "c22",
+   "location": "characteristics[organism part] all rows",
+   "value": "retina",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "retinas harvested from eye cups"
+  },
+  {
+   "id": "c23",
+   "location": "characteristics[disease] all rows",
+   "value": "normal (NB) / retinal degeneration (light-exposed groups) / not available (Vard)",
+   "source_ids": [
+    "si",
+    "pride"
+   ],
+   "evidence": "bright-light stress causes retinal degeneration in this model; unstressed controls annotated normal; no source states that the vardenafil-coded mice were light exposed"
+  },
+  {
+   "id": "c24",
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "6-8 weeks old"
+  },
+  {
+   "id": "c25",
+   "location": "characteristics[age] all rows",
+   "value": "6W-8W",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "6 to 8 weeks of age"
+  },
+  {
+   "id": "c26",
+   "location": "characteristics[strain or breed] all rows",
+   "value": "C57BL/6",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "bred on pigmented C57BL/6 background"
+  },
+  {
+   "id": "c27",
+   "location": "characteristics[genotype] all rows",
+   "value": "Abca4-/-;Rdh8-/-",
+   "source_ids": [
+    "si",
+    "pride"
+   ],
+   "evidence": "dKO model"
+  },
+  {
+   "id": "c28",
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "retina"
+  },
+  {
+   "id": "c29",
+   "location": "characteristics[sample material] all rows",
+   "value": "whole retina lysate",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "sonicated in UA buffer"
+  },
+  {
+   "id": "c30",
+   "location": "characteristics[enrichment process] all rows",
+   "value": "enrichment of phosphorylated protein (phospho runs); not applicable otherwise",
+   "source_ids": [
+    "si",
+    "files"
+   ],
+   "evidence": "TiO2 enrichment; Phos in file name"
+  },
+  {
+   "id": "c31",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "file-name index",
+   "source_ids": [
+    "files",
+    "mq"
+   ],
+   "evidence": "replicate number in file names / MaxQuant experiments"
+  },
+  {
+   "id": "c32",
+   "location": "characteristics[treatment] all rows",
+   "value": "DMSO vehicle (NB and 1d) / BAY 60-7550 / rolipram / BC11-38 / vardenafil",
+   "source_ids": [
+    "files",
+    "si",
+    "pride",
+    "paper"
+   ],
+   "evidence": "file-name codes matched to the groups of the study: NB = no bleach (unstressed), 1d = 1 day after bright light with vehicle, BAY = BAY 60-7550, Roli = rolipram, BC = BC11-38, Vard = vardenafil; the codes are not spelled out in the sources. Unstressed controls were vehicle treated: Fig. 4A legend 'relative to unstressed vehicle-treated controls', Fig. 2C 'unstressed, vehicle-treated controls'"
+  },
+  {
+   "id": "c33",
+   "location": "factor value[treatment] all rows",
+   "value": "DMSO vehicle (NB and 1d) / BAY 60-7550 / rolipram / BC11-38 / vardenafil",
+   "source_ids": [
+    "files",
+    "si",
+    "pride",
+    "paper"
+   ],
+   "evidence": "file-name codes matched to the groups of the study: NB = no bleach (unstressed), 1d = 1 day after bright light with vehicle, BAY = BAY 60-7550, Roli = rolipram, BC = BC11-38, Vard = vardenafil; the codes are not spelled out in the sources. Unstressed controls were vehicle treated: Fig. 4A legend 'relative to unstressed vehicle-treated controls', Fig. 2C 'unstressed, vehicle-treated controls'"
+  },
+  {
+   "id": "c34",
+   "location": "characteristics[light exposure] all rows",
+   "value": "none (NB) / bright light (10,000 lux, 30 min) / not available (Vard)",
+   "source_ids": [
+    "files",
+    "si",
+    "pride",
+    "paper"
+   ],
+   "evidence": "file-name codes matched to the groups of the study: NB = no bleach (unstressed), 1d = 1 day after bright light with vehicle, BAY = BAY 60-7550, Roli = rolipram, BC = BC11-38, Vard = vardenafil; the codes are not spelled out in the sources. The paper gives vardenafil only to unstressed mice (ERG) and in vitro, so light exposure of the Vard mice is not stated"
+  },
+  {
+   "id": "c35",
+   "location": "factor value[light exposure] all rows",
+   "value": "none (NB) / bright light (10,000 lux, 30 min) / not available (Vard)",
+   "source_ids": [
+    "files",
+    "si",
+    "pride",
+    "paper"
+   ],
+   "evidence": "file-name codes matched to the groups of the study: NB = no bleach (unstressed), 1d = 1 day after bright light with vehicle, BAY = BAY 60-7550, Roli = rolipram, BC = BC11-38, Vard = vardenafil; the codes are not spelled out in the sources. The paper gives vardenafil only to unstressed mice (ERG) and in vitro, so light exposure of the Vard mice is not stated"
+  },
+  {
+   "id": "c36",
+   "location": "characteristics[sampling time] all rows",
+   "value": "1 day (1d, BAY, Roli, BC) / not available (Vard)",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "proteins measured 1 day after bright-light stress (Supplemental Figure 6), which names only BAY 60-7550, rolipram and BC11-38"
+  }
+ ],
+ "limitations": [
+  "Group codes NB, 1d and Vard are interpreted from the study design; no source spells them out. Vardenafil appears only in functional assays (PDE6 in vitro, ERG in unstressed mice), so light exposure, sampling time and disease of the Vard rows are not available.",
+  "SI Methods: 'In each case, 10 ug of peptides were used for the proteomic analysis, and 350 ug of peptides were subjected to phosphopeptide enrichment', so proteome and phosphoproteome were split from one digest per preparation; no source states that equal file codes are the same preparation, and they keep separate source names (they also differ in enrichment).",
+  "Mouse sex per sample not stated (male and female used).",
+  "Two acquisition batches (August 2020 and November-December 2020) with different collision energies; BAY, rolipram and vardenafil groups exist only in batch 2, BC11-38 only in batch 1.",
+  "sdrf-tools rules and reconcile flag this label-free file because the dataset registers SILAC; the SILAC runs are the separate ARPE-19 file."
+ ],
+ "uncertainties": [
+  {
+   "column": "factor value[treatment]",
+   "reason": "file-name codes interpreted; Vard = vardenafil rests on the file code alone",
+   "candidate_sources": [
+    "SI Table S3 column names",
+    "authors"
+   ]
+  },
+  {
+   "column": "factor value[light exposure]",
+   "reason": "Vard rows: no source",
+   "candidate_sources": [
+    "SI Table S3 column names",
+    "authors"
+   ]
+  },
+  {
+   "column": "characteristics[sampling time]",
+   "reason": "Vard rows: no source",
+   "candidate_sources": [
+    "SI Table S3 column names",
+    "authors"
+   ]
+  },
+  {
+   "column": "characteristics[disease]",
+   "reason": "Vard rows: no source",
+   "candidate_sources": [
+    "SI Table S3 column names",
+    "authors"
+   ]
+  }
+ ]
+}
