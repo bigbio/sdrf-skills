@@ -1,0 +1,219 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD061429",
+  "artifact": "PXD061429.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T15:45:06Z",
+      "actor": {
+        "kind": "agent",
+        "name": "claude-code",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "8c10e5dbaa68bd1eeac167535811cf2ebb164e2ef7d6a0a90355db959106ddd5",
+      "evidence_sha256": "7f96ba67b9c0a1f0b9a8f27b18d2e94e8c70d674fc18171c488828b566f68d68"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T17:16:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g40af22b",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "8c10e5dbaa68bd1eeac167535811cf2ebb164e2ef7d6a0a90355db959106ddd5",
+      "sha256_after": "8c10e5dbaa68bd1eeac167535811cf2ebb164e2ef7d6a0a90355db959106ddd5",
+      "evidence_sha256": "7f96ba67b9c0a1f0b9a8f27b18d2e94e8c70d674fc18171c488828b566f68d68",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "8016f6e44e1fcba99cb18b1f30a63c4c2328d2d6b5b3dc11f06ca31f7483805d",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_metadata",
+            "location": "characteristics[sex] rows with source name TIS011_* and TIS012_*",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "disease_conflict",
+            "location": "characteristics[disease] and factor value[disease], rows TIS018_*, TIS020_* (and TIS014_*-TIS016_*); manifest conflicts",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cleavage_agent",
+            "location": "comment[cleavage agent details] Trypsin/P, all rows",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "evidence manifest: sources/claims/limitations",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T17:23:41Z",
+      "actor": {
+        "kind": "agent",
+        "name": "claude-code",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "8c10e5dbaa68bd1eeac167535811cf2ebb164e2ef7d6a0a90355db959106ddd5",
+      "sha256_after": "b46cacb6b6cac98bd0e52411eac8658100d37c31a167da1daecef893b30a07c9",
+      "evidence_sha256": "a2ca411a60521cb1081141a5ff99e16079394d38878237e9cc2de7518ca48fea",
+      "changes": {
+        "columns": [
+          "characteristics[sex]",
+          "comment[cleavage agent details]"
+        ],
+        "cells_changed": 156,
+        "runs": [
+          "08072023_DRIX061_322.raw",
+          "08072023_DRIX061_323.raw",
+          "08072023_DRIX061_324.raw",
+          "08072023_DRIX061_325.raw",
+          "08072023_DRIX061_326.raw",
+          "08072023_DRIX061_327.raw",
+          "08072023_DRIX061_328.raw",
+          "08072023_DRIX061_329.raw",
+          "08072023_DRIX061_330.raw",
+          "08072023_DRIX061_331.raw",
+          "08072023_DRIX061_332.raw",
+          "08072023_DRIX061_333.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[sex]",
+            "from": "not available",
+            "to": "female",
+            "cells": 24,
+            "runs": [
+              "08072023_DRIX061_322.raw",
+              "08072023_DRIX061_323.raw",
+              "08072023_DRIX061_324.raw",
+              "08072023_DRIX061_325.raw",
+              "08072023_DRIX061_326.raw",
+              "08072023_DRIX061_327.raw",
+              "08072023_DRIX061_328.raw",
+              "08072023_DRIX061_329.raw",
+              "08072023_DRIX061_330.raw",
+              "08072023_DRIX061_331.raw",
+              "08072023_DRIX061_332.raw",
+              "08072023_DRIX061_333.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "sex-sod1"
+            }
+          },
+          {
+            "column": "comment[cleavage agent details]",
+            "occurrence": 0,
+            "from": "NT=Trypsin/P;AC=MS:1001313",
+            "to": "NT=Trypsin;AC=MS:1001251",
+            "cells": 132,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "cleavage"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Sex female for the two SOD1 donors; physical enzyme Trypsin instead of search rule Trypsin/P; disease conflicts with the sample map recorded as unresolved in the manifest, with uncertainties (values unchanged); sex claims and Table 1 limitation added."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T17:28:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g1e2bcef",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b46cacb6b6cac98bd0e52411eac8658100d37c31a167da1daecef893b30a07c9",
+      "sha256_after": "b46cacb6b6cac98bd0e52411eac8658100d37c31a167da1daecef893b30a07c9",
+      "evidence_sha256": "a2ca411a60521cb1081141a5ff99e16079394d38878237e9cc2de7518ca48fea",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "81e8e21b32ae776335e02870366a8cad3f18666c633a4e9df4edfed71c372f28",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "disease_conflict",
+            "location": "characteristics[study group] and factor value[study group], rows TIS018_*, TIS020_*; manifest uncertainties",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "evidence manifest: limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "evidence manifest: sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

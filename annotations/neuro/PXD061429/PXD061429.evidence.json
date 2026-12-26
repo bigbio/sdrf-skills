@@ -1,0 +1,524 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD061429.sdrf.tsv",
+ "dataset": "PXD061429",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061429"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC12667529 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "evidence/dl/ADVS-s001.pdf"
+  },
+  {
+   "id": "summary",
+   "kind": "search-output",
+   "location": "evidence/dl/summary.txt (txt.zip of the PRIDE deposit)"
+  },
+  {
+   "id": "params",
+   "kind": "search-output",
+   "location": "evidence/dl/parameters.txt (txt.zip of the PRIDE deposit)"
+  },
+  {
+   "id": "zmap",
+   "kind": "data-repository",
+   "location": "https://zenodo.org/records/14960397 proteomics.zip: proteomics/sample_map.xlsx"
+  },
+  {
+   "id": "zlab",
+   "kind": "data-repository",
+   "location": "https://zenodo.org/records/14960397 proteomics.zip: proteomics/labels_peptides.xlsx"
+  },
+  {
+   "id": "code",
+   "kind": "code-repository",
+   "location": "https://zenodo.org/records/14965410 src/proteomics/3_normalisation.py"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/dl/method_322.txt .. method_333.txt (instrument method and header text read from the first 6 MB of each of the 12 raw files)"
+  },
+  {
+   "id": "unimod",
+   "kind": "ontology",
+   "location": "https://www.unimod.org/xml/unimod.xml record 2086"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, all rows",
+   "value": "TIS011..TIS020 x {Beads,Total,Depleted}; pooled_reference_*",
+   "source_ids": [
+    "zmap",
+    "zlab"
+   ],
+   "evidence": "Donor sample ids of the deposited sample map; suffix is the preparation type of the run (labels_peptides). One source per donor and preparation."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Human post-mortem brain."
+  },
+  {
+   "location": "characteristics[organism part] donor rows",
+   "value": "frontal cortex",
+   "source_ids": [
+    "paper",
+    "zmap"
+   ],
+   "evidence": "Aggregates isolated from frontal cortex (BA9) embedded extracts; sample map Region FCx for TIS011-TIS020."
+  },
+  {
+   "location": "characteristics[organism part] pooled reference rows",
+   "value": "brain",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Composition of the pooled reference samples is not stated; the record gives organism part brain."
+  },
+  {
+   "location": "characteristics[disease] rows TIS013-TIS017",
+   "value": "motor neuron disease",
+   "source_ids": [
+    "paper",
+    "zmap",
+    "pride"
+   ],
+   "evidence": "Paper: 5 MND donors with TDP-43 pathology. Sample map category TDP-43.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "motor neuron disease"
+     },
+     {
+      "source_id": "zmap",
+      "value": "FTLD (subcategory of TIS014-TIS016)"
+     }
+    ],
+    "chosen": "motor neuron disease",
+    "rejected": [
+     {
+      "source_id": "zmap",
+      "value": "FTLD (subcategory of TIS014-TIS016)"
+     }
+    ],
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "The per-sample map ranks above the paper text for sample metadata, but its Subcategory says FTLD for TIS014-TIS016 while its own Category column says TDP-43 and Table 1 lists all five TDP-43 donors as TDP43-MND. MND is kept; the authors can settle it."
+   }
+  },
+  {
+   "location": "characteristics[disease] rows TIS011-TIS012",
+   "value": "motor neuron disease",
+   "source_ids": [
+    "paper",
+    "zmap",
+    "supp"
+   ],
+   "evidence": "SOD1-MND donors."
+  },
+  {
+   "location": "characteristics[disease] rows TIS018-TIS020",
+   "value": "normal",
+   "source_ids": [
+    "paper",
+    "supp",
+    "zmap"
+   ],
+   "evidence": "Paper and supplement: 3 neurologically normal donors.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "normal"
+     },
+     {
+      "source_id": "zmap",
+      "value": "AD (subcategory of TIS018 and TIS020)"
+     }
+    ],
+    "chosen": "normal",
+    "rejected": [
+     {
+      "source_id": "zmap",
+      "value": "AD (subcategory of TIS018 and TIS020)"
+     }
+    ],
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "The per-sample map ranks above the paper text for sample metadata, but its Subcategory says AD for TIS018 and TIS020 while its own Category column says Control; the paper calls all three neurologically normal. normal is kept; the authors can settle it."
+   }
+  },
+  {
+   "location": "characteristics[disease] pooled reference rows",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Composition of the reference pool not stated."
+  },
+  {
+   "location": "characteristics[study group] all rows",
+   "value": "TDP-43 MND / SOD1 MND / neurologically normal control / pooled reference",
+   "source_ids": [
+    "paper",
+    "zmap",
+    "code"
+   ],
+   "evidence": "Cohort names of the paper; donor to group from the sample map Category column."
+  },
+  {
+   "location": "factor value[study group] all rows",
+   "value": "as characteristics[study group]",
+   "source_ids": [
+    "paper",
+    "zmap"
+   ],
+   "evidence": "Compared cohorts."
+  },
+  {
+   "location": "factor value[disease] all rows",
+   "value": "as characteristics[disease]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "MND versus control."
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "CAP1-captured aggregate fraction / total protein extract / CAP1-depleted supernatant",
+   "source_ids": [
+    "zlab",
+    "paper"
+   ],
+   "evidence": "labels_peptides: DC322-325 Beads, DC326-329 Total, DC330-333 Depleted (CAP1 pulldown of homogenate)."
+  },
+  {
+   "location": "factor value[sample material] all rows",
+   "value": "as characteristics[sample material]",
+   "source_ids": [
+    "paper",
+    "zlab"
+   ],
+   "evidence": "Aggregate fraction is compared with the total proteome."
+  },
+  {
+   "location": "characteristics[enrichment process] Beads rows",
+   "value": "sample enrichment",
+   "source_ids": [
+    "paper",
+    "zlab"
+   ],
+   "evidence": "Affinity precipitation of aggregates with CAP1-conjugated beads. Total and Depleted rows are not applicable."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Extracts of frozen post-mortem brain tissue."
+  },
+  {
+   "location": "characteristics[individual] donor rows",
+   "value": "TIS011..TIS020; pooled for reference",
+   "source_ids": [
+    "zmap"
+   ],
+   "evidence": "One donor per TIS id (frontal cortex ids)."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-10 by donor; pooled",
+   "source_ids": [
+    "zmap",
+    "supp"
+   ],
+   "evidence": "Ten donors."
+  },
+  {
+   "location": "characteristics[pooled sample] all rows",
+   "value": "not pooled; pooled for TMT131C",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "Reference sample labelled with TMT131C."
+  },
+  {
+   "location": "characteristics[age] pooled reference rows",
+   "value": "pooled",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "Reference pool. Donor ages are not published per sample id."
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1-4",
+   "source_ids": [
+    "paper",
+    "zlab",
+    "supp"
+   ],
+   "evidence": "Quadruplicate aliquots of each extract, processed as separate plexes B1-B4, T1-T4, D1-D4."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "12 raw files",
+   "source_ids": [
+    "files",
+    "summary",
+    "zlab"
+   ],
+   "evidence": "DC322..DC333 and MaxQuant Raw file to Experiment (322-325 B1-B4, 326-329 T1-T4, 330-333 D1-D4)."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "TMT126..TMT131C: TIS011=126, TIS012=127N, ..., TIS020=131N, reference=131C",
+   "source_ids": [
+    "code",
+    "zmap",
+    "summary",
+    "supp"
+   ],
+   "evidence": "3_normalisation.py: tissue_id = TIS0(10+channel), channel 11 = reference; sample_map channel column 1-10 = TIS011-TIS020. Reporter index to tag follows the TMT11plex order used by MaxQuant; all 11 reporter channels carry signal in proteinGroups.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "code",
+      "value": "10 samples in reporter channels 1-10, reference in 11"
+     },
+     {
+      "source_id": "supp",
+      "value": "10 labels TMT127N-TMT131N plus reference TMT131C"
+     }
+    ],
+    "chosen": "TMT126..TMT131C: TIS011=126, TIS012=127N, ..., TIS020=131N, reference=131C",
+    "rejected": [
+     {
+      "source_id": "supp",
+      "value": "10 labels TMT127N-TMT131N plus reference TMT131C"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved",
+    "note": "127N-131N holds only nine tags, so the supplement text cannot be literal; the analysis code and reporter signal use ten sample channels before the reference."
+   }
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "zlab"
+   ],
+   "evidence": "One injection per plex; the 12 files are 3 preparations x 4 replicates."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Fusion Lumos",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Raw method summary."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "ddMSnScan method, DDA."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "CID (MS2)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "MS2 ActivationType CID, ion trap; MS3 HCD for reporters."
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "35% NCE;65% NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "CID 35 percent (MS2), HCD 65 percent (MS3)."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "ion trap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Detector Type = IonTrap for MSn level 2."
+  },
+  {
+   "location": "comment[acquisition date] runs 322-323",
+   "value": "2023-08-07",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Creation time in the raw file header."
+  },
+  {
+   "location": "comment[acquisition date] runs 324-333",
+   "value": "2023-08-08",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Creation time in the raw file header."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin and Lys-C",
+   "source_ids": [
+    "pride",
+    "summary"
+   ],
+   "evidence": "Preparation with the Preomics iST-NHS kit (trypsin and Lys-C). The MaxQuant search rule, recorded separately, is Trypsin/P;LysC.",
+   "id": "cleavage"
+  },
+  {
+   "location": "characteristics[sex] rows TIS011-TIS012",
+   "value": "female",
+   "source_ids": [
+    "paper",
+    "zmap"
+   ],
+   "evidence": "Table 1: both SOD1-MND donors (BBN_6209, BBN_16553) are F; the sample map Category SOD1 marks TIS011 and TIS012. No order assumption is needed.",
+   "id": "sex-sod1"
+  },
+  {
+   "location": "characteristics[sex] other rows",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Table 1 gives sex per brain-bank donor; the TDP-43 and control groups are mixed and no source maps TIS ids to BBN ids. Reference pool: composition not stated.",
+   "id": "sex-other"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "TMT6plex K and N-term fixed; iST-NHS Cys fixed; Oxidation M and Acetyl protein N-term variable",
+   "source_ids": [
+    "summary",
+    "params",
+    "paper",
+    "unimod"
+   ],
+   "evidence": "Variable Oxidation (M); Acetyl (Protein N-term); fixed 'Proemics Cys' (+113.084, UNIMOD:2086). TMT6plex mass is that of the TMT11plex reagent used as isobaric label (reporter MS3)."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "4.5 ppm MS tolerance."
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.5 Da",
+   "source_ids": [
+    "params",
+    "raw"
+   ],
+   "evidence": "MS/MS tol. (ITMS) 0.5 Da; MS2 acquired in the ion trap. The paper's 0.003 Da is the reporter mass tolerance."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Spec version."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, human, clinical-metadata",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates."
+  },
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One run per file."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS."
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[disease]",
+   "reason": "sample map subcategory (FTLD TIS014-TIS016, AD TIS018 and TIS020) disagrees with its Category column and the paper",
+   "candidate_sources": [
+    "authors"
+   ]
+  },
+  {
+   "column": "factor value[disease]",
+   "reason": "same as characteristics[disease]",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ],
+ "limitations": [
+  "Paper Table 1 gives sex, age and post-mortem delay per brain-bank donor (BBN id), but the TIS to BBN mapping is not stated; only the sex of the two SOD1 donors (both F) can be assigned.",
+  "The composition of the pooled reference samples (and whether it differs between preparations) is not stated.",
+  "The sample map subcategories (AD for two controls, FTLD for three TDP-43 donors) disagree with the paper.",
+  "The supplement's channel range (127N-131N for ten samples) is inconsistent; the channel map follows the analysis code.",
+  "Paper states one missed cleavage; the MaxQuant summary shows two allowed (not an SDRF column).",
+  "The Europe PMC full-text endpoint failed at times; the paper text was read from the PMC open-access bucket."
+ ]
+}

@@ -1,0 +1,20 @@
+$ parse_sdrf validate-sdrf -s PXD061429.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD061429.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD061429.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD061429.sdrf.tsv -t2
+PROCESSING: ../../PXD061429.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[sample material]', 'factor value[study group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (12): dict_keys(['motor neuron disease|CAP1-captured aggregate fraction|SOD1 MND', 'motor neuron disease|CAP1-captured aggregate fraction|TDP-43 MND', 'normal|CAP1-captured aggregate fraction|neurologically normal control', 'not available|CAP1-captured aggregate fraction|pooled reference', 'motor neuron disease|total protein extract|SOD1 MND', 'motor neuron disease|total protein extract|TDP-43 MND', 'normal|total protein extract|neurologically normal control', 'not available|total protein extract|pooled reference', 'motor neuron disease|CAP1-depleted supernatant|SOD1 MND', 'motor neuron disease|CAP1-depleted supernatant|TDP-43 MND', 'normal|CAP1-depleted supernatant|neurologically normal control', 'not available|CAP1-depleted supernatant|pooled reference'])
+Files per condition: dict_values([8, 20, 12, 4, 8, 20, 12, 4, 8, 20, 12, 4])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 264 times.
+SUCCESS (WARNINGS=1): ../../PXD061429.sdrf.tsv
+exit 0
