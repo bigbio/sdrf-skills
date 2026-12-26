@@ -1,0 +1,178 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD038471",
+  "artifact": "PXD038471.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T14:13:20Z",
+      "actor": {
+        "kind": "agent",
+        "name": "Claude Code",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "914b112088d17d5fa108be585d4e3585002c87310497bb3a1a06d1fa98f1aec9",
+      "evidence_sha256": "019d0b4b09f6d9d6c55963aa79293da1d5ac17841c285e29036188cf8d6dd976"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T16:17:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7494e48",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "914b112088d17d5fa108be585d4e3585002c87310497bb3a1a06d1fa98f1aec9",
+      "sha256_after": "914b112088d17d5fa108be585d4e3585002c87310497bb3a1a06d1fa98f1aec9",
+      "evidence_sha256": "019d0b4b09f6d9d6c55963aa79293da1d5ac17841c285e29036188cf8d6dd976",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "30496f573f81d109a773f23c3119dbfc11ec701141b754fb33bc063e5d1d6b30",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sex",
+            "location": "characteristics[sex], rows STCT1.wiff-STCT5.wiff",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age] (absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "spiked_compound",
+            "location": "all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T16:21:36Z",
+      "actor": {
+        "kind": "agent",
+        "name": "Claude Code",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "914b112088d17d5fa108be585d4e3585002c87310497bb3a1a06d1fa98f1aec9",
+      "sha256_after": "c38535329c33e6e55cc94b4bcc77b2e6ac7ea288a7e165ea2dbb721c5861df87",
+      "evidence_sha256": "8aca0decec5e1cd2adc1288fab85586049033d7155607c4ba8e77456f50112d6",
+      "changes": {
+        "columns": [
+          "characteristics[sex]"
+        ],
+        "cells_changed": 5,
+        "runs": [
+          "STCT1.wiff",
+          "STCT2.wiff",
+          "STCT3.wiff",
+          "STCT4.wiff",
+          "STCT5.wiff"
+        ],
+        "values": [
+          {
+            "column": "characteristics[sex]",
+            "from": "male",
+            "to": "not available",
+            "cells": 5,
+            "runs": [
+              "STCT1.wiff",
+              "STCT2.wiff",
+              "STCT3.wiff",
+              "STCT4.wiff",
+              "STCT5.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "r-sex-veh"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "deferred"
+        }
+      ],
+      "note": "Age is only derivable approximately and the spiked standard has no stated amount; both deferred."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T16:51:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gd805fca",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "c38535329c33e6e55cc94b4bcc77b2e6ac7ea288a7e165ea2dbb721c5861df87",
+      "sha256_after": "c38535329c33e6e55cc94b4bcc77b2e6ac7ea288a7e165ea2dbb721c5861df87",
+      "evidence_sha256": "8aca0decec5e1cd2adc1288fab85586049033d7155607c4ba8e77456f50112d6",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "c7808a7dd87d85edcb4f0ca66bf699abab0681585eb8eab276658c5c80a5d6fe",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age] (absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "spiked_compound",
+            "location": "all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "comment[technical replicate] (absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

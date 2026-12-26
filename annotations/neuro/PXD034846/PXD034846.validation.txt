@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD034846.sdrf.tsv -t ms-proteomics -t human
+WARNING: Term: 1,4-dithioerythritol in column 'comment[reduction reagent]', is not found in the given ontology list pride;ms
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD034846.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD034846.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD034846.sdrf.tsv --record evidence/pride.json --accession PXD034846
+PXD034846: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD034846.sdrf.tsv -t2 (run in work/conv)
+Files per condition: dict_values([18, 18])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 36 times.
+SUCCESS (WARNINGS=1): PXD034846.sdrf.tsv
+conv exit 0
