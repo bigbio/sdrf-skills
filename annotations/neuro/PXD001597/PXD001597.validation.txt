@@ -1,0 +1,70 @@
+$ parse_sdrf validate-sdrf -s PXD001597.sdrf.tsv -t ms-proteomics@2.0.0 -t vertebrates@1.1.0 -t cell-lines@1.1.0
+WARNING: Term: C8-D1A in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: HT22 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit 1
+$ sdrf-tools rules
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ reconcile
+PXD001597: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
+== round 2
+$ parse_sdrf validate-sdrf -s PXD001597.sdrf.tsv -t ms-proteomics@2.0.0 -t vertebrates@1.1.0 -t cell-lines@1.1.0
+WARNING: Term: C8-D1A in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: HT22 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD001597.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD001597.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[culture medium]', 'characteristics[age]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['BV-2', 'C8-D1A', 'HT22'])
+Files per condition: dict_values([9, 9, 9])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 27 times.
+SUCCESS (WARNINGS=1): ../PXD001597.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD001597.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+== round 2
+$ parse_sdrf validate-sdrf -s PXD001597.sdrf.tsv -t ms-proteomics@2.0.0 -t vertebrates@1.1.0 -t cell-lines@1.1.0
+WARNING: Term: C8-D1A in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: HT22 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD001597.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD001597.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[culture medium]', 'characteristics[age]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['BV-2', 'C8-D1A', 'HT22'])
+Files per condition: dict_values([9, 9, 9])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 27 times.
+SUCCESS (WARNINGS=1): ../PXD001597.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD001597.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

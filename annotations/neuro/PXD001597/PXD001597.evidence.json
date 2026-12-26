@@ -1,0 +1,442 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD001597.sdrf.tsv",
+ "dataset": "PXD001597",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD001597"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "mqpar",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD001597/MaxQuantOutput.tar.gz"
+  },
+  {
+   "id": "peaks",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD001597/peptides.pep.xml"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD001597/BV2_secretome_B1_T1.raw"
+  },
+  {
+   "id": "raw2",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD001597/HT22_secretome_B3_T6.raw"
+  },
+  {
+   "id": "cello",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_0182, /CVCL_6379, /CVCL_0321"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-27",
+   "value": "BV-2_B1..HT22_B3",
+   "source_ids": [
+    "files",
+    "mqpar"
+   ],
+   "evidence": "File names give cell line and biological replicate B1-B3; MaxQuant experimentalDesignTemplate.txt maps each to set1-3"
+  },
+  {
+   "location": "assay name rows 1-27",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One raw file per LC-MS run"
+  },
+  {
+   "location": "technology type rows 1-27",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS study"
+  },
+  {
+   "location": "comment[data file] rows 1-27",
+   "value": "27 raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "PRIDE file list"
+  },
+  {
+   "location": "comment[label] rows 1-27",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "mqpar"
+   ],
+   "evidence": "MS1 label-free quantification; MaxQuant LFQ"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-27",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Title: without prefractionation"
+  },
+  {
+   "location": "comment[technical replicate] rows 1-27",
+   "value": "1-3",
+   "source_ids": [
+    "mqpar",
+    "files"
+   ],
+   "evidence": "experimentalDesignTemplate.txt: tech1-tech3 within each set (T1-T3 for B1, T4-T6 for B2 and B3)"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-27",
+   "value": "1-3",
+   "source_ids": [
+    "mqpar",
+    "files"
+   ],
+   "evidence": "set1-set3 / B1-B3"
+  },
+  {
+   "location": "characteristics[organism] rows 1-27",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "cello"
+   ],
+   "evidence": "3 murine CNS cell lines"
+  },
+  {
+   "location": "characteristics[organism part] rows 1-9 (BV-2)",
+   "value": "brain",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "BV-2 derived from brain"
+  },
+  {
+   "location": "characteristics[organism part] rows 10-18 (C8-D1A)",
+   "value": "cerebellum",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "C8-D1A derived from brain, cerebellum"
+  },
+  {
+   "location": "characteristics[organism part] rows 19-27 (HT22)",
+   "value": "hippocampus",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "HT22 derived from brain, hippocampus"
+  },
+  {
+   "location": "characteristics[cell type] rows 1-27",
+   "value": "microglial cell / astrocyte of the cerebellum / neuron",
+   "source_ids": [
+    "cello",
+    "pride",
+    "ols"
+   ],
+   "evidence": "Cellosaurus cell type per line: CL:0000129, CL:0002603, CL:0000540"
+  },
+  {
+   "location": "characteristics[disease] rows 1-27",
+   "value": "normal",
+   "source_ids": [
+    "cello",
+    "spec",
+    "pride"
+   ],
+   "evidence": "Cellosaurus lists no disease for any of the three lines; cell-lines rule: normal",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "Alzheimer's disease"
+     },
+     {
+      "source_id": "cello",
+      "value": "normal"
+     }
+    ],
+    "chosen": "normal",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Alzheimer's disease"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The PRIDE disease field states the research context; the sampled cells are untreated immortalized mouse lines with no disease model"
+   }
+  },
+  {
+   "location": "characteristics[material type] rows 1-27",
+   "value": "cell line",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "3 cell lines"
+  },
+  {
+   "location": "characteristics[sample material] rows 1-27",
+   "value": "conditioned medium",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "Secreted proteins purified from the conditioned media"
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-18",
+   "value": "C57BL/6",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus Breed/subspecies for BV-2 and C8-D1A; none for HT22"
+  },
+  {
+   "location": "characteristics[sex] rows 1-9",
+   "value": "female",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus SX for BV-2 (C8-D1A sex unspecified, HT22 none)"
+  },
+  {
+   "location": "characteristics[age] rows 1-9",
+   "value": "1W",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus AG for BV-2"
+  },
+  {
+   "location": "characteristics[age] rows 10-18",
+   "value": "8D",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus AG for C8-D1A"
+  },
+  {
+   "location": "characteristics[cell line] rows 1-27",
+   "value": "BV-2 / C8-D1A / HT22",
+   "source_ids": [
+    "files",
+    "cello"
+   ],
+   "evidence": "File name prefix BV2, C8D1A, HT22"
+  },
+  {
+   "location": "characteristics[cellosaurus accession] rows 1-27",
+   "value": "CVCL_0182 / CVCL_6379 / CVCL_0321",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus records"
+  },
+  {
+   "location": "characteristics[cellosaurus name] rows 1-27",
+   "value": "BV-2 / C8-D1A / HT22",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus ID lines"
+  },
+  {
+   "location": "characteristics[culture medium] rows 1-27",
+   "value": "Dulbecco's Modified Eagle Medium",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "cultured in 100-mm dishes with DMEM, 10% inactivated FBS; NCIT:C185409"
+  },
+  {
+   "location": "factor value[cell line] rows 1-27",
+   "value": "BV-2 / C8-D1A / HT22",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Differential expression compared between the three cell lines"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-27",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "raw",
+    "raw2"
+   ],
+   "evidence": "Embedded instrument method 201305_180min_top20 (data-dependent top 20)"
+  },
+  {
+   "location": "comment[instrument] rows 1-27",
+   "value": "NT=Q Exactive;AC=MS:1001911",
+   "source_ids": [
+    "raw",
+    "raw2",
+    "pride"
+   ],
+   "evidence": "Raw header: Q Exactive - Orbitrap MS"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-27",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "peaks"
+   ],
+   "evidence": "sample_enzyme Trypsin /noP in the deposited PEAKS pepXML; the PRIDE protocol names FASP digestion without the enzyme"
+  },
+  {
+   "location": "comment[dissociation method] rows 1-27",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Q Exactive HCD method (NCE)"
+  },
+  {
+   "location": "comment[collision energy] rows 1-27",
+   "value": "27 NCE;30 NCE;33 NCE",
+   "source_ids": [
+    "raw",
+    "raw2"
+   ],
+   "evidence": "Embedded method: NCE 30.0, stepped NCE 10.0 % (Stepped_HCD_factors 0.9, 1, 1.1)"
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-27",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "pride",
+    "mqpar"
+   ],
+   "evidence": "PRIDE identifiedPTMStrings MOD:00397 iodoacetamide derivatized residue; MaxQuant fixed Carbamidomethyl (C)"
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-27",
+   "value": "15 ppm",
+   "source_ids": [
+    "peaks"
+   ],
+   "evidence": "PEAKS pepXML parameter parent_error 15.0 (unit ppm assumed); MaxQuant parameters.txt does not state a precursor tolerance"
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-27",
+   "value": "20 ppm",
+   "source_ids": [
+    "mqpar",
+    "peaks"
+   ],
+   "evidence": "MaxQuant MS/MS tol. (FTMS) 20 ppm; the separate PEAKS search used delta 0.02",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mqpar",
+      "value": "20 ppm"
+     },
+     {
+      "source_id": "peaks",
+      "value": "0.02 Da"
+     }
+    ],
+    "chosen": "20 ppm",
+    "rejected": [
+     {
+      "source_id": "peaks",
+      "value": "0.02 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "Two different searches; the MaxQuant search is the analysis named in the PRIDE data processing protocol"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1-27",
+   "value": "Carbamidomethyl (C) fixed; Oxidation (M), Acetyl (Protein N-term) variable",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "parameters.txt fixed modifications and modifications in quantification; evidence.txt modification types"
+  },
+  {
+   "location": "comment[sdrf version] rows 1-27",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version"
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-27",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Bundle version"
+  },
+  {
+   "location": "comment[sdrf template] rows 1-27",
+   "value": "ms-proteomics, vertebrates, cell-lines",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates applied"
+  }
+ ],
+ "limitations": [
+  "Full paper (10.1002/pmic.201400623) is closed access; only the abstract was read, supplements not retrieved",
+  "A second deposited search (PEAKS, peptides.pep.xml) used further variable modifications: Gln and Glu pyro, Phospho (STY), Deamidated (NQ), protein/peptide N-terminal Acetyl; the SDRF lists the MaxQuant modifications only",
+  "Precursor tolerance 15 ppm comes from the PEAKS search, not from the MaxQuant search",
+  "HT22 strain, sex and age are not given by Cellosaurus"
+ ],
+ "unavailable": [
+  {
+   "location": "https://doi.org/10.1002/pmic.201400623",
+   "reason": "paywall",
+   "columns": [
+    "characteristics[culture medium]",
+    "comment[cleavage agent details]"
+   ]
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "taken from the secondary PEAKS search; unit not written in the file",
+   "candidate_sources": [
+    "paper full text"
+   ]
+  }
+ ]
+}
