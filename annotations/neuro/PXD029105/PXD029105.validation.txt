@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD029105.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: severe congenital cytomegalovirus infection in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+WARNING: Term: asymptomatic congenital cytomegalovirus infection in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD029105.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD029105.sdrf.tsv -t2
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 24 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 24 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 24 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=4): ../../PXD029105.sdrf.tsv
+exit 0
+$ sdrf-tools reconcile PXD029105.sdrf.tsv --record evidence/pride.json --accession PXD029105
+PXD029105: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD029105.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
