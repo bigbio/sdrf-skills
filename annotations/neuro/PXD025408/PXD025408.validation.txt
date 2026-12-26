@@ -1,0 +1,18 @@
+$ parse_sdrf validate-sdrf -s PXD025408.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD025408.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD025408.sdrf.tsv -t2
+Factor columns: ['factor value[sampling time]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[treatment]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (3): dict_keys(['0 week', '4 week', '8 week'])
+Files per condition: dict_values([3, 3, 3])
+SUCCESS (WARNINGS=0): ../PXD025408.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD025408.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
