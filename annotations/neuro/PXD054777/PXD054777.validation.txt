@@ -1,0 +1,39 @@
+$ parse_sdrf validate-sdrf -s PXD054777.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD054777.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD054777.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD054777.sdrf.tsv --record evidence/pride.json --accession PXD054777
+PXD054777: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
+$ parse_sdrf convert-openms -s PXD054777.sdrf.tsv -t2
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit 1
+## round 2 (after review round 1)
+$ parse_sdrf validate-sdrf -s PXD054777.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD054777.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD054777.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD054777.sdrf.tsv --record evidence/pride.json --accession PXD054777
+PXD054777: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
+$ parse_sdrf convert-openms -s PXD054777.sdrf.tsv -t2
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit 1
