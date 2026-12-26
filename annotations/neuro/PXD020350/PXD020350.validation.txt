@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD020350.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit=0
+$ sdrf-tools structure PXD020350.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s PXD020350.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]']
+Conditions (8): dict_keys(['inter-generational elevated CO2|tolerant', 'developmental elevated CO2|tolerant', 'acute elevated CO2|tolerant', 'control CO2|tolerant', 'inter-generational elevated CO2|sensitive', 'developmental elevated CO2|sensitive', 'acute elevated CO2|sensitive', 'control CO2|sensitive'])
+Files per condition: dict_values([90, 90, 90, 90, 90, 90, 90, 90])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 720 times.
+SUCCESS (WARNINGS=1): ../../PXD020350.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD020350.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD020350.sdrf.tsv --record evidence/pride.json --accession PXD020350
+PXD020350: every annotated value agrees with the deposit record.
+exit=0
+$ sdrf-tools schema-check --schema evidence-manifest PXD020350.evidence.json
+PXD020350.evidence.json: valid evidence-manifest
+conflicts: 2 (0 unresolved); uncertainties: 1
+exit=0
+$ sdrf-tools manifest-coverage PXD020350.sdrf.tsv PXD020350.evidence.json
+Manifest covers every column with a value (26 column(s)).
+exit=0

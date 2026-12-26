@@ -1,0 +1,35 @@
+$ parse_sdrf validate-sdrf -s PXD057545.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: 20 mM ammonium chloride and 400 uM leupeptin for 20 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: untreated for 20 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit=0
+$ sdrf-tools structure PXD057545.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s PXD057545.sdrf.tsv -t2
+Conditions (4): dict_keys(['Lamp2a knockout|20 mM ammonium chloride and 400 uM leupeptin for 20 h', 'Lamp2a knockout|untreated for 20 h', 'wild-type control|20 mM ammonium chloride and 400 uM leupeptin for 20 h', 'wild-type control|untreated for 20 h'])
+Files per condition: dict_values([6, 6, 6, 6])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 24 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=2): ../../PXD057545.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD057545.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD057545.sdrf.tsv --record evidence/pride.json --accession PXD057545
+PXD057545: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Fusion Lumos', the annotation says 'Orbitrap Exploris 480'  [Fusion Lumos]
+exit=0
+$ sdrf-tools schema-check --schema evidence-manifest PXD057545.evidence.json
+PXD057545.evidence.json: valid evidence-manifest
+conflicts: 3 (0 unresolved); uncertainties: 1
+unavailable: 1 source(s); 1 transient, 0 permanent, 0 unknown
+exit=0
+$ sdrf-tools manifest-coverage PXD057545.sdrf.tsv PXD057545.evidence.json
+Manifest covers every column with a value (28 column(s)).
+exit=0
