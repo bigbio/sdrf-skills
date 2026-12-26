@@ -1,0 +1,74 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD053314",
+  "artifact": "PXD053314.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T21:23:08Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g3f6101e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "0aa02f240b955d6a5f3352ebbf6f2a926a22407a35112490e400ff8c77fd754d",
+      "evidence_sha256": "5f47e954b9f51c996109bb64a1d2881eb0ebf0376ba553f45dd64c02973ba760"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T21:50:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gcb04a1c",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0aa02f240b955d6a5f3352ebbf6f2a926a22407a35112490e400ff8c77fd754d",
+      "sha256_after": "0aa02f240b955d6a5f3352ebbf6f2a926a22407a35112490e400ff8c77fd754d",
+      "evidence_sha256": "5f47e954b9f51c996109bb64a1d2881eb0ebf0376ba553f45dd64c02973ba760",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "80ad07f5d4d4689b9fb11b11484bb41c2a2e631cf496741401b02e237bce7748",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "manifest_source",
+            "location": "evidence manifest source sd2",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "strain",
+            "location": "characteristics[strain or breed] 3xTg rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "pooled_sample",
+            "location": "characteristics[pooled sample], [individual], [age] IS rows (180)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age] male T1A/T1B rows",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+$ parse_sdrf validate-sdrf -s PXD000757.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD000757.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD000757.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD000757.sdrf.tsv --record evidence/pride.json --accession PXD000757
+PXD000757: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD000757.sdrf.tsv -t2
+PROCESSING: ../../PXD000757.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (1): dict_keys(['Homo sapiens|medial globus pallidus|pooled|pooled|normal|tissue|29Y-61Y|male|adult|pooled'])
+Files per condition: dict_values([81])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 81 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 81 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 81 times.
+SUCCESS (WARNINGS=3): ../../PXD000757.sdrf.tsv
+exit 0
