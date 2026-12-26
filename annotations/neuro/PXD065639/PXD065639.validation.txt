@@ -1,0 +1,49 @@
+$ parse_sdrf validate-sdrf -s PXD065639.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: rAAV9 transduction in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: lipopolysaccharide and interferon gamma in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD065639.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD065639.sdrf.tsv -t2
+Conditions (7): dict_keys(['0 hour|untreated', '72 hour|untreated', '72 hour|rAAV9 transduction', '72 hour|lipopolysaccharide and interferon gamma', '96 hour|untreated', '96 hour|rAAV9 transduction', '96 hour|lipopolysaccharide and interferon gamma'])
+Files per condition: dict_values([2, 3, 3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 20 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 20 times.
+SUCCESS (WARNINGS=2): ../../PXD065639.sdrf.tsv
+exit 0
+$ sdrf-tools reconcile PXD065639.sdrf.tsv --record evidence/pride.json --accession PXD065639
+PXD065639: 1 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [hiPSC]
+exit 0
+$ sdrf-tools rules PXD065639.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf validate-sdrf -s PXD065639-library.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD065639-library.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD065639-library.sdrf.tsv -t2
+Files per condition: dict_values([21])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 21 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 21 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 21 times.
+SUCCESS (WARNINGS=3): ../../PXD065639-library.sdrf.tsv
+exit 0
+$ sdrf-tools reconcile PXD065639-library.sdrf.tsv --record evidence/pride.json --accession PXD065639
+PXD065639: 1 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [hiPSC]
+exit 0
+$ sdrf-tools rules PXD065639-library.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

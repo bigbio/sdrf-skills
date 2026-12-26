@@ -1,0 +1,21 @@
+$ parse_sdrf validate-sdrf -s PXD081477.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD081477.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD081477.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (3): dict_keys(['not available|control IgG', 'Ddx41 knock-in|anti-DDX41', 'wild type|anti-DDX41'])
+Files per condition: dict_values([4, 4, 4])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=1): ../../PXD081477.sdrf.tsv
+exit 0
+$ sdrf-tools reconcile PXD081477.sdrf.tsv --record evidence/pride.json --accession PXD081477
+PXD081477: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD081477.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
