@@ -1,0 +1,31 @@
+$ parse_sdrf validate-sdrf -s PXD046676.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD046676/PXD046676.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['none', 'Alteplase', 'not available'])
+Files per condition: dict_values([9, 10, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 20 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 20 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 20 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 20 times.
+SUCCESS (WARNINGS=4): /home/user/sdrf-skills/annotations/neuro/PXD046676/PXD046676.sdrf.tsv
+exit 0
+$ sdrf-tools reconcile
+PXD046676: 2 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive HF-X', the annotation says 'Q Exactive HF'  [Q-Exactive HF X]
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
+$ sdrf-tools rules
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
