@@ -101,23 +101,13 @@
    "evidence": "Workbook sheet \"Tidied up\" has columns CG_iBET_1..20; sheet \"CG B imp1gr\" has the same protein values (identical numbers, same column order) under the headers Control 0h 1-2, Control/rAAV9/LPS+IFN 72h 1-3 and 96h 1-3, mapping iBET_1-2 to Control 0h, 3-5 Control 72h, 6-8 rAAV9 72h, 9-11 LPS+IFN 72h, 12-14 Control 96h, 15-17 rAAV9 96h, 18-20 LPS+IFN 96h. This is an exact value identity between two sheets of the deposited file, not an inference from effect direction."
   },
   {
-   "location": "comment[technical replicate] rows 1-20",
-   "value": "1",
+   "location": "source name rows 1-20 (no replicate columns)",
+   "value": "replicate structure not annotated",
    "source_ids": [
     "paper",
     "matrix"
    ],
-   "evidence": "One run per numbered column, each read as one injection of its own sample. Workbook sheet \"Tidied up\": albumin is 2364, 320826, 29005 in Control 72h runs 1-3, 7803, 312220, 13447 (rAAV9 72h), 1868, 476905, 18916 (LPS+IFN 72h), 2477, 367040, 15940 (Control 96h); log2 correlation of runs of one condition is about 0.7-0.9, while runs with the same number in different conditions (for example 1 and 1 at 72h) correlate 0.94-0.96. Repeat injections of one sample would correlate higher than runs of different conditions.",
-   "id": "tech-rep"
-  },
-  {
-   "location": "characteristics[biological replicate] rows 1-20",
-   "value": "runs 1-3 are distinct samples (biological replicates)",
-   "source_ids": [
-    "paper",
-    "matrix"
-   ],
-   "evidence": "Values 1-3 are the column number within the condition (Control 0h 1-2). Workbook sheet \"Tidied up\": albumin is 2364, 320826, 29005 in Control 72h runs 1-3, 7803, 312220, 13447 (rAAV9 72h), 1868, 476905, 18916 (LPS+IFN 72h), 2477, 367040, 15940 (Control 96h); log2 correlation of runs of one condition is about 0.7-0.9, while runs with the same number in different conditions (for example 1 and 1 at 72h) correlate 0.94-0.96. Repeat injections of one sample would correlate higher than runs of different conditions.",
+   "evidence": "The paper says each sample was analyzed in triplicate; the deposited matrix (workbook sheet \"Tidied up\": e.g. albumin 2364, 320826, 29005 in Control 72h runs 1-3) argues against three injections of one sample but does not show what the run numbers stand for. Neither characteristics[biological replicate] nor comment[technical replicate] is written (SDRF 2.0.0: leave out when unknown).",
    "conflict": {
     "observations": [
      {
@@ -129,16 +119,20 @@
       "value": "runs 1-3 are distinct samples (biological replicates)"
      }
     ],
-    "chosen": "runs 1-3 are distinct samples (biological replicates)",
+    "chosen": "replicate structure not annotated",
     "rejected": [
      {
       "source_id": "paper",
       "value": "triplicate analysis of each sample (technical replicates)"
+     },
+     {
+      "source_id": "matrix",
+      "value": "runs 1-3 are distinct samples (biological replicates)"
      }
     ],
     "rule": "design",
     "status": "unresolved",
-    "note": "The deposited values speak against reading the paper sentence \"Each sample was analyzed in triplicate\" as three injections of one sample. A deposited sample sheet or author statement would settle it."
+    "note": "A deposited sample sheet or author statement would settle it."
    },
    "id": "bio-rep"
   },
@@ -343,21 +337,13 @@
   "Fractionation of the library rests on the CEX file names only; the paper does not describe it, and the exchanger strength is not stated.",
   "Age and sex of iPSC donors not stated. Precursor/fragment tolerances not stated. Rolling collision energy and acquisition dates omitted.",
   "ProteinPilot parameter file not deposited.",
-  "Unresolved replicate structure: the paper says each sample was analyzed in triplicate, the deposited matrix indicates three distinct samples per condition. What a replicate number stands for (batch, hiPSC line or culture) is not stated."
+  "Unresolved replicate structure: the paper says each sample was analyzed in triplicate, the deposited matrix suggests distinct samples per condition. No replicate columns are written; the number in each source name is the column number of the deposited matrix."
  ],
  "uncertainties": [
   {
-   "column": "characteristics[biological replicate]",
-   "reason": "Unresolved: the paper says each sample was analyzed in triplicate, the deposited values indicate that runs 1-3 are distinct samples. Annotated as biological replicates."
-  },
-  {
-   "column": "comment[technical replicate]",
-   "reason": "Unresolved: the paper says each sample was analyzed in triplicate, the deposited values indicate that runs 1-3 are distinct samples. Annotated as biological replicates."
-  },
-  {
    "column": "source name",
-   "reason": "Unresolved: the paper says each sample was analyzed in triplicate, the deposited values indicate that runs 1-3 are distinct samples. Annotated as biological replicates."
+   "reason": "Unresolved: the paper says each sample was analyzed in triplicate, the deposited values indicate that runs 1-3 differ too much to be injections of one sample. No replicate columns are written; each run has its own source name, which SDRF 2.0.0 readers treat as a distinct sample."
   }
  ],
- "artifact_sha256": "e03d8684a7b82c606e7cd9006ea9b645580d5ea51ac14296689fb996e77619bf"
+ "artifact_sha256": "138fda4984b66998ac9d313bde08c4e69ad01cb4f103921ff8c7b4b843592fb4"
 }

@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "3eb4d3a8ff66612a621f4c7e7fae58da0f38697d9b2c3da8cbb5f9fd25065e38",
+  "artifact_sha256": "37b427defe71e54875923e9422701b04f9d1e4fc48b443b9c5d60f26755d50cb",
   "schema_version": 1,
   "artifact": "PXD081215.sdrf.tsv",
   "dataset": "PXD081215",
@@ -24,7 +24,7 @@
     {
       "id": "raw",
       "kind": "raw-file",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD081215/WSZ_C-Men-1-3_Slot1-31_1_33295.d.rar"
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD081215/WSZ_C-Men-1-3_Slot1-31_1_33295.d.rar (analysis.tdf also read from the Men-1-1, Men-1-2 and Men-2-1 archives in the same folder)"
     },
     {
       "id": "spec",
@@ -73,9 +73,10 @@
       "source_ids": [
         "pride",
         "peaks",
-        "files"
+        "files",
+        "raw"
       ],
-      "evidence": "Protocol: immunoprecipitates separated by SDS-PAGE and excised gel segments digested; three files per sample name that PEAKS reports as one sample. The third index is read as the gel segment (inferred, not stated)"
+      "evidence": "Protocol: immunoprecipitates separated by SDS-PAGE and excised gel segments digested; three files per sample name that PEAKS reports as one sample. The third index is read as the gel segment (inferred, not stated). Partial check on analysis.tdf of Men-1-1, -1-2, -1-3 and Men-2-1: runs of one sample are no more alike than runs of different samples (log precursor intensity r of the 5000 most intense Men-1-1 precursors 0.33 and 0.34 against Men-1-2 and -1-3, 0.39 against Men-2-1), which does not support three repeat injections of one digest but does not prove the segment order."
     },
     {
       "id": "c5",
@@ -126,13 +127,13 @@
     },
     {
       "id": "c10",
-      "location": "characteristics[biological replicate] rows 1-12",
-      "value": "1, 2",
+      "location": "source name rows 1-12 (no biological replicate column)",
+      "value": "replicate structure not annotated",
       "source_ids": [
         "files",
         "peaks"
       ],
-      "evidence": "Second index of the sample name (C-Men-1, C-Men-2). Whether 1 and 2 are independent biological replicates is inferred from the names"
+      "evidence": "The second index of the sample name (C-Men-1, C-Men-2) does not establish independent biological preparations and no source states it, so characteristics[biological replicate] is left out (SDRF 2.0.0: leave out when unknown)."
     },
     {
       "id": "c11",
@@ -269,14 +270,14 @@
   "limitations": [
     "No publication is linked; all sample information comes from the PRIDE record, file names and PEAKS export.",
     "Disease, strain, sex and pooling of embryos are not stated: not available.",
-    "Instrument and acquisition type were read from the analysis.tdf of one of 12 runs (Men-1-3, 2026-02-14, method 'XCCProtein identification 5K0.7_1.5- PASEF.m'); the other 11 were not downloaded (1.1-2.1 GB each).",
+    "Instrument and acquisition type were read from the analysis.tdf of Men-1-3 (2026-02-14, method 'XCCProtein identification 5K0.7_1.5- PASEF.m'); of the other runs only the analysis.tdf of Men-1-1, Men-1-2 and Men-2-1 were read, for the run comparison.",
     "Collision energy is ramped per precursor with ion mobility (20.6-57.5 eV in Men-1-3) and is not recorded; dissociation method is not recorded.",
     "The database search used semispecific trypsin with up to 3 missed cleavages."
   ],
   "uncertainties": [
     {
       "column": "comment[fraction identifier]",
-      "reason": "The third file-name index is taken as the gel segment; it could be a repeated injection. Segment order is assumed to follow the index.",
+      "reason": "The third file-name index is taken as the gel segment (not stated). A partial raw-data comparison does not support repeat injections but does not prove it. Segment order is assumed to follow the index.",
       "candidate_sources": [
         "submitter",
         "raw files"
@@ -284,7 +285,7 @@
     },
     {
       "column": "characteristics[biological replicate]",
-      "reason": "Independence of replicate 1 and 2 is not stated.",
+      "reason": "Independence of samples 1 and 2 is not stated: the column is left out. SDRF 2.0.0 readers treat distinct source names as distinct samples.",
       "candidate_sources": [
         "submitter"
       ]

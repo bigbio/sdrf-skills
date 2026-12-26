@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "7bffec9d728b129914ed7fa76dc89774115b132470a0ab1f88e7decd982bf752",
+  "artifact_sha256": "ad011b4fcff2dc5fe02e5c9210d4562f04d43c1a9c65d1e0b8355e3826a26ec0",
   "schema_version": 1,
   "artifact": "PXD045921.sdrf.tsv",
   "dataset": "PXD045921",
@@ -49,7 +49,7 @@
         "paper",
         "fig"
       ],
-      "evidence": "Names encode experiment, replicate and antibody. DIV14 developmental samples were divided between TMT1 and TMT2 (paper); sdrf-tools structure allows one technical replicate value per run, so the TMT2 aliquot has the source name suffix _set2aliquot and the same biological replicate number."
+      "evidence": "Names encode experiment, replicate and antibody. DIV14 developmental samples were equally divided between TMT1 and TMT2 (paper). The TMT2 aliquot keeps the suffix _set2aliquot because a shared name would repeat the row coordinate (source name, biological replicate, technical replicate, fraction, label) or give one run two technical replicate values; characteristics[aliquot of] names the sample both aliquots come from."
     },
     {
       "location": "comment[data file] (all rows unless stated)",
@@ -343,6 +343,14 @@
         "pride"
       ],
       "evidence": "Rat bottom-up MS."
+    },
+    {
+      "location": "characteristics[aliquot of] (DIV14 developmental rows)",
+      "value": "the TMT1 source name of the divided sample; not applicable elsewhere",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: 'Proximity labeled samples at DIV14 were equally divided and used for TMT1 and TMT2 pipeline.' Rows with the same value are aliquots of one biological sample and must not be counted twice."
     }
   ],
   "limitations": [
