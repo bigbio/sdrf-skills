@@ -36,3 +36,7 @@ It checks `datasets/` and `sandbox/` of sdrf-annotated-datasets (main), every op
 the active claims on sdrf-annotated-datasets issue 8722 (the caller posts our claims there).
 If it prints anything for the accession, do not annotate it: report ALREADY_ANNOTATED with the printed
 location. Also skip an accession that already has a folder or file under `annotations/`.
+
+## Article supplements
+
+When Europe PMC or PMC refuses a supplement (HTTP 500/503 or a bot check), try the PMC open-access bucket before recording it as unavailable: `https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC<id>.` lists the files, served under `PMC<id>.<version>/`.
