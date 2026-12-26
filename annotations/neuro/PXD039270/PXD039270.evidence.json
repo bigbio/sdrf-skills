@@ -1,0 +1,292 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD039270.sdrf.tsv",
+ "dataset": "PXD039270",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "352449b53d9b0aebb812e2adec9a06bd9396f59ea80437578aca4e47de017d35"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "5a4be919e1042905629544a360eb05779e24f5e3793f04a1bae0cdada513f5b0"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "1c3544bd155d8508e9a96cd638011e500022335991dda97099254bd704f9b16d"
+  },
+  {
+   "id": "mqpar",
+   "kind": "search-output",
+   "location": "evidence/search/mqpar.xml",
+   "sha256": "5264b916fbc720e27f93c89a7ad9ac06a54ec7449e269633b12a22b2b0efedb1"
+  },
+  {
+   "id": "members",
+   "kind": "raw-file",
+   "location": "evidence/raw/members.tsv",
+   "sha256": "a7645c4d3ec0d4708aa78db81d80488628e20d5ce77a15e30e6b298db9bdc8d0"
+  },
+  {
+   "id": "sampleinfo",
+   "kind": "raw-file",
+   "location": "evidence/raw/whole_cell_n1__SampleInfo.xml",
+   "sha256": "6d33eb30b4c997de3e29d8e76882405131f24d1f0f640115da672d4a131186ae"
+  },
+  {
+   "id": "method",
+   "kind": "raw-file",
+   "location": "evidence/raw/whole_cell_n1__microTOFQImpacTemAcquisition.method",
+   "sha256": "972f260f765529c1540c2a626373411a14ed053acab1c4ba25e28b14415eb43f"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_0021"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, comment[data file], characteristics[sample material], characteristics[biological replicate], factor value[sample material] all rows",
+   "value": "3 conditions x 3",
+   "source_ids": [
+    "files",
+    "paper",
+    "members"
+   ],
+   "evidence": "Deposited names whole_cell_n1-3, cell_membrane_n1-3, cell_membrane_6months_n1-3; inner run folders (01..09) follow the gel order of Supplementary Figure S1."
+  },
+  {
+   "location": "comment[label], characteristics[sample type], technology type, assay name all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "mqpar"
+   ],
+   "evidence": "MaxQuant multiplicity 1."
+  },
+  {
+   "location": "characteristics[storage time], characteristics[sample storage temperature], factor value[storage time] rows cell_membrane_6months",
+   "value": "6 months; -80 \u00b0C",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Isolated membranes stored in PBS with protease inhibitors at -80 C for 6 months."
+  },
+  {
+   "location": "characteristics[organism], characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name], characteristics[sampling site], characteristics[organism part], characteristics[age], characteristics[sex], characteristics[developmental stage] all rows",
+   "value": "Homo sapiens; U-251MG; CVCL_0021; parietal lobe; brain; 75Y; male; adult",
+   "source_ids": [
+    "cellosaurus",
+    "paper"
+   ],
+   "evidence": "Cellosaurus: in situ brain, parietal lobe; male, 75Y."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "cell line",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Commercial U251 cells and their isolated membranes."
+  },
+  {
+   "location": "characteristics[culture medium] all rows",
+   "value": "Dulbecco's Modified Eagle Medium",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "DMEM with 10% FBS."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "glioblastoma",
+   "source_ids": [
+    "paper",
+    "pride",
+    "cellosaurus"
+   ],
+   "evidence": "The study calls U251 human glioblastoma cells.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "glioblastoma"
+     },
+     {
+      "source_id": "cellosaurus",
+      "value": "astrocytoma"
+     }
+    ],
+    "chosen": "glioblastoma",
+    "rejected": [
+     {
+      "source_id": "cellosaurus",
+      "value": "astrocytoma"
+     }
+    ],
+    "status": "resolved",
+    "rule": "sample",
+    "note": "Paper and record statement taken."
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method], comment[dissociation method], comment[ms2 mass analyzer] all rows",
+   "value": "DDA PASEF; CID; TOF",
+   "source_ids": [
+    "paper",
+    "mqpar"
+   ],
+   "evidence": "PASEF on timsTOF Pro; lcmsRunType TIMS-DDA."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "timsTOF Pro",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "PRIDE also lists LTQ, which did not acquire these .d files."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "mqpar"
+   ],
+   "evidence": "Trypsin digestion; MaxQuant Trypsin/P."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "10 ppm",
+   "source_ids": [
+    "mqpar",
+    "paper"
+   ],
+   "evidence": "mqpar mainSearchTol 10.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mqpar",
+      "value": "10 ppm"
+     },
+     {
+      "source_id": "paper",
+      "value": "20 ppm"
+     }
+    ],
+    "chosen": "10 ppm",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "20 ppm"
+     }
+    ],
+    "status": "resolved",
+    "rule": "search",
+    "note": "Deposited parameter file."
+   }
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "25 ppm",
+   "source_ids": [
+    "mqpar",
+    "paper"
+   ],
+   "evidence": "mqpar msmsParams TOF MatchTolerance 25 ppm.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mqpar",
+      "value": "25 ppm"
+     },
+     {
+      "source_id": "paper",
+      "value": "0.05 Da"
+     }
+    ],
+    "chosen": "25 ppm",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "0.05 Da"
+     }
+    ],
+    "status": "resolved",
+    "rule": "search",
+    "note": "Deposited parameter file."
+   }
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl fixed; Oxidation and protein N-term Acetyl variable",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "fixedModifications and variableModifications."
+  },
+  {
+   "location": "comment[reduction reagent], comment[alkylation reagent] all rows",
+   "value": "DTT; IAA",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "100 mM DTT; 300 mM iodoacetamide."
+  },
+  {
+   "location": "comment[ms1 scan range] all rows",
+   "value": "100m/z-1700m/z",
+   "source_ids": [
+    "method",
+    "paper"
+   ],
+   "evidence": "Mode_ScanBegin/End 100-1700."
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2022-10-18 / 2022-10-19",
+   "source_ids": [
+    "sampleinfo"
+   ],
+   "evidence": "SampleInfo.xml UpdateDate of each .d (all nine under evidence/raw)."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One unfractionated .d per sample."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "v2.0.0; templates; sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Versions."
+  }
+ ],
+ "limitations": [
+  "The paper does not say whether the three replicates per condition are biological or technical; they are numbered as biological replicates. Technical replicate is not stated.",
+  "Collision energy is a mobility-dependent ramp and is omitted.",
+  "Paper states 20 ppm / 0.05 Da; mqpar.xml has 10 ppm / 25 ppm.",
+  "Three mqpar input files named Limpeza (column washes) are not deposited.",
+  "Passage number is not stated."
+ ]
+}

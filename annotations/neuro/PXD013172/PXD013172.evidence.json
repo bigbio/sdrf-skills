@@ -1,0 +1,358 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD013172.sdrf.tsv",
+ "dataset": "PXD013172",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "87349389f1da2289c8c06ec8e2a56b7c939e6d3509e9cadf5e61554f69b08145"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "c76ccd35e57297f4d9719aceb89fb11903cbe5fb5a28d8786dac11a63499308c"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "c577bf405cb932f6b7af4c5d20c79113c38c9cdaaf94874aefdcfafd5c6dc5f7"
+  },
+  {
+   "id": "table1",
+   "kind": "supplementary",
+   "location": "evidence/supp/Table_1.xlsx",
+   "sha256": "d72c0aef29e7db8acd87c52f4e11b716ea9ca3a055ef121f09e4464dc99a3293"
+  },
+  {
+   "id": "study",
+   "kind": "search-output",
+   "location": "evidence/search/ResultsView_AnalysisDefinition.xml",
+   "sha256": "1b9072b83e80809d17a42ad9f634eddc880b3df28d29e7d554013319723a99c7"
+  },
+  {
+   "id": "proc",
+   "kind": "search-output",
+   "location": "evidence/search/ResultsView_Workflow1_10.xml",
+   "sha256": "bde949c215fcca1e2a67c3c3e1a3299076c424430882852a5c6744a98b624fca"
+  },
+  {
+   "id": "inputs",
+   "kind": "search-output",
+   "location": "evidence/search/ResultsView_WorkflowInputFiles.tsv",
+   "sha256": "a38777bc71d11b94b4ae45336ebc60ff73ba0e0456640ff5fcaa2888732d333b"
+  },
+  {
+   "id": "rawmeth",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/08/PXD013172/NP25-Or2F1-BD1-P1475-7.raw (also NP25-Or3F1-BE1-P1483-5.raw, NP25-Or11F1-BC1-P1491-5.raw; first 4 MB, embedded instrument method)"
+  },
+  {
+   "id": "template",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics (ms-proteomics 2.0.0, vertebrates 1.1.0)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "map",
+   "location": "source name, comment[label], characteristics[biological replicate], characteristics[phenotype], factor value[phenotype], comment[data file] all rows",
+   "value": "30 channel assignments",
+   "source_ids": [
+    "study",
+    "table1"
+   ],
+   "evidence": "pdResult StudyDefinition: file sets Or11F (TMTSet1), Or2F (TMTSet2), Or3F (TMTSet3); each QuanChannel has factor values BiolRepl (Y/G/B number or Ref), TMTSet and Group (Young/Good/Bad/Control). The column names of supplementary Table_1 (TMTSetN_channel_group+number) give the identical 27 sample channels, with Good=AU and Bad=AI."
+  },
+  {
+   "id": "bio",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "label number; 1 for reference",
+   "source_ids": [
+    "study"
+   ],
+   "evidence": "Number of the deposited BiolRepl label (Y1..Y10, G1..G9, B2..B10). Reference rows: one channel per set, numbered 1 as a row identifier only."
+  },
+  {
+   "id": "stype",
+   "location": "characteristics[sample type] all rows",
+   "value": "study sample / reference",
+   "source_ids": [
+    "study",
+    "paper"
+   ],
+   "evidence": "PD SampleType Control, Group Control, BiolRepl Ref for channel 126; paper: TMT 126 reporter control channel used to scale across sets."
+  },
+  {
+   "id": "org",
+   "location": "characteristics[organism] all rows",
+   "value": "Rattus norvegicus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Sprague-Dawley rats; search against Rattus norvegicus proteome."
+  },
+  {
+   "id": "op",
+   "location": "characteristics[organism part] all rows",
+   "value": "dentate gyrus of hippocampal formation",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Dentate gyrus was dissected and analysed. For reference_TMTSet1-3 rows this rests on the project-level organism part only; the composition of the 126 reference is not stated."
+  },
+  {
+   "id": "mat",
+   "location": "characteristics[sample material] rows of study samples",
+   "value": "synaptosome-enriched membrane fraction",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "15,000 x g total membrane fraction enriched in synaptosomes and mitochondria."
+  },
+  {
+   "id": "matt",
+   "location": "characteristics[material type] rows of study samples",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Microscopically dissected dentate gyrus tissue."
+  },
+  {
+   "id": "dis",
+   "location": "characteristics[disease] rows Y*, G* (normal), B* (Cognitive impairment)",
+   "value": "normal; Cognitive impairment",
+   "source_ids": [
+    "paper",
+    "study"
+   ],
+   "evidence": "Young and aged unimpaired rats performed comparably (normal); aged impaired (AI, PD group Bad) were selected for impaired spatial reference memory (cognitive decline). This is a behavioural phenotype, not a diagnosis."
+  },
+  {
+   "id": "dev",
+   "location": "characteristics[developmental stage] rows of study samples",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Young adults (6 months) and aged rats 22-24 months."
+  },
+  {
+   "id": "strain",
+   "location": "characteristics[strain or breed] rows of study samples",
+   "value": "Sprague-Dawley",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "male Sprague-Dawley rats"
+  },
+  {
+   "id": "sex",
+   "location": "characteristics[sex] rows of study samples",
+   "value": "male",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "male Sprague-Dawley rats"
+  },
+  {
+   "id": "age",
+   "location": "characteristics[age] rows of study samples",
+   "value": "6M (young); 22M-24M (aged)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "\"young adults (6 months old)\"; aged animals 22-24 months. The 6M value is stated in the behaviour results for the young group."
+  },
+  {
+   "id": "tr",
+   "location": "comment[technical replicate] all rows",
+   "value": "1, 2",
+   "source_ids": [
+    "paper",
+    "inputs",
+    "study"
+   ],
+   "evidence": "Two technical replicate runs per fraction; file suffix 7/8 (Or2) or 5/6 (Or3, Or11); replicate 1 is the earlier acquisition date of each pair."
+  },
+  {
+   "id": "frac",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1-8",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Eight high-pH fractions per set; F1-F8 in the file names."
+  },
+  {
+   "id": "fm",
+   "location": "comment[fractionation method] all rows",
+   "value": "High-pH reversed-phase chromatography",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Pierce High pH Reversed-Phase Peptide Fractionation Kit, eight fractions."
+  },
+  {
+   "id": "acq",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "rawmeth"
+   ],
+   "evidence": "Instrument method: Full MS / dd-MS2 (TopN 15)."
+  },
+  {
+   "id": "inst",
+   "location": "comment[instrument] all rows",
+   "value": "Q Exactive Plus",
+   "source_ids": [
+    "inputs",
+    "pride"
+   ],
+   "evidence": "Raw header instrument recorded by PD: Q Exactive Plus Orbitrap.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "inputs",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "chosen": "Q Exactive Plus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "status": "resolved",
+    "rule": "acquisition",
+    "note": "The raw file header outranks the submitter dropdown."
+   }
+  },
+  {
+   "id": "enz",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "proc",
+    "paper"
+   ],
+   "evidence": "Mascot node Enzyme=Trypsin, 2 missed cleavages."
+  },
+  {
+   "id": "diss",
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type collision-induced dissociation (HCD)",
+   "source_ids": [
+    "proc",
+    "rawmeth"
+   ],
+   "evidence": "Reporter quantifier ActivationTypeFilter=HCD; Q Exactive HCD with NCE."
+  },
+  {
+   "id": "ce",
+   "location": "comment[collision energy] all rows",
+   "value": "33 NCE",
+   "source_ids": [
+    "rawmeth"
+   ],
+   "evidence": "(N)CE nce: 33 in the embedded method of one file per set."
+  },
+  {
+   "id": "an",
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "orbitrap",
+   "source_ids": [
+    "rawmeth"
+   ],
+   "evidence": "Q Exactive Plus, MS2 resolution 35,000."
+  },
+  {
+   "id": "ms1",
+   "location": "comment[ms1 scan range] all rows",
+   "value": "375m/z-1400m/z",
+   "source_ids": [
+    "rawmeth"
+   ],
+   "evidence": "Full MS scan range 375 to 1400 m/z."
+  },
+  {
+   "id": "pt",
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "10 ppm",
+   "source_ids": [
+    "proc"
+   ],
+   "evidence": "Mascot PeptideTolerance = 10 ppm (the recalibration node uses 20 ppm, not used here)."
+  },
+  {
+   "id": "ft",
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.02 Da",
+   "source_ids": [
+    "proc"
+   ],
+   "evidence": "Mascot FragmentTolerance = 0.02 Da (the recalibration node uses 0.5 Da)."
+  },
+  {
+   "id": "mods",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; TMT6plex K and N-term fixed; Oxidation M variable",
+   "source_ids": [
+    "proc"
+   ],
+   "evidence": "Mascot node static and dynamic modifications. A static X = 111.000 placeholder is also set and is not represented."
+  },
+  {
+   "id": "red",
+   "location": "comment[reduction reagent] all rows",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Pellets solubilized in buffer containing 100 mM DTT."
+  },
+  {
+   "id": "date",
+   "location": "comment[acquisition date] all rows",
+   "value": "per file, 2018-03/04",
+   "source_ids": [
+    "inputs"
+   ],
+   "evidence": "WorkflowInputFiles CreationDate (raw file creation date)."
+  },
+  {
+   "id": "ver",
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], technology type, assay name all rows",
+   "value": "v2.0.0; templates; sdrf-skills v0.3.0",
+   "source_ids": [
+    "template",
+    "files"
+   ],
+   "evidence": "Specification and template versions; assay name is the run file stem."
+  }
+ ],
+ "limitations": [
+  "Composition of the TMT126 reference channel (pool or other) is not stated; its organism part is taken from the project level, and each set has its own reference source name.",
+  "The PRIDE record says Q Exactive; the raw headers say Q Exactive Plus.",
+  "Disease \"Cognitive impairment\" (HP:0100543) describes a behavioural phenotype of aged impaired rats.",
+  "Mascot also used a static modification X +111.000 that is not a sample modification and is omitted.",
+  "Table_2 per-rat body weights are not linkable to sample labels and are omitted.",
+  "ResultsView.pdResult (40 GB) was read partially over HTTP range requests (study definition, workflows, input files)."
+ ]
+}
