@@ -1,0 +1,21 @@
+$ parse_sdrf validate-sdrf -s PXD009906.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: enrichment of glycopeptides in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD009906.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD009906.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD009906.sdrf.tsv --record evidence/pride.json --accession PXD009906
+PXD009906: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD009906.sdrf.tsv -t2
+Conditions (2): dict_keys(['control littermate', 'En1-Cre; Srd5a3fl/-'])
+Files per condition: dict_values([24, 24])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 72 times.
+SUCCESS (WARNINGS=1): ../../PXD009906.sdrf.tsv
+exit 0
