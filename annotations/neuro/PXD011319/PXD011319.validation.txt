@@ -1,0 +1,27 @@
+$ sdrf-tools reconcile PXD011319.sdrf.tsv --record evidence/pride.json --accession PXD011319
+PXD011319: every annotated value agrees with the deposit record.
+exit code: 0
+$ parse_sdrf validate-sdrf -s PXD011319.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+$ sdrf-tools structure PXD011319.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -t2
+Files per condition: dict_values([12, 12])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 24 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=2): /home/user/sdrf-skills/annotations/neuro/PXD011319/PXD011319.sdrf.tsv
+exit code: 0
+$ sdrf-tools rules PXD011319.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD011319.evidence.json
+PXD011319.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 0
+exit code: 0
+$ sdrf-tools manifest-coverage PXD011319.sdrf.tsv PXD011319.evidence.json
+Manifest covers every column with a value (24 column(s)).
+exit code: 0

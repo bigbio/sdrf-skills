@@ -1,0 +1,28 @@
+$ sdrf-tools reconcile PXD007574-dda.sdrf.tsv --record evidence/pride.json --accession PXD007574
+PXD007574: every annotated value agrees with the deposit record.
+exit code: 0
+$ parse_sdrf validate-sdrf -s PXD007574-dda.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ sdrf-tools structure PXD007574-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -t2
+Files per condition: dict_values([18, 18])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 36 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 36 times.
+SUCCESS (WARNINGS=2): /home/user/sdrf-skills/annotations/neuro/PXD007574/PXD007574-dda.sdrf.tsv
+exit code: 0
+$ sdrf-tools rules PXD007574-dda.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD007574-dda.evidence.json
+PXD007574-dda.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 3
+exit code: 0
+$ sdrf-tools manifest-coverage PXD007574-dda.sdrf.tsv PXD007574-dda.evidence.json
+Manifest covers every column with a value (26 column(s)).
+exit code: 0
