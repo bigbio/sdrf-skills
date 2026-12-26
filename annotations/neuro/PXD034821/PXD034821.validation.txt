@@ -1,0 +1,18 @@
+$ parse_sdrf validate-sdrf -s PXD034821.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: Sprague Dawley in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD034821.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD034821.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD034821.sdrf.tsv -t2
+Conditions (4): dict_keys(['not applicable', '5% isoflurane', '200 mg/kg sodium pentobarbital', 'no anesthesia'])
+Files per condition: dict_values([13, 11, 11, 10])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 90 times.
+SUCCESS (WARNINGS=1): ../../PXD034821.sdrf.tsv
+exit 0

@@ -1,0 +1,421 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD029903.sdrf.tsv",
+ "dataset": "PXD029903",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "0ed1d0505686222be418f800a666ae03d85e71d73a86a45b47ef1a2a2674ff33"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "22a2ee61ffd0012830d27886804f408039a283396d1b808ee0100aff1a207af8"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "e8a1a730ee5cd30f3ef78568e9eefcad3298ba0215144643460aa736807eceea"
+  },
+  {
+   "id": "sheet",
+   "kind": "data-repository",
+   "location": "evidence/s2c_PhosFM.csv",
+   "sha256": "df43d296026da0673ace2c8fbefc632496330204b40485afabb106972f75509d"
+  },
+  {
+   "id": "report",
+   "kind": "search-output",
+   "location": "evidence/report_head.csv",
+   "sha256": "131ae70fcb884cdc14eeb73b54a84ef8602e27f4ccc3f6c24a029d6acfccad65"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD029903/20210906_002_S314233_PhosFM_1.raw"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "id": "org",
+   "location": "characteristics[organism] rows 1-24",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organisms Mus musculus; methods: C57Bl/6J mice."
+  },
+  {
+   "id": "part",
+   "location": "characteristics[organism part] rows 1-24",
+   "value": "hippocampus",
+   "source_ids": [
+    "pride",
+    "paper",
+    "sheet"
+   ],
+   "evidence": "Hippocampus; sheet Tissue column dHC."
+  },
+  {
+   "id": "region",
+   "location": "characteristics[anatomical region] rows 1-24",
+   "value": "dorsal hippocampus",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Sample sheet Tissue=dHC for all 24 runs; paper defines dHC as dorsal hippocampus."
+  },
+  {
+   "id": "dis",
+   "location": "characteristics[disease] rows 1-24",
+   "value": "normal",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Wild-type healthy mice; acute swim stress is an experimental exposure, not a disease."
+  },
+  {
+   "id": "strain",
+   "location": "characteristics[strain or breed] rows 1-24",
+   "value": "C57BL/6J",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: C57Bl/6J mice from Janvier or bred at ETH."
+  },
+  {
+   "id": "stage",
+   "location": "characteristics[developmental stage] rows 1-24",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: used for experiments at the age of 2-5 months."
+  },
+  {
+   "id": "sex",
+   "location": "characteristics[sex] rows 1-24",
+   "value": "male or female per sheet",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Column Sex of s2c_PhosFM.csv, joined on FileName."
+  },
+  {
+   "id": "biorep",
+   "location": "characteristics[biological replicate] rows 1-24",
+   "value": "1-6",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Column Replicate of s2c_PhosFM.csv (per sex x condition)."
+  },
+  {
+   "id": "pool",
+   "location": "characteristics[pooled sample] rows 1-24",
+   "value": "not pooled",
+   "source_ids": [
+    "sheet",
+    "pride"
+   ],
+   "evidence": "One distinct Animal id per run; protocol pools only the two hemispheres of an animal."
+  },
+  {
+   "id": "mat",
+   "location": "characteristics[material type] rows 1-24",
+   "value": "tissue",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Protein extracted from hippocampal tissue."
+  },
+  {
+   "id": "enr",
+   "location": "characteristics[enrichment process] rows 1-24",
+   "value": "enrichment of phosphorylated protein",
+   "source_ids": [
+    "pride",
+    "report"
+   ],
+   "evidence": "Ti-IMAC phosphopeptide enrichment; report contains phospho (STY) precursors."
+  },
+  {
+   "id": "spike",
+   "location": "characteristics[spiked compound] rows 1-24",
+   "value": "Biognosys RT calibration peptides, 1 uL",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "1 uL of synthetic peptides (Biognosys AG) added to each sample for retention time calibration."
+  },
+  {
+   "id": "stress",
+   "location": "characteristics[stress condition] rows 1-24",
+   "value": "forced swim stress / non-stressed control",
+   "source_ids": [
+    "sheet",
+    "pride",
+    "paper"
+   ],
+   "evidence": "Sheet Condition SWIM/CTRL; PRIDE: phosphoproteome immediately after forced swim stress exposure."
+  },
+  {
+   "id": "fv1",
+   "location": "factor value[stress condition] rows 1-24",
+   "value": "mirrors stress condition",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "id": "fv2",
+   "location": "factor value[sex] rows 1-24",
+   "value": "mirrors sex",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Paper: male vs female phosphoproteomic analysis (sex x swim)."
+  },
+  {
+   "id": "acq",
+   "location": "comment[proteomics data acquisition method] rows 1-24",
+   "value": "DIA",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "DIA method; embedded method \"DIA method for linear 1h linear gradient\" with 35 x 20 m/z windows."
+  },
+  {
+   "id": "inst",
+   "location": "comment[instrument] rows 1-24",
+   "value": "Q Exactive HF",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Raw file header/method: Q Exactive HF."
+  },
+  {
+   "id": "enz",
+   "location": "comment[cleavage agent details] rows 1-24",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Trypsin digestion (Promega V511A); Spectronaut search specificity written as Tryptic (KR/P)."
+  },
+  {
+   "id": "lab",
+   "location": "comment[label] rows 1-24",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Label-free directDIA."
+  },
+  {
+   "id": "frac",
+   "location": "comment[fraction identifier] rows 1-24",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "One run per sample, no fractionation."
+  },
+  {
+   "id": "diss",
+   "location": "comment[dissociation method] rows 1-24",
+   "value": "HCD (beam-type CID)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "HCD fragmentation."
+  },
+  {
+   "id": "ce",
+   "location": "comment[collision energy] rows 1-24",
+   "value": "28 NCE",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Raw method (N)CE 28; protocol HCD 28."
+  },
+  {
+   "id": "ms2an",
+   "location": "comment[ms2 mass analyzer] rows 1-24",
+   "value": "orbitrap",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "Q Exactive HF Orbitrap, MS2 resolution 30000."
+  },
+  {
+   "id": "red",
+   "location": "comment[reduction reagent] rows 1-24",
+   "value": "DTT",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Denaturation buffer with DTT."
+  },
+  {
+   "id": "alk",
+   "location": "comment[alkylation reagent] rows 1-24",
+   "value": "IAA",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Iodoacetamide alkylation."
+  },
+  {
+   "id": "mods",
+   "location": "comment[modification parameters] rows 1-24",
+   "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl protein N-term, Phospho STY variable",
+   "source_ids": [
+    "pride",
+    "report"
+   ],
+   "evidence": "Data processing protocol; report head contains Oxidation (M), Acetyl (Protein N-term), Phospho (STY) NL98."
+  },
+  {
+   "id": "win1",
+   "location": "comment[scan window lower limit] rows 1-24",
+   "value": "400",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "Precursor range 400-1100 m/z (35 windows of 20 m/z)."
+  },
+  {
+   "id": "win2",
+   "location": "comment[scan window upper limit] rows 1-24",
+   "value": "1100",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "Precursor range 400-1100 m/z."
+  },
+  {
+   "id": "iso",
+   "location": "comment[isolation window width] rows 1-24",
+   "value": "20",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Isolation window 20.0 m/z."
+  },
+  {
+   "id": "ms1",
+   "location": "comment[ms1 scan range] rows 1-24",
+   "value": "350m/z-1500m/z",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Full MS scan range 350 to 1500 m/z."
+  },
+  {
+   "id": "date",
+   "location": "comment[acquisition date] rows 1-24",
+   "value": "2021-09-06 or 2021-09-07 per run",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Creation time in each raw file header (all 24 read by HTTP range)."
+  },
+  {
+   "id": "ver",
+   "location": "comment[sdrf version] rows 1-24",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "id": "tool",
+   "location": "comment[sdrf annotation tool] rows 1-24",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Annotation tool and bundle version."
+  },
+  {
+   "id": "tmpl",
+   "location": "comment[sdrf template] rows 1-24",
+   "value": "ms-proteomics 2.0.0, vertebrates 1.1.0, dia-acquisition 1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates applied."
+  },
+  {
+   "id": "tt",
+   "location": "technology type rows 1-24",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS experiment."
+  },
+  {
+   "id": "df",
+   "location": "comment[data file] rows 1-24",
+   "value": "24 raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Deposited raw file names."
+  },
+  {
+   "id": "an",
+   "location": "assay name rows 1-24",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Default from file name."
+  },
+  {
+   "id": "sn",
+   "location": "source name rows 1-24",
+   "value": "Animal ids PhosFM_1..24",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Sheet Animal column."
+  }
+ ],
+ "limitations": [
+  "Spectronaut used directDIA with version-default dynamic mass tolerances; no precursor or fragment tolerance is recorded, so both columns are omitted.",
+  "The methods text says phospho samples were pooled hemispheres of dHC/vHC, but the deposited sample sheet labels all 24 runs dHC; the sheet was followed.",
+  "The sheet Animal id equals the run id (PhosFM_n); it is used as the sample identifier.",
+  "Age is only given for the cohort (2-5 months) and is not recorded per sample.",
+  "Sampling time (immediately after the 6 min swim) is not encoded as a column.",
+  "Search treated Tryptic specificity as KR/P; SDRF records the digestion enzyme Trypsin.",
+  "The male vs female analysis used Spectronaut 11 with unstated modification settings; modifications are those of the deposited report and protocol."
+ ]
+}
