@@ -1,0 +1,81 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD020285",
+  "artifact": "PXD020285.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T13:09:45Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g8401591",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "0a52243076eb78eee821a91c8647e0ca391f6362fe83e597dd062deba2638f4d",
+      "evidence_sha256": "78f8792423296b436e8d26c3556a42d8da5d8a5d52214e4b06206742ad5bae87"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T13:37:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge590a5e",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0a52243076eb78eee821a91c8647e0ca391f6362fe83e597dd062deba2638f4d",
+      "sha256_after": "0a52243076eb78eee821a91c8647e0ca391f6362fe83e597dd062deba2638f4d",
+      "evidence_sha256": "78f8792423296b436e8d26c3556a42d8da5d8a5d52214e4b06206742ad5bae87",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "f2c935277e65b1b681dd946d695a61fba9db9d6390dc31124131251cc07ee212",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "replicates",
+            "location": "comment[technical replicate] rows of serum_GBM_A_BL (sets A, D) and serum_GBM_A_T1 (sets B, E); evidence claim c36",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "source name serum_naive_* rows; evidence limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "source name serum_pool_setA..E",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "characteristics[pooled sample] rows of the four unlisted channels",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "TMTcheck_A-E raw files",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

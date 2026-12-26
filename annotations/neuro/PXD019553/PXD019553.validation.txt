@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD019553.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD019553.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ (cd scratch) parse_sdrf convert-openms -s PXD019553.sdrf.tsv -t2
+PROCESSING: PXD019553.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[organism part]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[biological replicate]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[genotype]', 'characteristics[sample material]']
+Conditions (4): dict_keys(['normal|cerebral cortex', 'Huntington disease|cerebral cortex', 'normal|striatum', 'Huntington disease|striatum'])
+Files per condition: dict_values([3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=3): PXD019553.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD019553.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
