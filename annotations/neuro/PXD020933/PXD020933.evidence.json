@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "a664388e3301f6304bcd81008780c47f95910546424dabb9def9f83dae40600e",
+ "artifact_sha256": "a59f8ac1eb91a2bbf4a180bba15dd0cca2f9dea0e77d1588d3b0389b106c71d8",
  "schema_version": 1,
  "artifact": "PXD020933.sdrf.tsv",
  "dataset": "PXD020933",
@@ -38,17 +38,24 @@
    "id": "spec",
    "kind": "specification",
    "location": "spec/sdrf-proteomics/TERMS.tsv"
+  },
+  {
+   "id": "rawseq",
+   "kind": "raw-file",
+   "location": "PRIDE PXD020933 RAW files, sequence row in the first 120 kB of each file header (sample description, vial position, start time); copied to evidence/raw_sequence_rows.tsv"
   }
  ],
  "claims": [
   {
    "location": "source name all rows",
-   "value": "12 sources... one per preparation or IP",
+   "value": "11 sources: one per preparation or IP",
    "source_ids": [
     "files",
-    "paper"
+    "paper",
+    "rawseq"
    ],
-   "evidence": "One source per deposit label (tissue, preparation or bait, R1/R2). The labels do not establish which individual each is; see uncertainties. AP-MS of CUL3 and DDX3X in mouse cortex."
+   "evidence": "One source per deposit label, except Human-Fetal-PSD-R1 and R2: both were injected from vial A8, back to back (2 h then 3 h gradient; original names 20181107-PSDgreenHF-exp-2hr-08 and -3hr-09), so they are two acquisitions of one sample. iN preparations come from vials C1-C4; the IPs each have their own vial. AP-MS of CUL3 and DDX3X in mouse cortex.",
+   "id": "source"
   },
   {
    "location": "characteristics[organism] rows 1-4 (iN, fetal)",
@@ -155,12 +162,14 @@
   },
   {
    "location": "characteristics[biological replicate] all rows",
-   "value": "1-2 per group",
+   "value": "1-2 per group (1 for both fetal runs)",
    "source_ids": [
     "files",
-    "paper"
+    "paper",
+    "rawseq"
    ],
-   "evidence": "Numbers follow the deposit labels R1/R2 only. Whether fetal R1 and R2 are the two individuals the paper counts, or two runs of one preparation, is unresolved. IP replicates are taken as biological replicates."
+   "evidence": "iN: deposit labels R1/R2, paper: two individuals. Fetal cortex: the two deposited runs are one sample (same vial). IPs: deposit labels R1/R2 for two separate IPs (separate vials); whether their input lysates are biologically independent is not stated.",
+   "id": "biorep"
   },
   {
    "location": "characteristics[sample material] all rows",
@@ -371,10 +380,20 @@
     "spec"
    ],
    "evidence": "SDRF metadata."
+  },
+  {
+   "id": "techrep",
+   "location": "comment[technical replicate] all rows",
+   "value": "1; 2 for Human-Fetal-PSD-R2",
+   "source_ids": [
+    "files",
+    "rawseq"
+   ],
+   "evidence": "Human-Fetal-PSD-R2 is the second injection from the vial of R1; every other source and fraction was acquired once in the deposit."
   }
  ],
  "limitations": [
-  "Fetal PSD R1 and R2 may not be two individuals: the original raw names are 20181107-PSDgreenHF-exp-2hr-08 and ...-exp-3hr-09 (same stem, different gradient, run back to back). They are kept as separate sources following the deposit labels.",
+  "Human-Fetal-PSD-R1 and R2 are two injections of one vial, although the paper counts two fetal individuals; they are annotated as technical replicates of one sample, and whether that sample is one individual or a pool is not stated.",
   "The cell line of each iNeuron replicate is not stated: the paper says two individuals but the iN method describes only the control line ND03231; no cell line, sex or disease is written for iN rows.",
   "Organism part 'brain' for iPSC-derived neurons is the PRIDE field, not a tissue the cells came from; a curator may prefer 'not available'.",
   "The paper says four gel fractions per preparation; only two files per iN preparation and one per fetal preparation are deposited. The fraction identifiers follow the deposit names.",
@@ -405,15 +424,8 @@
    ]
   },
   {
-   "column": "source name",
-   "reason": "Fetal R1/R2 as two individuals is not established by the raw headers.",
-   "candidate_sources": [
-    "authors"
-   ]
-  },
-  {
    "column": "characteristics[biological replicate]",
-   "reason": "Whether the two IPs per bait are biological or technical repeats is not stated.",
+   "reason": "Whether the two IPs per bait use biologically independent lysates is not stated.",
    "candidate_sources": [
     "authors"
    ]

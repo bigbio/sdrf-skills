@@ -248,6 +248,139 @@
           }
         ]
       }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T21:41:17Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g44160bf",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "94df225674414e03ad2c8ba3eb41cd5aa5dd6f43ccf3529d74793f63e28494c7",
+      "sha256_after": "0f44ed9972ce093d4114e0377c99f5fecead8fb070e91716a54760cb888c2850",
+      "evidence_sha256": "f7a9e81952d1c142ca22a391184c570f937678d226858cc905565a8f2e8ae7cd",
+      "changes": {
+        "columns": [
+          "source name",
+          "comment[fraction identifier]"
+        ],
+        "cells_changed": 4,
+        "runs": [
+          "180119_PK_SA_DIA_56a_180127100356.raw",
+          "180119_PK_SA_DIA_56b_180127113649.raw"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "X55",
+            "to": "X56",
+            "cells": 2,
+            "runs": [
+              "180119_PK_SA_DIA_56a_180127100356.raw",
+              "180119_PK_SA_DIA_56b_180127113649.raw"
+            ],
+            "reason": {
+              "claim": "source"
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "2",
+            "to": "1",
+            "cells": 2,
+            "runs": [
+              "180119_PK_SA_DIA_56a_180127100356.raw",
+              "180119_PK_SA_DIA_56b_180127113649.raw"
+            ],
+            "reason": {
+              "claim": "fraction"
+            }
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "0f44ed9972ce093d4114e0377c99f5fecead8fb070e91716a54760cb888c2850",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9744,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9167,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9231,
+          "reserved.not_available": 0.0
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "541bf73e38266126d7851f896924b9c74db231fbe33b0a849f413e85de87cf8e",
+        "evidence_sha256": "f7a9e81952d1c142ca22a391184c570f937678d226858cc905565a8f2e8ae7cd"
+      },
+      "note": "External PR review comment 5062660500: X56 kept as its own source; no source relates it to X55."
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T22:39:32Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g2fe8720",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0f44ed9972ce093d4114e0377c99f5fecead8fb070e91716a54760cb888c2850",
+      "sha256_after": "0f44ed9972ce093d4114e0377c99f5fecead8fb070e91716a54760cb888c2850",
+      "evidence_sha256": "f7a9e81952d1c142ca22a391184c570f937678d226858cc905565a8f2e8ae7cd",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "c9117cba433a6932419a0a9acd7d039578a1aae69c75505ee4da03572ee096b5",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "source name and characteristics[biological replicate], files 180119_PK_SA_DIA_55a/55b/56a/56b",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "181027_PK_SA_DIA_1_8, _13, _22, _28.raw",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
     }
   ]
 }

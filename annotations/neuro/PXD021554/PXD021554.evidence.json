@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "24e7740399e95ac3e40cb3f2c3c2b62ca236adec7f2941fa3486c62b400d9589",
+ "artifact_sha256": "24e7740399e95ac3e40cb3f2c3c2b62ca236adec7f2941fa3486c62b400d9589",
  "schema_version": 1,
  "artifact": "PXD021554.sdrf.tsv",
  "dataset": "PXD021554",
@@ -23,6 +23,11 @@
    "id": "mzid",
    "kind": "search-output",
    "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD021554/DS280911_04.mzid.gz"
+  },
+  {
+   "id": "rawseq",
+   "kind": "raw-file",
+   "location": "PRIDE PXD021554 RAW files, sequence row in the first 120 kB of each file header (sample description, vial position, start time); copied to evidence/raw_sequence_rows.tsv"
   }
  ],
  "claims": [
@@ -31,9 +36,10 @@
    "value": "group_n",
    "source_ids": [
     "mzml",
-    "paper"
+    "paper",
+    "rawseq"
    ],
-   "evidence": "Group from the raw-file source directory recorded in each mzML header; n = replicate block in run order (two consecutive files per group, four blocks)."
+   "evidence": "RAW sequence rows: the 32 runs come from 16 autosampler vials (1:B,1 to 1:C,8), two consecutive injections per vial, four vials per group of the directory recorded in the mzML headers; the paper gives four mice per group. n numbers the vials within a group in run order."
   },
   {
    "location": "characteristics[organism] rows 1-32",
@@ -131,10 +137,10 @@
    "location": "characteristics[biological replicate] rows 1-32",
    "value": "1-4",
    "source_ids": [
-    "mzml",
+    "rawseq",
     "paper"
    ],
-   "evidence": "Four mice per group; four run blocks of two consecutive files per group. Inferred from run order."
+   "evidence": "RAW sequence rows: the 32 runs come from 16 autosampler vials (1:B,1 to 1:C,8), two consecutive injections per vial, four vials per group of the directory recorded in the mzML headers; the paper gives four mice per group. Each vial is taken as one mouse; numbers follow vial order and are not animal IDs."
   },
   {
    "location": "factor value[treatment] rows 1-32",
@@ -156,10 +162,9 @@
    "location": "comment[technical replicate] rows 1-32",
    "value": "1 / 2",
    "source_ids": [
-    "mzml",
-    "paper"
+    "rawseq"
    ],
-   "evidence": "Two consecutive injections per mouse (32 files, 16 mice); inferred."
+   "evidence": "Two injections from the same vial (RAW sequence row)."
   },
   {
    "location": "comment[proteomics data acquisition method] rows 1-32",
@@ -337,13 +342,5 @@
   "PD 2.2 search results (.mzid.gz, 595 MB each) were only partly read (analysis protocol section); modifications come from Methods.",
   "Independent review pending (external reviewer)."
  ],
- "uncertainties": [
-  {
-   "column": "characteristics[biological replicate]",
-   "reason": "Mouse numbering within each group and the pairing of consecutive files as technical replicates are inferred from run order; no sample sheet is deposited.",
-   "candidate_sources": [
-    "mzml"
-   ]
-  }
- ]
+ "uncertainties": []
 }

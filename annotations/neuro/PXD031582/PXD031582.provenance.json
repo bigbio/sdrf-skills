@@ -62,6 +62,149 @@
           }
         ]
       }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T21:27:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g4ea1c81",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "e2367d0af6358005b5f9233331e6ef4645b21e19a4bff650fb8d78a1790afc87",
+      "sha256_after": "bb37b1881309084a005457ee6d60d06d0dd6c346ecc75bd1dffc2dfbcef4a709",
+      "evidence_sha256": "9dedcedf09314af8cfd427f7de4e35e709adea18412934ac8042e5f7838dde26",
+      "changes": {
+        "columns": [
+          "characteristics[growth condition]",
+          "factor value[growth condition]"
+        ],
+        "cells_changed": 6,
+        "runs": [
+          "2019_02_09_MS_AC_IP_STARV_CLN3_01.raw",
+          "2019_02_09_MS_AC_IP_STARV_CLN3_02.raw",
+          "2019_02_09_MS_AC_IP_STARV_CLN3_03.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[growth condition]",
+            "from": "prolonged serum starvation",
+            "to": "prolonged serum and glutamine starvation",
+            "cells": 3,
+            "runs": [
+              "2019_02_09_MS_AC_IP_STARV_CLN3_01.raw",
+              "2019_02_09_MS_AC_IP_STARV_CLN3_02.raw",
+              "2019_02_09_MS_AC_IP_STARV_CLN3_03.raw"
+            ],
+            "reason": {
+              "claim": "growth-condition"
+            }
+          },
+          {
+            "column": "factor value[growth condition]",
+            "from": "prolonged serum starvation",
+            "to": "prolonged serum and glutamine starvation",
+            "cells": 3,
+            "runs": [
+              "2019_02_09_MS_AC_IP_STARV_CLN3_01.raw",
+              "2019_02_09_MS_AC_IP_STARV_CLN3_02.raw",
+              "2019_02_09_MS_AC_IP_STARV_CLN3_03.raw"
+            ],
+            "reason": {
+              "claim": "growth-condition-factor"
+            }
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "bb37b1881309084a005457ee6d60d06d0dd6c346ecc75bd1dffc2dfbcef4a709",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8571,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8889,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.7027,
+          "reserved.not_available": 0.0348
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "a1e5d7aedea7726f1a178bbdc2f2d8ae1594822ece534443c5d1a225c4d19194",
+        "evidence_sha256": "9dedcedf09314af8cfd427f7de4e35e709adea18412934ac8042e5f7838dde26"
+      },
+      "note": "External PR review comment 5062673574: starved IP samples were deprived of serum and glutamine."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T22:39:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g2fe8720",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "bb37b1881309084a005457ee6d60d06d0dd6c346ecc75bd1dffc2dfbcef4a709",
+      "sha256_after": "bb37b1881309084a005457ee6d60d06d0dd6c346ecc75bd1dffc2dfbcef4a709",
+      "evidence_sha256": "9dedcedf09314af8cfd427f7de4e35e709adea18412934ac8042e5f7838dde26",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "783d76ebd03b80b02cc9e7b67e20256981d98316baff693ffd52a0dfe5b4b399",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "interactome CLN3-innHA rows (6 files)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "crosslinking",
+            "location": "PXD031582.evidence.json limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
     }
   ]
 }

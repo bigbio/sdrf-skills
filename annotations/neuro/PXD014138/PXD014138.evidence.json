@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "94df225674414e03ad2c8ba3eb41cd5aa5dd6f43ccf3529d74793f63e28494c7",
+ "artifact_sha256": "0f44ed9972ce093d4114e0377c99f5fecead8fb070e91716a54760cb888c2850",
  "schema_version": 1,
  "artifact": "PXD014138.sdrf.tsv",
  "dataset": "PXD014138",
@@ -38,6 +38,11 @@
    "id": "spec",
    "kind": "specification",
    "location": "spec/sdrf-proteomics"
+  },
+  {
+   "id": "rawseq",
+   "kind": "raw-file",
+   "location": "PRIDE PXD014138 RAW files, sequence row in the first 120 kB of each file header (sample description, vial position, start time); copied to evidence/raw_sequence_rows.tsv"
   }
  ],
  "claims": [
@@ -94,9 +99,10 @@
    "value": "X01..X74",
    "source_ids": [
     "sinfo",
-    "files"
+    "files",
+    "rawseq"
    ],
-   "evidence": "SampleInfo names X<nn>a/b; the DIA run names end in <nn>a/b. The X number is the sample, except X56 (80S/2), which is carried under source X55 (80S/1) as its second part.",
+   "evidence": "SampleInfo names X<nn>a/b; the DIA run names end in <nn>a/b. The X number is the sample, including X55 (80S/1) and X56 (80S/2): no source defines these labels or says they are one sample, and their runs come from different vials (BC7, BC8), so they are kept as separate sources.",
    "id": "source"
   },
   {
@@ -190,7 +196,7 @@
     "sinfo",
     "paper"
    ],
-   "evidence": "Fraction column (80S, P2, 80S/1, 80S/2); paper separates monosomal and polysomal ribosomes. 80S/1 and 80S/2 are both 80S.",
+   "evidence": "Fraction column (80S, P2, 80S/1, 80S/2); paper separates monosomal and polysomal ribosomes. 80S/1 and 80S/2 are both annotated as 80S.",
    "id": "material"
   },
   {
@@ -245,12 +251,11 @@
   },
   {
    "location": "comment[fraction identifier] all rows",
-   "value": "1; 2 for the X56 runs",
+   "value": "1",
    "source_ids": [
-    "paper",
-    "sinfo"
+    "paper"
    ],
-   "evidence": "No peptide-level fractionation. 7-month hippocampus 80S/1 (X55) and 80S/2 (X56) are read as two parts of one 80S sample; no source defines the labels.",
+   "evidence": "No peptide-level fractionation.",
    "id": "fraction"
   },
   {
@@ -378,7 +383,7 @@
  "limitations": [
   "Four DDA spectral-library runs (181027_PK_SA_DIA_1_8, _13, _22, _28.raw; NCE 30) are NOT in the SDRF: they are randomly chosen samples and no source links them to a sample.",
   "Biological replicate numbering and the pairing of 80S and polysome samples are inferred from the sample numbering.",
-  "\"P2\" is read as the polysomal fraction (paper: monosomal and polysomal fractions); \"80S/1\" and \"80S/2\" (7-month hippocampus, X55 and X56) are not explained by any source; they are annotated as parts 1 and 2 (fraction identifier) of one sample, source X55, biological replicate 2.",
+  "\"P2\" is read as the polysomal fraction (paper: monosomal and polysomal fractions). \"80S/1\" and \"80S/2\" (7-month hippocampus, X55 and X56) are not explained by any source; they are separate sources that both carry biological replicate 2 (inferred from sample numbering), and their relationship is unresolved.",
   "a/b are treated as technical replicates; the paper does not state the injection design.",
   "Supplementary appendix (SI) could not be retrieved."
  ],

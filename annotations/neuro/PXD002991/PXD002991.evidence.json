@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "18627e9af4e47686f8b8ce366612f87c4c562b284aaa71ff0d4f3bf3810e9da5",
+ "artifact_sha256": "18627e9af4e47686f8b8ce366612f87c4c562b284aaa71ff0d4f3bf3810e9da5",
  "schema_version": 1,
  "artifact": "PXD002991.sdrf.tsv",
  "dataset": "PXD002991",
@@ -33,6 +33,11 @@
    "id": "spec",
    "kind": "specification",
    "location": "SDRF-Proteomics v2.0.0"
+  },
+  {
+   "id": "rawseq",
+   "kind": "raw-file",
+   "location": "PRIDE PXD002991 RAW files, sequence row in the first 120 kB of each file header (sample description, vial position, start time); copied to evidence/raw_sequence_rows.tsv"
   }
  ],
  "claims": [
@@ -41,9 +46,10 @@
    "value": "KO_BS_microtubules; KO_BS_mitochondria; WT_Ctx_mitochondria_fumarate",
    "source_ids": [
     "paper",
-    "files"
+    "files",
+    "rawseq"
    ],
-   "evidence": "File names equal the paper figure panels (Fig 2D/E, S2A/B, 5A-D, S3A-D), whose text states the material."
+   "evidence": "File names equal the paper figure panels (Fig 2D/E, S2A/B, 5A-D, S3A-D), whose text states the material. RAW sequence rows: Fig2D_2E and SFig2A_2B share sample \"Tubulin K/O 03/27/15\" and vial RE8; Fig5A, Fig5C and Fig5D_5B share \"VDAC brain stem mitochondrial fraction 08/18/15\" and vial RB3; SFig3A_3B and SFig3C_3D share \"MF VDAC-2 bands 04/17/15\" and vial GD2."
   },
   {
    "location": "characteristics[organism] rows 1-7",
@@ -89,9 +95,10 @@
    "location": "characteristics[biological replicate] rows 1-7",
    "value": "1",
    "source_ids": [
-    "paper"
+    "paper",
+    "rawseq"
    ],
-   "evidence": "One preparation per material is described for the MS identifications."
+   "evidence": "One sample per material: RAW sequence rows: Fig2D_2E and SFig2A_2B share sample \"Tubulin K/O 03/27/15\" and vial RE8; Fig5A, Fig5C and Fig5D_5B share \"VDAC brain stem mitochondrial fraction 08/18/15\" and vial RB3; SFig3A_3B and SFig3C_3D share \"MF VDAC-2 bands 04/17/15\" and vial GD2."
   },
   {
    "location": "characteristics[disease] rows 1-7",
@@ -170,10 +177,9 @@
    "location": "comment[technical replicate] rows 1-7",
    "value": "1-3",
    "source_ids": [
-    "raw",
-    "paper"
+    "rawseq"
    ],
-   "evidence": "Separate runs of the same material with different target lists; numbered in figure order."
+   "evidence": "Repeated injections of one vial with different target lists; numbered in figure order. RAW sequence rows: Fig2D_2E and SFig2A_2B share sample \"Tubulin K/O 03/27/15\" and vial RE8; Fig5A, Fig5C and Fig5D_5B share \"VDAC brain stem mitochondrial fraction 08/18/15\" and vial RB3; SFig3A_3B and SFig3C_3D share \"MF VDAC-2 bands 04/17/15\" and vial GD2."
   },
   {
    "location": "comment[label] rows 1-7",
@@ -353,7 +359,6 @@
  ],
  "limitations": [
   "File-to-material assignment relies on file names matching figure panels; supplementary figure legends (S2, S3) could not be opened, main text describes them.",
-  "Whether runs of one material are reinjections of one digest or separate preparations is not stated.",
   "Age, sex and background strain of the mice used for these spectra are not stated.",
   "No search parameter file (.msf) deposited; modifications and tolerances are from the paper.",
   "The 2D-gel spot identifications (Orbitrap Elite) are not part of this deposit."
