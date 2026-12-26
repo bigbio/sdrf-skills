@@ -1,0 +1,52 @@
+$ parse_sdrf validate-sdrf -s PXD045268.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: ETANTR in column 'characteristics[histologic subtype]', is not found in the given ontology list ncit
+WARNING: Term: EBL in column 'characteristics[histologic subtype]', is not found in the given ontology list ncit
+WARNING: Term: MEPL in column 'characteristics[histologic subtype]', is not found in the given ontology list ncit
+WARNING: Term: epithelioid in column 'characteristics[histologic subtype]', is not found in the given ontology list ncit
+WARNING: Term: rhabdoid in column 'characteristics[histologic subtype]', is not found in the given ontology list ncit
+WARNING: Term: MBEN in column 'characteristics[histologic subtype]', is not found in the given ontology list ncit
+WARNING: Term 'SBR' in column 'characteristics[histologic subtype]' is an exact synonym of 'Scarff-Bloom-Richardson Grading System' (NCIT:C113399); use the label
+WARNING: Term 'CMB' in column 'characteristics[histologic subtype]' is an exact synonym of 'CATCH My Breath Vaping Prevention Program' (NCIT:C179524); use the label
+WARNING: Term 'DMB' in column 'characteristics[histologic subtype]' is an exact synonym of 'HLA-DMB wt Allele' (NCIT:C150055); use the label
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD045268.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD045268.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD045268.sdrf.tsv --record evidence/pride.json --accession PXD045268
+PXD045268: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD045268.sdrf.tsv -t2
+SUCCESS (WARNINGS=4): ../../PXD045268.sdrf.tsv
+exit 0
+# round 2
+$ parse_sdrf validate-sdrf -s PXD045268.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: small blue round cell in column 'characteristics[histologic subtype]', is not found in the given ontology list ncit
+WARNING: Term: epithelioid in column 'characteristics[histologic subtype]', is not found in the given ontology list ncit
+WARNING: Term: rhabdoid in column 'characteristics[histologic subtype]', is not found in the given ontology list ncit
+WARNING: Term 'embryonal tumor with abundant neuropil and true rosettes' in column 'characteristics[histologic subtype]' is an exact synonym of 'Embryonal Tumor with Multilayered Rosettes, C19MC-Altered' (NCIT:C4915); use the label
+WARNING: Term 'ependymoblastoma' in column 'characteristics[histologic subtype]' is an exact synonym of 'Embryonal Tumor with Multilayered Rosettes, C19MC-Altered' (NCIT:C4915); use the label
+WARNING: Term 'medulloepithelioma' in column 'characteristics[histologic subtype]' is an exact synonym of 'Central Nervous System Medulloepithelioma' (NCIT:C4327); use the label
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD045268.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD045268.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD045268.sdrf.tsv --record evidence/pride.json --accession PXD045268
+PXD045268: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD045268.sdrf.tsv -t2
+SUCCESS (WARNINGS=4): ../../PXD045268.sdrf.tsv
+exit 0
