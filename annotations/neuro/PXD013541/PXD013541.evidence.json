@@ -1,0 +1,390 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD013541.sdrf.tsv",
+ "dataset": "PXD013541",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (doi 10.1038/s41467-020-16747-y)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/raw_headers.json (sequence sample id, creation time and method of all 33 raw files)"
+  },
+  {
+   "id": "mgf",
+   "kind": "search-output",
+   "location": "evidence/mgf_titles.json (raw file names in the TITLE lines of the deposited peak lists, first and last part of each)"
+  },
+  {
+   "id": "mztab",
+   "kind": "search-output",
+   "location": "evidence/dep/mz_control.txt, mz_16hr.txt, mz_24hr.txt (PRIDE mzTab headers)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0394 (via sdrf-tools cellline lookup)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, all rows",
+   "value": "LN-308 by treatment, time and replicate",
+   "source_ids": [
+    "raw",
+    "mgf"
+   ],
+   "evidence": "Sample ids ln308co/dm/tm/th with replicate numbers"
+  },
+  {
+   "location": "comment[data file], assay name, all rows",
+   "value": "33 raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "PRIDE file list"
+  },
+  {
+   "location": "characteristics[organism], all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "cellosaurus"
+   ],
+   "evidence": "human cell line"
+  },
+  {
+   "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name], all rows",
+   "value": "LN-308 / CVCL_0394",
+   "source_ids": [
+    "paper",
+    "pride",
+    "cellosaurus"
+   ],
+   "evidence": "LN-308 cells"
+  },
+  {
+   "location": "characteristics[organism part], all rows",
+   "value": "brain",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Tissue of origin of the cell line"
+  },
+  {
+   "location": "characteristics[material type], all rows",
+   "value": "cell line",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "cell culture"
+  },
+  {
+   "location": "characteristics[disease], all rows",
+   "value": "astrocytoma",
+   "source_ids": [
+    "cellosaurus",
+    "paper",
+    "pride"
+   ],
+   "evidence": "astrocytoma-derived cell line LN-308",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "astrocytoma"
+     },
+     {
+      "source_id": "cellosaurus",
+      "value": "astrocytoma"
+     },
+     {
+      "source_id": "pride",
+      "value": "glioblastoma (keyword)"
+     }
+    ],
+    "chosen": "astrocytoma",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "glioblastoma (keyword)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "characteristics[age], characteristics[sex], all rows",
+   "value": "60Y, male",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus donor age and sex"
+  },
+  {
+   "location": "characteristics[developmental stage], all rows",
+   "value": "adult",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Donor age 60"
+  },
+  {
+   "location": "characteristics[biological replicate], all rows",
+   "value": "1-3",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Three biological replicates per treatment and time; number in sample id"
+  },
+  {
+   "location": "comment[technical replicate], all rows",
+   "value": "control .1/.2; otherwise 1",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Sample ids co1.1/co1.2 etc. read as two injections of each control replicate"
+  },
+  {
+   "location": "characteristics[treatment] and factor value[treatment], dm/tm/th rows",
+   "value": "dimethyl sulfoxide / tunicamycin / thapsigargin",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Sample id codes dm, tm, th; Methods treatments"
+  },
+  {
+   "location": "characteristics[treatment] and factor value[treatment], control rows",
+   "value": "control",
+   "source_ids": [
+    "raw",
+    "mgf"
+   ],
+   "evidence": "Sample ids co and peak lists named Control"
+  },
+  {
+   "location": "characteristics[compound concentration], tm/th rows",
+   "value": "2.5 ug/ml tunicamycin, 200 nM thapsigargin",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods, cell culture"
+  },
+  {
+   "location": "characteristics[sampling time] and factor value[sampling time], 6 and 16 hour rows",
+   "value": "6 hour / 16 hour",
+   "source_ids": [
+    "raw",
+    "mgf"
+   ],
+   "evidence": "Sample ids and peak list names"
+  },
+  {
+   "location": "characteristics[sampling time] and factor value[sampling time], runs 05630-05638",
+   "value": "24 hour",
+   "source_ids": [
+    "raw",
+    "mgf"
+   ],
+   "evidence": "Peak lists 20170726_LN308_24hr_Tm_Th hold these runs",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "6 hour"
+     },
+     {
+      "source_id": "mgf",
+      "value": "24 hour"
+     }
+    ],
+    "chosen": "24 hour",
+    "rejected": [
+     {
+      "source_id": "raw",
+      "value": "6 hour"
+     }
+    ],
+    "rule": "correction",
+    "status": "resolved",
+    "note": "The sample ids of runs 05630-05638 repeat ln3086hr of runs 05620-05628; the deposited 24hr peak lists contain exactly runs 05630-05638 and the 6hr peak lists runs 05620-05628."
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method], all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "top 15 DDA"
+  },
+  {
+   "location": "comment[instrument], all rows",
+   "value": "Q Exactive HF",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Raw header instrument"
+  },
+  {
+   "location": "comment[cleavage agent details], all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Trypsin Gold, FASP"
+  },
+  {
+   "location": "comment[label], comment[fraction identifier], all rows",
+   "value": "label free sample, 1",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Label-free, unfractionated"
+  },
+  {
+   "location": "comment[modification parameters], all rows",
+   "value": "Carbamidomethyl fixed; Oxidation, Acetyl protein N-term, Glu->pyro-Glu, Gln->pyro-Glu, Ammonia-loss variable",
+   "source_ids": [
+    "mztab",
+    "paper"
+   ],
+   "evidence": "PRIDE mzTab headers of the deposited PeptideShaker results",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "Carbamidomethyl fixed; Oxidation variable"
+     },
+     {
+      "source_id": "mztab",
+      "value": "Carbamidomethyl fixed; Oxidation, Acetyl protein N-term, Glu->pyro-Glu, Gln->pyro-Glu, Ammonia-loss variable"
+     }
+    ],
+    "chosen": "Carbamidomethyl fixed; Oxidation, Acetyl protein N-term, Glu->pyro-Glu, Gln->pyro-Glu, Ammonia-loss variable",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "Carbamidomethyl fixed; Oxidation variable"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[precursor mass tolerance], all rows",
+   "value": "10 ppm",
+   "source_ids": [
+    "mztab",
+    "paper"
+   ],
+   "evidence": "search tolerance 10 ppm"
+  },
+  {
+   "location": "comment[fragment mass tolerance], all rows",
+   "value": "0.02 Da",
+   "source_ids": [
+    "mztab",
+    "paper"
+   ],
+   "evidence": "search tolerance 0.02 Da"
+  },
+  {
+   "location": "comment[dissociation method], all rows",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Q Exactive HF HCD method"
+  },
+  {
+   "location": "comment[collision energy], all rows",
+   "value": "27 NCE",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Method NCE 27"
+  },
+  {
+   "location": "comment[ms2 mass analyzer], all rows",
+   "value": "orbitrap",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "MS2 resolution 15000 on Q Exactive HF"
+  },
+  {
+   "location": "comment[reduction reagent], all rows",
+   "value": "TCEP",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "10 mM TCEP"
+  },
+  {
+   "location": "comment[alkylation reagent], all rows",
+   "value": "iodoacetamide",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "30 mM IAA"
+  },
+  {
+   "location": "comment[acquisition date], per file",
+   "value": "2017-07-20 to 2017-07-26",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Creation time of each raw header"
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], technology type, all rows",
+   "value": "v2.0.0; ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Annotation metadata"
+  }
+ ],
+ "limitations": [
+  "Runs 05630-05638 carry 6hr in their raw sample ids; they are annotated as 24 hour from the deposited 24hr peak lists.",
+  "Whether the control replicates (co) received DMSO is not stated; they are annotated as control, distinct from the DMSO runs. Their harvest time is not stated.",
+  "Reading co<n>.<m> as biological replicate n, injection m, is from the naming.",
+  "mzid files (1.8-2.7 GB) were not downloaded; modifications and tolerances come from the PRIDE mzTab headers.",
+  "Passage number, authentication and storage temperature are not stated."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[technical replicate]",
+   "reason": "Read from the sample id suffix of the control runs"
+  },
+  {
+   "column": "characteristics[treatment]",
+   "reason": "Meaning of the co control versus the DMSO control is not stated"
+  }
+ ]
+}

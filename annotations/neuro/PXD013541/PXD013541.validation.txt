@@ -1,0 +1,23 @@
+$ sdrf-tools reconcile PXD013541.sdrf.tsv --record evidence/pride.json --accession PXD013541
+PXD013541: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit 0
+$ parse_sdrf validate-sdrf -s PXD013541.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD013541.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD013541.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[compound concentration]']
+Conditions (10): dict_keys(['not available|control', '16 hour|dimethyl sulfoxide', '16 hour|tunicamycin', '16 hour|thapsigargin', '6 hour|dimethyl sulfoxide', '6 hour|tunicamycin', '6 hour|thapsigargin', '24 hour|dimethyl sulfoxide', '24 hour|tunicamycin', '24 hour|thapsigargin'])
+Files per condition: dict_values([6, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 33 times.
+SUCCESS (WARNINGS=1): ../../PXD013541.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD013541.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
