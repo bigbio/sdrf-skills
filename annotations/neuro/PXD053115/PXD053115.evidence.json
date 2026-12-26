@@ -1,0 +1,347 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD053115.sdrf.tsv",
+ "dataset": "PXD053115",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC11787650, doi 10.1016/j.omtn.2024.102442 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "evidence/supp/mmc1.pdf (PMC11787650 supplement: MS methods, Table S1)"
+  },
+  {
+   "id": "mzid",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/ spider.mzidentml_1_2_0.xml.gz of PXD053115 (downloaded and removed after reading)"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "evidence/headers/*.SampleInfo.xml and *.method.xml from the 9 deposited .d.zip files"
+  },
+  {
+   "id": "cello",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_0470"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, assay name rows 1-9",
+   "value": "S23041-<group>-<n>",
+   "source_ids": [
+    "files",
+    "hdr"
+   ],
+   "evidence": "SampleID in SampleInfo.xml equals the file name stem prefix"
+  },
+  {
+   "location": "comment[data file] rows 1-9",
+   "value": "9 .d.zip files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "all deposited raw files"
+  },
+  {
+   "location": "characteristics[organism] rows 1-9",
+   "value": "Mus musculus",
+   "source_ids": [
+    "paper",
+    "pride",
+    "cello"
+   ],
+   "evidence": "mouse N2a neuroblastoma cells; search against mouse Uniprot"
+  },
+  {
+   "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name] rows 1-9",
+   "value": "Neuro-2a, CVCL_0470",
+   "source_ids": [
+    "paper",
+    "cello"
+   ],
+   "evidence": "\"mouse N2a neuroblastoma cells (ATCC #CCL-131)\"; EGFP immunoprecipitated from N2a cells for MS"
+  },
+  {
+   "location": "characteristics[organism part], characteristics[cell type] rows 1-9",
+   "value": "peripheral nervous system; neural crest derived neuroblast",
+   "source_ids": [
+    "cello",
+    "ols"
+   ],
+   "evidence": "Cellosaurus derived-from site UBERON:0000010, cell type CL:0002676"
+  },
+  {
+   "location": "characteristics[disease] rows 1-9",
+   "value": "neuroblastoma",
+   "source_ids": [
+    "cello",
+    "paper"
+   ],
+   "evidence": "Cellosaurus: mouse neuroblastoma"
+  },
+  {
+   "location": "characteristics[strain or breed], characteristics[sex] rows 1-9",
+   "value": "A/J; male",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Breed A/J; sex male"
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-9",
+   "value": "not applicable",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "cell line"
+  },
+  {
+   "location": "characteristics[material type] rows 1-9",
+   "value": "cell line",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "N2a"
+  },
+  {
+   "location": "characteristics[sample type] rows 1-9",
+   "value": "study sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "experimental immunoprecipitates"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-9",
+   "value": "1-3",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "n = 3 biological replicates per cell line; file suffix 1-3"
+  },
+  {
+   "location": "characteristics[sample material] rows 1-3",
+   "value": "SDS-PAGE gel band of immunoprecipitated EGFP-polyQ",
+   "source_ids": [
+    "paper",
+    "mzid"
+   ],
+   "evidence": "paper: EGFP-polyQ bands excised for MS from tRNAAlaCUG cells; the Ala runs have EGFP peptides"
+  },
+  {
+   "location": "characteristics[sample material] rows 4-9",
+   "value": "SDS-PAGE gel band",
+   "source_ids": [
+    "supp",
+    "pride"
+   ],
+   "evidence": "in-gel digested samples; no source ties the Ser or WT runs to an EGFP-polyQ band"
+  },
+  {
+   "location": "characteristics[enrichment process] rows 1-9",
+   "value": "GFP-Trap immunoprecipitation",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "GFP-Trap Agarose kit"
+  },
+  {
+   "location": "characteristics[expressed tRNA], factor value[expressed tRNA] rows 1-3",
+   "value": "tRNA-Ala-CUG",
+   "source_ids": [
+    "files",
+    "paper",
+    "supp"
+   ],
+   "evidence": "Ala in file name; MS compared cells expressing tRNAAlaCUG with no additional tRNA"
+  },
+  {
+   "location": "characteristics[expressed tRNA], factor value[expressed tRNA] rows 4-6",
+   "value": "tRNA-Ser",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Ser in file name; paper studies tRNASer variants (AGA, UUG, CUG) but the MS text does not describe the Ser samples, so the variant is not stated"
+  },
+  {
+   "location": "characteristics[expressed tRNA], factor value[expressed tRNA] rows 7-9",
+   "value": "not available",
+   "source_ids": [
+    "files",
+    "paper",
+    "mzid"
+   ],
+   "evidence": "\"WT\" is not defined by any source; the WT runs have 0, 0, 1 EGFP PSMs, unlike the EGFP-23Q no-additional-tRNA control of the paper"
+  },
+  {
+   "location": "technology type rows 1-9",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS"
+  },
+  {
+   "location": "comment[label] rows 1-9",
+   "value": "label free sample",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "no labelling"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-9",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "one gel band per sample"
+  },
+  {
+   "location": "comment[fractionation method] rows 1-9",
+   "value": "Gel electrophoresis",
+   "source_ids": [
+    "paper",
+    "supp"
+   ],
+   "evidence": "SDS-PAGE, in-gel digestion"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-9",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "pride",
+    "supp",
+    "hdr"
+   ],
+   "evidence": "PASEF mode, data-dependent"
+  },
+  {
+   "location": "comment[instrument] rows 1-9",
+   "value": "timsTOF Pro",
+   "source_ids": [
+    "hdr",
+    "supp",
+    "pride"
+   ],
+   "evidence": "method configuration timsTOF_Pro"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-9",
+   "value": "PepsinA",
+   "source_ids": [
+    "supp",
+    "mzid"
+   ],
+   "evidence": "in-gel digested overnight with pepsin; mzid enzyme Pepsin (pH 1.3), semi-specific"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-9",
+   "value": "Carbamidomethyl C fixed; Deamidated NQ, Oxidation M, Gln->Ala Q variable",
+   "source_ids": [
+    "supp",
+    "mzid"
+   ],
+   "evidence": "supplement search settings; Q-A mutation identified as -57.02 Da shift from Q"
+  },
+  {
+   "location": "comment[dissociation method] rows 1-9",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "hdr",
+    "supp"
+   ],
+   "evidence": "PASEF collision cell"
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-9",
+   "value": "20 ppm",
+   "source_ids": [
+    "mzid",
+    "supp"
+   ],
+   "evidence": "ParentTolerance 20 ppm"
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-9",
+   "value": "0.05 Da",
+   "source_ids": [
+    "mzid",
+    "supp"
+   ],
+   "evidence": "FragmentTolerance 0.05 Da"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-9",
+   "value": "time-of-flight",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "timsTOF"
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-9",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "supp",
+    "pride"
+   ],
+   "evidence": "10 mM DTT"
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-9",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "supp",
+    "pride"
+   ],
+   "evidence": "55 mM iodoacetamide"
+  },
+  {
+   "location": "comment[acquisition date] rows 1-9",
+   "value": "2023-11-17 / 2023-11-18",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "CreationDateTime"
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool]",
+   "value": "v2.0.0; ms-proteomics 2.0.0, vertebrates 1.1.0, cell-lines 1.1.0; sdrf-skills 0.3.0",
+   "source_ids": [
+    "ols"
+   ],
+   "evidence": "versions of this run"
+  }
+ ],
+ "limitations": [
+  "The EGFP-HTTexon1 construct (23Q or 74Q) of each file is not stated, so no column records it; the paper reports MS results for EGFP-23Q and low coverage for 74Q.",
+  "The Ser samples are not described in the paper; which tRNASer anticodon variant they express is not stated.",
+  "What \"WT\" denotes is not stated; rows 7-9 must not be used as the EGFP-23Q no-additional-tRNA control.",
+  "The Ser and WT runs have almost no EGFP peptides; GFP-Trap immunoprecipitation is taken from the paper MS method, which describes only no-additional-tRNA and tRNAAlaCUG cells.",
+  "Collision energy is a linear mobility ramp (27 eV at 0.85 to 45 eV at 1.30 V.s/cm2; method files and supplement); the SDRF value form has no ramp notation, so the column is omitted."
+ ]
+}
