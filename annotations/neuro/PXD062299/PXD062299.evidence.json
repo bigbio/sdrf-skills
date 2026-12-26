@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "2552cd4d61ac066076175a504675eee6fec02dc68318130f6e9b32eda5607648",
+ "artifact_sha256": "b3a85c99714a1a3cefa06e126dbb397be4448ecbffedad9bdb9f845be6b597d9",
  "schema_version": 1,
  "artifact": "PXD062299.sdrf.tsv",
  "dataset": "PXD062299",
@@ -28,6 +28,11 @@
    "id": "spec",
    "kind": "specification",
    "location": "spec/sdrf-proteomics"
+  },
+  {
+   "id": "si",
+   "kind": "publication",
+   "location": "https://doi.org/10.1021/acssensors.5c03211.s001 (figshare file 60413959; evidence/si/si.pdf)"
   }
  ],
  "claims": [
@@ -58,15 +63,6 @@
    "evidence": "AD mouse brain tissue."
   },
   {
-   "location": "characteristics[biological replicate] rows 1-3",
-   "value": "1; 2; 3",
-   "source_ids": [
-    "files",
-    "search"
-   ],
-   "evidence": "Three parallel runs named X_1..X_3, each its own Spectronaut condition; whether they are biological or technical replicates is not stated."
-  },
-  {
    "location": "characteristics[disease] rows 1-3",
    "value": "Alzheimer disease",
    "source_ids": [
@@ -80,9 +76,10 @@
    "value": "CR-alkyne-labelled, click-enriched amyloid deposits",
    "source_ids": [
     "pride",
-    "abstract"
+    "abstract",
+    "si"
    ],
-   "evidence": "CR-alkyne labels amyloid deposits, captured and enriched by click chemistry."
+   "evidence": "CR-alkyne labels amyloid deposits, captured and enriched by click chemistry. SI section 2.7: labelled tissue sections lysed, biotin-azide clicked, enriched on streptavidin."
   },
   {
    "location": "comment[data file] rows 1-3",
@@ -213,16 +210,42 @@
   },
   {
    "location": "comment[sdrf annotation tool] rows 1-3",
-   "value": "NT=sdrf-skills;VV=v1.0.0",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
    "source_ids": [
     "spec"
    ],
-   "evidence": "SDRF metadata."
+   "evidence": "sdrf-skills bundle version 0.3.0 (.claude-plugin/plugin.json)."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-3",
+   "value": "1; 2; 3",
+   "source_ids": [
+    "si",
+    "files",
+    "search"
+   ],
+   "evidence": "SI section 2.7: \"The experiment was performed in triplicate\"; Table S2: \"iBAQ intensity (three biological repeats)\". All 138 Table S2 proteins are present in each of the three deposited runs. The numbering 1-3 follows the run names X_1..X_3."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-3",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "SI section 2.7: \"10.0 mM dithiothreitol was added ... 1 h\"."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-3",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "SI section 2.7: \"alkylation was performed by adding 20.0 mM iodoacetamide\"."
   }
  ],
  "limitations": [
-  "Full text of the publication is closed access (abstract only): mouse strain/model, age, sex and probe protocol are not available.",
-  "Whether the three runs are biological replicates or repeated preparations/injections is not stated; numbered 1-3 as distinct samples.",
+  "Main text of the publication is closed access (abstract and open supporting information read): mouse strain/model, age and sex are not available from them.",
+  "The supporting information states triplicate / three biological repeats but gives no run-to-repeat table; biological replicate 1-3 follows the run names. Animal identifiers are not given.",
   "Collision energy and tolerances omitted (Spectronaut dynamic tolerances; .d method not read).",
   "Search specificity was Trypsin/P; the cleavage column gives the enzyme used (trypsin)."
  ],
@@ -232,15 +255,16 @@
    "reason": "paywall",
    "columns": [
     "characteristics[strain or breed]",
-    "characteristics[biological replicate]"
+    "characteristics[sex]",
+    "characteristics[developmental stage]"
    ]
   }
  ],
  "uncertainties": [
   {
-   "column": "characteristics[biological replicate]",
-   "reason": "replicate type not stated",
-   "candidate_sources": "publication supplement"
+   "column": "characteristics[organism part]",
+   "reason": "The runs contain all 138 proteins of SI Table S2 (cortex amyloid deposits) and few of Table S1 (whole brain), which suggests cortex, but no source maps the deposited files to either table; brain is kept.",
+   "candidate_sources": "main text or submitter"
   }
  ]
 }
