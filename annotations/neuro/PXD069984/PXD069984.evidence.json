@@ -1,0 +1,563 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD069984.sdrf.tsv",
+ "dataset": "PXD069984",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "sheet",
+   "kind": "data-repository",
+   "location": "evidence/dep/Sample_List_AGDP_2501.xlsx"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/"
+  },
+  {
+   "id": "tdf",
+   "kind": "raw-file",
+   "location": "work/meta/"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "sample sheet name (organoid sample 69/70, juvenile sample 74)",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Sample_List_AGDP_2501.xlsx: Sample ID, Experiment Group, Technical Replicate, Raw File, Name in Analysis"
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Human iPSC cultures and human brain tissue"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "brain; frontal pole (juvenile)",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Brain tissue models and brain tissue; juvenile cortex from the frontal pole"
+  },
+  {
+   "location": "characteristics[cell type] column 1 all rows",
+   "value": "neuron / not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "iPSC neurons (iNE) in 3BTM and 2D; organoid and tissue composition not annotated"
+  },
+  {
+   "location": "characteristics[cell type] column 2 all rows",
+   "value": "astrocyte / not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "iPSC astrocytes (iAS)"
+  },
+  {
+   "location": "characteristics[cell type] column 3 all rows",
+   "value": "microglial cell / not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "iPSC microglia added on day 15, so absent from the 3-day samples"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-5 (cultures), sample number for organoid and fetal",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Name in Analysis suffix; n experiments with three 3BTMs pooled"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "normal",
+   "source_ids": [
+    "paper",
+    "cellosaurus"
+   ],
+   "evidence": "WT iPSC lines and control brain tissue; Abeta-exposed cultures are an in vitro perturbation",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "normal"
+     },
+     {
+      "source_id": "cellosaurus",
+      "value": "Alzheimer disease 3 (7889SA donor)"
+     }
+    ],
+    "chosen": "normal",
+    "rejected": [
+     {
+      "source_id": "cellosaurus",
+      "value": "Alzheimer disease 3 (7889SA donor)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The study uses 7889SA2 as a WT line; Cellosaurus CVCL_AD15 lists a familial AD disease term for the 7889SA line"
+   }
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "fetal stage / juvenile stage / not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Fetal donors GW15 and GW17, 6-year-old juvenile donor; cultures not applicable"
+  },
+  {
+   "location": "characteristics[sex] all rows",
+   "value": "male / female / not available",
+   "source_ids": [
+    "cellosaurus",
+    "paper"
+   ],
+   "evidence": "Donor sex of the iPSC line or tissue donor"
+  },
+  {
+   "location": "characteristics[age] all rows",
+   "value": "17Y8M, 55Y-59Y, 6Y or not available",
+   "source_ids": [
+    "cellosaurus",
+    "paper"
+   ],
+   "evidence": "Donor age from Cellosaurus (7889SA, KOLF2.1J) and the paper (juvenile 6 years); A18944 cord blood and fetal pieces not available"
+  },
+  {
+   "location": "characteristics[source cell line] all rows",
+   "value": "7889SA2, A18944, KOLF2.1J; not available (organoids); not applicable (tissue)",
+   "source_ids": [
+    "paper",
+    "sheet"
+   ],
+   "evidence": "Sheet group SA2/A18/KOLF; organoid lines GM05399/409B2 are not mapped to organoid 1/2"
+  },
+  {
+   "location": "characteristics[source cell line accession] all rows",
+   "value": "CVCL_AD15, CVCL_RM92, CVCL_B5P3",
+   "source_ids": [
+    "paper",
+    "cellosaurus"
+   ],
+   "evidence": "RRIDs given in the paper"
+  },
+  {
+   "location": "characteristics[source cell line name] all rows",
+   "value": "Cellosaurus ID line",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus API ID field"
+  },
+  {
+   "location": "characteristics[individual] all rows",
+   "value": "juvenile_donor_1 / not available / not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "One juvenile donor; fetal pieces not mapped to donors"
+  },
+  {
+   "location": "characteristics[pooled sample] all rows",
+   "value": "pooled (3BTM) / not pooled (tissue) / not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Three 3BTMs pooled for each sample"
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "3D brain tissue model, 2D co-culture, neural organoid, fetal or juvenile brain tissue",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Experiment Group column"
+  },
+  {
+   "location": "characteristics[culture age] all rows",
+   "value": "3 days, 3 months, 90 days, not available, not applicable",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Group names give 3 days/3 months; organoids collected on day 90; collection age of the Abeta experiment is not stated"
+  },
+  {
+   "location": "characteristics[treatment] all rows",
+   "value": "untreated / synthetic amyloid beta 1-42 (with or without aducanumab)",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Experiment Group; paper says compared to untreated cultures"
+  },
+  {
+   "location": "characteristics[treatment duration] all rows",
+   "value": "2 weeks / 4 weeks / not applicable",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Aducanumab duration from group names"
+  },
+  {
+   "location": "factor value[sample material] all rows",
+   "value": "same as characteristics[sample material]",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Compared variables"
+  },
+  {
+   "location": "factor value[source cell line] all rows",
+   "value": "same as characteristics[source cell line]",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Compared variables"
+  },
+  {
+   "location": "factor value[culture age] all rows",
+   "value": "same as characteristics[culture age]",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Compared variables"
+  },
+  {
+   "location": "factor value[treatment] all rows",
+   "value": "same as characteristics[treatment]",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Compared variables"
+  },
+  {
+   "location": "factor value[treatment duration] all rows",
+   "value": "same as characteristics[treatment duration]",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Compared variables"
+  },
+  {
+   "location": "characteristics[sample type] all rows",
+   "value": "study sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "All are experimental samples"
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "cell / tissue / not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cultured cells, organoids, brain tissue"
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Technical Replicate column; JB three replicates, organoids two"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "diaPASEF",
+   "source_ids": [
+    "pride",
+    "paper",
+    "tdf"
+   ],
+   "evidence": "diaPASEF; DiaFrameMsMsWindows present in analysis.tdf"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "timsTOF Pro",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "GlobalMetadata InstrumentName in every run"
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "per run",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "GlobalMetadata AcquisitionDateTime of each run"
+  },
+  {
+   "location": "comment[scan window lower limit] all rows",
+   "value": "350",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "Lowest diaPASEF isolation window edge"
+  },
+  {
+   "location": "comment[scan window upper limit] all rows",
+   "value": "1001",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "Highest diaPASEF isolation window edge"
+  },
+  {
+   "location": "comment[ms1 scan range] all rows",
+   "value": "100m/z-1700m/z",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "MzAcqRangeLower/Upper"
+  },
+  {
+   "location": "comment[ms min im] all rows",
+   "value": "0.6",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "OneOverK0AcqRangeLower"
+  },
+  {
+   "location": "comment[ms max im] all rows",
+   "value": "1.45",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "OneOverK0AcqRangeUpper"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "timsTOF PASEF fragmentation with per-window collision energy (20-52.36 eV)"
+  },
+  {
+   "location": "comment[modification parameters] column 1 all rows",
+   "value": "Carbamidomethyl C Fixed",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "DIA-NN settings"
+  },
+  {
+   "location": "comment[modification parameters] column 2 all rows",
+   "value": "Oxidation M Variable",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "DIA-NN settings"
+  },
+  {
+   "location": "comment[modification parameters] column 3 all rows",
+   "value": "Acetyl Protein N-term Variable",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "DIA-NN settings"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Label-free quantification"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Single-shot, no fractionation"
+  },
+  {
+   "location": "comment[isolation window width] all rows",
+   "value": "26",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "analysis.tdf DiaFrameMsMsWindows IsolationWidth",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "tdf",
+      "value": "26"
+     },
+     {
+      "source_id": "paper",
+      "value": "27"
+     }
+    ],
+    "chosen": "26",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "27"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Raw acquisition table outranks the methods text"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Lys-C and Trypsin",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "0.2 ug LysC and 0.2 ug trypsin"
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "15 mM DTT"
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "60 mM IAA"
+  },
+  {
+   "location": "assay name",
+   "value": "raw file stem",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "Deposited file list and specification"
+  },
+  {
+   "location": "technology type",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "Deposited file list and specification"
+  },
+  {
+   "location": "comment[data file]",
+   "value": "deposited .d.zip",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "Deposited file list and specification"
+  },
+  {
+   "location": "comment[sdrf version]",
+   "value": "v2.0.0",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "Deposited file list and specification"
+  },
+  {
+   "location": "comment[sdrf template]",
+   "value": "ms-proteomics, human, dia-acquisition",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "Deposited file list and specification"
+  },
+  {
+   "location": "comment[sdrf annotation tool]",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "Deposited file list and specification"
+  }
+ ],
+ "limitations": [
+  "Mass tolerances were optimised by DIA-NN and are omitted.",
+  "Collision energy ramps with ion mobility (20-52.36 eV) and is not written.",
+  "Europe PMC supplementary archive was truncated and not read.",
+  "Organoid samples are not mapped to the GM05399 / 409B2 lines; fetal pieces are not mapped to the GW15/GW17 donors.",
+  "PRIDE states the 75 min gradient while the paper assigns it to dataset 3 and 120 min to datasets 1-2; raw run length is 75 min.",
+  "Community repository lookup returned 403."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[cell type]",
+   "reason": "composition of 2D co-cultures and of 3-day samples follows the culture protocol, not a per-sample statement",
+   "candidate_sources": [
+    "paper supplement"
+   ]
+  },
+  {
+   "column": "characteristics[culture age]",
+   "reason": "not stated for the Abeta experiment samples",
+   "candidate_sources": [
+    "paper supplement"
+   ]
+  }
+ ]
+}

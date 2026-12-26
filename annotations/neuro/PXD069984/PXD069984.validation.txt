@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD069984.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: synthetic amyloid beta 1-42 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: synthetic amyloid beta 1-42 and aducanumab in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: fetal stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo; it is a related, broad or narrow synonym of 'late embryonic stage' (UBERON:0007220), not an exact one: use that label if it is the term you mean
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD069984.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD069984.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD069984.sdrf.tsv -t2
+Files per condition: dict_values([5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 4, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 78 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 78 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 78 times.
+SUCCESS (WARNINGS=3): ../../PXD069984.sdrf.tsv
+exit 0
