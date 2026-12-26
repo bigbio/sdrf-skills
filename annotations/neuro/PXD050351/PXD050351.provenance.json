@@ -1,0 +1,81 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD050351",
+  "artifact": "PXD050351.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T19:58:56Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gfc9b12e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "f4bfa2a2e1ff6741c2d6b3d8db1a86c089344f7887f90c7f598da764e357bd32",
+      "evidence_sha256": "cba3563835a610ce61c9e3e325967cca4df04fba14e114ad9fb8867281f1858c"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T20:35:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g71c6fb7",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f4bfa2a2e1ff6741c2d6b3d8db1a86c089344f7887f90c7f598da764e357bd32",
+      "sha256_after": "f4bfa2a2e1ff6741c2d6b3d8db1a86c089344f7887f90c7f598da764e357bd32",
+      "evidence_sha256": "cba3563835a610ce61c9e3e325967cca4df04fba14e114ad9fb8867281f1858c",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "8806ed3f814b9ae770c72e6d0d350829ab01f4681dadf8eb9b603319bdbb2cbd",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "series_controls",
+            "location": "characteristics of rows SH-SY5Y_{XMU-MP-1,Luteolin}_{DMSO,PDofPD}",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "vehicle_dose",
+            "location": "characteristics[dose]/factor value[dose], vehicle and second-pulldown rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "missing column comment[technical replicate]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "lysate_treatment",
+            "location": "characteristics[compound], characteristics[exposure duration]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_conflict",
+            "location": "characteristics[disease] and characteristics[organism part] claims",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD047837",
+  "artifact": "PXD047837.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T20:01:38Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gfc9b12e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "a8373b096a15e69a20227f29b5a9c224539fad369e211ddfae550c346ef2484d",
+      "evidence_sha256": "989c3cdad06b1a71ec6c8dc1f80e7cb52897bdfdf41020fa96128fac65e0f3d3"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T20:35:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g71c6fb7",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "a8373b096a15e69a20227f29b5a9c224539fad369e211ddfae550c346ef2484d",
+      "sha256_after": "a8373b096a15e69a20227f29b5a9c224539fad369e211ddfae550c346ef2484d",
+      "evidence_sha256": "989c3cdad06b1a71ec6c8dc1f80e7cb52897bdfdf41020fa96128fac65e0f3d3",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "f423e537e49d802f7ab1baec89c6ff2238f954ccc3e61f7abae27b08ec94ee88",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "vehicle_dose",
+            "location": "characteristics[dose]/factor value[dose], rows with compound dimethyl sulfoxide",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment_duration",
+            "location": "columns (no exposure duration / time after irradiation)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "fragmentation",
+            "location": "comment[dissociation method]/comment[collision energy] rows 1-117",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_conflict",
+            "location": "comment[modification parameters] (Phospho) evidence claim",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

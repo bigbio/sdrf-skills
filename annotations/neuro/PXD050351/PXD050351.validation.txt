@@ -1,0 +1,25 @@
+$ parse_sdrf validate-sdrf -s PXD050351.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit=0
+$ sdrf-tools structure PXD050351.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s ../../PXD050351.sdrf.tsv -t2
+PROCESSING: ../../PXD050351.sdrf.tsv
+Factor columns: ['factor value[compound]', 'factor value[dose]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[exposure duration]']
+Conditions (18): dict_keys(['XMU-MP-1|10 uM|eluate of a kinobead pulldown from cell lysate', 'dimethyl sulfoxide|0 nM|eluate of a kinobead pulldown from cell lysate', 'luteolin|10 nM|eluate of a kinobead pulldown from cell lysate', 'XMU-MP-1|3 uM|eluate of a kinobead pulldown from cell lysate', 'dimethyl sulfoxide|0 nM|eluate of a second kinobead pulldown from the unbound fraction of the vehicle control', 'luteolin|3 nM|eluate of a kinobead pulldown from cell lysate', 'XMU-MP-1|1 uM|eluate of a kinobead pulldown from cell lysate', 'luteolin|10 uM|eluate of a kinobead pulldown from cell lysate', 'XMU-MP-1|300 nM|eluate of a kinobead pulldown from cell lysate', 'luteolin|3 uM|eluate of a kinobead pulldown from cell lysate', 'XMU-MP-1|100 nM|eluate of a kinobead pulldown from cell lysate', 'luteolin|1 uM|eluate of a kinobead pulldown from cell lysate', 'XMU-MP-1|30 nM|eluate of a kinobead pulldown from cell lysate', 'luteolin|300 nM|eluate of a kinobead pulldown from cell lysate', 'XMU-MP-1|10 nM|eluate of a kinobead pulldown from cell lysate', 'luteolin|100 nM|eluate of a kinobead pulldown from cell lysate', 'XMU-MP-1|3 nM|eluate of a kinobead pulldown from cell lysate', 'luteolin|30 nM|eluate of a kinobead pulldown from cell lysate'])
+Files per condition: dict_values([1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 20 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 20 times.
+SUCCESS (WARNINGS=2): ../../PXD050351.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD050351.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD050351.sdrf.tsv --record evidence/pride.json --accession PXD050351
+PXD050351: every annotated value agrees with the deposit record.
+exit=0
