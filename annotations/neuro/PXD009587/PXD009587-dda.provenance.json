@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD009587",
+  "artifact": "PXD009587-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T19:29:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g731b036",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "27e95db0b9947d34135d15eb4f2b4e80177f41cad8376320aa8135c4067ab33d",
+      "evidence_sha256": "c0ff48d08303712c29c11afd05b3d9eb2a17abb5534836cd7027ea779908de05"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T20:11:46Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge5f0ac3",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "27e95db0b9947d34135d15eb4f2b4e80177f41cad8376320aa8135c4067ab33d",
+      "sha256_after": "27e95db0b9947d34135d15eb4f2b4e80177f41cad8376320aa8135c4067ab33d",
+      "evidence_sha256": "c0ff48d08303712c29c11afd05b3d9eb2a17abb5534836cd7027ea779908de05",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "ae774c552dc92a066a82e961b4a29d0ae99723977576e1f74070c17da35bf32c",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "evidence_digest",
+            "location": "PXD009587-dda.evidence.json artifact_sha256",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "mass_tolerance",
+            "location": "comment[precursor mass tolerance] column (absent), library rows HF170424_0538-0549",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_preparation",
+            "location": "characteristics[depletion], comment[reduction reagent], comment[alkylation reagent] rows of serum_pool_IEF",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

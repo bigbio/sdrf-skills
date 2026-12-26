@@ -1,0 +1,30 @@
+$ parse_sdrf validate-sdrf -s PXD058811.sdrf.tsv -t ms-proteomics -t cell-lines --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: immunoprecipitation in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Label 'hcd' / accession 'ms:1000422' in column 'comment[dissociation method]': agreement could not be verified (no live ontology lookup)
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+$ sdrf-tools structure PXD058811.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s PXD058811.sdrf.tsv -t2
+PROCESSING: PXD058811.sdrf.tsv
+Factor columns: ['factor value[cell line]', 'factor value[transfected construct]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[cellosaurus accession]', 'characteristics[immunoprecipitation antibody]', 'characteristics[wash stringency]']
+Conditions (6): dict_keys(['HEK293T|empty vector', 'HEK293T|Bahcc1-HA', 'HEK293T|Bahcc1 delta-BAH-HA', 'Neuro-2a|empty vector', 'Neuro-2a|Bahcc1-HA', 'Neuro-2a|Bahcc1 delta-BAH-HA'])
+Files per condition: dict_values([6, 6, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 24 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 24 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 24 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 9 times.
+SUCCESS (WARNINGS=4): PXD058811.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD058811.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD058811.sdrf.tsv --record evidence/pride.json --accession PXD058811
+PXD058811: every annotated value agrees with the deposit record.
+exit=0

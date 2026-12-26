@@ -1,0 +1,31 @@
+$ parse_sdrf validate-sdrf -s PXD009587-dda.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Invalid value 'SN=patient1_A;SN=patient1_B;SN=patient1_C;SN=patient1_D;SN=patient1_E;SN=patient1_F;SN=patient2_A;SN=patient2_B;SN=patient2_C;SN=patient2_D;SN=patient2_E;SN=patient2_F;SN=patient3_A;SN=patient3_B;SN=patient3_C;SN=patient3_D;SN=patient3_E;SN=patient3_F;SN=patient4_A;SN=patient4_B;SN=patient4_C;SN=patient4_D;SN=patient4_E;SN=patient4_F;SN=patient5_A;SN=patient5_B;SN=patient5_C;SN=patient5_D;SN=patient5_E;SN=patient5_F;SN=patient6_A;SN=patient6_B;SN=patient6_C;SN=patient6_D;SN=patient6_E;SN=patient6_F;SN=patient7_A;SN=patient7_B;SN=patient7_C;SN=patient7_D;SN=patient7_E;SN=patient7_F' - must be one of the allowed values
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Label 'hcd' / accession 'ms:1000422' in column 'comment[dissociation method]': agreement could not be verified (no live ontology lookup)
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+$ sdrf-tools structure PXD009587-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s PXD009587-dda.sdrf.tsv -t2
+PROCESSING: PXD009587-dda.sdrf.tsv
+Factor columns: ['factor value[sampling time point]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[treatment]', 'characteristics[depletion]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[treatment status]']
+Conditions (7): dict_keys(['before radiotherapy', '1 week after start of radiotherapy', '2 weeks after start of radiotherapy', '3 weeks after start of radiotherapy', 'end of radiotherapy', '1 month after end of radiotherapy', 'not applicable'])
+Files per condition: dict_values([7, 7, 7, 7, 7, 7, 12])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 54 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 54 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 42 times.
+SUCCESS (WARNINGS=3): PXD009587-dda.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD009587-dda.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD009587-dda.sdrf.tsv --record evidence/pride.json --accession PXD009587
+PXD009587: 1 value(s) disagree with the deposit record:
+
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin/Lys-C digest but only Trypsin is declared  [missing: Lys-C]
+exit=0
