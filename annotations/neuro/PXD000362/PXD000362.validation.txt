@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD000362.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD000362.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD000362.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD000362/PXD000362.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (6): dict_keys(['CCM1 (KRIT1) shRNA knockdown', 'CCM2 shRNA knockdown', 'CCM3 (PDCD10) shRNA knockdown', 'pLKO.1 empty vector (mock knockdown)', 'not applicable', 'wild type'])
+Files per condition: dict_values([3, 3, 3, 3, 6, 3])
+SUCCESS (WARNINGS=0): /home/user/sdrf-skills/annotations/neuro/PXD000362/PXD000362.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD000362.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD000362.sdrf.tsv --record evidence/pride.json --accession PXD000362
+PXD000362: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit 0

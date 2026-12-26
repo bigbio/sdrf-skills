@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD042592.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD042592.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD042592.sdrf.tsv -t2
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (4): dict_keys(['GAN knockout, transfected with empty vector', 'GAN knockout, transfected with wild-type GAN (GIG-FLAG)', 'GAN knockout, transfected with GAN L309R', 'GAN knockout, transfected with GAN C570Y'])
+Files per condition: dict_values([3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=3): /home/user/sdrf-skills/annotations/neuro/PXD042592/PXD042592.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD042592.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD042592.sdrf.tsv --record evidence/pride.json --accession PXD042592
+PXD042592: every annotated value agrees with the deposit record.
+exit 0
