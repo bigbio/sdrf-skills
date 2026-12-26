@@ -1,0 +1,20 @@
+$ parse_sdrf validate-sdrf -s PXD021082.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: Wistar in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD021082.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD021082.sdrf.tsv --record evidence/pride.json --accession PXD021082
+PXD021082: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD021082.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD021082/PXD021082.sdrf.tsv -t2
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+WARNING: "Reassignment not possible. Skipping." occurred 12 times.
+SUCCESS (WARNINGS=2): /home/user/sdrf-skills/annotations/neuro/PXD021082/PXD021082.sdrf.tsv
+exit 0
