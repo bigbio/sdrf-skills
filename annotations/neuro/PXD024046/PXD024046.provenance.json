@@ -1,0 +1,313 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD024046",
+  "artifact": "PXD024046.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T07:06:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gba6012c",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "ab4034f081f59d91a90f37bf650ada85bd8c6dab6c8dfec48674e7b2ca68a7a2",
+      "evidence_sha256": "479df07650a1bb960e4135948fa2c65881605a5bafdc9fba9713259cda13afba"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T08:05:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ged891c7",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "ab4034f081f59d91a90f37bf650ada85bd8c6dab6c8dfec48674e7b2ca68a7a2",
+      "sha256_after": "ab4034f081f59d91a90f37bf650ada85bd8c6dab6c8dfec48674e7b2ca68a7a2",
+      "evidence_sha256": "479df07650a1bb960e4135948fa2c65881605a5bafdc9fba9713259cda13afba",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "e69a8d95a53fca9b9a2c12517ef8405be438d6343d78bd7230ad1aa2b69bf6b3",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance], comment[fragment mass tolerance], comment[modification parameters] (and Trypsin from the search) on the 6 OB_LPMS/OM_LPMS .d.zip rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "replicate_structure",
+            "location": "characteristics[biological replicate] 4-6 on the LPMS rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "sources[raw]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T08:32:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gd1407d5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "ab4034f081f59d91a90f37bf650ada85bd8c6dab6c8dfec48674e7b2ca68a7a2",
+      "sha256_after": "be707772f2b750f099361ce573be88f3dc6c6b3a5e32c5a31e87e7ae9c5e7417",
+      "evidence_sha256": "3107b0d8131220522a82ce29322d127c2ec0473f2ca8c6bb120cc0b487ec2acb",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]",
+          "comment[precursor mass tolerance]",
+          "comment[fragment mass tolerance]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 36,
+        "runs": [
+          "OB_LPMS_rep1_Slot2-10_1_2107.d.zip",
+          "OB_LPMS_rep2_Slot2-10_1_2108.d.zip",
+          "OB_LPMS_rep3_Slot2-10_1_2109.d.zip",
+          "OM_LPMS_rep1_Slot2-11_1_2111.d.zip",
+          "OM_LPMS_rep2_Slot2-11_1_2112.d.zip",
+          "OM_LPMS_rep3_Slot2-11_1_2113.d.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "4",
+            "to": "1",
+            "cells": 2,
+            "runs": [
+              "OB_LPMS_rep1_Slot2-10_1_2107.d.zip",
+              "OM_LPMS_rep1_Slot2-11_1_2111.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "5",
+            "to": "2",
+            "cells": 2,
+            "runs": [
+              "OB_LPMS_rep2_Slot2-10_1_2108.d.zip",
+              "OM_LPMS_rep2_Slot2-11_1_2112.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "6",
+            "to": "3",
+            "cells": 2,
+            "runs": [
+              "OB_LPMS_rep3_Slot2-10_1_2109.d.zip",
+              "OM_LPMS_rep3_Slot2-11_1_2113.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": "20 ppm",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "OB_LPMS_rep1_Slot2-10_1_2107.d.zip",
+              "OB_LPMS_rep2_Slot2-10_1_2108.d.zip",
+              "OB_LPMS_rep3_Slot2-10_1_2109.d.zip",
+              "OM_LPMS_rep1_Slot2-11_1_2111.d.zip",
+              "OM_LPMS_rep2_Slot2-11_1_2112.d.zip",
+              "OM_LPMS_rep3_Slot2-11_1_2113.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "lpms-precursor"
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": "40 ppm",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "OB_LPMS_rep1_Slot2-10_1_2107.d.zip",
+              "OB_LPMS_rep2_Slot2-10_1_2108.d.zip",
+              "OB_LPMS_rep3_Slot2-10_1_2109.d.zip",
+              "OM_LPMS_rep1_Slot2-11_1_2111.d.zip",
+              "OM_LPMS_rep2_Slot2-11_1_2112.d.zip",
+              "OM_LPMS_rep3_Slot2-11_1_2113.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "lpms-fragment"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "OB_LPMS_rep1_Slot2-10_1_2107.d.zip",
+              "OB_LPMS_rep2_Slot2-10_1_2108.d.zip",
+              "OB_LPMS_rep3_Slot2-10_1_2109.d.zip",
+              "OM_LPMS_rep1_Slot2-11_1_2111.d.zip",
+              "OM_LPMS_rep2_Slot2-11_1_2112.d.zip",
+              "OM_LPMS_rep3_Slot2-11_1_2113.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "lpms-modification"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "OB_LPMS_rep1_Slot2-10_1_2107.d.zip",
+              "OB_LPMS_rep2_Slot2-10_1_2108.d.zip",
+              "OB_LPMS_rep3_Slot2-10_1_2109.d.zip",
+              "OM_LPMS_rep1_Slot2-11_1_2111.d.zip",
+              "OM_LPMS_rep2_Slot2-11_1_2112.d.zip",
+              "OM_LPMS_rep3_Slot2-11_1_2113.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "lpms-modification"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "OB_LPMS_rep1_Slot2-10_1_2107.d.zip",
+              "OB_LPMS_rep2_Slot2-10_1_2108.d.zip",
+              "OB_LPMS_rep3_Slot2-10_1_2109.d.zip",
+              "OM_LPMS_rep1_Slot2-11_1_2111.d.zip",
+              "OM_LPMS_rep2_Slot2-11_1_2112.d.zip",
+              "OM_LPMS_rep3_Slot2-11_1_2113.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "lpms-modification"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "LPMS rows: search settings not available; replicate numbers are the file-name numbers, marked unresolved."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T08:44:02Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gd1407d5",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "be707772f2b750f099361ce573be88f3dc6c6b3a5e32c5a31e87e7ae9c5e7417",
+      "sha256_after": "be707772f2b750f099361ce573be88f3dc6c6b3a5e32c5a31e87e7ae9c5e7417",
+      "evidence_sha256": "3107b0d8131220522a82ce29322d127c2ec0473f2ca8c6bb120cc0b487ec2acb",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "e3cd2ed174a258cd1aa1d37b69e44106225894b51cd0d5100552f087625fed13",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "claim characteristics[organism] conflict observations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_preparation",
+            "location": "cleavage, reduction and alkylation columns on LPMS rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
