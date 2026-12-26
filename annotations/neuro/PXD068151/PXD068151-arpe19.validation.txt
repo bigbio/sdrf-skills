@@ -1,0 +1,38 @@
+$ parse_sdrf validate-sdrf -s PXD068151-arpe19.sdrf.tsv -t ms-proteomics -t dia-acquisition -t human -t cell-lines --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: 3',4'-dihydroxyflavonol, TGF-beta1 and PDGF-BB in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: 3',4'-dihydroxyflavonol in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: TGF-beta1 and PDGF-BB in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 4 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+
+$ sdrf-tools structure PXD068151-arpe19.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD068151-arpe19.sdrf.tsv --record evidence/pride.json --files work/files-arpe19.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD068151-arpe19.sdrf.tsv --record evidence/pride.json --accession PXD068151
+PXD068151: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Rattus norvegicus and never Homo sapiens  [declared 'Homo sapiens']
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Eclipse'  [Orbitrap Exploris 480]
+exit 1
+
+$ parse_sdrf convert-openms -s PXD068151-arpe19.sdrf.tsv -t2
+PROCESSING: PXD068151-arpe19.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[organism part].1', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (4): dict_keys(["3',4'-dihydroxyflavonol, TGF-beta1 and PDGF-BB", "3',4'-dihydroxyflavonol", 'TGF-beta1 and PDGF-BB', 'Drug Vehicle'])
+Files per condition: dict_values([3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 12 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=4): PXD068151-arpe19.sdrf.tsv
+exit 0
