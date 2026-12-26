@@ -1,0 +1,218 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD038442.sdrf.tsv",
+ "dataset": "PXD038442",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "wiff",
+   "kind": "raw-file",
+   "location": "evidence/wiff_headers.tsv"
+  },
+  {
+   "id": "samples",
+   "kind": "search-output",
+   "location": "evidence/samples.xlsx"
+  },
+  {
+   "id": "report",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/12/PXD038442/DIANN_rerun.tsv (first 3 MB)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism], characteristics[strain or breed] (all rows)",
+   "value": "Mus musculus; C57BL/6J",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Stxbp5/5l floxed lines backcrossed to inbred C57Bl/6J; pups of homozygous matings used."
+  },
+  {
+   "location": "characteristics[organism part], characteristics[cell type], characteristics[material type] (all rows)",
+   "value": "hippocampus; hippocampal neuron; cell",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "Primary hippocampal neurons from newborn pups, grown without glia feeder, lysed at DIV12-13."
+  },
+  {
+   "location": "characteristics[developmental stage] (all rows)",
+   "value": "neonate",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "Source animals were newborn pups; the neurons were then cultured to DIV12-13."
+  },
+  {
+   "location": "characteristics[disease] (all rows)",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cultures from healthy animals; the knockout is an experimental perturbation, not a disease."
+  },
+  {
+   "location": "source name, assay name, characteristics[biological replicate], comment[data file], comment[fraction identifier], comment[label] (all rows)",
+   "value": "one unfractionated label-free run per sample, replicates 1-6",
+   "source_ids": [
+    "files",
+    "paper",
+    "report"
+   ],
+   "evidence": "Six samples per genotype numbered 1-6; the MS-DAP analysis treats each as a replicate."
+  },
+  {
+   "location": "comment[instrument], comment[proteomics data acquisition method], comment[acquisition date] (all rows)",
+   "value": "TripleTOF 5600; DIA; per run",
+   "source_ids": [
+    "wiff",
+    "paper"
+   ],
+   "evidence": "Wiff log names TripleTOF 5600; method Micro_SWATH_130min; checksum timestamps give the dates."
+  },
+  {
+   "location": "comment[isolation window width] (all rows)",
+   "value": "8",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "SWATH windows of 8 Da."
+  },
+  {
+   "location": "comment[cleavage agent details] (all rows)",
+   "value": "Trypsin and Lys-C",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "In-gel digestion with Trypsin/Lys-C mix."
+  },
+  {
+   "location": "comment[modification parameters] (all rows)",
+   "value": "Propionamide C fixed; Oxidation M variable",
+   "source_ids": [
+    "paper",
+    "report"
+   ],
+   "evidence": "Methods: propionamide fixed. The DIA-NN report carries (UniMod:24) and (UniMod:35) in modified sequences (first 3 MB)."
+  },
+  {
+   "location": "comment[fragment mass tolerance] (all rows)",
+   "value": "20 ppm",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "DIA-NN searched with 20 ppm mass accuracy."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf annotation tool], comment[sdrf template], technology type (all rows)",
+   "value": "v2.0.0; sdrf-skills; templates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Annotation metadata."
+  },
+  {
+   "id": "genotype-ko",
+   "location": "characteristics[genotype], factor value[genotype] (KO rows)",
+   "value": "Stxbp5/Stxbp5l double knockout",
+   "source_ids": [
+    "paper",
+    "pride",
+    "samples",
+    "files",
+    "wiff"
+   ],
+   "evidence": "Paper and PRIDE: Cre-transduced neurons of floxed Stxbp5/5l cultures are the DKO. samples.xlsx lists ko1-6; file and recorded names agree."
+  },
+  {
+   "id": "genotype-control",
+   "location": "characteristics[genotype], factor value[genotype] (WT rows)",
+   "value": "control (Cre lacking catalytic domain)",
+   "source_ids": [
+    "paper",
+    "pride",
+    "samples",
+    "files",
+    "wiff"
+   ],
+   "evidence": "Paper, Results: control neurons from the same litter express a defective Cre recombinase that lacks the catalytic domain (deltaCre). samples.xlsx lists wt1-6; file and recorded names agree.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "control (Cre lacking catalytic domain)"
+     },
+     {
+      "source_id": "pride",
+      "value": "control (Cre lacking DNA-binding domain)"
+     }
+    ],
+    "chosen": "control (Cre lacking catalytic domain)",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "control (Cre lacking DNA-binding domain)"
+     }
+    ],
+    "status": "resolved",
+    "rule": "design",
+    "note": "Paper text outranks the archive project description for design."
+   }
+  },
+  {
+   "id": "pooling-1",
+   "location": "characteristics[pooled sample] (all rows)",
+   "value": "pooled",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Paper, Methods (neuronal cultures): \"Normally, hippocampi from several pups from one nest were pooled in one culture preparation, which was considered as one biological replicate.\" This is the general culture procedure; the proteomics section does not restate it."
+  },
+  {
+   "id": "techrep-1",
+   "location": "comment[technical replicate] (all rows)",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "wiff"
+   ],
+   "evidence": "Twelve .wiff files for twelve samples; the recorded sample names show one acquisition per sample."
+  }
+ ],
+ "limitations": [
+  "Sex of the pups not stated.",
+  "Scan window limits and collision energy not annotated (SWATHMethod block not decoded).",
+  "Oxidation as variable modification is read from the report, no DIA-NN log is deposited.",
+  "The MS-DAP analysis excluded one replicate per genotype; all 12 runs are annotated.",
+  "Pooling: the paper says hippocampi of several pups of one nest were \"normally\" pooled per culture preparation (one biological replicate); it is not restated for the proteomics cultures, and the number of pups per pool is not stated."
+ ]
+}

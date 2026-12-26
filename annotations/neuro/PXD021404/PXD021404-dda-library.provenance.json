@@ -1,0 +1,242 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD021404",
+  "artifact": "PXD021404-dda-library.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T04:22:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gaca6072",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "de8e8f537e5716f3a7395c6c6bed9f08f66c5336eca08093793e7d7b5dd0ceaa",
+      "evidence_sha256": "a30328b9e3578cf7a64035e542ea51602c270e30470cf90ef2df4b8a8f5ddca9"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T05:31:46Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g229a65a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "de8e8f537e5716f3a7395c6c6bed9f08f66c5336eca08093793e7d7b5dd0ceaa",
+      "sha256_after": "de8e8f537e5716f3a7395c6c6bed9f08f66c5336eca08093793e7d7b5dd0ceaa",
+      "evidence_sha256": "a30328b9e3578cf7a64035e542ea51602c270e30470cf90ef2df4b8a8f5ddca9",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "4fe72d0a71f8e924db8a6d7ac80be9347a120fd495dd744d6781b50eb13bfb48",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "source_conflict",
+            "location": "claim characteristics[genotype], source name: neuron library run N is neuron sample N; rows of 2ndanalysis library files",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_line",
+            "location": "characteristics[cell line] iPSC_pool rows (3 1stanalysis library runs)",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replication",
+            "location": "evidence manifest limitations; iPSC (1stanalysis) biological replicates",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "de8e8f537e5716f3a7395c6c6bed9f08f66c5336eca08093793e7d7b5dd0ceaa",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7842,
+          "completeness.acquisition": 0.6667,
+          "completeness.phenotype": 0.9167,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.75,
+          "validation": true,
+          "ontology.valid": 0.8571,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9375,
+          "reserved.not_available": 0.0541
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "38c59fc03bee5369a5c773cf76b12433b4212bb29eb5d9e30eba12fba8bf79c8",
+        "evidence_sha256": "a30328b9e3578cf7a64035e542ea51602c270e30470cf90ef2df4b8a8f5ddca9"
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T05:36:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g9f9f62d",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "de8e8f537e5716f3a7395c6c6bed9f08f66c5336eca08093793e7d7b5dd0ceaa",
+      "sha256_after": "de8e8f537e5716f3a7395c6c6bed9f08f66c5336eca08093793e7d7b5dd0ceaa",
+      "evidence_sha256": "f6c2ec718255f464255a6a0ae183361a54b93277a8cb3c7a9190d781e6938e08",
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Manifest-only repair of the round-1 review, SDRF unchanged: neuron library pool-versus-sample conflict marked unresolved; EDi001-A fallback for the pooled iPSC rows and the deposited iPSC replicate shortfall added to limitations."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T05:38:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g9f9f62d",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "de8e8f537e5716f3a7395c6c6bed9f08f66c5336eca08093793e7d7b5dd0ceaa",
+      "sha256_after": "de8e8f537e5716f3a7395c6c6bed9f08f66c5336eca08093793e7d7b5dd0ceaa",
+      "evidence_sha256": "fdc16916e39f60720bbc14fd16848a56a53aa449aeea4bb6d3e6fd7c7ee3b77c",
+      "note": "Manifest only, SDRF unchanged: characteristics[genotype] added to uncertainties for the unresolved neuron library conflict."
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T05:47:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g9f9f62d",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "de8e8f537e5716f3a7395c6c6bed9f08f66c5336eca08093793e7d7b5dd0ceaa",
+      "sha256_after": "de8e8f537e5716f3a7395c6c6bed9f08f66c5336eca08093793e7d7b5dd0ceaa",
+      "evidence_sha256": "fdc16916e39f60720bbc14fd16848a56a53aa449aeea4bb6d3e6fd7c7ee3b77c",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "32df37d9b57942f0fddcf5730eaf47a140fb3fa03f3d1d7a9665587a373749d0",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "pooling",
+            "location": "characteristics[pooled sample] neuron rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_conflict",
+            "location": "manifest uncertainties, neuron library rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "pooling",
+            "location": "characteristics[pooled sample] iPSC_pool rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "de8e8f537e5716f3a7395c6c6bed9f08f66c5336eca08093793e7d7b5dd0ceaa",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7842,
+          "completeness.acquisition": 0.6667,
+          "completeness.phenotype": 0.9167,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.75,
+          "validation": true,
+          "ontology.valid": 0.8571,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9375,
+          "reserved.not_available": 0.0541
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "98908c3d34b7a60afc971130c7f74b24ae91c3a987eb2039a4d4396aa45b9b43",
+        "evidence_sha256": "fdc16916e39f60720bbc14fd16848a56a53aa449aeea4bb6d3e6fd7c7ee3b77c"
+      }
+    }
+  ]
+}
