@@ -1,0 +1,36 @@
+$ parse_sdrf validate-sdrf -s PXD056159-dia-qexactive.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: ATV:BACE1 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: IgG RSV control antibody in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: anti-BACE1 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD056159-dia-qexactive.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ rm -rf work/openms && mkdir -p work/openms && cd work/openms && parse_sdrf convert-openms -s ../../PXD056159-dia-qexactive.sdrf.tsv -t2
+PROCESSING: ../../PXD056159-dia-qexactive.sdrf.tsv
+Factor columns: ['factor value[treatment status]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[spiked compound]', 'characteristics[depletion]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[individual]']
+Conditions (8): dict_keys(['post-treatment|ATV:BACE1', 'pre-treatment|ATV:BACE1', 'post-treatment|IgG RSV control antibody', 'pre-treatment|IgG RSV control antibody', 'post-treatment|verubecestat', 'pre-treatment|verubecestat', 'post-treatment|anti-BACE1', 'pre-treatment|anti-BACE1'])
+Files per condition: dict_values([4, 8, 4, 8, 4, 8, 4, 8])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 48 times.
+SUCCESS (WARNINGS=1): ../../PXD056159-dia-qexactive.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD056159-dia-qexactive.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD056159-dia-qexactive.sdrf.tsv --record evidence/pride.json --accession PXD056159
+PXD056159: every annotated value agrees with the deposit record.
+
+exit code: 0
+

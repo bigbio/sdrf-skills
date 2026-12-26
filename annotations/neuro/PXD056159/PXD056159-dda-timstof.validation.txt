@@ -1,0 +1,36 @@
+$ parse_sdrf validate-sdrf -s PXD056159-dda-timstof.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+
+exit code: 0
+
+$ sdrf-tools structure PXD056159-dda-timstof.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ rm -rf work/openms && mkdir -p work/openms && cd work/openms && parse_sdrf convert-openms -s ../../PXD056159-dda-timstof.sdrf.tsv -t2
+PROCESSING: ../../PXD056159-dda-timstof.sdrf.tsv
+Factor columns: ['factor value[treatment status]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[spiked compound]', 'characteristics[depletion]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[individual]']
+Conditions (2): dict_keys(['post-treatment', 'pre-treatment'])
+Files per condition: dict_values([4, 4])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 8 times.
+SUCCESS (WARNINGS=1): ../../PXD056159-dda-timstof.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD056159-dda-timstof.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD056159-dda-timstof.sdrf.tsv --record evidence/pride.json --accession PXD056159
+PXD056159: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'glutamyl endopeptidase' but the record's digest names Trypsin, Lys-C
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin/Lys-C digest but only glutamyl endopeptidase is declared  [missing: Trypsin, Lys-C]
+
+exit code: 1
+
