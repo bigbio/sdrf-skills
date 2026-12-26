@@ -1,0 +1,1041 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD068150",
+  "artifact": "PXD068150.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T17:00:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g40af22b",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "2724011b8f743842e196740f97c0b33c53656672f90adb19784411883611b9cf",
+      "evidence_sha256": "91619a43d8a53e016775f96f115be10ab85b0c72c79d1ce54be3b48fb6460a5c"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T17:27:24Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g5b2ac93",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "2724011b8f743842e196740f97c0b33c53656672f90adb19784411883611b9cf",
+      "sha256_after": "2724011b8f743842e196740f97c0b33c53656672f90adb19784411883611b9cf",
+      "evidence_sha256": "91619a43d8a53e016775f96f115be10ab85b0c72c79d1ce54be3b48fb6460a5c",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "31f639bc5fb995f743a5f1fab02788f0e7c1c253960d0fb55d82aa2fa90062db",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "source name, all rows of iPSC1-global_*/iPSC1-TiO2_* and neuron-global_*/neuron-TiO2_* (36 samples under 72 names)",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "manifest claim comment[instrument]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "S20230310-30_FTMSms2hcd.raw (not in SDRF)",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "comment[technical replicate] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_line",
+            "location": "characteristics[cell line], rows with TBK1 G217R REV/WT",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "2724011b8f743842e196740f97c0b33c53656672f90adb19784411883611b9cf",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8525,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.75,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.5135,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8889,
+          "reserved.not_available": 0.0243
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "90715b1283174b27edafce34f8f742240e15f68ac479671ab3053610b5a73a50",
+        "evidence_sha256": "91619a43d8a53e016775f96f115be10ab85b0c72c79d1ce54be3b48fb6460a5c"
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T17:33:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g42d3723",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "2724011b8f743842e196740f97c0b33c53656672f90adb19784411883611b9cf",
+      "sha256_after": "6350bfe3bfe44b39e0200f5664c40b8f1488a328eaaa0abe14b1498117b8eb09",
+      "evidence_sha256": "af088fb5bf52a6be77d3b87c0c4722cfd083a22b519a1fa587e7743d5c9f3300",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[cell line]",
+          "comment[technical replicate]",
+          "comment[fraction identifier]"
+        ],
+        "cells_changed": 7902,
+        "runs": [
+          "Y20221117-32_FTMSms2hcd.raw",
+          "Y20221117-33_FTMSms2hcd.raw",
+          "Y20221117-34_FTMSms2hcd.raw",
+          "Y20221117-35_FTMSms2hcd.raw",
+          "Y20221117-36_FTMSms2hcd.raw",
+          "Y20221117-37_FTMSms2hcd.raw",
+          "Y20221117-38_FTMSms2hcd.raw",
+          "Y20221117-39_FTMSms2hcd.raw",
+          "Y20221117-40_FTMSms2hcd.raw",
+          "Y20221117-41_FTMSms2hcd.raw",
+          "S20230310-03_FTMSms2hcd.raw",
+          "S20230310-04_FTMSms2hcd.raw",
+          "S20230310-05_FTMSms2hcd.raw",
+          "S20230310-06_FTMSms2hcd.raw",
+          "S20230310-07_FTMSms2hcd.raw",
+          "S20230310-08_FTMSms2hcd.raw",
+          "S20230310-09_FTMSms2hcd.raw",
+          "S20230310-10_FTMSms2hcd.raw",
+          "S20230310-11_FTMSms2hcd.raw",
+          "S20230310-13_FTMSms2hcd.raw",
+          "S20230310-14_FTMSms2hcd.raw",
+          "S20230310-15_FTMSms2hcd.raw",
+          "S20230310-16_FTMSms2hcd.raw",
+          "S20230310-17_FTMSms2hcd.raw",
+          "S20230310-18_FTMSms2hcd.raw",
+          "S20230310-19_FTMSms2hcd.raw",
+          "S20230310-20_FTMSms2hcd.raw",
+          "S20230310-21_FTMSms2hcd.raw",
+          "S20230310-22_FTMSms2hcd.raw",
+          "S20230310-23_FTMSms2hcd.raw",
+          "S20230310-25_FTMSms2hcd.raw",
+          "S20230310-26_FTMSms2hcd.raw",
+          "S20230310-27_FTMSms2hcd.raw",
+          "S20230310-28_FTMSms2hcd.raw",
+          "S20230310-29_FTMSms2hcd.raw",
+          "S20230310-31_FTMSms2hcd.raw",
+          "S20230310-32_FTMSms2hcd.raw",
+          "S20230310-33_FTMSms2hcd.raw",
+          "S20230310-34_FTMSms2hcd.raw",
+          "S20230310-35_FTMSms2hcd.raw",
+          "S20230310-36_FTMSms2hcd.raw",
+          "S20230310-38_FTMSms2hcd.raw",
+          "S20230310-39_FTMSms2hcd.raw",
+          "S20230310-40_FTMSms2hcd.raw",
+          "S20230310-41_FTMSms2hcd.raw",
+          "S20230310-42_FTMSms2hcd.raw",
+          "S20230310-43_FTMSms2hcd.raw",
+          "S20230310-55_FTMSms2hcd.raw",
+          "S20230310-56_FTMSms2hcd.raw",
+          "S20230310-57_FTMSms2hcd.raw",
+          "S20230310-58_FTMSms2hcd.raw",
+          "S20230310-59_FTMSms2hcd.raw",
+          "S20230310-61_FTMSms2hcd.raw",
+          "S20230310-62_FTMSms2hcd.raw",
+          "S20230310-63_FTMSms2hcd.raw",
+          "S20230310-64_FTMSms2hcd.raw",
+          "S20230310-65_FTMSms2hcd.raw",
+          "S20230310-66_FTMSms2hcd.raw",
+          "Y20230831-03_FTMSms2hcd.raw",
+          "Y20230831-04_FTMSms2hcd.raw",
+          "Y20230831-05_FTMSms2hcd.raw",
+          "Y20230831-06_FTMSms2hcd.raw",
+          "Y20230831-07_FTMSms2hcd.raw",
+          "Y20230831-08_FTMSms2hcd.raw",
+          "Y20230831-09_FTMSms2hcd.raw",
+          "Y20230831-10_FTMSms2hcd.raw",
+          "Y20230831-11_FTMSms2hcd.raw",
+          "Y20230831-12_FTMSms2hcd.raw",
+          "Y20230831-13_FTMSms2hcd.raw",
+          "Y20230831-16_FTMSms2hcd.raw",
+          "Y20230831-17_FTMSms2hcd.raw",
+          "Y20230831-18_FTMSms2hcd.raw",
+          "Y20230831-19_FTMSms2hcd.raw",
+          "Y20230831-20_FTMSms2hcd.raw",
+          "Y20230831-21_FTMSms2hcd.raw",
+          "Y20230831-22_FTMSms2hcd.raw",
+          "Y20230831-23_FTMSms2hcd.raw",
+          "Y20230831-24_FTMSms2hcd.raw",
+          "Y20230831-25_FTMSms2hcd.raw",
+          "Y20230831-26_FTMSms2hcd.raw",
+          "Y20230831-27_FTMSms2hcd.raw",
+          "Y20230831-28_FTMSms2hcd.raw",
+          "Y20230831-29_FTMSms2hcd.raw",
+          "Y20230831-30_FTMSms2hcd.raw",
+          "Y20230831-31_FTMSms2hcd.raw",
+          "Y20230831-32_FTMSms2hcd.raw",
+          "Y20230831-33_FTMSms2hcd.raw",
+          "Y20230831-34_FTMSms2hcd.raw",
+          "Y20230831-35_FTMSms2hcd.raw",
+          "Y20230831-36_FTMSms2hcd.raw",
+          "Y20230831-37_FTMSms2hcd.raw",
+          "Y20230831-38_FTMSms2hcd.raw",
+          "Y20230831-39_FTMSms2hcd.raw",
+          "Y20230831-40_FTMSms2hcd.raw",
+          "Y20230831-41_FTMSms2hcd.raw",
+          "Y20230831-42_FTMSms2hcd.raw",
+          "Y20230831-43_FTMSms2hcd.raw",
+          "Y20230831-44_FTMSms2hcd.raw",
+          "Y20230831-45_FTMSms2hcd.raw",
+          "Y20230831-45-2_FTMSms2hcd.raw",
+          "Y20230831-46_FTMSms2hcd.raw",
+          "Y20230831-47_FTMSms2hcd.raw",
+          "Y20230831-48_FTMSms2hcd.raw",
+          "Y20230831-49_FTMSms2hcd.raw",
+          "Y20230831-50_FTMSms2hcd.raw",
+          "Y20230831-51_FTMSms2hcd.raw",
+          "Y20230831-52_FTMSms2hcd.raw",
+          "Y20230831-53_FTMSms2hcd.raw",
+          "Y20230831-54_FTMSms2hcd.raw",
+          "Y20230831-55_FTMSms2hcd.raw",
+          "Y20230831-56_FTMSms2hcd.raw",
+          "Y20230831-57_FTMSms2hcd.raw",
+          "Y20230831-58_FTMSms2hcd.raw",
+          "Y20230831-59_FTMSms2hcd.raw",
+          "Y20230831-60_FTMSms2hcd.raw",
+          "Y20230831-61_FTMSms2hcd.raw",
+          "Y20230831-62_FTMSms2hcd.raw",
+          "Y20230831-63_FTMSms2hcd.raw",
+          "Z20241118-03_FTMSms2hcd.raw",
+          "Z20241118-04_FTMSms2hcd.raw",
+          "Z20241118-05_FTMSms2hcd.raw",
+          "Z20241118-06_FTMSms2hcd.raw",
+          "Z20241118-07_FTMSms2hcd.raw",
+          "Z20241118-08_FTMSms2hcd.raw",
+          "Z20241118-09_FTMSms2hcd.raw",
+          "Z20241118-10_FTMSms2hcd.raw",
+          "Z20241118-11_FTMSms2hcd.raw",
+          "Z20241118-12_FTMSms2hcd.raw",
+          "Z20241118-13_FTMSms2hcd.raw",
+          "Z20241118-14_FTMSms2hcd.raw",
+          "Z20241118-38_FTMSms2hcd.raw",
+          "Z20241118-39_FTMSms2hcd.raw",
+          "Z20241118-40_FTMSms2hcd.raw",
+          "Z20241118-41_FTMSms2hcd.raw",
+          "Z20241118-42_FTMSms2hcd.raw",
+          "Z20241118-43_FTMSms2hcd.raw",
+          "Z20241118-45_FTMSms2hcd.raw",
+          "Z20241126-03_FTMSms2hcd.raw",
+          "Z20241126-04_FTMSms2hcd.raw",
+          "Z20241126-05_FTMSms2hcd.raw",
+          "Z20241126-06_FTMSms2hcd.raw",
+          "Z20241126-07_FTMSms2hcd.raw",
+          "Z20241126-08_FTMSms2hcd.raw",
+          "Z20241126-09_FTMSms2hcd.raw",
+          "Z20241126-10_FTMSms2hcd.raw",
+          "Z20241126-11_FTMSms2hcd.raw",
+          "Z20241126-12_FTMSms2hcd.raw",
+          "Z20241126-13_FTMSms2hcd.raw",
+          "Z20241126-14_FTMSms2hcd.raw",
+          "Z20241126-15_FTMSms2hcd.raw",
+          "Z20241126-16_FTMSms2hcd.raw",
+          "Z20241126-17_FTMSms2hcd.raw",
+          "Z20241126-18_FTMSms2hcd.raw",
+          "Z20241126-19_FTMSms2hcd.raw",
+          "Z20241126-20_FTMSms2hcd.raw",
+          "Z20241126-21_FTMSms2hcd.raw",
+          "Z20241126-22_FTMSms2hcd.raw",
+          "Z20241126-23_FTMSms2hcd.raw",
+          "Z20241126-24_FTMSms2hcd.raw",
+          "Z20241126-25_FTMSms2hcd.raw",
+          "Z20241126-26_FTMSms2hcd.raw",
+          "Z20241126-27_FTMSms2hcd.raw",
+          "Z20241126-28_FTMSms2hcd.raw",
+          "Z20241126-29_FTMSms2hcd.raw",
+          "Z20241126-30_FTMSms2hcd.raw",
+          "Z20241126-31_FTMSms2hcd.raw",
+          "Z20241126-32_FTMSms2hcd.raw",
+          "Z20241126-33_FTMSms2hcd.raw",
+          "Z20241126-34_FTMSms2hcd.raw",
+          "Z20241126-35_FTMSms2hcd.raw",
+          "Z20241126-36_FTMSms2hcd.raw"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_Control_1",
+            "to": "iPSC2_Control_1",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_Control_2",
+            "to": "iPSC2_Control_2",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_Control_3",
+            "to": "iPSC2_Control_3",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_Control_4",
+            "to": "iPSC2_Control_4",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RREV-WT_1",
+            "to": "iPSC2_TBK1-G217RREV-WT_1",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RREV-WT_2",
+            "to": "iPSC2_TBK1-G217RREV-WT_2",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RREV-WT_3",
+            "to": "iPSC2_TBK1-G217RREV-WT_3",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RREV-WT_4",
+            "to": "iPSC2_TBK1-G217RREV-WT_4",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RSNV-SNV_1",
+            "to": "iPSC2_TBK1-G217RSNV-SNV_1",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RSNV-SNV_2",
+            "to": "iPSC2_TBK1-G217RSNV-SNV_2",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RSNV-SNV_3",
+            "to": "iPSC2_TBK1-G217RSNV-SNV_3",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RSNV-SNV_4",
+            "to": "iPSC2_TBK1-G217RSNV-SNV_4",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RSNV-WT_1",
+            "to": "iPSC2_TBK1-G217RSNV-WT_1",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RSNV-WT_2",
+            "to": "iPSC2_TBK1-G217RSNV-WT_2",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RSNV-WT_3",
+            "to": "iPSC2_TBK1-G217RSNV-WT_3",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "iPSC2-TiO2_TBK1-G217RSNV-WT_4",
+            "to": "iPSC2_TBK1-G217RSNV-WT_4",
+            "cells": 53,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "neuron-TiO2_Control_1",
+            "to": "neuron_Control_1",
+            "cells": 49,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "neuron-TiO2_Control_2",
+            "to": "neuron_Control_2",
+            "cells": 49,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "neuron-TiO2_Control_3",
+            "to": "neuron_Control_3",
+            "cells": 49,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "neuron-TiO2_Control_4",
+            "to": "neuron_Control_4",
+            "cells": 49,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[cell line]",
+            "from": "KOLF2.1J TBK1 G217R REV/WT",
+            "to": "KOLF2.1J",
+            "cells": 212,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              }
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "header": true,
+            "from": null,
+            "to": "comment[technical replicate]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              }
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 2972,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "1",
+            "to": "11",
+            "cells": 18,
+            "runs": [
+              "S20230310-03_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "1",
+            "to": "12",
+            "cells": 18,
+            "runs": [
+              "Y20230831-16_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "10",
+            "to": "20",
+            "cells": 18,
+            "runs": [
+              "S20230310-13_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "10",
+            "to": "21",
+            "cells": 18,
+            "runs": [
+              "Y20230831-25_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "11",
+            "to": "21",
+            "cells": 18,
+            "runs": [
+              "S20230310-14_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "11",
+            "to": "22",
+            "cells": 18,
+            "runs": [
+              "Y20230831-26_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "12",
+            "to": "22",
+            "cells": 18,
+            "runs": [
+              "S20230310-15_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "12",
+            "to": "23",
+            "cells": 18,
+            "runs": [
+              "Y20230831-27_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "13",
+            "to": "23",
+            "cells": 18,
+            "runs": [
+              "S20230310-16_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "13",
+            "to": "24",
+            "cells": 18,
+            "runs": [
+              "Y20230831-28_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "14",
+            "to": "24",
+            "cells": 18,
+            "runs": [
+              "S20230310-17_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "14",
+            "to": "25",
+            "cells": 18,
+            "runs": [
+              "Y20230831-29_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "15",
+            "to": "25",
+            "cells": 18,
+            "runs": [
+              "S20230310-18_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "15",
+            "to": "26",
+            "cells": 18,
+            "runs": [
+              "Y20230831-30_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "16",
+            "to": "26",
+            "cells": 18,
+            "runs": [
+              "S20230310-19_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "16",
+            "to": "27",
+            "cells": 18,
+            "runs": [
+              "Y20230831-31_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "17",
+            "to": "27",
+            "cells": 18,
+            "runs": [
+              "S20230310-20_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "17",
+            "to": "28",
+            "cells": 18,
+            "runs": [
+              "Y20230831-32_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "18",
+            "to": "28",
+            "cells": 18,
+            "runs": [
+              "S20230310-21_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "18",
+            "to": "29",
+            "cells": 18,
+            "runs": [
+              "Y20230831-33_FTMSms2hcd.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ],
+        "omitted": [
+          {
+            "column": "source name",
+            "groups": 68,
+            "cells": 1928,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "groups": 77,
+            "cells": 1386,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "One source name per sample across global and TiO2 runs, TiO2 fraction numbers continue the global set; technical replicate 1; revertant cell line given as parental KOLF2.1J; instrument conflict recorded in the manifest; S20230310-30 stays out pending the depositor."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T19:11:46Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gc0726ec",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "6350bfe3bfe44b39e0200f5664c40b8f1488a328eaaa0abe14b1498117b8eb09",
+      "sha256_after": "6350bfe3bfe44b39e0200f5664c40b8f1488a328eaaa0abe14b1498117b8eb09",
+      "evidence_sha256": "af088fb5bf52a6be77d3b87c0c4722cfd083a22b519a1fa587e7743d5c9f3300",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "42824e345a94e5feca454e4687e4b0732ee48eee1dd6b1bec7dca561573c408a",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "manifest claim comment[technical replicate]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters] TMTpro PP=Any N-term",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "S20230310-30_FTMSms2hcd.raw (not in SDRF)",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "6350bfe3bfe44b39e0200f5664c40b8f1488a328eaaa0abe14b1498117b8eb09",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8763,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.75,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.5135,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8919,
+          "reserved.not_available": 0.0238
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "f294837cb0edad8b19997235357fa18269abacf8f179a9cfc1acb450278560c9",
+        "evidence_sha256": "af088fb5bf52a6be77d3b87c0c4722cfd083a22b519a1fa587e7743d5c9f3300"
+      }
+    }
+  ]
+}
