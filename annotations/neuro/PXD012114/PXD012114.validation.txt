@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD012114.sdrf.tsv -t ms-proteomics -t human
+WARNING: Invalid value 'SN=PXD012114_batch1_126;SN=PXD012114_batch1_127N;SN=PXD012114_batch1_127C;SN=PXD012114_batch1_128N;SN=PXD012114_batch1_128C;SN=PXD012114_batch1_129C;SN=PXD012114_batch1_130N;SN=PXD012114_batch1_130C;SN=PXD012114_batch1_131;SN=PXD012114_batch2_127N;SN=PXD012114_batch2_127C;SN=PXD012114_batch2_128N;SN=PXD012114_batch2_128C;SN=PXD012114_batch2_129N;SN=PXD012114_batch2_129C;SN=PXD012114_batch2_130N;SN=PXD012114_batch2_130C;SN=PXD012114_batch2_131' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD012114.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD012114.sdrf.tsv -t2
+PROCESSING: PXD012114.sdrf.tsv
+Factor columns: ['factor value[ancestry category]', 'factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]']
+Conditions (5): dict_keys(['African American|normal', 'European ancestry|normal', 'European ancestry|Alzheimer disease', 'African American|Alzheimer disease', 'not applicable|not applicable'])
+Files per condition: dict_values([72, 120, 120, 120, 48])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 480 times.
+SUCCESS (WARNINGS=1): PXD012114.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD012114.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD012114.sdrf.tsv --record evidence/pride.json --accession PXD012114
+PXD012114: every annotated value agrees with the deposit record.
+exit 0
