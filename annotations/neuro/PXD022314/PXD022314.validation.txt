@@ -1,0 +1,27 @@
+$ parse_sdrf validate-sdrf -s PXD022314.sdrf.tsv -t ms-proteomics -t vertebrates -t targeted-proteomics
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ sdrf-tools structure PXD022314.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD022314.sdrf.tsv -t2
+Factor columns: ['factor value[genotype]', 'factor value[organism part]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[spiked compound]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]']
+Conditions (22): dict_keys(['hSNCA tm1 (parental line of TP)|hippocampal formation', 'hSNCA TP (A30P, A56P, A76P)|hippocampal formation', 'hSNCA delta119|hippocampal formation', 'wild type|hippocampal formation', 'hSNCA tm2 (parental line of delta119)|hippocampal formation', 'not applicable|not applicable', 'hSNCA delta119|striatum', 'hSNCA tm1 (parental line of TP)|striatum', 'hSNCA tm2 (parental line of delta119)|striatum', 'hSNCA TP (A30P, A56P, A76P)|striatum', 'wild type|striatum', 'hSNCA delta119|olfactory bulb', 'hSNCA tm1 (parental line of TP)|olfactory bulb', 'hSNCA tm2 (parental line of delta119)|olfactory bulb', 'hSNCA TP (A30P, A56P, A76P)|olfactory bulb', 'wild type|olfactory bulb', 'hSNCA delta119|substantia nigra', 'hSNCA tm1 (parental line of TP)|substantia nigra', 'hSNCA tm2 (parental line of delta119)|substantia nigra', 'hSNCA TP (A30P, A56P, A76P)|substantia nigra', 'wild type|substantia nigra', 'wild type|brain'])
+Files per condition: dict_values([6, 6, 10, 12, 9, 53, 12, 6, 12, 7, 17, 12, 6, 12, 6, 16, 12, 6, 12, 6, 16, 37])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 291 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 291 times.
+SUCCESS (WARNINGS=2): /home/user/sdrf-skills/annotations/neuro/PXD022314/PXD022314.sdrf.tsv
+exit code: 0
+$ sdrf-tools rules PXD022314.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **WARNING** (organism-part, rows 44, 45, 46, 47, 48, 49, 50, 51, 58, 65, 72, 80 (+41 more)): `not applicable` could not be verified: the organism `not applicable` could not be classified as unicellular or multicellular.
+exit code: 0
+$ sdrf-tools reconcile PXD022314.sdrf.tsv --record evidence/pride.json --accession PXD022314
+PXD022314: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Lys-N' but the record's digest names Trypsin
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the protocol describes isotope or isobaric labelling  [15N-label]
+exit code: 1
