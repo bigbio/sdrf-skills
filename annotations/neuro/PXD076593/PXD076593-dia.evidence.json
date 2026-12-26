@@ -1,0 +1,283 @@
+{
+  "artifact_sha256": "c2f6f26da9ed751634a09d0f3bab6220c2d0f561e3b6780592506e4727304749",
+  "schema_version": 1,
+  "artifact": "annotations/neuro/PXD076593/PXD076593-dia.sdrf.tsv",
+  "dataset": "PXD076593",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json",
+      "sha256": "4e8742c5fa956a8e9f846ff84265c1756edaf46d9d151e1800d390330358b0d4"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json",
+      "sha256": "c6ae27f59944c9e98c7c1bec3ca88ca1749d5f687498b86d64a8d957c2b61f9c"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt",
+      "sha256": "dba659b7a462aec43e465ac7baaf2bd1a49c6ca8f040f6285d039b08b56e6a0c"
+    },
+    {
+      "id": "pds1",
+      "kind": "search-output",
+      "location": "evidence/search/Brain_ZIKV_TDP_broad.pdStudy",
+      "sha256": "bd4cfad64b6ef5ff5c0409cb0c69fa70c0d28a9fba247593ebe18459b446dee5"
+    },
+    {
+      "id": "pds2",
+      "kind": "search-output",
+      "location": "evidence/search/Brain_mice_TDP_truncation.pdStudy",
+      "sha256": "66e6a6ec3646992354e850c5028127e088869f06cc5ca0a39d7e2c93b26cb546"
+    },
+    {
+      "id": "hdr",
+      "kind": "raw-file",
+      "location": "evidence/rawheaders.txt",
+      "sha256": "7b75fc23860f5bacdc331c2c8c30d7c6114a8c74660fa6e89c22c6ba595cece3"
+    },
+    {
+      "id": "tmpl",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics/sdrf-templates"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, assay name, comment[data file]",
+      "value": "animal_region from file names",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "Names encode animal (M = MOCK, Z = ZIKV; numbered) and region (CX cortex, DI diencephalon, TR brainstem, CB cerebellum, BL bulb, HC hippocampus, HT hypothalamus); region codes matched to the paper's seven regions"
+    },
+    {
+      "location": "characteristics[organism]",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "mouse; for QC runs inferred from the study and mouse database"
+    },
+    {
+      "location": "characteristics[organism part], factor value[organism part]",
+      "value": "brain regions; brain for QC_brain",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "CX=cortex, DI=diencephalon, BS(file code TR)=brainstem, CB, BL=olfactory bulb, HC, HT; TR is the remaining code and TDP was done on CX and BS"
+    },
+    {
+      "location": "characteristics[disease], factor value[disease]",
+      "value": "Zika virus infectious disease / normal; not applicable for QC",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "ZIKV-inoculated vs MOCK animals; file letter Z / M"
+    },
+    {
+      "location": "characteristics[infection]",
+      "value": "Zika virus (ZIKV PE/243) / mock",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "30 PFU ZIKV PE/243 at P0; MOCK got Vero supernatant"
+    },
+    {
+      "location": "characteristics[developmental stage]",
+      "value": "neonate",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "neonatal mice, P0 inoculation, collection P10"
+    },
+    {
+      "location": "characteristics[age]",
+      "value": "10D",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "regions collected at P10"
+    },
+    {
+      "location": "characteristics[material type]",
+      "value": "tissue",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "dissected brain regions"
+    },
+    {
+      "location": "characteristics[sample type]",
+      "value": "study sample / quality control sample",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "QC in file name marks quality control runs"
+    },
+    {
+      "location": "characteristics[individual], characteristics[biological replicate]",
+      "value": "animal code; replicate = animal number (M2..M5 as 1..4)",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "Individual animals are the biological units; paper states 3 per group but files hold 4 per group for some regions"
+    },
+    {
+      "location": "comment[technical replicate]",
+      "value": "injection number",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "TDP: fractions injected in technical replicates (file suffix 1-3); BUP: _2 files are a second injection; QC runs numbered in series"
+    },
+    {
+      "location": "comment[fraction identifier]",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "No fractionation for bottom-up"
+    },
+    {
+      "location": "comment[label]",
+      "value": "label free sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "label free"
+    },
+    {
+      "location": "comment[instrument]",
+      "value": "Orbitrap Exploris 480",
+      "source_ids": [
+        "hdr",
+        "paper"
+      ],
+      "evidence": "method summaries and Methods (PRIDE says only orbitrap)"
+    },
+    {
+      "location": "comment[proteomics data acquisition method]",
+      "value": "DIA",
+      "source_ids": [
+        "hdr",
+        "paper"
+      ],
+      "evidence": "TDP methods DDA; BUP method is full MS-DIA"
+    },
+    {
+      "location": "comment[dissociation method]",
+      "value": "HCD",
+      "source_ids": [
+        "hdr",
+        "paper"
+      ],
+      "evidence": "HCD collision energies"
+    },
+    {
+      "location": "comment[reduction reagent]",
+      "value": "DTT",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "60 mM DTT lysis buffer; 50 mM DTT GELFrEE sample buffer"
+    },
+    {
+      "location": "comment[ms2 mass analyzer]",
+      "value": "orbitrap",
+      "source_ids": [
+        "hdr",
+        "paper"
+      ],
+      "evidence": "MS2 Orbitrap resolution"
+    },
+    {
+      "location": "comment[acquisition date]",
+      "value": "per file",
+      "source_ids": [
+        "hdr"
+      ],
+      "evidence": "raw creation time (UTC)"
+    },
+    {
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], technology type",
+      "value": "v2.0.0",
+      "source_ids": [
+        "tmpl"
+      ],
+      "evidence": "templates"
+    },
+    {
+      "location": "comment[cleavage agent details]",
+      "value": "Trypsin",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "trypsin 1:50, 17 h"
+    },
+    {
+      "location": "comment[modification parameters]",
+      "value": "Carbamidomethyl fixed; Oxidation M, Acetyl protein N-term variable",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "DIA-NN 1.9 settings in Methods (no DIA-NN log deposited)"
+    },
+    {
+      "location": "comment[collision energy]",
+      "value": "28 NCE",
+      "source_ids": [
+        "hdr",
+        "paper"
+      ],
+      "evidence": "HCD 28%"
+    },
+    {
+      "location": "comment[alkylation reagent]",
+      "value": "IAA",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "120 mM iodoacetamide"
+    },
+    {
+      "location": "comment[scan window lower limit], comment[scan window upper limit]",
+      "value": "375.5 / 1499",
+      "source_ids": [
+        "paper",
+        "hdr"
+      ],
+      "evidence": "DIA isolation window scheme 375.5-1499 m/z in Methods"
+    },
+    {
+      "location": "comment[ms1 scan range]",
+      "value": "375m/z-1500m/z",
+      "source_ids": [
+        "hdr",
+        "paper"
+      ],
+      "evidence": "MS1 375-1500"
+    }
+  ],
+  "limitations": [
+    "Paper states three animals per group; the deposit holds bottom-up files for four MOCK (M2-M5) and four ZIKV (Z1-Z4) animals, not every region for every animal.",
+    "Region code TR is read as brainstem (BS in the paper) by elimination.",
+    "Mouse strain and the sex of individual animals are not reported.",
+    "M4_TR fraction 1 and Z4_CX are missing some injections or fraction 1 in the deposit.",
+    "Biological replicate numbers follow the animal numbers.",
+    "QC_brain_BU_1..9 are treated as repeated injections of one brain QC sample; composition and organism are not stated (mouse inferred).",
+    "DIA-NN tolerances are not reported.",
+    "DIA isolation windows vary (15, 9, 14, 19, 39, 90 m/z), so a single width is not available.",
+    "report.parquet (354 MB) was not read."
+  ]
+}

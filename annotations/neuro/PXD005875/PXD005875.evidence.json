@@ -1,0 +1,350 @@
+{
+  "artifact_sha256": "4a0628cb0d7d685beee749287e630f99e583dd698b920449e1a06f00a5d603df",
+  "schema_version": 1,
+  "artifact": "annotations/neuro/PXD005875/PXD005875.sdrf.tsv",
+  "dataset": "PXD005875",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json",
+      "sha256": "55a10e3ceb56a39e762d715bf4d7b5920db88cea27238a014e3146ef12752e60"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json",
+      "sha256": "3561837d3a444418e59164febefecc5309fdf2385ccc77b8033873137ed6d1c3"
+    },
+    {
+      "id": "abs",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt",
+      "sha256": "b47179ebb0723fe470f4ef34c23c78c777dcddcad358fe999c54fb9b3d543eb6"
+    },
+    {
+      "id": "search",
+      "kind": "search-output",
+      "location": "evidence/search/pepxml.head",
+      "sha256": "7bbf9c78387be38d72a4214da607bec03e61d6cf8332329b7893698d73da0438"
+    },
+    {
+      "id": "hdr",
+      "kind": "raw-file",
+      "location": "evidence/rawheaders.txt",
+      "sha256": "44a455a23924dcf8def1c344caa8e4695e1b4347e36c10ecd3ac3bd2761c1909"
+    },
+    {
+      "id": "tmpl",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics/sdrf-templates"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, comment[label] rows 1-120",
+      "value": "TMT126..TMT131 to six age x genotype pools",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE sample protocol: TMT-126 20 wk APP/PS1; 127 20 wk WT; 128 50 wk APP/PS1; 129 50 wk WT; 130 120 wk APP/PS1; 131 120 wk WT"
+    },
+    {
+      "location": "comment[data file], assay name, comment[fraction identifier]",
+      "value": "MS160992_H1..H20 = fractions 1..20",
+      "source_ids": [
+        "files",
+        "pride",
+        "search"
+      ],
+      "evidence": "Peptides fractionated into 20 tubes; deposited search combined the 20 H-numbered files"
+    },
+    {
+      "location": "characteristics[organism]",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Organism field and protocol (mouse)"
+    },
+    {
+      "location": "characteristics[organism part]",
+      "value": "hippocampus",
+      "source_ids": [
+        "pride",
+        "abs"
+      ],
+      "evidence": "Mouse HC samples; title: hippocampus from APP/PS1 mice; abstract mentions aging hippocampus"
+    },
+    {
+      "location": "characteristics[material type]",
+      "value": "tissue",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Brain tissues homogenised"
+    },
+    {
+      "location": "characteristics[disease]",
+      "value": "Alzheimer disease (APP/PS1) / normal (wild type)",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "APP/PS1 AD model vs WT; PRIDE disease Alzheimer's disease"
+    },
+    {
+      "location": "characteristics[genotype], factor value[genotype]",
+      "value": "APP/PS1 transgenic / wild type genotype",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "APP/PS1 and WT per channel"
+    },
+    {
+      "location": "characteristics[age], factor value[age]",
+      "value": "20W, 50W, 120W",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "age groups 20, 50 and 120 weeks"
+    },
+    {
+      "location": "characteristics[developmental stage]",
+      "value": "adult",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Inferred from the ages of 20 weeks and older"
+    },
+    {
+      "location": "characteristics[pooled sample], characteristics[biological replicate]",
+      "value": "pooled",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "For each group four samples (25 ug each) were pooled"
+    },
+    {
+      "location": "comment[instrument]",
+      "value": "Orbitrap Fusion Lumos",
+      "source_ids": [
+        "pride",
+        "hdr"
+      ],
+      "evidence": "PRIDE and raw header"
+    },
+    {
+      "location": "comment[cleavage agent details]",
+      "value": "Lys-C and Trypsin",
+      "source_ids": [
+        "pride",
+        "search"
+      ],
+      "evidence": "Sequential Lys-C then trypsin digestion; search enzyme Trypsin, 2 missed"
+    },
+    {
+      "location": "comment[proteomics data acquisition method]",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "pride",
+        "hdr"
+      ],
+      "evidence": "data-dependent method"
+    },
+    {
+      "location": "comment[modification parameters]",
+      "value": "Carbamidomethyl C fixed; TMT6plex N-term fixed; TMT6plex K, Oxidation M, Deamidated NQ variable",
+      "source_ids": [
+        "search",
+        "pride"
+      ],
+      "evidence": "pep.xml workflow: static peptide N-term TMT6plex and Cys carbamidomethyl; dynamic K TMT6plex, N/Q deamidation, M oxidation",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "TMT on K static"
+          },
+          {
+            "source_id": "search",
+            "value": "Carbamidomethyl C fixed; TMT6plex N-term fixed; TMT6plex K, Oxidation M, Deamidated NQ variable"
+          }
+        ],
+        "chosen": "Carbamidomethyl C fixed; TMT6plex N-term fixed; TMT6plex K, Oxidation M, Deamidated NQ variable",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "TMT on K static"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited search configuration lists K TMT6plex under Dynamic Modifications."
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance]",
+      "value": "20 ppm",
+      "source_ids": [
+        "search",
+        "pride"
+      ],
+      "evidence": "Sequest HT: 20 ppm"
+    },
+    {
+      "location": "comment[fragment mass tolerance]",
+      "value": "0.02 Da",
+      "source_ids": [
+        "search",
+        "pride"
+      ],
+      "evidence": "Sequest HT: 0.02 Da"
+    },
+    {
+      "location": "comment[dissociation method]",
+      "value": "HCD",
+      "source_ids": [
+        "hdr",
+        "pride"
+      ],
+      "evidence": "ActivationType = HCD"
+    },
+    {
+      "location": "comment[collision energy]",
+      "value": "38 NCE",
+      "source_ids": [
+        "hdr",
+        "pride"
+      ],
+      "evidence": "Method: HCD Collision Energy (%) = 38; PRIDE text says 27",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "hdr",
+            "value": "38 NCE"
+          },
+          {
+            "source_id": "pride",
+            "value": "27 NCE"
+          }
+        ],
+        "chosen": "38 NCE",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "27 NCE"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Active method embedded in all 20 raw files (TMT_135min_07.meth)."
+      }
+    },
+    {
+      "location": "comment[ms1 scan range]",
+      "value": "350m/z-1550m/z",
+      "source_ids": [
+        "hdr",
+        "pride"
+      ],
+      "evidence": "Method MS1 range; PRIDE says 400-1800",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "hdr",
+            "value": "350m/z-1550m/z"
+          },
+          {
+            "source_id": "pride",
+            "value": "400m/z-1800m/z"
+          }
+        ],
+        "chosen": "350m/z-1550m/z",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "400m/z-1800m/z"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Active method embedded in all 20 raw files (TMT_135min_07.meth)."
+      }
+    },
+    {
+      "location": "comment[isolation window width]",
+      "value": "0.7",
+      "source_ids": [
+        "hdr"
+      ],
+      "evidence": "Quadrupole isolation window 0.7"
+    },
+    {
+      "location": "comment[ms2 mass analyzer]",
+      "value": "orbitrap",
+      "source_ids": [
+        "hdr"
+      ],
+      "evidence": "MS2 Orbitrap 30K"
+    },
+    {
+      "location": "comment[fractionation method]",
+      "value": "High-pH reversed-phase chromatography",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Xbridge C18 column with pH 10.0 mobile phases, 20 combined fractions"
+    },
+    {
+      "location": "comment[reduction reagent]",
+      "value": "DTT",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "10 mM dithiothreitol"
+    },
+    {
+      "location": "comment[alkylation reagent]",
+      "value": "IAA",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "25 mM iodoacetamide"
+    },
+    {
+      "location": "comment[acquisition date]",
+      "value": "2016-09-02 to 2016-09-04",
+      "source_ids": [
+        "hdr"
+      ],
+      "evidence": "Raw file creation time per file (UTC)"
+    },
+    {
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], technology type",
+      "value": "v2.0.0",
+      "source_ids": [
+        "tmpl"
+      ],
+      "evidence": "Specification 2.0.0 templates"
+    }
+  ],
+  "limitations": [
+    "Full text of the linked paper (PMID 30502339) is not open access; only the abstract was read, supplements not read.",
+    "Sex, mouse strain background and the APP/PS1 line are not reported.",
+    "Developmental stage adult is inferred from age.",
+    "Technical replicate structure is not stated (one TMT set, one injection per fraction assumed by no column).",
+    "PRIDE protocol text disagrees with the raw method on collision energy, MS1 range and MS2 resolution (60,000 text vs method); raw method used.",
+    "PRIDE labels the experiment top-down; the protocol is bottom-up.",
+    "The paper is about amyloid plaques and correlates them with aging hippocampus; whether this deposit is the dataset behind that correlation is not confirmed beyond the PRIDE reference."
+  ],
+  "unavailable": [
+    {
+      "location": "doi:10.1016/j.jalz.2018.10.006",
+      "reason": "paywall",
+      "columns": [
+        "characteristics[sex]",
+        "characteristics[strain or breed]"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "artifact_sha256": "4f1d18173367d0660a3a0fe825377c384fb0d732fd6585675d7fcb9b01b9aea9",
+  "schema_version": 1,
+  "artifact": "PXD046873.sdrf.tsv",
+  "dataset": "PXD046873",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC10975625 (PMID 38535505), evidence/manuscript.txt"
+    },
+    {
+      "id": "fig1",
+      "kind": "publication",
+      "location": "Figure 1 of PMC10975625, evidence/supp/f1.jpg"
+    },
+    {
+      "id": "s1",
+      "kind": "supplementary",
+      "location": "evidence/supp/Supp Table S1.xlsx"
+    },
+    {
+      "id": "msf",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk (230210_TMT_RE.msf, Workflows table), evidence/msf_workflow.txt"
+    },
+    {
+      "id": "method",
+      "kind": "raw-file",
+      "location": "instrument method embedded in 230210_TMT_CB1_SM_HFX_01.raw, evidence/method_230210_TMT_CB1_SM_HFX_01.txt"
+    },
+    {
+      "id": "hdr",
+      "kind": "raw-file",
+      "location": "evidence/raw_header_dates.json (creation time from each of the 40 raw headers)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-400",
+      "value": "WT01-05 / KO01-05 per tissue",
+      "source_ids": [
+        "fig1",
+        "paper"
+      ],
+      "evidence": "Figure 1 labels tubes WT01-WT05 on 126, 127N, 127C, 128N, 128C and KO01-KO05 on 129N, 129C, 130N, 130C, 131; five TMT sets, one per tissue"
+    },
+    {
+      "location": "comment[label] rows 1-400",
+      "value": "TMT126..TMT131 by sample",
+      "source_ids": [
+        "fig1",
+        "paper",
+        "s1"
+      ],
+      "evidence": "Figure 1 channel layout; text: channels 126-128 WT, 129-131 NS-/-; S1 columns show 10plex with ratios 129N/126 ... 131/128C. PRIDE text mentions a reference label 131, not supported by the figure or the S1 ratios"
+    },
+    {
+      "location": "source name rows with comment[label] TMT131",
+      "value": "131 = KO05",
+      "source_ids": [
+        "fig1",
+        "s1",
+        "pride"
+      ],
+      "evidence": "Figure 1 puts KO05 on 131; S1 computes 131/128C as a KO/WT ratio; the PRIDE text calls label 131 a reference",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "fig1",
+            "value": "131 = KO05"
+          },
+          {
+            "source_id": "s1",
+            "value": "131 = KO05"
+          },
+          {
+            "source_id": "pride",
+            "value": "131 = reference"
+          }
+        ],
+        "chosen": "131 = KO05",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "131 = reference"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "Figure 1 and the per-channel ratios of the deposited analysis treat 131 as a KO sample; the PRIDE sentence reads as a generic pipeline description."
+      }
+    },
+    {
+      "location": "characteristics[organism] rows 1-400",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Mouse"
+    },
+    {
+      "location": "characteristics[organism part] rows 1-400",
+      "value": "retina, optic nerve, frontal cortex, visual cortex, cerebellum",
+      "source_ids": [
+        "paper",
+        "files",
+        "s1"
+      ],
+      "evidence": "Five tissue-specific TMT sets; raw file codes RE, ON, FC, VC, CB match S1 sheet names"
+    },
+    {
+      "location": "characteristics[material type] rows 1-400",
+      "value": "tissue",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Dissected tissues"
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-400",
+      "value": "1-5 within genotype",
+      "source_ids": [
+        "fig1",
+        "paper"
+      ],
+      "evidence": "n = 5 per group"
+    },
+    {
+      "location": "characteristics[disease] rows 1-400",
+      "value": "normal (wild type); not available (knockout)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Wild-type littermates are controls; no disease diagnosis is stated for knockout animals"
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-400",
+      "value": "adult",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "12-month-old mice"
+    },
+    {
+      "location": "characteristics[age] rows 1-400",
+      "value": "12M",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "12-month-old mice"
+    },
+    {
+      "location": "characteristics[strain or breed] rows 1-400",
+      "value": "C57BL/6J",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Knockouts backcrossed to C57BL/6J; wild-type littermates"
+    },
+    {
+      "location": "characteristics[genotype] rows 1-400",
+      "value": "wild type / Serpini1-/-",
+      "source_ids": [
+        "fig1",
+        "paper"
+      ],
+      "evidence": "Neuroserpin (Serpini1) knockout versus wild-type littermates, by channel"
+    },
+    {
+      "location": "factor value[genotype] rows 1-400",
+      "value": "wild type / Serpini1-/-",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Compared variable"
+    },
+    {
+      "location": "factor value[organism part] rows 1-400",
+      "value": "tissue",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Region-wise comparison"
+    },
+    {
+      "location": "assay name rows 1-400",
+      "value": "file stem",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Default"
+    },
+    {
+      "location": "technology type rows 1-400",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "LC-MS/MS"
+    },
+    {
+      "location": "comment[data file] rows 1-400",
+      "value": "40 raw files",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "8 high-pH fractions for each of 5 tissue sets"
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-400",
+      "value": "1-8",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "8 fractions per set, numbered in the file names"
+    },
+    {
+      "location": "comment[fractionation method] rows 1-400",
+      "value": "High-pH reversed-phase chromatography (hpHRP)",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Pierce high pH reversed-phase fractionation kit"
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-400",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "method",
+        "paper"
+      ],
+      "evidence": "Full MS / dd-MS2 (TopN 10)"
+    },
+    {
+      "location": "comment[instrument] rows 1-400",
+      "value": "Q Exactive HF-X",
+      "source_ids": [
+        "method",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Raw file method states Q Exactive HF-X; PRIDE field says Q Exactive HF",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "method",
+            "value": "Q Exactive HF-X"
+          },
+          {
+            "source_id": "paper",
+            "value": "Q Exactive HF-X"
+          },
+          {
+            "source_id": "pride",
+            "value": "Q Exactive HF"
+          }
+        ],
+        "chosen": "Q Exactive HF-X",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Q Exactive HF"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Raw file header."
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-400",
+      "value": "Trypsin + Lys-C",
+      "source_ids": [
+        "paper",
+        "pride",
+        "msf"
+      ],
+      "evidence": "Dual digestion Trypsin/Lys-C in the sample preparation; the search used Trypsin specificity with 1 missed cleavage"
+    },
+    {
+      "location": "comment[dissociation method] rows 1-400",
+      "value": "beam-type collision-induced dissociation",
+      "source_ids": [
+        "paper",
+        "msf"
+      ],
+      "evidence": "HCD"
+    },
+    {
+      "location": "comment[collision energy] rows 1-400",
+      "value": "33% NCE",
+      "source_ids": [
+        "method",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Method (N)CE 33; PRIDE says 35%",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "method",
+            "value": "33% NCE"
+          },
+          {
+            "source_id": "paper",
+            "value": "33% NCE"
+          },
+          {
+            "source_id": "pride",
+            "value": "35% NCE"
+          }
+        ],
+        "chosen": "33% NCE",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "35% NCE"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Embedded instrument method of the raw file (one file read)."
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-400",
+      "value": "10 ppm",
+      "source_ids": [
+        "msf",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Sequest HT node"
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-400",
+      "value": "0.02 Da",
+      "source_ids": [
+        "msf",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Sequest HT node"
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-400",
+      "value": "Dithiothreitol (DTT)",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "5 mM DTT"
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-400",
+      "value": "Iodoacetamide (IAA)",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "10 mM iodoacetamide"
+    },
+    {
+      "location": "comment[modification parameters] rows 1-400",
+      "value": "Carbamidomethyl C fixed; TMT6plex K and N-term, Oxidation M, Deamidated NQ, Gln/Glu->pyro-Glu, protein N-term Acetyl variable",
+      "source_ids": [
+        "msf",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Processing workflow of 230210_TMT_RE.msf; TMT searched as dynamic modification (TMT6plex, UNIMOD:737, used for the 10-plex)"
+    },
+    {
+      "location": "comment[acquisition date] rows 1-400",
+      "value": "2023-02-10 to 2023-02-15",
+      "source_ids": [
+        "hdr"
+      ],
+      "evidence": "Creation time of each raw header (UTC)"
+    },
+    {
+      "location": "comment[sdrf version] rows 1-400",
+      "value": "v2.0.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Specification version"
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-400",
+      "value": "NT=sdrf-skills;VV=v0.3.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Annotation tool"
+    }
+  ],
+  "limitations": [
+    "Whether WT01/KO01 etc. are the same animal across the five tissues is not stated; sources are named per tissue.",
+    "Sex: 'either sex', no per-animal table.",
+    "Instrument method read from one raw file; search parameters read from the retina msf only."
+  ]
+}
