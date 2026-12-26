@@ -1,0 +1,15 @@
+$ parse_sdrf validate-sdrf -s PXD066055.sdrf.tsv -t ms-proteomics -t human -t crosslinking
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD066055.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+parse_sdrf convert-openms -s PXD066055.sdrf.tsv -t2 exit 0
+$ sdrf-tools rules PXD066055.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD066055.sdrf.tsv --record evidence/pride.json --accession PXD066055
+PXD066055: every annotated value agrees with the deposit record.
+exit 0
