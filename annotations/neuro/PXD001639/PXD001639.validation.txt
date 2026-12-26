@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD001639.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD001639.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ mkdir -p work/om && cp PXD001639.sdrf.tsv work/om/ && cd work/om && parse_sdrf convert-openms -s PXD001639.sdrf.tsv -t2
+PROCESSING: PXD001639.sdrf.tsv
+Factor columns: ['factor value[fear conditioning group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (4): dict_keys(['acquisition', 'consolidation', 'foot shock control', 'retrieval'])
+Files per condition: dict_values([6, 6, 6, 6])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=1): PXD001639.sdrf.tsv
+exit 0
+
+$ sdrf-tools reconcile PXD001639.sdrf.tsv --record evidence/pride.json --accession PXD001639
+PXD001639: every annotated value agrees with the deposit record.
+exit 0
+
+$ sdrf-tools rules PXD001639.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+

@@ -1,0 +1,366 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD002991.sdrf.tsv",
+ "dataset": "PXD002991",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD002991"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD002991/files/all"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC4739666 (doi:10.1074/mcp.M115.051516); local evidence/manuscript.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "bounded header reads (first 4 MB) of all 7 RAW files (embedded method)"
+  },
+  {
+   "id": "mztab",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/10/PXD002991/ *.pride.mztab.gz (MTD section)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "SDRF-Proteomics v2.0.0"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-7",
+   "value": "KO_BS_microtubules; KO_BS_mitochondria; WT_Ctx_mitochondria_fumarate",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "File names equal the paper figure panels (Fig 2D/E, S2A/B, 5A-D, S3A-D), whose text states the material."
+  },
+  {
+   "location": "characteristics[organism] rows 1-7",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Mouse"
+  },
+  {
+   "location": "characteristics[organism part] rows 1-7",
+   "value": "brainstem; cerebral cortex",
+   "source_ids": [
+    "paper",
+    "mztab"
+   ],
+   "evidence": "Fig 2/S2/5: Ndufs4 KO brainstem; S3: in vitro succination of WT cortex mitochondria.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "cerebral cortex"
+     },
+     {
+      "source_id": "mztab",
+      "value": "brainstem"
+     }
+    ],
+    "chosen": "brainstem; cerebral cortex",
+    "rejected": [
+     {
+      "source_id": "mztab",
+      "value": "brainstem"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "mzTab sample block is the same submission-wide text for every file; the paper states S3 used WT cortex."
+   }
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-7",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "One preparation per material is described for the MS identifications."
+  },
+  {
+   "location": "characteristics[disease] rows 1-7",
+   "value": "Leigh syndrome; normal",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Ndufs4 KO is a Leigh syndrome model; WT cortex is normal."
+  },
+  {
+   "location": "characteristics[material type] rows 1-7",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Mouse brain tissue fractions"
+  },
+  {
+   "location": "characteristics[treatment] rows 1-7",
+   "value": "none; fumarate",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "WT cortex mitochondria incubated with 100 mM fumarate for 18 h at 37 C."
+  },
+  {
+   "location": "characteristics[genotype] rows 1-7",
+   "value": "Ndufs4 knockout; wild type",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Genotypes"
+  },
+  {
+   "location": "characteristics[sample material] rows 1-7",
+   "value": "microtubule pellet; mitochondria-enriched fraction (gel bands)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Taxol-polymerised microtubules and mitochondrial fractions, bands excised."
+  },
+  {
+   "location": "assay name rows 1-7",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "File names"
+  },
+  {
+   "location": "technology type rows 1-7",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS"
+  },
+  {
+   "location": "comment[data file] rows 1-7",
+   "value": "7 RAW",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "File list"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-7",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Single gel band per run"
+  },
+  {
+   "location": "comment[technical replicate] rows 1-7",
+   "value": "1-3",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Separate runs of the same material with different target lists; numbered in figure order."
+  },
+  {
+   "location": "comment[label] rows 1-7",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No labels"
+  },
+  {
+   "location": "comment[instrument] rows 1-7",
+   "value": "Orbitrap Velos Pro",
+   "source_ids": [
+    "raw",
+    "paper",
+    "mztab"
+   ],
+   "evidence": "Header: Orbitrap Velos Pro MS",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Orbitrap Velos Pro"
+     },
+     {
+      "source_id": "mztab",
+      "value": "LTQ Orbitrap"
+     }
+    ],
+    "chosen": "Orbitrap Velos Pro",
+    "rejected": [
+     {
+      "source_id": "mztab",
+      "value": "LTQ Orbitrap"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Raw header outranks submission metadata."
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-7",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "In-gel trypsin"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-7",
+   "value": "Parallel reaction monitoring (6 files); Data-dependent acquisition (Fig5D_5B.raw)",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Methods of 6 files are scheduled targeted Orbitrap MS/MS on listed precursors (the paper calls it MRM); Fig5D_5B is a top-8 data-dependent method."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-7",
+   "value": "CID",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "CID"
+  },
+  {
+   "location": "comment[collision energy] rows 1-7",
+   "value": "35 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "CE 35.0%"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-7",
+   "value": "orbitrap",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "FTMS MS/MS at 7500"
+  },
+  {
+   "location": "comment[fractionation method] rows 1-7",
+   "value": "SDS PAGE",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Gel bands"
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-7",
+   "value": "15 ppm",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "15 ppm precursor"
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-7",
+   "value": "10 ppm",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "10 ppm fragment"
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-7",
+   "value": "DTT",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Digestion as for 2D spots (10 mM DTT), except 4-vinylpyridine alkylation."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-7",
+   "value": "4-vinylpyridine",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "170 mM 4-vinylpyridine"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-7",
+   "value": "Oxidation M; Pyridylethyl C; 2-succinyl C (all variable)",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Proteome Discoverer variable modifications (105.058, 116.011)."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-7",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Spec version"
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-7",
+   "value": "sdrf-skills",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool"
+  },
+  {
+   "location": "comment[sdrf template] rows 1-7",
+   "value": "ms-proteomics, vertebrates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Mouse MS"
+  },
+  {
+   "location": "factor value[genotype] rows 1-7",
+   "value": "Ndufs4 knockout; wild type",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Compared material"
+  },
+  {
+   "location": "factor value[treatment] rows 1-7",
+   "value": "none; fumarate",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "In vitro fumarate vs endogenous"
+  }
+ ],
+ "limitations": [
+  "File-to-material assignment relies on file names matching figure panels; supplementary figure legends (S2, S3) could not be opened, main text describes them.",
+  "Whether runs of one material are reinjections of one digest or separate preparations is not stated.",
+  "Age, sex and background strain of the mice used for these spectra are not stated.",
+  "No search parameter file (.msf) deposited; modifications and tolerances are from the paper.",
+  "The 2D-gel spot identifications (Orbitrap Elite) are not part of this deposit."
+ ],
+ "unavailable": [
+  {
+   "location": "https://pmc.ncbi.nlm.nih.gov/articles/instance/4739666/bin/ (supplementary PDFs)",
+   "reason": "captcha"
+  }
+ ]
+}
