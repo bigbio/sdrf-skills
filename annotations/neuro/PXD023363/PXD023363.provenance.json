@@ -79,6 +79,181 @@
           }
         ]
       }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T20:42:17Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gc4fcfa4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "89e8430869815d424e7f879e2a0e7a5d1ef904ad13d52f07c8a9098ff41478b5",
+      "sha256_after": "6ebb91fd222dce7bcb8dc4cd41a8bc930bb8fd3a4973f599b59ede3ee729a22a",
+      "evidence_sha256": "23eecc491466a483c85c5b9c94344667b393cc2b7e29ba98278514836387b428",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]"
+        ],
+        "cells_changed": 6,
+        "runs": [
+          "R1-SE-SXY.raw",
+          "SE-R2-SXY.raw",
+          "R1-AS-SXY.raw",
+          "AS-R2-SXY.raw",
+          "R1-CTL-SXY.raw",
+          "CTL-R2-SXY.raw"
+        ],
+        "reason": {
+          "claim": "biorep-1",
+          "note": "independence of R1 and R2 is not stated, so the column is left out"
+        },
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "header": true,
+            "from": "characteristics[biological replicate]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "R1-SE-SXY.raw",
+              "R1-AS-SXY.raw",
+              "R1-CTL-SXY.raw"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "SE-R2-SXY.raw",
+              "AS-R2-SXY.raw",
+              "CTL-R2-SXY.raw"
+            ]
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "6ebb91fd222dce7bcb8dc4cd41a8bc930bb8fd3a4973f599b59ede3ee729a22a",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9231,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8824,
+          "reserved.not_available": 0.0263
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "bd94a9283dcd53f7763781b4ddf71daa522b5959937951394d37f52e8718743b",
+        "evidence_sha256": "23eecc491466a483c85c5b9c94344667b393cc2b7e29ba98278514836387b428"
+      },
+      "note": "PR review finding: biological replicate column omitted"
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T21:22:27Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3f6101e",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "6ebb91fd222dce7bcb8dc4cd41a8bc930bb8fd3a4973f599b59ede3ee729a22a",
+      "sha256_after": "6ebb91fd222dce7bcb8dc4cd41a8bc930bb8fd3a4973f599b59ede3ee729a22a",
+      "evidence_sha256": "23eecc491466a483c85c5b9c94344667b393cc2b7e29ba98278514836387b428",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "a418606723473aa212805cf62e908a9e63bec904d5452969f2ae23b76b0d9576",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age] rows 1-6",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "evidence manifest limitations (supplements)",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "6ebb91fd222dce7bcb8dc4cd41a8bc930bb8fd3a4973f599b59ede3ee729a22a",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9231,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8824,
+          "reserved.not_available": 0.0263
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "bd94a9283dcd53f7763781b4ddf71daa522b5959937951394d37f52e8718743b",
+        "evidence_sha256": "23eecc491466a483c85c5b9c94344667b393cc2b7e29ba98278514836387b428"
+      }
     }
   ]
 }

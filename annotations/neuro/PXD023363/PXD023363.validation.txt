@@ -24,3 +24,12 @@ WARNING: "comment[technical replicate] is absent, so the technical replicate str
 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
 SUCCESS (WARNINGS=2): PXD023363.sdrf.tsv
 exit 0
+
+# after PR review fixes
+$ parse_sdrf validate-sdrf -s PXD023363.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit: 0
