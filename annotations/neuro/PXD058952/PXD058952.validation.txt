@@ -1,0 +1,19 @@
+$ parse_sdrf validate-sdrf -s PXD058952.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+WARNING: Term: fetal stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo; it is a related, broad or narrow synonym of 'late embryonic stage' (UBERON:0007220), not an exact one: use that label if it is the term you mean
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD058952.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD058952.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD058952.sdrf.tsv --record evidence/pride.json --accession PXD058952
+PXD058952: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD058952.sdrf.tsv -t2
+Files per condition: dict_values([4, 6, 3, 3, 3, 9, 4])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 32 times.
+SUCCESS (WARNINGS=1): ../../PXD058952.sdrf.tsv
