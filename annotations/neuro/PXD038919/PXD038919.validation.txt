@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD038919.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Term: C8-D1A in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD038919.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD038919.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD038919.sdrf.tsv --record evidence/pride.json --accession PXD038919
+PXD038919: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD038919.sdrf.tsv -t2 (run in work/conv)
+Files per condition: dict_values([3, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 9 times.
+SUCCESS (WARNINGS=1): PXD038919.sdrf.tsv
+conv exit 0

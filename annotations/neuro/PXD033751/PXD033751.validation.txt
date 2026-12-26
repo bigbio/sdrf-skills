@@ -1,0 +1,24 @@
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD033751.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD033751.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD033751.sdrf.tsv --record evidence/pride.json --accession PXD033751
+PXD033751: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'unspecific cleavage' but the record's digest names Trypsin
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Thermolysin' but the record's digest names Trypsin
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'leukocyte elastase' but the record's digest names Trypsin
+exit 1
+$ parse_sdrf convert-openms -s PXD033751.sdrf.tsv -t2 (run in work/conv)
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 9 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 9 times.
+SUCCESS (WARNINGS=3): PXD033751.sdrf.tsv

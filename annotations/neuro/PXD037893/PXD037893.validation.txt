@@ -1,0 +1,18 @@
+Everything seems to be fine. Well done.
+exit 0
+
+$ sdrf-tools structure PXD037893.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD037893.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD037893.sdrf.tsv --record evidence/pride.json --accession PXD037893
+PXD037893: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD037893.sdrf.tsv -t2 (run in work/conv)
+Files per condition: dict_values([6, 6, 6, 6])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=1): PXD037893.sdrf.tsv
