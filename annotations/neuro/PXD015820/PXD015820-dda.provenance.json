@@ -1,0 +1,114 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD015820",
+  "artifact": "PXD015820-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T07:14:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g2fa7410",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "268ccbfec30583d2f032fdc51efb82a0b3363db6316e785fe7b982577f9ec3b7",
+      "evidence_sha256": "c47bff02223cfcb27c22d8d4536f243b20d5b531963932a152dda1ab2a2af0da"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T08:13:36Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gb10b3e2",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "268ccbfec30583d2f032fdc51efb82a0b3363db6316e785fe7b982577f9ec3b7",
+      "sha256_after": "268ccbfec30583d2f032fdc51efb82a0b3363db6316e785fe7b982577f9ec3b7",
+      "evidence_sha256": "c47bff02223cfcb27c22d8d4536f243b20d5b531963932a152dda1ab2a2af0da",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "9dc6390b4eb8187d0d3ddeb479414f32beb33b75398f62c97c0e5fa40f601777",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "fraction_mapping",
+            "location": "evidence claim c14 and limitations; comment[fraction identifier] all 16 rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "fraction_position",
+            "location": "comment[fraction identifier] rows F-01..F-03",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T08:39:54Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gd1407d5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "268ccbfec30583d2f032fdc51efb82a0b3363db6316e785fe7b982577f9ec3b7",
+      "sha256_after": "268ccbfec30583d2f032fdc51efb82a0b3363db6316e785fe7b982577f9ec3b7",
+      "evidence_sha256": "fffe13e0563e260ad483f30a49bbf89f17998b1ed93bdfb8e0cbbf34f9ae3a12",
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Manifest fraction claim and limitation now state the SDRF mapping (2-17, fraction 1 absent); SDRF unchanged."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T08:56:01Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge6a3b52",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "268ccbfec30583d2f032fdc51efb82a0b3363db6316e785fe7b982577f9ec3b7",
+      "sha256_after": "268ccbfec30583d2f032fdc51efb82a0b3363db6316e785fe7b982577f9ec3b7",
+      "evidence_sha256": "fffe13e0563e260ad483f30a49bbf89f17998b1ed93bdfb8e0cbbf34f9ae3a12",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "80bc30aa327807e4770e8169077f1039c83c296fa5326b4f8062110e162fe922",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "fraction_position",
+            "location": "comment[fraction identifier] rows F-01..F-03",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
