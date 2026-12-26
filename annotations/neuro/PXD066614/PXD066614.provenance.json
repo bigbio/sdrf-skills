@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD066614",
+  "artifact": "PXD066614.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T19:33:53Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gff031d7",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "32fcc7c40d204a66d96e5132409777af3a8aff2524615d73e59ef535fec86b26",
+      "evidence_sha256": "d309a16652c8d52a04703be7699e10b2036763b46789a2b2d8fcbdc773515d63"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T20:13:24Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gfb4733b",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "32fcc7c40d204a66d96e5132409777af3a8aff2524615d73e59ef535fec86b26",
+      "sha256_after": "32fcc7c40d204a66d96e5132409777af3a8aff2524615d73e59ef535fec86b26",
+      "evidence_sha256": "d309a16652c8d52a04703be7699e10b2036763b46789a2b2d8fcbdc773515d63",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "4b8e405650834dd55ffa100964bfa8c9cc14ace382f561189a37ec7f6a851291",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "ontology_label",
+            "location": "comment[fractionation method], comment[reduction reagent], comment[alkylation reagent] rows 1-250",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "missing column comment[technical replicate]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest sources and claim 'characteristics[disease] duplication and deletion rows'",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

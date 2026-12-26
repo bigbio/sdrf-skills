@@ -1,0 +1,31 @@
+$ parse_sdrf validate-sdrf -s PXD066614.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: NT=High-pH reversed-phase chromatography;AC=PRIDE:0000564 in column 'comment[fractionation method]', is not found in the given ontology list pride
+WARNING: Term: NT=DTT;AC=PRIDE:0000608 in column 'comment[reduction reagent]', is not found in the given ontology list pride;ms; it is a related, broad or narrow synonym of '1,4-dithiothreitol' (CHEBI:18320), not an exact one: use that label if it is the term you mean
+WARNING: Term: NT=Iodoacetamide;AC=PRIDE:0000599 in column 'comment[alkylation reagent]', is not found in the given ontology list pride;ms
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD066614.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD066614.sdrf.tsv -t2
+PROCESSING: PXD066614.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]']
+Conditions (3): dict_keys(['16p11.2 wild type', '16p11.2 duplication', '16p11.2 deletion'])
+Files per condition: dict_values([50, 125, 75])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 250 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 500 times.
+SUCCESS (WARNINGS=2): PXD066614.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD066614.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD066614.sdrf.tsv --record evidence/pride.json --accession PXD066614
+PXD066614: 1 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [induced pluripotent]
+exit 0
