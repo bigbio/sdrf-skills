@@ -1,8 +1,5 @@
 $ parse_sdrf validate-sdrf -s PXD001778.sdrf.tsv -t ms-proteomics -t human
 WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
-WARNING: Term 'NT=LTQ Orbitrap Elite;AC=MS:1001910' in column 'comment[instrument]' is an exact synonym of 'Orbitrap Elite' (MS:1001910); use the label
-WARNING: Term: NT=Dithiothreitol;AC=PRIDE:0000608 in column 'comment[reduction reagent]', is not found in the given ontology list pride;ms; it is a related, broad or narrow synonym of '1,4-dithiothreitol' (CHEBI:18320), not an exact one: use that label if it is the term you mean
-WARNING: Term: NT=Iodoacetamide;AC=PRIDE:0000599 in column 'comment[alkylation reagent]', is not found in the given ontology list pride;ms
 Most seems to be fine. There were only warnings.
 exit 0
 $ sdrf-tools structure PXD001778.sdrf.tsv
@@ -11,7 +8,7 @@ exit 0
 $ parse_sdrf convert-openms -s PXD001778.sdrf.tsv -t2
 PROCESSING: ../../PXD001778.sdrf.tsv
 Factor columns: ['factor value[phenotype]']
-Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[sample material]', 'characteristics[xenograft]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism].1', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[sample material]', 'characteristics[xenograft]']
 Conditions (2): dict_keys(['attracts bone marrow mesenchymal stem cells', 'does not attract bone marrow mesenchymal stem cells'])
 Files per condition: dict_values([9, 9])
 WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 18 times.
@@ -25,29 +22,19 @@ exit 0
 $ sdrf-tools reconcile PXD001778.sdrf.tsv --record evidence/pride.json --accession PXD001778
 PXD001778: every annotated value agrees with the deposit record.
 exit 0
-$ parse_sdrf validate-sdrf -s PXD001778.sdrf.tsv -t ms-proteomics -t human
-WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
-WARNING: Term: NT=Dithiothreitol;AC=PRIDE:0000608 in column 'comment[reduction reagent]', is not found in the given ontology list pride;ms; it is a related, broad or narrow synonym of '1,4-dithiothreitol' (CHEBI:18320), not an exact one: use that label if it is the term you mean
-WARNING: Term: NT=Iodoacetamide;AC=PRIDE:0000599 in column 'comment[alkylation reagent]', is not found in the given ontology list pride;ms
-Most seems to be fine. There were only warnings.
+$ sdrf-tools check PXD001778.sdrf.tsv
+Hallucination Report: PXD001778.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
 exit 0
-$ sdrf-tools structure PXD001778.sdrf.tsv
-Structure OK: acquisition, template declaration and column order are consistent.
-exit 0
-$ parse_sdrf convert-openms -s PXD001778.sdrf.tsv -t2
-PROCESSING: ../../PXD001778.sdrf.tsv
-Factor columns: ['factor value[phenotype]']
-Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[sample material]', 'characteristics[xenograft]']
-Conditions (2): dict_keys(['attracts bone marrow mesenchymal stem cells', 'does not attract bone marrow mesenchymal stem cells'])
-Files per condition: dict_values([9, 9])
-WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 18 times.
-SUCCESS (WARNINGS=1): ../../PXD001778.sdrf.tsv
-exit 0
-$ sdrf-tools rules PXD001778.sdrf.tsv --record evidence/pride.json --files evidence/files.json
-## Curation rules (sdrf-tools rules)
-
-No finding: organism part and label follow the curation rules.
-exit 0
-$ sdrf-tools reconcile PXD001778.sdrf.tsv --record evidence/pride.json --accession PXD001778
-PXD001778: every annotated value agrees with the deposit record.
+$ sdrf-tools provenance check PXD001778.sdrf.tsv --require-reasons
+PXD001778.provenance.json: 5 entries for PXD001778.sdrf.tsv: OK
+  note: values of 2 entries not verified (entries 2, 4): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
 exit 0
