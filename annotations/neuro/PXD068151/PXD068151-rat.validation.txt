@@ -1,0 +1,35 @@
+$ parse_sdrf validate-sdrf -s PXD068151-rat.sdrf.tsv -t ms-proteomics -t dia-acquisition -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: 3',4'-dihydroxyflavonol in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: Sprague Dawley in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD068151-rat.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD068151-rat.sdrf.tsv --record evidence/pride.json --files work/files-rat.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD068151-rat.sdrf.tsv --record evidence/pride.json --accession PXD068151
+PXD068151: 1 value(s) disagree with the deposit record:
+
+  MAJOR    disease_with_control_arm_in_record (characteristics[disease]): the record describes a control arm, so 'proliferative vitreoretinopathy' cannot hold for every row  [vehicle]
+exit 0
+
+$ parse_sdrf convert-openms -s PXD068151-rat.sdrf.tsv -t2
+PROCESSING: PXD068151-rat.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[organism part].1', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (4): dict_keys(["proliferative vitreoretinopathy|3',4'-dihydroxyflavonol", 'proliferative vitreoretinopathy|Drug Vehicle', 'proliferative vitreoretinopathy|methotrexate', 'normal|none'])
+Files per condition: dict_values([4, 4, 4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 16 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 16 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 16 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 16 times.
+SUCCESS (WARNINGS=4): PXD068151-rat.sdrf.tsv
+exit 0

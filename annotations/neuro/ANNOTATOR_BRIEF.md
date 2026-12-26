@@ -40,3 +40,7 @@ location. Also skip an accession that already has a folder or file under `annota
 ## Article supplements
 
 When Europe PMC or PMC refuses a supplement (HTTP 500/503 or a bot check), try the PMC open-access bucket before recording it as unavailable: `https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC<id>.` lists the files, served under `PMC<id>.<version>/`.
+
+## Sources: PRIDE only
+
+Annotate only datasets that have a PRIDE record, and take nothing from MassIVE: no MassIVE (MSV) records, files or metadata. If a dataset is not in PRIDE, report it as skipped.

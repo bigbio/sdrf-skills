@@ -1,0 +1,273 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD068151-rat.sdrf.tsv",
+ "dataset": "PXD068151",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "fb48cd1555477b01d5f19138bb7b676fcfd3bf27b11dd370d40fe4e3fe7b1271"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "0a2555f886325257ea0ab51c6d4eeff514f6d311136831d742a549d2f91642a3"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "6dd58f5e56a3abf9ef1004739a94c25a9c9aa341a2ba46900dbc3a26dcd9194d"
+  },
+  {
+   "id": "rep_rat",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/01/PXD068151/EC-9611_Report_BGS_Factory_ReportNormal.tsv",
+   "sha256": "0fb714464de239d5257a6a20ad2448b80081252e404a5b3b786acf984740b792"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/01/PXD068151/ (headers of 28 .raw)",
+   "sha256": "2ae74e14b00f6b1aecad69837dbbb3cbc3997f89608f72e64107dda740fbffce"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/TERMS.tsv"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12729685.1/antioxidants-14-01414-s001.zip",
+   "sha256": "2c58f4d92ae755b5bf7ab90733fae6e9ad5903b5e5b303a3bed0e2b8623c0318"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, comment[data file], assay name, characteristics[biological replicate], factor value[treatment], rows 1-16",
+   "value": "per run: condition and replicate",
+   "source_ids": [
+    "rep_rat",
+    "files"
+   ],
+   "evidence": "Spectronaut reports columns R.FileName, R.Condition, R.Replicate.",
+   "id": "mapping"
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism], rows 1-16",
+   "value": "Rattus norvegicus",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Rat tissues and ARPE-19 searched against rat and human databases respectively.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "Rattus norvegicus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Mus musculus (PRIDE record)"
+     }
+    ],
+    "chosen": "Rattus norvegicus",
+    "status": "resolved",
+    "rule": "sample",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Mus musculus (PRIDE record)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "part",
+   "location": "characteristics[organism part], rows 1-16",
+   "value": "retina and vitreous humor",
+   "source_ids": [
+    "paper",
+    "pride",
+    "supp"
+   ],
+   "evidence": "Vitreous humours and retinas were dissected and lysed; one run per eye."
+  },
+  {
+   "id": "material",
+   "location": "characteristics[cell type], characteristics[material type], characteristics[sex], rows 1-16",
+   "value": "tissue; cell type not applicable; male",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Male rats; dissected tissue."
+  },
+  {
+   "id": "strain",
+   "location": "characteristics[strain or breed], characteristics[developmental stage], rows 1-16",
+   "value": "Sprague Dawley; developmental stage not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Rats of 250-350 g; age and stage not stated."
+  },
+  {
+   "id": "disease",
+   "location": "characteristics[disease], factor value[disease], rows 1-16",
+   "value": "proliferative vitreoretinopathy (dispase-injected eyes), normal (contralateral)",
+   "source_ids": [
+    "paper",
+    "rep_rat"
+   ],
+   "evidence": "Dispase-induced PVR in the right eye; report condition no injure for controls."
+  },
+  {
+   "id": "treatment",
+   "location": "characteristics[treatment], factor value[treatment], rows 1-16",
+   "value": "DiOHF, Drug Vehicle, methotrexate, none",
+   "source_ids": [
+    "rep_rat",
+    "paper",
+    "supp"
+   ],
+   "evidence": "Report condition labels expanded with the methods.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "rep_rat",
+      "value": "DiOHF, Drug Vehicle, methotrexate, none"
+     },
+     {
+      "source_id": "paper",
+      "value": "contralateral control eyes treated with DiOHF (drug quantification)"
+     }
+    ],
+    "chosen": "DiOHF, Drug Vehicle, methotrexate, none",
+    "status": "resolved",
+    "rule": "design",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "contralateral control eyes treated with DiOHF (drug quantification)"
+     }
+    ]
+   }
+  },
+  {
+   "location": "technology type, comment[proteomics data acquisition method], comment[isolation window width], comment[ms1 scan range], rows 1-16",
+   "value": "DIA; 13.7; 350m/z-1400m/z",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "50 windows of 13.7 m/z, MS1 350-1400."
+  },
+  {
+   "location": "comment[instrument], comment[acquisition date], rows 1-16",
+   "value": "Orbitrap Exploris 480",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Raw headers."
+  },
+  {
+   "location": "comment[dissociation method], comment[collision energy], rows 1-16",
+   "value": "HCD 30% NCE",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "Paper; rat headers confirm HCD 30."
+  },
+  {
+   "location": "comment[cleavage agent details], rows 1-16",
+   "value": "Trypsin and Lys-C",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Trypsin/Lys-C mix digestion; Spectronaut searched trypsin."
+  },
+  {
+   "location": "comment[reduction reagent], comment[alkylation reagent], rows 1-16",
+   "value": "TCEP; MMTS",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Sample preparation."
+  },
+  {
+   "id": "mods",
+   "location": "comment[modification parameters], rows 1-16",
+   "value": "Carbamidomethyl fixed, Acetyl protein N-term and Oxidation M variable",
+   "source_ids": [
+    "pride",
+    "paper",
+    "rep_rat"
+   ],
+   "evidence": "Deposited search settings and report modified sequences.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "Carbamidomethyl fixed, Acetyl protein N-term and Oxidation M variable"
+     },
+     {
+      "source_id": "paper",
+      "value": "alkylation with MMTS (Methylthio on Cys expected)"
+     }
+    ],
+    "chosen": "Carbamidomethyl fixed, Acetyl protein N-term and Oxidation M variable",
+    "status": "unresolved",
+    "rule": "search",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "alkylation with MMTS (Methylthio on Cys expected)"
+     }
+    ]
+   }
+  },
+  {
+   "location": "comment[label], comment[fraction identifier], rows 1-16",
+   "value": "label free sample; 1",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Label-free DIA, one run per sample."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], rows 1-16",
+   "value": "v2.0.0; ms-proteomics, dia-acquisition, vertebrates; sdrf-skills 0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Build inputs.",
+   "id": "templates"
+  }
+ ],
+ "limitations": [
+  "Which rat each contralateral or injected eye came from is not published.",
+  "Methotrexate dose and bolus details are not columns.",
+  "Technical replicates and mass tolerances are not stated.",
+  "sdrf-tools reconcile reports disease_with_control_arm_in_record although the 4 control rows are annotated normal.",
+  "The data of this deposit are split into a rat tissue SDRF and an ARPE-19 SDRF."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[modification parameters]",
+   "reason": "MMTS in sample preparation against Carbamidomethyl in the search",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ]
+}
