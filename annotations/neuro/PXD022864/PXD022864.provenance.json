@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD022864",
+  "artifact": "PXD022864.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T12:07:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gbc0259a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "849db7126070629d6e4e936bfb6f0710bd5ed6fc58e306a2fa045391a3396d03",
+      "evidence_sha256": "4d96d2dcfcdc3d88e3a7515c61d0900567ffa18fa3af8230e12485dec8b3bb05"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T12:14:48Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gbc0259a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "849db7126070629d6e4e936bfb6f0710bd5ed6fc58e306a2fa045391a3396d03",
+      "sha256_after": "849db7126070629d6e4e936bfb6f0710bd5ed6fc58e306a2fa045391a3396d03",
+      "evidence_sha256": "4d96d2dcfcdc3d88e3a7515c61d0900567ffa18fa3af8230e12485dec8b3bb05",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "5d3dec5816d58a578af1c460b5a86794ce12adf055e84395e1ee72e983083d65",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "pooling",
+            "location": "characteristics[pooled sample], mouse_retina_exp2_section1-6 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "precursor_tolerance",
+            "location": "evidence claim comment[precursor mass tolerance]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_conflicts",
+            "location": "evidence claims for ms2 mass analyzer, collision energy, ms1 scan range, fragment mass tolerance",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "spike_amount",
+            "location": "characteristics[spiked compound] mouse_ROS rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cleavage_agent",
+            "location": "comment[cleavage agent details] mouse_ROS rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T12:22:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gbc0259a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "849db7126070629d6e4e936bfb6f0710bd5ed6fc58e306a2fa045391a3396d03",
+      "sha256_after": "671cf83bcbf7be8bb17cae4ff0003685b0ae82bae96ac0a8e6211324ca58dae2",
+      "evidence_sha256": "f83ae77647708b806b23fdd055014093936fe96372ed814bcd969be735ebc0ef",
+      "changes": {
+        "columns": [
+          "characteristics[pooled sample]"
+        ],
+        "cells_changed": 6,
+        "runs": [
+          "10_09_20_mouse_retina_section_1_exp2.raw",
+          "10_09_20_mouse_retina_section_2_exp2.raw",
+          "10_09_20_mouse_retina_section_3_exp2.raw",
+          "10_09_20_mouse_retina_section_4_exp2.raw",
+          "10_09_20_mouse_retina_section_5_exp2.raw",
+          "10_09_20_mouse_retina_section_6_exp2.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[pooled sample]",
+            "from": "not pooled",
+            "to": "pooled",
+            "cells": 6,
+            "runs": [
+              "10_09_20_mouse_retina_section_1_exp2.raw",
+              "10_09_20_mouse_retina_section_2_exp2.raw",
+              "10_09_20_mouse_retina_section_3_exp2.raw",
+              "10_09_20_mouse_retina_section_4_exp2.raw",
+              "10_09_20_mouse_retina_section_5_exp2.raw",
+              "10_09_20_mouse_retina_section_6_exp2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T12:40:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g04997c8",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "671cf83bcbf7be8bb17cae4ff0003685b0ae82bae96ac0a8e6211324ca58dae2",
+      "sha256_after": "671cf83bcbf7be8bb17cae4ff0003685b0ae82bae96ac0a8e6211324ca58dae2",
+      "evidence_sha256": "f83ae77647708b806b23fdd055014093936fe96372ed814bcd969be735ebc0ef",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "23258fc55d60a10e7cb06a3f10f7d7b56b3c4aadc61b219aca6f36c03159c5c4",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "source_conflicts",
+            "location": "evidence claim characteristics[spiked compound] mouse_ROS rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "evidence claim comment[modification parameters], mouse_ROS exp2 and exp3 rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

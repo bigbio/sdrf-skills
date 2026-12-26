@@ -1,0 +1,193 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD073390",
+  "artifact": "PXD073390.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T21:19:46Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g9a501f4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "e1f4cd7441da8f51dcd4025371be47a94deb821138a2098729715fdb3a06ea6e",
+      "evidence_sha256": "65508513f5e5fe826d92f40ca1130a7d715daccbb0b495018006f8718f8a8808"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:06:56Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g2eabcec",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e1f4cd7441da8f51dcd4025371be47a94deb821138a2098729715fdb3a06ea6e",
+      "sha256_after": "e1f4cd7441da8f51dcd4025371be47a94deb821138a2098729715fdb3a06ea6e",
+      "evidence_sha256": "65508513f5e5fe826d92f40ca1130a7d715daccbb0b495018006f8718f8a8808",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "89ec03822f9a1735bb056e758fad17d910dc0f37f7fa82586d311fb102afb388",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_preparation",
+            "location": "comment[alkylation reagent] rows 1-18",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_naming",
+            "location": "characteristics[cell line] rows 10-12",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T23:16:50Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g81cc7d4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "e1f4cd7441da8f51dcd4025371be47a94deb821138a2098729715fdb3a06ea6e",
+      "sha256_after": "a69c136f22f13f316c9919926074d9961a2dd0436b518d92cb33d0b947c30165",
+      "evidence_sha256": "56c2ee7c288e179529968db564af69a9bdaff1d5671557a7f59480f94da523b4",
+      "changes": {
+        "columns": [
+          "characteristics[cell line]",
+          "comment[alkylation reagent]"
+        ],
+        "cells_changed": 21,
+        "runs": [
+          "E23487_MS24-055_518_MAM-GSC-5-1_1.raw",
+          "E23481_MS24-055_518_MAM-GSC-5-2_2.raw",
+          "E23483_MS24-055_518_MAM-GSC-5-3_3.raw",
+          "E23474_MS24-055_269_MAM-GSC-2-1_4.raw",
+          "E23502_MS24-055_269_MAM-GSC-2-2_5.raw",
+          "E23496_MS24-055_269_MAM-GSC-2-3_6.raw",
+          "E23475_MS24-055_688_MAM-GSC-6-1_7.raw",
+          "E23477_MS24-055_688_MAM-GSC-6-2_8.raw",
+          "E23504_MS24-055_688_MAM-GSC-6-3_9.raw",
+          "E23480_MS24-055_970-2_MAM-GSC-9-1_10.raw",
+          "E23494_MS24-055_970-2_MAM-GSC-9-2_11.raw",
+          "E23501_MS24-055_970-2_MAM-GSC-9-3_12.raw",
+          "E23472_MS24-055_738_MAM-GSC-7-1_13.raw",
+          "E23479_MS24-055_738_MAM-GSC-7-2_14.raw",
+          "E23497_MS24-055_738_MAM-GSC-7-3_15.raw",
+          "E23471_MS24-055_258_MAM-GSC-25-4_16.raw",
+          "E23478_MS24-055_258_MAM-GSC-25-5_17.raw",
+          "E23485_MS24-055_258_MAM-GSC-25-6_18.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[cell line]",
+            "from": "Ge970.2",
+            "to": "Ge970-2",
+            "cells": 3,
+            "runs": [
+              "E23480_MS24-055_970-2_MAM-GSC-9-1_10.raw",
+              "E23494_MS24-055_970-2_MAM-GSC-9-2_11.raw",
+              "E23501_MS24-055_970-2_MAM-GSC-9-3_12.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c8"
+            }
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+            "to": "not available",
+            "cells": 18,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c28"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "1:2 needs no change."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:24:17Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g81cc7d4",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "a69c136f22f13f316c9919926074d9961a2dd0436b518d92cb33d0b947c30165",
+      "sha256_after": "a69c136f22f13f316c9919926074d9961a2dd0436b518d92cb33d0b947c30165",
+      "evidence_sha256": "56c2ee7c288e179529968db564af69a9bdaff1d5671557a7f59480f94da523b4",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "76869d14e7060ee96847dbae13111f50d1a533e8759f3327172e8a7115b3e423",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "sample_naming",
+            "location": "source name rows 10-12",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

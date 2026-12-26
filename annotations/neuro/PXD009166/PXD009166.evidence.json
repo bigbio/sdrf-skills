@@ -1,0 +1,394 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD009166.sdrf.tsv",
+ "dataset": "PXD009166",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "grouping",
+   "kind": "data-repository",
+   "location": "evidence/dl/Sample_grouping.txt"
+  },
+  {
+   "id": "headers",
+   "kind": "raw-file",
+   "location": "evidence/dl/raw_headers_32.txt"
+  },
+  {
+   "id": "peptides",
+   "kind": "search-output",
+   "location": "evidence/dl/pep_mods.txt"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Mouse model."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "brain",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Anti-HA immunopurification from total brain."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Frozen brains reduced to powder."
+  },
+  {
+   "location": "characteristics[enrichment process] all rows",
+   "value": "immunoprecipitation",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Anti-HA immunoaffinity purification of His6-HA-SUMO1 conjugates; non-KI mice are negative controls."
+  },
+  {
+   "location": "characteristics[genotype] all rows",
+   "value": "wild type, 5XFAD, His6-HA-SUMO1 knock-in, His6-HA-SUMO1 knock-in; 5XFAD",
+   "source_ids": [
+    "grouping",
+    "headers",
+    "paper"
+   ],
+   "evidence": "Sample_grouping.txt Ctrl/WT, Ctrl/AD, KI/WT, KI/AD per run; headers say WT or HET consistently with the 5XFAD status."
+  },
+  {
+   "location": "factor value[genotype] all rows",
+   "value": "as characteristics[genotype]",
+   "source_ids": [
+    "grouping",
+    "paper"
+   ],
+   "evidence": "Compared variable (KI vs control, AD vs non-AD)."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "Alzheimer disease or normal",
+   "source_ids": [
+    "grouping",
+    "paper"
+   ],
+   "evidence": "5XFAD groups are the Alzheimer model; others are non-AD controls."
+  },
+  {
+   "location": "factor value[disease] all rows",
+   "value": "Alzheimer disease or normal",
+   "source_ids": [
+    "grouping",
+    "paper"
+   ],
+   "evidence": "Disease-based comparison."
+  },
+  {
+   "location": "characteristics[age] all rows",
+   "value": "8W and 36W",
+   "source_ids": [
+    "paper",
+    "grouping"
+   ],
+   "evidence": "Young 8 weeks and old 36 weeks; Sample_grouping labels the same groups 2mo and 9mo.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "8W and 36W"
+     },
+     {
+      "source_id": "grouping",
+      "value": "2mo and 9mo"
+     }
+    ],
+    "chosen": "8W and 36W",
+    "rejected": [
+     {
+      "source_id": "grouping",
+      "value": "2mo and 9mo"
+     }
+    ],
+    "status": "resolved",
+    "rule": "sample",
+    "note": "Same groups, rounded to months in the grouping file."
+   }
+  },
+  {
+   "location": "factor value[age] all rows",
+   "value": "8W or 36W",
+   "source_ids": [
+    "paper",
+    "grouping"
+   ],
+   "evidence": "Age-based comparison."
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Mice aged 8 and 36 weeks."
+  },
+  {
+   "location": "characteristics[individual] all rows",
+   "value": "animal numbers",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "Sample Description of each raw _HEADER.TXT, e.g. M.Tirard WT 704 and 704-2 for the two digests."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-2",
+   "source_ids": [
+    "paper",
+    "grouping",
+    "headers"
+   ],
+   "evidence": "Two brains per condition."
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1-2",
+   "source_ids": [
+    "paper",
+    "headers"
+   ],
+   "evidence": "Digestion replicates per animal."
+  },
+  {
+   "location": "characteristics[spiked compound] all rows (CT=protein;QY=5 fmol/uL;AC=P00924;CN=yeast enolase 1)",
+   "value": "5 fmol/uL",
+   "source_ids": [
+    "headers",
+    "paper"
+   ],
+   "evidence": "Header: 5fMol_ul Enolase. Paper: aliquots spiked with 10 fmol/uL yeast enolase 1 tryptic digest.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "headers",
+      "value": "5 fmol/uL"
+     },
+     {
+      "source_id": "paper",
+      "value": "10 fmol/uL"
+     }
+    ],
+    "chosen": "5 fmol/uL",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "10 fmol/uL"
+     }
+    ],
+    "status": "resolved",
+    "rule": "preparation",
+    "note": "Run-level header describes the injected sample; the paper figure may be before dilution."
+   }
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "deposited raw.zip files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "PRIDE list."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Label-free."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "1D LC, no fractionation."
+  },
+  {
+   "location": "comment[fractionation method] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "1D LC."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Synapt G2-S HDMS",
+   "source_ids": [
+    "headers",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Header: SYNAPT G2-S; ion mobility enabled.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "headers",
+      "value": "Synapt G2-S HDMS"
+     },
+     {
+      "source_id": "paper",
+      "value": "Synapt G2-S HDMS"
+     },
+     {
+      "source_id": "pride",
+      "value": "Synapt MS"
+     }
+    ],
+    "chosen": "Synapt G2-S HDMS",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Synapt MS"
+     }
+    ],
+    "status": "resolved",
+    "rule": "acquisition",
+    "note": "Raw header over PRIDE dropdown."
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "UDMSE ion-mobility enhanced DIA."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Collision cell fragmentation on a QTOF (inferred from instrument type)."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "time-of-flight",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Synapt QTOF."
+  },
+  {
+   "location": "comment[scan window lower limit] all rows",
+   "value": "50",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "m/z 50-2000."
+  },
+  {
+   "location": "comment[scan window upper limit] all rows",
+   "value": "2000",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "m/z 50-2000."
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2015-11-26 to 2015-11-30",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "Acquired Date per file."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Overnight trypsin digestion; one missed cleavage."
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "DTT",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "10 mM DTT in lysis and wash buffer."
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Iodoacetamide",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "50 mM iodoacetamide (lysis buffer also had NEM)."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Nethylmaleimide C, Carbamidomethyl C, Oxidation M, all variable",
+   "source_ids": [
+    "paper",
+    "peptides"
+   ],
+   "evidence": "Paper: all three variable; the peptide CSV reports NEM+C, Carbamidomethyl+C, Oxidation+M."
+  },
+  {
+   "id": "plgs_p",
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "5 ppm",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "PLGS determined tolerances automatically, typically below 5 ppm for precursors (upper typical bound used)."
+  },
+  {
+   "id": "plgs_f",
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "10 ppm",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Typically below 10 ppm RMS for fragments."
+  }
+ ],
+ "limitations": [
+  "Mass tolerances 5 and 10 ppm are the typical upper values of PLGS automatic tolerances, not a fixed search setting.",
+  "Sex and background strain are not reported. Cell type does not apply to a whole-brain pull-down and is not available.",
+  "Collision energy is drift-time specific and omitted.",
+  "Supplementary tables of the paper were not read; the deposited grouping file and raw headers give the sample map.",
+  "Dissociation method is inferred from the instrument type."
+ ]
+}

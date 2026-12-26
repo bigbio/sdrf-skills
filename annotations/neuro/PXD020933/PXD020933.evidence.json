@@ -1,0 +1,421 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD020933.sdrf.tsv",
+ "dataset": "PXD020933",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "msf",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/03/PXD020933/ (.msf of Adult_Ctx_IgG_R1, Human-Fetal-PSD-R1, 3wk-iN-PSD-R1-F1)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/*.raw.head (first 3 MB of each deposited .raw)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/TERMS.tsv"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "12 sources... one per preparation or IP",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "One source per deposit label (tissue, preparation or bait, R1/R2). The labels do not establish which individual each is; see uncertainties. AP-MS of CUL3 and DDX3X in mouse cortex."
+  },
+  {
+   "location": "characteristics[organism] rows 1-4 (iN, fetal)",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "hiPSC-derived neurons and human fetal cortex."
+  },
+  {
+   "location": "characteristics[organism] Adult_Ctx rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "AP-MS used adult wildtype mouse cortical tissue; files named Adult_Ctx_*."
+  },
+  {
+   "location": "characteristics[organism part] iN rows",
+   "value": "brain",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organismParts lists Brain; the iNs have no tissue of origin of their own (iPSC from a lymphoblastoid line); the paper models cortical synapses."
+  },
+  {
+   "location": "characteristics[organism part] fetal and mouse rows",
+   "value": "cerebral cortex",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Fetal cortical tissue; adult mouse cortex (Ctx)."
+  },
+  {
+   "location": "characteristics[cell type] iN rows",
+   "value": "glutamatergic neuron",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "NGN2-converted iNeurons; paper characterizes the excitatory glutamatergic synapse in these contexts."
+  },
+  {
+   "location": "characteristics[disease] mouse rows",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cortical tissues from adult wildtype mice."
+  },
+  {
+   "location": "characteristics[developmental stage] fetal rows",
+   "value": "fetal",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Fetal cortex.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "second trimester"
+     },
+     {
+      "source_id": "pride",
+      "value": "third trimester"
+     }
+    ],
+    "chosen": "fetal",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "second trimester"
+     },
+     {
+      "source_id": "pride",
+      "value": "third trimester"
+     }
+    ],
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "Only the common term fetal is written; the trimester is not."
+   }
+  },
+  {
+   "location": "characteristics[developmental stage] mouse rows",
+   "value": "adult",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Adult wildtype mice; Adult_Ctx file names."
+  },
+  {
+   "location": "characteristics[strain or breed] mouse rows",
+   "value": "C57BL/6J",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Key resources table lists C57BL/6J (Jackson 000664) as the mouse strain; the AP-MS text says only 'wildtype'. Inferred."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-2 per group",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Numbers follow the deposit labels R1/R2 only. Whether fetal R1 and R2 are the two individuals the paper counts, or two runs of one preparation, is unresolved. IP replicates are taken as biological replicates."
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "postsynaptic density fraction / immunoprecipitate",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "PSD fractionation of iNeurons and fetal cortex; immunoprecipitation from mouse cortex lysate."
+  },
+  {
+   "location": "characteristics[immunoprecipitation target] Adult_Ctx rows",
+   "value": "CUL3 / DDX3X / IgG control",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "File names Cul3, Ddx3x, IgG; antibodies anti-CUL3 (Bethyl A301-109A), anti-DDX3X (Bethyl A300-474A), IgG controls."
+  },
+  {
+   "location": "factor value[sample material] all rows",
+   "value": "copy of characteristics[sample material]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Design groups."
+  },
+  {
+   "location": "factor value[immunoprecipitation target] all rows",
+   "value": "copy of characteristics[immunoprecipitation target]",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Bait compared with IgG control."
+  },
+  {
+   "location": "assay name, technology type all rows",
+   "value": "file stem; proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "One run per raw file."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "deposited .raw names",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "PRIDE file list, 12 raw files."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1 (single), 1-2 (iN F1/F2)",
+   "source_ids": [
+    "files",
+    "raw"
+   ],
+   "evidence": "F1/F2 of the deposit names. Raw headers show original names A1,A2 (R1) and B3,B4 (R2); the paper says four fractions per preparation."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Q Exactive Plus",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Raw headers of all read files name Q Exactive Plus; PRIDE field says Q Exactive.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "chosen": "Q Exactive Plus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "msf"
+   ],
+   "evidence": "Trypsin, 2 missed cleavages."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Gel-based label-free analysis; no isobaric or metabolic label in the search (TMT reagents listed in the paper belong to other experiments)."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Instrument method: Full MS / dd-MS2 TopN."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "HCD",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Q Exactive Plus method with (N)CE."
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "26 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "'(N)CE / stepped (N)CE nce: 26' in every raw header read."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "orbitrap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "dd-MS2 resolution 17,500 on Q Exactive Plus."
+  },
+  {
+   "location": "comment[fractionation method] all rows",
+   "value": "SDS PAGE",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Proteins separated on 4-12% Bis-Tris gels and lanes cut into slices."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "10 ppm",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "ProcessingNodeParameters PeptideTolerance 10 ppm."
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.8 Da",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "FragmentTolerance 0.8 Da."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Oxidation M variable",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "StaticModification Carbamidomethyl (C), DynamicModification Oxidation (M); no other mods."
+  },
+  {
+   "location": "comment[reduction reagent] Adult_Ctx rows",
+   "value": "Dithiothreitol",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "IP eluates reduced with DTT."
+  },
+  {
+   "location": "comment[alkylation reagent] Adult_Ctx rows",
+   "value": "Iodoacetamide",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "IP eluates alkylated with iodoacetamide."
+  },
+  {
+   "location": "comment[acquisition date] all rows with a value",
+   "value": "ISO date per file",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "FILETIME in each raw header; not available where the header could not be read."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "v2.0.0; ms-proteomics 2.0.0, vertebrates 1.1.0; sdrf-skills",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF metadata."
+  }
+ ],
+ "limitations": [
+  "Fetal PSD R1 and R2 may not be two individuals: the original raw names are 20181107-PSDgreenHF-exp-2hr-08 and ...-exp-3hr-09 (same stem, different gradient, run back to back). They are kept as separate sources following the deposit labels.",
+  "The cell line of each iNeuron replicate is not stated: the paper says two individuals but the iN method describes only the control line ND03231; no cell line, sex or disease is written for iN rows.",
+  "Organism part 'brain' for iPSC-derived neurons is the PRIDE field, not a tissue the cells came from; a curator may prefer 'not available'.",
+  "The paper says four gel fractions per preparation; only two files per iN preparation and one per fetal preparation are deposited. The fraction identifiers follow the deposit names.",
+  "The mouse IP .msf (IgG_R1) searched a human FASTA although the paper says the samples are mouse cortex.",
+  "vertebrates is applied to a mixed human and mouse file because organism templates are mutually exclusive.",
+  "Supplementary tables not read: the article is not in the Europe PMC open-access set."
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12283108/fullTextXML",
+   "reason": "server-error",
+   "http_status": 500,
+   "fallback": "paper"
+  },
+  {
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12283108/supplementaryFiles",
+   "reason": "other",
+   "note": "article is not open access",
+   "fallback": "paper"
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[developmental stage]",
+   "reason": "Trimester disagrees between paper and PRIDE; only fetal is written.",
+   "candidate_sources": [
+    "authors"
+   ]
+  },
+  {
+   "column": "source name",
+   "reason": "Fetal R1/R2 as two individuals is not established by the raw headers.",
+   "candidate_sources": [
+    "authors"
+   ]
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "Whether the two IPs per bait are biological or technical repeats is not stated.",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ]
+}

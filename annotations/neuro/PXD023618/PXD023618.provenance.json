@@ -1,0 +1,188 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD023618",
+  "artifact": "PXD023618.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T06:46:12Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga2abb5a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "7fa185228d24014d366eb48d3a20d7da62be99a3b20e2a23b77d144578e46c67"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T06:46:18Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga2abb5a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "7fa185228d24014d366eb48d3a20d7da62be99a3b20e2a23b77d144578e46c67",
+      "sha256_after": "7fa185228d24014d366eb48d3a20d7da62be99a3b20e2a23b77d144578e46c67",
+      "evidence_sha256": "08ffd60bcdd784aa7052b7c9ebd1596b29e2a0b71208f52acb649d8223e637c0",
+      "note": "First entry was appended before the evidence manifest existed (path error); manifest now written, SDRF unchanged."
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T08:05:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ged891c7",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "7fa185228d24014d366eb48d3a20d7da62be99a3b20e2a23b77d144578e46c67",
+      "sha256_after": "7fa185228d24014d366eb48d3a20d7da62be99a3b20e2a23b77d144578e46c67",
+      "evidence_sha256": "08ffd60bcdd784aa7052b7c9ebd1596b29e2a0b71208f52acb649d8223e637c0",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "e9651d473f72f908f9ea8efc1974bd219fd9cb2f53e8306432d68811b14817ea",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "source_conflict",
+            "location": "characteristics[age] source name CTR10 (L_Gomes_121217_130618_07_DIA_01/02.wiff)",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "omission",
+            "location": "all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] all rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "comment[instrument] all rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T08:32:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gd1407d5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "7fa185228d24014d366eb48d3a20d7da62be99a3b20e2a23b77d144578e46c67",
+      "sha256_after": "a68caa13b8eeeefda40112b552694041d1a534734f5eb32c2d9c71444a0ca6c5",
+      "evidence_sha256": "23d33f0205f3ffbab811e4633b1db510dfb11a1271ccfae2098e737b30566cbc",
+      "changes": {
+        "columns": [
+          "characteristics[age]"
+        ],
+        "cells_changed": 2,
+        "runs": [
+          "L_Gomes_121217_130618_07_DIA_01.wiff",
+          "L_Gomes_121217_130618_07_DIA_02.wiff"
+        ],
+        "values": [
+          {
+            "column": "characteristics[age]",
+            "from": "65Y",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "L_Gomes_121217_130618_07_DIA_01.wiff",
+              "L_Gomes_121217_130618_07_DIA_02.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 0
+              },
+              "claim": "age-ctr10"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 2,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 2,
+          "finding": 1,
+          "resolution": "rejected"
+        },
+        {
+          "entry": 2,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 2,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "CTR10 age set to not available (unresolved conflict 65/75); tolerance limitation and instrument conflict recorded. Braak stage, cause of death and onset age not added."
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T08:44:02Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gd1407d5",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "a68caa13b8eeeefda40112b552694041d1a534734f5eb32c2d9c71444a0ca6c5",
+      "sha256_after": "a68caa13b8eeeefda40112b552694041d1a534734f5eb32c2d9c71444a0ca6c5",
+      "evidence_sha256": "23d33f0205f3ffbab811e4633b1db510dfb11a1271ccfae2098e737b30566cbc",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "09d60c0d93f3e1e125e298f9e67d87bc35399c4cbc782bfaeca16fcedc0c792a",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "omission",
+            "location": "all rows (PD subjects)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

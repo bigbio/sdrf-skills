@@ -1,0 +1,306 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD058124",
+  "artifact": "PXD058124.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T22:41:35Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gd16dbd3",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "749b2eda3b8842714979cdc5a0e6edb119ee631d2365ee13f3205038d0973ad4",
+      "evidence_sha256": "bf9de4241a7afa6a7b21a2fa2677f716c5d86c370a44a3eed49baca110846808"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:54:40Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge524ee9",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "749b2eda3b8842714979cdc5a0e6edb119ee631d2365ee13f3205038d0973ad4",
+      "sha256_after": "749b2eda3b8842714979cdc5a0e6edb119ee631d2365ee13f3205038d0973ad4",
+      "evidence_sha256": "bf9de4241a7afa6a7b21a2fa2677f716c5d86c370a44a3eed49baca110846808",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "7e89eaafbc98686e84f4259ee91f77f5cdf360b371bf241da5e806d324fcebec",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters] (Acetyl) rows with comment[data file] VIR_JS_{MonoBiot_231118, MonoBiot_251118, PD258Biot_231118, PD341Biot_231118, DLB330Biot_231118, MSA043Biot_231118, MSA363Biot_231118}",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters] rows of VIR_JS_DLB330Biot_231118",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows 1-4 (monomer)",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "reserved_word",
+            "location": "characteristics[age] rows 1-4 (monomer)",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "claim characteristics[sex]; sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "749b2eda3b8842714979cdc5a0e6edb119ee631d2365ee13f3205038d0973ad4",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8857,
+          "completeness.acquisition": 0.6667,
+          "completeness.phenotype": 0.6667,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8947,
+          "reserved.not_available": 0.0303
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "74c4ced04a345d362b57834a5aa0bc2f2d426e3894394ffbccc6c14f840c215a",
+        "evidence_sha256": "bf9de4241a7afa6a7b21a2fa2677f716c5d86c370a44a3eed49baca110846808"
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T23:57:50Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g949ff59",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "749b2eda3b8842714979cdc5a0e6edb119ee631d2365ee13f3205038d0973ad4",
+      "sha256_after": "b5e00e5eb175874af3ab87d227309adaf4452fa94bb05ef5ac2df3de3fe41434",
+      "evidence_sha256": "a609f2e19cec001ccd409fd7b38de4565718ebe71496a55868cbcb7735b55267",
+      "changes": {
+        "columns": [
+          "characteristics[sex]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 16,
+        "runs": [
+          "VIR_JS_MonoBiot_1-5_MixTrypGluC_231118.wiff",
+          "VIR_JS_MonoBiot_1-5_MixTrypGluC_251118.wiff",
+          "VIR_JS_PD258Biot_1-5_MixTrypGluC_231118.wiff",
+          "VIR_JS_PD341Biot_1-5_MixTrypGluC_231118.wiff",
+          "VIR_JS_DLB330Biot_1-5_MixTrypGluC_231118.wiff",
+          "VIR_JS_MSA043Biot_1-5_MixTrypGluC_161118.wiff",
+          "VIR_JS_MSA043Biot_1-5_MixTrypGluC_231118.wiff",
+          "VIR_JS_MSA043Biot_1-5_MixTrypGluC_281118.wiff",
+          "VIR_JS_MSA080Biot_1-5_MixTrypGluC_191118.wiff",
+          "VIR_JS_MSA080Biot_1-5_MixTrypGluC_251118.wiff",
+          "VIR_JS_MSA080Biot_1-5_MixTrypGluC_301118.wiff",
+          "VIR_JS_MSA363Biot_1-5_MixTrypGluC_161118.wiff",
+          "VIR_JS_MSA363Biot_1-5_MixTrypGluC_231118.wiff",
+          "VIR_JS_MSA363Biot_1-5_MixTrypGluC_281118.wiff"
+        ],
+        "values": [
+          {
+            "column": "characteristics[sex]",
+            "from": "male",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "VIR_JS_MSA043Biot_1-5_MixTrypGluC_161118.wiff",
+              "VIR_JS_MSA043Biot_1-5_MixTrypGluC_231118.wiff",
+              "VIR_JS_MSA043Biot_1-5_MixTrypGluC_281118.wiff",
+              "VIR_JS_MSA080Biot_1-5_MixTrypGluC_191118.wiff",
+              "VIR_JS_MSA080Biot_1-5_MixTrypGluC_251118.wiff",
+              "VIR_JS_MSA080Biot_1-5_MixTrypGluC_301118.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "note": "no source explicitly links the MSA ids to Table 1 rows"
+            }
+          },
+          {
+            "column": "characteristics[sex]",
+            "from": "female",
+            "to": "not available",
+            "cells": 3,
+            "runs": [
+              "VIR_JS_MSA363Biot_1-5_MixTrypGluC_161118.wiff",
+              "VIR_JS_MSA363Biot_1-5_MixTrypGluC_231118.wiff",
+              "VIR_JS_MSA363Biot_1-5_MixTrypGluC_281118.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "note": "no source explicitly links the MSA ids to Table 1 rows"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+            "to": "NT=Acetyl;AC=UNIMOD:1;PP=Any N-term;MT=Variable",
+            "cells": 7,
+            "runs": [
+              "VIR_JS_MonoBiot_1-5_MixTrypGluC_231118.wiff",
+              "VIR_JS_MonoBiot_1-5_MixTrypGluC_251118.wiff",
+              "VIR_JS_PD258Biot_1-5_MixTrypGluC_231118.wiff",
+              "VIR_JS_PD341Biot_1-5_MixTrypGluC_231118.wiff",
+              "VIR_JS_DLB330Biot_1-5_MixTrypGluC_231118.wiff",
+              "VIR_JS_MSA043Biot_1-5_MixTrypGluC_231118.wiff",
+              "VIR_JS_MSA363Biot_1-5_MixTrypGluC_231118.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mods-acetyl-any"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "rejected"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "1:3 rejected: the human template disallows not applicable for age, so monomer age stays not available. 1:2 monomer organism part left for a curator (rules blocker). 1:1 recorded in limitations."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T00:36:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g411de32",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b5e00e5eb175874af3ab87d227309adaf4452fa94bb05ef5ac2df3de3fe41434",
+      "sha256_after": "b5e00e5eb175874af3ab87d227309adaf4452fa94bb05ef5ac2df3de3fe41434",
+      "evidence_sha256": "a609f2e19cec001ccd409fd7b38de4565718ebe71496a55868cbcb7735b55267",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "08471680b298c70d88f3750a4f8358af51b15e9cf1ec94cddc02f8b7e0f3d836",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "sex",
+            "location": "characteristics[sex] rows of MSA043, MSA080, MSA363 (9 runs)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "provenance revise entry, characteristics[sex] reasons",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "claim mods-acetyl-any (7 runs)",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cleavage_agent",
+            "location": "comment[cleavage agent details] rows with the 281118 and 301118 runs (10)",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows 1-4 (monomer)",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD031322",
+  "artifact": "PXD031322.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T13:14:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb8a481f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "8c82b1153134112c44389294b1e676947fb2f89f14d64d530bd03465fecd20be",
+      "evidence_sha256": "55c14a31f2f5545639c45005f50fc6cd0459a1c50540b6285d47ebfb1c466c54"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T13:46:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7decb3d",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "8c82b1153134112c44389294b1e676947fb2f89f14d64d530bd03465fecd20be",
+      "sha256_after": "8c82b1153134112c44389294b1e676947fb2f89f14d64d530bd03465fecd20be",
+      "evidence_sha256": "55c14a31f2f5545639c45005f50fc6cd0459a1c50540b6285d47ebfb1c466c54",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "9ce841d26e90e22e1cb1138cbcaa28a5492dfb34f84305f67852d04299908dec",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease] rows 6-14",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicates",
+            "location": "characteristics[biological replicate] rows 15-19",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicates",
+            "location": "comment[technical replicate] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

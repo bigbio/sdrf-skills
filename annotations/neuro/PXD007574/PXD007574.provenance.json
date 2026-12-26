@@ -1,0 +1,253 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD007574",
+  "artifact": "PXD007574.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T06:29:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gaf0da63",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "42e9aaa0cf331b49c48c4fefdff0566faa190510769a84ad201728b182866ff6",
+      "evidence_sha256": "76c843339d82133d4aed2d99bff4b70590c63f28cac8bd91085741a0a0197e1e"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T07:11:08Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gba6012c",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "42e9aaa0cf331b49c48c4fefdff0566faa190510769a84ad201728b182866ff6",
+      "sha256_after": "42e9aaa0cf331b49c48c4fefdff0566faa190510769a84ad201728b182866ff6",
+      "evidence_sha256": "76c843339d82133d4aed2d99bff4b70590c63f28cac8bd91085741a0a0197e1e",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "fec53d8a5f7e2b4df5dbd02e50be62b8f238513a9c1245374c04dea74a8bd380",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "demographics",
+            "location": "characteristics[sex], characteristics[developmental stage], missing characteristics[age]; all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "missing comment[scan window lower limit] / [upper limit]; all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "ms1_scan_range",
+            "location": "missing comment[ms1 scan range]",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T07:22:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gf8d5991",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "42e9aaa0cf331b49c48c4fefdff0566faa190510769a84ad201728b182866ff6",
+      "sha256_after": "b73a79ac27e075dc05aa019f6dcaf5579db146406f1e2a26b16108170e59dd37",
+      "evidence_sha256": "ccbdf0a36a8153be538ed2a0923c501c86b85a11e01af3b310a0c3110997bdfe",
+      "changes": {
+        "columns": [
+          "characteristics[developmental stage]",
+          "characteristics[sex]",
+          "characteristics[age]",
+          "comment[scan window lower limit]",
+          "comment[scan window upper limit]"
+        ],
+        "cells_changed": 50,
+        "runs": [
+          "S160311_Hip_Solb_KO1.wiff",
+          "S160311_Hip_Solb_KO2.wiff",
+          "S160311_Hip_Solb_KO3.wiff",
+          "S160311_Hip_Solb_KO4.wiff",
+          "S160311_Hip_Solb_KO5.wiff",
+          "S160311_Hip_Solb_WT1_2nd.wiff",
+          "S160311_Hip_Solb_WT2.wiff",
+          "S160311_Hip_Solb_WT3.wiff",
+          "S160311_Hip_Solb_WT4.wiff",
+          "S160311_Hip_Solb_WT5.wiff"
+        ],
+        "values": [
+          {
+            "column": "characteristics[developmental stage]",
+            "from": "not available",
+            "to": "adult",
+            "cells": 10,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[sex]",
+            "from": "not available",
+            "to": "male",
+            "cells": 10,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[age]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": null,
+            "to": "10W-24W",
+            "cells": 10,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window lower limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "from": null,
+            "to": "350",
+            "cells": 10,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window upper limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "from": null,
+            "to": "1250",
+            "cells": 10,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "deferred"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T07:32:36Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gf716339",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b73a79ac27e075dc05aa019f6dcaf5579db146406f1e2a26b16108170e59dd37",
+      "sha256_after": "b73a79ac27e075dc05aa019f6dcaf5579db146406f1e2a26b16108170e59dd37",
+      "evidence_sha256": "ccbdf0a36a8153be538ed2a0923c501c86b85a11e01af3b310a0c3110997bdfe",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "b9a1327c21cad701d56f0d463cb9a4103367c5d308f5181f3e6347bdbb996891",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "manifest sources / unavailable (paper supplements Table S3 and Supplementary material.docx)",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

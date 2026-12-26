@@ -1,0 +1,366 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD004756.sdrf.tsv",
+ "dataset": "PXD004756",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "13ff10098b95cc1dad365e6bc587a5c731893375036e4fac157476ce3b0d7654"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "77b346aec7172f8934641c0da217933060365521caabbe73dc904b369c90f69d"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "33e13a31c51a42a805bfa8116fa1b31ee1e00d50a802c53d47c3e0d331426ef4"
+  },
+  {
+   "id": "design",
+   "kind": "search-output",
+   "location": "evidence/experimentalDesignTemplate.txt",
+   "sha256": "dcf1287a2bde0c711ae91c10c8bef4df8a79be4b9b86f81baf47a68b2cb086ba"
+  },
+  {
+   "id": "params",
+   "kind": "search-output",
+   "location": "evidence/parameters.txt",
+   "sha256": "d8a40d9876f63be3b4b8e10f5d41144084f588a6515cb69736646d6add04dc2d"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "evidence/shTDP1_raw_header_excerpt.txt",
+   "sha256": "fb0a8415d92478f8fbced4eec88690caf8db4455fbc43810396b09e1559c8493"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name",
+   "value": "experiment names",
+   "source_ids": [
+    "design",
+    "files"
+   ],
+   "evidence": "MaxQuant experimentalDesignTemplate Experiment column, one per raw file."
+  },
+  {
+   "location": "characteristics[organism]",
+   "value": "Rattus norvegicus",
+   "source_ids": [
+    "pride",
+    "paper",
+    "params"
+   ],
+   "evidence": "Rat neurons; search FASTA taxon 10116."
+  },
+  {
+   "location": "characteristics[organism part]",
+   "value": "cerebral cortex",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Primary cortical neurons (TDP-43 groups Fig 4; library of cortical rat neuron proteomes)."
+  },
+  {
+   "location": "characteristics[cell type]",
+   "value": "neuron",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Primary neurons."
+  },
+  {
+   "location": "characteristics[disease]",
+   "value": "normal",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Primary wild-type rat neurons; no disease model donor. PRIDE: disease free."
+  },
+  {
+   "location": "characteristics[developmental stage]",
+   "value": "embryo",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Neurons prepared from embryonic day 18 CD rats (stated for hippocampal neurons, applied to the cortical cultures)."
+  },
+  {
+   "location": "characteristics[strain or breed]",
+   "value": "CD",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "CD rats, Charles River."
+  },
+  {
+   "location": "characteristics[material type]",
+   "value": "cell",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cultured primary neurons."
+  },
+  {
+   "location": "characteristics[biological replicate]",
+   "value": "1-3 per group; library 1-20",
+   "source_ids": [
+    "paper",
+    "design"
+   ],
+   "evidence": "Three biological replicates for knockdown and control; library files numbered as 20 separate proteomes."
+  },
+  {
+   "location": "characteristics[experimental group]",
+   "value": "empty vector control",
+   "source_ids": [
+    "design",
+    "paper"
+   ],
+   "evidence": "emptyVector_1-3 rows.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "design",
+      "value": "empty vector control"
+     },
+     {
+      "source_id": "paper",
+      "value": "control shRNA (firefly luciferase)"
+     }
+    ],
+    "chosen": "empty vector control",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "control shRNA (firefly luciferase)"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved",
+    "note": "The deposited file and experiment names say emptyVector for the proteome controls; the paper describes shCtrl for the knockdown experiments generally."
+   }
+  },
+  {
+   "location": "characteristics[experimental group]",
+   "value": "TDP-43 shRNA knockdown",
+   "source_ids": [
+    "design",
+    "paper"
+   ],
+   "evidence": "shTDP_1-3 rows."
+  },
+  {
+   "location": "characteristics[experimental group]",
+   "value": "matching library proteome",
+   "source_ids": [
+    "design",
+    "paper"
+   ],
+   "evidence": "library rows: 20 cortical rat neuron proteomes used for match between runs; their treatments are not stated."
+  },
+  {
+   "location": "factor value[experimental group]",
+   "value": "mirrors experimental group",
+   "source_ids": [
+    "design",
+    "paper"
+   ],
+   "evidence": "Same as characteristics[experimental group]."
+  },
+  {
+   "location": "assay name",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Deposited file names."
+  },
+  {
+   "location": "technology type",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS."
+  },
+  {
+   "location": "comment[technical replicate]",
+   "value": "1",
+   "source_ids": [
+    "design"
+   ],
+   "evidence": "Each file is its own experiment in the design."
+  },
+  {
+   "location": "comment[fraction identifier]",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "design"
+   ],
+   "evidence": "No fractionation; Fraction column empty."
+  },
+  {
+   "location": "comment[data file]",
+   "value": "26 raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Deposited raw files."
+  },
+  {
+   "location": "comment[instrument]",
+   "value": "Q Exactive",
+   "source_ids": [
+    "hdr",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Raw header of shTDP_1."
+  },
+  {
+   "location": "comment[cleavage agent details]",
+   "value": "Lys-C and Trypsin",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "2 ug LysC then 2 ug trypsin; search specificity trypsin."
+  },
+  {
+   "location": "comment[label]",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Label-free MaxLFQ."
+  },
+  {
+   "location": "comment[proteomics data acquisition method]",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "Top10 data dependent."
+  },
+  {
+   "location": "comment[dissociation method]",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "HCD."
+  },
+  {
+   "location": "comment[collision energy]",
+   "value": "25 NCE",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "NCE 25."
+  },
+  {
+   "location": "comment[reduction reagent]",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "10 mM DTT."
+  },
+  {
+   "location": "comment[alkylation reagent]",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "55 mM iodoacetamide."
+  },
+  {
+   "location": "comment[modification parameters]",
+   "value": "Carbamidomethyl C fixed; Oxidation M and Acetyl protein N-term variable",
+   "source_ids": [
+    "params",
+    "paper",
+    "pride"
+   ],
+   "evidence": "parameters.txt fixed Carbamidomethyl (C); quantification modifications Acetyl (Protein N-term), Oxidation (M), matching the paper."
+  },
+  {
+   "location": "comment[fragment mass tolerance]",
+   "value": "20 ppm",
+   "source_ids": [
+    "params"
+   ],
+   "evidence": "MS/MS tol. (FTMS) 20 ppm."
+  },
+  {
+   "location": "comment[sdrf version]",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification."
+  },
+  {
+   "location": "comment[sdrf annotation tool]",
+   "value": "sdrf-skills 0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool."
+  },
+  {
+   "location": "comment[sdrf template]",
+   "value": "ms-proteomics v2.0.0, vertebrates v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates."
+  }
+ ],
+ "limitations": [
+  "Precursor tolerance is not in parameters.txt (MaxQuant 1.4.1.6 default not assumed); not available, so convert-openms fails.",
+  "Library samples: treatment, replicate structure and culture age are not stated; the raw method folder name mentions C9orf, FUS and TAU knockdowns. Each file is listed as its own source.",
+  "Sex not stated (embryonic cultures).",
+  "CD strain and E18 are stated for hippocampal neurons."
+ ],
+ "uncertainties": [
+  {
+   "column": "source name",
+   "reason": "library files may be repeat injections of fewer than 20 samples.",
+   "candidate_sources": [
+    "submitter"
+   ]
+  },
+  {
+   "column": "characteristics[developmental stage]",
+   "reason": "DIV2+7 cultures from E18 embryos.",
+   "candidate_sources": [
+    "submitter"
+   ]
+  }
+ ]
+}

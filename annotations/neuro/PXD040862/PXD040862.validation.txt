@@ -1,0 +1,51 @@
+$ parse_sdrf validate-sdrf -s PXD040862.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term 'mepazine' in column 'characteristics[treatment]' is an exact synonym of 'Pecazine' (NCIT:C76052); use the label
+WARNING: Term: GSC#9 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NT=Strong cation-exchange chromatography;AC=PRIDE:0000561 in column 'comment[fractionation method]', is not found in the given ontology list pride
+WARNING: Term: NT=Tris(2-carboxyethyl)phosphine;AC=PRIDE:0000609 in column 'comment[reduction reagent]', is not found in the given ontology list pride;ms
+WARNING: Term: NT=Chloroacetamide;AC=PRIDE:0000600 in column 'comment[alkylation reagent]', is not found in the given ontology list pride;ms
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD040862.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD040862.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD040862.sdrf.tsv --record evidence/pride.json --accession PXD040862
+PXD040862: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD040862.sdrf.tsv -t2
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (2): dict_keys(['dimethyl sulfoxide', 'mepazine'])
+Files per condition: dict_values([20, 20])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 40 times.
+SUCCESS (WARNINGS=1): ../../PXD040862.sdrf.tsv
+exit 0
+# revision after review round 1
+$ parse_sdrf validate-sdrf -s PXD040862.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: GSC#9 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD040862.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD040862.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD040862.sdrf.tsv --record evidence/pride.json --accession PXD040862
+PXD040862: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD040862.sdrf.tsv -t2
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[dose]', 'characteristics[exposure duration]', 'characteristics[genetic modification]', 'characteristics[genotype]']
+Conditions (2): dict_keys(['dimethyl sulfoxide', 'pecazine'])
+Files per condition: dict_values([20, 20])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 40 times.
+SUCCESS (WARNINGS=1): ../../PXD040862.sdrf.tsv
+exit 0

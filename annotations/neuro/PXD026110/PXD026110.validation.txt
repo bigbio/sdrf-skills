@@ -1,0 +1,47 @@
+$ parse_sdrf validate-sdrf -s PXD026110.sdrf.tsv  -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD026110.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD026110.sdrf.tsv -t2
+Conditions (2): dict_keys(['ethanol', 'cerulenin'])
+Files per condition: dict_values([4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 8 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 8 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 8 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 8 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 8 times.
+SUCCESS (WARNINGS=5): ../../PXD026110.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD026110.sdrf.tsv
+## Curation rules (sdrf-tools rules)
+
+- **WARNING** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8): `forebrain` differs from the tissue of origin of cell line H9, blood (Cellosaurus); keep it only if the paper gives a more precise site of the primary tissue. A metastatic site goes to characteristics[sampling site]. Suggested: `blood`.
+exit 0
+
+=== after review round 1 repair ===
+$ parse_sdrf validate-sdrf -s PXD026110.sdrf.tsv  -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: DMEM/F12 supplemented with N2, B27, NEAA, 2-mercaptoethanol, insulin, penicillin and streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD026110.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD026110.sdrf.tsv -t2
+Conditions (2): dict_keys(['ethanol', 'cerulenin'])
+Files per condition: dict_values([4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 8 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 8 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 8 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 8 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 8 times.
+SUCCESS (WARNINGS=5): ../../PXD026110.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD026110.sdrf.tsv
+## Curation rules (sdrf-tools rules)
+
+- **WARNING** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8): `forebrain` differs from the tissue of origin of cell line H9, blood (Cellosaurus); keep it only if the paper gives a more precise site of the primary tissue. A metastatic site goes to characteristics[sampling site]. Suggested: `blood`.
+exit 0

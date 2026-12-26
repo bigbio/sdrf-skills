@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD069437.sdrf.tsv -t ms-proteomics -t human -t targeted-proteomics
+Everything seems to be fine. Well done.
+exit=0
+$ sdrf-tools structure PXD069437.sdrf.tsv
+2 structural problem(s):
+  technical-replicates-share-a-file [comment[technical replicate]]: 2 sample(s) claim more technical replicates than they have data files ('AD_18_insoluble': 2 replicates across 1 file(s); 'AD_17_insoluble': 2 replicates across 1 file(s)); rows sharing one run are usually channels of a plex, which are separate samples
+  technical-replicate-varies-within-file [comment[technical replicate]]: 1 data file(s) carry more than one technical replicate value ('20210712_MK_MGH_Insol.wiff' has ['1', '2']); every row of one run shares its injection, so give a sample that two runs share one source name per run instead
+exit=1
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD069437/PXD069437.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD069437/PXD069437.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[sarkosyl fraction]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[spiked compound]', 'characteristics[spiked compound].1', 'characteristics[spiked compound].2', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[braak stage]', 'characteristics[post mortem interval]']
+Conditions (3): dict_keys(['Alzheimer disease|sarkosyl-insoluble', 'normal|sarkosyl-insoluble', 'normal|sarkosyl-soluble'])
+Files per condition: dict_values([1, 1, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 261 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 261 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 261 times.
+SUCCESS (WARNINGS=3): /home/user/sdrf-skills/annotations/neuro/PXD069437/PXD069437.sdrf.tsv
+exit=0
+$ sdrf-tools reconcile PXD069437.sdrf.tsv --record evidence/pride.json --accession PXD069437
+PXD069437: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 33 of 261 run names mark a control arm, but every row asserts 'Alzheimer disease'  [IMK_MGH_Insol_CTRL-1477]
+exit=1
+$ sdrf-tools rules PXD069437.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (modification: the SDRF lists a SILAC labelling)
+exit=1

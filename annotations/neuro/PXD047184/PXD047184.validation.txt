@@ -1,0 +1,42 @@
+$ sdrf-tools build --samples work/dia/samples.tsv --technical work/dia/technical.tsv --files work/files_dia.json -t ms-proteomics@2.0.0 -t human@1.1.0 -t dia-acquisition@1.1.0 -o PXD047184.sdrf.tsv
+wrote PXD047184.sdrf.tsv: 18 rows x 38 columns
+exit=0
+
+$ sdrf-tools reconcile PXD047184.sdrf.tsv --record evidence/pride.json --accession PXD047184
+PXD047184: 1 value(s) disagree with the deposit record:
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the protocol describes isotope or isobaric labelling  [TMTpro]
+exit=1
+
+$ timeout 600 parse_sdrf validate-sdrf -s PXD047184.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit=0
+
+$ sdrf-tools structure PXD047184.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s PXD047184.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (2): dict_keys(['normal', 'amyotrophic lateral sclerosis'])
+Files per condition: dict_values([9, 9])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 18 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 18 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 18 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 18 times.
+SUCCESS (WARNINGS=4): /home/user/sdrf-skills/annotations/neuro/PXD047184/PXD047184.sdrf.tsv
+exit=0
+$ timeout 300 sdrf-tools rules PXD047184.sdrf.tsv --record evidence/pride.json --files work/files_dia.json
+## Curation rules (sdrf-tools rules)
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD047184.evidence.json
+PXD047184.evidence.json: valid evidence-manifest
+conflicts: 2 (0 unresolved); uncertainties: 0
+exit=0
+
+$ sdrf-tools manifest-coverage PXD047184.sdrf.tsv PXD047184.evidence.json
+Manifest covers every column with a value (23 column(s)).
+exit=0
+

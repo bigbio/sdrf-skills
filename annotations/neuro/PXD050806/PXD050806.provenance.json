@@ -1,0 +1,156 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD050806",
+  "artifact": "PXD050806.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T13:53:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gcdbaa3f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "e33d8f064e020199ca9952ffa01da3dba817be907a298ad9eb24a4f7e654fbd2",
+      "evidence_sha256": "44188727cf230854741156f5dc22459329f9cdd113f15e13b78eb6f125907115"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T14:10:46Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge4198f2",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e33d8f064e020199ca9952ffa01da3dba817be907a298ad9eb24a4f7e654fbd2",
+      "sha256_after": "e33d8f064e020199ca9952ffa01da3dba817be907a298ad9eb24a4f7e654fbd2",
+      "evidence_sha256": "44188727cf230854741156f5dc22459329f9cdd113f15e13b78eb6f125907115",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "6d94ce0a098801f4b456ab28a69b8c9b7078be789c3998a8dcd80bfac5ea3bd6",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[collision energy], all 64 rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "scope",
+            "location": "dataset",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters] TMT6plex K and Label:13C(6)15N(4)",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T14:36:20Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g1b43edf",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "e33d8f064e020199ca9952ffa01da3dba817be907a298ad9eb24a4f7e654fbd2",
+      "sha256_after": "1e0d9627317749abbc42cfc77638a781a5948d24f8a5f0a4fae44190b1b4915b",
+      "evidence_sha256": "2b60c91f3c7142ce188712017494b03ae8c51c5db9b5c0bef11360a0e0bb1724",
+      "changes": {
+        "columns": [
+          "comment[collision energy]"
+        ],
+        "cells_changed": 64,
+        "runs": [
+          "20240109_LU_LC2_MAA_DB_Cristian_Cell_F01.raw",
+          "20240109_LU_LC2_MAA_DB_Cristian_Cell_F02.raw",
+          "20240109_LU_LC2_MAA_DB_Cristian_Cell_F03.raw",
+          "20240109_LU_LC2_MAA_DB_Cristian_Cell_F04.raw",
+          "20240109_LU_LC2_MAA_DB_Cristian_Cell_F05.raw",
+          "20240109_LU_LC2_MAA_DB_Cristian_Cell_F06.raw",
+          "20240109_LU_LC2_MAA_DB_Cristian_Cell_F07.raw",
+          "20240109_LU_LC2_MAA_DB_Cristian_Cell_F08.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[collision energy]",
+            "from": "35 NCE;65 NCE",
+            "to": "35 NCE",
+            "cells": 64,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Scope finding 1:1 is left to the caller."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T15:10:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g280dd7c",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "1e0d9627317749abbc42cfc77638a781a5948d24f8a5f0a4fae44190b1b4915b",
+      "sha256_after": "1e0d9627317749abbc42cfc77638a781a5948d24f8a5f0a4fae44190b1b4915b",
+      "evidence_sha256": "2b60c91f3c7142ce188712017494b03ae8c51c5db9b5c0bef11360a0e0bb1724",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "67a7a5854117c645db508630ee040cef4e525f0954569022b71b9422b534e818",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "scope",
+            "location": "dataset",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

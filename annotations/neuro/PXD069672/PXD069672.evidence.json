@@ -1,0 +1,418 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD069672.sdrf.tsv",
+ "dataset": "PXD069672",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "56d5c5e8cc16ae09b1b804ec1ce417559d9f6ff9db5bbc12dd36249544be72e5"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "4cd04584237c7007e61bf0021f793d70b8791890e02740400809bd4f18a9a2f3"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC13853425 (doi:10.1093/braincomms/fcag470); evidence/manuscript.txt; Table 1 of the article",
+   "sha256": "331e8f5eb4f0fa0372defcc956df3419f10b6a2682445f11f069aedaa2cb6245"
+  },
+  {
+   "id": "suppt",
+   "kind": "supplementary",
+   "location": "evidence/supp/sd/Supplementary_tables.xlsb",
+   "sha256": "8ad1a891e6519e63eda1d14eeb7d1cafb942fbd6d7c5238eda1fa421a2d12308"
+  },
+  {
+   "id": "pg",
+   "kind": "search-output",
+   "location": "evidence/report.pg_matrix.tsv (deposited DIA-NN protein group matrix)",
+   "sha256": "d72262baaf8139b18cc3cab4552ca7ca91669f30c6455573d4d6f3e4740ac9b9"
+  },
+  {
+   "id": "match",
+   "kind": "search-output",
+   "location": "work/match.py and work/match.json: exact value join of the deposited matrix columns with supplementary table columns",
+   "sha256": "82dccc3d347e537124a8d259f87d73c0537fbeaaca5ac0b8e94440e075599c48"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "RAW headers and embedded instrument method (range requests; work/method.txt, work/dates.json)",
+   "sha256": "65cfa03c1c9480e46ad26f24ec07484075a8884ebc0a6e3f47d6d3d3958cbea1"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics templates"
+  }
+ ],
+ "claims": [
+  {
+   "location": "comment[data file] rows 1-160",
+   "value": "160 co-IP RAW files",
+   "source_ids": [
+    "files",
+    "pg",
+    "suppt",
+    "match"
+   ],
+   "evidence": "Each of the 160 RAW files maps to one column name of Supplementary Table 9: all quantified values of that supplementary column are identical to the values of the matching file column in the deposited report.pg_matrix.tsv (best competing column shares at most 2 identical values). The CoIP sample key sheet then gives case, fraction, antibody and region for that column name."
+  },
+  {
+   "location": "source name rows 1-160",
+   "value": "case_region_fraction_antibody",
+   "source_ids": [
+    "suppt",
+    "match"
+   ],
+   "evidence": "Each of the 160 RAW files maps to one column name of Supplementary Table 9: all quantified values of that supplementary column are identical to the values of the matching file column in the deposited report.pg_matrix.tsv (best competing column shares at most 2 identical values). The CoIP sample key sheet then gives case, fraction, antibody and region for that column name."
+  },
+  {
+   "location": "characteristics[individual] rows 1-160",
+   "value": "PD1-PD14, CON4-CON15",
+   "source_ids": [
+    "suppt",
+    "match"
+   ],
+   "evidence": "CoIP analysis sample key, Case column."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-160",
+   "value": "putamen; frontal cortex",
+   "source_ids": [
+    "suppt",
+    "paper"
+   ],
+   "evidence": "Sample key Region PUT or FC; paper: putamen and frontal cortex."
+  },
+  {
+   "location": "characteristics[sample material] rows 1-160",
+   "value": "cytosol-enriched fraction; membrane-enriched fraction",
+   "source_ids": [
+    "suppt",
+    "paper"
+   ],
+   "evidence": "Sample key Fraction; paper fractionation."
+  },
+  {
+   "location": "characteristics[pulldown antibody] rows 1-160",
+   "value": "anti-alpha-synuclein Syn211; isotype control IgG",
+   "source_ids": [
+    "suppt",
+    "paper"
+   ],
+   "evidence": "Sample key Antibody; Co-IP methods."
+  },
+  {
+   "location": "characteristics[enrichment process] rows 1-160",
+   "value": "immunoprecipitation",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Co-immunoprecipitation with biotinylated antibody and streptavidin beads."
+  },
+  {
+   "location": "characteristics[sample type] rows 1-160",
+   "value": "study sample; control sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "IgG pulldowns are the negative control of each sample."
+  },
+  {
+   "location": "characteristics[sample group] rows 1-160",
+   "value": "Parkinson disease; control",
+   "source_ids": [
+    "paper",
+    "suppt"
+   ],
+   "evidence": "10 PD and 10 controls."
+  },
+  {
+   "location": "characteristics[disease] rows 1-160",
+   "value": "Parkinson disease; normal; frontotemporal dementia; dementia",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Table 1: PD cases; controls without PD. CON14 cause of death FTD/MND and CON15 Dementia are written as their documented disease; other controls normal (no neurological diagnosis listed; their causes of death are non-neurological diseases or N/A)."
+  },
+  {
+   "location": "characteristics[age] rows 1-160",
+   "value": "age at death per case",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Table 1 AOD (years)."
+  },
+  {
+   "location": "characteristics[sex] rows 1-160",
+   "value": "per case",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Table 1 Sex column."
+  },
+  {
+   "location": "characteristics[organism] rows 1-160",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Human post-mortem brain."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-160",
+   "value": "1-10 per group",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Each case is an independent donor; numbered within group in Table 1 order."
+  },
+  {
+   "location": "characteristics[material type] rows 1-160",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Fresh-frozen brain tissue."
+  },
+  {
+   "location": "characteristics[cell type] rows 1-160",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Bulk tissue fractions."
+  },
+  {
+   "location": "factor value[sample group] rows 1-160",
+   "value": "Parkinson disease; control",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Study comparison."
+  },
+  {
+   "location": "factor value[organism part] rows 1-160",
+   "value": "putamen; frontal cortex",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Study comparison of regions."
+  },
+  {
+   "location": "factor value[sample material] rows 1-160",
+   "value": "two fractions",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Study comparison of fractions."
+  },
+  {
+   "location": "factor value[pulldown antibody] rows 1-160",
+   "value": "Syn211; IgG",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Syn211 versus IgG."
+  },
+  {
+   "location": "technology type rows 1-160",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "MS."
+  },
+  {
+   "location": "assay name rows 1-160",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Default."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-160",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Digests pooled into one tube per sample; one injection."
+  },
+  {
+   "location": "comment[label] rows 1-160",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Label-free DIA."
+  },
+  {
+   "location": "comment[instrument] rows 1-160",
+   "value": "NT=Orbitrap Astral;AC=MS:1003378",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Method header, paper and PRIDE agree."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-160",
+   "value": "Trypsin and Lys-C",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "200 ng Trypsin + Lys-C (Promega)."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-160",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "DIA scan in the method."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-160",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "HCD."
+  },
+  {
+   "location": "comment[collision energy] rows 1-160",
+   "value": "25 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "HCD Collision Energies (%) = 25, Normalized."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-160",
+   "value": "TCEP",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "100 mM TCEP."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-160",
+   "value": "iodoacetamide",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "400 mM iodoacetamide."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-160",
+   "value": "Carbamidomethyl C fixed",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "DIA-NN 1.8.1 default parameters (C carbamidomethylation is the library-free default); PRIDE PTM lists iodoacetamide derivatized residue. No DIA-NN log deposited."
+  },
+  {
+   "location": "comment[ms1 scan range] rows 1-160",
+   "value": "380m/z-980m/z",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "MS1 Scan Range 380-980."
+  },
+  {
+   "location": "comment[ms2 scan range] rows 1-160",
+   "value": "150m/z-2000m/z",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "DIA Scan Range 150-2000."
+  },
+  {
+   "location": "comment[scan window lower limit] rows 1-160",
+   "value": "380",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Precursor MassRange 380-980."
+  },
+  {
+   "location": "comment[scan window upper limit] rows 1-160",
+   "value": "980",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Precursor MassRange 380-980."
+  },
+  {
+   "location": "comment[isolation window width] rows 1-160",
+   "value": "4",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Isolation Window (m/z) = 4."
+  },
+  {
+   "location": "comment[acquisition date] rows 1-160",
+   "value": "2025-03-21 to 2025-03-23",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "RAW header timestamp of each file."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-160",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Spec release."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-160",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Bundle."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-160",
+   "value": "ms-proteomics, human, dia-acquisition, clinical-metadata",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates applied."
+  }
+ ],
+ "limitations": [
+  "29 of the 189 deposited RAW files are left out: the 20 unlettered plate-1 runs (20250320_DRIX135_1_1 to _20) and the 9 first-attempt plate-2 runs (20250320_DRIX135_2_1 to _9, later repeated with a timestamp suffix) match no column of any supplementary table, so their sample identity is unknown.",
+  "The file-to-sample mapping is not stated by the authors as a list; it comes from exact value identity between the deposited report and Supplementary Table 9.",
+  "The 40 global-proteome runs of the paper are not in this deposit (the paper also cites PXD069352, not available in PRIDE).",
+  "Mass tolerances are not stated; columns omitted.",
+  "DIA-NN fixed modification taken from default settings; no log deposited."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[disease]",
+   "reason": "Controls CON14 (cause of death FTD/MND) and CON15 (Dementia) carry documented dementia; other controls are labelled normal although they died of non-neurological disease.",
+   "candidate_sources": [
+    "paper"
+   ]
+  }
+ ]
+}

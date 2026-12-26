@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD058441.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD058441.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD058441.sdrf.tsv --record evidence/pride.json --accession PXD058441
+PXD058441: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  run_names_name_another_organ (characteristics[organism part]): 192 of 192 run names name brain, but every row says 'prefrontal cortex'  [20220120_rklaas_SUN-schizo-cortex-layer1-3_4-6_DIA_G01-1_S2-A1_1_2271.d]
+exit 1
+$ sdrf-tools rules PXD058441.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD058441.sdrf.tsv -t2
+Factor columns: ['factor value[cortical layer]', 'factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[alcohol abuse or detection]', 'characteristics[nicotine dependence]', 'characteristics[post-mortem interval]', 'characteristics[psychiatric drug treatment]', 'characteristics[sample material]', 'characteristics[tissue source]']
+Conditions (4): dict_keys(['cortical layers 1-3|normal', 'cortical layers 4-6|normal', 'cortical layers 1-3|schizophrenia', 'cortical layers 4-6|schizophrenia'])
+Files per condition: dict_values([49, 49, 47, 47])
+SUCCESS (WARNINGS=0): ../../PXD058441.sdrf.tsv
+exit 0

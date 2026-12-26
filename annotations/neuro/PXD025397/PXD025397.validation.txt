@@ -1,0 +1,46 @@
+$ parse_sdrf validate-sdrf -s PXD025397.sdrf.tsv  -t ms-proteomics
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD025397.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD025397.sdrf.tsv -t2
+PROCESSING: ../../PXD025397.sdrf.tsv
+Factor columns: ['factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[sex]']
+Conditions (4): dict_keys(['Matrigel basement membrane matrix', 'decellularized human brain extracellular matrix', 'decellularized porcine cortex extracellular matrix', 'decellularized porcine cerebellum extracellular matrix'])
+Files per condition: dict_values([1, 3, 4, 4])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=2): ../../PXD025397.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD025397.sdrf.tsv
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+=== after review round 1 repair ===
+$ parse_sdrf validate-sdrf -s PXD025397.sdrf.tsv  -t ms-proteomics
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD025397.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD025397.sdrf.tsv -t2
+PROCESSING: ../../PXD025397.sdrf.tsv
+Factor columns: ['factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[sex]']
+Conditions (4): dict_keys(['Matrigel basement membrane matrix', 'decellularized human brain extracellular matrix', 'decellularized porcine cortex extracellular matrix', 'decellularized porcine cerebellum extracellular matrix'])
+Files per condition: dict_values([1, 3, 4, 4])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=2): ../../PXD025397.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD025397.sdrf.tsv
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

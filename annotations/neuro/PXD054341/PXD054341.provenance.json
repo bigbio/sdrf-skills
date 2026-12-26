@@ -1,0 +1,100 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD054341",
+  "artifact": "PXD054341.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T04:51:55Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gaca6072",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "740293c974bfcdaebee41553d315a0994c4a08bc309c157ff4594654f4f6f70b",
+      "evidence_sha256": "1f7a9ec90149890b6cd629ef7567dc2033a0830d22e06c7343896e5e4132f82c"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T05:31:53Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g229a65a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "740293c974bfcdaebee41553d315a0994c4a08bc309c157ff4594654f4f6f70b",
+      "sha256_after": "740293c974bfcdaebee41553d315a0994c4a08bc309c157ff4594654f4f6f70b",
+      "evidence_sha256": "1f7a9ec90149890b6cd629ef7567dc2033a0830d22e06c7343896e5e4132f82c",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "de054bb3d7907bb11cf9404022ad924bb23b62abf958e424107b2ecfd8357858",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "spiked_compound",
+            "location": "characteristics[spiked compound] all rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "evidence sources \"rawm\" (work/raw_headers.json); claim modification parameters count",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "740293c974bfcdaebee41553d315a0994c4a08bc309c157ff4594654f4f6f70b",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8974,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9167,
+          "reserved.not_available": 0.0256
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "939b3b7d78d393d58df8f06bfb34f843e061e4493c1282f9d2ce27e58ef89956",
+        "evidence_sha256": "1f7a9ec90149890b6cd629ef7567dc2033a0830d22e06c7343896e5e4132f82c"
+      }
+    }
+  ]
+}

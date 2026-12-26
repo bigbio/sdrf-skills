@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD019279.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit=0
+$ sdrf-tools structure PXD019279.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD019279/PXD019279.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD019279/PXD019279.sdrf.tsv
+Factor columns: ['factor value[phenotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[homogenization batch]', 'characteristics[matched group]', 'characteristics[pigmented neuronal loss score]', 'characteristics[postmortem interval]']
+Conditions (3): dict_keys(['LB-positive case', 'LB-negative neuronal-loss-matched control', 'LB-negative control 2'])
+Files per condition: dict_values([17, 17, 17])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 51 times.
+SUCCESS (WARNINGS=1): /home/user/sdrf-skills/annotations/neuro/PXD019279/PXD019279.sdrf.tsv
+exit=0
+$ sdrf-tools reconcile PXD019279.sdrf.tsv --record evidence/pride.json --accession PXD019279
+PXD019279: every annotated value agrees with the deposit record.
+exit=0
+$ sdrf-tools rules PXD019279.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0

@@ -1,0 +1,494 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD069663.sdrf.tsv",
+ "dataset": "PXD069663",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "sheet",
+   "kind": "search-output",
+   "location": "evidence/Sample_list.xlsx"
+  },
+  {
+   "id": "log",
+   "kind": "search-output",
+   "location": "evidence/diann.log.txt"
+  },
+  {
+   "id": "tdf",
+   "kind": "raw-file",
+   "location": "evidence/tdf.json"
+  },
+  {
+   "id": "hystar",
+   "kind": "raw-file",
+   "location": "evidence/hystar_sampleinfo.tsv"
+  },
+  {
+   "id": "supp",
+   "kind": "publication",
+   "location": "evidence/supp/sciadv.adz5645_tables_s1_to_s3.zip"
+  },
+  {
+   "id": "supppdf",
+   "kind": "publication",
+   "location": "evidence/supp/sciadv.adz5645_sm.pdf"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-15",
+   "value": "2135_CTRL_1-3, 2135_KO_1-4, 2131_CTRL_1-4, 2131_KO_AGLB_2401_19-22",
+   "source_ids": [
+    "sheet",
+    "hystar",
+    "tdf",
+    "supp"
+   ],
+   "evidence": "Analysis ID of Sample_list.xlsx; files 19-22 all carry 2131_KO_1 there, so each is named by line, genotype and its own HyStar SampleID",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "sheet",
+      "value": "one Analysis ID 2131_KO_1 for four runs"
+     },
+     {
+      "source_id": "hystar",
+      "value": "four SampleIDs AGLB_2401_19-22 injected from four vials (Slot1:27, 15, 13, 21), volumes 1.4, 1.2, 1.4, 1.1 uL"
+     },
+     {
+      "source_id": "supp",
+      "value": "Table S1 has four separate LFQ columns, each headed 2131_KO_1"
+     }
+    ],
+    "chosen": "2135_CTRL_1-3, 2135_KO_1-4, 2131_CTRL_1-4, 2131_KO_AGLB_2401_19-22",
+    "rule": "design",
+    "status": "unresolved",
+    "note": "No deposited or published file states whether the four are biological replicates KO_1-4; distinct source names, no technical replication asserted"
+   },
+   "id": "source-name"
+  },
+  {
+   "location": "comment[data file] rows 1-15",
+   "value": "15 .d.zip archives",
+   "source_ids": [
+    "sheet",
+    "files"
+   ],
+   "evidence": "Every deposited run is listed in Sample_list.xlsx",
+   "id": "comment-data-file"
+  },
+  {
+   "location": "assay name rows 1-15",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One run per row",
+   "id": "assay-name"
+  },
+  {
+   "location": "technology type rows 1-15",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS",
+   "id": "technology-type"
+  },
+  {
+   "location": "comment[technical replicate] rows 1-15",
+   "value": "1",
+   "source_ids": [
+    "hystar",
+    "supp"
+   ],
+   "evidence": "No source states re-injection: four different vials and four separate quantification columns for files 19-22",
+   "id": "comment-technical-replicate"
+  },
+  {
+   "location": "characteristics[organism] rows 1-15",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Human iPSC",
+   "id": "characteristics-organism"
+  },
+  {
+   "location": "characteristics[organism part] rows 1-15",
+   "value": "midbrain",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cells are iPSC-derived midbrain dopaminergic neurons; anatomical identity, not a tissue source",
+   "id": "characteristics-organism-part"
+  },
+  {
+   "location": "characteristics[cell type] rows 1-15",
+   "value": "midbrain dopaminergic neuron",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "Terminal differentiation into midbrain dopaminergic neurons, used at day 70 (CL:2000097)",
+   "id": "characteristics-cell-type"
+  },
+  {
+   "location": "characteristics[disease] rows 1-15",
+   "value": "normal",
+   "source_ids": [
+    "paper",
+    "pride",
+    "supppdf"
+   ],
+   "evidence": "The proteomics used two CRISPR-edited PARK7/DJ-1 KO lines and their isogenic parents from healthy control individuals; the patient line was added only for later experiments",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "Parkinson disease"
+     },
+     {
+      "source_id": "paper",
+      "value": "normal"
+     },
+     {
+      "source_id": "supppdf",
+      "value": "normal"
+     }
+    ],
+    "chosen": "normal",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Parkinson disease"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "PRIDE disease is project-level; the sampled lines are from two healthy individuals and their isogenic knockouts"
+   },
+   "id": "characteristics-disease"
+  },
+  {
+   "location": "characteristics[cell line] rows 1-15",
+   "value": "2135, 2135 PARK7 KO, 2131, 2131 PARK7 KO",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Line codes 2135 and 2131 of the Analysis IDs; no public line name found",
+   "id": "characteristics-cell-line"
+  },
+  {
+   "location": "characteristics[cellosaurus accession] rows 1-15",
+   "value": "not available",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "No Cellosaurus record identified",
+   "id": "characteristics-cellosaurus-accession"
+  },
+  {
+   "location": "characteristics[material type] rows 1-15",
+   "value": "cell",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Differentiated neurons",
+   "id": "characteristics-material-type"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-15",
+   "value": "1-4 per line and genotype",
+   "source_ids": [
+    "sheet",
+    "supp"
+   ],
+   "evidence": "Replicate index of the Analysis ID; for files 19-22 numbered 1-4 in SampleID order (assigned, see uncertainty)",
+   "id": "characteristics-biological-replicate"
+  },
+  {
+   "location": "characteristics[genotype] rows 1-15",
+   "value": "wild type / PARK7/DJ-1 knockout",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Genotype column",
+   "id": "characteristics-genotype"
+  },
+  {
+   "location": "factor value[genotype] rows 1-15",
+   "value": "same as characteristics[genotype]",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Compared groups",
+   "id": "factor-value-genotype"
+  },
+  {
+   "location": "comment[label] rows 1-15",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Label-free DIA",
+   "id": "comment-label"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-15",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "No fractionation",
+   "id": "comment-fraction-identifier"
+  },
+  {
+   "location": "comment[fractionation method] rows 1-15",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Single shot SP3 digest",
+   "id": "comment-fractionation-method"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-15",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "pride",
+    "tdf"
+   ],
+   "evidence": "diaPASEF",
+   "id": "comment-proteomics-data-acquisition-method"
+  },
+  {
+   "location": "comment[instrument] rows 1-15",
+   "value": "timsTOF Pro",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata InstrumentName of all 15 runs",
+   "id": "comment-instrument"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-15",
+   "value": "Trypsin; Lys-C",
+   "source_ids": [
+    "paper",
+    "pride",
+    "log"
+   ],
+   "evidence": "LysC and trypsin digest; search cut K*,R*",
+   "id": "comment-cleavage-agent-details"
+  },
+  {
+   "location": "comment[collision energy] rows 1-15",
+   "value": "20 eV;49.35 eV",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "DiaFrameMsMsWindows CollisionEnergy: mobility-dependent ramp with minimum 20.0 and maximum 49.35 eV in all 15 runs, written as the two ends",
+   "id": "comment-collision-energy"
+  },
+  {
+   "location": "comment[dissociation method] rows 1-15",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "timsTOF PASEF fragmentation in the collision cell",
+   "id": "comment-dissociation-method"
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-15",
+   "value": "15 ppm",
+   "source_ids": [
+    "log"
+   ],
+   "evidence": "--mass-acc-ms1 15",
+   "id": "comment-precursor-mass-tolerance"
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-15",
+   "value": "15 ppm",
+   "source_ids": [
+    "log"
+   ],
+   "evidence": "--mass-acc 15",
+   "id": "comment-fragment-mass-tolerance"
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-15",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "DTT 10 mM",
+   "id": "comment-reduction-reagent"
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-15",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "IAA 40 mM",
+   "id": "comment-alkylation-reagent"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-15",
+   "value": "Carbamidomethyl C fixed; Oxidation M and Acetyl protein N-term variable",
+   "source_ids": [
+    "log",
+    "paper"
+   ],
+   "evidence": "DIA-NN log var-mods; carbamidomethyl C is in the input library (UniMod:4) and stated in Methods",
+   "id": "comment-modification-parameters"
+  },
+  {
+   "location": "comment[scan window lower limit] rows 1-15",
+   "value": "350",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "DiaFrameMsMsWindows lower edge",
+   "id": "comment-scan-window-lower-limit"
+  },
+  {
+   "location": "comment[scan window upper limit] rows 1-15",
+   "value": "1001",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "DiaFrameMsMsWindows upper edge 1001 m/z (paper says 1200)",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "tdf",
+      "value": "1001"
+     },
+     {
+      "source_id": "paper",
+      "value": "1200"
+     }
+    ],
+    "chosen": "1001",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "1200"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Raw method file outranks Methods prose; Methods states 34 windows 350-1200, the runs hold 26 windows of 26 Th from 350 to 1001"
+   },
+   "id": "comment-scan-window-upper-limit"
+  },
+  {
+   "location": "comment[isolation window width] rows 1-15",
+   "value": "26",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "All 26 windows are 26 Th wide in all 15 runs",
+   "id": "comment-isolation-window-width"
+  },
+  {
+   "location": "comment[acquisition date] rows 1-15",
+   "value": "2024-03-02 to 2024-03-04",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "analysis.tdf AcquisitionDateTime per run",
+   "id": "comment-acquisition-date"
+  },
+  {
+   "location": "comment[sdrf version] rows 1-15",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version",
+   "id": "comment-sdrf-version"
+  },
+  {
+   "location": "comment[sdrf template] rows 1-15",
+   "value": "ms-proteomics, human, cell-lines, dia-acquisition",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates selected",
+   "id": "comment-sdrf-template"
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-15",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Annotation tool",
+   "id": "comment-sdrf-annotation-tool"
+  }
+ ],
+ "limitations": [
+  "The authors sheet and Table S1 label files 19-22 all 2131_KO_1; their biological replicate numbers 1-4 are assigned in SampleID order.",
+  "iPSC line names, donor age and sex are not identified; codes 2135/2131 are used as cell line names.",
+  "reconcile reports organism part midbrain on cultured material (anatomical identity, not source).",
+  "Collision energy ramps with ion mobility; only its two ends are written.",
+  "Supplementary tables S2 and S3 belong to BN-PAGE and IP experiments and were only inspected for sheet headers.",
+  "External adversarial review pending."
+ ],
+ "uncertainties": [
+  {
+   "column": "source name",
+   "reason": "2131_KO_1 is repeated four times in the authors sheet and in Table S1.",
+   "candidate_sources": [
+    "authors"
+   ]
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "Numbering 1-4 of files 19-22 is assigned, not reported.",
+   "candidate_sources": [
+    "authors"
+   ]
+  },
+  {
+   "column": "characteristics[disease]",
+   "reason": "KO lines model DJ-1 Parkinson disease; donors are healthy, so normal is used."
+  }
+ ]
+}

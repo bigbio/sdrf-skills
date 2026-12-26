@@ -1,0 +1,191 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD055254",
+  "artifact": "PXD055254.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T20:15:48Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g3fa1e0c",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "93a65b7b8546dc05d77991a2f78c52dd658758595d44d248ddd70a65eb5c2054",
+      "evidence_sha256": "5848a149ffada5c872a3e2b91897403fe3e632c168919c87fe5046cd589c614e"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T20:46:47Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7b1ef9f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "93a65b7b8546dc05d77991a2f78c52dd658758595d44d248ddd70a65eb5c2054",
+      "sha256_after": "93a65b7b8546dc05d77991a2f78c52dd658758595d44d248ddd70a65eb5c2054",
+      "evidence_sha256": "5848a149ffada5c872a3e2b91897403fe3e632c168919c87fe5046cd589c614e",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "22b7d7b2cc0cb3b6eab8662d4562274b4f22c6ac0cb2af063f3e18480fea1204",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "individual",
+            "location": "characteristics[individual], files AGDP_2401_25-29",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "evidence manifest claims mod/enz",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_line",
+            "location": "characteristics[ipsc line]",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T21:02:25Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g511c4fc",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "93a65b7b8546dc05d77991a2f78c52dd658758595d44d248ddd70a65eb5c2054",
+      "sha256_after": "35b18d16da75842cf8862cd2f28c04fbad1cfa4602ca76ae87347148f9dece23",
+      "evidence_sha256": "1f391df9cac1ee5f77d2491f17c914b874a90acb4108f9ee94605d0a136d21ba",
+      "changes": {
+        "columns": [
+          "characteristics[individual]"
+        ],
+        "cells_changed": 3,
+        "runs": [
+          "AGDP_2401_27_Slot2-19_1_10891.d.zip",
+          "AGDP_2401_28_Slot2-5_1_10877.d.zip",
+          "AGDP_2401_29_Slot2-29_1_10903.d.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[individual]",
+            "from": "fetal_2",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "AGDP_2401_27_Slot2-19_1_10891.d.zip",
+              "AGDP_2401_28_Slot2-5_1_10877.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "ind"
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "fetal_3",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "AGDP_2401_29_Slot2-29_1_10903.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "ind"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "rejected"
+        }
+      ],
+      "note": "Donor of fetal samples 2 and 3 not available. 1:1: DIA-NN log added as source. 1:2 rejected: cell-lines cell line columns refuse reserved words needed on brain and organoid rows, so the line stays in characteristics[ipsc line]."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T21:22:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g96dae61",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "35b18d16da75842cf8862cd2f28c04fbad1cfa4602ca76ae87347148f9dece23",
+      "sha256_after": "35b18d16da75842cf8862cd2f28c04fbad1cfa4602ca76ae87347148f9dece23",
+      "evidence_sha256": "1f391df9cac1ee5f77d2491f17c914b874a90acb4108f9ee94605d0a136d21ba",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "1bdfd393dae8995ec062398ac4cbeb77a76299433de4a8fa6c2b2fd2f34e764f",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "evidence manifest claim mod",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age], fetal_brain_1 rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sources",
+            "location": "evidence manifest unavailable",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

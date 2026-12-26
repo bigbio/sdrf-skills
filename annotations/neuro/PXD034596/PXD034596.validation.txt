@@ -1,0 +1,21 @@
+$ parse_sdrf validate-sdrf -s PXD034596.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD034596.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD034596.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD034596.sdrf.tsv -t2
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit 1

@@ -1,0 +1,47 @@
+$ parse_sdrf validate-sdrf -s PXD050806.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: siControl in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: siUSP39 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD050806.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD050806.sdrf.tsv -t2
+Conditions (3): dict_keys(['not applicable', 'siControl', 'siUSP39'])
+Files per condition: dict_values([16, 24, 24])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 64 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 64 times.
+SUCCESS (WARNINGS=2): PXD050806.sdrf.tsv
+exit 0
+$ sdrf-tools reconcile PXD050806.sdrf.tsv --record evidence/pride.json --accession PXD050806
+PXD050806: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD050806.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+# Round 2 (after review)
+$ parse_sdrf validate-sdrf -s PXD050806.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: siControl in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: siUSP39 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD050806.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD050806.sdrf.tsv -t2
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 64 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 64 times.
+SUCCESS (WARNINGS=2): PXD050806.sdrf.tsv
+exit 0
+$ sdrf-tools reconcile PXD050806.sdrf.tsv --record evidence/pride.json --accession PXD050806
+PXD050806: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD050806.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

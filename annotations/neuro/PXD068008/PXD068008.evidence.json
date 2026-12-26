@@ -1,0 +1,447 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD068008.sdrf.tsv",
+ "dataset": "PXD068008",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "ef2691366ebb0b9fe840a5bfec0f35477b528592326e80b5d7931d9f9cefa4c1"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "a111819d23a5371b07fcdc318170d5f8512d2aabc666115f18d46550f1892630"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "2fc0b79cf197b2fc3a1b378a80a0c02c5476b869ed4823b1fb9c48923e05c53e"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "evidence/supp/Tables S1-S6.xlsx",
+   "sha256": "af37fd75589955238878ea57af2f007e5cbede061fef80306ae85172e25764ba"
+  },
+  {
+   "id": "wiff",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/ (per-run .wiff URLs in evidence/files.json; header dump work/wiffmeta.txt)"
+  },
+  {
+   "id": "cldb",
+   "kind": "data-repository",
+   "location": "../../../data/cl-annotations-db.tsv",
+   "sha256": "9732984a36ecb0d4d1dfff7b1d25597f4fdff8f8a1ed3bda627f77bd6ffe67c7"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0019"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c0",
+   "location": "source name rows 1-18",
+   "value": "CAPN5-C81A_IP_rep{1,2,3}; GalJ-S{1,2,3}_IP",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Run names S1-S6 are six samples; C81 is the residue of the only mutant bait (C81A). The S1-S3 runs carry the code F, which no source defines, so their names use the sample code only."
+  },
+  {
+   "id": "c1",
+   "location": "assay name rows 1-18",
+   "value": "run file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Each assay name is the deposited file name without extension."
+  },
+  {
+   "id": "c2",
+   "location": "technology type rows 1-18",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "MS proteomics deposit."
+  },
+  {
+   "id": "c3",
+   "location": "comment[data file] rows 1-18",
+   "value": "deposited .wiff names",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "files.json lists these run files (each with its .wiff.scan companion)."
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[organism] rows 1-18",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organism and Methods 2.1: human SH-SY5Y."
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[cell line] rows 1-18",
+   "value": "SH-SY5Y",
+   "source_ids": [
+    "paper",
+    "cellosaurus"
+   ],
+   "evidence": "Methods 2.1: SH-SY5Y (ATCC CRL-2266)."
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[cellosaurus accession] rows 1-18",
+   "value": "CVCL_0019",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "SH-SY5Y exact match."
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[cellosaurus name] rows 1-18",
+   "value": "SH-SY5Y",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus name."
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[organism part] rows 1-18",
+   "value": "peripheral nervous system",
+   "source_ids": [
+    "cldb",
+    "pride"
+   ],
+   "evidence": "The bundled curated cell line table gives organism part Peripheral Nervous System for SH-SY5Y. Cellosaurus itself records only the metastatic sampling site (bone marrow) and the disease, not a tissue of origin.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "cldb",
+      "value": "peripheral nervous system",
+      "locator": "data/cl-annotations-db.tsv, row SH-SY5Y, organism part"
+     },
+     {
+      "source_id": "pride",
+      "value": "brain",
+      "locator": "pride.json organismParts"
+     }
+    ],
+    "chosen": "peripheral nervous system",
+    "status": "resolved",
+    "rule": "sample",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "brain"
+     }
+    ],
+    "note": "The line was established from a bone marrow metastasis of a neuroblastoma; it is not brain tissue, so the submitter dropdown is not taken."
+   }
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[ancestry category] rows 1-18",
+   "value": "European ancestry",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus CVCL_0019: Population: Caucasian."
+  },
+  {
+   "id": "c10",
+   "location": "characteristics[sampling site] rows 1-18",
+   "value": "bone marrow",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "SH-SY5Y derives from a bone marrow metastasis."
+  },
+  {
+   "id": "c11",
+   "location": "characteristics[disease] rows 1-18",
+   "value": "neuroblastoma",
+   "source_ids": [
+    "cellosaurus",
+    "pride"
+   ],
+   "evidence": "Cell line disease; PRIDE diseases field."
+  },
+  {
+   "id": "c12",
+   "location": "characteristics[age] rows 1-18",
+   "value": "4Y",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Donor age of the cell line."
+  },
+  {
+   "id": "c13",
+   "location": "characteristics[sex] rows 1-18",
+   "value": "female",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Donor sex of the cell line."
+  },
+  {
+   "id": "c14",
+   "location": "characteristics[material type] rows 1-18",
+   "value": "cell line",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cultured cell line lysates."
+  },
+  {
+   "id": "c15",
+   "location": "characteristics[biological replicate] rows 1-18",
+   "value": "1,2,3",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Three independent biological replicates (Methods 2.3); run-name codes 730, 96, 925 give the replicate. Numbering order is arbitrary."
+  },
+  {
+   "id": "c16",
+   "location": "comment[technical replicate] rows 1-18",
+   "value": "1-3 (SWATH injections)",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Three SWATH runs per sample with consecutive run numbers; the paper describes replicate injections by run names only."
+  },
+  {
+   "id": "c17",
+   "location": "characteristics[genetic modification] rows 1-18",
+   "value": "CAPN5 C81A-3xFLAG stable expression (C81 runs); not available (F runs)",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "C81 in the run name is the residue of the C81A bait (Methods 2.1/2.3). No source defines the run code F, so those runs carry not available."
+  },
+  {
+   "id": "c18",
+   "location": "factor value[genetic modification] rows 1-18",
+   "value": "CAPN5 C81A-3xFLAG stable expression (C81 runs); not available (F runs)",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "C81 in the run name is the residue of the C81A bait (Methods 2.1/2.3). No source defines the run code F, so those runs carry not available."
+  },
+  {
+   "id": "c19",
+   "location": "characteristics[sample material] rows 1-18",
+   "value": "anti-FLAG immunoprecipitate",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods 2.3: anti-FLAG M2 magnetic bead immunoprecipitates."
+  },
+  {
+   "id": "c20",
+   "location": "comment[instrument] rows 1-18",
+   "value": "TripleTOF 5600+",
+   "source_ids": [
+    "wiff",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Wiff log of the runs: Component ID TripleTOF 5600+; paper and PRIDE say TripleTOF 5600.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "wiff",
+      "value": "TripleTOF 5600+",
+      "locator": "SampleSubtree/Sample1/Log, Component ID"
+     },
+     {
+      "source_id": "paper",
+      "value": "TripleTOF 5600",
+      "locator": "Methods 2.5"
+     },
+     {
+      "source_id": "pride",
+      "value": "TripleTOF 5600",
+      "locator": "pride.json instruments"
+     }
+    ],
+    "chosen": "TripleTOF 5600+",
+    "status": "resolved",
+    "rule": "acquisition",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "TripleTOF 5600"
+     },
+     {
+      "source_id": "pride",
+      "value": "TripleTOF 5600"
+     }
+    ],
+    "note": "The instrument writes its own model into the raw file header."
+   }
+  },
+  {
+   "id": "c21",
+   "location": "comment[proteomics data acquisition method] rows 1-18",
+   "value": "Data-independent acquisition (SWATH)",
+   "source_ids": [
+    "wiff",
+    "paper"
+   ],
+   "evidence": "Acquisition method names in wiff headers: VWS-SWATH (variable window SWATH) for VWS runs; DDA-87min for DDA runs."
+  },
+  {
+   "id": "c22",
+   "location": "comment[acquisition date] rows 1-18",
+   "value": "2020-10-09 to 2020-10-11, per run",
+   "source_ids": [
+    "wiff"
+   ],
+   "evidence": "CFR checksum time in each wiff header (local instrument time)."
+  },
+  {
+   "id": "c23",
+   "location": "comment[cleavage agent details] rows 1-18",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Digestion with trypsin."
+  },
+  {
+   "id": "c24",
+   "location": "comment[label] rows 1-18",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "SWATH, isotope-free workflow."
+  },
+  {
+   "id": "c25",
+   "location": "comment[fraction identifier] rows 1-18",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "No fractionation described; one file per injection."
+  },
+  {
+   "id": "c26",
+   "location": "comment[dissociation method] rows 1-18",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "wiff",
+    "ols"
+   ],
+   "evidence": "TripleTOF collision-cell fragmentation with rolling collision energy spread (instrument property)."
+  },
+  {
+   "id": "c27",
+   "location": "comment[reduction reagent] rows 1-18",
+   "value": "DTT",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Reduced with dithiothreitol."
+  },
+  {
+   "id": "c28",
+   "location": "comment[alkylation reagent] rows 1-18",
+   "value": "iodoacetamide",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Thiols capped with iodoacetamide."
+  },
+  {
+   "id": "c29",
+   "location": "comment[modification parameters] rows 1-18",
+   "value": "Carbamidomethyl C fixed",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Implied by iodoacetamide alkylation; the ProteinPilot search settings are not readable in the deposit."
+  },
+  {
+   "id": "c30",
+   "location": "comment[sdrf version] rows 1-18",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "id": "c31",
+   "location": "comment[sdrf annotation tool] rows 1-18",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool used."
+  },
+  {
+   "id": "c32",
+   "location": "comment[sdrf template] rows 1-18",
+   "value": "templates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Template selection for MS, human, cell line, DIA."
+  }
+ ],
+ "limitations": [
+  "The run code F (S1-S3) is not defined by any source; genetic modification and factor value of those runs are not available. The paper describes a 3xFLAG vector control arm but no document maps runs to it.",
+  "ProteinPilot .group files are not readable (not OLE/plain); variable modifications and tolerances were not recoverable and are not annotated beyond fixed carbamidomethyl.",
+  "DDA (library) and SWATH runs are in separate SDRFs (PXD068008.sdrf.tsv SWATH; PXD068008-DDA.sdrf.tsv DDA).",
+  "SWATH window scheme and collision energy values are not annotated.",
+  "No human answered questions (unattended)."
+ ],
+ "uncertainties": [
+  {
+   "column": "factor value[genetic modification]",
+   "reason": "run code F is undefined; C81 assignment rests on the run-name code",
+   "candidate_sources": [
+    "authors' sample sheet"
+   ]
+  }
+ ]
+}

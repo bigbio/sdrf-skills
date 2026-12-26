@@ -1,0 +1,58 @@
+$ sdrf-tools build --samples work/samples.tsv --technical work/technical.tsv --runs work/runs.tsv --files evidence/files.json -t ms-proteomics@2.0.0 -t human@1.1.0 -o PXD030679.sdrf.tsv
+wrote PXD030679.sdrf.tsv: 176 rows x 39 columns
+exit 0
+$ parse_sdrf validate-sdrf -s PXD030679.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD030679.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD030679/PXD030679.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD030679/PXD030679.sdrf.tsv
+Factor columns: ['factor value[antibody]', 'factor value[disease]', 'factor value[electrophoresis condition]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[sample material]']
+Conditions (5): dict_keys(['anti-cystatin B monoclonal antibody|Alzheimer disease|reducing', 'anti-cystatin B monoclonal antibody|Alzheimer disease|non-reducing', 'anti-cystatin B monoclonal antibody|normal|reducing', 'anti-cystatin B monoclonal antibody|normal|non-reducing', 'normal mouse IgG|normal|reducing'])
+Files per condition: dict_values([39, 39, 39, 39, 20])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 176 times.
+SUCCESS (WARNINGS=1): /home/user/sdrf-skills/annotations/neuro/PXD030679/PXD030679.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD030679.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD030679.sdrf.tsv --record evidence/pride.json --accession PXD030679
+PXD030679: 1 value(s) disagree with the deposit record:
+
+  MAJOR    disease_with_control_arm_in_record (characteristics[disease]): the record describes a control arm, so 'Alzheimer disease' cannot hold for every row  [healthy subjects]
+exit 0
+# round 1 repair
+$ parse_sdrf validate-sdrf -s PXD030679.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD030679.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD030679/PXD030679.sdrf.tsv -t2
+Conditions (5): dict_keys(['anti-cystatin B monoclonal antibody|Alzheimer disease|reducing', 'anti-cystatin B monoclonal antibody|Alzheimer disease|non-reducing', 'anti-cystatin B monoclonal antibody|normal|reducing', 'anti-cystatin B monoclonal antibody|normal|non-reducing', 'normal mouse IgG|normal|reducing'])
+Files per condition: dict_values([39, 39, 39, 39, 20])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 176 times.
+SUCCESS (WARNINGS=1): /home/user/sdrf-skills/annotations/neuro/PXD030679/PXD030679.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD030679.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+# round 1 repair (rebuild with per-run collision energy)
+$ parse_sdrf validate-sdrf -s PXD030679.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD030679.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD030679.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

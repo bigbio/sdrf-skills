@@ -1,0 +1,209 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD055474.sdrf.tsv",
+ "dataset": "PXD055474",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "a083193ebe8f6bce1d58a3ab83cc6c22cc97223c12a7359da0081f65b9bbcb0e"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "6bd9369f54f7ba47b098d1b13564cecf7a622d235d7d11f996f4f792461be728"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "641a2512ba106b73d07f511447c1cd1afe2b8bdcd4a7767827d770003e07dfa4"
+  },
+  {
+   "id": "log",
+   "kind": "search-output",
+   "location": "evidence/dl/report.log.txt (from https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD055474/XA05109DA.tar.gz)",
+   "sha256": "68df1fd87f41ba8f49a76481e2ce303fdeb916482a13ea73a00b58ce563a5d13"
+  },
+  {
+   "id": "prm",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD055474/XA05109DA.tar.gz!XA05109DA/result/report.pr_matrix.tsv"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD055474/ (header and embedded instrument method of all 9 .raw)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/TERMS.tsv"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, comment[data file], assay name, characteristics[genotype], characteristics[antibody], characteristics[biological replicate], factor value[genotype], factor value[antibody], rows 1-9",
+   "value": "KO1-3 anti-MED13L; WT1-3 anti-MED13L; WT1-3 IgG",
+   "source_ids": [
+    "files",
+    "paper",
+    "log"
+   ],
+   "evidence": "File names <genotype><n>_<Med|IgG>. Paper: Co-IP with MED13L antibody from E13.5 cortex of WT, KO lysates as negative control. IgG control is read from the file token IgG."
+  },
+  {
+   "location": "characteristics[organism], characteristics[strain or breed], rows 1-9",
+   "value": "Mus musculus; C57BL/6J x ICR",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "KO line made in C57BL/6N, backcrossed to C57BL/6J, crossed with ICR."
+  },
+  {
+   "location": "characteristics[organism part], characteristics[material type], characteristics[developmental stage], characteristics[embryonic day], rows 1-9",
+   "value": "cerebral cortex, tissue, embryo, E13.5",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cortical tissues from E13.5 embryos."
+  },
+  {
+   "location": "characteristics[enrichment process], rows 1-9",
+   "value": "immunoprecipitation",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Protein-A bead immunoprecipitation."
+  },
+  {
+   "location": "characteristics[disease], rows 1-9",
+   "value": "normal for wild type, not available for knockout",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Homozygous KO is neonatal lethal; the disease model named by the authors is the heterozygote."
+  },
+  {
+   "location": "characteristics[cell type], characteristics[sex], rows 1-9",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Bulk embryonic cortex; sex not stated."
+  },
+  {
+   "location": "technology type, comment[label], comment[fraction identifier], rows 1-9",
+   "value": "proteomic profiling by mass spectrometry, label free sample, 1",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "Label-free single injection."
+  },
+  {
+   "location": "comment[proteomics data acquisition method], rows 1-9",
+   "value": "data-independent acquisition",
+   "source_ids": [
+    "raw",
+    "log",
+    "paper"
+   ],
+   "evidence": "Embedded method has a DIA experiment with 25 x 8 m/z windows, 500-700."
+  },
+  {
+   "location": "comment[instrument], rows 1-9",
+   "value": "Orbitrap Exploris 480",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "All 9 raw files are Thermo files from an Exploris 480 with a 20 min FAIMS DIA method; the paper text (nanoElute/timsTOF, 90 min gradient) does not match them.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Orbitrap Exploris 480",
+      "locator": "file header and method summary"
+     },
+     {
+      "source_id": "paper",
+      "value": "timsTOF Pro",
+      "locator": "Methods, 4D-DIA proteomics analysis"
+     }
+    ],
+    "chosen": "Orbitrap Exploris 480",
+    "status": "resolved",
+    "rule": "acquisition",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "timsTOF Pro"
+     }
+    ]
+   }
+  },
+  {
+   "location": "comment[dissociation method], comment[collision energy], comment[ms2 mass analyzer], rows 1-9",
+   "value": "HCD, 28 NCE, orbitrap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "HCD Collision Energies (%) = 28, normalized; Orbitrap resolution 30000."
+  },
+  {
+   "location": "comment[acquisition date], rows 1-9",
+   "value": "2023-10-10",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Header creation time of all 9 files."
+  },
+  {
+   "location": "comment[cleavage agent details], rows 1-9",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Tryptic peptides."
+  },
+  {
+   "location": "comment[fragment mass tolerance], rows 1-9",
+   "value": "11.6 ppm",
+   "source_ids": [
+    "log"
+   ],
+   "evidence": "Optimised mass accuracy: 11.5787 ppm."
+  },
+  {
+   "location": "comment[modification parameters], rows 1-9",
+   "value": "Carbamidomethyl C fixed",
+   "source_ids": [
+    "prm",
+    "log"
+   ],
+   "evidence": "Modified sequences in report.pr_matrix.tsv contain only UniMod:4 (7982 occurrences); the library was predicted beforehand, so its settings are not in the log."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], rows 1-9",
+   "value": "v2.0.0; templates; sdrf-skills 0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Build inputs."
+  }
+ ],
+ "limitations": [
+  "The paper methods describe a different LC-MS platform than the raw files; raw files were followed.",
+  "PRIDE lists the instrument as ultraflex, which is wrong for these files.",
+  "Variable modifications of the predicted library are not logged; none appears among identified precursors.",
+  "Whether KO samples are homozygous rests on the paper usage of KO versus Het.",
+  "Sex of embryos not reported.",
+  "Precursor mass tolerance was set automatically by DIA-NN and is not logged as a value, so the column is omitted."
+ ]
+}

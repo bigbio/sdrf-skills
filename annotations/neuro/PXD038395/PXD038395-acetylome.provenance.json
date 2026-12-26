@@ -1,0 +1,314 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD038395",
+  "artifact": "PXD038395-acetylome.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T18:35:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g6bcd028",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "d502fefd3d59907b7e3ab05ecbcb2b935508b416bfb1bfcb79f67b952fea5bd5",
+      "evidence_sha256": "fc6736d664068d5e7077d54469056eb7445ed2ded84a0a0369f8e11b5e9fcaa9"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T19:20:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g09cb67a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "d502fefd3d59907b7e3ab05ecbcb2b935508b416bfb1bfcb79f67b952fea5bd5",
+      "sha256_after": "d502fefd3d59907b7e3ab05ecbcb2b935508b416bfb1bfcb79f67b952fea5bd5",
+      "evidence_sha256": "fc6736d664068d5e7077d54469056eb7445ed2ded84a0a0369f8e11b5e9fcaa9",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "c2b8e5c4c47ceb16411d15a71ad54c57e48d47f405d5039682b67a98660c2446",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "organism_part",
+            "location": "characteristics[organism part] all rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease] all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate] TUN-05 and TUN+LM-05 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[treatment] rows",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T19:58:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7e29704",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "d502fefd3d59907b7e3ab05ecbcb2b935508b416bfb1bfcb79f67b952fea5bd5",
+      "sha256_after": "437276c6a3de6ad52b7c036155b64c774c62f6d100e0f57f29f424c2a3780f86",
+      "evidence_sha256": "ab9250527d3243f1eb91ceed0c13df3d06c5ff6d992f73a24f9c57adb8091aea",
+      "changes": {
+        "columns": [
+          "characteristics[organism part]",
+          "characteristics[disease]",
+          "characteristics[treatment]",
+          "factor value[treatment]"
+        ],
+        "cells_changed": 384,
+        "runs": [
+          "Lumos_cortical_acetylome1.raw",
+          "Lumos_cortical_acetylome2.raw",
+          "Lumos_cortical_acetylome3.raw",
+          "Lumos_cortical_acetylome4.raw",
+          "Lumos_cortical_acetylome5.raw",
+          "Lumos_cortical_acetylome6.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[organism part]",
+            "from": "cerebral cortex",
+            "to": "arm skin",
+            "cells": 108,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c4"
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "not available",
+            "to": "alpha 1-antitrypsin deficiency",
+            "cells": 108,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c5"
+            }
+          },
+          {
+            "column": "characteristics[treatment]",
+            "from": "tunicamycin",
+            "to": "100 nM tunicamycin for 4 days",
+            "cells": 30,
+            "runs": [
+              "Lumos_cortical_acetylome1.raw",
+              "Lumos_cortical_acetylome2.raw",
+              "Lumos_cortical_acetylome3.raw",
+              "Lumos_cortical_acetylome4.raw",
+              "Lumos_cortical_acetylome5.raw",
+              "Lumos_cortical_acetylome6.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "characteristics[treatment]",
+            "from": "tunicamycin and L-Moses",
+            "to": "12.5 uM L-Moses and 100 nM tunicamycin",
+            "cells": 30,
+            "runs": [
+              "Lumos_cortical_acetylome1.raw",
+              "Lumos_cortical_acetylome2.raw",
+              "Lumos_cortical_acetylome3.raw",
+              "Lumos_cortical_acetylome4.raw",
+              "Lumos_cortical_acetylome5.raw",
+              "Lumos_cortical_acetylome6.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "characteristics[treatment]",
+            "from": "L-Moses",
+            "to": "12.5 uM L-Moses for 6 days",
+            "cells": 24,
+            "runs": [
+              "Lumos_cortical_acetylome1.raw",
+              "Lumos_cortical_acetylome2.raw",
+              "Lumos_cortical_acetylome3.raw",
+              "Lumos_cortical_acetylome4.raw",
+              "Lumos_cortical_acetylome5.raw",
+              "Lumos_cortical_acetylome6.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "factor value[treatment]",
+            "from": "tunicamycin",
+            "to": "100 nM tunicamycin for 4 days",
+            "cells": 30,
+            "runs": [
+              "Lumos_cortical_acetylome1.raw",
+              "Lumos_cortical_acetylome2.raw",
+              "Lumos_cortical_acetylome3.raw",
+              "Lumos_cortical_acetylome4.raw",
+              "Lumos_cortical_acetylome5.raw",
+              "Lumos_cortical_acetylome6.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "factor value[treatment]",
+            "from": "tunicamycin and L-Moses",
+            "to": "12.5 uM L-Moses and 100 nM tunicamycin",
+            "cells": 30,
+            "runs": [
+              "Lumos_cortical_acetylome1.raw",
+              "Lumos_cortical_acetylome2.raw",
+              "Lumos_cortical_acetylome3.raw",
+              "Lumos_cortical_acetylome4.raw",
+              "Lumos_cortical_acetylome5.raw",
+              "Lumos_cortical_acetylome6.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "factor value[treatment]",
+            "from": "L-Moses",
+            "to": "12.5 uM L-Moses for 6 days",
+            "cells": 24,
+            "runs": [
+              "Lumos_cortical_acetylome1.raw",
+              "Lumos_cortical_acetylome2.raw",
+              "Lumos_cortical_acetylome3.raw",
+              "Lumos_cortical_acetylome4.raw",
+              "Lumos_cortical_acetylome5.raw",
+              "Lumos_cortical_acetylome6.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "rejected"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Organism part is tissue of origin; disease from Cellosaurus; doses added. Replicate 5 kept: the deposited labelling sheet names it; recorded as an uncertainty."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T20:52:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge2d118f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "437276c6a3de6ad52b7c036155b64c774c62f6d100e0f57f29f424c2a3780f86",
+      "sha256_after": "437276c6a3de6ad52b7c036155b64c774c62f6d100e0f57f29f424c2a3780f86",
+      "evidence_sha256": "ab9250527d3243f1eb91ceed0c13df3d06c5ff6d992f73a24f9c57adb8091aea",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "74ad0f390a264c2dce3f16cab01e98d53bec74227a1e7c221cf38feacefc8e1b",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate] TUN-05 and TUN+LM-05 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

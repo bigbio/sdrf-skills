@@ -1,0 +1,170 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD041376.sdrf.tsv",
+ "dataset": "PXD041376",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "summary",
+   "kind": "search-output",
+   "location": "evidence/pride_files/Baf_summary.txt"
+  },
+  {
+   "id": "params",
+   "kind": "search-output",
+   "location": "evidence/pride_files/Baf_parameters.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/08/PXD041376/20221230_DS_Col99E_emma_Ctrl_R1_1.raw"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, comment[data file], characteristics[biological replicate]",
+   "value": "MaxQuant experiment per file",
+   "source_ids": [
+    "summary"
+   ],
+   "evidence": "Baf_summary.txt maps each raw file to experiment Ctrl_R1..5, BafA1_R1..5, SBISAR_R1..5, SSBafA1_R1..5 (BafA1 file tokens R1,R3-R6 are replicates 1-5)"
+  },
+  {
+   "location": "characteristics[treatment], factor value[treatment]",
+   "value": "four arms",
+   "source_ids": [
+    "pride",
+    "summary"
+   ],
+   "evidence": "protocol: untreated (Ctrl), bafilomycin A1, SBI-0206569 and SAR405, or combination. The deposit writes SBI-0206569; the ULK1 inhibitor is SBI-0206965, used here"
+  },
+  {
+   "location": "characteristics[organism] rows all",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "mouse"
+  },
+  {
+   "location": "characteristics[organism part] rows all",
+   "value": "forebrain",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "mixed mouse forebrain cultures"
+  },
+  {
+   "location": "characteristics[material type] rows all",
+   "value": "cell",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "cultured cells, whole cell lysates"
+  },
+  {
+   "location": "characteristics[sample material] rows all",
+   "value": "primary mixed forebrain culture, whole cell lysate",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "mixed mouse forebrain cultures (whole cell lysates)"
+  },
+  {
+   "location": "characteristics[disease] rows all",
+   "value": "normal",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "cultures from mouse forebrain, no disease model stated"
+  },
+  {
+   "location": "comment[instrument] rows all",
+   "value": "Orbitrap Exploris 480",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "raw header of Ctrl_R1_1 reports Orbitrap Exploris 480; the PRIDE instrument field says Q Exactive HF (rejected, raw header wins)"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows all",
+   "value": "DDA",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "analysed by DDA; TOP20 method"
+  },
+  {
+   "location": "comment[dissociation method] and comment[collision energy]",
+   "value": "HCD, 28 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "method summary: HCD collision energy 28%, normalized"
+  },
+  {
+   "location": "comment[cleavage agent details] rows all",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "sample digested with trypsin; MaxQuant search specificity was Trypsin/P"
+  },
+  {
+   "location": "comment[fraction identifier] rows all",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "one injection per sample, no fractionation"
+  },
+  {
+   "location": "comment[modification parameters] rows all",
+   "value": "Carbamidomethyl fixed; Oxidation M and protein N-term Acetyl variable",
+   "source_ids": [
+    "summary",
+    "params"
+   ],
+   "evidence": "summary.txt per raw file"
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows all",
+   "value": "20 ppm",
+   "source_ids": [
+    "params",
+    "pride"
+   ],
+   "evidence": "MS/MS tol FTMS 20 ppm"
+  },
+  {
+   "location": "comment[label] rows all",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "label-free LFQ"
+  }
+ ],
+ "limitations": [
+  "Developmental stage, sex, strain and culture age are not stated in the record; the Neuron article (PMID 37279748) has no PMC full text.",
+  "Precursor tolerance is not stated in the deposit.",
+  "Only one raw header was read for instrument and method."
+ ],
+ "unavailable": [
+  {
+   "location": "PMID:37279748 doi:10.1016/j.neuron.2023.05.011",
+   "reason": "paywall",
+   "columns": [
+    "characteristics[developmental stage]",
+    "characteristics[sex]",
+    "characteristics[strain or breed]"
+   ]
+  }
+ ]
+}

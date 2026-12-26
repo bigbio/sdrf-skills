@@ -1,0 +1,253 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD014138",
+  "artifact": "PXD014138.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T06:36:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "9535744a89fd84bff885c1179825a0e96e8fc6436e05c0820c375dbd60272746",
+      "evidence_sha256": "d1f72afaaebe45bd7f693a44836ca609f9928ac0ceb92996bc012b9687868389"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T07:52:35Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g126ad39",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "9535744a89fd84bff885c1179825a0e96e8fc6436e05c0820c375dbd60272746",
+      "sha256_after": "9535744a89fd84bff885c1179825a0e96e8fc6436e05c0820c375dbd60272746",
+      "evidence_sha256": "d1f72afaaebe45bd7f693a44836ca609f9928ac0ceb92996bc012b9687868389",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "00d659ea245b977cfb9111c7fe40fc78b3d0433cf9650514b3b8b6ed1b274acf",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_material",
+            "location": "characteristics[sample material] and factor value[sample material], files 180119_PK_SA_DIA_55a/55b/56a/56b (sources X55, X56)",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "181027_PK_SA_DIA_1_8, _13, _22, _28.raw",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate] all rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T08:06:42Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "9535744a89fd84bff885c1179825a0e96e8fc6436e05c0820c375dbd60272746",
+      "sha256_after": "94df225674414e03ad2c8ba3eb41cd5aa5dd6f43ccf3529d74793f63e28494c7",
+      "evidence_sha256": "3f35bb74862051a63c99bb227120ab24b750a2fe7c2fafc7fbb080ae7bde1a87",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[sample material]",
+          "comment[fraction identifier]",
+          "factor value[sample material]"
+        ],
+        "cells_changed": 12,
+        "runs": [
+          "180119_PK_SA_DIA_55a_180127130941.raw",
+          "180119_PK_SA_DIA_55b_180127144228.raw",
+          "180119_PK_SA_DIA_56a_180127100356.raw",
+          "180119_PK_SA_DIA_56b_180127113649.raw"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "X56",
+            "to": "X55",
+            "cells": 2,
+            "runs": [
+              "180119_PK_SA_DIA_56a_180127100356.raw",
+              "180119_PK_SA_DIA_56b_180127113649.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "source"
+            }
+          },
+          {
+            "column": "characteristics[sample material]",
+            "from": "80S monosome fraction, part 1 of 2",
+            "to": "80S monosome fraction",
+            "cells": 2,
+            "runs": [
+              "180119_PK_SA_DIA_55a_180127130941.raw",
+              "180119_PK_SA_DIA_55b_180127144228.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "material"
+            }
+          },
+          {
+            "column": "characteristics[sample material]",
+            "from": "80S monosome fraction, part 2 of 2",
+            "to": "80S monosome fraction",
+            "cells": 2,
+            "runs": [
+              "180119_PK_SA_DIA_56a_180127100356.raw",
+              "180119_PK_SA_DIA_56b_180127113649.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "material"
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": "1",
+            "to": "2",
+            "cells": 2,
+            "runs": [
+              "180119_PK_SA_DIA_56a_180127100356.raw",
+              "180119_PK_SA_DIA_56b_180127113649.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "fraction"
+            }
+          },
+          {
+            "column": "factor value[sample material]",
+            "from": "80S monosome fraction, part 1 of 2",
+            "to": "80S monosome fraction",
+            "cells": 2,
+            "runs": [
+              "180119_PK_SA_DIA_55a_180127130941.raw",
+              "180119_PK_SA_DIA_55b_180127144228.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "material"
+            }
+          },
+          {
+            "column": "factor value[sample material]",
+            "from": "80S monosome fraction, part 2 of 2",
+            "to": "80S monosome fraction",
+            "cells": 2,
+            "runs": [
+              "180119_PK_SA_DIA_56a_180127100356.raw",
+              "180119_PK_SA_DIA_56b_180127113649.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "material"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T08:13:20Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gb10b3e2",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "94df225674414e03ad2c8ba3eb41cd5aa5dd6f43ccf3529d74793f63e28494c7",
+      "sha256_after": "94df225674414e03ad2c8ba3eb41cd5aa5dd6f43ccf3529d74793f63e28494c7",
+      "evidence_sha256": "3f35bb74862051a63c99bb227120ab24b750a2fe7c2fafc7fbb080ae7bde1a87",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "ac5a3709471ac8a6f2f98ec9aa82b583b329be11dbc41ceafa3938e773b030b5",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "fraction",
+            "location": "comment[fraction identifier] and source name, files 180119_PK_SA_DIA_56a/56b",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "181027_PK_SA_DIA_1_8, _13, _22, _28.raw",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate] all rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

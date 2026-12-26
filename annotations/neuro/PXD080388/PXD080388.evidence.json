@@ -1,0 +1,532 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD080388.sdrf.tsv",
+ "dataset": "PXD080388",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "doi:10.1002/jms.70126 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "fd",
+   "kind": "repository",
+   "location": "evidence/20260624_File_Descriptions_PRIDE_KD.xlsx"
+  },
+  {
+   "id": "peaks",
+   "kind": "repository",
+   "location": "evidence/Peaks_search_Thermolysin_WT.xlsx"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "raw headers and embedded methods (evidence/methods/)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  },
+  {
+   "id": "supp",
+   "kind": "publication",
+   "location": "Europe PMC PMC13780993 supplementary files (evidence/supp/s.zip: JMS-61-e70126-s001.xlsx, -s002.docx)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "<genotype>_intact_rep1-3 | <genotype>_intact_targetedMS2 | WT_thermolysin_digest",
+   "source_ids": [
+    "fd",
+    "paper"
+   ],
+   "evidence": "Genotype and experiment type from the file description sheet. Paper: MS1 files are biological triplicates and one replicate per condition was taken further; which one is not stated, so targeted MS2 and digest runs get their own source names. rep1-3 follow header acquisition date order."
+  },
+  {
+   "location": "assay name all rows",
+   "value": "one per data file",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Built by sdrf-tools build."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organism; mouse brain tubulin."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "brain",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Tubulin purified from mouse brain."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Mouse brain tubulin from wild-type and enzyme-knockout animals; no disease model. PRIDE disease 'brain cancer' is not supported by the paper."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "organism part",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Material taken from brain tissue."
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "purified brain tubulin | thermolysin digest of purified brain tubulin",
+   "source_ids": [
+    "paper",
+    "fd"
+   ],
+   "evidence": "Tubulin purified by polymerization/depolymerization cycles; bottom-up rows are a thermolysin digest of it (file token Tr)."
+  },
+  {
+   "location": "characteristics[genotype] all rows",
+   "value": "wild type | Ttll1 knockout | Ttll7 knockout | Ttll1/Ttll7 double knockout",
+   "source_ids": [
+    "fd",
+    "paper"
+   ],
+   "evidence": "Sheet 'Sample' column; file token TTLL17 is the Ttll1/Ttll7 double knockout."
+  },
+  {
+   "location": "factor value[genotype] all rows",
+   "value": "same as characteristics[genotype]",
+   "source_ids": [
+    "fd",
+    "paper"
+   ],
+   "evidence": "Study compares the four genotypes."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS proteomics."
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "running number within a source",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Counts files that share a source name, in acquisition order; for targeted MS2 these differ in fragmentation or target, not repeat injections."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No fractionation of these runs is described."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "deposited raw names",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "41 raw files of the PRIDE file list."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Eclipse",
+   "source_ids": [
+    "raw",
+    "fd"
+   ],
+   "evidence": "Raw method headers and sheet."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No labelling."
+  },
+  {
+   "location": "comment[separation method] all rows",
+   "value": "reversed-phase chromatography",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "C4 (top-down) and C18 (bottom-up) reversed-phase LC."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, vertebrates, top-down",
+   "source_ids": [
+    "spec",
+    "paper"
+   ],
+   "evidence": "Top-down study of mouse protein; the bottom-up digest runs share the file."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "root term (MS1-only) | PRM (targeted MS2) | DDA (digest)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "MS1 methods have only a master scan, for which no child term exists; targeted runs use tMSn with a mass list; digest runs use data-dependent MS2."
+  },
+  {
+   "location": "comment[top-down approach] all rows",
+   "value": "top-down proteomics | targeted top-down proteomics | bottom-up proteomics",
+   "source_ids": [
+    "fd",
+    "paper",
+    "raw"
+   ],
+   "evidence": "Sheet 'Experiment Type' and raw methods."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "not applicable (intact) | Thermolysin",
+   "source_ids": [
+    "fd",
+    "peaks",
+    "paper"
+   ],
+   "evidence": "Intact tubulin is not digested; the deposited PEAKS export cites exactly the three Tr files and its peptide termini fit thermolysin."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "per run",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "ActivationType and 'Is EThcD Active' in each method; MS1-only runs have none."
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "per run",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Collision Energy (%) or SA Collision Energy (%) from each method. 'WT_HCD35' says 40 in the method (40 used). Digest EThcD method stores no supplemental energy."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "intact rows: Glu1-10, oxidation (M), acetyl (K, alpha), C-terminal detyrosination (alpha); digest rows: carbamidomethyl, oxidation, Glu1-7",
+   "source_ids": [
+    "paper",
+    "peaks"
+   ],
+   "evidence": "PEAKS search of the thermolysin runs (fixed carbamidomethyl, variable Ox, mono- to heptaglutamyl). Intact rows list what the paper's theoretical proteoform database allows: oxidation, 0-10 glutamates, and for alpha-tubulin lysine acetylation and C-terminal detyrosination. UNIMOD 450-453, 35, 1; longer chains are multiples of 129.0426; detyrosination is loss of one Tyr residue (-163.063), for which no UNIMOD term was found."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "2.2 Da (MS1 profiling) | 10 ppm (digest)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Paper: experimental masses within a 2.2-Da window of the theoretical values were selected (LC-MS profiling); PEAKS parent tolerance 10 ppm for the digest. No precursor tolerance is stated for the targeted MS2 runs (fragment tolerance only)."
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "5 ppm (targeted) | 0.02 Da (digest)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "ProSight Lite and PEAKS settings."
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "TCEP (digest rows)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Bottom-up preparation."
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "iodoacetamide (digest rows)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Bottom-up preparation; intact proteins not alkylated."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "orbitrap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Detector Type."
+  },
+  {
+   "location": "comment[ms1 resolution] all rows",
+   "value": "15000 (MS1) | 60000 (digest)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Orbitrap Resolution of the MS1 scan."
+  },
+  {
+   "location": "comment[ms2 resolution] all rows",
+   "value": "120000 (targeted) | 60000 (digest)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Orbitrap Resolution of the MS2 scan; paper says 15k for the digest runs, header says 60K."
+  },
+  {
+   "location": "comment[ms1 scan range] all rows",
+   "value": "per run",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Scan Range of the MS1 scan."
+  },
+  {
+   "location": "comment[ms2 scan range] all rows",
+   "value": "per run (targeted)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Scan Range of the tMSn scan."
+  },
+  {
+   "location": "comment[isolation window width] all rows",
+   "value": "3 (targeted) | 1.4 (digest)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Isolation Window; paper says 1.6 for digest runs."
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "per run",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Creation time in each raw file header."
+  },
+  {
+   "location": "comment[cleavage agent details] digest rows",
+   "value": "Thermolysin",
+   "source_ids": [
+    "pride",
+    "peaks"
+   ],
+   "evidence": "The trypsin runs named in the record and mqpar.xml are not deposited; the deposited digest runs are thermolysin.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "Trypsin"
+     },
+     {
+      "source_id": "peaks",
+      "value": "Thermolysin"
+     }
+    ],
+    "chosen": "Thermolysin",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Trypsin"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "The trypsin runs named in the record and mqpar.xml are not deposited; the deposited digest runs are thermolysin."
+   }
+  },
+  {
+   "location": "comment[collision energy] 202105017_Van_E_TubWT_HCD35 run",
+   "value": "40 NCE",
+   "source_ids": [
+    "files",
+    "supp",
+    "raw"
+   ],
+   "evidence": "File name and supplement Table S6 (WT TUBB2A+2E: HCD 35% NCE) say 35; the raw method says 40.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "35 NCE"
+     },
+     {
+      "source_id": "supp",
+      "value": "35 NCE"
+     },
+     {
+      "source_id": "raw",
+      "value": "40 NCE"
+     }
+    ],
+    "chosen": "40 NCE",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "35 NCE"
+     },
+     {
+      "source_id": "supp",
+      "value": "35 NCE"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "File name and supplement Table S6 (WT TUBB2A+2E: HCD 35% NCE) say 35; the raw method says 40."
+   }
+  },
+  {
+   "location": "comment[collision energy] 2021209 EThcD25 run",
+   "value": "not available",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "The method stores no supplemental energy; file name and paper disagree.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "25 NCE"
+     },
+     {
+      "source_id": "paper",
+      "value": "5 NCE"
+     }
+    ],
+    "chosen": "not available",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "25 NCE"
+     },
+     {
+      "source_id": "paper",
+      "value": "5 NCE"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The method stores no supplemental energy; file name and paper disagree."
+   }
+  },
+  {
+   "location": "comment[ms2 resolution] digest rows",
+   "value": "60000",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "Raw method used.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "15000"
+     },
+     {
+      "source_id": "raw",
+      "value": "60000"
+     }
+    ],
+    "chosen": "60000",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "15000"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Raw method used."
+   }
+  },
+  {
+   "location": "comment[isolation window width] digest rows",
+   "value": "1.4",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "Raw method used.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "1.6"
+     },
+     {
+      "source_id": "raw",
+      "value": "1.4"
+     }
+    ],
+    "chosen": "1.4",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "1.6"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Raw method used."
+   }
+  }
+ ],
+ "limitations": [
+  "Biological replicate column omitted: the replicate used for targeted MS2 and digest runs is not stated. MS1 source names rep1-3 follow acquisition date order.",
+  "MS1-only runs carry the root acquisition-method term PRIDE:0000659 because no child term describes MS1-only acquisition.",
+  "The top-down template does not list bottom-up proteomics among allowed values (validator warning) for the three digest rows.",
+  "Developmental stage, sex and strain of the mice were not found in the paper text.",
+  "parse_sdrf convert-openms fails: no precursor tolerance is stated for the targeted MS2 runs and MS1-only runs have no fragment tolerance.",
+  "Supplement figures (s002.docx) were only searched as text; supplement tables S1-S15 were opened and searched for fragmentation settings, not used otherwise."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[modification parameters]",
+   "reason": "intact rows list expected glutamylation states, not a database search setting"
+  }
+ ]
+}

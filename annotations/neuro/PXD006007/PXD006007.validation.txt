@@ -1,0 +1,19 @@
+$ parse_sdrf validate-sdrf -s PXD006007.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: GL261 conditioned medium in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: serum-free DMEM in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD006007.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD006007.sdrf.tsv -t2
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit 1
+$ sdrf-tools rules PXD006007.sdrf.tsv
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

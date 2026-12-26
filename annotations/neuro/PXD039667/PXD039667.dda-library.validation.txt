@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD039667.dda-library.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD039667.dda-library.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ mkdir -p work/om_PXD039667.dda-library && cd work/om_PXD039667.dda-library && parse_sdrf convert-openms -s ../../PXD039667.dda-library.sdrf.tsv -t2
+PROCESSING: ../../PXD039667.dda-library.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[genotype]', 'characteristics[subcellular fraction]']
+Conditions (1): dict_keys(['Mus musculus|brain|not applicable|pooled|pooled|not available|adult|C57BL/6J|male|2M|not applicable|synaptosome'])
+Files per condition: dict_values([12])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 12 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 12 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=5): ../../PXD039667.dda-library.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD039667.dda-library.sdrf.tsv --record evidence/pride.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD039667.dda-library.sdrf.tsv --record evidence/pride.json --accession PXD039667
+PXD039667: every annotated value agrees with the deposit record.
+exit 0

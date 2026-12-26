@@ -1,0 +1,25 @@
+$ parse_sdrf validate-sdrf -s PXD031767-dda.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit: 0
+$ sdrf-tools structure PXD031767-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit: 0
+$ parse_sdrf convert-openms -s ../../PXD031767-dda.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[sample material]']
+Conditions (4): dict_keys(['neural progenitor cell|normal', 'neural progenitor cell|schizophrenia', 'hiPSC cell|normal', 'hiPSC cell|schizophrenia'])
+Files per condition: dict_values([3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 12 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=4): ../../PXD031767-dda.sdrf.tsv
+exit: 0
+$ sdrf-tools rules PXD031767-dda.sdrf.tsv --record evidence/pride.json --files work/files_dda.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+exit: 1
+$ sdrf-tools reconcile PXD031767-dda.sdrf.tsv --record evidence/pride.json --accession PXD031767
+PXD031767: every annotated value agrees with the deposit record.
+exit: 0

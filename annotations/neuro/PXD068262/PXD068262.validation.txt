@@ -1,0 +1,26 @@
+$ parse_sdrf validate-sdrf -s PXD068262.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: Sprague Dawley in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD068262.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD068262.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[behavioral paradigm]']
+Conditions (4): dict_keys(['male|Drug Vehicle', 'male|apabetalone', 'female|apabetalone', 'female|Drug Vehicle'])
+Files per condition: dict_values([8, 8, 8, 8])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 32 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 32 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 32 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 32 times.
+SUCCESS (WARNINGS=4): /home/user/sdrf-skills/annotations/neuro/PXD068262/PXD068262.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD068262.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD068262.sdrf.tsv --record evidence/pride.json --accession PXD068262
+PXD068262: every annotated value agrees with the deposit record.
+exit 0

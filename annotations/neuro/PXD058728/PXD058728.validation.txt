@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD058728.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD058728.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD058728.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD058728.sdrf.tsv -t2
+PROCESSING: ../../PXD058728.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[genotype]']
+Conditions (6): dict_keys(['neurodevelopmental disorder|20S proteasome immunopurification eluate (MCP21 anti-alpha2 antibody)', 'normal|20S proteasome immunopurification eluate (MCP21 anti-alpha2 antibody)', 'not available|20S proteasome immunopurification eluate (MCP21 anti-alpha2 antibody)', 'neurodevelopmental disorder|expanded T cell total lysate', 'normal|expanded T cell total lysate', 'not available|expanded T cell total lysate'])
+Files per condition: dict_values([11, 3, 1, 12, 7, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 35 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 35 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 35 times.
+SUCCESS (WARNINGS=3): ../../PXD058728.sdrf.tsv
+exit 0

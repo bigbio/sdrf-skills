@@ -1,0 +1,474 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD021653",
+  "artifact": "PXD021653-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T22:00:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga89d86f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "c78216fc70f4370cd4eebc356a4f6e04883df69cd379f9b4fcc492b25c60d0d3",
+      "evidence_sha256": "82b296e721780d694210a9090a2400a8549506cd67c867b040a68bc12d68cdcc"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:03:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gd16dbd3",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "c78216fc70f4370cd4eebc356a4f6e04883df69cd379f9b4fcc492b25c60d0d3",
+      "sha256_after": "c78216fc70f4370cd4eebc356a4f6e04883df69cd379f9b4fcc492b25c60d0d3",
+      "evidence_sha256": "82b296e721780d694210a9090a2400a8549506cd67c867b040a68bc12d68cdcc",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "999a12929d5a4fddd68c3e200889312d834782a92bcac40c5bba55b219e7d0c8",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "disease",
+            "location": "characteristics[disease] rows 1-15 (certainly wrong for the 5 Braak stage I-II rows)",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_naming",
+            "location": "source name, all rows; cross-file with the sister proteome/phospho SDRF",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "individual",
+            "location": "characteristics[individual] for donor 034",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "supplementary",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T23:20:18Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g81cc7d4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "c78216fc70f4370cd4eebc356a4f6e04883df69cd379f9b4fcc492b25c60d0d3",
+      "sha256_after": "36b028ca9eea57b05dcece6c349b807b6c6a940f60dd91cb88f4f59835cd0d61",
+      "evidence_sha256": "70c0f756bf75cb67e9413b360c7e07c07db804579748d2915581a16021e238b7",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[disease]"
+        ],
+        "cells_changed": 25,
+        "runs": [
+          "ADI-II_019-206-CortezaFrontalFC-Phospho-18.wiff",
+          "ADI-II_025-206-CortezaFrontalFC-Phospho-14.wiff",
+          "ADI-II_034-206-CortezaFrontalFC-Phospho-6.wiff",
+          "ADI-II_064-206-CortezaFrontalFC-Phospho-10.wiff",
+          "ADI-II_095-206-CortezaFrontalFC-Phospho-2.wiff",
+          "ADIII-IV_021-206-CortezaFrontalFC-Phospho-11.wiff",
+          "ADIII-IV_092-206-CortezaFrontalFC-Phospho-15.wiff",
+          "ADIII-IV_127-206-CortezaFrontalFC-Phospho-3.wiff",
+          "ADIII-IV_136-206-CortezaFrontalFC-Phospho-19.wiff",
+          "ADIII-IV_142-206-CortezaFrontalFC-Phospho-7.wiff",
+          "ADV-VI_764-206-CortezaFrontalFC-Phospho-4.wiff",
+          "ADV-VI_768-206-CortezaFrontalFC-Phospho-8.wiff",
+          "ADV-VI_775-206-CortezaFrontalFC-Phospho-12.wiff",
+          "ADV-VI_785-206-CortezaFrontalFC-Phospho-16.wiff",
+          "ADV-VI_873-206-CortezaFrontalFC-Phospho-20.wiff"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "019_FC_phospho",
+            "to": "019_FC",
+            "cells": 1,
+            "runs": [
+              "ADI-II_019-206-CortezaFrontalFC-Phospho-18.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "021_FC_phospho",
+            "to": "021_FC",
+            "cells": 1,
+            "runs": [
+              "ADIII-IV_021-206-CortezaFrontalFC-Phospho-11.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "025_FC_phospho",
+            "to": "025_FC",
+            "cells": 1,
+            "runs": [
+              "ADI-II_025-206-CortezaFrontalFC-Phospho-14.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "034_FC_phospho",
+            "to": "034_FC",
+            "cells": 1,
+            "runs": [
+              "ADI-II_034-206-CortezaFrontalFC-Phospho-6.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "064_FC_phospho",
+            "to": "064_FC",
+            "cells": 1,
+            "runs": [
+              "ADI-II_064-206-CortezaFrontalFC-Phospho-10.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "092_FC_phospho",
+            "to": "092_FC",
+            "cells": 1,
+            "runs": [
+              "ADIII-IV_092-206-CortezaFrontalFC-Phospho-15.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "095_FC_phospho",
+            "to": "095_FC",
+            "cells": 1,
+            "runs": [
+              "ADI-II_095-206-CortezaFrontalFC-Phospho-2.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "127_FC_phospho",
+            "to": "127_FC",
+            "cells": 1,
+            "runs": [
+              "ADIII-IV_127-206-CortezaFrontalFC-Phospho-3.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "136_FC_phospho",
+            "to": "136_FC",
+            "cells": 1,
+            "runs": [
+              "ADIII-IV_136-206-CortezaFrontalFC-Phospho-19.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "142_FC_phospho",
+            "to": "142_FC",
+            "cells": 1,
+            "runs": [
+              "ADIII-IV_142-206-CortezaFrontalFC-Phospho-7.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "764_FC_phospho",
+            "to": "764_FC",
+            "cells": 1,
+            "runs": [
+              "ADV-VI_764-206-CortezaFrontalFC-Phospho-4.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "768_FC_phospho",
+            "to": "768_FC",
+            "cells": 1,
+            "runs": [
+              "ADV-VI_768-206-CortezaFrontalFC-Phospho-8.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "775_FC_phospho",
+            "to": "775_FC",
+            "cells": 1,
+            "runs": [
+              "ADV-VI_775-206-CortezaFrontalFC-Phospho-12.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "785_FC_phospho",
+            "to": "785_FC",
+            "cells": 1,
+            "runs": [
+              "ADV-VI_785-206-CortezaFrontalFC-Phospho-16.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "873_FC_phospho",
+            "to": "873_FC",
+            "cells": 1,
+            "runs": [
+              "ADV-VI_873-206-CortezaFrontalFC-Phospho-20.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "Alzheimer disease",
+            "to": "normal",
+            "cells": 5,
+            "runs": [
+              "ADI-II_019-206-CortezaFrontalFC-Phospho-18.wiff",
+              "ADI-II_025-206-CortezaFrontalFC-Phospho-14.wiff",
+              "ADI-II_034-206-CortezaFrontalFC-Phospho-6.wiff",
+              "ADI-II_064-206-CortezaFrontalFC-Phospho-10.wiff",
+              "ADI-II_095-206-CortezaFrontalFC-Phospho-2.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "Alzheimer disease",
+            "to": "not available",
+            "cells": 5,
+            "runs": [
+              "ADIII-IV_021-206-CortezaFrontalFC-Phospho-11.wiff",
+              "ADIII-IV_092-206-CortezaFrontalFC-Phospho-15.wiff",
+              "ADIII-IV_127-206-CortezaFrontalFC-Phospho-3.wiff",
+              "ADIII-IV_136-206-CortezaFrontalFC-Phospho-19.wiff",
+              "ADIII-IV_142-206-CortezaFrontalFC-Phospho-7.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0
+        },
+        {
+          "entry": 1,
+          "finding": 1
+        },
+        {
+          "entry": 1,
+          "finding": 2
+        },
+        {
+          "entry": 1,
+          "finding": 3
+        }
+      ],
+      "note": "Disease follows paper Table 1 (I-II normal, III-IV not available, V-VI AD); one source name per specimen; donor 034 written consistently; supplements recorded as unavailable."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T23:20:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g81cc7d4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "36b028ca9eea57b05dcece6c349b807b6c6a940f60dd91cb88f4f59835cd0d61",
+      "sha256_after": "36b028ca9eea57b05dcece6c349b807b6c6a940f60dd91cb88f4f59835cd0d61",
+      "evidence_sha256": "70c0f756bf75cb67e9413b360c7e07c07db804579748d2915581a16021e238b7",
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Records the resolutions of the round 1 findings handled in the preceding revise entry; SDRF unchanged."
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T23:31:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g0c4d876",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "36b028ca9eea57b05dcece6c349b807b6c6a940f60dd91cb88f4f59835cd0d61",
+      "sha256_after": "36b028ca9eea57b05dcece6c349b807b6c6a940f60dd91cb88f4f59835cd0d61",
+      "evidence_sha256": "70c0f756bf75cb67e9413b360c7e07c07db804579748d2915581a16021e238b7",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "7f3cc020bbe4403c6e3d29280b196a87e168e168fa0a6f9abbd7f21b0b097b7a",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "replicate",
+            "location": "comment[technical replicate] column, all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "provenance",
+            "location": "provenance record entries 2 and 3",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

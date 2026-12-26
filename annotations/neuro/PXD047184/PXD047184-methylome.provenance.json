@@ -1,0 +1,180 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD047184",
+  "artifact": "PXD047184-methylome.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T18:20:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga0beeea",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "7910e246ee2944f718c8bdc8154f4631da37cf83d93ac760e477556c320c3a94",
+      "evidence_sha256": "d7b8f5d1fa1d53b8a0ffbb414dccf946fbed24f579206c559066d5ff047b7df3"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T19:20:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g09cb67a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "7910e246ee2944f718c8bdc8154f4631da37cf83d93ac760e477556c320c3a94",
+      "sha256_after": "7910e246ee2944f718c8bdc8154f4631da37cf83d93ac760e477556c320c3a94",
+      "evidence_sha256": "d7b8f5d1fa1d53b8a0ffbb414dccf946fbed24f579206c559066d5ff047b7df3",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "8f0df65bf6d41ef4599e624d63e29a27604f9a7a741c5caa2a861e5db99f55e7",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "organism_part",
+            "location": "characteristics[organism part] all rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage] all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "record",
+            "location": "sources, limitations, unavailable",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T19:58:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7e29704",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "7910e246ee2944f718c8bdc8154f4631da37cf83d93ac760e477556c320c3a94",
+      "sha256_after": "5a8f1a605092de3d74e5be79f7bf19905c0c1cfec636dfdd2a708817bd678d8e",
+      "evidence_sha256": "44acb473661f8b89f3431de18e30cbee2da9601ce3524eb09f4b51aa1101757c",
+      "changes": {
+        "columns": [
+          "characteristics[organism part]",
+          "characteristics[developmental stage]"
+        ],
+        "cells_changed": 384,
+        "runs": [
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A1.raw",
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A2.raw",
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A3.raw",
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A4.raw",
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A5.raw",
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A6.raw",
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A7.raw",
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A8.raw",
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A9.raw",
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A10.raw",
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A11.raw",
+          "230814_Ascend_BenParker_BP-6865_ALS_MethylR-IP_A12.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[organism part]",
+            "from": "skeletal muscle tissue",
+            "to": "vastus lateralis",
+            "cells": 192,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c5"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": "not available",
+            "to": "adult",
+            "cells": 192,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c6"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Preprint v1 read; muscle and stage added; manifest updated."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T20:51:59Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge2d118f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "5a8f1a605092de3d74e5be79f7bf19905c0c1cfec636dfdd2a708817bd678d8e",
+      "sha256_after": "5a8f1a605092de3d74e5be79f7bf19905c0c1cfec636dfdd2a708817bd678d8e",
+      "evidence_sha256": "44acb473661f8b89f3431de18e30cbee2da9601ce3524eb09f4b51aa1101757c",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "597b2cb82cfe52756d33575e719d7ab1a09ae536d959ea0bf033b479871b8b1c",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "record",
+            "location": "characteristics[organism part], characteristics[developmental stage] all rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

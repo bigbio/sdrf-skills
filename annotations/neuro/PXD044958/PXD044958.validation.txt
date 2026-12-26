@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD044958.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD044958.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD044958.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD044958/PXD044958.sdrf.tsv
+Factor columns: ['factor value[cell type]', 'factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[sample material]', 'characteristics[zeitgeber time]']
+Conditions (4): dict_keys(['dentate gyrus granule cell|wild type', 'hippocampal pyramidal neuron|wild type', 'hippocampal pyramidal neuron|Cry1-/- Cry2-/-', 'dentate gyrus granule cell|Cry1-/- Cry2-/-'])
+Files per condition: dict_values([2, 2, 2, 2])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 8 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 8 times.
+SUCCESS (WARNINGS=2): /home/user/sdrf-skills/annotations/neuro/PXD044958/PXD044958.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD044958.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD044958.sdrf.tsv --record evidence/pride.json --accession PXD044958
+PXD044958: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD044958.evidence.json
+PXD044958.evidence.json: valid evidence-manifest
+conflicts: 4 (0 unresolved); uncertainties: 1
+exit 0
+$ sdrf-tools manifest-coverage PXD044958.sdrf.tsv PXD044958.evidence.json
+Manifest covers every column with a value (29 column(s)).
+exit 0

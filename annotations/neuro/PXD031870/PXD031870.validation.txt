@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD031870.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure PXD031870.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s ../../PXD031870.sdrf.tsv -t2
+PROCESSING: ../../PXD031870.sdrf.tsv
+Factor columns: ['factor value[genetic modification]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[sample material]']
+Conditions (4): dict_keys(['BioID2 alone', 'MAP4K4-BioID2 C-terminal fusion', 'BioID2-MAP4K4 N-terminal fusion', 'none (parental cells)'])
+Files per condition: dict_values([2, 2, 2, 1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 7 times.
+SUCCESS (WARNINGS=1): ../../PXD031870.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools rules PXD031870.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+$ sdrf-tools reconcile PXD031870.sdrf.tsv --record evidence/pride.json --accession PXD031870
+PXD031870: every annotated value agrees with the deposit record.
+exit code: 0
+

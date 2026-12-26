@@ -1,0 +1,237 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD012691.sdrf.tsv",
+ "dataset": "PXD012691",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "c7ff1975be0506a34e07c224723509f838a1073254d7001918c13afef8fc2a77"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "d11b8a2d2469e5e4a3d2d68c66bbc4df415c9f4f58fdfcaf726152afecc80ff9"
+  },
+  {
+   "id": "tx",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD012691/Treatment_ProteomicsForPride.xlsx",
+   "sha256": "594fcb827f7bdcad6b438672861e2ef7fb9e22915d2c9c42af0ee32d16157adf"
+  },
+  {
+   "id": "rx",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD012691/Recovery_Forpride.xlsx",
+   "sha256": "85009f78db628028abc28a742c663286a51dfebebb68e1d39153ec9b91893c7f"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD012691/ (header and method strings of the 15 .raw files, read by range requests)"
+  },
+  {
+   "id": "agil",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD012691/WT.zip and https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD012691/1ppm.zip (AcqData/Devices.xml, Contents.xml, sample_info.xml, read by range requests)"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "91c9ceed91571fb131c8cb234923969babdfcf94926de7257bfaa11607911ef9"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/TERMS.tsv"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, comment[data file], assay name, factor value[treatment], factor value[concentration of compound], factor value[recovery period], characteristics[concentration of compound], characteristics[treatment], characteristics[recovery period], characteristics[biological replicate], comment[technical replicate], rows 1-23",
+   "value": "CWT/LC/CAR = treatment 0/0.1/1 ppm; W/L/H = recovery 0/0.1/1 ppm; 10 days SA-free water",
+   "source_ids": [
+    "tx",
+    "rx",
+    "paper",
+    "agil",
+    "files"
+   ],
+   "evidence": "Treatment_ProteomicsForPride.xlsx sheets Cor_WT / Cor_0.1 ppm / Cor_1 ppm carry per-run columns CWT1_1..CWT2_1, LC1_1..LC2_2, CAR1_rep1..CAR2_rep2; Recovery_Forpride.xlsx sheets WT_Rec / 0.1 ppm_Rec / 1 ppm_Rec carry W1_1..W2_2, L1_1..L2_2, H1_1, H1_2, H2_1. Paper Methods 4.1: sodium arsenite 0.1 or 1 ppm for 1 month, recovery 10 days SA-free water. Pool digit = biological replicate, suffix = technical replicate. CWT/CAR runs are .d folders inside WT.zip and 1ppm.zip."
+  },
+  {
+   "location": "characteristics[organism], characteristics[strain or breed], rows 1-23",
+   "value": "Mus musculus, C57BL/6NTac",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Methods 4.1: C57BL/6NTac mice (Taconic)."
+  },
+  {
+   "location": "characteristics[organism part], characteristics[material type], rows 1-23",
+   "value": "cerebral cortex, tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: the whole cortex was dissected; SNO proteome of cortex."
+  },
+  {
+   "location": "characteristics[disease], rows 1-23",
+   "value": "normal for controls, not available for exposed",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Wild-type mice; controls received sucralose water only. No disease is diagnosed in exposed mice."
+  },
+  {
+   "location": "characteristics[developmental stage], characteristics[age], rows 1-23",
+   "value": "adult; 8W (treatment), not available (recovery)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: whole cortex dissected from 8-week-old control and arsenic-treated mice; age at sacrifice after recovery is not stated (start at 3 weeks old)."
+  },
+  {
+   "location": "characteristics[pooled sample], rows 1-23",
+   "value": "pooled",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Each biological replicate was a pool of 3 cortices from 3 mice."
+  },
+  {
+   "location": "characteristics[enrichment process], rows 1-23",
+   "value": "S-nitrosylated protein enrichment",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "SNOTRAP-biotin labelling of S-nitrosothiols and streptavidin capture, TCEP elution, trypsin digestion."
+  },
+  {
+   "location": "technology type, comment[label], comment[fraction identifier], rows 1-23",
+   "value": "proteomic profiling by mass spectrometry, label free sample, 1",
+   "source_ids": [
+    "pride",
+    "paper",
+    "tx"
+   ],
+   "evidence": "Label free quantification; one unfractionated injection per run."
+  },
+  {
+   "location": "comment[proteomics data acquisition method], rows 1-23",
+   "value": "data-dependent acquisition",
+   "source_ids": [
+    "paper",
+    "agil",
+    "raw"
+   ],
+   "evidence": "QExactive Top10 DDA; Agilent max 20 precursors per cycle."
+  },
+  {
+   "location": "comment[instrument], comment[ms2 mass analyzer], rows 1-23",
+   "value": "Q Exactive/orbitrap for .raw, 6550A iFunnel Q-TOF/TOF for .d",
+   "source_ids": [
+    "raw",
+    "agil",
+    "paper"
+   ],
+   "evidence": "Thermo headers name Q Exactive; Agilent Devices.xml names G6550A QTOF for all eight .d folders."
+  },
+  {
+   "location": "comment[dissociation method], rows 1-23",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "paper",
+    "raw",
+    "spec"
+   ],
+   "evidence": "HCD on the Q Exactive; collision-cell CID on the Q-TOF."
+  },
+  {
+   "location": "comment[collision energy], rows 1-23",
+   "value": "28 NCE for .raw, not available for .d",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Methods and Thermo method strings: nce 28. Q-TOF used an m/z dependent slope, no single value."
+  },
+  {
+   "location": "comment[acquisition date], rows 1-23",
+   "value": "per run",
+   "source_ids": [
+    "raw",
+    "agil"
+   ],
+   "evidence": "Thermo header FILETIME; Agilent Contents.xml AcquiredTime."
+  },
+  {
+   "location": "comment[cleavage agent details], rows 1-23",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Samples were trypsinized (Promega V5111)."
+  },
+  {
+   "location": "comment[precursor mass tolerance], comment[fragment mass tolerance], rows 1-23",
+   "value": "20 ppm, 50 ppm",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Spectrum Mill search: +/- 20 ppm precursor, +/- 50 ppm fragment."
+  },
+  {
+   "location": "comment[modification parameters], rows 1-23",
+   "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl protein N-term, Deamidated N variable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Database search paragraph lists these modifications."
+  },
+  {
+   "location": "comment[reduction reagent], comment[alkylation reagent], rows 1-23",
+   "value": "TCEP, iodoacetamide",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Proteins eluted with 10 mM TCEP and alkylated with 10 mM IAM."
+  },
+  {
+   "location": "characteristics[cell type], characteristics[sex], rows 1-23",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Bulk tissue; sex not stated."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], rows 1-23",
+   "value": "v2.0.0; ms-proteomics, vertebrates; sdrf-skills 0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification and templates used by sdrf-tools build."
+  }
+ ],
+ "limitations": [
+  "The CWT and CAR runs are Agilent .d folders inside the deposited WT.zip and 1ppm.zip; comment[data file] names the folder and no file uri column is available in the templates.",
+  "Treatment arm is confounded with instrument: control and 1 ppm on the Agilent Q-TOF (2016-2017), 0.1 ppm on the Q Exactive (2018). Recovery runs are all Q Exactive.",
+  "CWT2_1.d sample_info.xml gives Sample Name CWT1 and the same vial position as CWT1; CAR2_rep2.d gives the vial position of CAR1. The deposited file names and spreadsheet columns were followed.",
+  "Methods also say replicates from each group were pooled; the deposited per-run results keep two pools per group.",
+  "Sex not reported; recovery-group age at sacrifice not reported."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "CWT2_1 embedded sample name says CWT1",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ]
+}

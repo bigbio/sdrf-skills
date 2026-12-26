@@ -1,0 +1,26 @@
+$ parse_sdrf validate-sdrf -s PXD013630.sdrf.tsv -t ms-proteomics
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD013630.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD013630.sdrf.tsv --record evidence/pride.json --accession PXD013630
+PXD013630: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive Plus', the annotation says 'Orbitrap Fusion'  [Q Exactive Plus]
+exit 0
+$ sdrf-tools rules PXD013630.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD013630.sdrf.tsv -t2
+PROCESSING: ../../PXD013630.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[organism]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[age]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[sample material]', 'characteristics[sex]', 'characteristics[strain or breed]']
+Conditions (3): dict_keys(['normal|Homo sapiens', 'relapsing-remitting multiple sclerosis|Homo sapiens', 'normal|Mus musculus'])
+Files per condition: dict_values([3, 3, 7])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 13 times.
+SUCCESS (WARNINGS=1): ../../PXD013630.sdrf.tsv
+exit 0

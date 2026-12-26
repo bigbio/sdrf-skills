@@ -1,0 +1,528 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/neuro/PXD016614/PXD016614.sdrf.tsv",
+ "dataset": "PXD016614",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "bprot",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/04/PXD016614/6213brainproteomesearch.zip"
+  },
+  {
+   "id": "lprot",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/04/PXD016614/6213lungproteomesearch.zip"
+  },
+  {
+   "id": "bkac",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/04/PXD016614/6213brainKacsearch.zip"
+  },
+  {
+   "id": "lkac",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/04/PXD016614/6213lungKacsearch.zip"
+  },
+  {
+   "id": "tab3",
+   "kind": "supplementary",
+   "location": "evidence/supp/Table_3.xlsx"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/raw_header_methods.txt"
+  },
+  {
+   "id": "contract",
+   "kind": "specification",
+   "location": "sdrf-tools contract -t ms-proteomics@2.0.0 -t vertebrates@1.1.0"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "PBS-B-1..3, 99-B-1..3, PBS-L-1..3, 99-L-1..3 (suffix -Kac for the acetyl-enriched material)",
+   "source_ids": [
+    "bprot",
+    "lprot",
+    "paper"
+   ],
+   "evidence": "Sample names of the deposited proteinGroups.xlsx workbooks (Sheet1-3); PBS = uninfected control, 99 = strain H99 infected (methods: C. neoformans H99, 3 uninfected and 3 infected animals per tissue). The -Kac suffix is added by the annotator so enriched and global fractions of one sample do not collide."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "TMT126/127/128 = PBS-1..3; TMT129/130/131 = 99-1..3, in every one of the four plexes",
+   "source_ids": [
+    "bprot",
+    "lprot",
+    "paper",
+    "tab3",
+    "bkac",
+    "lkac"
+   ],
+   "evidence": "proteinGroups.xlsx in both proteome search zips: Sheet1 columns A-F are Reporter intensity 0-5 (channels 126-131 per the mqpar isobaricLabels order) and the normalised columns H-M built from them are headed PBS-x-1..3, 99-x-1..3 (Sheet2 computes 99-x-1/PBS-x-1 as column D over column A). Methods: the acetylome was enriched from the fractions of the TMT-labelled peptides, so the Kac plexes carry the same channels. Cross-check: the per-mouse acetylation values of Table S3 equal the deposited Acetyl (K)Sites reporter intensities divided by their row mean, times one factor per column (median absolute deviation of log ratio 0.0003-0.0004, next best channel over 0.06), with Uninfected mouse-1..3 = reporters 0-2 and Infected mouse-1..3 = reporters 3-5, for brain (1091 sites) and lung (1294 sites)."
+  },
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One run per raw file."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "48 raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "All 48 deposited raw files."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1-18 proteome, 1-6 acetylome",
+   "source_ids": [
+    "bprot",
+    "lprot",
+    "bkac",
+    "lkac",
+    "files"
+   ],
+   "evidence": "mqpar fractions 1-18 (proteome) and 1-6 (Kac); deposited file suffixes match."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "MS raw files."
+  },
+  {
+   "location": "characteristics[sample type] all rows",
+   "value": "study sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Tissue samples from infected and uninfected mice."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Mouse infection model."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "brain; lung (by file name)",
+   "source_ids": [
+    "pride",
+    "paper",
+    "files"
+   ],
+   "evidence": "Brain and lung tissues; the file names say which."
+  },
+  {
+   "location": "characteristics[cell type] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Bulk tissue."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "paper",
+    "bprot",
+    "lprot"
+   ],
+   "evidence": "Three animals per group, numbered as in the workbook sample names."
+  },
+  {
+   "location": "characteristics[pooled sample] all rows",
+   "value": "not pooled",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Three biological replicates analysed individually in TMT channels."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "cryptococcosis (99-* channels); normal (PBS-* channels)",
+   "source_ids": [
+    "paper",
+    "pride",
+    "bprot",
+    "lprot"
+   ],
+   "evidence": "Intranasal C. neoformans H99 infection; controls uninfected. PRIDE lists cryptococcal meningitis, but the paper reports fungal infection of lung and brain without a meningitis diagnosis for the animals, so the parent term cryptococcosis is used."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Brain and lung tissue lysates."
+  },
+  {
+   "location": "characteristics[sampling time] all rows",
+   "value": "7 day (infected); not applicable (uninfected)",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Animals killed 7 days post infection.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "7 day",
+      "locator": "Methods, Animal Infection"
+     },
+     {
+      "source_id": "pride",
+      "value": "10 day",
+      "locator": "sampleProcessingProtocol"
+     }
+    ],
+    "chosen": "7 day (infected); not applicable (uninfected)",
+    "status": "unresolved",
+    "rule": "preparation",
+    "note": "Paper methods give 7 days, the PRIDE protocol says post-infection day 10. The paper value is kept in the column and listed as uncertain."
+   }
+  },
+  {
+   "location": "characteristics[enrichment process] all rows",
+   "value": "sample enrichment (Kac files); not applicable (proteome files)",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Anti-acetyllysine antibody bead enrichment for the acetylome; no acetylation-specific term exists under EFO:0009090, so the parent sample enrichment is used."
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "whole tissue lysate; anti-acetyllysine antibody-enriched acetylated peptides",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods, Trypsin Digestion, Labeling, and Affinity Enrichment."
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Inferred from age 6-8 weeks."
+  },
+  {
+   "location": "characteristics[strain or breed] all rows",
+   "value": "C57BL/6",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Results: murine infection model employing C57BL/6 mice."
+  },
+  {
+   "location": "characteristics[sex] all rows",
+   "value": "female",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Female mice."
+  },
+  {
+   "location": "characteristics[age] all rows",
+   "value": "6W-8W",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Six- to 8-week-old mice."
+  },
+  {
+   "location": "characteristics[infectious agent] all rows",
+   "value": "Cryptococcus neoformans var. grubii H99; not applicable",
+   "source_ids": [
+    "paper",
+    "bprot",
+    "lprot"
+   ],
+   "evidence": "Strain H99 (database: C. neoformans var. grubii serotype A H99); PBS channels uninfected."
+  },
+  {
+   "location": "factor value[disease] all rows",
+   "value": "mirrors characteristics[disease]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Infected versus uninfected."
+  },
+  {
+   "location": "factor value[organism part] all rows",
+   "value": "mirrors characteristics[organism part]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Lung and brain are compared."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Raw method: data dependent MS2 scans; paper: data-dependent procedure."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Fusion",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "All 48 raw headers carry an Orbitrap Fusion method.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Orbitrap Fusion",
+      "locator": "embedded method, all 48 files"
+     },
+     {
+      "source_id": "paper",
+      "value": "Q Exactive Plus",
+      "locator": "LC-MS/MS Analysis"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive",
+      "locator": "instruments"
+     }
+    ],
+    "chosen": "Orbitrap Fusion",
+    "status": "resolved",
+    "rule": "acquisition",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ]
+   }
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "ActivationType = HCD in all 48 embedded methods."
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "35% NCE",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Collision Energy (%) = 35, stepped CE off.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "35% NCE"
+     },
+     {
+      "source_id": "paper",
+      "value": "28% NCE"
+     }
+    ],
+    "chosen": "35% NCE",
+    "status": "resolved",
+    "rule": "acquisition",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "28% NCE"
+     }
+    ]
+   }
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "orbitrap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "MS2 detector Orbitrap, 15K."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin/P",
+   "source_ids": [
+    "bprot",
+    "lprot",
+    "bkac",
+    "lkac",
+    "paper"
+   ],
+   "evidence": "mqpar enzyme Trypsin/P; paper trypsin digestion."
+  },
+  {
+   "location": "comment[fractionation method] all rows",
+   "value": "Reversed-phase chromatography (RP)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "HPLC on a Thermo Betasil C18 column; pH not stated."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "bprot",
+    "lprot",
+    "bkac",
+    "lkac",
+    "paper"
+   ],
+   "evidence": "mqpar mainSearchTol 4.5.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "bprot",
+      "value": "4.5 ppm"
+     },
+     {
+      "source_id": "paper",
+      "value": "5 ppm"
+     }
+    ],
+    "chosen": "4.5 ppm",
+    "status": "resolved",
+    "rule": "search",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "5 ppm"
+     }
+    ]
+   }
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.02 Da",
+   "source_ids": [
+    "bprot",
+    "lprot",
+    "bkac",
+    "lkac",
+    "paper"
+   ],
+   "evidence": "parameters.txt MS/MS tol. (FTMS) 0.02 Da."
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "5 mM DTT."
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "11 mM iodoacetamide."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; TMT6plex K and N-term fixed; Oxidation M, Acetyl protein N-term variable; Acetyl K variable in Kac files only; sixth column not applicable in proteome files",
+   "source_ids": [
+    "bprot",
+    "lprot",
+    "bkac",
+    "lkac"
+   ],
+   "evidence": "mqpar.xml of each search: fixedModifications, variableModifications, isobaricLabels TMT6plex-Lys/Nter."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "contract"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics v2.0.0; vertebrates v1.1.0",
+   "source_ids": [
+    "contract"
+   ],
+   "evidence": "Templates used."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "contract"
+   ],
+   "evidence": "Annotation tool."
+  }
+ ],
+ "limitations": [
+  "The channel map of the two acetylome plexes rests on the Methods statement that Kac peptides were enriched from the TMT-labelled fractions, cross-checked against Table S3; the deposit has no channel sheet for the Kac searches.",
+  "Acquisition dates and serial numbers were not written.",
+  "The paper (Q Exactive Plus, NCE 28) does not describe the deposited raw files (Orbitrap Fusion, HCD 35%); the authors should confirm."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[sampling time]",
+   "reason": "paper says day 7, PRIDE protocol says day 10",
+   "candidate_sources": [
+    "authors"
+   ]
+  },
+  {
+   "column": "source name",
+   "reason": "-Kac suffix is an annotator convention for the enriched material of the same animal and tissue",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ]
+}

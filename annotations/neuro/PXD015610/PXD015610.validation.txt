@@ -1,0 +1,41 @@
+$ parse_sdrf validate-sdrf -s PXD015610.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Invalid value 'SN=2019-021-01;SN=2019-021-02;SN=2019-021-03;SN=2019-021-04;SN=2019-021-05;SN=2019-021-06;SN=2019-021-07;SN=2019-021-08' - must be one of the allowed values
+WARNING: Invalid value 'SN=2019-021-17;SN=2019-021-18;SN=2019-021-19;SN=2019-021-20;SN=2019-021-21;SN=2019-021-22;SN=2019-021-23;SN=2019-021-24' - must be one of the allowed values
+WARNING: Invalid value 'SN=2019-021-33;SN=2019-021-34;SN=2019-021-35;SN=2019-021-36;SN=2019-021-37;SN=2019-021-38;SN=2019-021-39;SN=2019-021-40' - must be one of the allowed values
+WARNING: Invalid value 'SN=2019-021-49;SN=2019-021-50;SN=2019-021-51;SN=2019-021-52;SN=2019-021-53;SN=2019-021-54;SN=2019-021-55;SN=2019-021-56' - must be one of the allowed values
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD015610.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ rm -rf work/openms && mkdir -p work/openms && cd work/openms && parse_sdrf convert-openms -s ../../PXD015610.sdrf.tsv -t2
+PROCESSING: ../../PXD015610.sdrf.tsv
+Factor columns: ['factor value[organism part]', 'factor value[sex]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[age]', 'characteristics[sample material]']
+Conditions (12): dict_keys(['cerebellum|male', 'cerebellum|female', 'prefrontal cortex|male', 'prefrontal cortex|female', 'hippocampus|male', 'hippocampus|female', 'striatum|male', 'striatum|female', 'cerebellum|not available', 'prefrontal cortex|not available', 'hippocampus|not available', 'striatum|not available'])
+Files per condition: dict_values([8, 8, 8, 8, 8, 8, 8, 8, 6, 5, 6, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 87 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 87 times.
+SUCCESS (WARNINGS=2): ../../PXD015610.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD015610.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD015610.sdrf.tsv --record evidence/pride.json --accession PXD015610
+PXD015610: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+
+exit code: 0
+

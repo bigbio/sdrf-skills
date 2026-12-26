@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD014945-dda.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: HAT stage 1 CSF microvesicles in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: HAT stage 2 CSF microvesicles in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: HAT intermediate stage CSF microvesicles in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: Immortalized Human Astrocytes-SV40 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD014945-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD014945-dda.sdrf.tsv -t2
+PROCESSING: ../../PXD014945-dda.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (6): dict_keys(['untreated control', 'HAT stage 1 CSF microvesicles', 'HAT stage 2 CSF microvesicles', 'HAT intermediate stage CSF microvesicles', 'Interferon Gamma', 'not applicable'])
+Files per condition: dict_values([2, 2, 3, 2, 2, 13])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 24 times.
+SUCCESS (WARNINGS=1): ../../PXD014945-dda.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD014945-dda.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD014945-dda.sdrf.tsv --record evidence/pride.json --accession PXD014945
+PXD014945: every annotated value agrees with the deposit record.
+exit 0

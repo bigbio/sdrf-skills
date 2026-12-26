@@ -1,0 +1,666 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD062727",
+  "artifact": "PXD062727.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T20:07:25Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g4dc94c1",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "df39dba770efcf8a625b3ab4dd9f277fe0970034c3d726714c38bf6161271dc9",
+      "evidence_sha256": "8b44de8fcf857861bce09520e6af992f59a81818062564a707b7606e52d7c745"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T20:36:10Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g9b4ee76",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "df39dba770efcf8a625b3ab4dd9f277fe0970034c3d726714c38bf6161271dc9",
+      "sha256_after": "df39dba770efcf8a625b3ab4dd9f277fe0970034c3d726714c38bf6161271dc9",
+      "evidence_sha256": "8b44de8fcf857861bce09520e6af992f59a81818062564a707b7606e52d7c745",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "f3748573f096779c325d9857185261ff7d3e06fea8dd9dde2676ce7251c79993",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "characteristics[organism part], characteristics[sample material], factor value[sample material], source name rows 1-12 (210628_*.raw)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "strain",
+            "location": "characteristics[strain or breed] BV2 rows (230221_*.raw, 9 files)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease] BV2 rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_line",
+            "location": "BV2 rows, missing characteristics[cell line]/[cellosaurus accession]",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage] hDPSC secretome rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "dissociation",
+            "location": "comment[dissociation method]/collision energy, all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "comment[instrument] claim",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest_sources",
+            "location": "PXD062727.evidence.json sources and limitations",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "df39dba770efcf8a625b3ab4dd9f277fe0970034c3d726714c38bf6161271dc9",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9026,
+          "completeness.acquisition": 0.6667,
+          "completeness.phenotype": 0.8519,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8571,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8966,
+          "reserved.not_available": 0.0286
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "fc067508d5fe21ab26683dcf2ef925818d4b2e4e42724988ecb464d573636424",
+        "evidence_sha256": "8b44de8fcf857861bce09520e6af992f59a81818062564a707b7606e52d7c745"
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T20:40:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gc8e23be",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "df39dba770efcf8a625b3ab4dd9f277fe0970034c3d726714c38bf6161271dc9",
+      "sha256_after": "f38c94c728ba529f366052bb424e7dd5780e98a4848d1c8c480f26ffee2f1d0d",
+      "evidence_sha256": "4c3789309342aaf56ff5e2f411b78c550acd754dff4b4d963654c8c05ad49fc0",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[organism part]",
+          "characteristics[disease]",
+          "characteristics[developmental stage]",
+          "characteristics[strain or breed]",
+          "characteristics[sample material]",
+          "comment[dissociation method]",
+          "comment[collision energy]",
+          "factor value[sample material]"
+        ],
+        "cells_changed": 141,
+        "runs": [
+          "210628_jundaechidae_WT1_2ug_2uL_1.raw",
+          "210628_jundaechidae_WT2_2ug_2uL_1.raw",
+          "210628_jundaechidae_WT3_2ug_2uL_1.raw",
+          "210628_jundaechidae_WT4_2ug_2uL_1.raw",
+          "210628_jundaechidae_stexo1_2ug_2uL_1.raw",
+          "210628_jundaechidae_stexo3_2ug_2uL_1.raw",
+          "210628_jundaechidae_stexo4_2ug_2uL_1.raw",
+          "210628_jundaechidae_stexo6_2ug_2uL_1.raw",
+          "210628_jundaechidae_stroke2_2ug_2uL_1.raw",
+          "210628_jundaechidae_stroke3_2ug_2uL_1.raw",
+          "210628_jundaechidae_stroke5_2ug_2uL_1.raw",
+          "210628_jundaechidae_stroke6_2ug_2uL_1.raw",
+          "221228_jundaechidae_secretome_strap_5uginjection_1.raw",
+          "221228_jundaechidae_secretome_strap_5uginjection_2.raw",
+          "221228_jundaechidae_secretome_strap_5uginjection_3.raw",
+          "230221_jundaechidae_hypoxia_BV2_WT1_5uginjection.raw",
+          "230221_jundaechidae_hypoxia_BV2_WT2_5uginjection.raw",
+          "230221_jundaechidae_hypoxia_BV2_WT3_5uginjection.raw",
+          "230221_jundaechidae_hypoxia_BV2_hypoxia1_5uginjection.raw",
+          "230221_jundaechidae_hypoxia_BV2_hypoxia2_5uginjection.raw",
+          "230221_jundaechidae_hypoxia_BV2_hypoxia3_5uginjection.raw",
+          "230221_jundaechidae_hypoxia_BV2_secretome1_5uginjection.raw",
+          "230221_jundaechidae_hypoxia_BV2_secretome2_5uginjection.raw",
+          "230221_jundaechidae_hypoxia_BV2_secretome3_5uginjection.raw",
+          "230606_jundaechidae_stroke_cortex_control_5uginjection_1.raw",
+          "230606_jundaechidae_stroke_cortex_control_5uginjection_2.raw",
+          "230606_jundaechidae_stroke_cortex_control_5uginjection_3.raw",
+          "230606_jundaechidae_stroke_cortex_secretome_5uginjection_1.raw",
+          "230606_jundaechidae_stroke_cortex_secretome_5uginjection_2.raw",
+          "230606_jundaechidae_stroke_cortex_secretome_5uginjection_3.raw",
+          "230606_jundaechidae_stroke_cortex_stroke_5uginjection_1.raw",
+          "230606_jundaechidae_stroke_cortex_stroke_5uginjection_2.raw",
+          "230606_jundaechidae_stroke_cortex_stroke_5uginjection_3.raw",
+          "240627_Chonnam_5ug_control_re1.raw",
+          "240627_Chonnam_5ug_control_re2.raw",
+          "240627_Chonnam_5ug_control_re3.raw"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "hippocampus_control_1",
+            "to": "brain_control_1",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_WT1_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "hippocampus_control_2",
+            "to": "brain_control_2",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_WT2_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "hippocampus_control_3",
+            "to": "brain_control_3",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_WT3_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "hippocampus_control_4",
+            "to": "brain_control_4",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_WT4_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "hippocampus_secretome_1",
+            "to": "brain_secretome_1",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_stexo1_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "hippocampus_secretome_2",
+            "to": "brain_secretome_2",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_stexo3_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "hippocampus_secretome_3",
+            "to": "brain_secretome_3",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_stexo4_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "hippocampus_secretome_4",
+            "to": "brain_secretome_4",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_stexo6_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "hippocampus_stroke_1",
+            "to": "brain_stroke_1",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_stroke2_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "hippocampus_stroke_2",
+            "to": "brain_stroke_2",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_stroke3_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "hippocampus_stroke_3",
+            "to": "brain_stroke_3",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_stroke5_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "hippocampus_stroke_4",
+            "to": "brain_stroke_4",
+            "cells": 1,
+            "runs": [
+              "210628_jundaechidae_stroke6_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[organism part]",
+            "from": "hippocampus",
+            "to": "brain",
+            "cells": 12,
+            "runs": [
+              "210628_jundaechidae_WT1_2ug_2uL_1.raw",
+              "210628_jundaechidae_WT2_2ug_2uL_1.raw",
+              "210628_jundaechidae_WT3_2ug_2uL_1.raw",
+              "210628_jundaechidae_WT4_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo1_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo3_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo4_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo6_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke2_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke3_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke5_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke6_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "not applicable",
+            "to": "normal",
+            "cells": 9,
+            "runs": [
+              "230221_jundaechidae_hypoxia_BV2_WT1_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_WT2_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_WT3_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_hypoxia1_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_hypoxia2_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_hypoxia3_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_secretome1_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_secretome2_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_secretome3_5uginjection.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": "not available",
+            "to": "juvenile stage",
+            "cells": 3,
+            "runs": [
+              "221228_jundaechidae_secretome_strap_5uginjection_1.raw",
+              "221228_jundaechidae_secretome_strap_5uginjection_2.raw",
+              "221228_jundaechidae_secretome_strap_5uginjection_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              }
+            }
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "from": "not applicable",
+            "to": "C57BL/6",
+            "cells": 9,
+            "runs": [
+              "230221_jundaechidae_hypoxia_BV2_WT1_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_WT2_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_WT3_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_hypoxia1_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_hypoxia2_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_hypoxia3_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_secretome1_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_secretome2_5uginjection.raw",
+              "230221_jundaechidae_hypoxia_BV2_secretome3_5uginjection.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[sample material]",
+            "from": "hippocampus tissue",
+            "to": "brain tissue",
+            "cells": 12,
+            "runs": [
+              "210628_jundaechidae_WT1_2ug_2uL_1.raw",
+              "210628_jundaechidae_WT2_2ug_2uL_1.raw",
+              "210628_jundaechidae_WT3_2ug_2uL_1.raw",
+              "210628_jundaechidae_WT4_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo1_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo3_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo4_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo6_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke2_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke3_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke5_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke6_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "header": true,
+            "from": null,
+            "to": "comment[dissociation method]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              }
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "from": null,
+            "to": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+            "cells": 36,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              }
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "header": true,
+            "from": null,
+            "to": "comment[collision energy]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              }
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": null,
+            "to": "25% NCE",
+            "cells": 36,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              }
+            }
+          },
+          {
+            "column": "factor value[sample material]",
+            "from": "hippocampus tissue",
+            "to": "brain tissue",
+            "cells": 12,
+            "runs": [
+              "210628_jundaechidae_WT1_2ug_2uL_1.raw",
+              "210628_jundaechidae_WT2_2ug_2uL_1.raw",
+              "210628_jundaechidae_WT3_2ug_2uL_1.raw",
+              "210628_jundaechidae_WT4_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo1_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo3_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo4_2ug_2uL_1.raw",
+              "210628_jundaechidae_stexo6_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke2_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke3_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke5_2ug_2uL_1.raw",
+              "210628_jundaechidae_stroke6_2ug_2uL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "rejected"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 5,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 6,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 7,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Round 1 repair. Finding 1:3 (cell line columns) not applied: without the cell-lines template sdrf-tools structure rejects 'not applicable' in these columns for the non-cell-line rows; BV-2 identity stays in sample material. Findings 1:6 and 1:7 fixed in the evidence manifest."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T20:45:55Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gd27ac68",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f38c94c728ba529f366052bb424e7dd5780e98a4848d1c8c480f26ffee2f1d0d",
+      "sha256_after": "f38c94c728ba529f366052bb424e7dd5780e98a4848d1c8c480f26ffee2f1d0d",
+      "evidence_sha256": "4c3789309342aaf56ff5e2f411b78c550acd754dff4b4d963654c8c05ad49fc0",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "4074c8275a12d15607c51709090f9011db6d798c565a3580df0fed4e0cec24c7",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age], mouse tissue rows 1-12 and 25-33",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "BV2 rows 16-24 and secretome-treated mouse rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest_limitations",
+            "location": "PXD062727.evidence.json limitations (reconcile organ blocker)",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

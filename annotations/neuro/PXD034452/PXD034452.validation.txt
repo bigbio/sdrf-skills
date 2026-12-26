@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD034452.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD034452.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD034452.sdrf.tsv --record evidence/pride.json --files work/files_proteome.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD034452.sdrf.tsv -t2
+PROCESSING: ../../PXD034452.sdrf.tsv
+Factor columns: ['factor value[exercise condition]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (2): dict_keys(['sedentary control', 'chronic treadmill exercise'])
+Files per condition: dict_values([3, 3])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 6 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+SUCCESS (WARNINGS=2): ../../PXD034452.sdrf.tsv
+exit 0

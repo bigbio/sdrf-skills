@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD075641.sdrf.tsv -t ms-proteomics -t human
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD075641.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2
+PROCESSING: PXD075641.sdrf.tsv
+Factor columns: ['factor value[sampling time]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[sample material]']
+Conditions (6): dict_keys(['12 month|cladribine', '6 month|cladribine', '0 month|untreated', '6 month|dimethyl fumarate', 'not available|not available', '6 month|teriflunomide'])
+Files per condition: dict_values([9, 8, 23, 8, 2, 7])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 57 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 57 times.
+SUCCESS (WARNINGS=2): PXD075641.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD075641.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD075641.sdrf.tsv --record evidence/pride.json --accession PXD075641
+PXD075641: 1 value(s) disagree with the deposit record:
+
+  MAJOR    disease_with_control_arm_in_record (characteristics[disease]): the record describes a control arm, so 'relapsing-remitting multiple sclerosis' cannot hold for every row  [healthy controls]
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD075641.evidence.json
+PXD075641.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD075641.sdrf.tsv PXD075641.evidence.json
+Manifest covers every column with a value (27 column(s)).
+exit 0

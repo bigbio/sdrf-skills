@@ -1,0 +1,36 @@
+$ parse_sdrf validate-sdrf -s PXD048002.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: non-responder in column 'characteristics[treatment response]', is not found in the given ontology list ncit
+WARNING: Term: responder in column 'characteristics[treatment response]', is not found in the given ontology list ncit
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure PXD048002.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s ../../PXD048002.sdrf.tsv -t2
+PROCESSING: ../../PXD048002.sdrf.tsv
+Factor columns: ['factor value[sample material]', 'factor value[sampling time]', 'factor value[treatment response]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[treatment status]']
+Conditions (16): dict_keys(['B cell-derived plasma extracellular vesicles (anti-CD20 immunocapture)|3 month|non-responder', 'B cell-derived plasma extracellular vesicles (anti-CD20 immunocapture)|0 month|non-responder', 'T cell-derived plasma extracellular vesicles (anti-CD3 immunocapture)|3 month|non-responder', 'T cell-derived plasma extracellular vesicles (anti-CD3 immunocapture)|0 month|non-responder', 'neuron-derived plasma extracellular vesicles (anti-L1CAM immunocapture)|3 month|non-responder', 'neuron-derived plasma extracellular vesicles (anti-L1CAM immunocapture)|0 month|non-responder', 'oligodendrocyte-derived plasma extracellular vesicles (anti-MOG immunocapture)|3 month|non-responder', 'oligodendrocyte-derived plasma extracellular vesicles (anti-MOG immunocapture)|0 month|non-responder', 'B cell-derived plasma extracellular vesicles (anti-CD20 immunocapture)|3 month|responder', 'B cell-derived plasma extracellular vesicles (anti-CD20 immunocapture)|0 month|responder', 'T cell-derived plasma extracellular vesicles (anti-CD3 immunocapture)|3 month|responder', 'T cell-derived plasma extracellular vesicles (anti-CD3 immunocapture)|0 month|responder', 'neuron-derived plasma extracellular vesicles (anti-L1CAM immunocapture)|3 month|responder', 'neuron-derived plasma extracellular vesicles (anti-L1CAM immunocapture)|0 month|responder', 'oligodendrocyte-derived plasma extracellular vesicles (anti-MOG immunocapture)|3 month|responder', 'oligodendrocyte-derived plasma extracellular vesicles (anti-MOG immunocapture)|0 month|responder'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 48 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 48 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 48 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 48 times.
+SUCCESS (WARNINGS=4): ../../PXD048002.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools rules PXD048002.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+$ sdrf-tools reconcile PXD048002.sdrf.tsv --record evidence/pride.json --accession PXD048002
+PXD048002: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+

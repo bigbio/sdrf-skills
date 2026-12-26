@@ -1,0 +1,221 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD055641.sdrf.tsv",
+ "dataset": "PXD055641",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "xml",
+   "kind": "publication",
+   "location": "evidence/supp/fulltext.xml"
+  },
+  {
+   "id": "s2",
+   "kind": "supplementary",
+   "location": "evidence/supp/mmc2.docx"
+  },
+  {
+   "id": "s1",
+   "kind": "supplementary",
+   "location": "evidence/supp/mmc1.docx"
+  },
+  {
+   "id": "wiff",
+   "kind": "raw-file",
+   "location": "evidence/dep/wiff_headers.txt"
+  },
+  {
+   "id": "guide",
+   "kind": "specification",
+   "location": "/home/user/sdrf-skills/spec/sdrf-proteomics/SAMPLE-GUIDELINES.adoc"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, characteristics[individual] all rows",
+   "value": "CIS1-14, CON (13 ids), MS (6 ids)",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "File names <group><donor number>-<repetition>.wiff; 33 donors x 3."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Human CSF."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "cerebrospinal fluid",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "CSF from lumbar puncture."
+  },
+  {
+   "location": "characteristics[disease] all rows; characteristics[study group] all rows",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "xml",
+    "s1",
+    "s2",
+    "pride",
+    "files"
+   ],
+   "evidence": "The paper compares MS with non-MS patients, but no source maps the deposited files to donors or groups. The file prefixes CIS, CON and MS are not defined in the paper, its supplements or PRIDE, and the group sizes do not match, so no diagnosis or group is assigned.",
+   "id": "design-1"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One CSF sample per donor id."
+  },
+  {
+   "location": "characteristics[depletion] all rows",
+   "value": "no depletion",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Quantitative samples prepared by FASP; MARS-14 depletion was used only to build the spectral library."
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Spectra acquired in three technical repetitions; suffix -1..-3."
+  },
+  {
+   "location": "assay name, comment[data file], comment[fraction identifier] all rows",
+   "value": "file stem; fraction 1",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Unfractionated SWATH runs."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No labelling."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "SWATH MS",
+   "source_ids": [
+    "pride",
+    "paper",
+    "wiff"
+   ],
+   "evidence": "SWATH-MS variable windows."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "TripleTOF 5600+",
+   "source_ids": [
+    "paper",
+    "wiff",
+    "pride"
+   ],
+   "evidence": "Paper and wiff log: TripleTOF 5600+; PRIDE lists TripleTOF 5600.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "TripleTOF 5600+"
+     },
+     {
+      "source_id": "pride",
+      "value": "TripleTOF 5600"
+     }
+    ],
+    "chosen": "TripleTOF 5600+",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "TripleTOF 5600"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Raw file log agrees with the paper."
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Tryptic FASP digestion."
+  },
+  {
+   "location": "comment[scan window lower limit], comment[scan window upper limit] all rows",
+   "value": "400, 1200",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Precursor range 400-1200 m/z, 25 variable windows."
+  },
+  {
+   "location": "comment[ms2 scan range] all rows",
+   "value": "100m/z-1800m/z",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Product ion scan 100-1800 m/z."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "guide"
+   ],
+   "evidence": "Annotation metadata."
+  }
+ ],
+ "limitations": [
+  "Design lost: the study compares MS and non-MS CSF, but no source maps files to groups, so disease and study group are 'not available' on all rows, and no factor value column is given (a factor made only of reserved words is not allowed). The SDRF cannot support the comparison. The submitting authors need to provide a file-to-donor-to-group table.",
+  "The file-name prefixes (CIS 14, CON 13, MS 6 donors) stay visible in source names and file names only; the paper's group sizes (MS 17, non-MS 14 in Table 1; 16 MS and 6 non-MS flagged for proteomics in Additional table 2) do not match them. Age and sex are not available.",
+  "Search modifications and tolerances are not stated (ProteinPilot group file is encoded); modification parameters and tolerances omitted. PRIDE lists only 'carbamoylated residue'.",
+  "Isolation windows are variable (25), no single width; collision energy not stated.",
+  "Acquisition date, dissociation method not given (dates vary, only a few wiff headers read)."
+ ]
+}

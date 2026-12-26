@@ -1,0 +1,57 @@
+$ parse_sdrf validate-sdrf -s PXD083375.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: rotenone 0.05 uM in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit=0
+$ sdrf-tools structure PXD083375.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s PXD083375.sdrf.tsv -t2
+PROCESSING: ../../PXD083375.sdrf.tsv
+Factor columns: ['factor value[sampling time]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]']
+Conditions (12): dict_keys(['0 hour|untreated', '6 hour|untreated', '12 hour|untreated', '48 hour|untreated', '72 hour|untreated', '120 hour|untreated', '0 hour|rotenone 0.05 uM', '6 hour|rotenone 0.05 uM', '12 hour|rotenone 0.05 uM', '48 hour|rotenone 0.05 uM', '72 hour|rotenone 0.05 uM', '120 hour|rotenone 0.05 uM'])
+Files per condition: dict_values([6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 72 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 72 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 72 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 72 times.
+SUCCESS (WARNINGS=4): ../../PXD083375.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD083375.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+60 more)): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+exit=1
+$ sdrf-tools reconcile PXD083375.sdrf.tsv --record evidence/pride.json --accession PXD083375
+PXD083375: every annotated value agrees with the deposit record.
+exit=0
+# round 2 (after review round 1)
+$ parse_sdrf validate-sdrf -s PXD083375.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: rotenone 0.05 uM in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit=0
+$ sdrf-tools structure PXD083375.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s PXD083375.sdrf.tsv -t2
+PROCESSING: ../../PXD083375.sdrf.tsv
+Factor columns: ['factor value[sampling time]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]']
+Conditions (12): dict_keys(['0 hour|untreated', '6 hour|untreated', '12 hour|untreated', '48 hour|untreated', '72 hour|untreated', '120 hour|untreated', '0 hour|rotenone 0.05 uM', '6 hour|rotenone 0.05 uM', '12 hour|rotenone 0.05 uM', '48 hour|rotenone 0.05 uM', '72 hour|rotenone 0.05 uM', '120 hour|rotenone 0.05 uM'])
+Files per condition: dict_values([6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 72 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 72 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 72 times.
+SUCCESS (WARNINGS=3): ../../PXD083375.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD083375.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+60 more)): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+exit=1
+$ sdrf-tools reconcile PXD083375.sdrf.tsv --record evidence/pride.json --accession PXD083375
+PXD083375: every annotated value agrees with the deposit record.
+exit=0

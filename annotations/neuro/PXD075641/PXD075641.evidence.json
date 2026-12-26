@@ -1,0 +1,433 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD075641.sdrf.tsv",
+ "dataset": "PXD075641",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "e052b9993e7f531ed86e39655d2c671e10337f4b25754dcef3c38a47435f09a8"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "cf0fdaa452f82e07786db983f50dbeebc96f6bf933f843a0703160b1aaf05e55"
+  },
+  {
+   "id": "sum",
+   "kind": "repository",
+   "location": "evidence/checksum.txt",
+   "sha256": "672a50074b7b03f7123a47311e5b0400ebde0f42957b41b7bca1d7edf51aba91"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "61a3f65cce24a183453dcb180d513324fa5d9b0c67eae89a14c7e43307e25c99"
+  },
+  {
+   "id": "xml",
+   "kind": "publication",
+   "location": "evidence/supp/main.xml",
+   "sha256": "b9f908825a81baf4a9a5195a15a2d0fced46128648517a9a659ef91d7eebb965"
+  },
+  {
+   "id": "clad",
+   "kind": "publication",
+   "location": "evidence/supp/clad.xml",
+   "sha256": "eabfebbbf773ddf7fd85f4c03fc5bf7ac7c460bc5486a3737edb58fa2b960102"
+  },
+  {
+   "id": "key",
+   "kind": "code-repository",
+   "location": "evidence/github_all_all_samples_edit.tsv",
+   "sha256": "129392a900b2a88934813013715f35e69dcd05666bb2769c112f4d3be846e0ec"
+  },
+  {
+   "id": "qkl",
+   "kind": "repository",
+   "location": "evidence/QKL13_metadata.txt",
+   "sha256": "5bd336e248ac1701e3ae8dbe5d646a142e453831bd9561e5568d5da8c3769a25"
+  },
+  {
+   "id": "qmk",
+   "kind": "repository",
+   "location": "evidence/QMPKR_metadata.txt",
+   "sha256": "e0200e4a66bb030dc8adb0c27b4b8288fe912e4c4871a8bf3a970959dc36935b"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "evidence/raw_headers.json",
+   "sha256": "86d16d6cd1f1326275c054fd7601b51c88db92c74bb090725d90f08655f8c3e2"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/TERMS.tsv"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source name",
+   "location": "source name all rows",
+   "value": "<patient>_<timepoint>; MEN1_CSF/serum",
+   "source_ids": [
+    "key",
+    "qkl"
+   ],
+   "evidence": "qbic-projects/MS-treatment-study (commit 4e6a384) all_all_samples_edit.tsv maps each raw file to patient and time point; QKL13_metadata.txt covers OZA9"
+  },
+  {
+   "id": "characteristics[organism]",
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organism"
+  },
+  {
+   "id": "characteristics[organism part]",
+   "location": "characteristics[organism part] all rows",
+   "value": "blood serum; cerebrospinal fluid (MEN1_CSF)",
+   "source_ids": [
+    "pride",
+    "key"
+   ],
+   "evidence": "serum; key tp CSF / Blood_serum for Meningeosis_Patient1"
+  },
+  {
+   "id": "characteristics[disease]",
+   "location": "characteristics[disease] all rows",
+   "value": "relapsing-remitting multiple sclerosis; multiple sclerosis (DMF1,2,4,5, TER4-5); not available (MEN1)",
+   "source_ids": [
+    "paper",
+    "clad",
+    "key"
+   ],
+   "evidence": "cohort patients have RRMS; DMF/TER patients 1-5 beyond the paper's list are only labelled by treatment in the MS study key; Meningeosis patient not described in the paper"
+  },
+  {
+   "id": "characteristics[age]",
+   "location": "characteristics[age] all rows",
+   "value": "per patient at baseline",
+   "source_ids": [
+    "xml",
+    "clad"
+   ],
+   "evidence": "Table 1 of the paper (OZA, DMF6-9, TER1-3/6-7) and Table 1 of Ruschil 2023 PMC10028280 (CLAD1-8); DMF1,2,4,5 and TER4-5 not available"
+  },
+  {
+   "id": "characteristics[sex]",
+   "location": "characteristics[sex] all rows",
+   "value": "per patient",
+   "source_ids": [
+    "xml",
+    "clad"
+   ],
+   "evidence": "same tables"
+  },
+  {
+   "id": "characteristics[developmental stage]",
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "inclusion age 18-55"
+  },
+  {
+   "id": "characteristics[individual]",
+   "location": "characteristics[individual] all rows",
+   "value": "OZAn/DMFn/TERn/CLADn/MEN1",
+   "source_ids": [
+    "key",
+    "xml"
+   ],
+   "evidence": "patient codes; Cladribin_PatientN = CLADN, TER_PatientN = TERN, DMF_PatientN = DMFN by matching number"
+  },
+  {
+   "id": "characteristics[biological replicate]",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "patient number within treatment group",
+   "source_ids": [
+    "key"
+   ],
+   "evidence": "one number per patient"
+  },
+  {
+   "id": "characteristics[treatment]",
+   "location": "characteristics[treatment] all rows",
+   "value": "untreated at baseline; ozanimod/dimethyl fumarate/teriflunomide/cladribine at follow-up",
+   "source_ids": [
+    "paper",
+    "key",
+    "clad"
+   ],
+   "evidence": "baseline before treatment (or after washout); follow-up on the drug"
+  },
+  {
+   "id": "characteristics[sampling time]",
+   "location": "characteristics[sampling time] all rows",
+   "value": "0 / 6 / 12 month",
+   "source_ids": [
+    "key",
+    "paper",
+    "clad"
+   ],
+   "evidence": "tp baseline/6months/12months"
+  },
+  {
+   "id": "characteristics[sample material]",
+   "location": "characteristics[sample material] all rows",
+   "value": "immunoglobulins, kappa/lambda light chain affinity purification",
+   "source_ids": [
+    "paper",
+    "clad"
+   ],
+   "evidence": "CaptureSelect LambdaXP and KappaXP"
+  },
+  {
+   "id": "factor value[treatment]",
+   "location": "factor value[treatment] all rows",
+   "value": "mirrors treatment",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "compared"
+  },
+  {
+   "id": "factor value[sampling time]",
+   "location": "factor value[sampling time] all rows",
+   "value": "mirrors sampling time",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "longitudinal"
+  },
+  {
+   "id": "assay name",
+   "location": "assay name all rows",
+   "value": "<file stem>",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "stem"
+  },
+  {
+   "id": "technology type",
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS"
+  },
+  {
+   "id": "comment[technical replicate]",
+   "location": "comment[technical replicate] all rows",
+   "value": "1..3 per source",
+   "source_ids": [
+    "qkl",
+    "hdr",
+    "sum"
+   ],
+   "evidence": "separate acquisitions of one sample, numbered by acquisition time; byte-identical re-deposits are excluded"
+  },
+  {
+   "id": "comment[data file]",
+   "location": "comment[data file] all rows",
+   "value": "111 unique of 129 RAW",
+   "source_ids": [
+    "files",
+    "sum"
+   ],
+   "evidence": "18 files are SHA-1 duplicates of another deposited file"
+  },
+  {
+   "id": "comment[sdrf version]",
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "spec"
+  },
+  {
+   "id": "comment[sdrf template]",
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, human",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "human MS"
+  },
+  {
+   "id": "comment[sdrf annotation tool]",
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "bundle"
+  },
+  {
+   "id": "comment[proteomics data acquisition method]",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "DIA (OZA) / DDA (others)",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "embedded methods: DIA_Dali on Q Exactive Plus; Fusion top-speed DDA"
+  },
+  {
+   "id": "comment[instrument]",
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Fusion",
+   "source_ids": [
+    "hdr",
+    "pride",
+    "xml"
+   ],
+   "evidence": "raw headers and PRIDE instrument field; the paper and PRIDE protocol text name an LTQ Orbitrap Velos",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "hdr",
+      "value": "Orbitrap Fusion"
+     },
+     {
+      "source_id": "pride",
+      "value": "Orbitrap Fusion"
+     },
+     {
+      "source_id": "xml",
+      "value": "LTQ Orbitrap Velos"
+     }
+    ],
+    "chosen": "Orbitrap Fusion",
+    "rejected": [
+     {
+      "source_id": "xml",
+      "value": "LTQ Orbitrap Velos"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "raw file headers outrank prose"
+   }
+  },
+  {
+   "id": "comment[cleavage agent details]",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "clad"
+   ],
+   "evidence": "trypsin"
+  },
+  {
+   "id": "comment[label]",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "label free"
+  },
+  {
+   "id": "comment[fraction identifier]",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "unfractionated"
+  },
+  {
+   "id": "comment[dissociation method]",
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type CID (HCD)",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "ActivationType = HCD / Q Exactive NCE"
+  },
+  {
+   "id": "comment[ms2 mass analyzer]",
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "ion trap (Fusion) / orbitrap (Q Exactive Plus)",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "Fusion method Detector Type = IonTrap for MS2"
+  },
+  {
+   "id": "comment[collision energy]",
+   "location": "comment[collision energy] all rows",
+   "value": "30 NCE (Fusion) / 26 NCE (Q Exactive Plus)",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "embedded methods"
+  },
+  {
+   "id": "comment[modification parameters]",
+   "location": "comment[modification parameters] all rows",
+   "value": "CLAD: Carbamidomethyl, Oxidation, Deamidated NQ; DMF/TER: Carbamidomethyl, further slots not available; MEN1: not available",
+   "source_ids": [
+    "clad",
+    "paper",
+    "files"
+   ],
+   "evidence": "CLAD MaxQuant settings in Ruschil 2023; DMF/TER search modifications are not deposited (unknown, not available); carbamidomethyl follows the iodoacetamide protocol"
+  },
+  {
+   "id": "comment[reduction reagent]",
+   "location": "comment[reduction reagent] all rows",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "clad",
+    "paper"
+   ],
+   "evidence": "1 mM DTT (protocol the paper refers to); MEN1 not available"
+  },
+  {
+   "id": "comment[alkylation reagent]",
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "clad",
+    "paper"
+   ],
+   "evidence": "iodoacetamide (protocol the paper refers to); MEN1 not available"
+  },
+  {
+   "id": "comment[acquisition date]",
+   "location": "comment[acquisition date] all rows",
+   "value": "2019-2023",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "raw header creation time"
+  }
+ ],
+ "limitations": [
+  "DDA runs only (CLAD, DMF, TER, MEN1); the DIA runs (ozanimod cohort) are in PXD075641-dia.sdrf.tsv.",
+  "18 raw files are byte-identical copies (SHA-1 in checksum.txt) of another deposited file and are not listed (work/aliases.tsv).",
+  "DMF1, DMF2, DMF4, DMF5, TER4, TER5 and the CSF/serum patient MEN1 (Meningeosis_Patient1) are in the deposit but not in the paper: no age, sex; disease of MEN1 not available.",
+  "The paper's text names an LTQ Orbitrap Velos; raw headers show Q Exactive Plus (OZA) and Orbitrap Fusion.",
+  "Treatment-study protocol refers to Ruschil 2023 for sample preparation; DTT/IAA are taken from there, also for OZA/DMF/TER.",
+  "DMF/TER variable modifications are not deposited (only carbamidomethyl recorded). Tolerances differ or are unknown per study and are omitted (CLAD MaxQuant 5 ppm main search; quantms rerun fragment 20 ppm).",
+  "Age is age at baseline, also on follow-up rows.",
+  "CLAD1 has three 12-month acquisitions, two of them from October 2019: assignment follows the key file.",
+  "Search tolerances are omitted: the authors' repository gives a 20 ppm fragment tolerance in a generic quantms DDA command (MS2 spectra of the Fusion runs are ion-trap), Ruschil 2023 gives a 5 ppm main-search precursor tolerance for the cladribine MaxQuant analysis; neither could be verified against a deposited search output, and the other values per study are unknown.",
+  "MEN1: the key's label Meningeosis_Patient1 does not say which kind of meningeosis (e.g. neoplastic) is meant, and no source describes the patient; disease is left not available.",
+  "The supplementary tables of the main paper were not retrieved (download failed) and support no value."
+ ]
+}

@@ -1,0 +1,439 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD005864.sdrf.tsv",
+ "dataset": "PXD005864",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "jev",
+   "kind": "publication",
+   "location": "evidence/miR375_PMC7448845.xml"
+  },
+  {
+   "id": "headers",
+   "kind": "raw-file",
+   "location": "evidence/raw_header_strings.tsv"
+  },
+  {
+   "id": "method",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/07/PXD005864/ (embedded instrument method of Exo_OT_0416_IGRN8_13_009.raw and Exo_OT_0416_test_20_016_160429164205.raw, read by HTTP range)"
+  },
+  {
+   "id": "params",
+   "kind": "search-output",
+   "location": "evidence/parameters.txt"
+  },
+  {
+   "id": "msms",
+   "kind": "search-output",
+   "location": "evidence/msms_head.txt"
+  },
+  {
+   "id": "pep",
+   "kind": "search-output",
+   "location": "evidence/peptides_head.txt"
+  },
+  {
+   "id": "cello",
+   "kind": "ontology",
+   "location": "evidence/cellosaurus.txt"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-32",
+   "value": "exosome_<cell line>_<n>",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "sample name in each raw header gives the cell line (files named test_017-020 are CHLA255, test_037-039 are HFY); n counts samples in acquisition order"
+  },
+  {
+   "location": "comment[data file] rows 1-32",
+   "value": "32 raw files",
+   "source_ids": [
+    "files",
+    "headers"
+   ],
+   "evidence": "one row per deposited raw file"
+  },
+  {
+   "location": "assay name rows 1-32",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one run per file"
+  },
+  {
+   "location": "characteristics[cell line] rows 1-32",
+   "value": "IMR-32, SH-SY5Y, SK-N-SH, HFY, GI-ME-N, SK-N-BE(2)-C, LA-N-1, IGR-N91, IGR-NB8, CHLA-255",
+   "source_ids": [
+    "headers",
+    "jev",
+    "cello"
+   ],
+   "evidence": "raw header sample names (and original raw file paths); LAN1 = LA-N-1; IGRN8 = IGR-NB8 as named by the same group in the JEV 2020 paper"
+  },
+  {
+   "location": "characteristics[cellosaurus accession] rows 1-32",
+   "value": "CVCL_0346, CVCL_8883, CVCL_1827, CVCL_0019, CVCL_0531, CVCL_0529, CVCL_1232, CVCL_AQ27",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus records; IGR-NB8 and HFY have none"
+  },
+  {
+   "location": "characteristics[cellosaurus name] rows 1-32",
+   "value": "Cellosaurus ID",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "ID lines"
+  },
+  {
+   "location": "characteristics[organism] rows 1-32",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "params"
+   ],
+   "evidence": "PRIDE organism; human FASTA"
+  },
+  {
+   "location": "characteristics[disease] rows other than HFY (10-12)",
+   "value": "neuroblastoma",
+   "source_ids": [
+    "abstract",
+    "cello"
+   ],
+   "evidence": "neuroblastoma cell lines; not set for HFY"
+  },
+  {
+   "location": "characteristics[organism part] rows 1-32",
+   "value": "peripheral nervous system (metastatic lines) / abdomen (IMR-32, IGR-NB8)",
+   "source_ids": [
+    "cello",
+    "jev"
+   ],
+   "evidence": "tissue of origin of neuroblastoma (Cellosaurus-based curation rule); JEV paper: IMR32 and IGR-NB8 derived from a primary tumour mass in the abdomen"
+  },
+  {
+   "location": "characteristics[sampling site] rows 1-32",
+   "value": "abdomen / bone marrow / brain",
+   "source_ids": [
+    "jev",
+    "cello"
+   ],
+   "evidence": "site the line was derived from"
+  },
+  {
+   "location": "characteristics[tumor origin] rows 1-32",
+   "value": "primary tumor / bone marrow metastasis / brain metastasis",
+   "source_ids": [
+    "abstract",
+    "jev",
+    "cello"
+   ],
+   "evidence": "abstract: lines derived from primary tumor and bone-marrow metastasis; JEV paper assigns IMR32 and IGR-NB8 to primary tumor and SK-N-SH, SH-SY5Y, SK-N-BE(2)-C, LAN-1, IGR-N91 to BM metastasis; GI-ME-N (bone marrow) and CHLA-255 (brain) from Cellosaurus",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "jev",
+      "value": "primary tumor",
+      "locator": "IMR32 derived from a primary tumour mass in the abdomen"
+     },
+     {
+      "source_id": "cello",
+      "value": "metastatic (abdomen), IMR-32"
+     }
+    ],
+    "chosen": "primary tumor / bone marrow metastasis / brain metastasis",
+    "status": "unresolved",
+    "rule": "sample",
+    "note": "IMR-32 only: the authors class it as primary-tumor derived, Cellosaurus as metastatic abdomen; the authors grouping is kept."
+   }
+  },
+  {
+   "location": "characteristics[age] rows 1-32",
+   "value": "1Y1M, 4Y, 3Y6M, 2Y2M, 2Y, 8Y",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus age at sampling; not available for IGR-NB8, CHLA-255, HFY"
+  },
+  {
+   "location": "characteristics[sex] rows 1-32",
+   "value": "male / female",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus sex; not available for IGR-NB8, CHLA-255, HFY"
+  },
+  {
+   "location": "characteristics[material type] rows 1-32",
+   "value": "cell line",
+   "source_ids": [
+    "abstract",
+    "headers"
+   ],
+   "evidence": "exosomes from cell lines"
+  },
+  {
+   "location": "characteristics[sample material] rows 1-32",
+   "value": "exosomes from cell culture",
+   "source_ids": [
+    "abstract",
+    "pride"
+   ],
+   "evidence": "exosomes isolated by sequential centrifugation; raw names say ESOSOMI (exosomes)"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-32",
+   "value": "1..n within cell line",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "separate sample numbers or RB1-RB3 per line; the two IGRN91 sample-10 files are one sample"
+  },
+  {
+   "location": "factor value[cell line] rows 1-32",
+   "value": "as characteristics[cell line]",
+   "source_ids": [
+    "headers",
+    "abstract"
+   ],
+   "evidence": "compared samples"
+  },
+  {
+   "location": "factor value[tumor origin] rows 1-32",
+   "value": "as characteristics[tumor origin]",
+   "source_ids": [
+    "abstract"
+   ],
+   "evidence": "the comparison of the study: primary tumor versus metastasis"
+  },
+  {
+   "location": "comment[technical replicate] rows 1-32",
+   "value": "1; 2 for the second IGRN91 sample 10 file",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "Exo_OT_0416_IGRN91_10_006 and _160421152247 carry the same sample name \"IGRN91 10\", acquired 10:19 and 15:22 on 2016-04-21"
+  },
+  {
+   "location": "technology type rows 1-32",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS"
+  },
+  {
+   "location": "comment[label] rows 1-32",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "params"
+   ],
+   "evidence": "label-free analysis"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-32",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "headers"
+   ],
+   "evidence": "single digest, no fractionation"
+  },
+  {
+   "location": "comment[instrument] rows 1-32",
+   "value": "Orbitrap Velos Pro",
+   "source_ids": [
+    "headers",
+    "pride"
+   ],
+   "evidence": "raw headers: Orbitrap Velos Pro MS",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "headers",
+      "value": "Orbitrap Velos Pro"
+     },
+     {
+      "source_id": "pride",
+      "value": "LTQ Orbitrap Velos"
+     }
+    ],
+    "chosen": "Orbitrap Velos Pro",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "LTQ Orbitrap Velos"
+     }
+    ],
+    "status": "resolved",
+    "rule": "acquisition",
+    "note": "the instrument file header outranks the submitter dropdown"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-32",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "method"
+   ],
+   "evidence": "Nth Order Double Play, Dep MS/MS, top 20"
+  },
+  {
+   "location": "comment[dissociation method] rows 1-32",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "method",
+    "msms"
+   ],
+   "evidence": "Activation Type CID; msms.txt Fragmentation CID"
+  },
+  {
+   "location": "comment[collision energy] rows 1-32",
+   "value": "35 NCE",
+   "source_ids": [
+    "method"
+   ],
+   "evidence": "Normalized Coll. Energy 35.0"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-32",
+   "value": "radial ejection linear ion trap",
+   "source_ids": [
+    "method",
+    "msms"
+   ],
+   "evidence": "ITMS scan events"
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-32",
+   "value": "0.5 Da",
+   "source_ids": [
+    "params",
+    "msms"
+   ],
+   "evidence": "MS/MS tol. (ITMS) 0.5 Da; all identified spectra ITMS"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-32",
+   "value": "Trypsin/P",
+   "source_ids": [
+    "pep",
+    "headers"
+   ],
+   "evidence": "peptides end in K/R, including K/R followed by P; raw sample names of the 2015 runs contain TRY"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-32",
+   "value": "Carbamidomethyl fixed; Oxidation (M), Acetyl (Protein N-term), Deamidation (NQ) variable",
+   "source_ids": [
+    "params",
+    "msms"
+   ],
+   "evidence": "parameters.txt fixed modifications and quantification list; msms.txt Modifications column shows the three variable ones"
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-32",
+   "value": "TCEP",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "lysis buffer 10 mM TCEP"
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-32",
+   "value": "chloroacetamide",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "40 mM CAA"
+  },
+  {
+   "location": "comment[acquisition date] rows 1-32",
+   "value": "per file",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "creation time in raw header"
+  },
+  {
+   "location": "comment[sdrf version] rows 1-32",
+   "value": "v2.0.0",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "annotation metadata set by the producer"
+  },
+  {
+   "location": "comment[sdrf template] rows 1-32",
+   "value": "ms-proteomics, human, cell-lines, oncology-metadata",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "annotation metadata set by the producer"
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-32",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "annotation metadata set by the producer"
+  }
+ ],
+ "limitations": [
+  "Paper (10.1002/pmic.201600430) is closed access; only the abstract was read. The cell line list comes from raw file headers and a later paper of the same group.",
+  "HFY (files test_037-039): identity of this line is not stated anywhere read; not in Cellosaurus. Disease, organism part, age, sex and tumor origin left not available. This fails the corpus rule on organism part (contribution blocker).",
+  "Whether replicate files of a line are independent exosome preparations is not stated (RB1-RB3 and sample numbers); recorded as biological replicates.",
+  "Precursor mass tolerance not deposited; column left out.",
+  "IGR-NB8 has no Cellosaurus entry.",
+  "Unattended: template selection not confirmed by a user."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "replicate nature not stated"
+  },
+  {
+   "column": "characteristics[cell line]",
+   "reason": "HFY identity unknown"
+  },
+  {
+   "column": "characteristics[tumor origin]",
+   "reason": "IMR-32: authors class it as primary-tumor derived, Cellosaurus as metastatic (abdomen)"
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "https://doi.org/10.1002/pmic.201600430",
+   "reason": "paywall",
+   "columns": [
+    "characteristics[cell line]",
+    "factor value[tumor origin]"
+   ],
+   "fallback": "headers"
+  }
+ ]
+}

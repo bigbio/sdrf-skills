@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD022864.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD022864.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD022864.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (modification: the SDRF lists a SILAC labelling)
+exit 1
+$ sdrf-tools reconcile PXD022864.sdrf.tsv --record evidence/pride.json --accession PXD022864
+PXD022864: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Bos taurus and never Mus musculus  [declared 'Mus musculus']
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record's digest names Trypsin but not Lys-C; a Lys-C pre-digest is often left out of the record, so cite the paper or the search output
+exit 1
+$ parse_sdrf convert-openms -s PXD022864.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[spiked compound]', 'characteristics[spiked compound].1', 'characteristics[spiked compound].2', 'characteristics[spiked compound].3', 'characteristics[spiked compound].4', 'characteristics[spiked compound].5', 'characteristics[spiked compound].6', 'characteristics[spiked compound].7', 'characteristics[spiked compound].8', 'characteristics[spiked compound].9', 'characteristics[spiked compound].10', 'characteristics[spiked compound].11', 'characteristics[spiked compound].12', 'characteristics[spiked compound].13', 'characteristics[spiked compound].14', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]']
+Conditions (10): dict_keys(['1|10 um tangential retinal cryosection', '2|10 um tangential retinal cryosection', '3|10 um tangential retinal cryosection', '4|10 um tangential retinal cryosection', '5|10 um tangential retinal cryosection', '6|10 um tangential retinal cryosection', 'not applicable|mouse rod outer segment membranes', 'not applicable|hypotonically washed rod outer segment membranes', 'not applicable|rod outer segment plasma membrane, PMe 2D9 antibody immunoprecipitate', 'not applicable|anti-Myc 9E10 antibody control immunoprecipitate'])
+Files per condition: dict_values([2, 2, 2, 2, 2, 2, 6, 6, 6, 6])
+SUCCESS (WARNINGS=0): ../../PXD022864.sdrf.tsv
+exit 0

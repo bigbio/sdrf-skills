@@ -1,0 +1,210 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD039738",
+  "artifact": "PXD039738.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T17:49:44Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g213f287",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "a40e5b89da3f8b51fcf6347431b4406f3a0a6a5b8d365cb47572bd23ff3d4be6",
+      "evidence_sha256": "aca092c258c3ae1dce0c17b49a94312a824a05e1efb7d80b9095de767cb7ce29"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T18:08:29Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gd0e2411",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "a40e5b89da3f8b51fcf6347431b4406f3a0a6a5b8d365cb47572bd23ff3d4be6",
+      "sha256_after": "a40e5b89da3f8b51fcf6347431b4406f3a0a6a5b8d365cb47572bd23ff3d4be6",
+      "evidence_sha256": "aca092c258c3ae1dce0c17b49a94312a824a05e1efb7d80b9095de767cb7ce29",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "4c6da07b2cd12c99cffc4f0aa069d88ef905a13f0332ad22507e65e604165139",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "organism",
+            "location": "characteristics[organism] rows 35-37 (20190508_PlasmaURS1-3.raw)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicates",
+            "location": "source name / characteristics[biological replicate] rows 35-37",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters] all rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T18:52:12Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g60c507f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "a40e5b89da3f8b51fcf6347431b4406f3a0a6a5b8d365cb47572bd23ff3d4be6",
+      "sha256_after": "fdede7d6fda6c979d2332ae5a5aee246494af7f8cf33547530c076d15a8c9c30",
+      "evidence_sha256": "8bde14bfd8fbfad5718ac6af01f3f2c59a237efb5df54bcf6f7d5f3620e1828e",
+      "changes": {
+        "columns": [
+          "characteristics[organism]",
+          "characteristics[biological replicate]",
+          "characteristics[strain or breed]"
+        ],
+        "cells_changed": 8,
+        "runs": [
+          "20190508_PlasmaURS1.raw",
+          "20190508_PlasmaURS2.raw",
+          "20190508_PlasmaURS3.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[organism]",
+            "from": "Mus musculus",
+            "to": "Homo sapiens",
+            "cells": 3,
+            "runs": [
+              "20190508_PlasmaURS1.raw",
+              "20190508_PlasmaURS2.raw",
+              "20190508_PlasmaURS3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": "1",
+            "cells": 1,
+            "runs": [
+              "20190508_PlasmaURS2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": "1",
+            "cells": 1,
+            "runs": [
+              "20190508_PlasmaURS3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "from": "not available",
+            "to": "not applicable",
+            "cells": 3,
+            "runs": [
+              "20190508_PlasmaURS1.raw",
+              "20190508_PlasmaURS2.raw",
+              "20190508_PlasmaURS3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "deferred"
+        }
+      ],
+      "note": "URS runs corrected to human after peptide check of all three; Acetyl ambiguity recorded in limitations"
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T19:09:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g07fd120",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "fdede7d6fda6c979d2332ae5a5aee246494af7f8cf33547530c076d15a8c9c30",
+      "sha256_after": "fdede7d6fda6c979d2332ae5a5aee246494af7f8cf33547530c076d15a8c9c30",
+      "evidence_sha256": "8bde14bfd8fbfad5718ac6af01f3f2c59a237efb5df54bcf6f7d5f3620e1828e",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "b5c782ae664898260d9d8acbd4dfeb85e74b3bbfc0fdc11980943a675e463a8d",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "organism",
+            "location": "evidence manifest claim characteristics[organism] (rows 35-37)",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD014228.sdrf.tsv",
+ "dataset": "PXD014228",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC6848153 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "evidence/supp/41598_2019_53154_MOESM1_ESM.pdf"
+  },
+  {
+   "id": "summary",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/05/PXD014228/txt.zip (txt/summary.txt)"
+  },
+  {
+   "id": "params",
+   "kind": "search-output",
+   "location": "txt.zip (txt/parameters.txt)"
+  },
+  {
+   "id": "sites",
+   "kind": "search-output",
+   "location": "txt.zip (txt/Propionamide_aaSites.txt)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "Thermo header and embedded method of the deposited .raw files (range requests)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, comment[data file], factor value[treatment], characteristics[treatment] rows 1-24",
+   "value": "24 brains, 8 per group",
+   "source_ids": [
+    "summary",
+    "paper"
+   ],
+   "evidence": "summary.txt maps each Raw file to an Experiment label (control brain Cn, Acrylamide brain ACRn, Acrylamide+NAC brain NAC-ACRn); the paper gives 8 biological replicates of control, 0.75 mM ACR and 0.3 mM NAC + 0.75 mM ACR"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-24",
+   "value": "1-8 within group",
+   "source_ids": [
+    "summary"
+   ],
+   "evidence": "numbered in file order within group; source name keeps the depositor sample number"
+  },
+  {
+   "location": "characteristics[organism] rows 1-24",
+   "value": "Danio rerio",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "adult zebrafish"
+  },
+  {
+   "location": "characteristics[organism part] rows 1-24",
+   "value": "brain",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "brain tissue dissected"
+  },
+  {
+   "location": "characteristics[material type] rows 1-24",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "brain tissue"
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-24",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "adult wild-type zebrafish"
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-24",
+   "value": "wild type",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "adult wild-type zebrafish from Piscicultura Superior; no named strain"
+  },
+  {
+   "location": "characteristics[disease] rows 1-24",
+   "value": "normal (control) / toxic encephalopathy (both ACR groups)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "ACR acute neurotoxicity model; NAC gave mild to negligible protection, so the co-exposed fish keep the toxic model label"
+  },
+  {
+   "location": "technology type rows 1-24",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "LC-MS/MS"
+  },
+  {
+   "location": "assay name rows 1-24",
+   "value": "file stem",
+   "source_ids": [
+    "summary"
+   ],
+   "evidence": "raw file names"
+  },
+  {
+   "location": "comment[acquisition date] rows 1-24",
+   "value": "2018-09-18..2018-09-25",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "per file audit-start timestamp at byte 40 of each raw header"
+  },
+  {
+   "location": "comment[instrument] rows 1-24",
+   "value": "Q Exactive Plus",
+   "source_ids": [
+    "raw",
+    "supp",
+    "pride"
+   ],
+   "evidence": "embedded method and supplement say Q Exactive Plus; PRIDE dropdown says Q Exactive",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "supp",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "chosen": "Q Exactive Plus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method], comment[dissociation method] rows 1-24",
+   "value": "data-dependent, HCD",
+   "source_ids": [
+    "supp",
+    "raw"
+   ],
+   "evidence": "HCD of the 10 most dominant ions of each full scan"
+  },
+  {
+   "location": "comment[collision energy] rows 1-24",
+   "value": "25 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "embedded method NCE 25 (read from Seq58416)"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-24",
+   "value": "Trypsin",
+   "source_ids": [
+    "supp",
+    "summary"
+   ],
+   "evidence": "two-step tryptic digest; search enzyme Trypsin/P"
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-24",
+   "value": "DTT",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "reduced with DTT"
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-24",
+   "value": "iodoacetamide",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "12 mM iodoacetamide"
+  },
+  {
+   "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] rows 1-24",
+   "value": "20 ppm",
+   "source_ids": [
+    "supp",
+    "params"
+   ],
+   "evidence": "20 ppm precursor and fragment; parameters.txt MS/MS tol. (FTMS) 20 ppm"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-24",
+   "value": "Carbamidomethyl C, Oxidation M, Acetyl protein N-term, Propionamide C/H/K, all variable",
+   "source_ids": [
+    "params",
+    "summary",
+    "sites",
+    "supp"
+   ],
+   "evidence": "summary.txt variable modifications include Acetyl (Protein N-term), Carbamidomethyl (C), Oxidation (M), Propionamide, Propionamide_aa; no fixed modification; Propionamide_aa sites table holds C, K, H"
+  },
+  {
+   "location": "comment[label], comment[fraction identifier] rows 1-24",
+   "value": "label free sample, fraction 1",
+   "source_ids": [
+    "supp",
+    "summary"
+   ],
+   "evidence": "label-free XIC quantitation, one run per sample"
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] rows 1-24",
+   "value": "v2.0.0; ms-proteomics, vertebrates; sdrf-skills",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "annotation metadata written by the producer, not a study fact"
+  }
+ ],
+ "limitations": [
+  "PRIDE sample protocol mentions control and CPO exposed larvae (copied from another study); it contradicts the paper, supplement and run names and was not used.",
+  "Individual sex is not reported (groups about 50:50), so characteristics[sex] is not available.",
+  "The custom MaxQuant modification Propionamide_aa is not deposited as a definition; residues K and H (and C) come from the sites table and the supplement.",
+  "Collision energy was read from one raw file method and applied to all runs."
+ ]
+}

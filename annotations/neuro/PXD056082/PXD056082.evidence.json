@@ -1,0 +1,296 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD056082.sdrf.tsv",
+ "dataset": "PXD056082",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "mzid",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD056082/F032612_L3_WT1.mzid.gz"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "L3CNS_{w1118|rad50KO}_N",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "file names carry L3_KO1..3 / L3_WT1..3"
+  },
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited file names"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS"
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Drosophila melanogaster",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "organism of record"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "insect embryonic/larval central nervous system",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "dissected CNS of L3 larvae"
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "third instar larval stage",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "wandering L3 larvae"
+  },
+  {
+   "location": "characteristics[strain or breed] all rows",
+   "value": "w1118 (WT); not available (KO)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "w1118 control strain; background of rad50\u03945.1 not stated"
+  },
+  {
+   "location": "characteristics[genotype] all rows",
+   "value": "wild type (w1118) / rad50 knockout (rad50\u03945.1)",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "WT and KO in file names; protocol names w1118 and rad50\u03945.1"
+  },
+  {
+   "location": "factor value[genotype] all rows",
+   "value": "same as characteristics[genotype]",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "KO vs WT co-IP comparison"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "fly mutant study, no disease state"
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "organism part",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "dissected CNS"
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "Rad50 co-immunoprecipitate of CNS lysate",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "IP with anti-Rad50 antibody and Protein-A beads, on-bead trypsin digestion"
+  },
+  {
+   "location": "characteristics[pooled sample] all rows",
+   "value": "pooled",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "100 CNS per replicate"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "three replicates per genotype"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "*.d.7z",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited Bruker .d archives"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "timsTOF Pro 2",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Methods and sample protocol: TIMS-TOF Pro2; data files are Bruker .d; the PRIDE instrument field says Q Exactive Plus",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "timsTOF Pro 2"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive Plus"
+     }
+    ],
+    "chosen": "timsTOF Pro 2",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive Plus"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Bruker .d files and DDA-PASEF cannot come from a Q Exactive."
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "mzid"
+   ],
+   "evidence": "on-bead trypsin digestion; the Mascot search used Trypsin/P specificity"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS1 XIC label-free quantification"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one run per sample"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "DDA-PASEF mode"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "DDA-PASEF on timsTOF fragments by CID"
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "20 ppm",
+   "source_ids": [
+    "mzid",
+    "pride"
+   ],
+   "evidence": "ParentTolerance 20 ppm"
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "30 ppm",
+   "source_ids": [
+    "mzid",
+    "pride"
+   ],
+   "evidence": "FragmentTolerance 30 ppm"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C, Oxidation M, protein N-term Acetyl, Phospho STY, all variable",
+   "source_ids": [
+    "mzid",
+    "pride"
+   ],
+   "evidence": "mzid ModificationParams (fixedMod=false)"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "spec"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, invertebrates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "tool"
+  }
+ ],
+ "limitations": [
+  "Instrument taken from the paper and protocol; not verified from the .d method files (3 GB 7z archives).",
+  "Database search used Trypsin/P with up to 3 missed cleavages; the SDRF records trypsin digestion.",
+  "Sex of larvae in the MS samples and the genetic background of rad50\u03945.1 are not stated.",
+  "The paper calls the rad50\u03945.1 samples the co-IP control; they are annotated by genotype.",
+  "Acquisition date and LC details not annotated."
+ ]
+}

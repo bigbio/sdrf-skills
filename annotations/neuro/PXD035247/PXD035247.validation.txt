@@ -1,0 +1,16 @@
+$ parse_sdrf validate-sdrf -s PXD035247.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD035247.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD035247.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD035247.sdrf.tsv -t2
+Files per condition: dict_values([12, 6, 12, 6])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 36 times.
+SUCCESS (WARNINGS=1): ../../PXD035247.sdrf.tsv
+exit 0

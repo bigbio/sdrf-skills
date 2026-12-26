@@ -1,0 +1,427 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD014440.sdrf.tsv",
+ "dataset": "PXD014440",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "par_m",
+   "kind": "search-output",
+   "location": "evidence/Microglia/Maxquant Microglia txt_parameters.txt"
+  },
+  {
+   "id": "par_n",
+   "kind": "search-output",
+   "location": "evidence/Neuron/Maxquant Neuron txt_parameters.txt"
+  },
+  {
+   "id": "sum_n",
+   "kind": "search-output",
+   "location": "evidence/Neuron/Maxquant Neuron txt_summary.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/11/PXD014440/M_MYK8_1_wtwt.raw"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name rows all",
+   "value": "cell_MYK8_mouse_genotype",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "File stems without the replicate suffix; M microglia, N neuron (stated in the data processing protocol)."
+  },
+  {
+   "id": "c2",
+   "location": "comment[data file] rows all",
+   "value": "48 raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Vendor raw files."
+  },
+  {
+   "id": "c3",
+   "location": "comment[technical replicate] rows all",
+   "value": "1,2",
+   "source_ids": [
+    "pride",
+    "sum_n"
+   ],
+   "evidence": "Data processing protocol: all in technical replicates; the suffix 2 marks the second injection."
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[organism] rows all",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Mouse."
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[organism part] rows all",
+   "value": "cerebral cortex",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cells purified from cortices of adult mice."
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[cell type] rows all",
+   "value": "microglial cell / neuron",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "MACS purification; M and N file prefixes."
+  },
+  {
+   "id": "c7",
+   "location": "factor value[cell type] rows all",
+   "value": "microglial cell / neuron",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Both cell types analysed."
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[sample material] rows all",
+   "value": "MACS-purified cortical microglia / neurons",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "CD11b positive selection for microglia, negative selection for neurons."
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[disease] rows all",
+   "value": "normal",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Proteomics cells come from unoperated adult tmTNF wt/wt and delta/delta mice; the pMCAO stroke experiments are a separate arm on C57BL/6 mice.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "normal"
+     },
+     {
+      "source_id": "pride",
+      "value": "Ischemia"
+     }
+    ],
+    "chosen": "normal",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Ischemia"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The PRIDE disease field and description describe the whole study, not the sequenced samples."
+   }
+  },
+  {
+   "id": "c10",
+   "location": "characteristics[genotype] rows all",
+   "value": "tmTNF wt/wt or tmTNF delta/delta",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "File names wtwt and DD; genotypes named in Methods."
+  },
+  {
+   "id": "c11",
+   "location": "factor value[genotype] rows all",
+   "value": "tmTNF wt/wt vs delta/delta",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Figure 6 compares the two genotypes."
+  },
+  {
+   "id": "c12",
+   "location": "characteristics[developmental stage] rows all",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Adult (8 weeks) mice."
+  },
+  {
+   "id": "c13",
+   "location": "characteristics[age] rows all",
+   "value": "8W",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Adult (8 weeks)."
+  },
+  {
+   "id": "c14",
+   "location": "characteristics[biological replicate] rows all",
+   "value": "1-12",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Mouse number in the file name; M_n and N_n are assumed to be the same mouse (sequential purification; inferred)."
+  },
+  {
+   "id": "c15",
+   "location": "assay name rows all",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Run file stem."
+  },
+  {
+   "id": "c16",
+   "location": "technology type rows all",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS."
+  },
+  {
+   "id": "c17",
+   "location": "comment[fraction identifier] rows all",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Single-shot, no fractionation."
+  },
+  {
+   "id": "c18",
+   "location": "comment[label] rows all",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "par_m"
+   ],
+   "evidence": "Label-free quantification."
+  },
+  {
+   "id": "c19",
+   "location": "comment[proteomics data acquisition method] rows all",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "DDA TOP12."
+  },
+  {
+   "id": "c20",
+   "location": "comment[instrument] rows all",
+   "value": "Q Exactive HF",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Raw file header reads Q Exactive HF - Orbitrap MS; paper says Q Exactive HF.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Q Exactive HF"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "chosen": "Q Exactive HF",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Raw header outranks the dropdown."
+   }
+  },
+  {
+   "id": "c21",
+   "location": "comment[cleavage agent details] rows all",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "sum_n"
+   ],
+   "evidence": "Sequencing grade trypsin digestion; MaxQuant was configured with Trypsin/P.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "Trypsin"
+     },
+     {
+      "source_id": "sum_n",
+      "value": "Trypsin/P"
+     }
+    ],
+    "chosen": "Trypsin",
+    "rejected": [
+     {
+      "source_id": "sum_n",
+      "value": "Trypsin/P"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "The column records the digestion enzyme; the search rule Trypsin/P is noted in the report."
+   }
+  },
+  {
+   "id": "c22",
+   "location": "comment[dissociation method] rows all",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "NCE 27 on a Q Exactive HF (HCD)."
+  },
+  {
+   "id": "c23",
+   "location": "comment[collision energy] rows all",
+   "value": "27 NCE",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "NCE 27."
+  },
+  {
+   "id": "c24",
+   "location": "comment[precursor mass tolerance] rows all",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "paper",
+    "par_m"
+   ],
+   "evidence": "MaxQuant main search 4.5 ppm (first search 20 ppm)."
+  },
+  {
+   "id": "c25",
+   "location": "comment[fragment mass tolerance] rows all",
+   "value": "20 ppm",
+   "source_ids": [
+    "par_m",
+    "par_n"
+   ],
+   "evidence": "MS/MS tol. (FTMS) 20 ppm."
+  },
+  {
+   "id": "c26",
+   "location": "comment[reduction reagent] rows all",
+   "value": "TCEP",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "10 mM TCEP."
+  },
+  {
+   "id": "c27",
+   "location": "comment[alkylation reagent] rows all",
+   "value": "chloroacetamide",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "50 mM chloroacetamide."
+  },
+  {
+   "id": "c28",
+   "location": "comment[modification parameters] rows all",
+   "value": "Carbamidomethyl fixed; Acetyl protein N-term and Oxidation M variable",
+   "source_ids": [
+    "par_m",
+    "sum_n",
+    "paper"
+   ],
+   "evidence": "parameters.txt fixed modification; summary.txt variable modifications."
+  },
+  {
+   "id": "c29",
+   "location": "comment[sdrf version] rows all",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "id": "c30",
+   "location": "comment[sdrf template] rows all",
+   "value": "ms-proteomics, vertebrates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates."
+  },
+  {
+   "id": "c31",
+   "location": "comment[sdrf annotation tool] rows all",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool."
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6692878/supplementaryFiles",
+   "reason": "server-error",
+   "http_status": 500,
+   "fallback": "paper"
+  },
+  {
+   "location": "sdrf-tools curated",
+   "reason": "other",
+   "http_status": 403,
+   "note": "refused in this environment"
+  }
+ ],
+ "limitations": [
+  "Sex and strain background of the tmTNF mice are not stated in the paper.",
+  "Supplementary material not read (Europe PMC 500).",
+  "Figure 6 reports n=4 per group while 6 mice per genotype were deposited; all files are annotated.",
+  "The same-mouse pairing of microglia and neuron files is inferred from the shared mouse number."
+ ]
+}

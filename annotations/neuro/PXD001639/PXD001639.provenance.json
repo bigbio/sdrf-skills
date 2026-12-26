@@ -1,0 +1,120 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD001639",
+  "artifact": "PXD001639.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T12:37:26Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g04997c8",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "e041128004f1407333eafb2977bd00b21a27c76e169c1770dc9cae353e7abe9b",
+      "evidence_sha256": "8e2a6d3e62c67b9f20bb709c5d32027ce832733971fcb5e21d6c7c2cd68390d1"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T12:40:29Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g04997c8",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "e041128004f1407333eafb2977bd00b21a27c76e169c1770dc9cae353e7abe9b",
+      "sha256_after": "2b3376055952474b0a7ce70a8c475df0ce795ae1c63c26aa039fc6e04ae8d012",
+      "evidence_sha256": "c03d2032dd30ed63fac2762fcb3888aabd34127476f7e9ca70e3f5605bb9488e",
+      "changes": {
+        "columns": [
+          "comment[cleavage agent details]",
+          "comment[alkylation reagent]"
+        ],
+        "cells_changed": 48,
+        "runs": [
+          "Aquisition_1_replicate_1.raw",
+          "Aquisition_1_replicate_2.raw",
+          "Aquisition_2_replicate_1.raw",
+          "Aquisition_2_replicate_2.raw",
+          "Aquisition_3_replicate_1.raw",
+          "Aquisition_3_replicate_2.raw",
+          "Consolidation_1_replicate_1.raw",
+          "Consolidation_1_replicate_2.raw",
+          "Consolidation_2_replicate_1.raw",
+          "Consolidation_2_replicate_2.raw",
+          "Consolidation_3_replicate_1.raw",
+          "Consolidation_3_replicate_2.raw",
+          "Control_1_replicate_1.raw",
+          "Control_1_replicate_2.raw",
+          "Control_2_replicate_1.raw",
+          "Control_2_replicate_2.raw",
+          "Control_3_replicate_1.raw",
+          "Control_3_replicate_2.raw",
+          "Retrieval_1_replicate_1.raw",
+          "Retrieval_1_replicate_2.raw",
+          "Retrieval_2_replicate_1.raw",
+          "Retrieval_2_replicate_2.raw",
+          "Retrieval_3_replicate_1.raw",
+          "Retrieval_3_replicate_2.raw"
+        ],
+        "reason": {
+          "note": "pre-review fix for structure check and OpenMS conversion"
+        },
+        "values": [
+          {
+            "column": "comment[cleavage agent details]",
+            "from": "NT=Trypsin/P;AC=MS:1001313",
+            "to": "NT=Trypsin;AC=MS:1001251",
+            "cells": 24
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": "NT=Iodoacetamide (IAA);AC=PRIDE:0000598",
+            "to": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+            "cells": 24
+          }
+        ]
+      },
+      "note": "pre-review fix for structure and OpenMS conversion"
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T13:11:36Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g8401591",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "2b3376055952474b0a7ce70a8c475df0ce795ae1c63c26aa039fc6e04ae8d012",
+      "sha256_after": "2b3376055952474b0a7ce70a8c475df0ce795ae1c63c26aa039fc6e04ae8d012",
+      "evidence_sha256": "c03d2032dd30ed63fac2762fcb3888aabd34127476f7e9ca70e3f5605bb9488e",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "fc8d85a7bfb4cd40115c7fa94fd88e76ddc1d2ee3e8837ed198b16d6134921a7",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "evidence.json claim comment[proteomics data acquisition method]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

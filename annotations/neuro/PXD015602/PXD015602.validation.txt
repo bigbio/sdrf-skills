@@ -1,0 +1,25 @@
+$ parse_sdrf validate-sdrf -s PXD015602.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD015602.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD015602.sdrf.tsv --record evidence/pride.json --accession PXD015602
+PXD015602: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD015602.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD015602.sdrf.tsv -t2
+PROCESSING: ../../PXD015602.sdrf.tsv
+Factor columns: ['factor value[genetic modification]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (5): dict_keys(['doxycycline-inducible expression of V5-tagged PFN1 wild type', 'doxycycline-inducible expression of V5-tagged PFN1 C71G', 'doxycycline-inducible expression of V5-tagged PFN1 M114T', 'doxycycline-inducible expression of V5-tagged PFN1 G118V', 'doxycycline-inducible expression of V5 tag only (empty vector control)'])
+Files per condition: dict_values([3, 3, 3, 3, 3])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 15 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 15 times.
+SUCCESS (WARNINGS=2): ../../PXD015602.sdrf.tsv
+exit 0

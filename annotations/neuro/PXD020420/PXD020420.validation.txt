@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD020420.sdrf.tsv  -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: remote ischemic conditioning in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD020420.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD020420.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD020420.sdrf.tsv --record evidence/pride.json --accession PXD020420
+PXD020420: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD020420/PXD020420.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[depletion]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[sample group]']
+Conditions (4): dict_keys(['normal|remote ischemic conditioning', 'traumatic brain injury|remote ischemic conditioning', 'normal|not applicable', 'traumatic brain injury|not applicable'])
+Files per condition: dict_values([8, 13, 8, 10])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 39 times.
+SUCCESS (WARNINGS=1): /home/user/sdrf-skills/annotations/neuro/PXD020420/PXD020420.sdrf.tsv
+exit 0

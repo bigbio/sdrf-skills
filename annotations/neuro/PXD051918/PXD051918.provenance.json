@@ -1,0 +1,74 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD051918",
+  "artifact": "PXD051918.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T19:21:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g09cb67a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "6cc448ddc84ea28a20462110eeb0b5d0c8da805e3ac517e4debece476c13fec0",
+      "evidence_sha256": "d0eb5cf05ff8063125f665a465e8de861be005e14355ab7a9634bdfea0eda487"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T20:04:27Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7e29704",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "6cc448ddc84ea28a20462110eeb0b5d0c8da805e3ac517e4debece476c13fec0",
+      "sha256_after": "6cc448ddc84ea28a20462110eeb0b5d0c8da805e3ac517e4debece476c13fec0",
+      "evidence_sha256": "d0eb5cf05ff8063125f665a465e8de861be005e14355ab7a9634bdfea0eda487",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "9b18b7d2b2e79717288e9ce60b16c4a97c23ddfc9fa847579a48750eefa36eed",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "collision_energy",
+            "location": "comment[collision energy], all rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "strain",
+            "location": "characteristics[strain or breed] (and cell type), all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[ms2 mass analyzer] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest_sources",
+            "location": "evidence manifest sources/limitations",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

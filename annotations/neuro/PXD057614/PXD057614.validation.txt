@@ -1,0 +1,21 @@
+$ parse_sdrf validate-sdrf -s PXD057614.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t dia-acquisition
+Everything seems to be fine. Well done.
+exit=0
+$ sdrf-tools structure PXD057614.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s PXD057614.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['not available', 'normal', 'Alzheimer disease'])
+Files per condition: dict_values([2, 12, 12])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 26 times.
+SUCCESS (WARNINGS=1): PXD057614.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD057614.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD057614.sdrf.tsv --record evidence/pride.json --accession PXD057614
+PXD057614: every annotated value agrees with the deposit record.
+exit=0

@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD026879.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD026879.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD026879.sdrf.tsv -t2
+PROCESSING: PXD026879.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (1): dict_keys(['Homo sapiens|hypothalamus|not available|pooled|pooled|normal|tissue|not available|not available|adult|pooled'])
+Files per condition: dict_values([22])
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 22 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 22 times.
+SUCCESS (WARNINGS=2): PXD026879.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD026879.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD026879.sdrf.tsv --record evidence/pride.json --accession PXD026879
+PXD026879: every annotated value agrees with the deposit record.
+exit 0

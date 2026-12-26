@@ -1,0 +1,305 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD069437",
+  "artifact": "PXD069437.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T17:19:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g5311f54",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "97ad06be6f37ac86734964c81f6b459a7c31cdec00eebfa142addb2e742fc358",
+      "evidence_sha256": "c155d88053696cc0d7ec69a76f77e30e280cb19f6ffdaf96085d776228f09a58"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T18:00:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g213f287",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "97ad06be6f37ac86734964c81f6b459a7c31cdec00eebfa142addb2e742fc358",
+      "sha256_after": "97ad06be6f37ac86734964c81f6b459a7c31cdec00eebfa142addb2e742fc358",
+      "evidence_sha256": "c155d88053696cc0d7ec69a76f77e30e280cb19f6ffdaf96085d776228f09a58",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "adbfea7b39b328ce7df1903f95cc50ad505a9b009e21caa6380cbc0b149c5a32",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters] NT=Label:13C(6) (K) and NT=Label:13C(6)15N(4) (R), rows 1-261",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters], rows 1-261 (no 13C(6)15N(2) Lys column)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "rows for MK_MAYO_Insol_MF-CBD-215 and -206, IMK_MGH_Insol_FTLD-1573 and -1593",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "demographics",
+            "location": "characteristics[post mortem interval] PSP_16; characteristics[braak stage] AD_17",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "spiked_compound",
+            "location": "characteristics[spiked compound] (absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T18:11:43Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g90a5a5e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "97ad06be6f37ac86734964c81f6b459a7c31cdec00eebfa142addb2e742fc358",
+      "sha256_after": "75e8f706ce243548bc7833d518208e20e63a542d3818a7412778265f566acb42",
+      "evidence_sha256": "dc72c1d9dbea8b0450afd11e4b3da92dc12bcde32b50a0593d65ff25ec54aad6",
+      "changes": {
+        "columns": [
+          "characteristics[spiked compound]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 1566,
+        "runs": [
+          "20210712_MK_MGH_Insol.wiff",
+          "20210726_MK_Insol_Reinject.wiff",
+          "20210804_MK_MGH_Soluble.wiff"
+        ],
+        "values": [
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 0,
+            "header": true,
+            "from": null,
+            "to": "characteristics[spiked compound]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "spike"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 0,
+            "from": null,
+            "to": "CT=protein;CN=FLEXITau heavy full-length Tau standard;SP=Homo sapiens",
+            "cells": 261,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "spike"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 1,
+            "header": true,
+            "from": null,
+            "to": "characteristics[spiked compound]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "spike"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 1,
+            "from": null,
+            "to": "CT=peptide;CN=AQUA 3R peptide;PS=VQIVYKPVDLSK",
+            "cells": 261,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "spike"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 2,
+            "header": true,
+            "from": null,
+            "to": "characteristics[spiked compound]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "spike"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 2,
+            "from": null,
+            "to": "CT=peptide;CN=AQUA FLEX peptide",
+            "cells": 261,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "spike"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": "NT=Label:13C(6);AC=UNIMOD:188;TA=K;MT=Fixed",
+            "to": "NT=Label:13C(6);AC=UNIMOD:188;TA=K;MT=Variable",
+            "cells": 261,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": "NT=Label:13C(6)15N(4);AC=UNIMOD:267;TA=R;MT=Fixed",
+            "to": "NT=Label:13C(6)15N(4);AC=UNIMOD:267;TA=R;MT=Variable",
+            "cells": 261,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 4,
+            "header": true,
+            "from": null,
+            "to": "comment[modification parameters]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 4,
+            "from": null,
+            "to": "NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable",
+            "cells": 261,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "mods"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Heavy standard labels variable and 13C6 15N2 Lys added; spiked compounds named; sample-list, PMI and Braak disagreements recorded as conflicts in the manifest."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T18:24:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g1b93e37",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "75e8f706ce243548bc7833d518208e20e63a542d3818a7412778265f566acb42",
+      "sha256_after": "75e8f706ce243548bc7833d518208e20e63a542d3818a7412778265f566acb42",
+      "evidence_sha256": "dc72c1d9dbea8b0450afd11e4b3da92dc12bcde32b50a0593d65ff25ec54aad6",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "e2d3f75e359864b5e453cf4132dc309c74760352f0a387fe655c003a34eca2f0",
+        "findings": []
+      }
+    }
+  ]
+}

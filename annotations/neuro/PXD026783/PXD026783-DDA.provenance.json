@@ -1,0 +1,224 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD026783",
+  "artifact": "PXD026783-DDA.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T08:22:44Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gd1407d5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "5f406bf7a5963ab9beb79c41a372974e377f2abc6059273d4765af54d192ab71",
+      "evidence_sha256": "2de72740de69114ebb01ad3f2d15fe32f8d5a5d0049083fb5a4a07ea72bc6c43"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T08:58:50Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g32723ac",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "5f406bf7a5963ab9beb79c41a372974e377f2abc6059273d4765af54d192ab71",
+      "sha256_after": "5f406bf7a5963ab9beb79c41a372974e377f2abc6059273d4765af54d192ab71",
+      "evidence_sha256": "2de72740de69114ebb01ad3f2d15fe32f8d5a5d0049083fb5a4a07ea72bc6c43",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "4fea2b86318e636dbe6a5bacabf45fe96f2190b681ac4b86c2e5540ad616c713",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "age",
+            "location": "characteristics[age] (column absent), all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "dissociation",
+            "location": "comment[dissociation method]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sampling_time",
+            "location": "characteristics[sampling time]",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T09:13:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g358bbaa",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "5f406bf7a5963ab9beb79c41a372974e377f2abc6059273d4765af54d192ab71",
+      "sha256_after": "41792c5cdb4a2c0d545f84d49adfdef26c49d2e599e63c16b50819a561f25226",
+      "evidence_sha256": "ecff0ed50bfc861c18e4c7ed59b4a5630ffb65997b8da9978cbe20ed87abc326",
+      "changes": {
+        "columns": [
+          "characteristics[sampling time]",
+          "characteristics[age]",
+          "comment[dissociation method]"
+        ],
+        "cells_changed": 3,
+        "runs": [
+          "Rat_Retina_pONT_DDA_combined.wiff"
+        ],
+        "values": [
+          {
+            "column": "characteristics[sampling time]",
+            "from": "not available",
+            "to": "2 week",
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "sampling"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[age]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "age"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": null,
+            "to": "3M",
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "age"
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "header": true,
+            "from": null,
+            "to": "comment[dissociation method]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "dissoc"
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "from": null,
+            "to": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "dissoc"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T09:19:25Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g358bbaa",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "41792c5cdb4a2c0d545f84d49adfdef26c49d2e599e63c16b50819a561f25226",
+      "sha256_after": "41792c5cdb4a2c0d545f84d49adfdef26c49d2e599e63c16b50819a561f25226",
+      "evidence_sha256": "ecff0ed50bfc861c18e4c7ed59b4a5630ffb65997b8da9978cbe20ed87abc326",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "b5dec46c9156c475f148b55738d9bcef48ec7465ca531f02433a22e886b4cd2e",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "dissociation_evidence",
+            "location": "evidence claim 'dissoc'",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease_conflict",
+            "location": "characteristics[disease]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings_conflict",
+            "location": "comment[modification parameters]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD014138.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: CD-1 (Swiss RjOrl) in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD014138.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ rm -rf work/openms && mkdir -p work/openms && cd work/openms && parse_sdrf convert-openms -s ../../PXD014138.sdrf.tsv -t2
+PROCESSING: ../../PXD014138.sdrf.tsv
+Factor columns: ['factor value[age]', 'factor value[organism part]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (32): dict_keys(['3W|liver|80S monosome fraction', '3W|liver|polysome fraction', '3W|cerebellum|80S monosome fraction', '3W|cerebellum|polysome fraction', '3W|cerebral cortex|80S monosome fraction', '3W|cerebral cortex|polysome fraction', '3W|hippocampus|80S monosome fraction', '3W|hippocampus|polysome fraction', '4M|liver|80S monosome fraction', '4M|liver|polysome fraction', '4M|cerebral cortex|80S monosome fraction', '4M|cerebral cortex|polysome fraction', '4M|cerebellum|80S monosome fraction', '4M|cerebellum|polysome fraction', '4M|hippocampus|80S monosome fraction', '4M|hippocampus|polysome fraction', '7M|liver|80S monosome fraction', '7M|liver|polysome fraction', '7M|cerebral cortex|80S monosome fraction', '7M|cerebral cortex|polysome fraction', '7M|cerebellum|80S monosome fraction', '7M|cerebellum|polysome fraction', '7M|hippocampus|80S monosome fraction', '7M|hippocampus|polysome fraction', '12M|liver|80S monosome fraction', '12M|liver|polysome fraction', '12M|hippocampus|80S monosome fraction', '12M|hippocampus|polysome fraction', '12M|cerebellum|80S monosome fraction', '12M|cerebellum|polysome fraction', '12M|cerebral cortex|80S monosome fraction', '12M|cerebral cortex|polysome fraction'])
+Files per condition: dict_values([4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 131 times.
+SUCCESS (WARNINGS=1): ../../PXD014138.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD014138.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD014138.sdrf.tsv --record evidence/pride.json --accession PXD014138
+PXD014138: every annotated value agrees with the deposit record.
+
+exit code: 0
+

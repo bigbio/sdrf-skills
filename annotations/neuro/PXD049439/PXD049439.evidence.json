@@ -1,0 +1,354 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD049439.sdrf.tsv",
+ "dataset": "PXD049439",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json (deposited file names)"
+  },
+  {
+   "id": "report",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/ (Amyg_WTvKO_MvF_rerun.tsv, first 60 MB read and then removed)"
+  },
+  {
+   "id": "method",
+   "kind": "raw-file",
+   "location": "evidence/meta/ (method and SampleInfo.xml from LB_NG_Amyg_F18KO_2 .d.zip)"
+  },
+  {
+   "id": "ont",
+   "kind": "ontology",
+   "location": "OLS via sdrf-tools ols"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11634734.1/ACEL-23-e14314-s001.docx (text in evidence/supp/s001.txt)"
+  },
+  {
+   "id": "supptab",
+   "kind": "supplementary",
+   "location": "evidence/supp/ACEL-23-e14314-s002.xlsx"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[treatment] 18M rows",
+   "value": "circadian phenotyping and 10 min tube restraint stress",
+   "source_ids": [
+    "paper",
+    "supp"
+   ],
+   "evidence": "Methods and Fig. 1: aged male and female knockout and wild-type mice were in running-wheel cages (9 d LD, 7 h phase advance with 9 d re-entrainment, 9 d constant darkness) with a 10 min tube restraint; proteomics used these existing aged groups (n = 6/sex each). Restraint timing is given differently (end of DD at CT02; Fig. 1 caption: 48 h before the end of DD)."
+  },
+  {
+   "location": "characteristics[circadian time of harvest] 18M rows",
+   "value": "CT02 to CT04",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: euthanized within a 2 h window beginning at circadian time 02."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "67 .d.zip files",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Deposited files."
+  },
+  {
+   "location": "source name, characteristics[biological replicate] all rows",
+   "value": "file name group and number",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Names are LB_NG_<region>_<sex><age><genotype>_<n>; group sizes match the paper (5-6 aged per genotype and sex, 4-5 young)."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Mouse."
+  },
+  {
+   "location": "characteristics[organism part] and factor value[organism part] all rows",
+   "value": "amygdala / hippocampal formation",
+   "source_ids": [
+    "files",
+    "paper",
+    "ont"
+   ],
+   "evidence": "Paper: hippocampal tissue and amygdala; file names Amyg/Hippo."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Tissue pieces 1-4 mg."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No disease model is stated; Fkbp5 knockout and wild type."
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "3 and 18 months."
+  },
+  {
+   "location": "characteristics[age] and factor value[age] all rows",
+   "value": "3M / 18M",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "F3/M3 and F18/M18 in names; paper: proteomics at 18 months and 3 months.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "3M / 18M"
+     },
+     {
+      "source_id": "paper",
+      "value": "3M / 17-18M"
+     }
+    ],
+    "chosen": "3M / 18M",
+    "status": "resolved",
+    "rule": "sample",
+    "note": "The paper says mice were aged to 17 months before the study and analysed at 18 months.",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "3M / 17-18M"
+     }
+    ]
+   }
+  },
+  {
+   "location": "characteristics[sex] and factor value[sex] all rows",
+   "value": "male/female",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "M/F in names."
+  },
+  {
+   "location": "characteristics[strain or breed] all rows",
+   "value": "C57BL/6J",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "C57BL/6J background."
+  },
+  {
+   "location": "characteristics[genotype] and factor value[genotype] all rows",
+   "value": "Fkbp5 knockout / wild type",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "KO/WT in names."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "DIA-PASEF."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "timsTOF Pro",
+   "source_ids": [
+    "paper",
+    "pride",
+    "method"
+   ],
+   "evidence": "timsTOF_Pro in method configuration."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin and Lys-C",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "iST digest buffer with trypsin/LysC."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "LFQ."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No fractionation."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "paper",
+    "method"
+   ],
+   "evidence": "timsTOF collision cell."
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "20 eV;59 eV",
+   "source_ids": [
+    "method",
+    "paper"
+   ],
+   "evidence": "Ramp 20 eV at 1/K0 0.6 to 59 eV at 1.6 (method file and paper). The two values are the ramp ends."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl fixed; Oxidation and N-terminal Acetyl variable",
+   "source_ids": [
+    "report"
+   ],
+   "evidence": "DIA-NN precursors: UniMod:4 on every Cys-containing precursor, UniMod:35 and UniMod:1 on a subset. The paper states no modifications; no DIA-NN log is deposited."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "time-of-flight",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "TIMS-QTOF."
+  },
+  {
+   "location": "comment[scan window lower limit] all rows",
+   "value": "250",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "DIA-PASEF spanning 250-1425 m/z."
+  },
+  {
+   "location": "comment[scan window upper limit] all rows",
+   "value": "1425",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "DIA-PASEF spanning 250-1425 m/z."
+  },
+  {
+   "location": "comment[isolation window width] all rows",
+   "value": "25",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Mass width of 25 Da."
+  },
+  {
+   "location": "comment[ms min im] all rows",
+   "value": "0.7",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Ion mobility 0.7-1.40."
+  },
+  {
+   "location": "comment[ms max im] all rows",
+   "value": "1.4",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Ion mobility 0.7-1.40."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "SDRF specification."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "This annotation."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, vertebrates, dia-acquisition",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Mouse DIA."
+  },
+  {
+   "location": "assay name and technology type all rows",
+   "value": "MS",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Assay name is the file stem."
+  }
+ ],
+ "limitations": [
+  "Age is confounded with in-life handling: the 18M mice (48 rows) underwent running-wheel circadian phenotyping and restraint stress before harvest; the 3M wild-type mice were added for proteomics only.",
+  "The paper states no phenotyping, stress or harvest time for the 3M mice, so both columns are not available on those rows.",
+  "Supplement read for text and table titles (Figures S1-S10, Tables S1-S19): group-level results, no run or animal list.",
+  "20 of 67 deposited .d.zip files have no zip central directory (size an exact multiple of 4096 bytes) and appear truncated at upload: LB_NG_Amyg_F18KO_1_DIA_90m_10th_3ul_Slot1-40_4-28-2023_5687.d.zip, LB_NG_Amyg_F18KO_3_DIA_90m_10th_3ul_Slot1-22_5-1-2023_5719.d.zip, LB_NG_Amyg_F18WT_1_DIA_90m_10th_3ul_Slot1-41_4-28-2023_5685.d.zip, LB_NG_Amyg_F18WT_5_DIA_90m_10th_3ul_Slot1-14_5-4-2023_5749.d.zip, LB_NG_Amyg_F3WT_2_DIA_90m_10th_3ul_Slot1-51_4-30-2023_5707.d.zip, LB_NG_Amyg_F3WT_3_DIA_90m_10th_3ul_Slot1-24_5-2-2023_5723.d.zip, LB_NG_Amyg_F3WT_4_DIA_90m_10th_3ul_Slot1-33_5-3-2023_5737.d.zip, LB_NG_Amyg_M18KO_1_DIA_90m_10th_3ul_Slot1-37_4-27-2023_5674.d.zip, LB_NG_Amyg_M18KO_3_DIA_90m_10th_3ul_Slot1-19_5-1-2023_5712.d.zip, LB_NG_Amyg_M18KO_6_DIA_90m_10th_3ul_Slot1-16_5-4-2023_5754.d.zip, LB_NG_Amyg_M18WT_2_DIA_90m_10th_3ul_Slot1-47_4-29-2023_5698.d.zip, LB_NG_Amyg_M18WT_3_DIA_90m_10th_3ul_Slot1-20_5-1-2023_5714.d.zip, LB_NG_Amyg_M18WT_4_DIA_90m_10th_3ul_Slot1-29_5-2-2023_5728.d.zip, LB_NG_Amyg_M18WT_5_DIA_90m_10th_3ul_Slot1-11_5-3-2023_5742.d.zip, LB_NG_Amyg_M3WT_2_DIA_90m_10th_3ul_Slot1-48_4-29-2023_5700.d.zip, LB_NG_Hippo_F18KO_1_DIA_90m_10th_3ul_Slot1-13_5-6-2023_5772.d.zip, LB_NG_Hippo_F18KO_2_DIA_90m_10th_3ul_Slot1-22_5-7-2023_5786.d.zip, LB_NG_Hippo_F18WT_1_DIA_90m_10th_3ul_Slot1-14_5-6-2023_5774.d.zip, LB_NG_Hippo_M18WT_5_DIA_90m_10th_3ul_Slot1-45_5-11-2023_5823.d.zip, LB_NG_Hippo_M3WT_2_DIA_90m_10th_3ul_Slot1-21_5-7-2023_5783.d.zip",
+  "Method details (collision energy ramp) were read from one intact run only (Amyg_F18KO_2).",
+  "Acquisition date is not written: it was not read from the raw files of every run.",
+  "DIA-NN mass tolerances are not stated (no log deposited).",
+  "Whether amygdala and hippocampus samples with the same number come from the same mouse is not stated, so no individual column is written."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[modification parameters]",
+   "reason": "taken from the report precursors, not from a search log",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ]
+}

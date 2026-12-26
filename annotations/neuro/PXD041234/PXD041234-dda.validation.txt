@@ -1,0 +1,18 @@
+$ parse_sdrf validate-sdrf -s PXD041234-dda.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD041234-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD041234-dda.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD041234-dda.sdrf.tsv --record evidence/pride.json --accession PXD041234
+PXD041234: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD041234-dda.sdrf.tsv -t2
+exit 1
+ValueError: Error: Cannot read precursor mass tolerance: not available

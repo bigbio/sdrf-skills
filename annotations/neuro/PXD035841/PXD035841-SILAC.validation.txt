@@ -1,0 +1,16 @@
+$ parse_sdrf validate-sdrf -s PXD035841-SILAC.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 4 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 4 times.
+SUCCESS (WARNINGS=3): ../../PXD035841-SILAC.sdrf.tsv
+$ sdrf-tools rules
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

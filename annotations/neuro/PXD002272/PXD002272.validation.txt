@@ -1,0 +1,32 @@
+$ parse_sdrf validate-sdrf -s PXD002272.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: C57BL/6NCrl in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD002272.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ mkdir -p work/om && cp PXD002272.sdrf.tsv work/om/ && cd work/om && parse_sdrf convert-openms -s PXD002272.sdrf.tsv -t2
+PROCESSING: PXD002272.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[organism part]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[sample material]', 'characteristics[stress condition]']
+Conditions (7): dict_keys(['normal|CA1 field of hippocampus|Drug Vehicle', 'not available|brain|not available', 'post-traumatic stress disorder|CA1 field of hippocampus|Drug Vehicle', 'normal|prelimbic area|Drug Vehicle', 'post-traumatic stress disorder|prelimbic area|Drug Vehicle', 'post-traumatic stress disorder|prelimbic area|fluoxetine', 'post-traumatic stress disorder|CA1 field of hippocampus|fluoxetine'])
+Files per condition: dict_values([10, 60, 10, 10, 10, 10, 10])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 120 times.
+WARNING: "Modification not found in Unimod; it is left out of the OpenMS parameters: NT=15N isotopomer shift;TA=K,R;MT=Variable;MM=-0.99970" occurred 120 times.
+SUCCESS (WARNINGS=2): PXD002272.sdrf.tsv
+exit 0
+
+$ sdrf-tools reconcile PXD002272.sdrf.tsv --record evidence/pride.json --accession PXD002272
+PXD002272: every annotated value agrees with the deposit record.
+exit 0
+
+$ sdrf-tools rules PXD002272.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+

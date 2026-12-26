@@ -1,0 +1,121 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD044942",
+  "artifact": "PXD044942-apms.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T08:21:17Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gd1407d5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "36811bd89911ca3f1a908c941adc0a7adef5ae851aca9855a8460d982e2d78f8",
+      "evidence_sha256": "1772307aa61945fa0deca66496d68c80985508f47494390d3a83abf2644ccdfc"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T08:26:25Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gd1407d5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "36811bd89911ca3f1a908c941adc0a7adef5ae851aca9855a8460d982e2d78f8",
+      "sha256_after": "0ac1565f568c772a307d9ca7325dc928de923f048f4c528b0ea989052f43409d",
+      "evidence_sha256": "1772307aa61945fa0deca66496d68c80985508f47494390d3a83abf2644ccdfc",
+      "changes": {
+        "columns": [
+          "comment[alkylation reagent]"
+        ],
+        "cells_changed": 12,
+        "runs": [
+          "lu113055_20230424131005.raw",
+          "lu113055_20230424142218.raw",
+          "lu113055_20230424153419.raw",
+          "lu113057.raw",
+          "lu113058.raw",
+          "lu113059.raw",
+          "lu113061.raw",
+          "lu113062.raw",
+          "lu113063.raw",
+          "lu113065.raw",
+          "lu113066.raw",
+          "lu113067.raw"
+        ],
+        "reason": {
+          "note": "dropped the empty alkylation reagent column before first review"
+        },
+        "values": [
+          {
+            "column": "comment[alkylation reagent]",
+            "header": true,
+            "from": "comment[alkylation reagent]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": "not available",
+            "to": null,
+            "cells": 12
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T08:53:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g969d417",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0ac1565f568c772a307d9ca7325dc928de923f048f4c528b0ea989052f43409d",
+      "sha256_after": "0ac1565f568c772a307d9ca7325dc928de923f048f4c528b0ea989052f43409d",
+      "evidence_sha256": "1772307aa61945fa0deca66496d68c80985508f47494390d3a83abf2644ccdfc",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "a6a561af11673b7f884254d1295c604ff29166f7dcb85531ea31acf2825fc99d",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "alkylation_reagent",
+            "location": "header: comment[alkylation reagent] / comment[reduction reagent]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "evidence.json limitations and claim comment[sdrf template]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "lysosome_tag",
+            "location": "characteristics[lysosome tag] rows 1-12",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

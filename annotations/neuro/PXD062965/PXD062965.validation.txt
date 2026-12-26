@@ -1,0 +1,20 @@
+$ parse_sdrf validate-sdrf -s PXD062965.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+WARNING: Term: mixed C57BL/6N x C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD062965.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD062965.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD062965.sdrf.tsv -t2
+Conditions (2): dict_keys(['wild type', 'Stat1-/-'])
+Files per condition: dict_values([10, 10])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 20 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 20 times.
+SUCCESS (WARNINGS=2): ../../PXD062965.sdrf.tsv
+exit 0

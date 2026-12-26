@@ -1,0 +1,391 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD015571.sdrf.tsv",
+ "dataset": "PXD015571",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "wp",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/03/PXD015571/SEARCH_wholeproteome.zip"
+  },
+  {
+   "id": "sec",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/03/PXD015571/SEARCH_secretome.zip"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "work/rawsum.json"
+  },
+  {
+   "id": "ev1",
+   "kind": "supplementary",
+   "location": "evidence/dl/EMBR-21-e48204-s005.xlsx"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "characteristics[organism] rows all",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "human iPSC-derived cerebral organoids"
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism part] rows all",
+   "value": "brain",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "cerebral organoids (cortex model); conditioned medium comes from the same kind of culture"
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[disease] rows all",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "control iPSC line from foreskin fibroblasts and its isogenic CRISPR knockout; PH is the disease of the patients, not of the donor"
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[sex] rows all",
+   "value": "male",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "iPSCs reprogrammed from foreskin fibroblasts"
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[sample material] rows all",
+   "value": "lysate or secretome",
+   "source_ids": [
+    "files",
+    "wp",
+    "sec",
+    "paper"
+   ],
+   "evidence": "_S runs are the secretome search; others the whole proteome search"
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[genotype] rows all",
+   "value": "ECE2 knockout or wild type",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "C = isogenic control, KO = ECE2 knockout"
+  },
+  {
+   "id": "c7",
+   "location": "factor value[genotype] rows all",
+   "value": "per group",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "copy of genotype"
+  },
+  {
+   "id": "c8",
+   "location": "factor value[sample material] rows all",
+   "value": "per group",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "copy of sample material"
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[biological replicate] rows all",
+   "value": "1-2 (organoid batch b1, b2)",
+   "source_ids": [
+    "ev1",
+    "paper",
+    "files"
+   ],
+   "evidence": "Dataset EV1 Key sheet: measured in 3 replicates each from 2 batches of COs (columns 1C1..2KO3); Methods: 20 organoids per condition and batch combined for MS. Secretome runs follow the same b1/b2 and 1-3 naming.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "ev1",
+      "locator": "Key sheet",
+      "value": "1-2 (organoid batch b1, b2)"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Figure 6 legend",
+      "value": "3 batches"
+     }
+    ],
+    "chosen": "1-2 (organoid batch b1, b2)",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "3 batches"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved",
+    "note": "EV1 describes the deposited MS runs, which name two batches; no third batch is deposited."
+   }
+  },
+  {
+   "id": "c10",
+   "location": "comment[technical replicate] rows all",
+   "value": "1-3; 4 for the unsearched b1S_KO3.raw",
+   "source_ids": [
+    "ev1",
+    "files",
+    "sec"
+   ],
+   "evidence": "three replicate runs per condition and batch (EV1); the timestamped b1S_KO3 file is the searched replicate 3, b1S_KO3.raw is an extra unsearched injection numbered 4"
+  },
+  {
+   "id": "c11",
+   "location": "comment[instrument] rows all",
+   "value": "Q Exactive Plus",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "instrument method in every raw file; paper says Q Exactive Plus",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "paper",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "chosen": "Q Exactive Plus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "c12",
+   "location": "comment[cleavage agent details] rows all",
+   "value": "Lys-C and Trypsin",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "LysC pre-digest then trypsin"
+  },
+  {
+   "id": "c13",
+   "location": "comment[proteomics data acquisition method] rows all",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "dd-MS2 top 12"
+  },
+  {
+   "id": "c14",
+   "location": "comment[modification parameters] rows all",
+   "value": "Carbamidomethyl C fixed; Oxidation M and Acetyl protein N-term variable",
+   "source_ids": [
+    "wp",
+    "sec"
+   ],
+   "evidence": "parameters.txt and msms.txt Modifications column of both searches"
+  },
+  {
+   "id": "c15",
+   "location": "comment[fragment mass tolerance] rows all",
+   "value": "20 ppm",
+   "source_ids": [
+    "wp",
+    "sec"
+   ],
+   "evidence": "MS/MS tol. (FTMS) 20 ppm"
+  },
+  {
+   "id": "c16",
+   "location": "comment[dissociation method] rows all",
+   "value": "HCD",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "HCD fragmentation"
+  },
+  {
+   "id": "c17",
+   "location": "comment[collision energy] rows all",
+   "value": "27 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "(N)CE 27"
+  },
+  {
+   "id": "c18",
+   "location": "comment[reduction reagent] rows all",
+   "value": "DTT",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "reduced with DTT"
+  },
+  {
+   "id": "c19",
+   "location": "comment[data file] rows all",
+   "value": "deposited raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "25 raw files"
+  },
+  {
+   "id": "c119",
+   "location": "comment[label] rows all",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "no isotopic or isobaric labelling described; one sample per run"
+  },
+  {
+   "id": "c120",
+   "location": "comment[fraction identifier] rows all",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "one unfractionated injection per sample"
+  },
+  {
+   "id": "src-name",
+   "location": "source name rows all",
+   "value": "condition, material, batch",
+   "source_ids": [
+    "ev1",
+    "paper",
+    "files"
+   ],
+   "evidence": "one biological sample per condition, material and organoid batch"
+  },
+  {
+   "id": "pool-lys",
+   "location": "characteristics[pooled sample] lysate rows",
+   "value": "pooled",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "20 organoids per condition and batch were combined for MS"
+  },
+  {
+   "id": "age-lys",
+   "location": "characteristics[organoid age] lysate rows",
+   "value": "60 days",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "60-day-old COs for MS of lysates"
+  },
+  {
+   "id": "age-sec",
+   "location": "characteristics[organoid age] secretome rows",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "secretome organoid age differs between Methods and Figure 6C legend",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Methods, secretome analysis",
+      "value": "60 days"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Figure 6C legend",
+      "value": "55 days"
+     }
+    ],
+    "chosen": "not available",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "60 days"
+     },
+     {
+      "source_id": "paper",
+      "value": "55 days"
+     }
+    ],
+    "rule": "preparation",
+    "status": "unresolved",
+    "note": "same source gives both values"
+   }
+  }
+ ],
+ "limitations": [
+  "Alkylation reagent is not named in the paper.",
+  "Phosphosite analysis is described but no search with Phospho (STY) is deposited; it is not listed as a modification.",
+  "Precursor tolerance is not written in parameters.txt (MaxQuant default) and is omitted.",
+  "Whether secretome and lysate replicates come from the same organoid cultures is not stated.",
+  "The iPSC line has no name in the paper (reference 28).",
+  "Dataset EV1 states 3 replicates each from 2 batches; the figure legends say n = 3 batches.",
+  "EV1 covers the lysate; the same batch and replicate reading is applied to the secretome runs from their file names.",
+  "The b2C3 whole-proteome run is deposited but absent from the MaxQuant result.",
+  "Pooling of the secretome samples is not stated.",
+  "Supplementary PDF (Appendix) was only partly retrievable (truncated download)."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "batch count differs between EV1 (2) and figure legends (3); secretome replicate structure read from file names"
+  },
+  {
+   "column": "comment[technical replicate]",
+   "reason": "the unsearched KO3 injection is numbered 4"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD033147.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Invalid value 'SN=VC1166;SN=VC1167;SN=VC1168;SN=VC1169;SN=VC1170;SN=VC1171' - must be one of the allowed values
+WARNING: Term: Fusobacterium nucleatum infection with ligature-induced periodontitis in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: sterile broth without ligature (uninfected control) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: B6 congenic 5XFAD in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD033147.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD033147/PXD033147.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD033147/PXD033147.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]']
+Conditions (3): dict_keys(['Fusobacterium nucleatum infection with ligature-induced periodontitis', 'sterile broth without ligature (uninfected control)', 'not applicable'])
+Files per condition: dict_values([72, 72, 24])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 168 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 336 times.
+SUCCESS (WARNINGS=2): /home/user/sdrf-skills/annotations/neuro/PXD033147/PXD033147.sdrf.tsv
+exit 0
+$ sdrf-tools reconcile PXD033147.sdrf.tsv --record evidence/pride.json --accession PXD033147
+PXD033147: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD033147.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

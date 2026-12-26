@@ -1,0 +1,21 @@
+$ parse_sdrf validate-sdrf -s PXD041234.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: onfekafusp alfa and lomustine in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD041234.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD041234.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD041234.sdrf.tsv --record evidence/pride.json --accession PXD041234
+PXD041234: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 9 of 36 run names mark a control arm, but every row asserts 'glioblastoma'  [20210830_007_ICK_EndoCells_ctrl_4_S312784.d]
+exit 1
+$ parse_sdrf convert-openms -s PXD041234.sdrf.tsv -t2
+exit 1
+ValueError: Error: Cannot read precursor mass tolerance: not available

@@ -1,0 +1,43 @@
+$ sdrf-tools build --samples work/samples.tsv --technical work/technical.tsv --files evidence/files.json -t ms-proteomics@2.0.0 -t human@1.1.0 -t dia-acquisition@1.1.0 -o PXD068184.sdrf.tsv
+wrote PXD068184.sdrf.tsv: 170 rows x 34 columns
+exit 0
+$ parse_sdrf validate-sdrf -s PXD068184.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD068184.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD068184/PXD068184.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD068184/PXD068184.sdrf.tsv
+Factor columns: ['factor value[disease subtype]', 'factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[recruitment site]', 'characteristics[sample material]']
+Conditions (4): dict_keys(['not applicable|normal', 'idiopathic|Parkinson disease', 'E46K-associated|Parkinson disease', 'LRRK2-associated|Parkinson disease'])
+Files per condition: dict_values([87, 75, 1, 7])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 170 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 170 times.
+SUCCESS (WARNINGS=2): /home/user/sdrf-skills/annotations/neuro/PXD068184/PXD068184.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD068184.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD068184.sdrf.tsv --record evidence/pride.json --accession PXD068184
+PXD068184: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  instrument_cannot_write_these_files (comment[instrument]): timsTOF Pro is a bruker instrument and cannot produce .raw files  [230331_230214C_Acera_1_S1-A1_1_7965.d.rar.RAW]
+exit 1
+# round 1 repair (SDRF unchanged)
+$ parse_sdrf validate-sdrf -s PXD068184.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD068184.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD068184.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

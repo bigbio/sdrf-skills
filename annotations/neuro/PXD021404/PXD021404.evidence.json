@@ -1,0 +1,276 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD021404.sdrf.tsv",
+ "dataset": "PXD021404",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "wiff",
+   "kind": "raw-file",
+   "location": "evidence/wiff_headers.tsv"
+  },
+  {
+   "id": "mrk",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/07/PXD021404/iPSC_WT_to_iPSC_CHIP_KO-Proteins2ndanalysis.mrkvw"
+  },
+  {
+   "id": "lib1",
+   "kind": "search-output",
+   "location": "evidence/iPSC_library_all_ProteinSummary.txt"
+  },
+  {
+   "id": "cvcl",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_AW97"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism] (all rows unless the evidence says otherwise)",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organism; paper: patient-derived human iPSC AST23."
+  },
+  {
+   "location": "characteristics[organism part], characteristics[sampling site], characteristics[cell type], characteristics[material type] (all rows unless the evidence says otherwise)",
+   "value": "cerebral cortex / dermis / cerebral cortex neuron / cell (neuron rows); dermis / dermis / pluripotent stem cell / cell line (iPSC rows)",
+   "source_ids": [
+    "paper",
+    "cvcl",
+    "ols"
+   ],
+   "evidence": "Neuron rows: iPSC-derived cortical neurons harvested at day 80 (paper, Cortical differentiation). The anatomical identity is that of the in vitro differentiated cells. iPSC rows: undifferentiated iPSC derived from skin dermis fibroblasts (Cellosaurus CVCL_AW97, derived from site)."
+  },
+  {
+   "location": "characteristics[disease], characteristics[age], characteristics[sex], characteristics[developmental stage], characteristics[individual] (all rows unless the evidence says otherwise)",
+   "value": "autosomal dominant Parkinson disease 4 (MONDO:0011562); 55Y; female; adult; AST23",
+   "source_ids": [
+    "paper",
+    "cvcl"
+   ],
+   "evidence": "Paper: AST23 (female) iPSC from a patient with Parkinson disease and dementia with SNCA triplication. Cellosaurus EDi001-A (synonyms AST22; AST23): female, 55Y, Parkinson disease 4, SNCA triplication. Developmental stage adult follows from age 55Y. All lines derive from this one donor."
+  },
+  {
+   "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name] (all rows unless the evidence says otherwise)",
+   "value": "EDi001-A CVCL_AW97 (parental); AST23 CRISPR/Cas9 control and AST23-CHIPKO without accession",
+   "source_ids": [
+    "paper",
+    "cvcl"
+   ],
+   "evidence": "Paper Key Resources: AST23 parental, CRISPR/Cas9 control (CHIP WT) and CHIP KO (AST23-CHIPKO). The edited lines have no Cellosaurus entry. In the pooled library rows the cell line is the donor line of the pooled derivatives and no accession is given."
+  },
+  {
+   "location": "characteristics[genotype], factor value[genotype] (all rows unless the evidence says otherwise)",
+   "value": "parental wild type / CRISPR/Cas9 control wild type / STUB1 knockout; not available for the pooled library",
+   "source_ids": [
+    "files",
+    "wiff",
+    "mrk",
+    "paper"
+   ],
+   "evidence": "Deposited names give P_WT, WT, CHIP_KO. Recorded acquisition names number the neuron samples 1-9; MarkerView comparisons and the paper figure 2 legend give P = 1,4,7, WT = 2,5,8, KO = 3,6,9, matching the deposited names file by file. STUB1 encodes CHIP."
+  },
+  {
+   "location": "factor value[cell type] (all rows unless the evidence says otherwise)",
+   "value": "cerebral cortex neuron / pluripotent stem cell",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Two screens: iPSC and cortical neurons."
+  },
+  {
+   "location": "characteristics[cell type], factor value[cell type] (all rows unless the evidence says otherwise)",
+   "value": "pluripotent stem cell (1stanalysis files)",
+   "source_ids": [
+    "files",
+    "paper",
+    "wiff",
+    "lib1"
+   ],
+   "evidence": "1stanalysis files: deposit names and result files say iPSC; recorded sample names say TH_CD_Sy5y. The 1stanalysis library identifies L1TD1, LIN28A, DPPA4 and POU5F1 (and also PHOX2B).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "pluripotent stem cell (1stanalysis files)"
+     },
+     {
+      "source_id": "wiff",
+      "value": "SH-SY5Y neuroblastoma cell"
+     }
+    ],
+    "chosen": "pluripotent stem cell (1stanalysis files)",
+    "rejected": [
+     {
+      "source_id": "wiff",
+      "value": "SH-SY5Y neuroblastoma cell"
+     }
+    ],
+    "status": "resolved",
+    "rule": "sample",
+    "note": "Deposit file and result names and the paper (PXD021404 is the iPSC screen; SH-SY5Y data are PXD016299) outrank the acquisition sample name. Should be confirmed by the submitters."
+   }
+  },
+  {
+   "location": "characteristics[biological replicate], characteristics[pooled sample], source name (all rows unless the evidence says otherwise)",
+   "value": "replicate 1-3 (neurons), 1-2 (iPSC), pooled (iPSC library)",
+   "source_ids": [
+    "files",
+    "wiff",
+    "paper"
+   ],
+   "evidence": "Deposited name index {group}_{biorep}_{techrep}. iPSC 1stanalysis has two biological replicates per genotype (recorded samples 7-10). The 1stanalysis library runs lib1-lib3 are recorded as library injections; paper: library from an equimolar pool of all samples."
+  },
+  {
+   "location": "comment[technical replicate] (all rows unless the evidence says otherwise)",
+   "value": "1-3; 1 for neuron library runs",
+   "source_ids": [
+    "files",
+    "paper",
+    "wiff"
+   ],
+   "evidence": "Each biological replicate was measured three times (paper, SWATH-MS analysis). Each neuron sample has one IDA run; the three lib runs of the pool are numbered 1-3."
+  },
+  {
+   "location": "source name, assay name, comment[data file], comment[fraction identifier], comment[label] (all rows unless the evidence says otherwise)",
+   "value": "one unfractionated label-free run per file",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Label-free SWATH-MS; no fractionation."
+  },
+  {
+   "location": "characteristics[genotype], source name (all rows unless the evidence says otherwise)",
+   "value": "neuron library run N is neuron sample N",
+   "source_ids": [
+    "wiff",
+    "paper"
+   ],
+   "evidence": "iPSC_library_all_{N}2ndanalysis were recorded as IDA_..._stem_cell_N and acquired between the SWATH triplicates of sample N and the next sample.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "wiff",
+      "value": "neuron library run N is neuron sample N"
+     },
+     {
+      "source_id": "paper",
+      "value": "equimolar pool of all samples"
+     }
+    ],
+    "chosen": "neuron library run N is neuron sample N",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "equimolar pool of all samples"
+     }
+    ],
+    "status": "resolved",
+    "rule": "design",
+    "note": "Per-run acquisition record outranks the generic methods sentence for these nine runs."
+   }
+  },
+  {
+   "location": "comment[instrument] (all rows unless the evidence says otherwise)",
+   "value": "TripleTOF 5600",
+   "source_ids": [
+    "wiff",
+    "paper"
+   ],
+   "evidence": "Every wiff log names TripleTOF 5600; the paper names TripleTOF 5600+.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "wiff",
+      "value": "TripleTOF 5600"
+     },
+     {
+      "source_id": "paper",
+      "value": "TripleTOF 5600+"
+     }
+    ],
+    "chosen": "TripleTOF 5600",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "TripleTOF 5600+"
+     }
+    ],
+    "status": "resolved",
+    "rule": "acquisition",
+    "note": "Raw file header taken."
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method], comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width] (all rows unless the evidence says otherwise)",
+   "value": "SWATH files: DIA, 400, 1200, 12; library files: DDA",
+   "source_ids": [
+    "paper",
+    "wiff"
+   ],
+   "evidence": "Paper: 67 SWATH windows 12 Da wide over 400-1200; library in IDA mode. Recorded methods are SWATH_170min_67w and IDA_170min."
+  },
+  {
+   "location": "comment[acquisition date] (all rows unless the evidence says otherwise)",
+   "value": "per run",
+   "source_ids": [
+    "wiff"
+   ],
+   "evidence": "Date of the checksum timestamp in each wiff header (evidence/wiff_headers.tsv)."
+  },
+  {
+   "location": "comment[cleavage agent details], comment[reduction reagent], comment[alkylation reagent], comment[modification parameters] (all rows unless the evidence says otherwise)",
+   "value": "Trypsin; TCEP; iodoacetamide; Carbamidomethyl C fixed",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Paper sample preparation and ProteinPilot search: trypsin, TCEP reduction, iodoacetamide alkylation, carbamidomethyl fixed, no variable modification emphasised."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf annotation tool], comment[sdrf template], technology type (all rows unless the evidence says otherwise)",
+   "value": "v2.0.0; sdrf-skills; templates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Annotation metadata."
+  }
+ ],
+ "limitations": [
+  "Cell identity of the 1stanalysis runs: deposit and paper say iPSC, recorded sample names say Sy5y; PHOX2B is also identified in that library.",
+  "Instrument: wiff log says TripleTOF 5600, paper says 5600+.",
+  "Precursor and fragment tolerances are the unstated ProteinPilot TripleTOF presets and are omitted.",
+  "Acquisition-method mix: DDA library runs are in the separate -dda-library SDRF, following the corpus naming.",
+  "Organism part of iPSC-derived cells is the in vitro identity (cortex for neurons, dermis origin for iPSC), not a dissected tissue."
+ ]
+}

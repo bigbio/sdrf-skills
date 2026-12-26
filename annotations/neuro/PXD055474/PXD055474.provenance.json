@@ -1,0 +1,101 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD055474",
+  "artifact": "PXD055474.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T11:35:17Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gf7d964e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "f08a1c66b7a9b2c0567112925ab08ab072f65c190474dbf20509ddf32abd2ebf",
+      "evidence_sha256": "f8be9d41189c8b491690b20120e2b06d03bc1dc4ed4cb925b9566b39abfd11de"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T11:37:07Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gf7d964e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "f08a1c66b7a9b2c0567112925ab08ab072f65c190474dbf20509ddf32abd2ebf",
+      "sha256_after": "bfc95347f2fd185c87aa75e21ad367a2bc307c28598c085801735f60f39e28fb",
+      "evidence_sha256": "48d1fd9bbebebcb8dd63b617caba5216c91a0efb2973fcf3249884e2d525d58f",
+      "changes": {
+        "columns": [
+          "comment[precursor mass tolerance]"
+        ],
+        "cells_changed": 9,
+        "runs": [
+          "XA05109DA_KO1_Med.raw",
+          "XA05109DA_KO2_Med.raw",
+          "XA05109DA_KO3_Med.raw",
+          "XA05109DA_WT1_IgG.raw",
+          "XA05109DA_WT1_Med.raw",
+          "XA05109DA_WT2_IgG.raw",
+          "XA05109DA_WT2_Med.raw",
+          "XA05109DA_WT3_IgG.raw",
+          "XA05109DA_WT3_Med.raw"
+        ]
+      },
+      "note": "Removed the optional precursor mass tolerance column (no logged value; convert-openms rejects the reserved word)."
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T13:55:26Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g113ff33",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "bfc95347f2fd185c87aa75e21ad367a2bc307c28598c085801735f60f39e28fb",
+      "sha256_after": "bfc95347f2fd185c87aa75e21ad367a2bc307c28598c085801735f60f39e28fb",
+      "evidence_sha256": "48d1fd9bbebebcb8dd63b617caba5216c91a0efb2973fcf3249884e2d525d58f",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "07c4328a841575bc58d105cd52989c9810bb0dc88b1006254b319d608d5fbab3",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease] rows KO1-3_Med",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[isolation window width], comment[scan window limits], rows 1-9",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "PXD055474.evidence.json sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

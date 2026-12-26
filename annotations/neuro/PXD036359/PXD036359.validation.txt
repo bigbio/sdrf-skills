@@ -1,0 +1,91 @@
+$ parse_sdrf validate-sdrf -s PXD036359.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: NCH421k in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NCH705 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NCH644 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NCH711d in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: not applicable in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+ERROR: Column 'characteristics[cell line]' contains 'not applicable' values but requires actual values
+There were validation errors.
+exit=1
+$ sdrf-tools structure PXD036359.sdrf.tsv
+2 structural problem(s):
+  reserved-word-not-allowed [characteristics[cell line]]: 'not applicable' is not an allowed value for this column; omit the column instead
+  reserved-word-not-allowed [factor value[cell line]]: 'not applicable' is not an allowed value for this column; omit the column instead
+exit=1
+$ parse_sdrf convert-openms -s ../../PXD036359.sdrf.tsv -t2
+PROCESSING: ../../PXD036359.sdrf.tsv
+Factor columns: ['factor value[cell line]', 'factor value[disease subtype]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (9): dict_keys(['NCH421k|proneural|whole cell lysate', 'NCH705|mesenchymal|whole cell lysate', 'NCH644|proneural|whole cell lysate', 'NCH711d|mesenchymal|whole cell lysate', 'NCH421k|proneural|small extracellular vesicles', 'NCH705|mesenchymal|small extracellular vesicles', 'NCH644|proneural|small extracellular vesicles', 'NCH711d|mesenchymal|small extracellular vesicles', 'not applicable|not applicable|mock small extracellular vesicle isolation'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 25 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 25 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 25 times.
+SUCCESS (WARNINGS=3): ../../PXD036359.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD036359.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **WARNING** (organism-part, rows 25): `not applicable` could not be verified: the organism `not applicable` could not be classified as unicellular or multicellular.
+exit=0
+$ sdrf-tools reconcile PXD036359.sdrf.tsv --record evidence/pride.json --accession PXD036359
+PXD036359: every annotated value agrees with the deposit record.
+exit=0
+$ parse_sdrf validate-sdrf -s PXD036359.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit=0
+$ sdrf-tools structure PXD036359.sdrf.tsv
+2 structural problem(s):
+  reserved-word-not-allowed [characteristics[cell line]]: 'not applicable' is not an allowed value for this column; omit the column instead
+  reserved-word-not-allowed [factor value[cell line]]: 'not applicable' is not an allowed value for this column; omit the column instead
+exit=1
+$ parse_sdrf convert-openms -s ../../PXD036359.sdrf.tsv -t2
+PROCESSING: ../../PXD036359.sdrf.tsv
+Factor columns: ['factor value[cell line]', 'factor value[disease subtype]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (9): dict_keys(['NCH421k|proneural|whole cell lysate', 'NCH705|mesenchymal|whole cell lysate', 'NCH644|proneural|whole cell lysate', 'NCH711d|mesenchymal|whole cell lysate', 'NCH421k|proneural|small extracellular vesicles', 'NCH705|mesenchymal|small extracellular vesicles', 'NCH644|proneural|small extracellular vesicles', 'NCH711d|mesenchymal|small extracellular vesicles', 'not applicable|not applicable|mock small extracellular vesicle isolation'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 25 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 25 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 25 times.
+SUCCESS (WARNINGS=3): ../../PXD036359.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD036359.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **WARNING** (organism-part, rows 25): `not applicable` could not be verified: the organism `not applicable` could not be classified as unicellular or multicellular.
+exit=0
+$ sdrf-tools reconcile PXD036359.sdrf.tsv --record evidence/pride.json --accession PXD036359
+PXD036359: every annotated value agrees with the deposit record.
+exit=0
+--- round 2 (after review) ---
+$ parse_sdrf validate-sdrf -s PXD036359.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: NCH421k in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NCH705 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NCH644 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NCH711d in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit=0
+$ sdrf-tools structure PXD036359.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s ../../PXD036359.sdrf.tsv -t2
+PROCESSING: ../../PXD036359.sdrf.tsv
+Factor columns: ['factor value[cell line]', 'factor value[disease subtype]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (8): dict_keys(['NCH421k|proneural|whole cell lysate', 'NCH705|mesenchymal|whole cell lysate', 'NCH644|proneural|whole cell lysate', 'NCH711d|mesenchymal|whole cell lysate', 'NCH421k|proneural|small extracellular vesicles', 'NCH705|mesenchymal|small extracellular vesicles', 'NCH644|proneural|small extracellular vesicles', 'NCH711d|mesenchymal|small extracellular vesicles'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 24 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=2): ../../PXD036359.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD036359.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD036359.sdrf.tsv --record evidence/pride.json --accession PXD036359
+PXD036359: every annotated value agrees with the deposit record.
+exit=0

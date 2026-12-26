@@ -1,0 +1,38 @@
+$ parse_sdrf validate-sdrf -s PXD004889.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: enrichment of newly synthesized proteins in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: Sprague Dawley in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD004889.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ parse_sdrf convert-openms -s PXD004889.sdrf.tsv -t2 (in work/openms)
+Files per condition: dict_values([20, 20, 20, 20])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 80 times.
+SUCCESS (WARNINGS=1): PXD004889.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD004889.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD004889.sdrf.tsv --record evidence/pride.json --accession PXD004889
+PXD004889: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin, Lys-C as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD004889.evidence.json
+PXD004889.evidence.json: valid evidence-manifest
+conflicts: 3 (0 unresolved); uncertainties: 0
+unavailable: 1 source(s); 1 transient, 0 permanent, 0 unknown
+exit 0
+
+$ sdrf-tools manifest-coverage PXD004889.sdrf.tsv PXD004889.evidence.json
+Manifest covers every column with a value (28 column(s)).
+exit 0
+

@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD066261.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: B6C3 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit=0
+$ sdrf-tools structure PXD066261.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ parse_sdrf convert-openms -s PXD066261.sdrf.tsv -t2
+Conditions (2): dict_keys(['Alzheimer disease', 'normal'])
+Files per condition: dict_values([6, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=2): PXD066261.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD066261.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD066261.sdrf.tsv --record evidence/pride.json --accession PXD066261
+PXD066261: 1 value(s) disagree with the deposit record:
+
+  MAJOR    disease_with_control_arm_in_record (characteristics[disease]): the record describes a control arm, so 'Alzheimer disease' cannot hold for every row  [wild-type]
+exit=0

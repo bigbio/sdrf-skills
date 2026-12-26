@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD044821.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD044821.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD044821.sdrf.tsv --record evidence/pride.json --accession PXD044821
+PXD044821: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD044821.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD044821.sdrf.tsv -t2
+Files per condition: dict_values([2, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 3 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 3 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 3 times.
+SUCCESS (WARNINGS=3): ../../PXD044821.sdrf.tsv
+exit 0

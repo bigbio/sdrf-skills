@@ -1,0 +1,19 @@
+$ parse_sdrf validate-sdrf -s PXD028811.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD028811.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD028811.sdrf.tsv -t2
+Conditions (2): dict_keys(['normal', 'Parkinson disease'])
+Files per condition: dict_values([27, 27])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 54 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 54 times.
+SUCCESS (WARNINGS=2): PXD028811.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD028811.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

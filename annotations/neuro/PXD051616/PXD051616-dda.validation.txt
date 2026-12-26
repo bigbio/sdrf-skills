@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD051616-dda.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD051616-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../../PXD051616-dda.sdrf.tsv -t2
+PROCESSING: ../../../PXD051616-dda.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[growth condition]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['TP53 knockout; USP7 knockout', 'wild type'])
+Files per condition: dict_values([3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 6 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 6 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+SUCCESS (WARNINGS=3): ../../../PXD051616-dda.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD051616-dda.sdrf.tsv --record evidence/pride.json --files work/files_dda.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD051616-dda.sdrf.tsv --record evidence/pride.json --accession PXD051616
+PXD051616: 2 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [embryonic stem cell]
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Fusion Lumos'  [Orbitrap Exploris 480]
+exit 0

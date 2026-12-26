@@ -1,0 +1,383 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD019553.sdrf.tsv",
+ "dataset": "PXD019553",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD019553",
+   "sha256": "6d5f04596d4f96fefd984000b667019d04ee6a1d06e8094bf80aff9cfa0eea99"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC7414096 doi:10.1073/pnas.2007667117 (text in evidence/pmc.txt)",
+   "sha256": "d01ebfb0b74ba360ad0e1e62b4162359b71aabb1ded8f8fcc10d73fd29dbe5b6"
+  },
+  {
+   "id": "summary",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/06/PXD019553/txt.rar!txt/summary.txt",
+   "sha256": "b7585ffc042df549a00dda8238154dc5b4e6597ddc51e5637076fa94d919f5f8"
+  },
+  {
+   "id": "params",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/06/PXD019553/txt.rar!txt/parameters.txt",
+   "sha256": "25df25590784454b940d0f4dfce8738c589597fe00e08166b7c0470430b5cd02"
+  },
+  {
+   "id": "perseus",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/06/PXD019553/txt.rar!txt/Session1.sps",
+   "sha256": "06074516970c26408cb524c3cdfc6c872334c047a5aeb764e05bf6805f39b6ec"
+  },
+  {
+   "id": "ggsites",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/06/PXD019553/txt.rar!txt/GlyGly (K)Sites.txt",
+   "sha256": "21805e4948d32f54baa22ce9756ba33cd7036f58a64b4119d4897d691d004e9c"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/06/PXD019553/Seq46032_QE2.raw (first 256 KB and 3 MB; heads in evidence/raw_heads)",
+   "sha256": "c1d04d2a7003271d96f7a880241a99dd6d3b713da3af10b9ca6ff9a248bc0f52"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name, factor value[disease], factor value[organism part] and assay-to-group map rows 1-12",
+   "value": "12 samples",
+   "source_ids": [
+    "summary",
+    "perseus",
+    "paper"
+   ],
+   "evidence": "Run to group: summary.txt gives raw file -> experiment (44167-44178). The deposited Perseus session has main columns 67..78 (the experiment numbers without the 441 prefix) with a category row WT ST, WT COR, TG ST, TG COR: 67,69,71=WT ST; 68,70,72=WT COR; 73,75,77=TG ST; 74,76,78=TG COR (decoded from the BinaryFormatter index array, and matching the values in the annotation dialog). So Seq46032-34 WT cortex, 46035-37 TG cortex, 46038-40 WT striatum, 46041-43 TG striatum (work/run_map.tsv). TG is read as BACHD from the paper (three WT and three BACHD rats per region)."
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism] rows 1-12",
+   "value": "Rattus norvegicus",
+   "source_ids": [
+    "paper",
+    "params",
+    "pride"
+   ],
+   "evidence": "BACHD and WT rats; search FASTA is Rat-uniprot-09-15.fasta.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "Rattus rattus"
+     },
+     {
+      "source_id": "params",
+      "value": "Rattus norvegicus"
+     }
+    ],
+    "chosen": "Rattus norvegicus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Rattus rattus"
+     }
+    ],
+    "status": "resolved",
+    "rule": "sample",
+    "note": "BACHD rats and the deposited search database are Rattus norvegicus; the PRIDE species field is a submission error."
+   }
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism part] rows 1-12",
+   "value": "cerebral cortex / striatum",
+   "source_ids": [
+    "paper",
+    "perseus"
+   ],
+   "evidence": "Methods: cortical and striatal samples; Perseus groups COR and ST."
+  },
+  {
+   "id": "c4",
+   "location": "factor value[organism part] rows 1-12",
+   "value": "cerebral cortex / striatum",
+   "source_ids": [
+    "paper",
+    "perseus"
+   ],
+   "evidence": "Same as organism part."
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[disease] rows 1-12",
+   "value": "Huntington disease / normal",
+   "source_ids": [
+    "paper",
+    "perseus",
+    "pride"
+   ],
+   "evidence": "BACHD rats are the HD model; WT rats are controls."
+  },
+  {
+   "id": "c6",
+   "location": "factor value[disease] rows 1-12",
+   "value": "Huntington disease / normal",
+   "source_ids": [
+    "paper",
+    "perseus"
+   ],
+   "evidence": "BACHD vs WT comparison."
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[genotype] rows 1-12",
+   "value": "BACHD transgenic / wild type",
+   "source_ids": [
+    "paper",
+    "perseus"
+   ],
+   "evidence": "BACHD expresses full-length human HTT with 97 CAG repeats; WT rats."
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[developmental stage] rows 1-12",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Rats were 15 months old."
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[age] rows 1-12",
+   "value": "15M",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "\"15-mo-old BACHD and WT rats\"."
+  },
+  {
+   "id": "c10",
+   "location": "characteristics[biological replicate] rows 1-12",
+   "value": "1-3",
+   "source_ids": [
+    "paper",
+    "perseus"
+   ],
+   "evidence": "Three different rats per genotype; numbered within genotype and region in acquisition order. Pairing of cortex and striatum from one animal is not stated."
+  },
+  {
+   "id": "c11",
+   "location": "characteristics[sample type] rows 1-12",
+   "value": "study sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "All twelve are study samples."
+  },
+  {
+   "id": "c12",
+   "location": "characteristics[enrichment process] rows 1-12",
+   "value": "sample enrichment",
+   "source_ids": [
+    "paper",
+    "pride",
+    "summary"
+   ],
+   "evidence": "K-GG remnant antibody enrichment of ubiquitinated peptides (no more specific EFO term found)."
+  },
+  {
+   "id": "c13",
+   "location": "characteristics[sample material] rows 1-12",
+   "value": "K-GG ubiquitin remnant peptides enriched from brain tissue lysate",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "UbiScan K-GG antibody enrichment of trypsinised lysates."
+  },
+  {
+   "id": "c14",
+   "location": "comment[proteomics data acquisition method] rows 1-12",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "Top-10 HCD from full MS scans."
+  },
+  {
+   "id": "c15",
+   "location": "comment[instrument] rows 1-12",
+   "value": "Q Exactive Plus",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Method embedded in the raw file: Method of Q Exactive Plus.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "chosen": "Q Exactive Plus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "status": "resolved",
+    "rule": "acquisition",
+    "note": "Raw file method and paper say Q Exactive Plus."
+   }
+  },
+  {
+   "id": "c16",
+   "location": "comment[cleavage agent details] rows 1-12",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "summary"
+   ],
+   "evidence": "Trypsin digestion (searched as Trypsin/P)."
+  },
+  {
+   "id": "c17",
+   "location": "comment[label] rows 1-12",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "params"
+   ],
+   "evidence": "Label-free quantification; Multiplicity 1."
+  },
+  {
+   "id": "c18",
+   "location": "comment[fraction identifier] rows 1-12",
+   "value": "1",
+   "source_ids": [
+    "summary"
+   ],
+   "evidence": "One run per sample, no fractions."
+  },
+  {
+   "id": "c19",
+   "location": "comment[data file] rows 1-12",
+   "value": "Seq46032_QE2.raw-Seq46043_QE2.raw",
+   "source_ids": [
+    "pride",
+    "summary"
+   ],
+   "evidence": "12 deposited raw files."
+  },
+  {
+   "id": "c20",
+   "location": "assay name rows 1-12",
+   "value": "raw file stem",
+   "source_ids": [
+    "summary"
+   ],
+   "evidence": "Raw file names."
+  },
+  {
+   "id": "c21",
+   "location": "technology type rows 1-12",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS proteomics deposit."
+  },
+  {
+   "id": "c22",
+   "location": "comment[dissociation method] rows 1-12",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "HCD."
+  },
+  {
+   "id": "c23",
+   "location": "comment[fragment mass tolerance] rows 1-12",
+   "value": "20 ppm",
+   "source_ids": [
+    "params"
+   ],
+   "evidence": "MS/MS tol. (FTMS) 20 ppm; Orbitrap MS2."
+  },
+  {
+   "id": "c24",
+   "location": "comment[reduction reagent] rows 1-12",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "10 mM DTT."
+  },
+  {
+   "id": "c25",
+   "location": "comment[alkylation reagent] rows 1-12",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "paper",
+    "params"
+   ],
+   "evidence": "Iodoacetamide; fixed Carbamidomethyl (C)."
+  },
+  {
+   "id": "c26",
+   "location": "comment[modification parameters] rows 1-12",
+   "value": "Carbamidomethyl fixed; Oxidation, Acetyl N-term, GG(K), Phospho(STY) variable",
+   "source_ids": [
+    "params",
+    "summary"
+   ],
+   "evidence": "parameters.txt Fixed modifications; summary.txt Variable modifications for every raw file."
+  },
+  {
+   "id": "c27",
+   "location": "comment[sdrf version] rows 1-12",
+   "value": "v2.0.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Specification version of this annotation."
+  },
+  {
+   "id": "c28",
+   "location": "comment[sdrf template] rows 1-12",
+   "value": "ms-proteomics v2.0.0; vertebrates v1.1.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS experiment on rat."
+  },
+  {
+   "id": "c29",
+   "location": "comment[sdrf annotation tool] rows 1-12",
+   "value": "sdrf-annotate v0.3.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "This annotation."
+  }
+ ],
+ "limitations": [
+  "Sex, strain background and pairing of cortex/striatum samples per animal are not stated.",
+  "Precursor tolerance is not recorded in the deposited parameters.txt and is left out.",
+  "SI Appendix and Datasets of the paper were not read (PNAS/Europe PMC supplement not retrieved).",
+  "Collision energy not read from raw headers; column omitted."
+ ]
+}

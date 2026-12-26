@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD007644.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Term: hyperosmotic shock, 150 mM sucrose, 15 min in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: NGF, 1 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: NGF 50 ng/ml, continuous in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: hypoosmotic medium in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: PC-12 Adh in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD007644.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ mkdir -p work/om && cp PXD007644.sdrf.tsv work/om/ && cd work/om && parse_sdrf convert-openms -s PXD007644.sdrf.tsv -t2
+PROCESSING: PXD007644.sdrf.tsv
+Factor columns: ['factor value[growth substrate]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (8): dict_keys(['PLL-coated glass|hyperosmotic shock, 150 mM sucrose, 15 min', 'PLL-coated glass|NGF, 1 h', 'PLL-coated glass|NGF 50 ng/ml, continuous', 'PLL-coated glass|none', 'flat zirconia|none', 'nanostructured zirconia, Rq 15 nm|none', 'nanostructured zirconia, Rq 15 nm|hypoosmotic medium', 'nanostructured zirconia, Rq 25 nm|none'])
+Files per condition: dict_values([4, 4, 4, 4, 4, 4, 4, 4])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 32 times.
+SUCCESS (WARNINGS=1): PXD007644.sdrf.tsv
+exit 0
+
+$ sdrf-tools reconcile PXD007644.sdrf.tsv --record evidence/pride.json --accession PXD007644
+PXD007644: every annotated value agrees with the deposit record.
+exit 0
+
+$ sdrf-tools rules PXD007644.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+

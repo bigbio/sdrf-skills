@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD002991.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: fumarate in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo; it is a related, broad or narrow synonym of 'fumarate(2-)' (CHEBI:29806), not an exact one: use that label if it is the term you mean
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD002991.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ mkdir -p work/om && cp PXD002991.sdrf.tsv work/om/ && cd work/om && parse_sdrf convert-openms -s PXD002991.sdrf.tsv -t2
+PROCESSING: PXD002991.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['Ndufs4 knockout|none', 'wild type|fumarate'])
+Files per condition: dict_values([5, 2])
+SUCCESS (WARNINGS=0): PXD002991.sdrf.tsv
+exit 0
+
+$ sdrf-tools reconcile PXD002991.sdrf.tsv --record evidence/pride.json --accession PXD002991
+PXD002991: every annotated value agrees with the deposit record.
+exit 0
+
+$ sdrf-tools rules PXD002991.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+

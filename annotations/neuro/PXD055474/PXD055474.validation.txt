@@ -1,0 +1,32 @@
+$ parse_sdrf validate-sdrf -s PXD055474.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: C57BL/6J x ICR in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD055474.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD055474.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD055474.sdrf.tsv --record evidence/pride.json --accession PXD055474
+PXD055474: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'timsTOF Pro', the annotation says 'Orbitrap Exploris 480'  [timsTOF Pro]
+exit 0
+
+$ parse_sdrf convert-openms -s PXD055474.sdrf.tsv -t2
+PROCESSING: PXD055474.sdrf.tsv
+Factor columns: ['factor value[antibody]', 'factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[embryonic day]']
+Conditions (3): dict_keys(['anti-MED13L|Med13l-/-', 'IgG control|wild type', 'anti-MED13L|wild type'])
+Files per condition: dict_values([3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 9 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 9 times.
+SUCCESS (WARNINGS=2): PXD055474.sdrf.tsv
+exit 0

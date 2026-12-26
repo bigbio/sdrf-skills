@@ -1,0 +1,47 @@
+$ parse_sdrf validate-sdrf -s PXD006552.sdrf.tsv -t ms-proteomics -t top-down -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD006552.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD006552.sdrf.tsv -t2
+PROCESSING: PXD006552.sdrf.tsv
+Factor columns: ['factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[post-mortem interval]']
+Conditions (2): dict_keys(['insoluble fraction (guanidine-solubilized 100,000 x g pellet)', 'soluble amyloid-beta aggregate fraction'])
+Files per condition: dict_values([11, 11])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 66 times.
+SUCCESS (WARNINGS=1): PXD006552.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD006552.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD006552.sdrf.tsv --record evidence/pride.json --accession PXD006552
+PXD006552: every annotated value agrees with the deposit record.
+exit 0
+# round 2 (after review FAIL)
+$ parse_sdrf validate-sdrf -s PXD006552.sdrf.tsv -t ms-proteomics -t top-down -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD006552.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD006552.sdrf.tsv -t2
+PROCESSING: PXD006552.sdrf.tsv
+Factor columns: ['factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[post-mortem interval]']
+Conditions (2): dict_keys(['insoluble fraction (guanidine-solubilized 100,000 x g pellet)', 'soluble amyloid-beta aggregate fraction'])
+Files per condition: dict_values([11, 11])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 88 times.
+SUCCESS (WARNINGS=1): PXD006552.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD006552.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD006552.sdrf.tsv --record evidence/pride.json --accession PXD006552
+PXD006552: every annotated value agrees with the deposit record.
+exit 0

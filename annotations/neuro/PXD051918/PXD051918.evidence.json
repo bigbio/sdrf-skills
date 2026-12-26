@@ -1,0 +1,448 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD051918.sdrf.tsv",
+ "dataset": "PXD051918",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD051918",
+   "sha256": "dbb35e722d2a2b7bd661c6f1e07fd2ae6414ebe0338c11f241ebfd53f908eddd"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "a454306c5914b04857aa7b0aec4a1f213b9b2b3d1dae8877deab4a64951ca0be"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "doi:10.1126/sciadv.adt4814 (evidence/manuscript.txt)",
+   "sha256": "116eee5ea03347a9908a30f9ed82fd740cac972732ac998b124d5a50cbefeab0"
+  },
+  {
+   "id": "key",
+   "kind": "data-repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD051918/TMTpro_labelling_key.xlsx",
+   "sha256": "2059b0b305f059d1ca45dd57ce064cde5e7fb06b31eae26b34beee75f02a12b2"
+  },
+  {
+   "id": "msf",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD051918/Req302-JN-Patani_A-B_25OCT23.msf (Workflows table, evidence/msf_workflow.xml)",
+   "sha256": "61be7bfd0dbca713b53f5bd29517b9d880e76649d870e735a9c1f2639fc1db59"
+  },
+  {
+   "id": "proteins",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD051918/Req302-JN-Patani_A-B_25OCT23_Proteins.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD051918/Req302-JN-Patani_A_01.raw (first 3 MB header)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0470"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "sdrf-tools ols / verify"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-256",
+   "value": "sample ID per channel",
+   "source_ids": [
+    "key"
+   ],
+   "evidence": "IDs of the labelling key (spaces and + replaced)."
+  },
+  {
+   "location": "assay name rows 1-256",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Raw file stems."
+  },
+  {
+   "location": "technology type rows 1-256",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS."
+  },
+  {
+   "location": "characteristics[sample type] rows 1-256",
+   "value": "study sample",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "All channels are experimental samples (EV is the negative control construct)."
+  },
+  {
+   "location": "characteristics[organism] rows 1-256",
+   "value": "Mus musculus",
+   "source_ids": [
+    "paper",
+    "msf",
+    "pride"
+   ],
+   "evidence": "co-IP from mouse N2A cells (\"human SFPQ bait proteins in mouse cells\"); search database is mouse plus human SFPQ variants. PRIDE lists Homo sapiens, which is the bait.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "Mus musculus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Homo sapiens"
+     }
+    ],
+    "chosen": "Mus musculus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Homo sapiens"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The Methods name mouse N2A cells as the source of the lysate."
+   }
+  },
+  {
+   "location": "characteristics[cell line] rows 1-256",
+   "value": "Neuro-2a",
+   "source_ids": [
+    "paper",
+    "cellosaurus"
+   ],
+   "evidence": "N2A neuroblastoma cells."
+  },
+  {
+   "location": "characteristics[cellosaurus accession] rows 1-256",
+   "value": "CVCL_0470",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus Neuro-2a."
+  },
+  {
+   "location": "characteristics[cellosaurus name] rows 1-256",
+   "value": "Neuro-2a",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus identifier."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-256",
+   "value": "peripheral nervous system",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Derived-from site of CVCL_0470."
+  },
+  {
+   "location": "characteristics[disease] rows 1-256",
+   "value": "neuroblastoma",
+   "source_ids": [
+    "cellosaurus",
+    "paper"
+   ],
+   "evidence": "Cell line is a mouse neuroblastoma line."
+  },
+  {
+   "location": "characteristics[sex] rows 1-256",
+   "value": "male",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus sex of CVCL_0470."
+  },
+  {
+   "location": "characteristics[material type] rows 1-256",
+   "value": "cell line",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cultured cell line."
+  },
+  {
+   "location": "characteristics[culture medium] rows 1-256",
+   "value": "Dulbecco's Modified Eagle Medium",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "DMEM with 10% FBS and penicillin/streptomycin."
+  },
+  {
+   "location": "characteristics[sample material] rows 1-256",
+   "value": "anti-HA co-immunoprecipitate",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "HA-SFPQ co-IP with anti-HA magnetic beads, on-bead digestion."
+  },
+  {
+   "location": "characteristics[enrichment process] rows 1-256",
+   "value": "immunoprecipitation",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "Anti-HA immunoprecipitation."
+  },
+  {
+   "location": "characteristics[genotype] rows 1-256",
+   "value": "bait construct per channel",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "Key: EV empty vector, WT wild type, ALT alternative isoform, NLS NLS-truncated isoform; transient transfection."
+  },
+  {
+   "location": "factor value[genotype] rows 1-256",
+   "value": "bait construct per channel",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "characteristics[treatment] rows 1-256",
+   "value": "Sodium Metaarsenite or not applicable",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "Key: OX = oxidative stress; paper: 0.5 mM sodium arsenite for 1 hour."
+  },
+  {
+   "location": "factor value[treatment] rows 1-256",
+   "value": "Sodium Metaarsenite or not applicable",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-256",
+   "value": "1-4",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "Labelling key replicate column; four replicate experiments."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-256",
+   "value": "1-8",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Eight high-pH fraction pools per TMT set; file suffix 01-08."
+  },
+  {
+   "location": "comment[data file] rows 1-256",
+   "value": "RAW file names",
+   "source_ids": [
+    "files",
+    "msf"
+   ],
+   "evidence": "16 files; msf F1 = A files, F2 = B files."
+  },
+  {
+   "location": "comment[label] rows 1-256",
+   "value": "TMT channel",
+   "source_ids": [
+    "key",
+    "msf",
+    "proteins"
+   ],
+   "evidence": "Key gives channel per sample and set; 126 and 127N have zero abundance and are left unassigned (no rows). Set A = A files (F1), set B = B files (F2)."
+  },
+  {
+   "location": "comment[sample preparation batch] rows 1-256",
+   "value": "TMT set A or B",
+   "source_ids": [
+    "key",
+    "files"
+   ],
+   "evidence": "Labelling key column TMT set."
+  },
+  {
+   "location": "comment[instrument] rows 1-256",
+   "value": "NT=Orbitrap Ascend;AC=MS:1003356",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "Raw header: Instrument Orbitrap Ascend.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "NT=Orbitrap Ascend;AC=MS:1003356"
+     },
+     {
+      "source_id": "paper",
+      "value": "NT=Orbitrap Ascend;AC=MS:1003356"
+     },
+     {
+      "source_id": "pride",
+      "value": "Orbitrap Fusion Lumos"
+     }
+    ],
+    "chosen": "NT=Orbitrap Ascend;AC=MS:1003356",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Orbitrap Fusion Lumos"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-256",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Top speed data-dependent MS2 with real-time-search triggered MS3."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-256",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "HCD."
+  },
+  {
+   "location": "comment[collision energy] rows 1-256",
+   "value": "32% NCE;55% NCE",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "HCD 32% (MS2), 55% (MS3)."
+  },
+  {
+   "location": "comment[fractionation method] rows 1-256",
+   "value": "high-pH reversed-phase",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "XBridge C18 high-pH fractionation."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-256",
+   "value": "20 ppm",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "Sequest/Comet PeptideTolerance."
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-256",
+   "value": "0.5 Da",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "Sequest HT FragmentTolerance 0.5 Da (Comet used 1 Da)."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-256",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "Trypsin, 2 missed cleavages."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-256",
+   "value": "TCEP",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "5 mM TCEP."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-256",
+   "value": "Iodoacetamide",
+   "source_ids": [
+    "paper",
+    "msf"
+   ],
+   "evidence": "Paper writes \"10 mM IAA (indole-3-acetic acid)\", an evident expansion error; the search uses carbamidomethyl C, which is the iodoacetamide product."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-256",
+   "value": "Carbamidomethyl C, TMTpro K and N-term fixed; Oxidation M, Deamidated NQ variable",
+   "source_ids": [
+    "msf"
+   ],
+   "evidence": "Sequest and Comet node parameters."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-256",
+   "value": "metadata",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Spec 2.0.0; templates ms-proteomics 2.0.0, vertebrates 1.1.0, cell-lines 1.1.0."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-256",
+   "value": "metadata",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Spec 2.0.0; templates ms-proteomics 2.0.0, vertebrates 1.1.0, cell-lines 1.1.0."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-256",
+   "value": "metadata",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Spec 2.0.0; templates ms-proteomics 2.0.0, vertebrates 1.1.0, cell-lines 1.1.0."
+  }
+ ],
+ "limitations": [
+  "Set A = A files and set B = B files rests on the matching letters and the msf file order; the key names sets setA/setB.",
+  "Technical replicate structure not stated; column omitted.",
+  "Passage number, strain, developmental stage and cell type not stated.",
+  "The msf also carries a static modification for residue J (MappingL) used to handle I/L; not written.",
+  "Fragment tolerance differs between the two search engines; the Sequest value is written.",
+  "Reconcile flags organism because the PRIDE record names only Homo sapiens (the bait)."
+ ]
+}

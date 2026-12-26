@@ -1,0 +1,97 @@
+$ parse_sdrf validate-sdrf -s PXD009619.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: prepubertal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: postpubertal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: Brahman in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD009619.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD009619.sdrf.tsv --record evidence/pride.json --accession PXD009619
+PXD009619: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD009619.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD009619.sdrf.tsv -t2
+PROCESSING: ../../../PXD009619.sdrf.tsv
+Factor columns: ['factor value[developmental stage]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (2): dict_keys(['prepubertal', 'postpubertal'])
+Files per condition: dict_values([6, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 12 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 12 times.
+SUCCESS (WARNINGS=3): ../../../PXD009619.sdrf.tsv
+exit 0
+$ parse_sdrf validate-sdrf -s PXD009619_library.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: prepubertal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: postpubertal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: Brahman in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD009619_library.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD009619_library.sdrf.tsv --record evidence/pride.json --accession PXD009619
+PXD009619: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD009619_library.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD009619_library.sdrf.tsv -t2
+PROCESSING: ../../../PXD009619_library.sdrf.tsv
+Factor columns: ['factor value[developmental stage]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (2): dict_keys(['prepubertal', 'postpubertal'])
+Files per condition: dict_values([1, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 2 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 2 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 2 times.
+SUCCESS (WARNINGS=3): ../../../PXD009619_library.sdrf.tsv
+exit 0
+$ parse_sdrf validate-sdrf -s PXD009619.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition   (after reagent revision)
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: prepubertal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: postpubertal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: Brahman in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD009619.sdrf.tsv   (after reagent revision)
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf validate-sdrf -s PXD009619_library.sdrf.tsv -t ms-proteomics -t vertebrates   (after reagent revision)
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: prepubertal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: postpubertal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: Brahman in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD009619_library.sdrf.tsv   (after reagent revision)
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+## revision after round 1 review: PXD009619.sdrf.tsv
+$ parse_sdrf validate-sdrf -s PXD009619.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: prepubertal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: postpubertal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: Brahman in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD009619.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD009619.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD009619.sdrf.tsv --record evidence/pride.json --accession PXD009619
+PXD009619: every annotated value agrees with the deposit record.
+exit 0

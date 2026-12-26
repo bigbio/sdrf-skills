@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD027864.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD027864.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD027864.sdrf.tsv -t2
+PROCESSING: PXD027864.sdrf.tsv
+Factor columns: ['factor value[sample group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (2): dict_keys(['glioma with seizure', 'glioma without seizure'])
+Files per condition: dict_values([3, 3])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 6 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 6 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+SUCCESS (WARNINGS=3): PXD027864.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD027864.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD027864.sdrf.tsv --record evidence/pride.json --accession PXD027864
+PXD027864: 1 value(s) disagree with the deposit record:
+
+  MAJOR    disease_with_control_arm_in_record (characteristics[disease]): the record describes a control arm, so 'glioma' cannot hold for every row  [control samples]
+exit 0

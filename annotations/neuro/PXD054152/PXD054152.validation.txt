@@ -1,0 +1,27 @@
+$ parse_sdrf validate-sdrf -s PXD054152.sdrf.tsv -t ms-proteomics -t cell-lines -t dia-acquisition
+WARNING: Term: WA09 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: HM-1 ES in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD054152.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD054152.sdrf.tsv -t2
+PROCESSING: ../../PXD054152.sdrf.tsv
+Factor columns: ['factor value[organism]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[developmental stage]', 'characteristics[sex]']
+Conditions (2): dict_keys(['Homo sapiens', 'Mus musculus'])
+Files per condition: dict_values([9, 9])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 18 times.
+SUCCESS (WARNINGS=1): ../../PXD054152.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD054152.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD054152.sdrf.tsv --record evidence/pride.json --accession PXD054152
+PXD054152: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'timsTOF Pro 2', the annotation says 'timsTOF Pro'  [timsTOF Pro2]
+exit 0

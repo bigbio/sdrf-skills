@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD035841.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: DMSO vehicle in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: BAY 60-7550 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: BC11-38 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[genotype]', 'characteristics[sample material]']
+Conditions (6): dict_keys(['bright light (10,000 lux, 30 min)|DMSO vehicle', 'bright light (10,000 lux, 30 min)|BAY 60-7550', 'none|DMSO vehicle', 'bright light (10,000 lux, 30 min)|rolipram', 'not available|vardenafil', 'bright light (10,000 lux, 30 min)|BC11-38'])
+Files per condition: dict_values([12, 6, 12, 6, 6, 6])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 48 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 48 times.
+SUCCESS (WARNINGS=2): ../../PXD035841.sdrf.tsv
+exit 0
+$ sdrf-tools rules
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (record: the PRIDE record states SILAC labelling)
+exit 1
