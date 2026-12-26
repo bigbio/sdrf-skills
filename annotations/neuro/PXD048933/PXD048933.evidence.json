@@ -1,0 +1,247 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD048933.sdrf.tsv",
+ "dataset": "PXD048933",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "hdr_methods",
+   "kind": "raw-file",
+   "location": "evidence/raw_header_methods.json"
+  },
+  {
+   "id": "hdr_dates",
+   "kind": "raw-file",
+   "location": "evidence/raw_header_dates.json"
+  },
+  {
+   "id": "mz130",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD048933/THROMBUS_GEL_130_TO_40_KDa.mzid.gz"
+  },
+  {
+   "id": "mz40",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD048933/THROMBUS_GEL_40_TO_15_KDa.mzid.gz"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "https://doi.org/10.1161/STROKEAHA.124.047156"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organisms: Homo sapiens"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "blood clot",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Cerebral thrombi retrieved by mechanical thrombectomy; PRIDE organismParts Blood clot (UBERON:0010210)"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "ischemic stroke",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "All patients had acute stroke with large vessel occlusion treated by thrombectomy; the related paper says ischemic/large-vessel occlusion stroke. PRIDE diseases field says Cerebrovascular disease (broader)."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-47",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "47 independent patients of one condition, numbered 1-47 by patient file number; both gel-part rows of a patient share the number",
+   "id": "biorep"
+  },
+  {
+   "location": "source name, characteristics[individual] all rows",
+   "value": "patient_N01..patient_N47",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "File names THROMBUS_GEL_*_N_01..47 number the 47 patients of the study (n=47 in the description); both gel parts carry the same numbers"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1 = 130-40 kDa gel part; 2 = 40-15 kDa gel part",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "Protocol: each sample gel cut at 40 kDa into two parts; file names give the mass range"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "94 RAW files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "PRIDE file list"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "No labelling reagent; PRIDE quantification TIC"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "hdr_methods",
+    "pride"
+   ],
+   "evidence": "Embedded method has data-dependent (DD) settings (top-N with dynamic exclusion)"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Q Exactive Plus",
+   "source_ids": [
+    "hdr_methods",
+    "pride"
+   ],
+   "evidence": "Embedded instrument method of all 94 files: Q Exactive Plus; protocol says ESI-Q Exactive Plus; PRIDE instrument field says Q Exactive",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "hdr_methods",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "chosen": "Q Exactive Plus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "HCD",
+   "source_ids": [
+    "hdr_methods"
+   ],
+   "evidence": "Fragmentation_HCD settings in the embedded method"
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "25 NCE;28 NCE;30 NCE",
+   "source_ids": [
+    "hdr_methods"
+   ],
+   "evidence": "Embedded method of each of the 94 files: normalized energy 27.667 with stepped factors 0.904/1.012/1.084 = 25/28/30 NCE"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "mz130"
+   ],
+   "evidence": "In-gel trypsin digestion; search enzyme Trypsin, 2 missed cleavages"
+  },
+  {
+   "location": "comment[fractionation method] all rows",
+   "value": "Gel electrophoresis",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "10% urea PAGE, lane cut into two mass parts"
+  },
+  {
+   "location": "comment[modification parameters] all rows (Oxidation)",
+   "value": "Oxidation M Variable",
+   "source_ids": [
+    "mz130",
+    "mz40"
+   ],
+   "evidence": "Peptide modifications in both mzid files: +15.9949 on M only, present on a subset"
+  },
+  {
+   "location": "comment[modification parameters] rows of 130_TO_40 files (Carbamidomethyl)",
+   "value": "Carbamidomethyl C Fixed",
+   "source_ids": [
+    "mz130"
+   ],
+   "evidence": "All 1981 Cys of the listed peptides carry +57.0215, consistent with a fixed modification"
+  },
+  {
+   "location": "comment[modification parameters] rows of 40_TO_15 files (Carbamidomethyl)",
+   "value": "Carbamidomethyl C Variable",
+   "source_ids": [
+    "mz40"
+   ],
+   "evidence": "Only 315 of 1199 Cys in listed peptides carry +57.0215, so searched as variable"
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2021-07-07 to 2021-07-13 per file",
+   "source_ids": [
+    "hdr_dates"
+   ],
+   "evidence": "Creation FILETIME in each RAW file header"
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "https://doi.org/10.1161/STROKEAHA.124.047156",
+   "reason": "paywall",
+   "columns": [
+    "characteristics[age]",
+    "characteristics[sex]"
+   ],
+   "note": "Stroke 2024 paper (104 patients, superset) and its supplement are not in PMC; only the PubMed abstract was read"
+  }
+ ],
+ "limitations": [
+  "comment[technical replicate] is omitted (one run per gel part, not stated by a source) and characteristics[ancestry category] is not recorded in any source.",
+  "PRIDE links no publication; the Stroke 2024 paper by the submitters is matched by topic and was read only as abstract.",
+  "No per-patient table: age, sex, thrombolysis status, stroke etiology and outcomes are not available.",
+  "Carbamidomethyl fixed/variable is derived from the peptide lists of the mzid files (the protocol block holds no modification list), and no alkylation step is described; search tolerances are not recorded in the mzid and are omitted.",
+  "PRIDE states Proteome Discoverer 1.4; the mzid files were written by Proteome Discoverer 2.4.",
+  "Collision energy and instrument were read from the embedded method in the first 3 MB of each RAW file.",
+  "mzML files 080721P_TH_HAUT01 and 090721P_THROMBUS_BAS01 in the deposit are peak lists and are not used."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[individual]",
+   "reason": "patient numbers taken from file names",
+   "candidate_sources": [
+    "Stroke 2024 supplement"
+   ]
+  }
+ ]
+}
