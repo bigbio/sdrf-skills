@@ -1,0 +1,214 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD050031",
+  "artifact": "PXD050031.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T19:25:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g731b036",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "aa0d3a719b17d5fd4fa57e4142ca20fdf903fa345af107892c95d421962aff3d",
+      "evidence_sha256": "fa836c60ed09b5487baf995ca71a97b6049d9c7085d5cfd9b81d15ccf2519527"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T19:35:42Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gff031d7",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "aa0d3a719b17d5fd4fa57e4142ca20fdf903fa345af107892c95d421962aff3d",
+      "sha256_after": "aa0d3a719b17d5fd4fa57e4142ca20fdf903fa345af107892c95d421962aff3d",
+      "evidence_sha256": "fa836c60ed09b5487baf995ca71a97b6049d9c7085d5cfd9b81d15ccf2519527",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "6ac4ee707e276025b6f3d80efcbd0d7205a10536f80f2b1d76fb74c86c6b6cc6",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "age",
+            "location": "characteristics[age] (column absent), all 20 rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest_digest",
+            "location": "evidence manifest, top level",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease] knockout rows",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T19:47:26Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7d9a6b7",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "aa0d3a719b17d5fd4fa57e4142ca20fdf903fa345af107892c95d421962aff3d",
+      "sha256_after": "7de87521a36bd3cc3adfa9e1e4e70cc83c0cb446d7aa51af62d8d14cf2804175",
+      "evidence_sha256": "810845e8b710a8de81f6292b0708764d390ee78b66980eeeb4abf0c9c6a58866",
+      "changes": {
+        "columns": [
+          "characteristics[disease]",
+          "characteristics[age]"
+        ],
+        "cells_changed": 30,
+        "runs": [
+          "E2_ColID406_2978_01.raw",
+          "E2_ColID406_2978_02.raw",
+          "E2_ColID406_2978_03.raw",
+          "E2_ColID406_2978_04.raw",
+          "E2_ColID406_2978_05.raw",
+          "E2_ColID406_2978_06.raw",
+          "E2_ColID406_2978_07.raw",
+          "E2_ColID406_2978_08.raw",
+          "E2_ColID406_2978_09.raw",
+          "E2_ColID406_2978_10.raw",
+          "E2_ColID449_3034_01.raw",
+          "E2_ColID449_3034_02.raw",
+          "E2_ColID449_3034_03.raw",
+          "E2_ColID449_3034_04.raw",
+          "E2_ColID449_3034_05.raw",
+          "E2_ColID449_3034_06.raw",
+          "E2_ColID449_3034_07.raw",
+          "E2_ColID449_3034_08.raw",
+          "E2_ColID449_3034_09.raw",
+          "E2_ColID449_3034_10.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[disease]",
+            "from": "not available",
+            "to": "cerebellar ataxia",
+            "cells": 10,
+            "runs": [
+              "E2_ColID406_2978_01.raw",
+              "E2_ColID406_2978_02.raw",
+              "E2_ColID406_2978_03.raw",
+              "E2_ColID406_2978_04.raw",
+              "E2_ColID406_2978_05.raw",
+              "E2_ColID449_3034_06.raw",
+              "E2_ColID449_3034_07.raw",
+              "E2_ColID449_3034_08.raw",
+              "E2_ColID449_3034_09.raw",
+              "E2_ColID449_3034_10.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "disease-1"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[age]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "age-1"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": null,
+            "to": "1M-2M",
+            "cells": 20,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "age-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Added age range 1M-2M, knockout disease, manifest artifact_sha256 after round 1 review."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T20:04:10Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gff031d7",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "7de87521a36bd3cc3adfa9e1e4e70cc83c0cb446d7aa51af62d8d14cf2804175",
+      "sha256_after": "7de87521a36bd3cc3adfa9e1e4e70cc83c0cb446d7aa51af62d8d14cf2804175",
+      "evidence_sha256": "810845e8b710a8de81f6292b0708764d390ee78b66980eeeb4abf0c9c6a58866",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "2246e42090b26c8563c6c8eb28fd0d5318f233a0d447a991c913f94bebe9cf80",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease] knockout rows (10 rows)",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
