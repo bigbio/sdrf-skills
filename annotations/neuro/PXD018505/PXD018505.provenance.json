@@ -1,0 +1,217 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD018505",
+  "artifact": "PXD018505.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T19:06:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gc0726ec",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "ca517f4b3d256f045e9c353a18e49329dddb968e149ab6e6c1464784dd7a238c",
+      "evidence_sha256": "ddccbc454e9ac49f7b7adde996be0309921987dce1dd1d4acb5fa36eb88f0b6b"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T19:48:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7d9a6b7",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "ca517f4b3d256f045e9c353a18e49329dddb968e149ab6e6c1464784dd7a238c",
+      "sha256_after": "ca517f4b3d256f045e9c353a18e49329dddb968e149ab6e6c1464784dd7a238c",
+      "evidence_sha256": "ddccbc454e9ac49f7b7adde996be0309921987dce1dd1d4acb5fa36eb88f0b6b",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "cadc04b630d5a51a9871538dc1e104e3c901ba7f227418a0240afb4206b48f73",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows 1-6",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_type",
+            "location": "characteristics[cell type] rows 1-6",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "PXD018505.evidence.json top level",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T19:53:39Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gfc9b12e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "ca517f4b3d256f045e9c353a18e49329dddb968e149ab6e6c1464784dd7a238c",
+      "sha256_after": "539098da8055d872796bf8ad645ff4f11bb8693dfaf60ddd4ccbc63c41a165d5",
+      "evidence_sha256": "12009ad0a2b77d04db894ed979c0dccc8fc14e0a9badfdb97db161010e24f8fd",
+      "changes": {
+        "columns": [
+          "characteristics[organism part]",
+          "characteristics[cell type]"
+        ],
+        "cells_changed": 12,
+        "runs": [
+          "GAvsHttaggregateproteome_R1.raw",
+          "GAvsHttaggregateproteome_R2.raw",
+          "GAvsHttaggregateproteome_R3.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[organism part]",
+            "from": "brain",
+            "to": "peripheral nervous system",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "organism-part-1"
+            }
+          },
+          {
+            "column": "characteristics[cell type]",
+            "from": "not available",
+            "to": "neural crest derived neuroblast",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "cell-type-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "539098da8055d872796bf8ad645ff4f11bb8693dfaf60ddd4ccbc63c41a165d5",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8603,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.7222,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 1.0,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8,
+          "reserved.not_available": 0.0444
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "17c6f1adeb8605a08dbd30ab01cb5c32efe9a06b6baa452df2c1f4e04556ea5b",
+        "evidence_sha256": "12009ad0a2b77d04db894ed979c0dccc8fc14e0a9badfdb97db161010e24f8fd"
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T20:04:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g29d9cec",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "539098da8055d872796bf8ad645ff4f11bb8693dfaf60ddd4ccbc63c41a165d5",
+      "sha256_after": "539098da8055d872796bf8ad645ff4f11bb8693dfaf60ddd4ccbc63c41a165d5",
+      "evidence_sha256": "12009ad0a2b77d04db894ed979c0dccc8fc14e0a9badfdb97db161010e24f8fd",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "76ca1f08d5bb3580d3775ada9c71a76814b91fbe637e122581416631da4828c4",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "comment[technical replicate] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "culture_medium",
+            "location": "characteristics[culture medium] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
