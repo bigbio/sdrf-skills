@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD009166.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+
+$ sdrf-tools structure PXD009166.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ parse_sdrf convert-openms -s PXD009166.sdrf.tsv -t2 (in work/openms)
+Conditions (8): dict_keys(['8W|normal|wild type', '36W|normal|wild type', '8W|Alzheimer disease|5XFAD', '36W|Alzheimer disease|5XFAD', '8W|normal|His6-HA-SUMO1 knock-in', '36W|normal|His6-HA-SUMO1 knock-in', '8W|Alzheimer disease|His6-HA-SUMO1 knock-in; 5XFAD', '36W|Alzheimer disease|His6-HA-SUMO1 knock-in; 5XFAD'])
+Files per condition: dict_values([4, 4, 4, 4, 4, 4, 4, 4])
+SUCCESS (WARNINGS=0): PXD009166.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD009166.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD009166.sdrf.tsv --record evidence/pride.json --accession PXD009166
+PXD009166: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD009166.evidence.json
+PXD009166.evidence.json: valid evidence-manifest
+conflicts: 3 (0 unresolved); uncertainties: 0
+exit 0
+
+$ sdrf-tools manifest-coverage PXD009166.sdrf.tsv PXD009166.evidence.json
+Manifest covers every column with a value (31 column(s)).
+exit 0
+
