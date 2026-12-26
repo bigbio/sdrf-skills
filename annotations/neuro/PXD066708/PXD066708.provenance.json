@@ -1,0 +1,110 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD066708",
+  "artifact": "PXD066708.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T16:17:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7494e48",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "9656ce5588831f8e09ead502d2e349eb3b770a500b9358209af5bc0af52639f2",
+      "evidence_sha256": "9ef7c63f93da8b6d6a87a8d9ca77d62a95eac2459b18cd8843059a16f82828ef"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T17:14:59Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g40af22b",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "9656ce5588831f8e09ead502d2e349eb3b770a500b9358209af5bc0af52639f2",
+      "sha256_after": "9656ce5588831f8e09ead502d2e349eb3b770a500b9358209af5bc0af52639f2",
+      "evidence_sha256": "9ef7c63f93da8b6d6a87a8d9ca77d62a95eac2459b18cd8843059a16f82828ef",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "93c9d6f37f4f36540b5a3d5a1329c65614d3c639f4154a87b1642f964dd85254",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "source_conflict",
+            "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] rows 1-12",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "claim characteristics[biological replicate]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[developmental stage] rows 1-12",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "collision_energy",
+            "location": "comment[collision energy] rows 1-12",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "9656ce5588831f8e09ead502d2e349eb3b770a500b9358209af5bc0af52639f2",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8821,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.6111,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9167,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9688,
+          "reserved.not_available": 0.0278
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "5c64f2fe91304ebabacf821fb9b934f14d0d4e5f2e659b4f26a2224b78bebbcd",
+        "evidence_sha256": "9ef7c63f93da8b6d6a87a8d9ca77d62a95eac2459b18cd8843059a16f82828ef"
+      }
+    }
+  ]
+}

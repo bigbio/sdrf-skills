@@ -1,0 +1,402 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD066708.sdrf.tsv",
+ "dataset": "PXD066708",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC13139785 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13139785.1/ALL-81-1891-s001.zip (evidence/supp/Supplementary_Materials(clean).docx)"
+  },
+  {
+   "id": "mqLQ",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD066708/XA04608LQ.zip!mqpar.xml,combined/txt (evidence/search/LQ/)"
+  },
+  {
+   "id": "mqAc",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD066708/XA04608LPAc.zip!mqpar.xml,combined/txt (evidence/search/LPAc/)"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "evidence/headers/*.SampleInfo.xml and *.method.xml, extracted from the 12 deposited .d.zip files"
+  },
+  {
+   "id": "ontology",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, assay name, rows 1-12",
+   "value": "LPAc_AR_1..LQ_CON_3",
+   "source_ids": [
+    "files",
+    "hdr",
+    "mqLQ",
+    "mqAc"
+   ],
+   "evidence": "Sample IDs XA04608<set>_<group>_<n> in SampleInfo.xml, file names and MaxQuant experiment names"
+  },
+  {
+   "location": "comment[data file] rows 1-12",
+   "value": "12 .d.zip files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "PRIDE file list; all 12 run files claimed once"
+  },
+  {
+   "location": "characteristics[organism] rows 1-12",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "supp"
+   ],
+   "evidence": "C57BL/6 mice; record organism Mus musculus"
+  },
+  {
+   "location": "characteristics[organism part] rows 1-12",
+   "value": "olfactory bulb",
+   "source_ids": [
+    "pride",
+    "paper",
+    "ontology"
+   ],
+   "evidence": "\"LC-MS/MS profiling of OB tissue\"; UBERON:0002264"
+  },
+  {
+   "location": "characteristics[material type] rows 1-12",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "OB tissue"
+  },
+  {
+   "location": "characteristics[sample type] rows 1-12",
+   "value": "study sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "experimental AR and control mice"
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-12",
+   "value": "C57BL/6",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "Male wild-type C57BL/6 mice, aged 3 weeks"
+  },
+  {
+   "location": "characteristics[sex] rows 1-12",
+   "value": "male",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "Male wild-type C57BL/6 mice"
+  },
+  {
+   "location": "characteristics[disease] rows 1-3,7-9",
+   "value": "allergic rhinitis",
+   "source_ids": [
+    "supp",
+    "paper",
+    "files",
+    "ontology"
+   ],
+   "evidence": "OVA-induced AR model; AR in file names; MONDO:0011786"
+  },
+  {
+   "location": "characteristics[disease] rows 4-6,10-12",
+   "value": "normal",
+   "source_ids": [
+    "supp",
+    "files"
+   ],
+   "evidence": "CON (control) mice; PATO:0000461"
+  },
+  {
+   "location": "factor value[disease] rows 1-12",
+   "value": "allergic rhinitis / normal",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "AR vs CON comparison"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-12",
+   "value": "1-3 per group and set",
+   "source_ids": [
+    "files",
+    "mqLQ",
+    "mqAc"
+   ],
+   "evidence": "AR_1..3 and CON_1..3 in each set; supplement states three biological replicates per group for experiments"
+  },
+  {
+   "location": "characteristics[enrichment process] rows 1-6",
+   "value": "acetyl-lysine antibody enrichment",
+   "source_ids": [
+    "pride",
+    "paper",
+    "mqAc",
+    "files"
+   ],
+   "evidence": "LPAc files searched with Acetyl (K); acetylome of OB in title and paper",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "sampleProcessingProtocol",
+      "value": "malonylation peptide enrichment"
+     },
+     {
+      "source_id": "mqAc",
+      "value": "acetyl-lysine antibody enrichment"
+     }
+    ],
+    "chosen": "acetyl-lysine antibody enrichment",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "malonylation peptide enrichment"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "Title, file names (LPAc), MaxQuant Acetyl (K) search and paper all state acetylation; the protocol text looks copied from a malonylation template."
+   }
+  },
+  {
+   "location": "characteristics[enrichment process] rows 7-12",
+   "value": "not applicable",
+   "source_ids": [
+    "mqLQ",
+    "files"
+   ],
+   "evidence": "LQ set is the whole proteome: no PTM variable modification besides protein N-term acetyl and Met oxidation"
+  },
+  {
+   "location": "technology type rows 1-12",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "LC-MS/MS"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-12",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "mqLQ",
+    "mqAc",
+    "supp",
+    "hdr"
+   ],
+   "evidence": "MaxQuant lcmsRunType TIMS-DDA; PASEF mode"
+  },
+  {
+   "location": "comment[instrument] rows 1-12",
+   "value": "timsTOF Pro 2",
+   "source_ids": [
+    "hdr",
+    "supp",
+    "pride"
+   ],
+   "evidence": "method configuration timsTOF_Pro_2; supplement \"timsTOF Pro2\"",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "hdr",
+      "value": "timsTOF Pro 2"
+     },
+     {
+      "source_id": "pride",
+      "locator": "instruments",
+      "value": "Q Exactive HF"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sampleProcessingProtocol",
+      "value": "Q Exactive Plus"
+     }
+    ],
+    "chosen": "timsTOF Pro 2",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive Plus"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Deposited raw method files are primary."
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-12",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "mqLQ",
+    "mqAc"
+   ],
+   "evidence": "digested with trypsin; MaxQuant search specificity was Trypsin/P"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-12",
+   "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl protein N-term variable",
+   "source_ids": [
+    "mqLQ",
+    "mqAc"
+   ],
+   "evidence": "mqpar.xml fixedModifications and variableModifications"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-6 (Acetyl K)",
+   "value": "Acetyl K variable",
+   "source_ids": [
+    "mqAc"
+   ],
+   "evidence": "mqpar.xml variableModifications Acetyl (K), LPAc only"
+  },
+  {
+   "location": "comment[modification parameters] rows 7-12 (fourth column)",
+   "value": "not applicable",
+   "source_ids": [
+    "mqLQ"
+   ],
+   "evidence": "no fourth modification in the LQ search"
+  },
+  {
+   "location": "comment[label] rows 1-12",
+   "value": "label free sample",
+   "source_ids": [
+    "supp",
+    "mqLQ",
+    "mqAc"
+   ],
+   "evidence": "MaxQuant LFQ, no isobaric labels"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-12",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "mqLQ",
+    "mqAc"
+   ],
+   "evidence": "one run per sample, no fractions"
+  },
+  {
+   "location": "comment[dissociation method] rows 1-12",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "hdr",
+    "supp"
+   ],
+   "evidence": "timsTOF PASEF collision cell fragmentation"
+  },
+  {
+   "location": "comment[collision energy] rows 1-12",
+   "value": "20 eV;36 eV;65 eV",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "positive-mode advanced ramp active: 20, 36, 65 eV at 1/K0 0.6, 1.0, 1.5 (mobility-dependent ramp, not stepped HCD)"
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-12",
+   "value": "20 ppm",
+   "source_ids": [
+    "mqLQ",
+    "mqAc",
+    "supp"
+   ],
+   "evidence": "firstSearchTol and mainSearchTol 20 ppm"
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-12",
+   "value": "20 ppm",
+   "source_ids": [
+    "mqLQ",
+    "mqAc",
+    "supp"
+   ],
+   "evidence": "MS/MS tol. (TOF) 20 ppm"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-12",
+   "value": "time-of-flight",
+   "source_ids": [
+    "supp",
+    "hdr"
+   ],
+   "evidence": "fragments analyzed at the TOF detector"
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-12",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "reduced with 5 mM dithiothreitol"
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-12",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "alkylated with 11 mM iodoacetamide"
+  },
+  {
+   "location": "comment[acquisition date] rows 1-12",
+   "value": "2023-08-27 to 2023-08-29",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "CreationDateTime in each SampleInfo.xml"
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool]",
+   "value": "v2.0.0; ms-proteomics v2.0.0, vertebrates v1.1.0; sdrf-skills v0.3.0",
+   "source_ids": [
+    "ontology"
+   ],
+   "evidence": "specification and tool versions of this run"
+  }
+ ],
+ "limitations": [
+  "Age at tissue collection is not stated (mice were 3 weeks old at the start; challenge days 14-21); age is omitted and developmental stage is not available.",
+  "Source names keep the two sets (LQ, LPAc) apart: no source states whether the proteome and acetylome runs come from the same animals or lysates.",
+  "The PRIDE sample protocol (malonylation enrichment) and data protocol (human database, malonylation) contradict the search files; the search files and paper were used.",
+  "The PRIDE instrument field (Q Exactive HF) contradicts the raw method files (timsTOF Pro 2).",
+  "OVA treatment of control animals is not described, so characteristics[treatment] is omitted."
+ ]
+}
