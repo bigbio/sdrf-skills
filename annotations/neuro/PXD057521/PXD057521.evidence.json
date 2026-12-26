@@ -1,7 +1,7 @@
 {
-  "artifact_sha256": "b1874fbe8588e2db1ca8268d50b72b9926602c04df5ca6d1c36fe9a26735d110",
+ "artifact_sha256": "0a458e2a4ab80f4617d8cb1a47cf7a7b3facd3e23eaf47c27a27be7c49006902",
  "schema_version": 1,
- "artifact": "/home/user/sdrf-skills/annotations/neuro/PXD057521/PXD057521.sdrf.tsv",
+ "artifact": "PXD057521.sdrf.tsv",
  "dataset": "PXD057521",
  "sources": [
   {
@@ -13,19 +13,19 @@
   {
    "id": "files",
    "kind": "repository",
-   "location": "/home/user/sdrf-skills/annotations/neuro/PXD057521/evidence/files.json",
+   "location": "evidence/files.json",
    "sha256": "f95a0e041ac9d57d1958ac0aae413526002caa82466f6960d09005faaa3502d6"
   },
   {
    "id": "paper",
    "kind": "publication",
-   "location": "doi:10.1186/s12967-025-06298-5 PMC11866834 (full text: /home/user/sdrf-skills/annotations/neuro/PXD057521/evidence/manuscript.txt)",
+   "location": "doi:10.1186/s12967-025-06298-5 PMC11866834 (full text: evidence/manuscript.txt)",
    "sha256": "1acce0800a130f656f341868fae2bb79f582d65f5a562b63766ed238a961a187"
   },
   {
    "id": "raw",
    "kind": "raw-file",
-   "location": "/home/user/sdrf-skills/annotations/neuro/PXD057521/evidence/tdf_meta.json (analysis.tdf of each of the 24 .d.zip archives, read by HTTP range)",
+   "location": "evidence/tdf_meta.json (analysis.tdf of each of the 24 .d.zip archives, read by HTTP range)",
    "sha256": "385b4585487acef3e2306f11d3a4d30d969781ea95d73fe01859abb6a1cea8b6"
   },
   {
@@ -37,6 +37,12 @@
    "id": "ols",
    "kind": "ontology",
    "location": "https://www.ebi.ac.uk/ols4"
+  },
+  {
+   "id": "supp",
+   "kind": "publication",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11866834.1/12967_2025_6298_MOESM1_ESM.docx",
+   "sha256": "dc2b3dfd7fd742a153fbc5d1c0a68854d159376299ec651b10aadae75031d702"
   }
  ],
  "claims": [
@@ -93,9 +99,10 @@
    "value": "adrenal gland (AG) / sympathetic nervous system (tumours)",
    "source_ids": [
     "paper",
+    "supp",
     "ols"
    ],
-   "evidence": "AG = adrenal gland samples. Tumour resection sites are only in Table S1 (not read); paper states neuroblastoma arises from the developing sympathetic nervous system."
+   "evidence": "AG = adrenal gland samples. Table S1 gives no tumour site for these patients; the paper states neuroblastoma arises from the developing sympathetic nervous system."
   },
   {
    "id": "c7",
@@ -118,31 +125,33 @@
   {
    "id": "c9",
    "location": "characteristics[disease] rows 1-24",
-   "value": "per group",
+   "value": "per tumour group; not available for AG",
    "source_ids": [
     "files",
     "paper",
     "ols"
    ],
-   "evidence": "Group token of the run name; counts (9 NB, 6 GN, 4 GNB, 5 AG) match the paper. AG is the reference tissue the tumours are compared with; written normal."
+   "evidence": "Group token of the run name; counts (9 NB, 6 GN, 4 GNB, 5 AG) match the paper. AG donor status is not stated, so AG is not available."
   },
   {
    "id": "c10",
    "location": "characteristics[age] rows 1-24",
-   "value": "not available",
+   "value": "per patient (GN, GNB, NB); not available for AG",
    "source_ids": [
-    "paper"
+    "supp",
+    "files"
    ],
-   "evidence": "Per-sample ages only in Table S1, which could not be read."
+   "evidence": "Inference: run labels NB3, NB4, NB6-NB12 are matched by number to Table S1 patient IDs N3, N4, N6-N12; GN1-GN6 and GNB1-GNB4 by the identical label. The paper gives no run-to-patient table. Table S1 \"Age (months)\", converted to years and months. AG donors are not in the table."
   },
   {
    "id": "c11",
    "location": "characteristics[sex] rows 1-24",
-   "value": "not available",
+   "value": "per patient (GN, GNB, NB); not available for AG",
    "source_ids": [
-    "paper"
+    "supp",
+    "files"
    ],
-   "evidence": "Per-sample sex only in Table S1, which could not be read."
+   "evidence": "Inference: run labels NB3, NB4, NB6-NB12 are matched by number to Table S1 patient IDs N3, N4, N6-N12; GN1-GN6 and GNB1-GNB4 by the identical label. The paper gives no run-to-patient table. Table S1 \"Gender\". AG donors are not in the table."
   },
   {
    "id": "c12",
@@ -157,7 +166,7 @@
   {
    "id": "c13",
    "location": "factor value[disease] rows 1-24",
-   "value": "per group",
+   "value": "per tumour group; not available for AG",
    "source_ids": [
     "paper",
     "pride"
@@ -349,49 +358,82 @@
     "ols"
    ],
    "evidence": "Tool."
+  },
+  {
+   "location": "characteristics[sample group] rows 1-24",
+   "value": "adrenal gland reference tissue / ganglioneuroma / ganglioneuroblastoma / neuroblastoma",
+   "source_ids": [
+    "files",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Group token of the run name (AG, GN, GNB, NB); PRIDE and the paper name these four groups and compare tumours with AG.",
+   "id": "c32"
+  },
+  {
+   "location": "factor value[sample group] rows 1-24",
+   "value": "adrenal gland reference tissue / ganglioneuroma / ganglioneuroblastoma / neuroblastoma",
+   "source_ids": [
+    "files",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Group token of the run name (AG, GN, GNB, NB); PRIDE and the paper name these four groups and compare tumours with AG.",
+   "id": "c33"
+  },
+  {
+   "id": "c-stage",
+   "location": "characteristics[disease staging] rows 1-24",
+   "value": "per patient (GN, GNB, NB); not available for AG",
+   "source_ids": [
+    "supp",
+    "ols"
+   ],
+   "evidence": "Inference: run labels NB3, NB4, NB6-NB12 are matched by number to Table S1 patient IDs N3, N4, N6-N12; GN1-GN6 and GNB1-GNB4 by the identical label. The paper gives no run-to-patient table. Table S1 \"INRG stage\" (I, IIa, III, IV), written with NCIT stage labels."
+  },
+  {
+   "id": "c-subtype",
+   "location": "characteristics[histologic subtype] rows 1-24",
+   "value": "Poorly Differentiated Neuroblastoma (NB); Ganglioneuroblastoma, Intermixed (GNB); not available (GN, AG)",
+   "source_ids": [
+    "supp",
+    "ols"
+   ],
+   "evidence": "Inference: run labels NB3, NB4, NB6-NB12 are matched by number to Table S1 patient IDs N3, N4, N6-N12; GN1-GN6 and GNB1-GNB4 by the identical label. The paper gives no run-to-patient table. Table S1 \"Pathological classification\": every NB row used says poor differentiation, every GNB row used says intermixed; GN rows give no subtype."
+  },
+  {
+   "id": "c-clinical",
+   "location": "characteristics[clinical data] rows 1-24",
+   "value": "per patient (GN, GNB, NB); not available for AG",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "Inference: run labels NB3, NB4, NB6-NB12 are matched by number to Table S1 patient IDs N3, N4, N6-N12; GN1-GN6 and GNB1-GNB4 by the identical label. The paper gives no run-to-patient table. Table S1 pathological classification (INPC FH/UH, MKI, metastasis), N-MYC, relapse and survival columns; \"/\" entries are omitted."
   }
  ],
  "limitations": [
-  "Supplementary Table S1 (age, sex, histology, tumour site) could not be retrieved (Europe PMC supplementaryFiles 500, PMC bot-check page, Springer 503).",
   "The PRIDE protocol text also describes a Q Exactive HF-X method (NCE 28); it does not match the deposited timsTOF runs and is taken to describe library DDA runs that are not deposited.",
   "Mass tolerances given (20 ppm, 0.02 Da) belong to the DDA library search and are not written for these DIA runs.",
-  "Collision energy is a mobility-dependent ramp (31.9-48.1 eV) and is not written."
+  "Collision energy is a mobility-dependent ramp (31.9-48.1 eV) and is not written.",
+  "The run-to-patient correspondence is inferred from the labels (NB run numbers = Table S1 N numbers; GN and GNB identical labels).",
+  "Disease staging: Table S1 heads the column \"INRG stage\" but gives values I, IIa, III, IV (the INSS style, not INRG L1/L2/M/MS); they are written as given.",
+  "Table S1 has no primary tumour site; the site column of Table S2 belongs to a separate western-blot cohort and is not used."
  ],
  "uncertainties": [
   {
    "column": "characteristics[organism part]",
    "reason": "Tumour site per sample unknown; sympathetic nervous system is the general origin stated in the paper.",
    "candidate_sources": [
-    "Table S1 of the paper"
+    "Authors (Table S1 lists neither tumour site nor AG donors)"
    ]
   },
   {
    "column": "characteristics[disease]",
-   "reason": "AG samples are written normal from their role as reference tissue; the paper does not state their donor status.",
+   "reason": "Donor status of the AG samples is not stated; written not available.",
    "candidate_sources": [
-    "Table S1 of the paper"
+    "Authors (Table S1 lists neither tumour site nor AG donors)"
    ]
   }
  ],
- "unavailable": [
-  {
-   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11866834/supplementaryFiles",
-   "reason": "server-error",
-   "http_status": 500,
-   "attempts": 5,
-   "columns": [
-    "characteristics[age]",
-    "characteristics[sex]",
-    "characteristics[organism part]"
-   ]
-  },
-  {
-   "location": "https://pmc.ncbi.nlm.nih.gov/articles/instance/11866834/bin/12967_2025_6298_MOESM1_ESM.docx",
-   "reason": "captcha",
-   "columns": [
-    "characteristics[age]",
-    "characteristics[sex]"
-   ]
-  }
- ]
+ "unavailable": []
 }

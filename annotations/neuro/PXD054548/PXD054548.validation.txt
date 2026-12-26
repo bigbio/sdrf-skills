@@ -1,0 +1,67 @@
+$ parse_sdrf validate-sdrf -s PXD054548.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t cell-lines
+WARNING: Combination '('QuanCAT_heavy_enriched_1', '20240508_QH1')' in columns 'source name, assay name' is duplicated at rows: 84, 85
+WARNING: Combination '('QuanCAT_heavy_enriched_2', '20240508_QH2')' in columns 'source name, assay name' is duplicated at rows: 90, 91
+WARNING: Combination '('QuanCAT_heavy_enriched_3', '20240508_QH3')' in columns 'source name, assay name' is duplicated at rows: 96, 97
+WARNING: Combination '('QuanCAT_heavy_enriched_4', '20240508_QH4')' in columns 'source name, assay name' is duplicated at rows: 102, 103
+WARNING: Combination '('QuanCAT_heavy_flowthrough_1', '20240508_QH1f')' in columns 'source name, assay name' is duplicated at rows: 86, 87
+WARNING: Combination '('QuanCAT_heavy_flowthrough_2', '20240508_QH2f')' in columns 'source name, assay name' is duplicated at rows: 92, 93
+WARNING: Combination '('QuanCAT_heavy_flowthrough_3', '20240508_QH3f')' in columns 'source name, assay name' is duplicated at rows: 98, 99
+WARNING: Combination '('QuanCAT_heavy_flowthrough_4', '20240508_QH4f')' in columns 'source name, assay name' is duplicated at rows: 104, 105
+WARNING: Combination '('QuanCAT_heavy_input_1', '20240508_QH1i')' in columns 'source name, assay name' is duplicated at rows: 88, 89
+WARNING: Combination '('QuanCAT_heavy_input_2', '20240508_QH2i')' in columns 'source name, assay name' is duplicated at rows: 94, 95
+WARNING: Combination '('QuanCAT_heavy_input_3', '20240508_QH3i')' in columns 'source name, assay name' is duplicated at rows: 100, 101
+WARNING: Combination '('QuanCAT_heavy_input_4', '20240508_QH4i')' in columns 'source name, assay name' is duplicated at rows: 106, 107
+WARNING: Combination '('pSILAC_heavy_neurite_1', '20240508_HN1')' in columns 'source name, assay name' is duplicated at rows: 60, 61
+WARNING: Combination '('pSILAC_heavy_neurite_2', '20240508_HN2')' in columns 'source name, assay name' is duplicated at rows: 62, 63
+WARNING: Combination '('pSILAC_heavy_neurite_3', '20240508_HN3')' in columns 'source name, assay name' is duplicated at rows: 64, 65
+WARNING: Combination '('pSILAC_heavy_neurite_4', '20240508_HN4')' in columns 'source name, assay name' is duplicated at rows: 66, 67
+WARNING: Combination '('pSILAC_heavy_wholecell_1', '20240508_HS1')' in columns 'source name, assay name' is duplicated at rows: 68, 69
+WARNING: Combination '('pSILAC_heavy_wholecell_2', '20240508_HS2')' in columns 'source name, assay name' is duplicated at rows: 70, 71
+WARNING: Combination '('pSILAC_heavy_wholecell_3', '20240508_HS3')' in columns 'source name, assay name' is duplicated at rows: 72, 73
+WARNING: Combination '('pSILAC_heavy_wholecell_4', '20240508_HS4')' in columns 'source name, assay name' is duplicated at rows: 74, 75
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD054548.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools check PXD054548.sdrf.tsv
+Hallucination Report: PXD054548.sdrf.tsv
+  Terms checked:     19
+  Verified:          19
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit 0
+$ sdrf-tools rules PXD054548.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD054548.sdrf.tsv --record evidence/pride.json --accession PXD054548
+PXD054548: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the protocol describes isotope or isobaric labelling  [SILAC]
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [iPSC]
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Eclipse', the annotation says 'Orbitrap Fusion Lumos'  [Orbitrap Eclipse]
+exit 1
+
+## convert-openms on the two temporary subsets (the whole file mixes label-free and SILAC rows)
+$ parse_sdrf convert-openms -s labelfree.sdrf.tsv -t2
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 60 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 60 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 60 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 60 times.
+SUCCESS (WARNINGS=4): ../labelfree.sdrf.tsv
+exit 0
+$ parse_sdrf convert-openms -s silac.sdrf.tsv -t2
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 60 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 60 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 60 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 60 times.
+SUCCESS (WARNINGS=4): ../silac.sdrf.tsv
+exit 0
