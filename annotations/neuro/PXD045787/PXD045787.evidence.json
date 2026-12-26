@@ -1,0 +1,298 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD045787.sdrf.tsv",
+ "dataset": "PXD045787",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "evidence/raw_headers.json (_HEADER.TXT and _extern.inf extracted from each deposited raw.zip)"
+  },
+  {
+   "id": "isoq",
+   "kind": "search-output",
+   "location": "evidence/report.xlsx (deposited ISOQuant report)"
+  },
+  {
+   "id": "ont",
+   "kind": "ontology",
+   "location": "OLS via sdrf-tools ols"
+  }
+ ],
+ "claims": [
+  {
+   "location": "comment[data file] all rows",
+   "value": "24 raw.zip files",
+   "source_ids": [
+    "pride",
+    "hdr"
+   ],
+   "evidence": "Deposited files."
+  },
+  {
+   "location": "source name and characteristics[individual] all rows",
+   "value": "12 mice",
+   "source_ids": [
+    "hdr",
+    "isoq"
+   ],
+   "evidence": "Raw headers name the genotype and mouse number of each injection; the ISOQuant workflow table maps the same files to WT 1-12 and KO 1-12."
+  },
+  {
+   "location": "characteristics[genotype] all rows",
+   "value": "wild type / circTulp4 splice acceptor mutant",
+   "source_ids": [
+    "hdr",
+    "isoq",
+    "paper"
+   ],
+   "evidence": "Headers: Synaptosomes_circ Tulp4 wt/ko mouse N. Paper: CD mice with mutated splice acceptor."
+  },
+  {
+   "location": "factor value[genotype] all rows",
+   "value": "wild type / mutant",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-6 per genotype",
+   "source_ids": [
+    "paper",
+    "hdr"
+   ],
+   "evidence": "n = 6 synaptosomal samples per genotype, one mouse each."
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1/2",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "Each sample injected twice (-1, -2 in header and file name)."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No fractionation."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Mouse."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "forebrain",
+   "source_ids": [
+    "paper",
+    "ont"
+   ],
+   "evidence": "Pure synaptosomes from CD or wild-type forebrains (UBERON:0001890)."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Forebrain tissue."
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "synaptosome fraction",
+   "source_ids": [
+    "paper",
+    "pride",
+    "hdr"
+   ],
+   "evidence": "Synaptosomal fractions by discontinuous sucrose gradient."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No disease model; genetic mutant and wild type."
+  },
+  {
+   "location": "characteristics[strain or breed] all rows",
+   "value": "C57BL/6",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Line kept on a C57BL/6 background."
+  },
+  {
+   "location": "characteristics[spiked compound] all rows",
+   "value": "CT=peptide;QY=20 fmol;CN=Hi3 E. coli standard",
+   "source_ids": [
+    "hdr",
+    "isoq",
+    "paper"
+   ],
+   "evidence": "Run descriptions: 10fM_ul Hi3Ecoli, 2ul loaded; ISOQuant standard ECOLI_Hi3SYN 20 fmol. The paper names yeast enolase 1 digest at 10 fmol/ml.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "hdr",
+      "value": "CT=peptide;QY=20 fmol;CN=Hi3 E. coli standard"
+     },
+     {
+      "source_id": "paper",
+      "value": "yeast enolase 1 digest"
+     }
+    ],
+    "chosen": "CT=peptide;QY=20 fmol;CN=Hi3 E. coli standard",
+    "status": "resolved",
+    "rule": "acquisition",
+    "note": "Per-run records and the deposited quantification configuration outrank the method text.",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "yeast enolase 1 digest"
+     }
+    ]
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "paper",
+    "pride",
+    "hdr"
+   ],
+   "evidence": "Ion mobility-enhanced DIA (HDMSE)."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Synapt G2-S HDMS",
+   "source_ids": [
+    "hdr",
+    "paper",
+    "ont"
+   ],
+   "evidence": "Header instrument SYNAPT G2-S, HDMSe."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Digestion with trypsin."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Label-free."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "Q-TOF collision cell."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl fixed, Oxidation variable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "PLGS search settings."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "time-of-flight",
+   "source_ids": [
+    "paper",
+    "hdr"
+   ],
+   "evidence": "QTOF."
+  },
+  {
+   "location": "comment[ms1 scan range] all rows",
+   "value": "50m/z-2000m/z",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "Survey start/end mass 50-2000."
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2019-08-12 to 2019-08-20",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "_HEADER.TXT Acquired Date."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "SDRF specification."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "This annotation."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, vertebrates, dia-acquisition",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Mouse DIA."
+  },
+  {
+   "location": "assay name and technology type all rows",
+   "value": "MS",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Assay name is the file stem."
+  }
+ ],
+ "limitations": [
+  "Sex and age of the mice used for synaptosome proteomics are not stated (behaviour cohorts were male, 11-18 weeks; not transferred).",
+  "Precursor and fragment tolerances were determined automatically by PLGS (\"typically\" below 5 and 10 ppm), so no value is written.",
+  "Collision energies are drift-time specific (HDMSE); no single value is written. No quadrupole isolation windows exist.",
+  "The raw data files were not downloaded whole (about 20 GB each); only header members were extracted.",
+  "The paper names a yeast enolase spike while the run records and ISOQuant configuration name Hi3 E. coli."
+ ]
+}
