@@ -1,0 +1,19 @@
+$ parse_sdrf validate-sdrf -s PXD048878.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD048878.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+Factor columns: ['factor value[organism part]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]']
+Conditions (2): dict_keys(['cerebral cortex', 'rostral migratory stream'])
+Files per condition: dict_values([3, 3])
+SUCCESS (WARNINGS=0): /home/user/sdrf-skills/annotations/neuro/PXD048878/PXD048878.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD048878.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD048878.sdrf.tsv --record evidence/pride.json --accession PXD048878
+PXD048878: every annotated value agrees with the deposit record.
+exit 0
