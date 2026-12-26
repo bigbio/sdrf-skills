@@ -1,0 +1,345 @@
+{
+  "artifact_sha256": "f207d539a0449a85147ad8d2a9793e9cb080c622f68db27b24b23f2777bad2d3",
+  "schema_version": 1,
+  "artifact": "PXD047045.sdrf.tsv",
+  "dataset": "PXD047045",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (PMC12056044, doi:10.1038/s41467-025-59128-z)"
+    },
+    {
+      "id": "sheet",
+      "kind": "supplementary",
+      "location": "evidence/dl/samples_search_inf.xlsx (deposited with PXD047045: run-to-sample names, TMT channel table, MaxQuant settings)"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "Thermo headers/methods read by HTTP range: acquisition dates of all 306 files (evidence/raw_header_dates.json); instrument, NCE and resolution from 9 files across all batches"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name; assay name; comment[data file]; comment[label]; technical replicate",
+      "value": "organoid/mouse/TMT sample names",
+      "source_ids": [
+        "files",
+        "sheet"
+      ],
+      "evidence": "Info 1 and Info 2 sheets map each LFQ raw file to an experiment name (exp, probe or emp bead control, ctrl/AD/tr, sample index, injection); Info 3 maps raw files to channels. Source names are built from these"
+    },
+    {
+      "location": "comment[label] TMT rows",
+      "value": "TMT126..TMT131C",
+      "source_ids": [
+        "sheet"
+      ],
+      "evidence": "Info 3 columns Sample and TMT label: WT1=126, WT2=127N, WT3=127C, AD1=128N, AD2=128C, AD3=129N, AD4=129C, AD-tr1=130N, AD-tr2=130C, AD-tr3=131N, AD-tr4=131C; one table beside all four raw-file lists (5xFAD and App-NLGF, proteome and phosphoproteome)"
+    },
+    {
+      "location": "comment[label] label free rows",
+      "value": "label free sample",
+      "source_ids": [
+        "paper",
+        "sheet"
+      ],
+      "evidence": "ChaC-MS used label-free quantitation"
+    },
+    {
+      "location": "comment[fraction identifier]; comment[technical replicate] TMT rows",
+      "value": "G01-G20 fractions, _1.._4 and p1-p4 replicates",
+      "source_ids": [
+        "sheet",
+        "paper"
+      ],
+      "evidence": "Proteome files G01..G20 x 4, MaxQuant experiments G1..G4 repeated in each G group; paper: 20 fractions. Phospho p1..p4 are experiments R1..R4. Reading the _k and p_k as repeated analyses is an interpretation of these experiment labels"
+    },
+    {
+      "location": "comment[technical replicate] label free rows",
+      "value": "1..3 or 1..2",
+      "source_ids": [
+        "sheet",
+        "files"
+      ],
+      "evidence": "Suffix _1.._3 (or _1.._2) within one experiment name such as exp1_UNC965_ctrl1_1"
+    },
+    {
+      "location": "characteristics[organism] organoid rows",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "sheet",
+        "paper"
+      ],
+      "evidence": "Info 1: human organoids, human FASTA UP000005640"
+    },
+    {
+      "location": "characteristics[organism] mouse rows",
+      "value": "Mus musculus",
+      "source_ids": [
+        "sheet",
+        "paper",
+        "pride"
+      ],
+      "evidence": "5xFAD, APP-NLGF and WT mice; mouse FASTA UP000000589"
+    },
+    {
+      "location": "characteristics[organism part] organoid rows",
+      "value": "forebrain",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Forebrain-specific organoids were generated"
+    },
+    {
+      "location": "characteristics[organism part] mouse rows",
+      "value": "hippocampus",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Microdissected hippocampus"
+    },
+    {
+      "location": "characteristics[material type] mouse rows",
+      "value": "tissue",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Frozen hippocampal tissue"
+    },
+    {
+      "location": "characteristics[biological replicate]",
+      "value": "running number per group",
+      "source_ids": [
+        "sheet",
+        "paper"
+      ],
+      "evidence": "Numbering of the distinct samples within each group; not an identifier given by the authors"
+    },
+    {
+      "location": "characteristics[pooled sample]",
+      "value": "not pooled; pooled for organoid_exp1_bead_F033K_D88-D102",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "File name emp_F033K_D88_D102 names both ages; all other samples are single"
+    },
+    {
+      "location": "characteristics[disease] and factor value[disease]",
+      "value": "Alzheimer disease / normal",
+      "source_ids": [
+        "sheet",
+        "paper"
+      ],
+      "evidence": "Sheet labels each file ctrl or AD (WT or AD/AD-tr); AD = F033K (APP V717I) organoids, 5xFAD and APP-NLGF mice; WT and control lines are recorded as normal"
+    },
+    {
+      "location": "characteristics[treatment] and factor value[treatment]",
+      "value": "MS1262 / vehicle (1% DMSO in saline)",
+      "source_ids": [
+        "paper",
+        "sheet"
+      ],
+      "evidence": "MS1262 1 mg/kg or 1% DMSO saline i.p. every 3.5 days for 6 weeks; sheet tr marks treated, con marks mock-treated. WT in exp2 and the TMT sets: no statement, so not available"
+    },
+    {
+      "location": "characteristics[enrichment process] phospho rows",
+      "value": "enrichment of phosphorylated protein",
+      "source_ids": [
+        "paper",
+        "sheet"
+      ],
+      "evidence": "High-Select Fe-NTA phosphopeptide enrichment; phosphoproteome raw files; proteome rows not applicable"
+    },
+    {
+      "location": "characteristics[sampling time] organoid exp1 rows",
+      "value": "88 day / 102 day",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "File names D88, D102; paper: organoid groups at 88 and 102 days"
+    },
+    {
+      "location": "characteristics[individual]",
+      "value": "iPSC line or mouse label",
+      "source_ids": [
+        "sheet",
+        "paper",
+        "files"
+      ],
+      "evidence": "Organoid lines from file names (03 read as C-03, the only control line named in the paper; 09, 021, F034A as written); mouse labels from experiment names; the same label links bead and probe pull-downs of one sample index"
+    },
+    {
+      "location": "characteristics[sex] C-03 and F033K rows",
+      "value": "male",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "F033K male and sex-matched C-03 male"
+    },
+    {
+      "location": "characteristics[developmental stage] mouse rows",
+      "value": "adult",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Mice 16-24 weeks old; ChaC samples at 3.5 and 5.5 months"
+    },
+    {
+      "location": "characteristics[strain or breed] mouse rows",
+      "value": "C57BL/6J; C57BL/6J-Aw-J/J",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "5xFAD and WT littermates C57BL/6J; APPNLGF and WT C57BL/6J-Aw-J/J"
+    },
+    {
+      "location": "characteristics[genotype]",
+      "value": "5xFAD heterozygous; APP-NL-G-F homozygous; wild type; APP V717I",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Experimental animals and organoid culture sections"
+    },
+    {
+      "location": "characteristics[sample material] and factor value[sample material]",
+      "value": "pull-down, bead control, total proteome, phosphopeptide-enriched",
+      "source_ids": [
+        "sheet",
+        "paper"
+      ],
+      "evidence": "emp = NeutrAvidin agarose alone control, UNC965 = UNC0965-bound beads; TMT proteome and Fe-NTA phosphopeptides"
+    },
+    {
+      "location": "technology type",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "MS template"
+    },
+    {
+      "location": "comment[proteomics data acquisition method]",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "paper",
+        "raw"
+      ],
+      "evidence": "Data-dependent mode, TopN methods in the raw files"
+    },
+    {
+      "location": "comment[instrument]",
+      "value": "Q Exactive HF-X",
+      "source_ids": [
+        "raw",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Instrument name in the embedded method of the raw files checked; PRIDE says Q Exactive HF"
+    },
+    {
+      "location": "comment[cleavage agent details]",
+      "value": "Trypsin",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "On-bead and in-solution trypsin digestion"
+    },
+    {
+      "location": "comment[dissociation method]",
+      "value": "HCD",
+      "source_ids": [
+        "paper",
+        "raw"
+      ],
+      "evidence": "High energy collision-activated dissociation"
+    },
+    {
+      "location": "comment[collision energy]",
+      "value": "27 NCE label free; 32 NCE TMT",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "nce: 27 and nce: 32 in the embedded methods; paper states the same"
+    },
+    {
+      "location": "comment[fragment mass tolerance]",
+      "value": "20 ppm",
+      "source_ids": [
+        "sheet"
+      ],
+      "evidence": "MaxQuant MS/MS tol. (FTMS) 20 ppm in all four parameter tables"
+    },
+    {
+      "location": "comment[fractionation method] TMT proteome rows",
+      "value": "High-pH reversed-phase chromatography (hpHRP)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "20 fractions on C18 stage tip with 10 mM TMAB pH 8.5, 5-50% acetonitrile"
+    },
+    {
+      "location": "comment[modification parameters]",
+      "value": "Carbamidomethyl fixed; Oxidation, Acetyl variable; TMT6plex fixed on TMT rows; Phospho variable on phospho rows; unused slots not applicable",
+      "source_ids": [
+        "paper",
+        "sheet"
+      ],
+      "evidence": "Paper search parameters; sheet site tables list Phospho (STY) only for the phosphoproteome search. TMT as fixed isobaric label follows from TMT labelling (the paper does not list it among modifications)"
+    },
+    {
+      "location": "comment[reduction reagent]; comment[alkylation reagent] TMT rows",
+      "value": "DTT; IAA",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Reduced with DTT, alkylated with iodoacetamide (mouse hippocampus proteomics)"
+    },
+    {
+      "location": "comment[acquisition date]",
+      "value": "per file",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Creation time in each Thermo file header"
+    },
+    {
+      "location": "comment[sdrf version]; comment[sdrf template]; comment[sdrf annotation tool]",
+      "value": "v2.0.0; ms-proteomics v2.0.0; sdrf-skills",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification 2.0.0"
+    }
+  ],
+  "limitations": [
+    "Single SDRF for human organoids and mouse tissue uses only ms-proteomics: the human and vertebrates templates are mutually exclusive.",
+    "sdrf-tools reconcile reports labelled_annotated_as_label_free: the deposit registers TMT only, but 138 ChaC-MS runs are label free (paper and deposited sheet).",
+    "Reading G##_1.._4 and p1..p4 as technical replicates rests on the MaxQuant experiment labels in the sheet; the paper does not describe repeated injections.",
+    "One TMT channel table is applied to all four TMT sets; it is printed once beside the four raw-file lists.",
+    "The paper states MaxQuant 2.1.0.0; the deposited settings say 1.6.10.43. Precursor tolerance is stated nowhere and is omitted. Carbamidomethyl for the pull-down runs is from the paper's general search paragraph; no alkylation is described for on-bead digestion.",
+    "PRIDE names Q Exactive HF; raw headers say Q Exactive HF-X (used).",
+    "Organoid lines 09, 021 and F034A are not described in the paper; control or AD status is from the deposited sheet. Line 03 is read as C-03.",
+    "Sex, age per animal and which ChaC experiment used 3.5 or 5.5 month mice are not reported. Whether WT controls in the TMT sets and ChaC experiment 2 received vehicle is not stated.",
+    "That a bead-control and probe pull-down with the same index come from the same mouse, and whether TMT and ChaC mice overlap, is not stated.",
+    "Treatment names MS1262 and vehicle are not ontology terms (validator warnings)."
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "artifact_sha256": "aae51b6181259ce1a47f8f10514b3115f3de3a9ed7ac76f2066dc73a3c9d909a",
+  "schema_version": 1,
+  "artifact": "PXD044446.sdrf.tsv",
+  "dataset": "PXD044446",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (abstract only; PMID 38703770, doi:10.1016/j.molcel.2024.04.007)"
+    },
+    {
+      "id": "tmtsetup",
+      "kind": "search-output",
+      "location": "evidence/dl/TMT_TMT16 Setup.txt (from TMT16_shEXOSC10_files.zip)"
+    },
+    {
+      "id": "mqpar",
+      "kind": "search-output",
+      "location": "evidence/dl/LFQ_mqpar.xml, LFQ_summary.txt, TMT_mqpar.xml, TMT_summary.txt (from the two deposited zips)"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "Thermo headers: acquisition dates of all 22 files (evidence/raw_header_dates.json); method text of 3 files (instrument, NCE, isolation window)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_1306 and CVCL_0346"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name; assay name; comment[data file]",
+      "value": "IMR-5 pull-downs and IMR-32 TMT channels",
+      "source_ids": [
+        "files",
+        "mqpar",
+        "tmtsetup"
+      ],
+      "evidence": "File names and MaxQuant experiment names (asyn high, S high, IgG); TMT names from the channel setup table"
+    },
+    {
+      "location": "comment[label] TMT rows",
+      "value": "TMT126..TMT134N",
+      "source_ids": [
+        "tmtsetup"
+      ],
+      "evidence": "Reporter channel to Name, Treatment (low/high), Replicate and TMT tag table"
+    },
+    {
+      "location": "comment[label] label free rows",
+      "value": "label free sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "LFQ IP-MS"
+    },
+    {
+      "location": "comment[fraction identifier]; comment[technical replicate]",
+      "value": "LFQ 1-4; TMT 1-8; non-fractionated runs as technical replicates 2 and 3",
+      "source_ids": [
+        "mqpar",
+        "files"
+      ],
+      "evidence": "summary.txt fractions; four gel slices; the two non_fractionated files are treated as repeated analyses of the unfractionated mix"
+    },
+    {
+      "location": "characteristics[organism]",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "Human cell lines, human FASTA"
+    },
+    {
+      "location": "characteristics[organism part]; characteristics[disease]; characteristics[age]; characteristics[sex]; characteristics[individual]",
+      "value": "peripheral nervous system; neuroblastoma; 1Y; male; IMR-32",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus records; IMR-5 is derived from IMR-32"
+    },
+    {
+      "location": "characteristics[cell line]; characteristics[cellosaurus accession]; characteristics[cellosaurus name]",
+      "value": "IMR-5 CVCL_1306 (label free); IMR-32 CVCL_0346 (TMT)",
+      "source_ids": [
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "Protocol: IMR-5 cells for the LFQ IP, IMR-32 stably expressing shEXOSC10 for TMT"
+    },
+    {
+      "location": "characteristics[biological replicate]",
+      "value": "R1-R3; 1 for label-free",
+      "source_ids": [
+        "tmtsetup",
+        "files"
+      ],
+      "evidence": "Replicate column of the setup table; LFQ file names carry R1"
+    },
+    {
+      "location": "characteristics[genotype]",
+      "value": "doxycycline-inducible shEXOSC10",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "IMR-32 cells stably expressing an shRNA against EXOSC10, induced with Dox"
+    },
+    {
+      "location": "characteristics[treatment] and factor value[treatment]",
+      "value": "doxycycline / ethanol (TMT); thymidine (S-phase IP)",
+      "source_ids": [
+        "pride",
+        "tmtsetup"
+      ],
+      "evidence": "72 h Dox 1 ug/ml or EtOH; CTRL channels read as EtOH and shEXOSC10 channels as Dox; S-phase by double thymidine block and 4 h release. IgG samples: not stated"
+    },
+    {
+      "location": "characteristics[cell cycle phase] and factor value[cell cycle phase]",
+      "value": "asynchronous / S phase",
+      "source_ids": [
+        "pride",
+        "mqpar"
+      ],
+      "evidence": "Asynchronous and S-phase nuclear lysates"
+    },
+    {
+      "location": "characteristics[sample material]",
+      "value": "nuclear lysate glycerol gradient, immunoprecipitate",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "MYCN or IgG immunoprecipitation from gradient fractions"
+    },
+    {
+      "location": "characteristics[antibody] and factor value[antibody]",
+      "value": "anti-MYCN / control IgG",
+      "source_ids": [
+        "pride",
+        "tmtsetup",
+        "mqpar"
+      ],
+      "evidence": "IgG IPs used as controls"
+    },
+    {
+      "location": "characteristics[glycerol gradient fraction pool] and factor value[glycerol gradient fraction pool]",
+      "value": "high / low",
+      "source_ids": [
+        "tmtsetup",
+        "mqpar"
+      ],
+      "evidence": "Treatment column IgG-low, IgG-high, CTRL-low and so on; LFQ experiment names asyn high and S high. The fraction numbers behind high and low are not tied to these names in any source"
+    },
+    {
+      "location": "technology type",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "MS template"
+    },
+    {
+      "location": "comment[proteomics data acquisition method]",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "pride",
+        "raw"
+      ],
+      "evidence": "Data-dependent mode"
+    },
+    {
+      "location": "comment[instrument]",
+      "value": "Orbitrap Exploris 480",
+      "source_ids": [
+        "raw",
+        "pride"
+      ],
+      "evidence": "Raw method text"
+    },
+    {
+      "location": "comment[cleavage agent details]",
+      "value": "Trypsin",
+      "source_ids": [
+        "pride",
+        "mqpar"
+      ],
+      "evidence": "Trypsin digestion; MaxQuant search enzyme was Trypsin/P"
+    },
+    {
+      "location": "comment[dissociation method]",
+      "value": "HCD",
+      "source_ids": [
+        "pride",
+        "raw"
+      ],
+      "evidence": "HCD"
+    },
+    {
+      "location": "comment[collision energy]",
+      "value": "30 NCE LFQ; 33 NCE TMT",
+      "source_ids": [
+        "raw",
+        "pride"
+      ],
+      "evidence": "HCD Collision Energy (%) = 30 and 33 in the method text"
+    },
+    {
+      "location": "comment[precursor mass tolerance]; comment[fragment mass tolerance]",
+      "value": "4.5 ppm; 20 ppm",
+      "source_ids": [
+        "mqpar"
+      ],
+      "evidence": "mainSearchTol 4.5, FTMS MatchTolerance 20 ppm in both mqpar files"
+    },
+    {
+      "location": "comment[fractionation method]",
+      "value": "SDS PAGE (LFQ); High-pH reversed-phase chromatography (TMT); not applicable (unfractionated)",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "Gel cut into 4 fractions; Pierce high pH reversed-phase kit, 8 fractions"
+    },
+    {
+      "location": "comment[modification parameters]",
+      "value": "Carbamidomethyl fixed; Oxidation, Acetyl variable; NEM variable (LFQ search); TMTpro fixed (TMT)",
+      "source_ids": [
+        "mqpar"
+      ],
+      "evidence": "LFQ mqpar fixed and variable lists include NEM; TMT mqpar lists TMTpro16plex isobaric labels"
+    },
+    {
+      "location": "comment[alkylation reagent]; comment[reduction reagent]",
+      "value": "Chloroacetamide; DTT",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Alkylated with chloroacetamide, DTT in the elution or loading buffer"
+    },
+    {
+      "location": "comment[acquisition date]",
+      "value": "per file",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Thermo file header creation time"
+    },
+    {
+      "location": "comment[sdrf version]; comment[sdrf template]; comment[sdrf annotation tool]",
+      "value": "v2.0.0; templates; sdrf-skills",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification 2.0.0"
+    }
+  ],
+  "limitations": [
+    "Publication full text and supplements were not accessible (not open access, no PMC copy).",
+    "The protocol names one pooled fraction range per experiment (12-19 LFQ, 13-20 TMT) but the deposit has high and low samples; what low and high mean is taken from the file and setup names only.",
+    "Only the high and IgG LFQ runs are deposited; the low runs listed in MaxQuant summary.txt are not.",
+    "Which cell state the IgG control IPs came from is not stated.",
+    "CTRL = ethanol and shEXOSC10 = doxycycline is read from the protocol; the setup table does not name the reagents.",
+    "The two non_fractionated files are annotated as technical replicates 2 and 3 of the fractionated set.",
+    "sdrf-tools reconcile reports labelled_annotated_as_label_free because the dataset also has label-free runs."
+  ]
+}

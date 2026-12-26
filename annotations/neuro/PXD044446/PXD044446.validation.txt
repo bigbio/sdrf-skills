@@ -1,0 +1,57 @@
+$ parse_sdrf validate-sdrf -s PXD044446.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: double thymidine block and release in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+ERROR: Value 'IMR-32 donor' does not match required pattern
+There were validation errors.
+exit 1
+$ sdrf-tools structure PXD044446.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD044446.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD044446.sdrf.tsv --record evidence/pride.json --accession PXD044446
+PXD044446: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin/P' but the record's digest names Trypsin
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin digest but only Trypsin/P is declared  [missing: Trypsin]
+exit 1
+$ parse_sdrf convert-openms -s PXD044446.sdrf.tsv -t2
+Factor columns: ['factor value[antibody]', 'factor value[cell cycle phase]', 'factor value[glycerol gradient fraction pool]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[genotype]', 'characteristics[sample material]']
+Conditions (9): dict_keys(['anti-MYCN|asynchronous|high|not applicable', 'anti-MYCN|S phase|high|double thymidine block and release', 'control IgG|not available|not available|not available', 'control IgG|not available|low|not available', 'control IgG|not available|high|not available', 'anti-MYCN|not available|low|ethanol', 'anti-MYCN|not available|high|ethanol', 'anti-MYCN|not available|low|doxycycline', 'anti-MYCN|not available|high|doxycycline'])
+Files per condition: dict_values([4, 4, 4, 20, 20, 30, 30, 30, 30])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 332 times.
+SUCCESS (WARNINGS=1): PXD044446.sdrf.tsv
+$ parse_sdrf validate-sdrf -s PXD044446.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+ERROR:sdrf_pipelines.ols.ols:OLS search term thymidine error, retry number 2
+ERROR:sdrf_pipelines.ols.ols:OLS error searching term thymidine. Error: 500 Server Error:  for url: https://www.ebi.ac.uk/ols4/api/search?q=thymidine&name=class&rows=10&start=20&ontology=efo&exact=off
+Traceback (most recent call last):
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/ols/ols.py", line 915, in _perform_ols_search
+    req.raise_for_status()
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/ols4/api/search?q=thymidine&name=class&rows=10&start=20&ontology=efo&exact=off
+exit 124
+$ sdrf-tools structure PXD044446.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD044446.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD044446.sdrf.tsv --record evidence/pride.json --accession PXD044446
+PXD044446: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+exit 1
+$ parse_sdrf convert-openms -s PXD044446.sdrf.tsv -t2
+Files per condition: dict_values([4, 4, 4, 20, 20, 30, 30, 30, 30])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 332 times.
+SUCCESS (WARNINGS=1): PXD044446.sdrf.tsv
+$ parse_sdrf validate-sdrf -s PXD044446.sdrf.tsv -t ms-proteomics -t human -t cell-lines (retry after OLS 500)
+Everything seems to be fine. Well done.
+exit 0

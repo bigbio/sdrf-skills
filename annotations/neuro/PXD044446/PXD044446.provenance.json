@@ -1,0 +1,74 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD044446",
+  "artifact": "PXD044446.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T20:01:58Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gfc9b12e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "aae51b6181259ce1a47f8f10514b3115f3de3a9ed7ac76f2066dc73a3c9d909a",
+      "evidence_sha256": "98dec6b11ee998f21d2ea45b082883ccc9defa279f846abf77df63cbc16c67ee"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T21:24:53Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g4ea1c81",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "aae51b6181259ce1a47f8f10514b3115f3de3a9ed7ac76f2066dc73a3c9d909a",
+      "sha256_after": "aae51b6181259ce1a47f8f10514b3115f3de3a9ed7ac76f2066dc73a3c9d909a",
+      "evidence_sha256": "98dec6b11ee998f21d2ea45b082883ccc9defa279f846abf77df63cbc16c67ee",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "97e14317237e27b60859228082e85af066989b5a5eb424b0136c80117b50121f",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age], all rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "evidence manifest: characteristics[organism part] claim",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sampling_site",
+            "location": "characteristics[sampling site], all rows (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicates",
+            "location": "comment[technical replicate]/comment[fraction identifier], TMT non_fractionated_1 and _2 rows",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

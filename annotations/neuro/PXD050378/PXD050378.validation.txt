@@ -1,0 +1,19 @@
+$ parse_sdrf validate-sdrf -s PXD050378.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: FosTRAP2 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD050378.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD050378.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD050378.sdrf.tsv --record evidence/pride.json --accession PXD050378
+PXD050378: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD050378.sdrf.tsv -t2
+Files per condition: dict_values([10, 10, 4])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=1): PXD050378.sdrf.tsv

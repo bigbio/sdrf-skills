@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD047045.sdrf.tsv -t ms-proteomics
+WARNING: Term: vehicle (1% DMSO in saline) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: MS1262 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD047045.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD047045.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD047045.sdrf.tsv --record evidence/pride.json --accession PXD047045
+PXD047045: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+exit 1
+$ parse_sdrf convert-openms -s PXD047045.sdrf.tsv -t2
+PROCESSING: PXD047045.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[sample material]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[genotype]', 'characteristics[individual]', 'characteristics[sex]', 'characteristics[strain or breed]']
+Conditions (20): dict_keys(['normal|cerebral organoid, NeutrAvidin agarose bead control pull-down|not applicable', 'Alzheimer disease|cerebral organoid, NeutrAvidin agarose bead control pull-down|not applicable', 'normal|cerebral organoid, UNC0965 chemoproteomic pull-down of G9a interactors|not applicable', 'Alzheimer disease|cerebral organoid, UNC0965 chemoproteomic pull-down of G9a interactors|not applicable', 'Alzheimer disease|hippocampus, NeutrAvidin agarose bead control pull-down|vehicle (1% DMSO in saline)', 'Alzheimer disease|hippocampus, UNC0965 chemoproteomic pull-down of G9a interactors|vehicle (1% DMSO in saline)', 'Alzheimer disease|hippocampus, NeutrAvidin agarose bead control pull-down|MS1262', 'Alzheimer disease|hippocampus, UNC0965 chemoproteomic pull-down of G9a interactors|MS1262', 'normal|hippocampus, NeutrAvidin agarose bead control pull-down|vehicle (1% DMSO in saline)', 'normal|hippocampus, UNC0965 chemoproteomic pull-down of G9a interactors|vehicle (1% DMSO in saline)', 'normal|hippocampus, NeutrAvidin agarose bead control pull-down|MS1262', 'normal|hippocampus, UNC0965 chemoproteomic pull-down of G9a interactors|MS1262', 'normal|hippocampus, NeutrAvidin agarose bead control pull-down|not available', 'normal|hippocampus, UNC0965 chemoproteomic pull-down of G9a interactors|not available', 'normal|hippocampus, total proteome|not available', 'normal|hippocampus, phosphopeptide-enriched peptides|not available', 'Alzheimer disease|hippocampus, total proteome|vehicle (1% DMSO in saline)', 'Alzheimer disease|hippocampus, phosphopeptide-enriched peptides|vehicle (1% DMSO in saline)', 'Alzheimer disease|hippocampus, total proteome|MS1262', 'Alzheimer disease|hippocampus, phosphopeptide-enriched peptides|MS1262'])
+Files per condition: dict_values([6, 6, 18, 12, 12, 12, 15, 15, 6, 6, 9, 9, 6, 6, 480, 24, 640, 32, 640, 32])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 1986 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 3834 times.
+SUCCESS (WARNINGS=2): PXD047045.sdrf.tsv
+exit 0
