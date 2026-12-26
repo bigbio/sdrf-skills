@@ -1,0 +1,294 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD058124.sdrf.tsv",
+ "dataset": "PXD058124",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "table",
+   "kind": "supplementary",
+   "location": "evidence/SampletoDataFile_Table.xlsx"
+  },
+  {
+   "id": "vdp",
+   "kind": "publication",
+   "location": "evidence/vanderperren2020.xml"
+  },
+  {
+   "id": "dat",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD058124/F058486.dat (also F058487.dat, F082880.dat)"
+  },
+  {
+   "id": "wiff",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD058124/VIR_JS_MonoBiot_1-5_MixTrypGluC_161118.wiff"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/README.adoc"
+  },
+  {
+   "id": "dats",
+   "kind": "search-output",
+   "location": "evidence/dat_headers.json (FILE, IT_MODS and MODS of all 68 deposited Mascot .dat files, https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD058124/)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name; comment[data file]; assay name; comment[technical replicate]; characteristics[individual] all rows",
+   "value": "34 files to 11 samples",
+   "source_ids": [
+    "table",
+    "files"
+   ],
+   "evidence": "SampletoDataFile_Table.xlsx lists each raw file under Monomeric alpha-synuclein or a patient code with Experiment 1-4; technical replicate is the Experiment number. The table writes PD342 for files named PD341."
+  },
+  {
+   "location": "characteristics[individual] rows of PD341",
+   "value": "PD341",
+   "source_ids": [
+    "files",
+    "paper",
+    "vdp",
+    "table"
+   ],
+   "evidence": "File names, paper methods and Van der Perren Table 1 give PD341; the deposited table label says PD342 (taken as a typo).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "PD341"
+     },
+     {
+      "source_id": "paper",
+      "value": "PD341"
+     },
+     {
+      "source_id": "table",
+      "value": "PD342"
+     }
+    ],
+    "chosen": "PD341",
+    "rejected": [
+     {
+      "source_id": "table",
+      "value": "PD342"
+     }
+    ],
+    "status": "resolved",
+    "rule": "sample"
+   }
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Human alpha-synuclein monomer and fibrils amplified from human patient brain homogenates; searched against human alpha-synuclein."
+  },
+  {
+   "location": "characteristics[organism part] PD and DLB fibril rows",
+   "value": "cingulate cortex",
+   "source_ids": [
+    "paper",
+    "vdp"
+   ],
+   "evidence": "Brain homogenates from cingulate cortex were used for PD and DLB cases to seed PMCA."
+  },
+  {
+   "location": "characteristics[organism part] MSA fibril rows",
+   "value": "cerebellum",
+   "source_ids": [
+    "paper",
+    "vdp"
+   ],
+   "evidence": "Brain homogenates from the cerebellum were used for MSA cases to seed PMCA."
+  },
+  {
+   "location": "characteristics[disease] and factor value[disease] fibril rows",
+   "value": "Parkinson disease / Lewy body dementia / multiple system atrophy",
+   "source_ids": [
+    "paper",
+    "table",
+    "vdp"
+   ],
+   "evidence": "Seed donor diagnosis by patient code (PD, DLB, MSA). Monomer rows are recombinant protein, hence not applicable."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-4 within group",
+   "source_ids": [
+    "paper",
+    "table"
+   ],
+   "evidence": "Each patient seed is a separate biological sample of its disease group; one monomer sample."
+  },
+  {
+   "location": "characteristics[sample material] and factor value[sample material] all rows",
+   "value": "recombinant alpha-synuclein monomer / PMCA-amplified alpha-synuclein fibrils seeded with patient brain homogenate",
+   "source_ids": [
+    "paper",
+    "table"
+   ],
+   "evidence": "Methods: covalent painting of alpha-synuclein monomers and PMCA-amplified patient seeds; recombinant monomeric alpha-synuclein used for amplification."
+  },
+  {
+   "location": "technology type; comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "wiff",
+    "paper"
+   ],
+   "evidence": "The wiff of the one file inspected embeds the acquisition method IDA_40min_VR (information-dependent acquisition); paper describes nanoLC-MS/MS identification with Mascot."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "TripleTOF 4600",
+   "source_ids": [
+    "wiff",
+    "pride",
+    "paper"
+   ],
+   "evidence": "wiff component ID TripleTOF 4600; PRIDE and paper agree."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin and Glu-C",
+   "source_ids": [
+    "paper",
+    "dat",
+    "table"
+   ],
+   "evidence": "Separate trypsin and Glu-C digests mixed 1:1 and analysed together; searched once with each enzyme."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "40 ppm",
+   "source_ids": [
+    "dat",
+    "paper"
+   ],
+   "evidence": "TOL=40 TOLU=ppm"
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.05 Da",
+   "source_ids": [
+    "dat",
+    "paper"
+   ],
+   "evidence": "ITOL=0.05 ITOLU=Da"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "MS1 label-free intensity quantification; biotin is a covalent painting reagent, not a quantification label."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "table"
+   ],
+   "evidence": "One file per sample per replicate; no fractionation."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf template]; comment[sdrf annotation tool] all rows",
+   "value": "ms-proteomics, human; sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates used to build and the tool version."
+  },
+  {
+   "id": "mods-acetyl-protein",
+   "location": "comment[modification parameters] rows of the 27 runs other than the 7 listed in claim mods-acetyl-any",
+   "value": "Oxidation M; Acetyl protein N-term; Biotin K, CSTY, N-term (variable)",
+   "source_ids": [
+    "dats",
+    "paper"
+   ],
+   "evidence": "IT_MODS of both searches of these runs is Acetyl (Protein N-term),Biotin (CSTY),Biotin (K),Biotin (N-term),Oxidation (M); MODS empty. The paper omits acetyl and Cys; the deposited searches are followed.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "dats",
+      "value": "Oxidation M; Acetyl protein N-term; Biotin K, CSTY, N-term (variable)"
+     },
+     {
+      "source_id": "paper",
+      "value": "Oxidation M; Biotin N-term, K, S, T, Y"
+     }
+    ],
+    "chosen": "Oxidation M; Acetyl protein N-term; Biotin K, CSTY, N-term (variable)",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "Oxidation M; Biotin N-term, K, S, T, Y"
+     }
+    ],
+    "status": "resolved",
+    "rule": "search"
+   }
+  },
+  {
+   "id": "mods-acetyl-any",
+   "location": "comment[modification parameters] rows with comment[data file] VIR_JS_DLB330Biot_1-5_MixTrypGluC_231118.wiff, VIR_JS_MSA043Biot_1-5_MixTrypGluC_231118.wiff, VIR_JS_MSA363Biot_1-5_MixTrypGluC_231118.wiff, VIR_JS_MonoBiot_1-5_MixTrypGluC_231118.wiff, VIR_JS_MonoBiot_1-5_MixTrypGluC_251118.wiff, VIR_JS_PD258Biot_1-5_MixTrypGluC_231118.wiff, VIR_JS_PD341Biot_1-5_MixTrypGluC_231118.wiff",
+   "value": "Oxidation M; Acetyl any N-term; Biotin K, CSTY, N-term (variable)",
+   "source_ids": [
+    "dats"
+   ],
+   "evidence": "IT_MODS of these runs is Acetyl (N-term),Biotin (CSTY),Biotin (K),Biotin (N-term),Oxidation (M) (Mascot Acetyl (N-term) is any peptide N-terminus). Both enzyme searches, except VIR_JS_DLB330Biot_1-5_MixTrypGluC_231118, whose Glu-C search F058434.dat has empty IT_MODS and MODS; the row carries the trypsin search F058420.dat."
+  },
+  {
+   "id": "sex-pd-dlb",
+   "location": "characteristics[sex] PD and DLB fibril rows",
+   "value": "male/female",
+   "source_ids": [
+    "vdp",
+    "paper"
+   ],
+   "evidence": "Van der Perren 2020 Table 1: PD258, PD341, PD405 M; PD523 F; DLB163 M, DLB330 F, DLB362 M (the same article writes DLB163/DLB330/DLB362 for case numbers PD163/PD330/PD362). The Mol Syst Biol methods cite that article for these donors."
+  }
+ ],
+ "limitations": [
+  "Monomer rows: organism part is not applicable (recombinant protein). sdrf-tools rules reports a BLOCKER for this corpus rule; it is left open rather than assigning an anatomical part the sample does not have.",
+  "Donor age at sampling is not reported (only age at onset and disease duration), so age is not available.",
+  "Acquisition method and instrument were read from one wiff only.",
+  "Dissociation method, collision energy and acquisition date are not recorded in the SDRF.",
+  "Sex, disease and organism part on fibril rows describe the seed donor; the analysed protein is recombinant alpha-synuclein amplified from the seed.",
+  "Donor sex of MSA043, MSA080 and MSA363 is not available: Van der Perren Table 1 lists PD043, PD080 and PD363 and no source explicitly links the MSA ids to those rows.",
+  "VIR_JS_DLB330Biot_1-5_MixTrypGluC_231118: the Glu-C search (F058434.dat) had no variable modifications; the SDRF states those of the trypsin search (F058420.dat).",
+  "Monomer age stays not available: the human template does not allow not applicable for characteristics[age].",
+  "The paper's supplementary files (Appendix, datasets) were not listed or read by the producer."
+ ]
+}

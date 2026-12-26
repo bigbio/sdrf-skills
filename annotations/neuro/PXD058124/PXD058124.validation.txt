@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD058124.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD058124.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD058124.sdrf.tsv -t2
+PROCESSING: PXD058124.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (4): dict_keys(['not applicable|recombinant alpha-synuclein monomer', 'Parkinson disease|PMCA-amplified alpha-synuclein fibrils seeded with patient brain homogenate', 'Lewy body dementia|PMCA-amplified alpha-synuclein fibrils seeded with patient brain homogenate', 'multiple system atrophy|PMCA-amplified alpha-synuclein fibrils seeded with patient brain homogenate'])
+Files per condition: dict_values([4, 12, 9, 9])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 34 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 68 times.
+SUCCESS (WARNINGS=2): PXD058124.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD058124.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4): `not applicable` on Homo sapiens, a multicellular organism: give the anatomical part, or `multicellular organism` for whole organisms.
+exit 1
+$ sdrf-tools reconcile PXD058124.sdrf.tsv --record evidence/pride.json --accession PXD058124
+PXD058124: every annotated value agrees with the deposit record.
+exit 0
