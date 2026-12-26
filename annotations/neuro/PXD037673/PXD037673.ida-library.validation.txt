@@ -1,0 +1,35 @@
+$ parse_sdrf validate-sdrf -s PXD037673.ida-library.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: methylglyoxal and aminoguanidine in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: methylglyoxal and telmisartan in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: Sprague-Dawley in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD037673.ida-library.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD037673.ida-library.sdrf.tsv -t2
+PROCESSING: ../../PXD037673.ida-library.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (5): dict_keys(['saline', 'methylglyoxal and aminoguanidine', 'methylglyoxal', 'methylglyoxal and telmisartan', 'streptozocin'])
+Files per condition: dict_values([3, 2, 2, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 13 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 13 times.
+SUCCESS (WARNINGS=2): ../../PXD037673.ida-library.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD037673.ida-library.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD037673.ida-library.sdrf.tsv --record evidence/pride.json --accession PXD037673
+PXD037673: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD037673.ida-library.evidence.json
+PXD037673.ida-library.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+unavailable: 1 source(s); 0 transient, 1 permanent, 0 unknown
+exit 0
+$ sdrf-tools manifest-coverage PXD037673.ida-library.sdrf.tsv PXD037673.ida-library.evidence.json
+Manifest covers every column with a value (20 column(s)).
+exit 0

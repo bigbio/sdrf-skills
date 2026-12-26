@@ -1,0 +1,32 @@
+$ parse_sdrf validate-sdrf -s PXD038297.hela-qc.sdrf.tsv -t ms-proteomics -t cell-lines
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD038297.hela-qc.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD038297.hela-qc.sdrf.tsv -t2
+PROCESSING: ../../PXD038297.hela-qc.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[developmental stage]', 'characteristics[sex]']
+Conditions (1): dict_keys(['quality control sample|Homo sapiens|uterine cervix|epithelial cell|1|cervical adenocarcinoma|cell line|not applicable|HeLa|CVCL_0030|HeLa|adult|female'])
+Files per condition: dict_values([2])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 2 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 2 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 2 times.
+SUCCESS (WARNINGS=3): ../../PXD038297.hela-qc.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD038297.hela-qc.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD038297.hela-qc.sdrf.tsv --record evidence/pride.json --accession PXD038297
+PXD038297: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD038297.hela-qc.evidence.json
+PXD038297.hela-qc.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD038297.hela-qc.sdrf.tsv PXD038297.hela-qc.evidence.json
+Manifest covers every column with a value (24 column(s)).
+exit 0

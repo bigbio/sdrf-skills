@@ -1,0 +1,216 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD038297.hela-qc.sdrf.tsv",
+ "dataset": "PXD038297",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD038297/DC_27Jul2022_Bend3_GRM_5.raw"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "evidence/raw_header_sample_names.json"
+  },
+  {
+   "id": "hela",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD038297/DC_27Jul2022_Bend3_GRM_1.raw"
+  },
+  {
+   "id": "report",
+   "kind": "search-output",
+   "location": "evidence/pride_files/report.xls"
+  },
+  {
+   "id": "cv",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0170"
+  },
+  {
+   "id": "hcv",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0030"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, comment[data file], characteristics[sample type], characteristics[biological replicate], comment[technical replicate]",
+   "value": "names from raw headers",
+   "source_ids": [
+    "hdr",
+    "report"
+   ],
+   "evidence": "The Xcalibur sample name in each raw header gives CTRL 1-5, FLG 1-5, GO 1-5, Bend3 QC_1..5 and HeLa QC; the pivot report has 5 Control, 5 FLG, 5 GO columns. All Bend3 QC injections came from the same vial position RD8 and are treated as one source; GRM_2/3 are QC_1 and QC_1b"
+  },
+  {
+   "location": "characteristics[treatment], factor value[treatment]",
+   "value": "untreated / few-layer graphene / graphene oxide",
+   "source_ids": [
+    "hdr",
+    "pride",
+    "paper"
+   ],
+   "evidence": "CTRL, FLG, GO; 10 ug/mL for 24 h"
+  },
+  {
+   "location": "characteristics[organism]",
+   "value": "Mus musculus; HeLa QC Homo sapiens",
+   "source_ids": [
+    "paper",
+    "cv",
+    "hcv"
+   ],
+   "evidence": "bEnd.3 is mouse; HeLa is human"
+  },
+  {
+   "location": "characteristics[organism part]",
+   "value": "brain (bEnd.3), uterine cervix (HeLa)",
+   "source_ids": [
+    "cv",
+    "hcv"
+   ],
+   "evidence": "cell line origin"
+  },
+  {
+   "location": "characteristics[cell type]",
+   "value": "endothelial cell / epithelial cell",
+   "source_ids": [
+    "paper",
+    "hcv"
+   ],
+   "evidence": "brain endothelial cells; HeLa epithelial"
+  },
+  {
+   "location": "characteristics[disease] HeLa rows",
+   "value": "cervical adenocarcinoma",
+   "source_ids": [
+    "hcv"
+   ],
+   "evidence": "Cellosaurus HeLa disease"
+  },
+  {
+   "location": "characteristics[material type] rows all",
+   "value": "cell line",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "cell line cultures"
+  },
+  {
+   "location": "characteristics[sex], characteristics[developmental stage] HeLa rows",
+   "value": "female, adult",
+   "source_ids": [
+    "hcv"
+   ],
+   "evidence": "Cellosaurus: female, 30Y6M"
+  },
+  {
+   "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name] HeLa rows",
+   "value": "HeLa CVCL_0030",
+   "source_ids": [
+    "hdr",
+    "hcv"
+   ],
+   "evidence": "raw header sample name HeLa QC"
+  },
+  {
+   "location": "comment[instrument] rows all",
+   "value": "Orbitrap Exploris 480",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "raw method summary"
+  },
+  {
+   "location": "comment[cleavage agent details] rows all",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "digested with trypsin"
+  },
+  {
+   "location": "comment[proteomics data acquisition method]",
+   "value": "DIA for Bend3 runs, DDA for HeLa QC runs",
+   "source_ids": [
+    "raw",
+    "hela",
+    "pride"
+   ],
+   "evidence": "DIA_400-1000_fixed_windows method; HeLa QC method is data dependent"
+  },
+  {
+   "location": "comment[dissociation method] rows all",
+   "value": "HCD",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "HCD"
+  },
+  {
+   "location": "comment[collision energy] rows all",
+   "value": "30 NCE",
+   "source_ids": [
+    "raw",
+    "hela"
+   ],
+   "evidence": "method summaries: HCD collision energy 30, normalized"
+  },
+  {
+   "location": "comment[isolation window width], comment[scan window lower limit], comment[scan window upper limit]",
+   "value": "10 m/z, 400-1000 (DIA); 1.6 m/z, 350-1500 (HeLa DDA)",
+   "source_ids": [
+    "raw",
+    "hela"
+   ],
+   "evidence": "method summaries"
+  },
+  {
+   "location": "comment[label] rows all",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "label-free"
+  },
+  {
+   "location": "comment[fraction identifier] rows all",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "no fractionation"
+  },
+  {
+   "location": "comment[modification parameters] rows all",
+   "value": "not available",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "HeLa QC runs are not part of the reported search"
+  }
+ ],
+ "limitations": [
+  "Bend3 QC material composition is not stated (assumed one sample from one vial); its treatment is not available; biological replicate 1 is a placeholder for the single QC source.",
+  "HeLa QC runs were not part of the reported mouse search, so their modifications are not available.",
+  "Target residues of acetylation, methylation, deamidation and phosphorylation are not reported.",
+  "Developmental stage, sex and disease of bEnd.3 are not recorded (Cellosaurus gives sex unspecified, age 6 weeks).",
+  "Mass tolerances not reported (directDIA).",
+  "The treatment concentration and time are not written as columns.",
+  "Companion of PXD038297.sdrf.tsv: holds only the HeLa QC (DDA) runs; claims are shared with that file and apply to the rows present here."
+ ]
+}

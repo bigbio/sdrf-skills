@@ -1,0 +1,202 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD040890.sdrf.tsv",
+ "dataset": "PXD040890",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "list",
+   "kind": "repository",
+   "location": "evidence/sample_list.txt"
+  },
+  {
+   "id": "mqpar",
+   "kind": "search-output",
+   "location": "evidence/pride_files/MQ_MP_mqpar.xml"
+  },
+  {
+   "id": "mqpar2",
+   "kind": "search-output",
+   "location": "evidence/pride_files/MQ_NM_mqpar.xml"
+  },
+  {
+   "id": "summary",
+   "kind": "search-output",
+   "location": "evidence/pride_files/MQ_NM_summary.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040890/2022_07_04_NM13_S3-A4_1_5649.d.zip"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, comment[data file], characteristics[treatment], factor value[treatment]",
+   "value": "per sample_list.txt",
+   "source_ids": [
+    "list",
+    "summary"
+   ],
+   "evidence": "sample_list.txt maps MP01-MP16 and NM01-NM16 to treatment; the ID is in each file name and MaxQuant experiment name. 'N2 only' is the hypoxia group of the paper (95% N2/5% CO2)"
+  },
+  {
+   "location": "characteristics[organism] rows all",
+   "value": "Rattus norvegicus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Wistar rats"
+  },
+  {
+   "location": "characteristics[organism part] rows all",
+   "value": "hippocampal formation",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "400 um transverse hippocampal slices; each n is four slices from one animal"
+  },
+  {
+   "location": "characteristics[disease] rows all",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "slices from healthy rats; ischaemia-like insults applied ex vivo and recorded as treatment"
+  },
+  {
+   "location": "characteristics[strain or breed] rows all",
+   "value": "Wistar",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "male and female Wistar rats"
+  },
+  {
+   "location": "characteristics[developmental stage] and characteristics[age]",
+   "value": "juvenile, 21D-28D",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "three-to-four-week-old rats (p21-p28)"
+  },
+  {
+   "location": "characteristics[material type] rows all",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "hippocampal slices"
+  },
+  {
+   "location": "characteristics[experimental series] rows all",
+   "value": "MP or NM",
+   "source_ids": [
+    "list"
+   ],
+   "evidence": "sample ID prefix; two acquisition dates and two separate MaxQuant runs"
+  },
+  {
+   "location": "characteristics[biological replicate]",
+   "value": "1..n per treatment",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "each n is from a different animal; numbering within treatment (normoxia and MnTMPyP span both series)"
+  },
+  {
+   "location": "comment[instrument] rows all",
+   "value": "timsTOF Pro",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "timsTOF Pro"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows all",
+   "value": "DDA",
+   "source_ids": [
+    "pride",
+    "mqpar"
+   ],
+   "evidence": "PASEF DDA; lcmsRunType TIMS-DDA"
+  },
+  {
+   "location": "comment[dissociation method] rows all",
+   "value": "CID",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "timsTOF PASEF collision cell method (collision energy ramp 20-59 eV in the deposited method)"
+  },
+  {
+   "location": "comment[cleavage agent details] rows all",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "sample digested with trypsin; MaxQuant search specificity was Trypsin/P"
+  },
+  {
+   "location": "comment[fraction identifier] rows all",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "one injection per sample, no fractionation"
+  },
+  {
+   "location": "comment[modification parameters] rows all",
+   "value": "Carbamidomethyl fixed; Oxidation M, protein N-term Acetyl variable",
+   "source_ids": [
+    "mqpar",
+    "mqpar2"
+   ],
+   "evidence": "both mqpar.xml files"
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows all",
+   "value": "10 ppm",
+   "source_ids": [
+    "mqpar",
+    "mqpar2"
+   ],
+   "evidence": "mainSearchTol 10 (first search 20)"
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows all",
+   "value": "40 ppm",
+   "source_ids": [
+    "mqpar",
+    "mqpar2"
+   ],
+   "evidence": "TOF MS/MS tolerance 40 ppm (parameters.txt)"
+  },
+  {
+   "location": "comment[label] rows all",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LFQ"
+  }
+ ],
+ "limitations": [
+  "Sex is mixed (male and female) in the study and not given per sample.",
+  "Which animal contributed to which treatment is not stated; biological replicate numbers are not an animal ID.",
+  "MnTMPyP concentration for the proteomics samples is not explicitly stated (25 uM used in electrophysiology), so not recorded.",
+  "Collision energy is an ion-mobility ramp (20-59 eV in the method file of one run) and is not written.",
+  "Organism part: the Results discuss CA1 slices while the Methods say hippocampal slices; hippocampal formation is recorded."
+ ]
+}

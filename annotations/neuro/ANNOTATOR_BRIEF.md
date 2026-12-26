@@ -25,3 +25,13 @@ You annotate the datasets of one batch, one after another, fully, with the skill
 - A channel or condition map inferred from the direction of results, correlations or reconstruction is not evidence: report BLOCKED instead.
 - The scratchpad root is shared between agents: keep helper scripts in your own dataset `work/` folder.
 - Take collision energy, instrument and acquisition date from the raw file headers or embedded methods, not from PRIDE fields or file names.
+
+## Required first step: is it already annotated?
+
+Before any work on a dataset run
+
+    /tmp/claude-0/s/223529176439/scratchpad/campaign/annotated.sh PXD......
+
+It checks `datasets/` and `sandbox/` of sdrf-annotated-datasets (main) and every open pull request.
+If it prints anything for the accession, do not annotate it: report ALREADY_ANNOTATED with the printed
+location. Also skip an accession that already has a folder or file under `annotations/`.
