@@ -1,0 +1,27 @@
+$ parse_sdrf validate-sdrf -s PXD051616-dia.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Term: FT671 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD051616-dia.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../../PXD051616-dia.sdrf.tsv -t2
+PROCESSING: ../../../PXD051616-dia.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[growth condition]', 'factor value[sample material]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]']
+Conditions (14): dict_keys(['USP7 heterozygous knockout|differentiation medium|whole-cell lysate|not applicable', 'wild type|differentiation medium|whole-cell lysate|not applicable', 'TP53 knockout|differentiation medium|whole-cell lysate|not applicable', 'TP53 knockout; USP7 knockout|differentiation medium|whole-cell lysate|not applicable', 'USP7 heterozygous knockout|expansion medium|whole-cell lysate|not applicable', 'wild type|expansion medium|whole-cell lysate|not applicable', 'TP53 knockout|expansion medium|whole-cell lysate|not applicable', 'TP53 knockout; USP7 knockout|expansion medium|whole-cell lysate|not applicable', 'wild type|differentiation medium|whole-cell lysate|Dimethyl Sulfoxide', 'wild type|differentiation medium|whole-cell lysate|FT671', 'wild type|expansion medium|whole-cell lysate|Dimethyl Sulfoxide', 'wild type|expansion medium|whole-cell lysate|FT671', 'TP53 knockout; USP7 knockout|not available|USP7 immunoprecipitate from whole-cell extract|not available', 'wild type|not available|USP7 immunoprecipitate from whole-cell extract|not available'])
+Files per condition: dict_values([3, 6, 6, 6, 3, 6, 6, 6, 3, 3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 60 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 60 times.
+SUCCESS (WARNINGS=2): ../../../PXD051616-dia.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD051616-dia.sdrf.tsv --record evidence/pride.json --files work/files_dia.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD051616-dia.sdrf.tsv --record evidence/pride.json --accession PXD051616
+PXD051616: 1 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [embryonic stem cell]
+exit 0
