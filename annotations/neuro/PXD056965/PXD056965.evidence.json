@@ -1,0 +1,426 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD056965.sdrf.tsv",
+ "dataset": "PXD056965",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "510657693b21db9afd31b894f1fcbb1428d262f521716cd8f979bb929b14f82c"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "022853e1e9c47e039ff8e4991486a024bde22bd68eec9abc5054cedc76b9ab2a"
+  },
+  {
+   "id": "sheet",
+   "kind": "repository",
+   "location": "deposited Experiment_list_TMT_mapping.xlsx (per-set channel maps)",
+   "sha256": "786ab8bc57165bde22552f6016d5a50d43c2b72be09b6310454f937775032f6a"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC13547291; evidence/manuscript.txt",
+   "sha256": "d4dd011286fa05253839cddd94aa59e6d8c06e9fed5fa8ebbe00835e41f51727"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "headers and embedded methods of sampled RAW files (work/m_*.txt); dates of all RAW (work/dates.json)",
+   "sha256": "5951519138a19ce6355ae19acb6b14eaceaa5869a5fede685245a6b56f339566"
+  },
+  {
+   "id": "search",
+   "kind": "search-output",
+   "location": "deposited mzid files (enzyme, modification masses)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics templates"
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13547291/supplementaryFiles (Supplementary Data 1, PDX clinical information)",
+   "reason": "rate-limited",
+   "http_status": 429,
+   "columns": [
+    "characteristics[age]",
+    "characteristics[sex]"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-2916",
+   "value": "Set<n>-<TMT channel>-<peptide fraction>",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Sets and channels of the mapping sheet; pY, pST and protein analyses of one channel are separate sources."
+  },
+  {
+   "location": "comment[data file] rows 1-2916",
+   "value": "190 RAW files",
+   "source_ids": [
+    "files",
+    "sheet"
+   ],
+   "evidence": "Data prefix and suffixes of the Experiments tab; fractions F1-F10."
+  },
+  {
+   "location": "comment[label] rows 1-2916",
+   "value": "TMT6plex or TMTpro channel",
+   "source_ids": [
+    "sheet",
+    "search"
+   ],
+   "evidence": "Channel column; TMT6 (Sets 4, 9) 127N/128C/129N/130C written as TMT127/128/129/130."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-2916",
+   "value": "1-10; pTyr 1",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "High-pH fractions in file names; Brain_PE_F3 and F3_1 both fraction 3."
+  },
+  {
+   "location": "comment[technical replicate] rows 1-2916",
+   "value": "1; 2 for Brain_PE_F3_1",
+   "source_ids": [
+    "files",
+    "raw"
+   ],
+   "evidence": "Two files for fraction 3 of the Brain protein set."
+  },
+  {
+   "location": "characteristics[organism] rows 1-2916",
+   "value": "Homo sapiens; Mus musculus",
+   "source_ids": [
+    "paper",
+    "sheet"
+   ],
+   "evidence": "PDX tumor and bulk samples and patient tissue: human; sorted EGFR- cells and normal mouse brain: mouse."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-2916",
+   "value": "brain; temporal lobe",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Mouse brains; patient GBM from right temporal lobe."
+  },
+  {
+   "location": "characteristics[disease] rows 1-2916",
+   "value": "glioblastoma; normal",
+   "source_ids": [
+    "paper",
+    "sheet"
+   ],
+   "evidence": "PDX tumor and bulk samples and patient tissue: glioblastoma; sorted EGFR- (non-tumor) cells and method-optimisation mouse brains: normal."
+  },
+  {
+   "location": "characteristics[cell type] rows 1-2916",
+   "value": "malignant cell; glial cell; not available",
+   "source_ids": [
+    "paper",
+    "sheet"
+   ],
+   "evidence": "EGFR+ tumor cells; O4+ oligodendroglial cells."
+  },
+  {
+   "location": "characteristics[sample type] rows 1-2916",
+   "value": "study sample",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "All labelled channels."
+  },
+  {
+   "location": "characteristics[material type] rows 1-2916",
+   "value": "cell; tissue",
+   "source_ids": [
+    "paper",
+    "sheet"
+   ],
+   "evidence": "Sorted or dissociated cells versus undissociated or bulk tissue."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-2916",
+   "value": "per brain or per channel sample",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Brain letters / replicate numbers."
+  },
+  {
+   "location": "characteristics[individual] rows 1-2916",
+   "value": "<line>-mouse-<brain>; patient-3110b",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Brain letters A-I (GBM6), A-C (GBM12)."
+  },
+  {
+   "location": "characteristics[sex] rows 1-2916",
+   "value": "female for sorted mouse cells of PDX brains",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "PDX inoculations in female nude mice."
+  },
+  {
+   "location": "characteristics[age] rows 1-2916",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Not stated."
+  },
+  {
+   "location": "characteristics[sampling site] rows 1-2916",
+   "value": "right/left cerebral hemisphere; right temporal lobe",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Hemisphere column; patient tissue excised from right temporal lobe."
+  },
+  {
+   "location": "characteristics[xenograft] rows 1-2916",
+   "value": "GBM6/GBM12 PDX in female nude mice",
+   "source_ids": [
+    "paper",
+    "sheet"
+   ],
+   "evidence": "Tumor and bulk populations."
+  },
+  {
+   "location": "characteristics[enrichment marker] rows 1-2916",
+   "value": "EGFR+/-, O4+/-, CD15/CD84",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Sorting markers."
+  },
+  {
+   "location": "characteristics[tissue processing] rows 1-2916",
+   "value": "fixative, dissociation or sorting",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Conditions of Sets 1-3; processing described in Methods."
+  },
+  {
+   "location": "characteristics[enrichment process] rows 1-2916",
+   "value": "enrichment of phosphorylated protein; not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "pY IP and Fe-NTA versus unenriched."
+  },
+  {
+   "location": "characteristics[peptide fraction] rows 1-2916",
+   "value": "pY, pST, unenriched",
+   "source_ids": [
+    "paper",
+    "sheet"
+   ],
+   "evidence": "Methods; suffixes."
+  },
+  {
+   "location": "characteristics[experimental condition] rows 1-2916",
+   "value": "sheet condition",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Condition / population and hemisphere."
+  },
+  {
+   "location": "factor value[experimental condition] rows 1-2916",
+   "value": "as characteristic",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Study comparison."
+  },
+  {
+   "location": "factor value[peptide fraction] rows 1-2916",
+   "value": "as characteristic",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Analysis types."
+  },
+  {
+   "location": "technology type rows 1-2916",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "MS proteomics."
+  },
+  {
+   "location": "assay name rows 1-2916",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Default."
+  },
+  {
+   "location": "comment[instrument] rows 1-2916",
+   "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "RAW headers and methods."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-2916",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "search"
+   ],
+   "evidence": "Trypsin overnight; mzid enzyme."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-2916",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Methods and embedded methods (pTyr runs include targeted inclusion list)."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-2916",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "HCD."
+  },
+  {
+   "location": "comment[collision energy] rows 1-2916",
+   "value": "33 NCE",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "HCD 33%."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-2916",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "10 mM DTT."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-2916",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "55 mM IAA."
+  },
+  {
+   "location": "comment[fractionation method] rows 1-2916",
+   "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564; not applicable for pTyr",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "10 concatenated fractions."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-2916",
+   "value": "Carbamidomethyl C, TMT6plex/TMTpro K and N-term fixed; Oxidation M variable; Phospho STY variable (phospho runs)",
+   "source_ids": [
+    "paper",
+    "search"
+   ],
+   "evidence": "Methods search settings; mzid mass deltas 229.163 (Sets 4, 9) and 304.207 (others)."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-2916",
+   "value": "10 ppm",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Search settings."
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-2916",
+   "value": "0.02 Da",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "20 mmu."
+  },
+  {
+   "location": "comment[isolation window width] rows 1-2916",
+   "value": "0.4",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Isolation width."
+  },
+  {
+   "location": "comment[acquisition date] rows 1-2916",
+   "value": "per file",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "RAW header."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-2916",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Spec release."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-2916",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Bundle version."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-2916",
+   "value": "as declared",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates applied."
+  }
+ ],
+ "limitations": [
+  "Organism of bulk (unsorted) PDX brain cells is given as Homo sapiens per the PDX guideline, although most cells are mouse host cells.",
+  "Unused/unanalysed channels (Set2 126-127C, Set3 126-127C and FFPE channels, Set9 126-129N) are annotated from the sheet; their content is only described there as far as stated.",
+  "PDX donor age and sex (Supplementary Data 1) could not be downloaded.",
+  "Set 9 channel 127N is \"Negative\" in the sheet without naming the markers; enrichment marker not available.",
+  "File-to-set assignment relies on the Data.prefix column (case differs: OF_enz_br, Brain, GBM6 vs PDX_GBM6); 2024_S1 protein files use the suffix Protein.",
+  "The sdrf was assembled by concatenating two build outputs (18-plex and 6-plex sets) with identical headers."
+ ]
+}
