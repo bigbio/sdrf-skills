@@ -1,0 +1,174 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD038943",
+  "artifact": "PXD038943.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T16:27:54Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g35ed3d2",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "4a3732e20b480284d58c7db84a365fbc99946a974b415ef77eae9465cc2cefa7",
+      "evidence_sha256": "c43f16dfecd3c26edf865e5a3573a987d37101a63dbcd49a5ccc2d1543fab3aa"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T16:44:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g31957ba",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "4a3732e20b480284d58c7db84a365fbc99946a974b415ef77eae9465cc2cefa7",
+      "sha256_after": "4a3732e20b480284d58c7db84a365fbc99946a974b415ef77eae9465cc2cefa7",
+      "evidence_sha256": "c43f16dfecd3c26edf865e5a3573a987d37101a63dbcd49a5ccc2d1543fab3aa",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "4f774b2ed8639a1a8084cbc7740e44b0e19f386637af3bf7a8a934fcd70ee93a",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "cell_line",
+            "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name] rows CG_18, CG_19, CG_21 (9 rows)",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_line",
+            "location": "evidence manifest: cell line claim, WT rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T16:50:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gd805fca",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "4a3732e20b480284d58c7db84a365fbc99946a974b415ef77eae9465cc2cefa7",
+      "sha256_after": "706f7605dc83cb5173aa3a6b3b3265cbc161e07dc5a75fcf56dee12178203126",
+      "evidence_sha256": "dce89e8ed011d06be60212f0ba863559c94182f40d9bd2e30bac24a237d25ca0",
+      "changes": {
+        "columns": [
+          "characteristics[cell line]",
+          "characteristics[cellosaurus accession]",
+          "characteristics[cellosaurus name]"
+        ],
+        "cells_changed": 27,
+        "runs": [
+          "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_1_01.raw",
+          "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_2_02.raw",
+          "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_3_03.raw"
+        ],
+        "reason": {
+          "finding": {
+            "entry": 1,
+            "finding": 0
+          },
+          "claim": "cell-line"
+        },
+        "values": [
+          {
+            "column": "characteristics[cell line]",
+            "from": "KOLF2.1J",
+            "to": "KOLF2.1J PFN1 C71G SNV/WT",
+            "cells": 9,
+            "runs": [
+              "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_1_01.raw",
+              "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_2_02.raw",
+              "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_3_03.raw"
+            ]
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "from": "CVCL_B5P3",
+            "to": "CVCL_E7LR",
+            "cells": 9,
+            "runs": [
+              "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_1_01.raw",
+              "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_2_02.raw",
+              "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_3_03.raw"
+            ]
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "from": "KOLF2.1J",
+            "to": "KOLF2.1J PFN1 C71G SNV/WT",
+            "cells": 9,
+            "runs": [
+              "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_1_01.raw",
+              "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_2_02.raw",
+              "20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_3_03.raw"
+            ]
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "C71G rows now cite CVCL_E7LR; manifest records that the WT clone is not identified and lists Data S2 as a source."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T16:58:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3f1540a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "706f7605dc83cb5173aa3a6b3b3265cbc161e07dc5a75fcf56dee12178203126",
+      "sha256_after": "706f7605dc83cb5173aa3a6b3b3265cbc161e07dc5a75fcf56dee12178203126",
+      "evidence_sha256": "dce89e8ed011d06be60212f0ba863559c94182f40d9bd2e30bac24a237d25ca0",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "d4866613d33e8ed2bd15a41a89c0dde295807efcfb791be6c6462f400ef700fd",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "manifest_sources",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

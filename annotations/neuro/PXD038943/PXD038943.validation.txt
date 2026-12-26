@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD038943.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: KOLF2.1J in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: KOLF2.1J PFN1 C71G SNV/WT in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD038943.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ parse_sdrf convert-openms -s PXD038943.sdrf.tsv -t2
+PROCESSING: PXD038943.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]']
+Conditions (2): dict_keys(['normal|wild type genotype', 'amyotrophic lateral sclerosis|PFN1 C71G heterozygous'])
+Files per condition: dict_values([9, 9])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 36 times.
+SUCCESS (WARNINGS=1): PXD038943.sdrf.tsv
+exit 0
+
+$ sdrf-tools rules PXD038943.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD038943.sdrf.tsv --record evidence/pride.json --accession PXD038943
+PXD038943: 2 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [iPSC]
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit 0
+

@@ -1,0 +1,210 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD038943.sdrf.tsv",
+ "dataset": "PXD038943",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "65af01acedcd14066b39a17195fac27c50789dde0abe33bcda41674dfbf52e1a"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "71a67cab707cbfe95ff4a3e14729987b4463b36089c030e05681e070d2c11594"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript_published.txt",
+   "sha256": "304484e0f259b1c7dd306326d68fcf221cc006995b547eda61bbac55428acef7"
+  },
+  {
+   "id": "sf3",
+   "kind": "search-output",
+   "location": "evidence/search/sf3_Experiment_channel_map_extract.txt",
+   "sha256": "5c0c4df641e8c20d190836f3800d78357ca8c90fd39359276c2d39ea0409d101"
+  },
+  {
+   "id": "msf",
+   "kind": "search-output",
+   "location": "evidence/search/msf1_Workflows_0_WorkflowXML.xml",
+   "sha256": "09b48cdbaf270dec79bc1e9b2a3d283a689eed837c938e3f2c888adf9b3ca48f"
+  },
+  {
+   "id": "rawmeth",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/02/PXD038943/20210828_Lumos_OTOT_Salome_Bosco_TMT6plex_iPSC_1_01.raw (first 8 MB, embedded method)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_B5P3"
+  },
+  {
+   "id": "cellosaurus_c71g",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_E7LR"
+  },
+  {
+   "id": "data_s2",
+   "kind": "publication",
+   "location": "evidence/supp/MOESM5.xlsx",
+   "sha256": "97ea620f0b03143def4cbd1d81b87605477554d180f290b589b39778bcd3b7dc"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, comment[label] all rows",
+   "value": "126 WT_18, 127 WT_19, 128 WT_21, 129 CG_18, 130 CG_19, 131 CG_21",
+   "source_ids": [
+    "sf3",
+    "paper",
+    "data_s2"
+   ],
+   "evidence": "Scaffold experiment file (.sf3) lists TMT reporter ion to sample name; the published Data S2 uses the same six sample names."
+  },
+  {
+   "location": "comment[data file], comment[technical replicate], assay name, comment[fraction identifier], technology type all rows",
+   "value": "three unfractionated injections",
+   "source_ids": [
+    "files",
+    "paper",
+    "sf3"
+   ],
+   "evidence": "LC-MS/MS performed in triplicate; three raw files 1_01, 2_02, 3_03."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1, 2, 3 for differentiations 18, 19, 21",
+   "source_ids": [
+    "paper",
+    "sf3"
+   ],
+   "evidence": "Three independent differentiations per genotype."
+  },
+  {
+   "location": "characteristics[sample type], characteristics[organism], characteristics[cell type], characteristics[material type] all rows",
+   "value": "study sample; Homo sapiens; microglial cell; cell",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "iPSC-derived microglia-like cells; lysates of one million cells."
+  },
+  {
+   "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name], characteristics[sex], characteristics[age], characteristics[developmental stage] all rows",
+   "value": "WT rows KOLF2.1J (CVCL_B5P3); C71G rows KOLF2.1J PFN1 C71G SNV/WT (CVCL_E7LR); male; 55Y-59Y; adult",
+   "source_ids": [
+    "paper",
+    "cellosaurus",
+    "cellosaurus_c71g"
+   ],
+   "evidence": "Lines generated from the euploid (46;XY) KOLF2.1J line; C71G line made by CRISPR at The Jackson Laboratory (Cellosaurus CVCL_E7LR, parent CVCL_B5P3); donor male 55-59Y.",
+   "id": "cell-line"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "skin of body",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Tissue of origin of the parental iPSC line; the cells analysed are induced microglia."
+  },
+  {
+   "location": "characteristics[sampling site] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "In vitro differentiated cells."
+  },
+  {
+   "location": "characteristics[genotype], factor value[genotype] all rows",
+   "value": "wild type genotype / PFN1 C71G heterozygous",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "PFN1 C71G+/- and isogenic WT."
+  },
+  {
+   "location": "characteristics[disease], factor value[disease] all rows",
+   "value": "normal / amyotrophic lateral sclerosis",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "ALS-linked PFN1 mutation versus isogenic control."
+  },
+  {
+   "location": "comment[proteomics data acquisition method], comment[dissociation method], comment[ms2 mass analyzer], comment[collision energy], comment[ms1 scan range], comment[isolation window width] all rows",
+   "value": "DDA; HCD 38; Orbitrap; 375-1500; 1.2 m/z",
+   "source_ids": [
+    "rawmeth",
+    "paper"
+   ],
+   "evidence": "Embedded method."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Fusion Lumos",
+   "source_ids": [
+    "rawmeth",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Raw header."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "Trypsin enzyme in the search."
+  },
+  {
+   "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] all rows",
+   "value": "10 ppm; 0.05 Da",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "Mascot node parameters."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl, TMT6plex K and N-term fixed; Oxidation, Gln->pyro-Glu, protein N-term Acetyl variable",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "Mascot node parameters."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "v2.0.0; templates; sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Versions."
+  }
+ ],
+ "limitations": [
+  "Organism part is the tissue of origin of the KOLF2.1J parental iPSC line (skin); iPSC-derived microglia have no anatomical source. sdrf-tools reconcile flags this (MAJOR organism_part_from_cultured_material).",
+  "The paper does not identify the isogenic WT control clone (Cellosaurus also lists a revertant, CVCL_E7LP); WT rows cite the parental KOLF2.1J.",
+  "Numbers 18, 19, 21 are read as differentiation replicates paired across genotypes.",
+  "Reduction and alkylation reagents are not described (referenced to earlier work).",
+  "PRIDE labels the project Top-down; the experiment is bottom-up.",
+  "The published article (Nature Communications 2024) was used; PRIDE cites the preprint."
+ ]
+}
