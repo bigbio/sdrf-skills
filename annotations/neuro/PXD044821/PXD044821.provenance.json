@@ -62,6 +62,89 @@
           }
         ]
       }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T20:48:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "Claude Code",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "4e7cee0ac91729301e1951437bba7e845ba942fa80b88c84a550bea363e83e53",
+      "sha256_after": "287c0fa5c4e7674bf66656480623923424842f125c4f7c9a79006b649746efc9",
+      "evidence_sha256": "c3a2344d9318ed742f16f7ed2f7206e876d7aca8eb9a7b55925c06e22d35b8c8",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]"
+        ],
+        "cells_changed": 1,
+        "runs": [
+          "1223017205_Stephan_chymo_DIA_24mz_ST2_2.raw"
+        ],
+        "reason": {
+          "note": "Individual 4 and individual 1 are different donors in the same disease group, so they need different biological replicate numbers."
+        },
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "2",
+            "cells": 1,
+            "runs": [
+              "1223017205_Stephan_chymo_DIA_24mz_ST2_2.raw"
+            ]
+          }
+        ]
+      },
+      "note": "Individual 4 and individual 1 are different donors in the same disease group, so they need different biological replicate numbers."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T21:14:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g6a955e5",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "287c0fa5c4e7674bf66656480623923424842f125c4f7c9a79006b649746efc9",
+      "sha256_after": "287c0fa5c4e7674bf66656480623923424842f125c4f7c9a79006b649746efc9",
+      "evidence_sha256": "c3a2344d9318ed742f16f7ed2f7206e876d7aca8eb9a7b55925c06e22d35b8c8",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "9d77e4c8562aaad2167351ba9e14f0fc42154df4a2df7d501cb1f68ce05b4890",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "claim characteristics[cell type] rows 1-3",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "sources raw and evidence/supp/supp.zip",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease] rows 1-2",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          }
+        ]
+      }
     }
   ]
 }
