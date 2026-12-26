@@ -1,0 +1,21 @@
+$ parse_sdrf validate-sdrf -s PXD005630.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: 129 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2
+PROCESSING: ../../PXD005630.sdrf.tsv
+Factor columns: ['factor value[organism]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]']
+Conditions (4): dict_keys(['Danio rerio|postsynaptic density', 'Danio rerio|synaptosome', 'Mus musculus|postsynaptic density', 'Mus musculus|synaptosome'])
+Files per condition: dict_values([18, 36, 18, 30])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 102 times.
+SUCCESS (WARNINGS=1): ../../PXD005630.sdrf.tsv
+exit 0
+$ sdrf-tools rules
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

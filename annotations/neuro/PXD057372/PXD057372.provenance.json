@@ -1,0 +1,116 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD057372",
+  "artifact": "PXD057372.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T15:56:35Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g11ffe92",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "27aa8a1bd8768d8f69b5a05a427409db2b534638a4a6bff3fff2ee22d76114e2",
+      "evidence_sha256": "a4ff63b9183c4480814a5d0c06f32df9e788f021087fe223b2e9554998b48577"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T15:59:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7494e48",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "27aa8a1bd8768d8f69b5a05a427409db2b534638a4a6bff3fff2ee22d76114e2",
+      "sha256_after": "7fffc4cd7d772e81583c6062a5950804b94aea27784ae6949543b1e9fc8ca0ec",
+      "evidence_sha256": "a4ff63b9183c4480814a5d0c06f32df9e788f021087fe223b2e9554998b48577",
+      "changes": {
+        "columns": [
+          "comment[reduction reagent]",
+          "comment[alkylation reagent]"
+        ],
+        "cells_changed": 12,
+        "runs": [
+          "2292SS_S1_CLN5_1_DIA_2hr_Charge2_i12_TobiasWalther.raw",
+          "2292SS_S1_CLN5_2_DIA_2hr_Charge2_i12_TobiasWalther.raw",
+          "2292SS_S1_CLN5_3_DIA_2hr_Charge2_i12_TobiasWalther.raw",
+          "2292SS_S1_WT1_DIA_2hr_Charge2_i12_TobiasWalther.raw",
+          "2292SS_S1_WT2_DIA_2hr_Charge2_i12_TobiasWalther.raw",
+          "2292SS_S1_WT3_DIA_2hr_Charge2_i12_TobiasWalther.raw"
+        ],
+        "reason": {
+          "note": "wrong PRIDE accession and label for the reagent, corrected against OLS before review"
+        },
+        "values": [
+          {
+            "column": "comment[reduction reagent]",
+            "from": "NT=TCEP;AC=PRIDE:0000611",
+            "to": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+            "cells": 6
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": "NT=iodoacetamide;AC=PRIDE:0000598",
+            "to": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+            "cells": 6
+          }
+        ]
+      },
+      "note": "Self-correction before review: the rebuilt table had carried unverified reagent accessions."
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T16:39:27Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g063ba59",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "7fffc4cd7d772e81583c6062a5950804b94aea27784ae6949543b1e9fc8ca0ec",
+      "sha256_after": "7fffc4cd7d772e81583c6062a5950804b94aea27784ae6949543b1e9fc8ca0ec",
+      "evidence_sha256": "a4ff63b9183c4480814a5d0c06f32df9e788f021087fe223b2e9554998b48577",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "9f7fd46ec04137591586afeb8af288119d4d11475d339463f5e864a715412f5f",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage] rows 1-6",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "claim c32 (and c23 limitations)",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "claim c3",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
