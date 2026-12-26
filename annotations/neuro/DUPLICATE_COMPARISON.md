@@ -52,3 +52,56 @@ Ours
 
 ## Worth fixing in ours
 PXD023866 (rows for LP_test_5/6), PXD069663 (cell line, accession, sex), PXD069672 (add 29 runs), PXD057183 (Crohn's disease, organism part), PXD054777 (mods, pooling), PXD062965 (disease), PXD073417 (groups 7/9).
+
+## Second pass: 26 datasets now also on bigbio main
+
+Theirs = `datasets/{ACC}/` on `origin/main` at 3282ba0 (2026-12-26). Judged against the PRIDE record, deposited PRIDE files and publications only; nothing from MassIVE. Read-only apart from this section. Ours = the working-tree files here (PXD034452: both our files together). PXD004437 and PXD037430, skipped in the first pass, are included.
+
+Score: ours 18, theirs 2, equivalent 5, unclear 1. "ours (slight)" counts as ours. Depth A, B, C as above.
+
+| Accession | Better | Reason | Depth |
+|---|---|---|---|
+| PXD000362 | ours (slight) | Theirs asserts cell line HUVEC-C (with female, neonate); the paper says only HUVEC from ATCC. Theirs adds culture medium | B |
+| PXD003441 | ours | Theirs lacks age, collision energy, MS2 analyzer and the outer-segment/remaining-retina material column; adds iodoacetamide | B |
+| PXD004437 | ours | Theirs is a skeleton: run_NNNN sources; diagnosis, age, sex, patient and group all "not available"; no factor value | B |
+| PXD005119 | ours | Theirs has fixed Carbamidomethyl on undigested Abeta (no Cys) and no age or sex | B |
+| PXD005193 | ours | Theirs marks all 20 runs depleted, including the original-serum (hHPL, "orig") runs, and uses fraction identifier to tell them apart. Theirs adds 4-vinylpyridine and calls S7/S9 male (paper says ASD patients were male) | B |
+| PXD005630 | ours (slight) | Same mapping; ours adds mouse age; theirs writes collision energy in eV (NCE) | C |
+| PXD006552 | ours (slight) | Same mapping; theirs lists 4 modifications, PRIDE tags 18 | B |
+| PXD007694 | ours | Theirs has no biological replicate column. Theirs does add modification parameters and TMT batch, which ours lacks | B |
+| PXD009166 | ours | Theirs records 5XFAD mice as wild type (16 rows); Sample_grouping.txt confirms ours. Spike: theirs 10 fmol/ul (paper), ours 5 (raw sample description) | A |
+| PXD009578 | ours | Theirs has no biological replicate, gives rat tissue the disease of the serum it was incubated with, and leaves myasthenia gravis "not available" | B |
+| PXD010247 | ours | Theirs 2.0 ppm / 0.05 Da (mzid header) against the record's 4 ppm / 0.1 Da; theirs types the vesicles as "tissue" | B |
+| PXD013634 | ours | Theirs has fixed Carbamidomethyl; all 93 Cys peptides in the deposited 24 h peptide table carry unmodified Cys | A |
+| PXD014163 | ours | Flp-In T-REx 293 against parental HEK293 | B |
+| PXD014440 | equivalent | Ours has age and sample material; theirs has MS scan ranges from raw headers | B |
+| PXD015602 | ours (slight) | Theirs writes collision energy in eV and drops the N-term position from Gln->pyro-Glu | C |
+| PXD015610 | ours | Theirs says the 64 biological samples are "not pooled"; the paper pools three animals per replicate | A |
+| PXD016665 | equivalent | Ours: control disease, C57BL/6N. Theirs: SWATH window range and width from the paper | B |
+| PXD021137 | ours | Theirs swaps the two experiments (serum/plasma, injury, time) in all 88 rows: supplement Table 1 (contusion serum) top ProtScore 371.06 is the Heidi workbook, Table 5 (plasma) 579.56 the CHiTRAQ one | A |
+| PXD023866 | theirs | As before: theirs assigns the two FTD lines (LP_test_5/6) and has the ClpB spike-in, which ours lacks. Theirs has no biological replicate column | B |
+| PXD024555 | equivalent | Same mapping. Theirs: HDMSE and enolase spike; but instrument "G2-S MS" for ion-mobility data (ours HDMS) | B |
+| PXD024891 | equivalent | As before | B |
+| PXD026110 | unclear | Theirs: 4 wells of one sorted pool = technical replicates; ours: biological 1-4. The paper says only "quadruplicate". Ours is richer elsewhere (diaPASEF, compound) | B |
+| PXD027069 | theirs | GNS166 is Pollard's G166 (CVCL_DG66, female, 74Y); ours left accession, sex and age "not available". An inference from the name and source lab: Cellosaurus lists no GNS166 synonym that I saw | B |
+| PXD027864 | ours | Theirs says PRM (it is DDA), disease "not available", no seizure factor | B |
+| PXD034452 | ours (slight) | Ours: timsTOF Pro 2 for the proteome runs (from analysis.tdf, per our manifest), exercise factor. Theirs keeps both sets in one file and separates them as technical replicates 1/2 | B |
+| PXD037430 | equivalent | Channel map identical and consistent with the deposited sample list. Theirs lists pool members and batch; material type "organism part" is allowed but says little | B |
+
+### Errors found in the main versions
+
+- PXD021137: the two experiments are swapped in all 88 rows.
+- PXD009166: 5XFAD genotype lost; AD mice labelled wild type.
+- PXD013634: fixed Carbamidomethyl that was not searched.
+- PXD015610: pooled biological samples marked "not pooled" (64 rows).
+- PXD027864: acquisition method PRM instead of DDA; glioma missing as disease.
+- PXD005119: fixed Carbamidomethyl on a Cys-free peptide.
+- PXD005193: original (undepleted) serum runs labelled depleted (rests on the orig/enrich and hHPL/dHPL names; the record is ambiguous).
+- PXD004437: diagnoses and demographics missing throughout.
+- PXD007694, PXD009578, PXD023866: required `characteristics[biological replicate]` column absent.
+- PXD005630, PXD015602: collision energy in eV where the method uses NCE.
+- PXD000362: cell line HUVEC-C not supported by the paper.
+
+### Worth taking into ours
+
+PXD023866 (LP_test_5/6, ClpB spike-in), PXD027069 (G166 identity, age, sex), PXD007694 (modification parameters), PXD024555 (enolase spike, HDMSE), PXD016665 (SWATH windows), PXD005193 (4-vinylpyridine; S7/S9 sex), PXD014440 (MS scan ranges).
