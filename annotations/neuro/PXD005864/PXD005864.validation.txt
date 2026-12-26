@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD005864.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t oncology-metadata
+WARNING: Term: HFY in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: GI-ME-N in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: SK-N-BE(2)-C in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: IGR-N91 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: IGR-NB8 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: CHLA-255 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ sdrf-tools structure PXD005864.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD005864.sdrf.tsv -t2
+PROCESSING: ../../PXD005864.sdrf.tsv
+Factor columns: ['factor value[cell line]', 'factor value[tumor origin]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[sample material]']
+Conditions (10): dict_keys(['IMR-32|primary tumor', 'SH-SY5Y|bone marrow metastasis', 'SK-N-SH|bone marrow metastasis', 'HFY|not available', 'GI-ME-N|bone marrow metastasis', 'SK-N-BE(2)-C|bone marrow metastasis', 'LA-N-1|bone marrow metastasis', 'IGR-N91|bone marrow metastasis', 'IGR-NB8|primary tumor', 'CHLA-255|brain metastasis'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 2, 4, 4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 32 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 32 times.
+SUCCESS (WARNINGS=2): ../../PXD005864.sdrf.tsv
+exit code: 0
+$ sdrf-tools reconcile PXD005864.sdrf.tsv --record evidence/pride.json --accession PXD005864
+PXD005864: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin/P as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+$ sdrf-tools rules PXD005864.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 10, 11, 12): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+- **WARNING** (organism-part, rows 1, 2, 3): `abdomen` differs from the tissue of origin of cell line IMR-32, peripheral nervous system (Cellosaurus); keep it only if the paper gives a more precise site of the primary tissue. A metastatic site goes to characteristics[sampling site]. Suggested: `peripheral nervous system`.
+exit code: 1

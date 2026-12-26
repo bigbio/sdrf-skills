@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD005119.sdrf.tsv -t ms-proteomics -t human -t top-down -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+$ sdrf-tools structure PXD005119.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD005119.sdrf.tsv -t2
+PROCESSING: ../../PXD005119.sdrf.tsv
+Factor columns: ['factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[clinical dementia rating]', 'characteristics[postmortem interval]']
+Conditions (2): dict_keys(['amyloid-beta immunoprecipitate of soluble high molecular weight aggregates', 'amyloid-beta immunoprecipitate of insoluble aggregates'])
+Files per condition: dict_values([17, 17])
+SUCCESS (WARNINGS=0): ../../PXD005119.sdrf.tsv
+exit code: 0
+$ sdrf-tools reconcile PXD005119.sdrf.tsv --record evidence/pride.json --accession PXD005119
+PXD005119: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  run_names_name_another_organ (characteristics[organism part]): 17 of 34 run names name carotid artery, but every row says 'frontal cortex'  [1200F_Plaque_tech-rep1]
+exit code: 1
+$ sdrf-tools rules PXD005119.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0

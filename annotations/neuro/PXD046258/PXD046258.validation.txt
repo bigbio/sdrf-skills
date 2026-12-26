@@ -1,0 +1,30 @@
+$ parse_sdrf validate-sdrf -s PXD046258.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t oncology-metadata
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: NCH421k in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: azide-labelled malformin C in column 'characteristics[compound]', is not found in the given ontology list chebi;ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ sdrf-tools structure PXD046258.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD046258.sdrf.tsv -t2
+PROCESSING: ../../PXD046258.sdrf.tsv
+Factor columns: ['factor value[compound]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['dimethyl sulfoxide', 'azide-labelled malformin C'])
+Files per condition: dict_values([4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 8 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 8 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 8 times.
+SUCCESS (WARNINGS=3): ../../PXD046258.sdrf.tsv
+exit code: 0
+$ sdrf-tools reconcile PXD046258.sdrf.tsv --record evidence/pride.json --accession PXD046258
+PXD046258: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin/P as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+$ sdrf-tools rules PXD046258.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
