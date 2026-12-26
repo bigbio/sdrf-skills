@@ -1,0 +1,579 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD054928.sdrf.tsv",
+ "artifact_sha256": "8f3e5bd6bd89cc1ba170e6834f63d9584861696e77b9b7fcac270568c8511959",
+ "dataset": "PXD054928",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "b0f1c893e6fb15f5f597c41635db2a20eb5eda23031d05852577c7dfc91be260"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "dabc0acd0cfcea4dfc155044e524269f58c2cd5a6e4718bb37028c121feebc01"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11752693.1/PMC11752693.1.txt (doi 10.1038/s41556-024-01556-y)",
+   "sha256": "dab2acc514da3f38d5a54c226a193aa40eb3bcb288aa63350217ec1a37798f84"
+  },
+  {
+   "id": "r17",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/08/PXD054928/22-G017_Gardini_ProteinGroupsReport.xlsx",
+   "sha256": "25fe17ef6e2cb85fa31b8a54511d56b8e3390b6a13096c855ee2b33e0e918cda"
+  },
+  {
+   "id": "r87",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/08/PXD054928/22-G087_Gardini_Protein_Groups_Report.xlsx",
+   "sha256": "fb4fa8c08905de958c78aca862e3b563d8b648ef655ec8b77cc1db535c630d0d"
+  },
+  {
+   "id": "r128",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/08/PXD054928/Gardini_24-G128_Protein_Groups_Report.xlsx",
+   "sha256": "fbbf765321e6c02f0b898cc7b1374fb3716456998c864e7505fb339823750764"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "Header and embedded method of each of the 11 deposited .raw files (HTTP range reads, URLs in evidence/files.json)"
+  },
+  {
+   "id": "cello",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/ (CVCL_0063, CVCL_0019, CVCL_EL23)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "skills/sdrf-annotate/references/cellline.md and spec templates"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, assay name, comment[data file] rows 1-11",
+   "value": "one IP per file",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "11 raw files, each named by its IP (G017 INTS10/13/14; G087 WT and Ints10-c10 IPs; G128 INTS10/INTS13/ZMYND8); one row per file, assay name is the file stem."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-11; comment[label] rows 1-11",
+   "value": "1; label free sample",
+   "source_ids": [
+    "r17",
+    "r87",
+    "r128"
+   ],
+   "evidence": "Each report gives one quantified experiment per file; gel areas of a lane were processed to one injection; MaxQuant label-free intensities only."
+  },
+  {
+   "location": "characteristics[organism] rows 1-11",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organism Homo sapiens; 293T, SH-SY5Y and human iPSC-derived NPCs."
+  },
+  {
+   "location": "characteristics[cell line] rows 1-3; characteristics[cellosaurus accession] rows 1-3; characteristics[cellosaurus name] rows 1-3; factor value[cell line] rows 1-3",
+   "value": "HEK293T / CVCL_0063",
+   "source_ids": [
+    "paper",
+    "r17",
+    "cello"
+   ],
+   "evidence": "Paper: 'Flag immunoprecipitation (Flag IP) of nuclear extract from 293T cells stably overexpressing Flag-INTS10, Flag-INTS13 or Flag-INTS14 ... subjected to MudPIT LC-MS/MS'; report G017 has exactly these three experiments. The file-to-experiment link rests on the bait set (only INTS14 IP in the paper is the 293T Flag IP)."
+  },
+  {
+   "location": "characteristics[cell line] rows 4-8; characteristics[cellosaurus accession] rows 4-8; characteristics[cellosaurus name] rows 4-8; factor value[cell line] rows 4-8",
+   "value": "SH-SY5Y / CVCL_0019",
+   "source_ids": [
+    "r87",
+    "paper",
+    "cello"
+   ],
+   "evidence": "Report G087 sheet 'Sheet1' is headed 'SHSY5Y' next to the WT-IP and Ints10-c10-IP columns; paper Extended Data legends give endogenous INTS10/INTS13/INTS5 IPs in parental SH-SY5Y."
+  },
+  {
+   "location": "characteristics[cell line] rows 9-11; characteristics[cellosaurus accession] rows 9-11; characteristics[cellosaurus name] rows 9-11; factor value[cell line] rows 9-11",
+   "value": "PENN123i-SV20 / CVCL_EL23",
+   "source_ids": [
+    "paper",
+    "r128",
+    "cello"
+   ],
+   "evidence": "Paper Methods: 'HiPSC sv20 cells were provided by iPSC core of UPenn', differentiated to NPCs; Extended Data Fig. 3c-d: INTS10, INTS13 and ZMYND8 IPs in NPC cells. The G128 experiments are INTS10, INTS13, ZMYND8 (spelled ZMYND3 in the report). The file-to-cell-type link rests on this bait set."
+  },
+  {
+   "location": "characteristics[cell type] rows 9-11",
+   "value": "neural progenitor cell",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "NPCs obtained from iPSCs with Gibco neural induction medium (CL:0011020)."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-3",
+   "value": "kidney",
+   "source_ids": [
+    "cello",
+    "spec"
+   ],
+   "evidence": "Cellosaurus HEK293T tissue of origin: fetal kidney."
+  },
+  {
+   "location": "characteristics[organism part] rows 4-8",
+   "value": "peripheral nervous system",
+   "source_ids": [
+    "cello",
+    "spec"
+   ],
+   "evidence": "Neuroblastoma line derived from a bone marrow metastasis; cellline.md rule takes the primary tissue (sdrf-tools cellline lookup SH-SY5Y)."
+  },
+  {
+   "location": "characteristics[organism part] rows 9-11",
+   "value": "blood",
+   "source_ids": [
+    "cello",
+    "spec"
+   ],
+   "evidence": "Cellosaurus CVCL_EL23 'Derived from site: In situ; Peripheral blood'; cellline.md uses the tissue of origin of the line."
+  },
+  {
+   "location": "characteristics[material type] rows 1-8",
+   "value": "cell line",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Established cell lines."
+  },
+  {
+   "location": "characteristics[material type] rows 9-11",
+   "value": "cell",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "iPSC-derived neural progenitor cells."
+  },
+  {
+   "location": "characteristics[disease] rows 1-3",
+   "value": "normal",
+   "source_ids": [
+    "cello",
+    "spec"
+   ],
+   "evidence": "HEK293T has no disease in Cellosaurus; cellline.md: healthy donor is written normal."
+  },
+  {
+   "location": "characteristics[disease] rows 4-8",
+   "value": "neuroblastoma",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "SH-SY5Y (CVCL_0019) is a neuroblastoma line."
+  },
+  {
+   "location": "characteristics[disease] rows 9-11",
+   "value": "normal",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "SV20 is 'Control-6 iPSC' with no disease entry."
+  },
+  {
+   "location": "characteristics[age] rows 1-3",
+   "value": "not available",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Fetal line, no age."
+  },
+  {
+   "location": "characteristics[age] rows 4-8",
+   "value": "4Y",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus donor age 4Y."
+  },
+  {
+   "location": "characteristics[age] rows 9-11",
+   "value": "43Y",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus donor age 43Y."
+  },
+  {
+   "location": "characteristics[sex] rows 1-8",
+   "value": "female",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus: HEK293T and SH-SY5Y female."
+  },
+  {
+   "location": "characteristics[sex] rows 9-11",
+   "value": "male",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus: PENN123i-SV20 male."
+  },
+  {
+   "id": "ancestry-shsy5y",
+   "location": "characteristics[ancestry category] rows 4-8",
+   "value": "European ancestry",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus CVCL_0019: 'CC Population: Caucasian.'; genome ancestry European North 69.09% and South 29.2%. HANCESTRO:0005."
+  },
+  {
+   "location": "characteristics[ancestry category] rows 9-11",
+   "value": "European ancestry",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus 'Population: Caucasian'.",
+   "id": "ancestry-sv20"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-11",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One deposited IP per cell line, genotype and target."
+  },
+  {
+   "location": "characteristics[enrichment process] rows 1-11",
+   "value": "immunoprecipitation",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Nuclear extracts immunoprecipitated with anti-FLAG M2 beads (293T) or antibodies on Dynabeads Protein A/G, then LC-MS/MS; samples are nuclear co-IP eluates."
+  },
+  {
+   "location": "characteristics[genotype] rows 1-3; factor value[genotype] rows 1-3",
+   "value": "FLAG-INTSx stable overexpression",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "293T clones stably overexpressing FLAG-INTS10, -INTS13 or -INTS14."
+  },
+  {
+   "location": "characteristics[genotype] rows 4-6; factor value[genotype] rows 4-6",
+   "value": "wild type",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "File names 'WT-IP'; paper: parental SH-SY5Y."
+  },
+  {
+   "location": "characteristics[genotype] rows 7-8; factor value[genotype] rows 7-8",
+   "value": "INTS10 knockout (clone c10)",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "File names 'Ints10-c10-IP'; paper Fig. 2 legend: '3 knock-out clones for INTS10 (c10 is referred to as INTS10 KO throughout this figure ...)'; an Extended Data legend lists the clones as c10, c24, c37.",
+   "id": "genotype-ko"
+  },
+  {
+   "location": "characteristics[genotype] rows 9-11; factor value[genotype] rows 9-11",
+   "value": "wild type",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Extended Data Fig. 3 NPC interactomes; no edit is described for them (the edited iPSC lines are analysed elsewhere). Inferred."
+  },
+  {
+   "location": "characteristics[immunoprecipitation target] rows 1-11; factor value[immunoprecipitation target] rows 1-11",
+   "value": "bait of each IP",
+   "source_ids": [
+    "files",
+    "r17",
+    "r87",
+    "r128",
+    "paper"
+   ],
+   "evidence": "Target from the file name and report experiment name; FLAG marks the tagged bait of the 293T IPs."
+  },
+  {
+   "location": "comment[instrument] rows 1-3",
+   "value": "Q Exactive Plus",
+   "source_ids": [
+    "raw",
+    "r17",
+    "pride"
+   ],
+   "evidence": "Raw headers of the G017 files and the G017 report name Q Exactive Plus; PRIDE lists Q Exactive HF only.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "r17",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "chosen": "Q Exactive Plus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[instrument] rows 4-8",
+   "value": "Q Exactive HF",
+   "source_ids": [
+    "raw",
+    "r87",
+    "pride"
+   ],
+   "evidence": "Raw headers, report and PRIDE agree."
+  },
+  {
+   "location": "comment[instrument] rows 9-11",
+   "value": "Orbitrap Astral",
+   "source_ids": [
+    "raw",
+    "r128",
+    "pride"
+   ],
+   "evidence": "Raw headers/methods and report name Orbitrap Astral; PRIDE lists Q Exactive HF.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Orbitrap Astral"
+     },
+     {
+      "source_id": "r128",
+      "value": "Orbitrap Astral"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "chosen": "Orbitrap Astral",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-8",
+   "value": "orbitrap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Q Exactive full MS / dd-MS2 methods (Orbitrap-only instrument)."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 9-11",
+   "value": "asymmetric track lossless time-of-flight analyzer",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Astral method: ddMSn scan Detector Type = Astral."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-11",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Embedded methods: Full MS / dd-MS2 TopN (G017, G087); Data Dependent Mode = Cycle Time with ddMSnScan (G128)."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-11",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "HCD in all embedded methods."
+  },
+  {
+   "location": "comment[collision energy] rows 1-3",
+   "value": "30 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Embedded method (N)CE 30."
+  },
+  {
+   "location": "comment[collision energy] rows 4-8",
+   "value": "27 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Embedded method (N)CE 27."
+  },
+  {
+   "location": "comment[collision energy] rows 9-11",
+   "value": "30 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Embedded method HCD Collision Energies (%) = 30, normalized."
+  },
+  {
+   "location": "comment[ms1 scan range] rows 1-8; comment[ms2 scan range] rows 1-8",
+   "value": "400m/z-2000m/z; 200m/z-2000m/z",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Embedded method scan ranges of all eight files."
+  },
+  {
+   "location": "comment[ms1 scan range] rows 9-11; comment[ms2 scan range] rows 9-11",
+   "value": "380m/z-1800m/z; 110m/z-2000m/z",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Embedded Astral method scan ranges of all three files."
+  },
+  {
+   "location": "comment[acquisition date] rows 1-11",
+   "value": "per file",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Creation FILETIME (UTC) in each raw header: 2022-02-08 (G017), 2022-04-21/22 (G087), 2024-05-17 (G128)."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-11",
+   "value": "Trypsin",
+   "source_ids": [
+    "r17",
+    "r87",
+    "r128",
+    "pride"
+   ],
+   "evidence": "Reports: digested with trypsin; 'full tryptic specificity'."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-11",
+   "value": "Carbamidomethyl (fixed); Oxidation, N-term Acetyl, Asn Deamidated (variable)",
+   "source_ids": [
+    "r17",
+    "r87",
+    "r128"
+   ],
+   "evidence": "Reports, Data Analysis: 'searched looking for the common protein N-terminal acetylation, Asn deamidation, and Met oxidation'; cysteines carry +57.02 in every checked Cys peptide mass of the 'Filtered Peptides' sheets."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-11",
+   "value": "Tris(2-carboxyethyl)phosphine (TCEP)",
+   "source_ids": [
+    "r17",
+    "r87",
+    "r128"
+   ],
+   "evidence": "Reports: reduced with TCEP."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-11",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "r17",
+    "r87",
+    "r128"
+   ],
+   "evidence": "Reports: alkylated with iodoacetamide."
+  },
+  {
+   "location": "technology type rows 1-11; comment[sdrf version] rows 1-11; comment[sdrf template] rows 1-11; comment[sdrf annotation tool] rows 1-11",
+   "value": "MS, v2.0.0, templates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Format metadata written by sdrf-tools build."
+  },
+  {
+   "id": "devstage-hek",
+   "location": "characteristics[developmental stage] rows 1-3",
+   "value": "late embryonic stage",
+   "source_ids": [
+    "cello",
+    "spec"
+   ],
+   "evidence": "Cellosaurus CVCL_0063: 'Derived from site: In situ; Fetal kidney', AG 'Fetus'; cellline.md 4.4 asks for the developmental stage then. 'late embryonic stage' is the EFO label (UBERON:0007220) whose synonyms include 'fetus stage'."
+  },
+  {
+   "id": "devstage-other",
+   "location": "characteristics[developmental stage] rows 4-11",
+   "value": "not available",
+   "source_ids": [
+    "cello",
+    "spec"
+   ],
+   "evidence": "Cellosaurus gives a numeric donor age for SH-SY5Y (4Y) and PENN123i-SV20 (43Y), carried in characteristics[age] (cellline.md 4.7); no stage term is stated."
+  }
+ ],
+ "limitations": [
+  "PRIDE links no publication; the Nature Cell Biology article was identified because its Data availability statement names PXD054928.",
+  "No source maps raw files to cell types explicitly for G017 and G128; the assignment follows the unique bait sets in the paper (G087 is confirmed by the report).",
+  "Search tolerances are not reported; precursor and fragment tolerance columns are omitted.",
+  "The GFP-FLAG control IP mentioned in the paper is not deposited. Technical replicate structure unknown; column omitted.",
+  "PRIDE states MaxQuant 1.6.15.0 while the deposited reports state 1.6.17.0 (G017, G087) and 2.5.2.0 (G128).",
+  "Supplementary Tables 1-3 of the article (enhancer list, reagents, statistics) were not read: PMC serves a bot-check page and Europe PMC does not offer the article as open access."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[genotype]",
+   "reason": "NPC wild type is inferred; no edit is described for the NPC interactome IPs.",
+   "candidate_sources": [
+    "paper supplementary tables",
+    "authors"
+   ]
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "iPSC-derived NPCs are annotated with the tissue of origin of the iPSC line (blood) following cellline.md.",
+   "candidate_sources": [
+    "cello"
+   ]
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "https://pmc.ncbi.nlm.nih.gov/articles/instance/11752693/bin/NIHMS2041599-supplement-Suppl_Tables_1-3.xlsx",
+   "reason": "captcha",
+   "http_status": 200,
+   "tried_at": "2026-12-26T21:14:25Z",
+   "fallback": "paper"
+  }
+ ]
+}
