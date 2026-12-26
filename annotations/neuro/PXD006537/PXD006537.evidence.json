@@ -1,0 +1,392 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD006537.sdrf.tsv",
+ "dataset": "PXD006537",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "list",
+   "kind": "data-repository",
+   "location": "evidence/PNNL_Dataset_List.txt"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "evidence/supp/awy215_Suppl_data.pdf"
+  },
+  {
+   "id": "mzid",
+   "kind": "search-output",
+   "location": "evidence/Alz_P07_A01_001.mzid.gz"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/raw_headers.json"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-1964",
+   "value": "SAMPLE id per light channel; per-run reference and plate-control names",
+   "source_ids": [
+    "list"
+   ],
+   "evidence": "PNNL_Dataset_List.txt column SAMPLE keyed by DatasetName. Reference and control rows get one name per run."
+  },
+  {
+   "location": "characteristics[sample type] rows 1-1964",
+   "value": "study sample; control sample",
+   "source_ids": [
+    "list",
+    "supp"
+   ],
+   "evidence": "SampleGroup Control rows are the 88 plate controls (8 per plate, pooled from all samples); 18O channel is the pooled reference."
+  },
+  {
+   "location": "characteristics[organism] rows 1-1964",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organisms."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-1964",
+   "value": "middle frontal gyrus; inferior temporal gyrus; cerebral cortex (pools)",
+   "source_ids": [
+    "list",
+    "pride"
+   ],
+   "evidence": "REGION column FCTX/TCTX, refined by the PRIDE description: mid frontal or inferior temporal cortex. Pools span both regions."
+  },
+  {
+   "location": "characteristics[disease] rows 1-1964",
+   "value": "normal; Alzheimer disease; mild cognitive impairment",
+   "source_ids": [
+    "list",
+    "paper"
+   ],
+   "evidence": "dx column: 1 = all members of the AD groups (EURAD, UKAD, WGAAD), 0 = all members of the CON groups, 1a/1A only in ROS and MAP, read as MCI (paper: 320 AD, 338 controls, 115 MCI after QC). Inferred coding."
+  },
+  {
+   "location": "characteristics[age] rows 1-1964",
+   "value": "per donor",
+   "source_ids": [
+    "list"
+   ],
+   "evidence": "AGE column."
+  },
+  {
+   "location": "characteristics[sex] rows 1-1964",
+   "value": "per donor",
+   "source_ids": [
+    "list"
+   ],
+   "evidence": "GENDER column (trailing blanks stripped)."
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-1964",
+   "value": "adult",
+   "source_ids": [
+    "list"
+   ],
+   "evidence": "Ages of donors are all adult."
+  },
+  {
+   "location": "characteristics[individual] rows 1-1964",
+   "value": "SAMPLE id; pooled",
+   "source_ids": [
+    "list"
+   ],
+   "evidence": "SAMPLE column is unique per run."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-1964",
+   "value": "1; pooled",
+   "source_ids": [
+    "list"
+   ],
+   "evidence": "Each donor has one run."
+  },
+  {
+   "location": "characteristics[pooled sample] rows 1-1964",
+   "value": "not pooled; pooled",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "Supplement: each sample was spiked with a reference derived by pooling all samples; plate controls pooled across all samples."
+  },
+  {
+   "location": "characteristics[cohort] rows 1-1964",
+   "value": "ROS; MAP; EURAD; UKAD; UKCON; EURCON; WGAAD; WGACON",
+   "source_ids": [
+    "list"
+   ],
+   "evidence": "SampleGroup column."
+  },
+  {
+   "location": "characteristics[post-mortem interval] rows 1-1964",
+   "value": "hours per donor",
+   "source_ids": [
+    "list"
+   ],
+   "evidence": "PMI column."
+  },
+  {
+   "location": "assay name rows 1-1964",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Run file names."
+  },
+  {
+   "location": "technology type rows 1-1964",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS experiment."
+  },
+  {
+   "location": "comment[data file] rows 1-1964",
+   "value": "982 raw files",
+   "source_ids": [
+    "files",
+    "list"
+   ],
+   "evidence": "All 982 DatasetName entries match the 982 deposited raw files one to one."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-1964",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-1964",
+   "value": "ms-proteomics v2.0.0; human v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Human tissue, MS."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-1964",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Annotation tool."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-1964",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Method text: FTMS full scan and top-3 ion-trap CID (Nth Order Double Play)."
+  },
+  {
+   "location": "comment[instrument] rows 1-1964",
+   "value": "LTQ Orbitrap XL (790 runs); LTQ Orbitrap (192 runs)",
+   "source_ids": [
+    "raw",
+    "pride",
+    "supp"
+   ],
+   "evidence": "Instrument string in each raw header: LTQ_ORB_3 = XL, LTQ_ORB_2 = LTQ Orbitrap. PRIDE lists LTQ Orbitrap only.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "LTQ Orbitrap XL (790 runs); LTQ Orbitrap (192 runs)"
+     },
+     {
+      "source_id": "pride",
+      "value": "LTQ Orbitrap"
+     },
+     {
+      "source_id": "supp",
+      "value": "LTQ Orbitrap"
+     }
+    ],
+    "chosen": "LTQ Orbitrap XL (790 runs); LTQ Orbitrap (192 runs)",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "LTQ Orbitrap"
+     },
+     {
+      "source_id": "supp",
+      "value": "LTQ Orbitrap"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw header of each run names the instrument that acquired it."
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-1964",
+   "value": "Trypsin",
+   "source_ids": [
+    "supp",
+    "mzid"
+   ],
+   "evidence": "Supplement and MS-GF+ parameters."
+  },
+  {
+   "location": "comment[label] rows 1-1964",
+   "value": "18O light (sample); 18O heavy (pooled reference)",
+   "source_ids": [
+    "supp",
+    "mzid",
+    "pride"
+   ],
+   "evidence": "Supplement: 16O/18O technique, natural 16O sample peptides compared with a spiked 18O-labelled pooled reference. PRIDE terms 0000889 (18O light) and 0000888 (18O heavy)."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-1964",
+   "value": "1",
+   "source_ids": [
+    "list",
+    "raw"
+   ],
+   "evidence": "One run per sample, no fractionation of study samples."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-1964",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Method text Activation Type CID (XL and ALZ methods)."
+  },
+  {
+   "location": "comment[collision energy] rows 1-1964",
+   "value": "35 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Method text Normalized Coll. Energy 35.0 (XL and ALZ methods)."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-1964",
+   "value": "5 ppm",
+   "source_ids": [
+    "mzid"
+   ],
+   "evidence": "MS-GF+ ParentTolerance in one deposited mzid (the AMT database search)."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-1964",
+   "value": "Carbamidomethyl C fixed; Label:18O(2) C-term variable",
+   "source_ids": [
+    "mzid"
+   ],
+   "evidence": "MS-GF+ SearchModification list."
+  },
+  {
+   "location": "comment[acquisition date] rows 1-1964",
+   "value": "per run, 2012-04-12 to 2012-09-15",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Creation time in each raw header."
+  },
+  {
+   "location": "comment[ms1 scan range] rows 1-1964",
+   "value": "400m/z-2000m/z",
+   "source_ids": [
+    "raw",
+    "supp"
+   ],
+   "evidence": "Scan event 1: FTMS o(400.0-2000.0)."
+  },
+  {
+   "location": "factor value[disease] rows 1-1964",
+   "value": "mirrors characteristics[disease]",
+   "source_ids": [
+    "list",
+    "paper"
+   ],
+   "evidence": "Diagnosis is the compared variable."
+  },
+  {
+   "location": "characteristics[ancestry category] rows 1-1964",
+   "value": "European ancestry (KRONOSII rows: EURAD, EURCON, UKAD, UKCON, WGAAD, WGACON); not available otherwise",
+   "source_ids": [
+    "supp",
+    "list"
+   ],
+   "evidence": "Supplement p.1, KRONOSII series inclusion criterion: self-defined ethnicity of European descent. SampleGroup gives the series."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-1964",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "Homogenization buffer 8M urea, 10 mM DTT."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-1964",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "40 mM iodoacetamide, 1 h."
+  },
+  {
+   "location": "comment[chromatography duration] rows 1-1964",
+   "value": "3600 s",
+   "source_ids": [
+    "supp",
+    "raw"
+   ],
+   "evidence": "60 min separation gradient."
+  }
+ ],
+ "limitations": [
+  "dx code meanings are inferred from group membership and paper counts; no legend was found.",
+  "comment[label] rows were built with a runtime extension of the channel regex in sdrf-tools build (work/build_18o.py), because build does not know 18O labels.",
+  "parse_sdrf convert-openms rejects the label 18O light (tool limitation).",
+  "mzid search parameters were read for one run; the method text was read for one XL and one LTQ Orbitrap run, the header of all runs.",
+  "Ancestry is stated only for the KRONOSII series (394 rows); ROS and MAP donors and pools are not available. Cohort codes are kept as given.",
+  "raw_headers.json holds creation date, instrument string, host and method name read from bytes 0-16383 of all 982 raw files.",
+  "One source name per reference and plate-control run is kept (review round 1, finding 1 not applied): with one pool name, sdrf-tools structure cannot pass. Runs numbered as technical replicates must share the number with the donor row of the same file (technical-replicate-varies-within-file), which leaves donors with replicate numbers such as 97 (technical-replicate-not-contiguous, 894 samples); without the column, 1070 pool rows collide (duplicate-row-coordinate); build refuses both collisions too. All reference rows are the same physical 18O pool (supplement); plate controls are pooled from all samples.",
+  "The list has 894 donor runs and 88 plate controls; the paper analysed 754 samples after QC."
+ ],
+ "uncertainties": [
+  {
+   "column": "source name",
+   "reason": "One physical reference pool and the plate-control pool carry one source name per run, because sdrf-tools structure cannot express their repeated runs under one name.",
+   "candidate_sources": [
+    "supp"
+   ]
+  }
+ ]
+}
