@@ -1,0 +1,383 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD001195.sdrf.tsv",
+ "dataset": "PXD001195",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (PMID 25242221, abstract only)"
+  },
+  {
+   "id": "dat",
+   "kind": "search-output",
+   "location": "evidence/mascot_dat_parameters.json (parameters section of the 48 deposited Mascot .dat files at https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/07/PXD001195/)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/raw_headers/ (UTF-16 strings and creation time from the first and last 1.5 MB of each of the 96 raw files)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name rows 1-96",
+   "value": "<CoIP id>_Sol<47|91>_<antiGluA|IgG>",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Run names carry CoIP id and date, tissue, solubilization buffer tag, antibody and gel part; one source per affinity purification (48 sources, 2 files each). The merged .dat names (e.g. 01 and 08 as 0108 ... _ou_) show that the o and u files were searched as one sample"
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism] rows 1-96",
+   "value": "Rattus norvegicus",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "PRIDE organism Rattus norvegicus; run names say rb (rat brain)"
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism part] rows 1-96",
+   "value": "brain region or whole brain per run name",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "truncus-cerebri=brainstem, thalamus, striatum, hippocampus, cortex=cerebral cortex, cerebellum, bulbus-olfactorius=olfactory bulb, CA3, nucleus-accumbens; P0-3/P7/P14/P28 runs name no region and are read as whole brain (abstract: 'whole brains at distinct stages of postnatal development')"
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[developmental stage] rows 1-96",
+   "value": "postnatal / not available",
+   "source_ids": [
+    "files",
+    "abstract"
+   ],
+   "evidence": "P0-3, P7, P14, P28 runs are postnatal stages; the region runs state no age"
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[age] rows 1-96",
+   "value": "0D-3D, 7D, 14D, 28D / not available",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Postnatal day tokens P0-3, P7, P14, P28 in run names, written as days after birth"
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[biological replicate] rows 1-96",
+   "value": "1-3",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "P-stage anti-GluA pulldowns have three CoIP ids per stage (1-3, 4-6, 7-9, 10-12); cerebellum Sol47 anti-GluA has two experiments (F 0829 and D 0830); every other group has one. Numbering follows the run names; that distinct ids are distinct biological preparations is an inference"
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[enrichment process] rows 1-96",
+   "value": "immunoprecipitation",
+   "source_ids": [
+    "files",
+    "pride",
+    "abstract"
+   ],
+   "evidence": "CoIP in every run name; AMPARs affinity-isolated (abstract); PRIDE keyword AP-MS"
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[antibody] rows 1-96",
+   "value": "anti-GluA1-4 antibody mix / control IgG (Millipore 12-370)",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Run name token GluA4-Ab-Mix-GluA1234 (mix of antibodies to GluA1-4) or IgG(Millipore-12-370-Lot-DAM1795389)"
+  },
+  {
+   "id": "c9",
+   "location": "factor value[antibody] rows 1-96",
+   "value": "same as characteristics[antibody]",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Target pulldown versus IgG control"
+  },
+  {
+   "id": "c10",
+   "location": "characteristics[solubilization buffer] rows 1-96",
+   "value": "Sol47 / Sol91",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Run name token Sol47 or Sol91, taken verbatim; the buffer behind each tag is not stated in the sources read"
+  },
+  {
+   "id": "c11",
+   "location": "factor value[solubilization buffer] rows 1-96",
+   "value": "same as characteristics",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Each region was purified with both buffers"
+  },
+  {
+   "id": "c12",
+   "location": "factor value[organism part] rows 1-96",
+   "value": "same as characteristics",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Region specificity is a study axis (abstract, PRIDE description)"
+  },
+  {
+   "id": "c13",
+   "location": "factor value[age] rows 1-96",
+   "value": "same as characteristics",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Postnatal development is a study axis"
+  },
+  {
+   "id": "c14",
+   "location": "characteristics[disease] rows 1-96",
+   "value": "normal",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "Inferred: native rat brain tissue; no disease or disease model is mentioned in the record or abstract"
+  },
+  {
+   "id": "c15",
+   "location": "characteristics[sample type] rows 1-96",
+   "value": "study sample / negative control",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "IgG pulldowns are the control arm"
+  },
+  {
+   "id": "c16",
+   "location": "assay name rows 1-96",
+   "value": "run file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Default assay name"
+  },
+  {
+   "id": "c17",
+   "location": "technology type rows 1-96",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS"
+  },
+  {
+   "id": "c18",
+   "location": "comment[data file] rows 1-96",
+   "value": "the 96 deposited raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "All 96 raw files claimed once"
+  },
+  {
+   "id": "c19",
+   "location": "comment[fraction identifier] rows 1-96",
+   "value": "1 = _o file, 2 = _u file",
+   "source_ids": [
+    "files",
+    "dat"
+   ],
+   "evidence": "Each sample has an _o and an _u run that the deposited search merged (ou). Numbering o=1, u=2 is by convention; the sources read do not say what o/u stand for (presumably upper and lower gel parts)"
+  },
+  {
+   "id": "c20",
+   "location": "comment[label] rows 1-96",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "No labeling stated; label-free AP-MS; Mascot searches without quantitation method"
+  },
+  {
+   "id": "inst",
+   "location": "comment[instrument] rows 1-96",
+   "value": "NT=Orbitrap Elite;AC=MS:1001910 (OE runs) or NT=LTQ Orbitrap XL;AC=MS:1000556 (OT runs)",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Raw embedded methods name 'Orbitrap Elite MS' in the 64 OE runs and 'LTQ Orbitrap XL' in the 32 OT runs; the PRIDE protocol names LTQ Orbitrap XL and Orbitrap Elite (the PRIDE instrument list says LTQ Orbitrap, LTQ Orbitrap Elite)"
+  },
+  {
+   "id": "c22",
+   "location": "comment[acquisition date] rows 1-96",
+   "value": "per file",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Creation time in each raw file header (2011-12 for OT, 2012-09 for OE)"
+  },
+  {
+   "id": "c23",
+   "location": "comment[proteomics data acquisition method] rows 1-96",
+   "value": "data-dependent acquisition",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Method: Nth order double play / top-N dependent scans (top 10 on the Elite, top 5 on the XL)"
+  },
+  {
+   "id": "c24",
+   "location": "comment[dissociation method] rows 1-96",
+   "value": "CID",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Activation Type CID in every method"
+  },
+  {
+   "id": "c25",
+   "location": "comment[collision energy] rows 1-96",
+   "value": "35% NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Normalized Coll. Energy: 35.0 in all 96 methods"
+  },
+  {
+   "id": "c26",
+   "location": "comment[ms2 mass analyzer] rows 1-96",
+   "value": "ion trap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "ITMS dependent MS2 scans"
+  },
+  {
+   "id": "c27",
+   "location": "comment[cleavage agent details] rows 1-96",
+   "value": "Trypsin",
+   "source_ids": [
+    "dat",
+    "pride"
+   ],
+   "evidence": "CLE=Trypsin in the Mascot parameters; PRIDE: one missed trypsin cleavage"
+  },
+  {
+   "id": "c28",
+   "location": "comment[precursor mass tolerance] rows 1-96",
+   "value": "5 ppm",
+   "source_ids": [
+    "dat",
+    "pride"
+   ],
+   "evidence": "TOL=5 TOLU=ppm (final searches); preliminary searches used 15/25 ppm"
+  },
+  {
+   "id": "c29",
+   "location": "comment[fragment mass tolerance] rows 1-96",
+   "value": "0.8 Da",
+   "source_ids": [
+    "dat",
+    "pride"
+   ],
+   "evidence": "ITOL=0.8 ITOLU=Da"
+  },
+  {
+   "id": "c30",
+   "location": "comment[modification parameters] rows 1-96",
+   "value": "7 variable modifications",
+   "source_ids": [
+    "dat"
+   ],
+   "evidence": "IT_MODS=Carbamidomethyl (C), Deamidated (NQ), Gln->pyro-Glu (N-term Q), Glu->pyro-Glu (N-term E), Oxidation (M), Phospho (ST), Phospho (Y), Propionamide (C); MODS (fixed) is empty"
+  },
+  {
+   "id": "c31",
+   "location": "comment[sdrf version] rows 1-96",
+   "value": "v2.0.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Specification version of this annotation (not a study value)"
+  },
+  {
+   "id": "c32",
+   "location": "comment[sdrf template] rows 1-96",
+   "value": "ms-proteomics, vertebrates",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS study of rat tissue"
+  },
+  {
+   "id": "c33",
+   "location": "comment[sdrf annotation tool] rows 1-96",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Annotation tool"
+  }
+ ],
+ "limitations": [
+  "Publication full text and supplement not readable (Neuron; cell.com and ScienceDirect return 403; no PMC copy): sample preparation, rat strain, sex, ages of the region samples and the buffers behind Sol47/Sol91 are unverified",
+  "Strain, sex and the age of the region samples are not available",
+  "Meaning of the _o/_u run parts is not stated; treated as two fractions of one pulldown",
+  "The 48 .dat parameter headers agree in the settings used; only their first 6 kB were read"
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.cell.com/article/S0896627314007454/pdf",
+   "reason": "captcha",
+   "http_status": 403,
+   "note": "bot check / access refused",
+   "fallback": "abstract",
+   "columns": [
+    "characteristics[strain or breed]",
+    "characteristics[sex]",
+    "characteristics[age]",
+    "characteristics[solubilization buffer]"
+   ]
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "inferred from CoIP ids in run names",
+   "candidate_sources": [
+    "paper supplement"
+   ]
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "whole brain for the P-stage runs rests on the abstract",
+   "candidate_sources": [
+    "paper Methods"
+   ]
+  }
+ ],
+ "artifact_sha256": "0193a0f886f52bcbc77198741f021b29712a617123e53f74964ace673bcbe5b2"
+}
