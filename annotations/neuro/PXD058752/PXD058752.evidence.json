@@ -1,0 +1,407 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/neuro/PXD058752/PXD058752.sdrf.tsv",
+ "dataset": "PXD058752",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "c13e1f7df48b626722e5b3c912a9d30ac429e2fdd02837308216a2601ac4ca76"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "fe45bbe96845e9f78cf82a60bb70f3bc419e4b0c4e0043bd8ccfe3af6703e302"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "a5370b831af5097f70a88fc28353d8a2f663dfa4a3f4febf0934684f24659131"
+  },
+  {
+   "id": "key",
+   "kind": "supplementary",
+   "location": "evidence/supp/mmc3.xlsx",
+   "sha256": "15c625e069b029fb2e0e6af72bf2d1312c18331531125c3a99b7e20c2974cb81"
+  },
+  {
+   "id": "wf",
+   "kind": "search-output",
+   "location": "evidence/search/msf_workflow.txt",
+   "sha256": "f4700317b801cadf5c8b6101ba41efbf2dfcad3ce9410c1a27332aa9a42d3c98"
+  },
+  {
+   "id": "msfn",
+   "kind": "search-output",
+   "location": "evidence/search/msf_parameters.txt",
+   "sha256": "9e6d917f9a323a485794e8727e7ced34c6d34d205ab3664abb9605da5a205969"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "evidence/rawheaders.txt",
+   "sha256": "7fa5e2a79226b003f2469181610b76418ec6b75a6dc72c2a80058b2267ffe9b2"
+  },
+  {
+   "id": "tmpl",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/sdrf-templates"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name",
+   "value": "one per raw file (antibody, line, doxycycline, fraction code)",
+   "source_ids": [
+    "files",
+    "key"
+   ],
+   "evidence": "Names built from the file-name codes"
+  },
+  {
+   "location": "comment[data file], assay name",
+   "value": "24 raw files",
+   "source_ids": [
+    "files",
+    "msfn"
+   ],
+   "evidence": "PRIDE list; all 24 are in the deposited search"
+  },
+  {
+   "location": "characteristics[organism]",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "human NPCs"
+  },
+  {
+   "location": "characteristics[organism part]",
+   "value": "skin of body",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "iPSCs reprogrammed from dermal fibroblasts of the donor (tissue of origin of the cell line). PRIDE lists organism part neuron, which describes the differentiated lineage (the cell type column records neural progenitor cell)",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "skin of body"
+     },
+     {
+      "source_id": "pride",
+      "value": "neuron"
+     }
+    ],
+    "chosen": "skin of body",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "neuron"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Cells are iPSC-derived neural progenitors, not neurons from tissue"
+   }
+  },
+  {
+   "location": "characteristics[cell type]",
+   "value": "neural progenitor cell",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "smNPCs differentiated from iPSCs"
+  },
+  {
+   "location": "characteristics[cell line]",
+   "value": "CIMH-NP-3",
+   "source_ids": [
+    "paper",
+    "key"
+   ],
+   "evidence": "CIMH-NP-3 parental line and its wt/php Tau derivatives; the sample key names the parental line \"Fico3 or CIMH-NP-3\""
+  },
+  {
+   "location": "characteristics[disease]",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "healthy male donor; Tau overexpression is a genetic modification"
+  },
+  {
+   "location": "characteristics[age]",
+   "value": "33Y",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "male healthy donor (age 33)"
+  },
+  {
+   "location": "characteristics[sex]",
+   "value": "male",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "male donor"
+  },
+  {
+   "location": "characteristics[material type]",
+   "value": "cell line",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "cultured cell lines"
+  },
+  {
+   "location": "characteristics[genetic modification], factor value[genetic modification]",
+   "value": "none / FLAG-tagged wt 2N4R Tau / FLAG-tagged php 2N4R Tau",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "Sample key: F = parental CIMH-NP-3 without vector; W = wt Tau; P = php Tau (file code WT = wild type Tau line)"
+  },
+  {
+   "location": "characteristics[treatment], factor value[treatment]",
+   "value": "doxycycline / none",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "Sample key: X = doxycycline; paper: 3 ug/mL doxycycline 72 h induces Tau"
+  },
+  {
+   "location": "characteristics[immunoprecipitation antibody], factor value[immunoprecipitation antibody]",
+   "value": "anti-FLAG M2 / mouse IgG control",
+   "source_ids": [
+    "key"
+   ],
+   "evidence": "Sample key: M2 = Sigma F1804 anti-FLAG; gG = Santa Cruz sc-2025 mouse IgG"
+  },
+  {
+   "location": "characteristics[sample material]",
+   "value": "immunoprecipitate",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Tau pull-down; eluates digested"
+  },
+  {
+   "location": "characteristics[subcellular fraction]",
+   "value": "nucleus",
+   "source_ids": [
+    "paper",
+    "key",
+    "files"
+   ],
+   "evidence": "Results: both wt and php Tau were examined in the nuclear fraction. Supplementary table mmc3, sheet Raw data, has 24 nuclear intensity columns (3 lines x doxycycline x 2 antibodies x 2 replicates) for the search of these 24 files. Sample key defines N = Nucleus; the C suffix of 12 files is not defined, and their nuclear origin is read from the count of columns and the paper statement",
+   "basis": "inferred"
+  },
+  {
+   "location": "comment[technical replicate]",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "24 files for 24 samples, one injection each"
+  },
+  {
+   "location": "comment[label]",
+   "value": "label free sample",
+   "source_ids": [
+    "wf",
+    "pride"
+   ],
+   "evidence": "No isotopic or isobaric label"
+  },
+  {
+   "location": "comment[fraction identifier]",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "no peptide fractionation"
+  },
+  {
+   "location": "comment[instrument]",
+   "value": "Orbitrap Fusion Lumos",
+   "source_ids": [
+    "pride",
+    "paper",
+    "hdr"
+   ],
+   "evidence": "PRIDE, Methods, method summary"
+  },
+  {
+   "location": "comment[cleavage agent details]",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "wf"
+   ],
+   "evidence": "sequencing grade trypsin; Sequest Trypsin (Full), 2 missed"
+  },
+  {
+   "location": "comment[proteomics data acquisition method]",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "paper",
+    "hdr"
+   ],
+   "evidence": "DDA top speed"
+  },
+  {
+   "location": "comment[modification parameters]",
+   "value": "Carbamidomethyl C fixed; Oxidation M variable",
+   "source_ids": [
+    "wf",
+    "pride"
+   ],
+   "evidence": "Sequest HT node: static Carbamidomethyl (C), dynamic Oxidation (M), all N-terminal modification slots None",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "wf",
+      "value": "Carbamidomethyl C fixed; Oxidation M variable"
+     },
+     {
+      "source_id": "pride",
+      "value": "N-terminal acetylation variable, carbamidomethyl fixed"
+     }
+    ],
+    "chosen": "Carbamidomethyl C fixed; Oxidation M variable",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "N-terminal acetylation variable, carbamidomethyl fixed"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "Deposited workflow of the search"
+   }
+  },
+  {
+   "location": "comment[precursor mass tolerance]",
+   "value": "10 ppm",
+   "source_ids": [
+    "wf",
+    "pride"
+   ],
+   "evidence": "Sequest HT: 10 ppm (PRIDE text \"10 pm\")"
+  },
+  {
+   "location": "comment[fragment mass tolerance]",
+   "value": "0.2 Da",
+   "source_ids": [
+    "wf",
+    "pride"
+   ],
+   "evidence": "Sequest HT: 0.2 Da"
+  },
+  {
+   "location": "comment[dissociation method]",
+   "value": "HCD",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "ActivationType = HCD"
+  },
+  {
+   "location": "comment[collision energy]",
+   "value": "35 NCE",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "Fixed normalized CE 35"
+  },
+  {
+   "location": "comment[ms2 mass analyzer]",
+   "value": "ion trap",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "MS2 detector IonTrap"
+  },
+  {
+   "location": "comment[ms1 scan range]",
+   "value": "300m/z-1200m/z",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "MS1 300-1200"
+  },
+  {
+   "location": "comment[isolation window width]",
+   "value": "1.6",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "Quadrupole isolation window 1.6"
+  },
+  {
+   "location": "comment[reduction reagent]",
+   "value": "DTT",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "5 mM DTT"
+  },
+  {
+   "location": "comment[alkylation reagent]",
+   "value": "IAA",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "20 mM iodoacetamide"
+  },
+  {
+   "location": "comment[acquisition date]",
+   "value": "2024-06-18 / 2024-06-19",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "Raw file creation time (UTC) per file"
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], technology type",
+   "value": "v2.0.0",
+   "source_ids": [
+    "tmpl"
+   ],
+   "evidence": "Specification templates"
+  }
+ ],
+ "limitations": [
+  "The C/N suffix of the file names: the authors' sample key (mmc3, sheet Sample key) defines N as nucleus but does not define C. Fraction is not used as a study factor because no source compares fractions.",
+  "The paper states n=2 independent experiments and the supplementary table has columns numbered 1 and 2 per condition, with no file names; which file is which replicate is not stated, so no biological replicate column is given.",
+  "Cellosaurus has no entry for CIMH-NP-3.",
+  "PRIDE lists N-terminal acetylation; the deposited search did not include it.",
+  "Ancestry, passage number and culture medium ontology term are not recorded.",
+  "The search workflow was read from one msf (named after the first file) that covers all 24 files."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[subcellular fraction]",
+   "reason": "The C suffix in 12 file names is defined nowhere; nucleus is read from the paper and the 24 nuclear columns of the supplementary table, not from a file-level statement",
+   "candidate_sources": "authors",
+   "status": "unresolved"
+  }
+ ],
+ "artifact_sha256": "2ef4553eb39ada2a66ae3daf81e6defaab9a3ee3b288f6bbe09f5f7cab205088"
+}

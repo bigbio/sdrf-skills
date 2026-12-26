@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD067635.sdrf.tsv  -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: Sprague Dawley in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit=0
+$ sdrf-tools structure PXD067635.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ sdrf-tools rules PXD067635.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD067635.sdrf.tsv --record evidence/pride.json --accession PXD067635
+PXD067635: every annotated value agrees with the deposit record.
+exit=0
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD067635/PXD067635.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD067635/PXD067635.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[injury method]', 'factor value[sampling site]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (5): dict_keys(['spinal cord injury|compression|adjacent segment Th9-Th10-Th11', 'spinal cord injury|cryoapplication|injured segment Th12-Th13-L1', 'spinal cord injury|cryoapplication|adjacent segment Th9-Th10-Th11', 'spinal cord injury|compression|injured segment Th12-Th13-L1', 'normal|not applicable|intact segment Th12-Th13-L1'])
+Files per condition: dict_values([7, 3, 3, 6, 2])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 21 times.
+SUCCESS (WARNINGS=1): /home/user/sdrf-skills/annotations/neuro/PXD067635/PXD067635.sdrf.tsv
+exit=0

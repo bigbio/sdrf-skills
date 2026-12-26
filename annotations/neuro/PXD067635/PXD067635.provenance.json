@@ -1,0 +1,229 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD067635",
+  "artifact": "PXD067635.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T17:27:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g5b2ac93",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "777f611fcda79f25e7a7f9a1beb471df1f3494c5287d96bdae5e76e87e02bba1",
+      "evidence_sha256": "00765b829c745a8a7f1e4358f28b4c393d7b43502df71f43b2e1bc62d4065a7a"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T19:32:22Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g731b036",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "777f611fcda79f25e7a7f9a1beb471df1f3494c5287d96bdae5e76e87e02bba1",
+      "sha256_after": "777f611fcda79f25e7a7f9a1beb471df1f3494c5287d96bdae5e76e87e02bba1",
+      "evidence_sha256": "00765b829c745a8a7f1e4358f28b4c393d7b43502df71f43b2e1bc62d4065a7a",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "2237695ccd4264bf12ffd90fba5dd58d176fc461690ac5d68f1f89036e1c271f",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "chromatography_duration",
+            "location": "comment[chromatography duration] all 21 rows",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "alkylation_reagent",
+            "location": "comment[alkylation reagent] all rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "manifest claim comment[acquisition date]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T19:35:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gff031d7",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "777f611fcda79f25e7a7f9a1beb471df1f3494c5287d96bdae5e76e87e02bba1",
+      "sha256_after": "24bf788f2758831fd5000c688c0a8f185e1e0b36f453469f33396eb7929893e6",
+      "evidence_sha256": "a5535fbc9327574aea7a444d8b1cbfc7349f27e809cbd575eeb11e78829d45b6",
+      "changes": {
+        "columns": [
+          "comment[alkylation reagent]",
+          "comment[chromatography duration]"
+        ],
+        "cells_changed": 42,
+        "runs": [
+          "Belogurov_032_20250722_ZR_O-1.raw",
+          "Belogurov_034_20250722_ZR_O-2.raw",
+          "Belogurov_036_20250722_ZR_O-3.raw",
+          "Belogurov_038_20250722_ZR_O-4.raw",
+          "Belogurov_040_20250722_ZR_O-5.raw",
+          "Belogurov_042_20250722_ZR_O-6.raw",
+          "Belogurov_044_20250722_ZR_O-7.raw",
+          "Belogurov_046_20250722_ZR_O-8.raw",
+          "Belogurov_048_20250722_ZR_O-9.raw",
+          "Belogurov_050_20250722_ZR_O-10.raw",
+          "Belogurov_052_20250722_ZR_O-1.raw",
+          "Belogurov_054_20250723_ZR_O-11.raw",
+          "Belogurov_056_20250723_ZR_O-12.raw",
+          "Belogurov_058_20250723_ZR_O-13.raw",
+          "Belogurov_060_20250723_ZR_O-14.raw",
+          "Belogurov_062_20250723_ZR_O-15.raw",
+          "Belogurov_064_20250723_ZR_O-16.raw",
+          "Belogurov_066_20250723_ZR_O-17.raw",
+          "Belogurov_068_20250723_ZR_O-18.raw",
+          "Belogurov_070_20250723_ZR_O-19.raw",
+          "Belogurov_072_20250723_ZR_O-20.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[alkylation reagent]",
+            "from": "NT=2-chloroacetamide;AC=CHEBI:234507",
+            "to": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+            "cells": 21,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "comment[chromatography duration]",
+            "header": true,
+            "from": "comment[chromatography duration]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[chromatography duration]",
+            "from": "8106 s",
+            "to": null,
+            "cells": 20,
+            "runs": [
+              "Belogurov_034_20250722_ZR_O-2.raw",
+              "Belogurov_036_20250722_ZR_O-3.raw",
+              "Belogurov_038_20250722_ZR_O-4.raw",
+              "Belogurov_040_20250722_ZR_O-5.raw",
+              "Belogurov_042_20250722_ZR_O-6.raw",
+              "Belogurov_044_20250722_ZR_O-7.raw",
+              "Belogurov_046_20250722_ZR_O-8.raw",
+              "Belogurov_048_20250722_ZR_O-9.raw",
+              "Belogurov_050_20250722_ZR_O-10.raw",
+              "Belogurov_052_20250722_ZR_O-1.raw",
+              "Belogurov_054_20250723_ZR_O-11.raw",
+              "Belogurov_056_20250723_ZR_O-12.raw",
+              "Belogurov_058_20250723_ZR_O-13.raw",
+              "Belogurov_060_20250723_ZR_O-14.raw",
+              "Belogurov_062_20250723_ZR_O-15.raw",
+              "Belogurov_064_20250723_ZR_O-16.raw",
+              "Belogurov_066_20250723_ZR_O-17.raw",
+              "Belogurov_068_20250723_ZR_O-18.raw",
+              "Belogurov_070_20250723_ZR_O-19.raw",
+              "Belogurov_072_20250723_ZR_O-20.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[chromatography duration]",
+            "from": "4806 s",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "Belogurov_032_20250722_ZR_O-1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Dropped chromatography duration (held planned run time); PRIDE term for chloroacetamide; acquisition date claim now cites rawheaders.txt (manifest only)."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T20:04:49Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g76bf76e",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "24bf788f2758831fd5000c688c0a8f185e1e0b36f453469f33396eb7929893e6",
+      "sha256_after": "24bf788f2758831fd5000c688c0a8f185e1e0b36f453469f33396eb7929893e6",
+      "evidence_sha256": "a5535fbc9327574aea7a444d8b1cbfc7349f27e809cbd575eeb11e78829d45b6",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "1de2fe8b9cb15384dbd9748065e77eacce15258cd279055641c0e109654f6fbb",
+        "findings": []
+      }
+    }
+  ]
+}

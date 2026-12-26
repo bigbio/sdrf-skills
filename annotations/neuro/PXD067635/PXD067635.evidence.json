@@ -1,0 +1,343 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/neuro/PXD067635/PXD067635.sdrf.tsv",
+ "dataset": "PXD067635",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "b4c1a2beae091b812c261535d4778f817d90ce8daea7d1c348c8cb1d2ed4cbb4"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "f6733eb27d93314a56978c969d7beca278ae25c6a060fe8afd2af7fbd990b061"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "8969ab52c655d92bc189544568e5ab5b6f32785e6343cc4abcf630d28830ff60"
+  },
+  {
+   "id": "log",
+   "kind": "search-output",
+   "location": "evidence/diann/report.log.txt",
+   "sha256": "fd9f9ea37726475194391b1588050204ab91ebab7ce264831db0073b962dcf1b"
+  },
+  {
+   "id": "stats",
+   "kind": "search-output",
+   "location": "evidence/diann/report.stats.tsv",
+   "sha256": "5a0c3098eaac3fa4a04da17ada5553eb71a67d01a3ac5889e53a42854c901a1b"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "evidence/rawheaders.txt",
+   "sha256": "f854ad6b666908d4e7c37055b656728f223be6329eddffe3e278cfa3721dcced"
+  },
+  {
+   "id": "tmpl",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/sdrf-templates"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-21",
+   "value": "O-1 .. O-20",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "PRIDE sample protocol lists samples O-1..O-20; raw names carry the same codes. 21 files, two of them O-1."
+  },
+  {
+   "location": "comment[data file], assay name rows 1-21",
+   "value": "21 raw files",
+   "source_ids": [
+    "files",
+    "stats"
+   ],
+   "evidence": "PRIDE file list; all 21 processed by the deposited DIA-NN run"
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1; 2 for Belogurov_052_..._O-1",
+   "source_ids": [
+    "files",
+    "hdr",
+    "stats"
+   ],
+   "evidence": "Belogurov_032 and _052 are both named O-1; 032 used an 80.1 min method, 052 (acquired later, sequence row 52) the 135.1 min method used by all other samples. Treated as two acquisitions of sample O-1"
+  },
+  {
+   "location": "characteristics[organism]",
+   "value": "Rattus norvegicus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organism; Methods, SD rats"
+  },
+  {
+   "location": "characteristics[organism part]",
+   "value": "spinal cord",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Spinal cord isolated from intact and injured rats"
+  },
+  {
+   "location": "characteristics[material type]",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Fresh-frozen collected tissues, homogenized"
+  },
+  {
+   "location": "characteristics[disease], factor value[disease]",
+   "value": "spinal cord injury / normal",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "O-1..O-18 are from rats with compression or cryoapplication SCI (both segments); O-19, O-20 intact rats"
+  },
+  {
+   "location": "characteristics[injury method], factor value[injury method]",
+   "value": "compression / cryoapplication / not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Samples: O-1..O-6 compression, adjacent; O-7,9,11 cryoapplication, injured; O-8,10,12 cryoapplication, adjacent; O-13..O-18 compression, injured; O-19,20 intact"
+  },
+  {
+   "location": "characteristics[sampling site], factor value[sampling site]",
+   "value": "injured/adjacent/intact segment",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Sample list in PRIDE protocol gives the segment (Th9-Th11 adjacent, Th12-L1 injured or intact) per O code"
+  },
+  {
+   "location": "characteristics[sampling time]",
+   "value": "15 hour; not applicable for intact",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Spinal cord isolated 15 hours post injury"
+  },
+  {
+   "location": "characteristics[strain or breed]",
+   "value": "Sprague Dawley",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "SD rats"
+  },
+  {
+   "location": "characteristics[sex]",
+   "value": "male",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods, Sex as a Biological Variable and Laboratory Animals: male SD rats"
+  },
+  {
+   "location": "characteristics[biological replicate]",
+   "value": "1..n within each injury method and segment group",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Each O code is one sample; numbering within group is assigned by the annotator in O order"
+  },
+  {
+   "location": "comment[instrument]",
+   "value": "Orbitrap Fusion Lumos",
+   "source_ids": [
+    "pride",
+    "paper",
+    "hdr"
+   ],
+   "evidence": "PRIDE, Methods and raw-file instrument method"
+  },
+  {
+   "location": "comment[cleavage agent details]",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "trypsin 1:50 overnight (search used Trypsin/P, 1 missed cleavage)"
+  },
+  {
+   "location": "comment[proteomics data acquisition method]",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "pride",
+    "hdr"
+   ],
+   "evidence": "DIA; overlapping windows"
+  },
+  {
+   "location": "comment[label]",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "log"
+   ],
+   "evidence": "No label described; DIA-NN label-free search"
+  },
+  {
+   "location": "comment[fraction identifier]",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "No fractionation described"
+  },
+  {
+   "location": "comment[modification parameters]",
+   "value": "Carbamidomethyl fixed; Oxidation and protein N-term Acetyl variable",
+   "source_ids": [
+    "log",
+    "pride",
+    "paper"
+   ],
+   "evidence": "DIA-NN log: Cys carbamidomethylation fixed; UniMod:35 M and UniMod:1 *n variable, max 1"
+  },
+  {
+   "location": "comment[precursor mass tolerance]",
+   "value": "45 ppm",
+   "source_ids": [
+    "log"
+   ],
+   "evidence": "Mass accuracy set to automatic (0); DIA-NN first-run recommended MS1 accuracy 45 ppm (report.log.txt, File #1)"
+  },
+  {
+   "location": "comment[fragment mass tolerance]",
+   "value": "8 ppm",
+   "source_ids": [
+    "log"
+   ],
+   "evidence": "DIA-NN log, File #1: Optimised mass accuracy: 8 ppm (automatic MS2 accuracy)"
+  },
+  {
+   "location": "comment[dissociation method]",
+   "value": "HCD",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "Method summary: ActivationType = HCD"
+  },
+  {
+   "location": "comment[collision energy]",
+   "value": "22 NCE;26 NCE;30 NCE",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "Stepped HCD 26% with step 4; Methods: stepped NCE 22, 26, 30%"
+  },
+  {
+   "location": "comment[reduction reagent]",
+   "value": "TCEP",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "10 mM TCEP in SDC buffer"
+  },
+  {
+   "location": "comment[alkylation reagent]",
+   "value": "Chloroacetamide (ClAA)",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "20 mM 2-chloroacetamide"
+  },
+  {
+   "location": "comment[ms2 mass analyzer]",
+   "value": "orbitrap",
+   "source_ids": [
+    "paper",
+    "hdr"
+   ],
+   "evidence": "MS2 at 50,000 Orbitrap resolution"
+  },
+  {
+   "location": "comment[scan window lower limit], comment[scan window upper limit]",
+   "value": "500 / 740",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "overlapping window patterns at m/z 500-740"
+  },
+  {
+   "location": "comment[isolation window width]",
+   "value": "4",
+   "source_ids": [
+    "paper",
+    "hdr"
+   ],
+   "evidence": "isolation window 4 Da"
+  },
+  {
+   "location": "comment[ms1 scan range]",
+   "value": "495m/z-745m/z",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "MS1 scan range 495-745"
+  },
+  {
+   "location": "comment[ms2 scan range]",
+   "value": "200m/z-1800m/z",
+   "source_ids": [
+    "hdr",
+    "paper"
+   ],
+   "evidence": "MS2 200-1800"
+  },
+  {
+   "location": "comment[acquisition date]",
+   "value": "2025-07-22 .. 2025-07-25",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "Creation FILETIME in each raw file header (UTC, offset 40), listed per file in evidence/rawheaders.txt"
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], technology type",
+   "value": "v2.0.0",
+   "source_ids": [
+    "tmpl"
+   ],
+   "evidence": "Specification 2.0.0 templates"
+  }
+ ],
+ "limitations": [
+  "File-to-group map rests on the PRIDE sample list; the paper gives no per-sample table.",
+  "Why O-1 was acquired twice (first with a 60 min gradient method) is not stated; both are kept as technical replicates.",
+  "Precursor and fragment tolerances are the values DIA-NN derived from the first run (automatic mode), not user-set values.",
+  "Pairing of adjacent and injured segments from the same animal is not stated; no individual column.",
+  "Age and developmental stage are not reported (only body weight).",
+  "Sex rests on the paper statement that male SD rats were used.",
+  "The paper text says the gradient was 6-35% B over 53 min, but all files except 032 used a 135 min method.",
+  "Chromatography duration is not recorded: the term requires the observed spectrum retention-time span, which was not computed from the raw files (only the planned method run times were read).",
+  "Supplementary files of the paper were not needed for the sample map and were not read."
+ ],
+ "artifact_sha256": "24bf788f2758831fd5000c688c0a8f185e1e0b36f453469f33396eb7929893e6"
+}
