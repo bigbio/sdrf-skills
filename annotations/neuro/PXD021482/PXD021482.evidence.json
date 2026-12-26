@@ -1,0 +1,362 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD021482.sdrf.tsv",
+ "dataset": "PXD021482",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "si",
+   "kind": "supplementary",
+   "location": "evidence/supp/pr0c00743_si_001.pdf"
+  },
+  {
+   "id": "sixlsx",
+   "kind": "supplementary",
+   "location": "evidence/supp/pr0c00743_si_002.xlsx"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/dep/raw_headers.txt"
+  },
+  {
+   "id": "prmmzid",
+   "kind": "search-output",
+   "location": "evidence/dep/prm_mzid_protocol.xml"
+  },
+  {
+   "id": "prmmods",
+   "kind": "search-output",
+   "location": "evidence/dep/prm_mzid_modifications.txt"
+  },
+  {
+   "id": "mzml",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD021482/202008_MP_PRM.mzML"
+  },
+  {
+   "id": "cvcl1155",
+   "kind": "ontology",
+   "location": "evidence/dep/CVCL_1155.txt"
+  },
+  {
+   "id": "cvcl0633",
+   "kind": "ontology",
+   "location": "evidence/dep/CVCL_0633.txt"
+  },
+  {
+   "id": "guide",
+   "kind": "specification",
+   "location": "/home/user/sdrf-skills/spec/sdrf-proteomics/SAMPLE-GUIDELINES.adoc"
+  },
+  {
+   "id": "readme",
+   "kind": "repository",
+   "location": "evidence/dep/README.txt"
+  },
+  {
+   "id": "mzidmatch",
+   "kind": "search-output",
+   "location": "evidence/dep/mzid_si_match.txt"
+  },
+  {
+   "id": "cellref",
+   "kind": "specification",
+   "location": "/home/user/sdrf-skills/skills/sdrf-annotate/references/cellline.md"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, all rows",
+   "value": "D283_Med, U-118_MG, synthetic_peptide_pool_1/2",
+   "source_ids": [
+    "readme",
+    "mzidmatch",
+    "sixlsx",
+    "files",
+    "raw"
+   ],
+   "evidence": "PRIDE README.txt MAPPINGS ties the 40 cell shotgun files to 20200725_cell_40frac.mzid and the 38 118 shotgun files to 20200731_U118_40.mzid, and the PRM files (cell, 118, syn) to 202008_MP_PRM.mzid. Peptides of SI Table S1 specific to D283 Med are found in the cell_40frac search (40/40 sampled, U-118-only 0/40) and U-118 MG specific ones in the U118_40 search (40/40, D283-only 0/40). PRM methods PRM_283_N, PRM_118_N, PRM_syn_1/2 agree. The two syn runs use different methods and vials.",
+   "id": "src-1"
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "cvcl1155",
+    "cvcl0633"
+   ],
+   "evidence": "PRIDE organism Homo sapiens; both lines human. Synthetic peptides were designed from human proteins (SI Table S3)."
+  },
+  {
+   "location": "characteristics[organism part] D283_Med and U-118_MG rows",
+   "value": "brain",
+   "source_ids": [
+    "cvcl1155",
+    "cvcl0633",
+    "cellref"
+   ],
+   "evidence": "Tissue of origin: medulloblastoma is a brain tumour (cellline.md 4.4); U-118 MG derived from site Brain (in situ)."
+  },
+  {
+   "location": "characteristics[organism part] synthetic rows",
+   "value": "not applicable",
+   "source_ids": [
+    "guide"
+   ],
+   "evidence": "Synthetic material has no anatomical origin."
+  },
+  {
+   "location": "characteristics[disease] D283_Med rows",
+   "value": "medulloblastoma",
+   "source_ids": [
+    "cvcl1155",
+    "abstract"
+   ],
+   "evidence": "Cellosaurus: Medulloblastoma non-WNT/non-SHH group 3; abstract: D283 Med from metastatic brain cancer."
+  },
+  {
+   "location": "characteristics[disease] U-118_MG rows",
+   "value": "brain astrocytoma",
+   "source_ids": [
+    "cvcl0633",
+    "abstract"
+   ],
+   "evidence": "Cellosaurus disease Astrocytoma, derived from brain; abstract calls it a nonmetastatic brain cancer cell line."
+  },
+  {
+   "location": "factor value[cellosaurus name] all rows; characteristics[cellosaurus name] synthetic rows",
+   "value": "D283 Med, U-118MG, not available",
+   "source_ids": [
+    "cvcl1155",
+    "cvcl0633",
+    "readme",
+    "mzidmatch",
+    "guide"
+   ],
+   "evidence": "The two lines are what the study compares. characteristics[cell line] allows no reserved word, so it is omitted and the line is carried by the Cellosaurus name, which is 'not available' on the two synthetic peptide runs.",
+   "id": "line-1"
+  },
+  {
+   "location": "characteristics[cellosaurus accession] D283_Med and U-118_MG rows",
+   "value": "CVCL_1155, CVCL_0633",
+   "source_ids": [
+    "cvcl1155",
+    "cvcl0633"
+   ],
+   "evidence": "Cellosaurus records."
+  },
+  {
+   "location": "characteristics[cellosaurus name] D283_Med and U-118_MG rows",
+   "value": "D283 Med, U-118MG",
+   "source_ids": [
+    "cvcl1155",
+    "cvcl0633"
+   ],
+   "evidence": "Cellosaurus ID lines."
+  },
+  {
+   "location": "characteristics[sampling site] D283_Med and U-118_MG rows",
+   "value": "ascitic fluid, brain",
+   "source_ids": [
+    "cvcl1155",
+    "cvcl0633"
+   ],
+   "evidence": "Cellosaurus derived-from site: D283 Med metastatic, ascites; U-118MG in situ, brain."
+  },
+  {
+   "location": "characteristics[age] and characteristics[sex] D283_Med and U-118_MG rows",
+   "value": "6Y male; 47Y male",
+   "source_ids": [
+    "cvcl1155",
+    "cvcl0633"
+   ],
+   "evidence": "Cellosaurus AG and SX lines of the donor."
+  },
+  {
+   "location": "characteristics[ancestry category] D283_Med and U-118_MG rows",
+   "value": "European ancestry",
+   "source_ids": [
+    "cvcl1155",
+    "cvcl0633"
+   ],
+   "evidence": "Cellosaurus population Caucasian, genome ancestry mostly European."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "raw"
+   ],
+   "evidence": "One culture per line is described; the two injections per fraction are the same vial, not biological replicates."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "cell line / synthetic",
+   "source_ids": [
+    "abstract",
+    "si",
+    "guide"
+   ],
+   "evidence": "Cell lines, and synthetic peptides used to verify the PRM identifications."
+  },
+  {
+   "location": "characteristics[synthetic peptide] all rows",
+   "value": "synthetic / not synthetic",
+   "source_ids": [
+    "si",
+    "files"
+   ],
+   "evidence": "SI Table S3 lists synthetic-peptide spectra from syn_PRM_1 and syn_PRM_2."
+  },
+  {
+   "location": "assay name, comment[data file] all rows",
+   "value": "file names",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One row per deposited raw file (96)."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS proteomics."
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1, 2, 3; synthetic 1",
+   "source_ids": [
+    "raw",
+    "files"
+   ],
+   "evidence": "20200721 and 20200724 cell_N come from the same vial and method; 20200731 and 20200802 118_N likewise (the 0802 files were written as 20200731_118_N plus timestamp): replicates 1 and 2. PRM runs on the same fraction are numbered 3 to keep rows unique."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1-20",
+   "source_ids": [
+    "raw",
+    "files",
+    "abstract"
+   ],
+   "evidence": "Abstract: peptides separated into 20 fractions; raw headers give vial and injection per file number, PRM methods PRM_283_N / PRM_118_N target fraction N."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows of *_PRM_* files",
+   "value": "Parallel reaction monitoring",
+   "source_ids": [
+    "raw",
+    "abstract",
+    "si"
+   ],
+   "evidence": "PRM methods and SI Table S3."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] shotgun rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Shotgun ID method (ID_1E5_2E4_120min) searched with Proteome Discoverer/Sequest; DDA."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Fusion Lumos",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Raw headers and sample protocol."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "prmmzid"
+   ],
+   "evidence": "Protocol and mzid: trypsin, 2 missed cleavages."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "No labelling described."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "mzml"
+   ],
+   "evidence": "Merged PRM and U-118 mzML report high-energy (beam-type) CID (MS:1000422) for spectra."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "20 ppm",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Data processing protocol. PRM search parameters are not listed separately in the PRM mzid."
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.05 Da",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Data processing protocol, same caveat for PRM."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl fixed; Oxidation M, Deamidated NQ, Gln->pyro-Glu, Acetyl protein N-term variable",
+   "source_ids": [
+    "pride",
+    "sixlsx",
+    "prmmods"
+   ],
+   "evidence": "Protocol names carbamidomethyl C, oxidation M, deamidation NQ; the SI peptide tables and PRM mzid additionally contain Gln->pyro-Glu and N-terminal acetyl, so they were searched."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "guide"
+   ],
+   "evidence": "Annotation metadata."
+  }
+ ],
+ "limitations": [
+  "Publication full text is closed access (J Proteome Res); abstract, SI and deposit only.",
+  "Technical replicate vs re-injection is read from raw headers (same vial); the paper text was not read to confirm it.",
+  "Cellosaurus flags U-118MG as a problematic (contaminated) line, a U-138MG derivative (ICLAC-00350).",
+  "cell-lines template not declared and characteristics[cell line] omitted: it allows no reserved word, which the two synthetic peptide rows would need. The line is given by the Cellosaurus name and accession.",
+  "Fraction identifier of the 11 PRM files of 20200827 (cell_PRM and 118_PRM) is read from the file and method number only; their vials (RD1-RE4) are not the shotgun fraction vials.",
+  "Organism part of D283 Med is brain (tumour origin); Cellosaurus-based table suggests peritoneum (metastatic ascites), kept as sampling site.",
+  "Search tolerances and modifications for PRM runs assumed equal to the shotgun protocol (mzid lists none).",
+  "Alkylation and reduction reagents, fractionation chemistry, collision energy not stated; omitted."
+ ]
+}

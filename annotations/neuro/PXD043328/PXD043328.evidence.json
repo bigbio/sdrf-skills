@@ -1,0 +1,331 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD043328.sdrf.tsv",
+ "dataset": "PXD043328",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "msf",
+   "kind": "search-output",
+   "location": "evidence/dep/msf_sample_factors.txt"
+  },
+  {
+   "id": "msfmods",
+   "kind": "search-output",
+   "location": "evidence/dep/msf_observed_modifications.txt"
+  },
+  {
+   "id": "msfwf",
+   "kind": "search-output",
+   "location": "evidence/dep/msf_workflow_parameters.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/dep/raw_headers.txt"
+  },
+  {
+   "id": "cvcl",
+   "kind": "ontology",
+   "location": "evidence/dep/CVCL_0182.txt"
+  },
+  {
+   "id": "guide",
+   "kind": "specification",
+   "location": "/home/user/sdrf-skills/spec/sdrf-proteomics/SAMPLE-GUIDELINES.adoc"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, all rows",
+   "value": "BV2_<fraction>_<IP>_<condition>_<rep>; BV2_220315_<file>",
+   "source_ids": [
+    "msf",
+    "files"
+   ],
+   "evidence": "Condition and replicate from msf sample factors and file index; 220315 files have no documented design, so the file name is the name."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "cvcl",
+    "paper",
+    "msf",
+    "pride"
+   ],
+   "evidence": "BV-2 is a mouse line; searches against Mus musculus. PRIDE says Homo sapiens.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "cvcl",
+      "value": "Mus musculus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Homo sapiens"
+     }
+    ],
+    "chosen": "Mus musculus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Homo sapiens"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "BV-2 is mouse; the paper and the deposited search database are mouse."
+   }
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "brain",
+   "source_ids": [
+    "cvcl"
+   ],
+   "evidence": "Cellosaurus derived-from site: Brain."
+  },
+  {
+   "location": "characteristics[cell type] all rows",
+   "value": "microglial cell",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "BV2 microglial cells."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "cvcl"
+   ],
+   "evidence": "Transformed (v-raf/v-myc) non-tumour line with no disease in Cellosaurus."
+  },
+  {
+   "location": "characteristics[sex] all rows",
+   "value": "female",
+   "source_ids": [
+    "cvcl"
+   ],
+   "evidence": "Cellosaurus SX."
+  },
+  {
+   "location": "characteristics[cell line] all rows",
+   "value": "BV-2",
+   "source_ids": [
+    "paper",
+    "cvcl"
+   ],
+   "evidence": "Cell line."
+  },
+  {
+   "location": "characteristics[cellosaurus accession], characteristics[cellosaurus name] all rows",
+   "value": "CVCL_0182, BV-2",
+   "source_ids": [
+    "cvcl"
+   ],
+   "evidence": "Cellosaurus record."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "cell line",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cell line material."
+  },
+  {
+   "location": "characteristics[biological replicate] rows of 220818_* and 220816_*",
+   "value": "1-4",
+   "source_ids": [
+    "paper",
+    "msf"
+   ],
+   "evidence": "Paper: n=4 per group for lysates and EVs; four files per msf factor level."
+  },
+  {
+   "location": "characteristics[biological replicate] rows of 220315_*",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Placeholder for a file-named source; replicate structure unknown."
+  },
+  {
+   "location": "characteristics[sample material], factor value[sample material] rows of 220818_* and 220816_*",
+   "value": "cell lysate (220818_1-8), extracellular vesicles (220818_9-16, 220816_*)",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "msf names LysateCD63IP, LysateCD81IP, Exo_CD63IP, Exo_CD81IP, ExoSIi; EVs by ExoQuick."
+  },
+  {
+   "location": "characteristics[immunoprecipitation antibody], factor value[immunoprecipitation antibody] rows of 220818_* and 220816_*",
+   "value": "anti-CD63 (220818_1-4, 9-12), anti-CD81 (5-8, 13-16), not applicable (220816)",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "msf names and their input file lists; paper Co-IP section."
+  },
+  {
+   "location": "characteristics[sirna knockdown], factor value[sirna knockdown], characteristics[treatment], factor value[treatment] rows of 220818_* and 220816_*",
+   "value": "control or Ift88 siRNA; amyloid-beta (1-42) 1 uM or not applicable",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "msf factors Con, Con_Abeta, siIft88, siIft88_Abeta; paper: 80 nM siRNA, 1 uM Abeta(1-42)."
+  },
+  {
+   "location": "assay name, comment[data file], comment[fraction identifier] all rows",
+   "value": "file stem; 1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Unfractionated runs."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Label-free."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "Data-dependent MS/MS; method Top10_135min."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Q Exactive Plus",
+   "source_ids": [
+    "paper",
+    "raw",
+    "pride"
+   ],
+   "evidence": "Paper and raw header (QEPlus). PRIDE instrument field says Q Exactive HF.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "chosen": "Q Exactive Plus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Raw header and paper."
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Trypsin 1:50."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Q Exactive Plus (QEPlus) fragments by HCD; inferred from instrument."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl, Oxidation, Acetyl, Met-loss, Met-loss+Acetyl",
+   "source_ids": [
+    "msfwf",
+    "msfmods",
+    "paper"
+   ],
+   "evidence": "Sequest HT node of the deposited msf workflows: static Carbamidomethyl C (StaticModification1); dynamic Oxidation M (DynamicModification1) and protein N-term Acetyl, Met-loss, Met-loss+Acetyl (DynamicModificationNProtein1-3). Applied to the 220315 files as the same study protocol.",
+   "id": "mods-1"
+  },
+  {
+   "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] rows of 220818_* and 220816_*",
+   "value": "10 ppm, 0.02 Da",
+   "source_ids": [
+    "msfwf"
+   ],
+   "evidence": "PeptideTolerance and FragmentTolerance of the Sequest HT node in the five msf workflows that cover these runs (all identical). The 20 ppm / 0.5 Da values belong to the Spectrum Files RC recalibration node.",
+   "id": "tol-1"
+  },
+  {
+   "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] rows of 220315_*",
+   "value": "not available",
+   "source_ids": [
+    "msfwf",
+    "files"
+   ],
+   "evidence": "No deposited search covers these runs.",
+   "id": "tol-2"
+  },
+  {
+   "location": "comment[ms1 scan range] all rows",
+   "value": "350m/z-2000m/z",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: MS1 precursor ion selection scanning between 350 and 2,000 m/z.",
+   "id": "scan-1"
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "guide"
+   ],
+   "evidence": "Annotation metadata."
+  }
+ ],
+ "limitations": [
+  "28 runs 220315_b1-16 and bE1-12 are not in any deposited search file: fraction, IP, siRNA and treatment are 'not available'; their source names and biological replicate 1 are placeholders per file.",
+  "Four files per condition are read as biological replicates (paper n=4); not independently confirmed.",
+  "No deposited search covers the 220315 runs: their tolerances are 'not available'; modifications and MS1 range are taken over from the study protocol.",
+  "Technical replicate structure not stated."
+ ]
+}
