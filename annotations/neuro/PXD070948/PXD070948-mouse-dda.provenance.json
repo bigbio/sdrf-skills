@@ -1,0 +1,241 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD070948",
+  "artifact": "PXD070948-mouse-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T17:00:44Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g40af22b",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "6b22342086107a40d32740d622a4ef8bb05892ea30c12f19e3b6a40f30726a95",
+      "evidence_sha256": "9956e076e7b3bdfda600a0f733461547521243754bae23ac37023fae2edf6873"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T17:41:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g42d3723",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "6b22342086107a40d32740d622a4ef8bb05892ea30c12f19e3b6a40f30726a95",
+      "sha256_after": "6b22342086107a40d32740d622a4ef8bb05892ea30c12f19e3b6a40f30726a95",
+      "evidence_sha256": "363bc5cb69f35ff9713cb1a199742a1926e8b2f313c23d3d1a1ac0a6e9f56c2b",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "7d6eb1fab395e4ec9ed102f0152680abbd7b8572c63412ee3a156c8deabc280e",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "instrument",
+            "location": "comment[instrument], rows for the six FL240322_EmilyS runs (A3, A4, B2, B3, C3, C4)",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "blocker",
+            "category": "acquisition",
+            "location": "comment[dissociation method], comment[collision energy], comment[ms2 mass analyzer], rows for the six FL240322_EmilyS runs (A3, A4, B2, B3, C3, C4)",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "FL050422_EmilyS_UnvPep_60m_J1/J2.raw, FL240322_EmilyS_UnPep_60m_K1/K2.raw",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "evidence.json",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T19:26:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g731b036",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "6b22342086107a40d32740d622a4ef8bb05892ea30c12f19e3b6a40f30726a95",
+      "sha256_after": "adb7af86c9060d1a8d6c10030033f5dc038087563dcdf3a7d7565d139657fdbe",
+      "evidence_sha256": "90286d85f330c16e5031ecabfdb86d534d945db5949d97c37a007db2224af339",
+      "changes": {
+        "columns": [
+          "comment[instrument]",
+          "comment[dissociation method]",
+          "comment[collision energy]",
+          "comment[ms2 mass analyzer]"
+        ],
+        "cells_changed": 24,
+        "runs": [
+          "FL240322_EmilyS_UnPep_60m_A3.raw",
+          "FL240322_EmilyS_UnPep_60m_A4.raw",
+          "FL240322_EmilyS_UnvPep_60m_B2.raw",
+          "FL240322_EmilyS_UnPep_60m_B3.raw",
+          "FL240322_EmilyS_UnvPep_60m_C3.raw",
+          "FL240322_EmilyS_UnPep_60m_C4.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[instrument]",
+            "from": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+            "to": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+            "cells": 6,
+            "runs": [
+              "FL240322_EmilyS_UnPep_60m_A3.raw",
+              "FL240322_EmilyS_UnPep_60m_A4.raw",
+              "FL240322_EmilyS_UnvPep_60m_B2.raw",
+              "FL240322_EmilyS_UnPep_60m_B3.raw",
+              "FL240322_EmilyS_UnvPep_60m_C3.raw",
+              "FL240322_EmilyS_UnPep_60m_C4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "from": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+            "to": "NT=collision-induced dissociation;AC=MS:1000133",
+            "cells": 6,
+            "runs": [
+              "FL240322_EmilyS_UnPep_60m_A3.raw",
+              "FL240322_EmilyS_UnPep_60m_A4.raw",
+              "FL240322_EmilyS_UnvPep_60m_B2.raw",
+              "FL240322_EmilyS_UnPep_60m_B3.raw",
+              "FL240322_EmilyS_UnvPep_60m_C3.raw",
+              "FL240322_EmilyS_UnPep_60m_C4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": "30 NCE",
+            "to": "31 NCE",
+            "cells": 6,
+            "runs": [
+              "FL240322_EmilyS_UnPep_60m_A3.raw",
+              "FL240322_EmilyS_UnPep_60m_A4.raw",
+              "FL240322_EmilyS_UnvPep_60m_B2.raw",
+              "FL240322_EmilyS_UnPep_60m_B3.raw",
+              "FL240322_EmilyS_UnvPep_60m_C3.raw",
+              "FL240322_EmilyS_UnPep_60m_C4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "comment[ms2 mass analyzer]",
+            "from": "NT=orbitrap;AC=MS:1000484",
+            "to": "NT=ion trap;AC=MS:1000264",
+            "cells": 6,
+            "runs": [
+              "FL240322_EmilyS_UnPep_60m_A3.raw",
+              "FL240322_EmilyS_UnPep_60m_A4.raw",
+              "FL240322_EmilyS_UnvPep_60m_B2.raw",
+              "FL240322_EmilyS_UnPep_60m_B3.raw",
+              "FL240322_EmilyS_UnvPep_60m_C3.raw",
+              "FL240322_EmilyS_UnPep_60m_C4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T20:02:08Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gfc9b12e",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "adb7af86c9060d1a8d6c10030033f5dc038087563dcdf3a7d7565d139657fdbe",
+      "sha256_after": "adb7af86c9060d1a8d6c10030033f5dc038087563dcdf3a7d7565d139657fdbe",
+      "evidence_sha256": "90286d85f330c16e5031ecabfdb86d534d945db5949d97c37a007db2224af339",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "6340b1c11b58872d99d0068db2b4fcfe0835801d0e25b9120a1368627f1b5c4c",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "conflict notes in evidence.json",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

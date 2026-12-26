@@ -1,0 +1,350 @@
+{
+  "artifact_sha256": "adb7af86c9060d1a8d6c10030033f5dc038087563dcdf3a7d7565d139657fdbe",
+  "schema_version": 1,
+  "artifact": "PXD070948-mouse-dda.sdrf.tsv",
+  "dataset": "PXD070948",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "sheet",
+      "kind": "repository",
+      "location": "evidence/dep/metadata.txt (deposited sample sheet)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/preprint.txt (bioRxiv doi 10.64898/2025.12.11.693549; published as Cell Reports 10.1016/j.celrep.2026.118402)"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "evidence/raw_headers.json"
+    },
+    {
+      "id": "method",
+      "kind": "raw-file",
+      "location": "evidence/raw_method_settings.json (FL runs) and evidence/raw_method_settings_ex.json (Ex runs): embedded instrument methods"
+    },
+    {
+      "id": "pepxml",
+      "kind": "search-output",
+      "location": "evidence/pepxml_params.json (parameters of the 17 deposited pepXML files)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0063"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, all rows",
+      "value": "per row (11 values)",
+      "source_ids": [
+        "sheet",
+        "files"
+      ],
+      "evidence": "Sample sheet source name, organism and protein target; antibody appended so each IP is a distinct row"
+    },
+    {
+      "location": "comment[data file], assay name, all rows",
+      "value": "per row (11 values); per row (11 values)",
+      "source_ids": [
+        "files",
+        "sheet"
+      ],
+      "evidence": "PRIDE file list joined to the sample sheet by file name"
+    },
+    {
+      "location": "characteristics[organism], characteristics[organism part], all rows",
+      "value": "Mus musculus; forebrain",
+      "source_ids": [
+        "sheet",
+        "paper"
+      ],
+      "evidence": "Sample sheet Organism and Tissue"
+    },
+    {
+      "location": "characteristics[disease], all rows",
+      "value": "normal",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Wild-type mice are normal; no disease term is assigned to the heterozygous mice"
+    },
+    {
+      "location": "characteristics[genotype], all rows",
+      "value": "wild type",
+      "source_ids": [
+        "sheet",
+        "paper"
+      ],
+      "evidence": "Chd8 5bpdel/+ rows are the haploinsufficient samples of the sheet; all others Chd8 +/+"
+    },
+    {
+      "location": "characteristics[age], characteristics[developmental stage], all rows",
+      "value": "2D; neonate",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "PND2 mice; age written as 2D"
+    },
+    {
+      "location": "characteristics[pooled sample], all rows",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Nuclear replicates are one male plus one female pup; not stated for whole-cell lysates"
+    },
+    {
+      "location": "characteristics[sex], all rows",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Each nuclear replicate pools one male and one female pup; sex is not stated for whole-cell lysates"
+    },
+    {
+      "location": "characteristics[strain or breed], all rows",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Not stated"
+    },
+    {
+      "location": "characteristics[biological replicate], all rows",
+      "value": "1, 2, 3, 4",
+      "source_ids": [
+        "sheet",
+        "paper"
+      ],
+      "evidence": "Replicate number from the sheet source name",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "sheet",
+            "value": "1, 2, 3, 4"
+          },
+          {
+            "source_id": "sheet",
+            "value": "Biological Replicate 2/3 for runs B2, B3"
+          }
+        ],
+        "chosen": "1, 2, 3, 4",
+        "rejected": [
+          {
+            "source_id": "sheet",
+            "value": "Biological Replicate 2/3 for runs B2, B3"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "source name wc brain 3/4 for runs B2, B3. The same brains 3 and 4 are numbered 3 and 4 in the CHD8-C and IgG rows."
+      }
+    },
+    {
+      "location": "characteristics[cell type], all rows",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Bulk lysate; no cell type applies"
+    },
+    {
+      "location": "characteristics[material type], characteristics[subcellular fraction], all rows",
+      "value": "tissue; whole cell",
+      "source_ids": [
+        "sheet",
+        "paper"
+      ],
+      "evidence": "Sheet Protein Fraction column; tissue or cell line lysate"
+    },
+    {
+      "location": "characteristics[enrichment process], characteristics[pulldown antibody], factor value[pulldown antibody], all rows",
+      "value": "immunoprecipitation; anti-CHD8 C-terminus (Bethyl A301-225A), anti-CHD8 N-terminus (Bethyl A301-224A), rabbit IgG isotype control (02-6102); anti-CHD8 C-terminus (Bethyl A301-225A), anti-CHD8 N-terminus (Bethyl A301-224A), rabbit IgG isotype control (02-6102)",
+      "source_ids": [
+        "sheet",
+        "paper"
+      ],
+      "evidence": "Sheet Pulldown Type and Protein Target; catalogue numbers from Methods"
+    },
+    {
+      "location": "comment[proteomics data acquisition method], all rows",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "sheet",
+        "paper",
+        "raw"
+      ],
+      "evidence": "Sheet Data Analysis column and embedded method name"
+    },
+    {
+      "location": "comment[instrument], all rows",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028, NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "method",
+        "paper"
+      ],
+      "evidence": "Raw header instrument: Fusion Lumos for FL240322 runs, Exploris 480 for Ex runs",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "Orbitrap Exploris 480"
+          },
+          {
+            "source_id": "method",
+            "value": "NT=Orbitrap Exploris 480;AC=MS:1003028, NT=Orbitrap Fusion Lumos;AC=MS:1002732"
+          }
+        ],
+        "chosen": "NT=Orbitrap Exploris 480;AC=MS:1003028, NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Orbitrap Exploris 480"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "X. The preprint describes Exploris 480 HCD acquisition; the FL240322 files carry a Fusion Lumos CID ion trap method."
+      }
+    },
+    {
+      "location": "comment[dissociation method], comment[collision energy], comment[ms2 mass analyzer], all rows",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422, NT=collision-induced dissociation;AC=MS:1000133; 30 NCE, 31 NCE; NT=ion trap;AC=MS:1000264, NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "method",
+        "paper"
+      ],
+      "evidence": "Embedded method: CID 31 percent, ion trap rapid (FL runs); HCD 30 percent, Orbitrap (Ex runs)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "HCD 30 percent, Orbitrap MS2"
+          },
+          {
+            "source_id": "method",
+            "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422, NT=collision-induced dissociation;AC=MS:1000133; 30 NCE, 31 NCE; NT=ion trap;AC=MS:1000264, NT=orbitrap;AC=MS:1000484"
+          }
+        ],
+        "chosen": "NT=beam-type collision-induced dissociation;AC=MS:1000422, NT=collision-induced dissociation;AC=MS:1000133; 30 NCE, 31 NCE; NT=ion trap;AC=MS:1000264, NT=orbitrap;AC=MS:1000484",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "HCD 30 percent, Orbitrap MS2"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "X. The preprint describes Exploris 480 HCD acquisition; the FL240322 files carry a Fusion Lumos CID ion trap method."
+      }
+    },
+    {
+      "location": "comment[cleavage agent details], comment[label], comment[fraction identifier], comment[technical replicate], all rows",
+      "value": "NT=Trypsin;AC=MS:1001251; label free sample; 1; 1",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Tryptic digest, label-free, one run per IP"
+    },
+    {
+      "location": "comment[fragment mass tolerance], all rows",
+      "value": "15 ppm, 200 ppm",
+      "source_ids": [
+        "pepxml",
+        "paper"
+      ],
+      "evidence": "fragment_mass_tolerance of each pepXML",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "pepxml",
+            "value": "15 ppm, 200 ppm"
+          }
+        ],
+        "chosen": "15 ppm, 200 ppm",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "20 ppm"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "per run: 15, 150 or 200 ppm. Deposited search parameters differ by batch."
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance], all rows",
+      "value": "20 ppm",
+      "source_ids": [
+        "pepxml",
+        "paper"
+      ],
+      "evidence": "precursor_true_tolerance 20 ppm"
+    },
+    {
+      "location": "comment[modification parameters], all rows",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable, NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed, NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable, NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pepxml",
+        "paper"
+      ],
+      "evidence": "Modifications of the deposited pepXML files"
+    },
+    {
+      "location": "comment[acquisition date], all rows",
+      "value": "2022-01-25, 2022-03-24, 2022-03-25, 2022-03-28",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Creation time of each raw header"
+    },
+    {
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], technology type, all rows",
+      "value": "v2.0.0; NT=ms-proteomics;VV=v2.0.0, NT=vertebrates;VV=v1.1.0; NT=sdrf-skills;VV=v0.3.0; proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Annotation metadata"
+    }
+  ],
+  "limitations": [
+    "DDA runs FL050422_..._J1, J2 and FL240322_..._K1, K2 are not in the sample sheet and are not annotated in any SDRF of this dataset.",
+    "Preprint supplement Table S7 could not be downloaded (HTTP 429); the Cell Reports version was not accessible.",
+    "Mouse strain is not available, nor is sex for whole-cell lysates.",
+    "The Methods also list an RNase-treated mouse whole-cell DDA condition that the sample sheet lacks; this does not show that the four unassigned runs are those.",
+    "Fragment tolerances are the per-run values of the deposited pepXML files."
+  ],
+  "unavailable": [
+    {
+      "location": "https://www.biorxiv.org/content/biorxiv/early/2025/12/12/2025.12.11.693549/DC8/embed/media-8.xlsx (preprint Table S7)",
+      "reason": "rate-limited",
+      "http_status": 429,
+      "tried_at": "2026-12-26T00:00:00Z"
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[disease]",
+      "reason": "HEK293T disease entry and heterozygous mouse disease are a curation choice"
+    }
+  ]
+}

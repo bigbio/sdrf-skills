@@ -1,0 +1,30 @@
+$ reconcile
+PXD070948: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit 0
+$ parse_sdrf
+WARNING: Term: affinity purification in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: fetal stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ convert
+PROCESSING: ../../PXD070948-human-dia.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[bait]', 'characteristics[compound concentration]', 'characteristics[pulldown antibody]', 'characteristics[subcellular fraction]']
+Conditions (2): dict_keys(['biotin', 'control'])
+Files per condition: dict_values([3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 6 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 6 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+SUCCESS (WARNINGS=3): ../../PXD070948-human-dia.sdrf.tsv
+exit 0
+$ rules
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

@@ -1,0 +1,306 @@
+{
+  "artifact_sha256": "9a7a94167a20bb7391d21f41ae22f9a7e53f07004d378925836d0336008af110",
+  "schema_version": 1,
+  "artifact": "PXD062254-dia.sdrf.tsv",
+  "dataset": "PXD062254",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (doi 10.1371/journal.pone.0324246)"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "evidence/raw_methods.json (header and embedded instrument method of all 23 raw files)"
+    },
+    {
+      "id": "mq",
+      "kind": "search-output",
+      "location": "evidence/MaxQuant_DDA_all_except_SP3_urea_peptides.txt"
+    },
+    {
+      "id": "diann",
+      "kind": "search-output",
+      "location": "evidence/DIA-NN_DIA_all_methods_except_SP3_urea_report.parquet and evidence/DI-NN_DIA_SP3_urea_only_report.parquet (Modified.Sequence column)"
+    },
+    {
+      "id": "s1",
+      "kind": "supplementary",
+      "location": "evidence/S1_appendix.txt (PLOS ONE S1 Appendix, 10.1371/journal.pone.0324246.s001)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "comment[modification parameters], all rows",
+      "value": "Carbamidomethyl C fixed; Acetyl protein N-term, Oxidation M variable",
+      "source_ids": [
+        "paper",
+        "pride",
+        "diann"
+      ],
+      "evidence": "DIA-NN reports hold only UniMod:1, 4 and 35 (on M)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "Oxidation of Met and Pro, deamidation of N,Q,R (Methods and record)"
+          },
+          {
+            "source_id": "pride",
+            "value": "Oxidation of Met and Pro, deamidation of N,Q,R (Methods and record)"
+          },
+          {
+            "source_id": "diann",
+            "value": "Carbamidomethyl C fixed; Acetyl protein N-term, Oxidation M variable"
+          }
+        ],
+        "chosen": "Carbamidomethyl C fixed; Acetyl protein N-term, Oxidation M variable",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Oxidation of Met and Pro, deamidation of N,Q,R (Methods and record)"
+          },
+          {
+            "source_id": "pride",
+            "value": "Oxidation of Met and Pro, deamidation of N,Q,R (Methods and record)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited search output decides."
+      }
+    },
+    {
+      "location": "source name, all rows",
+      "value": "one per preparation; BLANK",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "File numbering 01-11 names the preparation; Methods describe each"
+    },
+    {
+      "location": "characteristics[sample type], all rows",
+      "value": "study sample",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Study preparations"
+    },
+    {
+      "location": "characteristics[organism], all rows except BLANK",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "archaeological human brains"
+    },
+    {
+      "location": "characteristics[organism part], all rows except BLANK except SP3_UREA",
+      "value": "frontal cortex",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "A single cortical biopsy was taken from the anterior right frontal lobe"
+    },
+    {
+      "location": "characteristics[organism part], SP3_UREA rows",
+      "value": "brain",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The paper does not describe this preparation; project record gives brain"
+    },
+    {
+      "location": "characteristics[biological replicate], all rows",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "One brain, one biopsy split"
+    },
+    {
+      "location": "characteristics[individual], all rows except BLANK except SP3_UREA",
+      "value": "SK17999",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "One brain (SK 17999) was selected"
+    },
+    {
+      "location": "characteristics[material type], all rows except BLANK",
+      "value": "tissue",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "50 mg brain aliquots"
+    },
+    {
+      "location": "characteristics[sample material], all rows except BLANK",
+      "value": "archaeological brain tissue",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Archaeological brain material excavated in Bristol"
+    },
+    {
+      "location": "characteristics[sample preparation method] and factor value[sample preparation method], all rows",
+      "value": "per preparation",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Methods protocol paragraphs; file names SP3_SDS, SL, SDS_FASP, UREA_FASP, SDS_STRAP, INGEL, UREA_SPE-iST, UREA_SPE, BB_STRAP, BB_iST, SP3_UREA"
+    },
+    {
+      "location": "assay name and comment[data file], all rows",
+      "value": "11 raw files",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "PRIDE file list"
+    },
+    {
+      "location": "comment[fraction identifier], all rows",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "No fractionation"
+    },
+    {
+      "location": "comment[label], all rows",
+      "value": "label free sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Label-free quantification"
+    },
+    {
+      "location": "comment[proteomics data acquisition method], all rows",
+      "value": "Data-independent acquisition",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "Instrument method of each run"
+    },
+    {
+      "location": "comment[ms2 mass analyzer], all rows",
+      "value": "orbitrap",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "Method: DDA MS2 Detector Type IonTrap; DIA MS2 Orbitrap"
+    },
+    {
+      "location": "comment[ms1 scan range], all rows",
+      "value": "350m/z-1650m/z",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "Instrument method Scan Range"
+    },
+    {
+      "location": "comment[reduction reagent], per file",
+      "value": "DTT or TCEP as in Methods",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Per-protocol reduction; not available where the Methods do not state it (BB iST, SP3 urea)"
+    },
+    {
+      "location": "comment[alkylation reagent], per file",
+      "value": "iodoacetamide",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Per-protocol alkylation"
+    },
+    {
+      "location": "comment[acquisition date], per file",
+      "value": "2024-07-03 to 2025-03-23",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Creation time in each raw file header"
+    },
+    {
+      "location": "comment[instrument], all rows",
+      "value": "Orbitrap Ascend",
+      "source_ids": [
+        "raw",
+        "pride",
+        "paper"
+      ],
+      "evidence": "Raw header instrument model"
+    },
+    {
+      "location": "comment[cleavage agent details], all rows",
+      "value": "Trypsin; Lys-C added for the BeatBox iST runs",
+      "source_ids": [
+        "paper",
+        "s1"
+      ],
+      "evidence": "Methods: trypsin digestion; S1 Appendix BeatBox iST component table: DIGEST is a Trypsin/LysC mix"
+    },
+    {
+      "location": "comment[dissociation method], all rows",
+      "value": "beam-type collision-induced dissociation",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "ActivationType HCD / high energy collisional dissociation"
+    },
+    {
+      "location": "comment[collision energy], all rows",
+      "value": "30 NCE",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "HCD collision energy 30%"
+    },
+    {
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], technology type, all rows",
+      "value": "v2.0.0; ms-proteomics v2.0.0, human v1.1.0, dia-acquisition v1.1.0",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Annotation metadata"
+    },
+    {
+      "location": "comment[scan window lower limit] and comment[scan window upper limit], all rows",
+      "value": "350; 1650",
+      "source_ids": [
+        "paper",
+        "raw"
+      ],
+      "evidence": "40 variable-width scan windows covering the full 350-1650 m/z range"
+    }
+  ],
+  "limitations": [
+    "SP3 urea (file 11, acquired March 2025) is not described in the paper: individual, cortical origin, reduction and alkylation are unknown.",
+    "No MaxQuant or DIA-NN parameter file is deposited; precursor and fragment tolerances are not stated.",
+    "Age, sex and ancestry of the individual are not reported.",
+    "Digestion was searched as semi-specific trypsin with up to three missed cleavages. The BeatBox iST kit digests with a Trypsin/LysC mix (S1 Appendix); its LYSE buffer reduces and alkylates with reagents that are not named.",
+    "DDA and DIA runs of the same preparations are in separate SDRFs (PXD062254-dda, PXD062254-dia)."
+  ],
+  "uncertainties": []
+}

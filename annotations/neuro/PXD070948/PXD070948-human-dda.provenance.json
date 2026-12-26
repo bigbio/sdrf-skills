@@ -1,0 +1,209 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD070948",
+  "artifact": "PXD070948-human-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T17:00:44Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g40af22b",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "f6dfe1afdc90d39d202a362582e1358ea72481838f0fd68eab6751dd6a7904c6",
+      "evidence_sha256": "0d71aa881a8260650c14fe734ee1157d64910ff7cbafe3d9f8fe829233ee1b2a"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T17:41:53Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g42d3723",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f6dfe1afdc90d39d202a362582e1358ea72481838f0fd68eab6751dd6a7904c6",
+      "sha256_after": "f6dfe1afdc90d39d202a362582e1358ea72481838f0fd68eab6751dd6a7904c6",
+      "evidence_sha256": "562f6410977870bb8463e2194df7d67deee8a15eace5187d08263b9e2fb67031",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "3d1570184a7f0fae55f8a035c9f66727afeacebd86fd132cddccaf7e6d0a08e8",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "instrument",
+            "location": "comment[instrument], all rows (FL240322_EmilyS D1, D2, E1, E2, F1, F2)",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "blocker",
+            "category": "acquisition",
+            "location": "comment[dissociation method], comment[collision energy], comment[ms2 mass analyzer], all rows (FL240322_EmilyS D1, D2, E1, E2, F1, F2)",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "FL050422_EmilyS_UnvPep_60m_J1/J2.raw, FL240322_EmilyS_UnPep_60m_K1/K2.raw",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "evidence.json",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T19:26:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g731b036",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "f6dfe1afdc90d39d202a362582e1358ea72481838f0fd68eab6751dd6a7904c6",
+      "sha256_after": "34cb15039af747b9e1c8242858d8660aa4aa2a4cad5b3ee254788bf5e7744b55",
+      "evidence_sha256": "9ed1510a7434556d0f056a4937e672dbf1301f1968d818e58899f75a86230719",
+      "changes": {
+        "columns": [
+          "comment[instrument]",
+          "comment[dissociation method]",
+          "comment[collision energy]",
+          "comment[ms2 mass analyzer]"
+        ],
+        "cells_changed": 24,
+        "runs": [
+          "FL240322_EmilyS_UnvPep_60m_D1.raw",
+          "FL240322_EmilyS_UnPep_60m_D2.raw",
+          "FL240322_EmilyS_UnPep_60m_E1.raw",
+          "FL240322_EmilyS_UnvPep_60m_E2.raw",
+          "FL240322_EmilyS_UnPep_60m_F1.raw",
+          "FL240322_EmilyS_UnPep_60m_F2.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[instrument]",
+            "from": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+            "to": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "from": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+            "to": "NT=collision-induced dissociation;AC=MS:1000133",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": "30 NCE",
+            "to": "31 NCE",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "comment[ms2 mass analyzer]",
+            "from": "NT=orbitrap;AC=MS:1000484",
+            "to": "NT=ion trap;AC=MS:1000264",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T20:02:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gfc9b12e",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "34cb15039af747b9e1c8242858d8660aa4aa2a4cad5b3ee254788bf5e7744b55",
+      "sha256_after": "34cb15039af747b9e1c8242858d8660aa4aa2a4cad5b3ee254788bf5e7744b55",
+      "evidence_sha256": "9ed1510a7434556d0f056a4937e672dbf1301f1968d818e58899f75a86230719",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "a4c6db38d7b9ffaa60f2e82041b0e8088146da8232a40d76ae4a18459a2c19d3",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "conflict notes in evidence.json",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
