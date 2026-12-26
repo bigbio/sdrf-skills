@@ -1,0 +1,26 @@
+$ parse_sdrf validate-sdrf -s PXD046450.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Invalid value 'SN=N4-1/2_CTL_SM;SN=N4-1/2_bDKO_SM;SN=N4-1/2_CTL_bDKO_1to1_SM' - must be one of the allowed values
+WARNING: Invalid value 'SN=N4-1/2_CTL_SM;SN=N4-1/2_bDKO_SM' - must be one of the allowed values
+WARNING: Term: C57BL/6N in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD046450.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD046450.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD046450.sdrf.tsv --record evidence/pride.json --accession PXD046450
+PXD046450: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD046450.sdrf.tsv -t2
+PROCESSING: ../../PXD046450.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['not applicable', 'Nedd4-1f/f;Nedd4-2f/f;EMX-Cre', 'Nedd4-1f/f;Nedd4-2f/f'])
+Files per condition: dict_values([142, 71, 71])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 568 times.
+SUCCESS (WARNINGS=1): ../../PXD046450.sdrf.tsv
+exit 0
