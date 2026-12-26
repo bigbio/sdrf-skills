@@ -1,0 +1,25 @@
+$ parse_sdrf validate-sdrf -s PXD062328.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD062328.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD062328.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD062328.sdrf.tsv -t2
+PROCESSING: ../../PXD062328.sdrf.tsv
+Factor columns: ['factor value[sample group]', 'factor value[tumor grading]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[survival time]', 'characteristics[last follow up]', 'characteristics[age at diagnosis]', 'characteristics[histological diagnosis]', 'characteristics[sample material]', 'characteristics[vital status]']
+Conditions (11): dict_keys(['primary tumor|Grade 2', 'first recurrent tumor|Grade 2', 'primary tumor|Grade 4', 'first recurrent tumor|Grade 4', 'second recurrent tumor|Grade 4', 'primary tumor|Grade 3', 'first recurrent tumor|Grade 3', 'primary tumor|not available', 'second recurrent tumor|Grade 2', 'first recurrent tumor|not available', 'control|not applicable'])
+Files per condition: dict_values([26, 15, 1, 13, 2, 5, 5, 4, 1, 4, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 79 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 79 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 79 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 79 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 79 times.
+SUCCESS (WARNINGS=5): ../../PXD062328.sdrf.tsv
+exit 0

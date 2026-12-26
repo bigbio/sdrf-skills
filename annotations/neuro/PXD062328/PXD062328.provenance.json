@@ -1,0 +1,1171 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD062328",
+  "artifact": "PXD062328.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T10:03:39Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb48fa84",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "eec16ef058c8dedb9f02ea6c3900b64088396fe4faf85a72bd94fa6e3c4c686e",
+      "evidence_sha256": "d8e15491f63336f68487d045d4b0d2e44715bf2d07ebb3c65e8b3b4f4cf0cf57"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T10:11:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gb48fa84",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "eec16ef058c8dedb9f02ea6c3900b64088396fe4faf85a72bd94fa6e3c4c686e",
+      "sha256_after": "eec16ef058c8dedb9f02ea6c3900b64088396fe4faf85a72bd94fa6e3c4c686e",
+      "evidence_sha256": "d8e15491f63336f68487d045d4b0d2e44715bf2d07ebb3c65e8b3b4f4cf0cf57",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "bc697d8a77da976229cc070def48952a9107d4d6d0a566e5b80542eadd3c4462",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "survival_time",
+            "location": "characteristics[survival time], rows with Deceased=0 (24 rows: patients 141,111,128,117,105,150,136,102,124,139,126,122)",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "age",
+            "location": "characteristics[age], primary tumour rows of patients whose diagnosis precedes first surgery (15 patients, e.g. GLNL_EMCR_146_P, 125_P, 126_P, 157_P, 108_P, 150_P)",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "disease",
+            "location": "characteristics[disease] 'astrocytoma (excluding glioblastoma)', 8 rows, notably GLNL_EMCR_153_R1",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "tumor_grading",
+            "location": "GLNL_EMCR_146_R1 tumor grading/disease vs histological diagnosis",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "survival_time",
+            "location": "characteristics[survival time] all rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows Control1-3",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "progression",
+            "location": "progression / PFS (columns absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T10:19:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g8c0ae7f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "eec16ef058c8dedb9f02ea6c3900b64088396fe4faf85a72bd94fa6e3c4c686e",
+      "sha256_after": "ca9b0b4db1f602476a711372273898f5f769e4f522cda5f1a7d530c2d78827c2",
+      "evidence_sha256": "b08c5b42045b8571a8bdab3e06c379252d23456759b890cc332969eb26194c3d",
+      "changes": {
+        "columns": [
+          "characteristics[disease]",
+          "characteristics[age]",
+          "characteristics[survival time]",
+          "characteristics[last follow up]",
+          "characteristics[vital status]"
+        ],
+        "cells_changed": 253,
+        "runs": [
+          "20210720_004_GLASSNL_LGG1_S307425.d.zip",
+          "20210720_005_GLASSNL_LGG2_S307426.d.zip",
+          "20210720_006_GLASSNL_LGG3_S307427.d.zip",
+          "20210720_007_GLASSNL_LGG4_S307428.d.zip",
+          "20210720_008_GLASSNL_LGG5_S307429.d.zip",
+          "20210720_009_GLASSNL_LGG6_S307430.d.zip",
+          "20210720_010_2_GLASSNL_LGG7_S307431.d.zip",
+          "20210720_011_GLASSNL_LGG8_S307432.d.zip",
+          "20210720_012_2_GLASSNL_LGG9_S307433.d.zip",
+          "20210720_013_GLASSNL_LGG10_S307434.d.zip",
+          "20210720_014_GLASSNL_LGG11_S307435.d.zip",
+          "20210720_015_GLASSNL_LGG12_S307436.d.zip",
+          "20210720_016_GLASSNL_LGG13_S307437.d.zip",
+          "20210720_017_GLASSNL_LGG14_S307438.d.zip",
+          "20210720_018_GLASSNL_LGG15_S307439.d.zip",
+          "20210720_019_2_GLASSNL_LGG16_S307440.d.zip",
+          "20210720_020_GLASSNL_LGG17_S307441.d.zip",
+          "20210720_021_GLASSNL_LGG18_S307442.d.zip",
+          "20210720_022_GLASSNL_LGG19_S307443.d.zip",
+          "20210720_023_GLASSNL_LGG20_S307444.d.zip",
+          "20210720_024_GLASSNL_LGG21_S307445.d.zip",
+          "20210720_025_GLASSNL_LGG22_S307446.d.zip",
+          "20210720_026_GLASSNL_LGG23_S307447.d.zip",
+          "20210720_027_GLASSNL_LGG24_S307448.d.zip",
+          "20210720_028_GLASSNL_LGG25_S307449.d.zip",
+          "20210720_029_GLASSNL_LGG26_S307450.d.zip",
+          "20210720_030_GLASSNL_LGG27_S307451.d.zip",
+          "20210720_031_GLASSNL_LGG28_S307452.d.zip",
+          "20210720_033_2_GLASSNL_LGG30_S307454.d.zip",
+          "20210720_036_GLASSNL_LGG31_S307456.d.zip",
+          "20210720_037_2_GLASSNL_LGG32_S307457.d.zip",
+          "20210720_038_GLASSNL_LGG33_S307458.d.zip",
+          "20210720_039_GLASSNL_LGG34_S307459.d.zip",
+          "20210720_040_GLASSNL_LGG35_S307460.d.zip",
+          "20210720_041_GLASSNL_LGG36_S307461.d.zip",
+          "20210720_042_GLASSNL_LGG37_S307462.d.zip",
+          "20210720_043_GLASSNL_LGG38_S307463.d.zip",
+          "20210720_044_GLASSNL_LGG39_S307464.d.zip",
+          "20210720_045_2_GLASSNL_LGG40_S307465.d.zip",
+          "20210720_046_GLASSNL_LGG41_S307466.d.zip",
+          "20210720_047_GLASSNL_LGG42_S307467.d.zip",
+          "20210720_048_GLASSNL_LGG43_S307468.d.zip",
+          "20210720_049_GLASSNL_LGG44_S307469.d.zip",
+          "20210720_050_GLASSNL_LGG45_S307470.d.zip",
+          "20210720_051_GLASSNL_LGG46_S307471.d.zip",
+          "20210720_052_GLASSNL_LGG47_S307472.d.zip",
+          "20210720_053_GLASSNL_LGG48_S307473.d.zip",
+          "20210720_054_GLASSNL_LGG49_S307474.d.zip",
+          "20210720_055_GLASSNL_LGG50_S307475.d.zip",
+          "20210720_056_2_GLASSNL_LGG51_S307476.d.zip",
+          "20210720_057_GLASSNL_LGG52_S307477.d.zip",
+          "20210720_058_GLASSNL_LGG53_S307478.d.zip",
+          "20210720_059_2_GLASSNL_LGG54_S307479.d.zip",
+          "20210720_060_GLASSNL_LGG55_S307480.d.zip",
+          "20210720_061_GLASSNL_LGG56_S307481.d.zip",
+          "20210720_062_2_GLASSNL_LGG57_S307482.d.zip",
+          "20210720_063_GLASSNL_LGG58_S307483.d.zip",
+          "20210720_064_2_GLASSNL_LGG59_S307484.d.zip",
+          "20210720_065_GLASSNL_LGG60_S307485.d.zip",
+          "20210720_068_GLASSNL_LGG61_S307487.d.zip",
+          "20210720_069_GLASSNL_LGG62_S307488.d.zip",
+          "20210720_070_GLASSNL_LGG63_S307489.d.zip",
+          "20210720_071_GLASSNL_LGG64_S307490.d.zip",
+          "20210720_072_GLASSNL_LGG65_S307491.d.zip",
+          "20210720_073_GLASSNL_LGG66_S307492.d.zip",
+          "20210720_074_GLASSNL_LGG67_S307493.d.zip",
+          "20210720_075_GLASSNL_LGG68_S307494.d.zip",
+          "20210720_076_2_GLASSNL_LGG69_S307495.d.zip",
+          "20210720_077_GLASSNL_LGG70_S307496.d.zip",
+          "20210720_078_GLASSNL_LGG71_S307497.d.zip",
+          "20210720_079_GLASSNL_LGG72_S307498.d.zip",
+          "20210720_080_GLASSNL_LGG73_S307499.d.zip",
+          "20210720_081_GLASSNL_LGG74_S307500.d.zip",
+          "20210720_082_GLASSNL_LGG75_S307501.d.zip",
+          "20210720_083_GLASSNL_LGG76_S307502.d.zip",
+          "20210720_084_GLASSNL_LGG77_S307503.d.zip",
+          "20210720_003_GLASSNL_LGGcontrol1_S307424.d.zip",
+          "20210720_035_GLASSNL_LGGcontrol2_S307455.d.zip",
+          "20210720_067_GLASSNL_LGGcontrol3_S307486.d.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[disease]",
+            "from": "astrocytoma (excluding glioblastoma)",
+            "to": "Astrocytoma, IDH-Mutant",
+            "cells": 8,
+            "runs": [
+              "20210720_038_GLASSNL_LGG33_S307458.d.zip",
+              "20210720_052_GLASSNL_LGG47_S307472.d.zip",
+              "20210720_069_GLASSNL_LGG62_S307488.d.zip",
+              "20210720_074_GLASSNL_LGG67_S307493.d.zip",
+              "20210720_075_GLASSNL_LGG68_S307494.d.zip",
+              "20210720_082_GLASSNL_LGG75_S307501.d.zip",
+              "20210720_083_GLASSNL_LGG76_S307502.d.zip",
+              "20210720_084_GLASSNL_LGG77_S307503.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "27Y",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "20210720_040_GLASSNL_LGG35_S307460.d.zip",
+              "20210720_052_GLASSNL_LGG47_S307472.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "28Y",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "20210720_070_GLASSNL_LGG63_S307489.d.zip",
+              "20210720_078_GLASSNL_LGG71_S307497.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "19Y",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "20210720_038_GLASSNL_LGG33_S307458.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "20Y",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "20210720_030_GLASSNL_LGG27_S307451.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "21Y",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "20210720_056_2_GLASSNL_LGG51_S307476.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "24Y",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "20210720_024_GLASSNL_LGG21_S307445.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "25Y",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "20210720_076_2_GLASSNL_LGG69_S307495.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "33Y",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "20210720_026_GLASSNL_LGG23_S307447.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "34Y",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "20210720_072_GLASSNL_LGG65_S307491.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "35Y",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "20210720_042_GLASSNL_LGG37_S307462.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "37Y",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "20210720_060_GLASSNL_LGG55_S307480.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "45Y",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "20210720_022_GLASSNL_LGG19_S307443.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "47Y",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "20210720_048_GLASSNL_LGG43_S307468.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "129.1 month",
+            "to": "128.4 month",
+            "cells": 3,
+            "runs": [
+              "20210720_009_GLASSNL_LGG6_S307430.d.zip",
+              "20210720_010_2_GLASSNL_LGG7_S307431.d.zip",
+              "20210720_011_GLASSNL_LGG8_S307432.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "not available",
+            "to": "not applicable",
+            "cells": 3,
+            "runs": [
+              "20210720_003_GLASSNL_LGGcontrol1_S307424.d.zip",
+              "20210720_035_GLASSNL_LGGcontrol2_S307455.d.zip",
+              "20210720_067_GLASSNL_LGGcontrol3_S307486.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "109.7 month",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "20210720_040_GLASSNL_LGG35_S307460.d.zip",
+              "20210720_041_GLASSNL_LGG36_S307461.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "113.3 month",
+            "to": "105.7 month",
+            "cells": 2,
+            "runs": [
+              "20210720_026_GLASSNL_LGG23_S307447.d.zip",
+              "20210720_027_GLASSNL_LGG24_S307448.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "128.2 month",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "20210720_044_GLASSNL_LGG39_S307464.d.zip",
+              "20210720_045_2_GLASSNL_LGG40_S307465.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "130.2 month",
+            "to": "122.3 month",
+            "cells": 2,
+            "runs": [
+              "20210720_042_GLASSNL_LGG37_S307462.d.zip",
+              "20210720_043_GLASSNL_LGG38_S307463.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "135.0 month",
+            "to": "125.2 month",
+            "cells": 2,
+            "runs": [
+              "20210720_038_GLASSNL_LGG33_S307458.d.zip",
+              "20210720_039_GLASSNL_LGG34_S307459.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "135.0 month",
+            "to": "133.8 month",
+            "cells": 2,
+            "runs": [
+              "20210720_050_GLASSNL_LGG45_S307470.d.zip",
+              "20210720_051_GLASSNL_LGG46_S307471.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "142.4 month",
+            "to": "109.0 month",
+            "cells": 2,
+            "runs": [
+              "20210720_078_GLASSNL_LGG71_S307497.d.zip",
+              "20210720_079_GLASSNL_LGG72_S307498.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "142.4 month",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "20210720_058_GLASSNL_LGG53_S307478.d.zip",
+              "20210720_059_2_GLASSNL_LGG54_S307479.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "143.4 month",
+            "to": "112.2 month",
+            "cells": 2,
+            "runs": [
+              "20210720_070_GLASSNL_LGG63_S307489.d.zip",
+              "20210720_071_GLASSNL_LGG64_S307490.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "161.5 month",
+            "to": "156.1 month",
+            "cells": 2,
+            "runs": [
+              "20210720_004_GLASSNL_LGG1_S307425.d.zip",
+              "20210720_005_GLASSNL_LGG2_S307426.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "170.8 month",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "20210720_036_GLASSNL_LGG31_S307456.d.zip",
+              "20210720_037_2_GLASSNL_LGG32_S307457.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "171.3 month",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "20210720_046_GLASSNL_LGG41_S307466.d.zip",
+              "20210720_047_GLASSNL_LGG42_S307467.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "180.5 month",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "20210720_072_GLASSNL_LGG65_S307491.d.zip",
+              "20210720_073_GLASSNL_LGG66_S307492.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "185.6 month",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "20210720_020_GLASSNL_LGG17_S307441.d.zip",
+              "20210720_021_GLASSNL_LGG18_S307442.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "19.7 month",
+            "to": "17.2 month",
+            "cells": 2,
+            "runs": [
+              "20210720_074_GLASSNL_LGG67_S307493.d.zip",
+              "20210720_075_GLASSNL_LGG68_S307494.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "215.9 month",
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "20210720_060_GLASSNL_LGG55_S307480.d.zip",
+              "20210720_061_GLASSNL_LGG56_S307481.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "295.6 month",
+            "to": "116.6 month",
+            "cells": 2,
+            "runs": [
+              "20210720_052_GLASSNL_LGG47_S307472.d.zip",
+              "20210720_053_GLASSNL_LGG48_S307473.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[survival time]",
+            "from": "42.2 month",
+            "to": "34.2 month",
+            "cells": 2,
+            "runs": [
+              "20210720_048_GLASSNL_LGG43_S307468.d.zip",
+              "20210720_049_GLASSNL_LGG44_S307469.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[last follow up]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "not available",
+            "cells": 52,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 3,
+            "runs": [
+              "20210720_003_GLASSNL_LGGcontrol1_S307424.d.zip",
+              "20210720_035_GLASSNL_LGGcontrol2_S307455.d.zip",
+              "20210720_067_GLASSNL_LGGcontrol3_S307486.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "126.4 month",
+            "cells": 2,
+            "runs": [
+              "20210720_044_GLASSNL_LGG39_S307464.d.zip",
+              "20210720_045_2_GLASSNL_LGG40_S307465.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "138.9 month",
+            "cells": 2,
+            "runs": [
+              "20210720_058_GLASSNL_LGG53_S307478.d.zip",
+              "20210720_059_2_GLASSNL_LGG54_S307479.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "161.4 month",
+            "cells": 2,
+            "runs": [
+              "20210720_072_GLASSNL_LGG65_S307491.d.zip",
+              "20210720_073_GLASSNL_LGG66_S307492.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "169.1 month",
+            "cells": 2,
+            "runs": [
+              "20210720_046_GLASSNL_LGG41_S307466.d.zip",
+              "20210720_047_GLASSNL_LGG42_S307467.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "169.3 month",
+            "cells": 2,
+            "runs": [
+              "20210720_036_GLASSNL_LGG31_S307456.d.zip",
+              "20210720_037_2_GLASSNL_LGG32_S307457.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "180.2 month",
+            "cells": 2,
+            "runs": [
+              "20210720_060_GLASSNL_LGG55_S307480.d.zip",
+              "20210720_061_GLASSNL_LGG56_S307481.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "181.8 month",
+            "cells": 2,
+            "runs": [
+              "20210720_020_GLASSNL_LGG17_S307441.d.zip",
+              "20210720_021_GLASSNL_LGG18_S307442.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "73.1 month",
+            "cells": 2,
+            "runs": [
+              "20210720_014_GLASSNL_LGG11_S307435.d.zip",
+              "20210720_015_GLASSNL_LGG12_S307436.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "74.7 month",
+            "cells": 2,
+            "runs": [
+              "20210720_012_2_GLASSNL_LGG9_S307433.d.zip",
+              "20210720_013_GLASSNL_LGG10_S307434.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "79.0 month",
+            "cells": 2,
+            "runs": [
+              "20210720_054_GLASSNL_LGG49_S307474.d.zip",
+              "20210720_055_GLASSNL_LGG50_S307475.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "84.7 month",
+            "cells": 2,
+            "runs": [
+              "20210720_040_GLASSNL_LGG35_S307460.d.zip",
+              "20210720_041_GLASSNL_LGG36_S307461.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[last follow up]",
+            "from": null,
+            "to": "87.6 month",
+            "cells": 2,
+            "runs": [
+              "20210720_018_GLASSNL_LGG15_S307439.d.zip",
+              "20210720_019_2_GLASSNL_LGG16_S307440.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "censored time, from initial surgery"
+            }
+          },
+          {
+            "column": "characteristics[vital status]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[vital status]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[vital status]",
+            "from": null,
+            "to": "deceased",
+            "cells": 48,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[vital status]",
+            "from": null,
+            "to": "alive",
+            "cells": 24,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[vital status]",
+            "from": null,
+            "to": "not available",
+            "cells": 4,
+            "runs": [
+              "20210720_069_GLASSNL_LGG62_S307488.d.zip",
+              "20210720_082_GLASSNL_LGG75_S307501.d.zip",
+              "20210720_083_GLASSNL_LGG76_S307502.d.zip",
+              "20210720_084_GLASSNL_LGG77_S307503.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[vital status]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 3,
+            "runs": [
+              "20210720_003_GLASSNL_LGGcontrol1_S307424.d.zip",
+              "20210720_035_GLASSNL_LGGcontrol2_S307455.d.zip",
+              "20210720_067_GLASSNL_LGGcontrol3_S307486.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ],
+        "omitted": [
+          {
+            "column": "characteristics[survival time]",
+            "groups": 16,
+            "cells": 30,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "months now measured from initial surgery, the preprint definition (finding 1:4)"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T10:27:38Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g23db6f5",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "ca9b0b4db1f602476a711372273898f5f769e4f522cda5f1a7d530c2d78827c2",
+      "sha256_after": "ca9b0b4db1f602476a711372273898f5f769e4f522cda5f1a7d530c2d78827c2",
+      "evidence_sha256": "b08c5b42045b8571a8bdab3e06c379252d23456759b890cc332969eb26194c3d",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "8e296c0405099b4790ffca2edabb079174b68dff01a8a365215a5d75f53fc4c8",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows Control1-3",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "progression",
+            "location": "progression / PFS (columns absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "supplements",
+            "location": "PXD062328.evidence.json sources/limitations",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

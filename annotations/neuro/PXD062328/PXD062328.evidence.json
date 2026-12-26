@@ -1,0 +1,422 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD062328.sdrf.tsv",
+ "dataset": "PXD062328",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "sheet",
+   "kind": "repository",
+   "location": "evidence/Annotation_Reduced_withControls.csv"
+  },
+  {
+   "id": "pre",
+   "kind": "publication",
+   "location": "https://www.researchsquare.com/article/rs-3996609/v1"
+  },
+  {
+   "id": "abs",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "lib",
+   "kind": "search-output",
+   "location": "evidence/library_mods.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/raw_headers.tsv"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "comment[data file] all rows",
+   "value": "79 .d.zip files",
+   "source_ids": [
+    "files",
+    "sheet"
+   ],
+   "evidence": "Sample sheet File_Name_Proteomics equals the deposited file names; one sheet row (LGG29) has no deposited file"
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organism; patient tumours"
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism part] all rows",
+   "value": "brain",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE sample attribute organism part brain; astrocytoma resections. Applied to the three controls on the dataset-level attribute only"
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "pride",
+    "pre"
+   ],
+   "evidence": "FFPE punches/sections"
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[sample material] all rows",
+   "value": "formalin-fixed paraffin-embedded tissue",
+   "source_ids": [
+    "pride",
+    "pre"
+   ],
+   "evidence": "PRIDE sample protocol: FFPE punches"
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "one run per sample"
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[disease] all rows",
+   "value": "astrocytoma, IDH-mutant, grade 2/3/4; Astrocytoma, IDH-Mutant where no WHO 2021 grade; not available for controls",
+   "source_ids": [
+    "sheet",
+    "pre"
+   ],
+   "evidence": "WHO_Classification2021 column; rows without it (one with WHO 2016 glioblastoma, IDH-mutant) take the ungraded NCIT C185167 term, which does not exclude glioblastoma; eligibility was IDH-mutant astrocytoma"
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[tumor grading] all rows",
+   "value": "Grade 2, Grade 3, Grade 4",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "WHO_Classification2021 column (not the older Grade column)"
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[histological diagnosis] all rows",
+   "value": "sheet WHO column",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "WHO 2016 histopathological diagnosis column"
+  },
+  {
+   "id": "c10",
+   "location": "characteristics[individual] all rows",
+   "value": "Patient_Number",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Patient_Number column"
+  },
+  {
+   "id": "c11",
+   "location": "characteristics[sex] all rows",
+   "value": "male, female",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Sex column"
+  },
+  {
+   "id": "c12",
+   "location": "characteristics[age] all rows",
+   "value": "Age.at.diagnosis for primary tumours with surgery within 6 months of diagnosis; otherwise not available",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "OS_diagnosis_months minus OS_FirstSurgery_months gives diagnosis to first surgery; 15 patients have 6 months or more, so age at diagnosis is not used as age at sampling"
+  },
+  {
+   "id": "c13",
+   "location": "characteristics[age at diagnosis] all rows",
+   "value": "Age.at.diagnosis",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Age.at.diagnosis column"
+  },
+  {
+   "id": "c14",
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "pre"
+   ],
+   "evidence": "Methods: adult patients"
+  },
+  {
+   "id": "c15",
+   "location": "characteristics[survival time] all rows",
+   "value": "OS_FirstSurgery_months, deceased patients",
+   "source_ids": [
+    "sheet",
+    "pre"
+   ],
+   "evidence": "Preprint defines overall survival from initial surgery; rows with Deceased=1. OS_diagnosis_months is not used"
+  },
+  {
+   "id": "c16",
+   "location": "characteristics[last follow up] all rows",
+   "value": "OS_FirstSurgery_months, living patients",
+   "source_ids": [
+    "sheet",
+    "pre"
+   ],
+   "evidence": "Deceased=0: censored at last follow-up, months from initial surgery"
+  },
+  {
+   "id": "c17",
+   "location": "characteristics[vital status] all rows",
+   "value": "deceased, alive",
+   "source_ids": [
+    "sheet",
+    "pre"
+   ],
+   "evidence": "Deceased column 1 / 0"
+  },
+  {
+   "id": "c18",
+   "location": "characteristics[sample group] all rows",
+   "value": "primary tumor, first recurrent tumor, second recurrent tumor, control",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Type and Condition columns (P, R, R2, Control)"
+  },
+  {
+   "id": "c19",
+   "location": "factor value[sample group] all rows",
+   "value": "as sample group",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "compared variable"
+  },
+  {
+   "id": "c20",
+   "location": "factor value[tumor grading] all rows",
+   "value": "as tumor grading",
+   "source_ids": [
+    "sheet",
+    "pre"
+   ],
+   "evidence": "grade 2 and 3 compared with grade 4"
+  },
+  {
+   "id": "c21",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "diaPASEF label-free quantification"
+  },
+  {
+   "id": "c22",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "sheet"
+   ],
+   "evidence": "DIA runs unfractionated"
+  },
+  {
+   "id": "c23",
+   "location": "comment[instrument] all rows",
+   "value": "timsTOF Pro",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "InstrumentName timsTOF Pro in analysis.tdf of all 79 runs"
+  },
+  {
+   "id": "c24",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "1 ug trypsin per sample"
+  },
+  {
+   "id": "c25",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Oxidation M and protein N-term Acetyl variable",
+   "source_ids": [
+    "lib",
+    "pride"
+   ],
+   "evidence": "Deposited spectral library carries mass tags +57, +16, +42; iodoacetamide alkylation; Spectronaut default factory settings. Residue/terminus assignment and fixed/variable status follow the Spectronaut defaults"
+  },
+  {
+   "id": "c26",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "diaPASEF; method 30spd_1_1sec_dia.m"
+  },
+  {
+   "id": "c27",
+   "location": "comment[collision energy] all rows",
+   "value": "20 eV;59 eV",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "20 eV at 1/K0 0.85 ramping to 59 eV at 1/K0 1.3; per-window energies in analysis.tdf lie in 20-59 eV"
+  },
+  {
+   "id": "c28",
+   "location": "comment[scan window lower limit] all rows",
+   "value": "400",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "MS/MS mass range 400-1201"
+  },
+  {
+   "id": "c29",
+   "location": "comment[scan window upper limit] all rows",
+   "value": "1201",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "MS/MS mass range 400-1201"
+  },
+  {
+   "id": "c30",
+   "location": "comment[isolation window width] all rows",
+   "value": "26",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "26 Da windows; 32 windows in DiaFrameMsMsWindows"
+  },
+  {
+   "id": "c31",
+   "location": "comment[reduction reagent] all rows",
+   "value": "Dithiothreitol",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "lysis buffer 0.1M DTT"
+  },
+  {
+   "id": "c32",
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Iodoacetamide",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "10mM iodoacetamide"
+  },
+  {
+   "id": "c33",
+   "location": "comment[sample preparation batch] all rows",
+   "value": "Deparaffination_Batch",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Deparaffination_Batch column"
+  },
+  {
+   "id": "c34",
+   "location": "comment[acquisition date] all rows",
+   "value": "2021-07-20 to 2021-07-24",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "AcquisitionDateTime in each analysis.tdf"
+  },
+  {
+   "id": "conf146",
+   "location": "characteristics[tumor grading] GLNL_EMCR_146_R1",
+   "value": "Grade 2",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Sheet gives WHO_Classification2021 grade 2 and WHO 2016 glioblastoma, IDH-mutant (WHO grade IV) for this sample",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "sheet",
+      "locator": "WHO_Classification2021",
+      "value": "Grade 2"
+     },
+     {
+      "source_id": "sheet",
+      "locator": "WHO and Grade columns",
+      "value": "Grade 4"
+     }
+    ],
+    "chosen": "Grade 2",
+    "rejected": [
+     {
+      "source_id": "sheet",
+      "value": "Grade 4"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The column records the current WHO 2021 grade; the 2016 diagnosis is kept in characteristics[histological diagnosis]."
+   }
+  }
+ ],
+ "limitations": [
+  "The published Nature Cancer article is not open; methods come from the Research Square preprint (rs-3996609 v1).",
+  "The tissue and nature of the three Control samples are not stated anywhere read; disease, sex, age are left unavailable.",
+  "Precursor and fragment mass tolerances are Spectronaut dynamic defaults with no numeric value; columns omitted (OpenMS conversion assumes 10/20 ppm).",
+  "The spectral library was streamed partly (connection reset) for modification tags.",
+  "Tumor percentage in the sheet is not annotated (includes a 0 for a grade 4 sample).",
+  "Treatment information is not in the sample sheet.",
+  "Deposited DDA library runs are not in the archive; only DIA runs are annotated."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[disease]",
+   "reason": "Ungraded rows use an NCIT term because MONDO/DOID hold only graded or anaplastic IDH-mutant astrocytoma terms"
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "brain for the control samples rests on the dataset-level PRIDE attribute"
+  },
+  {
+   "column": "characteristics[age]",
+   "reason": "Age.at.diagnosis used as age at sampling for primary tumours"
+  }
+ ]
+}
