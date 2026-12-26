@@ -1,0 +1,437 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD083375.sdrf.tsv",
+ "dataset": "PXD083375",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "99e7ae7d15a559fd7edb7b374d3279f4a573dd84da45af0debe1dc55f4df41e0"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "c8b354c0210a830056050db00af073c2f8a797d077f70c956a25995c2c7dcceb"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "32de6506c3a7595901775a3c5e7ee2c6aed5aa8b85661353737276474c18a2ba"
+  },
+  {
+   "id": "setup",
+   "kind": "search-output",
+   "location": "evidence/D13_Report.setup.txt",
+   "sha256": "59d9585c2a9560b07b9f34c40cbd9d6cc0fcb93d3abceff31c790ef34d4a111d"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/raw_header_reads.txt",
+   "sha256": "b6853ebde71996591f926ff4a850f44e51c3a434d9d80fbeef022b0c8984a20a"
+  },
+  {
+   "id": "mmc1",
+   "kind": "supplementary",
+   "location": "https://ars.els-cdn.com/content/image/1-s2.0-S096999612600464X-mmc1.docx",
+   "sha256": "5e839d8bff803445cca5e9a9227b57e2951451d36e02714c6ffe9c552dace807"
+  },
+  {
+   "id": "mmc2",
+   "kind": "supplementary",
+   "location": "https://ars.els-cdn.com/content/image/1-s2.0-S096999612600464X-mmc2.docx",
+   "sha256": "86a1d47b15707125d76d6962d02148e54b7c551c465a60dec6010d8ddd9c08f3"
+  },
+  {
+   "id": "mmc3",
+   "kind": "supplementary",
+   "location": "https://ars.els-cdn.com/content/image/1-s2.0-S096999612600464X-mmc3.xlsx",
+   "sha256": "c9d349d336a9bcf4f7c47493064ef94ed5270999b8276c3c70ab5266eb0fbedf"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name all rows",
+   "value": "hDaN_<condition>_<time>_rep<n>",
+   "source_ids": [
+    "setup",
+    "files"
+   ],
+   "evidence": "One source per run; condition and timepoint from Spectronaut condition setup and file names; rep 1/2/3 = D08/D09/D13 from the Replicate field. Light and heavy rows of a run are one pulsed culture and share the name."
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "PRIDE organism; human dopaminergic neurons."
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[cell type] all rows",
+   "value": "dopaminergic neuron",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "PRIDE cell type CL:0000700 and abstract."
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[disease] all rows",
+   "value": "normal",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "PRIDE description and abstract: the study asks how healthy, post-mitotic cells such as neurons respond to mitochondrial perturbation and helps understand how healthy cells adapt. normal = PATO:0000461. Rotenone stress is encoded as treatment."
+  },
+  {
+   "id": "c5",
+   "location": "comment[technical replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "setup"
+   ],
+   "evidence": "One raw file per condition and biological replicate (36 runs, 36 condition x replicate combinations): a single injection per culture."
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[material type] all rows",
+   "value": "cell",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Cell pellets of cultured neurons were lysed."
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1, 2, 3",
+   "source_ids": [
+    "setup",
+    "pride"
+   ],
+   "evidence": "Setup file Replicate field per run (D08=1, D09=2, D13=3); protocol states biological triplicate."
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[treatment] all rows",
+   "value": "rotenone 0.05 uM | untreated",
+   "source_ids": [
+    "pride",
+    "setup"
+   ],
+   "evidence": "Rotenone 0.05 uM added when media was switched to heavy; condition UT/Rot per run. At 0 h the rotenone arm keeps the deposited Rot_0h label although exposure time is zero."
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[sampling time] all rows",
+   "value": "0, 6, 12, 48, 72, 120 hour",
+   "source_ids": [
+    "pride",
+    "setup"
+   ],
+   "evidence": "Duration in heavy SILAC medium before harvest on day 23; condition names UT_0h..Rot_120h."
+  },
+  {
+   "id": "c10",
+   "location": "factor value[treatment] all rows",
+   "value": "mirrors characteristics[treatment]",
+   "source_ids": [
+    "pride",
+    "setup"
+   ],
+   "evidence": "Study comparison rotenone vs control."
+  },
+  {
+   "id": "c11",
+   "location": "factor value[sampling time] all rows",
+   "value": "mirrors characteristics[sampling time]",
+   "source_ids": [
+    "pride",
+    "setup"
+   ],
+   "evidence": "Turnover time course."
+  },
+  {
+   "id": "c12",
+   "location": "assay name all rows",
+   "value": "<file stem>-light | -heavy",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "File stem plus SILAC channel to keep rows unique."
+  },
+  {
+   "id": "c13",
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Set by build from the MS template."
+  },
+  {
+   "id": "c14",
+   "location": "comment[data file] all rows",
+   "value": "36 raw files",
+   "source_ids": [
+    "files",
+    "setup"
+   ],
+   "evidence": "Deposited raw file names; all 36 listed in the setup file."
+  },
+  {
+   "id": "c15",
+   "location": "comment[label] all rows",
+   "value": "SILAC light | SILAC heavy",
+   "source_ids": [
+    "pride",
+    "setup"
+   ],
+   "evidence": "Light Lys0/Arg0 and heavy Lys8/Arg10; Spectronaut channel 2 = Arg10, Lys8."
+  },
+  {
+   "id": "c16",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "DIA; embedded method DIA_60min.meth with DIA scans."
+  },
+  {
+   "id": "c17",
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Exploris 480",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Embedded instrument method of all 36 runs."
+  },
+  {
+   "id": "c18",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Lys-C; Trypsin",
+   "source_ids": [
+    "pride",
+    "setup"
+   ],
+   "evidence": "Protocol: Lys-C 3 h then trypsin overnight. Search specificity was Trypsin/P (setup file)."
+  },
+  {
+   "id": "c19",
+   "location": "comment[dissociation method] all rows",
+   "value": "HCD",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Embedded method lists HCD collision energies."
+  },
+  {
+   "id": "c20",
+   "location": "comment[collision energy] all rows",
+   "value": "27 NCE",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "HCD Collision Energies (%) = 27, collision energy type normalized, all 36 runs."
+  },
+  {
+   "id": "c21",
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "orbitrap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "MS2 recorded at Orbitrap resolution 15000."
+  },
+  {
+   "id": "c22",
+   "location": "comment[ms1 scan range] all rows",
+   "value": "400m/z-1000m/z",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Method scan range 400-1000."
+  },
+  {
+   "id": "c23",
+   "location": "comment[ms2 scan range] all rows",
+   "value": "145m/z-1450m/z",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Method scan range 145-1450."
+  },
+  {
+   "id": "c24",
+   "location": "comment[scan window lower limit] all rows",
+   "value": "400",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "DIA precursor range lower limit 400 m/z."
+  },
+  {
+   "id": "c25",
+   "location": "comment[scan window upper limit] all rows",
+   "value": "1000",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "DIA precursor range upper limit 1000 m/z."
+  },
+  {
+   "id": "c26",
+   "location": "comment[isolation window width] all rows",
+   "value": "10",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Isolation Window (m/z) = 10; 60 windows."
+  },
+  {
+   "id": "c27",
+   "location": "comment[reduction reagent] all rows",
+   "value": "DTT",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Reduced with 10 mM DTT."
+  },
+  {
+   "id": "c28",
+   "location": "comment[alkylation reagent] all rows",
+   "value": "IAA",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Alkylated with 55 mM iodoacetamide."
+  },
+  {
+   "id": "c29",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Acetyl protein N-term, Oxidation M variable; Lys8, Arg10 labels",
+   "source_ids": [
+    "setup",
+    "pride"
+   ],
+   "evidence": "Setup: Fixed Carbamidomethyl (C); Variable Acetyl (Protein N-term), Oxidation (M); channel 2 labels Arg10, Lys8."
+  },
+  {
+   "id": "c30",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "No fractionation; one run per sample."
+  },
+  {
+   "id": "c31",
+   "location": "comment[acquisition date] all rows",
+   "value": "per run",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Creation date in each raw file header: 2025-03-21..23 (D08, D09), 2025-06-18..19 (D13)."
+  },
+  {
+   "id": "c32",
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "id": "c33",
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, human, dia-acquisition",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates applied by build."
+  },
+  {
+   "id": "c34",
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills 0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Annotating tool and version."
+  }
+ ],
+ "limitations": [
+  "Main text of 10.1016/j.nbd.2026.107718 (open access, CC BY) was not read: ScienceDirect refused the automated request (403) and Europe PMC holds the abstract only. Supplements mmc1-mmc3 were read and state no cell line, donor or tissue.",
+  "characteristics[organism part] is not available: the cells are in vitro differentiated neurons and no source for this study states a tissue; this is a blocker of sdrf-tools rules, so the file needs manual curation before the community corpus.",
+  "Cell line / iPSC origin, donor sex and age are not stated in the sources read for this study; the same group's 2024 paper (PMC11474371) used iPSC-derived neurons from a healthy female donor with the same day-18/day-23 design, but that is a different study and was not transferred.",
+  "Search tolerances were dynamic in Spectronaut and are not written.",
+  "Raw header values read from the first 3 MB of each raw file."
+ ],
+ "unavailable": [
+  {
+   "location": "10.1016/j.nbd.2026.107718",
+   "reason": "other",
+   "note": "Open access article; publisher page refused the automated request",
+   "http_status": 403,
+   "columns": [
+    "characteristics[organism part]",
+    "characteristics[sex]",
+    "characteristics[age]"
+   ]
+  },
+  {
+   "location": "https://publikationen.uni-tuebingen.de/xmlui/handle/10900/177621",
+   "reason": "server-error",
+   "http_status": 503,
+   "note": "Thesis on iPSC-derived dopaminergic neurons by the group",
+   "columns": [
+    "characteristics[cell type]"
+   ]
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[organism part]",
+   "reason": "no tissue stated",
+   "candidate_sources": [
+    "publication methods"
+   ]
+  },
+  {
+   "column": "characteristics[treatment]",
+   "reason": "Rot_0h rows have zero exposure time",
+   "candidate_sources": [
+    "publication methods"
+   ]
+  }
+ ]
+}
