@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD051767.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: normoxia in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: chronic intermittent hypoxia in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: enrichment of lysine-acetylated peptides in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+Most seems to be fine. There were only warnings.
+exit code 0
+
+$ sdrf-tools structure PXD051767.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code 0
+
+$ cp PXD051767.sdrf.tsv /home/user/sdrf-skills/annotations/neuro/PXD051767/work/openms/ && cd /home/user/sdrf-skills/annotations/neuro/PXD051767/work/openms && parse_sdrf convert-openms -s PXD051767.sdrf.tsv -t2 >/dev/null && echo converted
+converted
+exit code 0
+
+$ sdrf-tools rules PXD051767.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code 0
+

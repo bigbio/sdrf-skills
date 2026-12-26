@@ -1,0 +1,161 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD051767",
+  "artifact": "PXD051767.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T09:38:40Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb48fa84",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "dbf0e06b67d78257427a8bf78f4c8921a7dd13589e7529f2c5f527e3ea5fc259",
+      "evidence_sha256": "5afb4518f152d36a610a08c348b3fb82d0da616f3bb488189d22bd7f223b7778"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T10:12:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb48fa84",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "dbf0e06b67d78257427a8bf78f4c8921a7dd13589e7529f2c5f527e3ea5fc259",
+      "sha256_after": "f1106369643055cc64ad32278f3decc431a4856984b882070351a265db14f61d",
+      "evidence_sha256": "9c820c9a17d5ab3a2587d58b85ccc8168b385e8106baff461bffb58bd05a2682",
+      "changes": {
+        "columns": [
+          "comment[cleavage agent details]"
+        ],
+        "cells_changed": 12,
+        "runs": [
+          "XA05834B2DA_con1_C3_1_26209.d.zip",
+          "XA05834B2DPAc_con1_F4_1_26293.d.zip",
+          "XA05834B2DA_con2_C4_1_26210.d.zip",
+          "XA05834B2DPAc_con2_F5_1_26295.d.zip",
+          "XA05834B2DA_con3_C5_1_26211.d.zip",
+          "XA05834B2DPAc_con3_F6_1_26297.d.zip",
+          "XA05834B2DA_case1_C6_1_26213.d.zip",
+          "XA05834B2DPAc_case1_F7_1_26299.d.zip",
+          "XA05834B2DA_case2_C7_1_26214.d.zip",
+          "XA05834B2DPAc_case2_F8_1_26301.d.zip",
+          "XA05834B2DA_case3_C8_1_26215.d.zip",
+          "XA05834B2DPAc_case3_F9_1_26303.d.zip"
+        ],
+        "reason": {
+          "note": "record the digestion reagent (trypsin, per paper); Trypsin/P is only the search specificity"
+        },
+        "values": [
+          {
+            "column": "comment[cleavage agent details]",
+            "from": "NT=Trypsin/P;AC=MS:1001313",
+            "to": "NT=Trypsin;AC=MS:1001251",
+            "cells": 12
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T10:46:39Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g0173673",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f1106369643055cc64ad32278f3decc431a4856984b882070351a265db14f61d",
+      "sha256_after": "f1106369643055cc64ad32278f3decc431a4856984b882070351a265db14f61d",
+      "evidence_sha256": "9c820c9a17d5ab3a2587d58b85ccc8168b385e8106baff461bffb58bd05a2682",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "5c58d3c4a2aa54c043126fac8a07c20f4454d8f7f7985b59a07367b0bb2c71a2",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "source_name",
+            "location": "source name, rows *_Kac",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "claims comment[scan window *], comment[isolation window width], comment[ms1 scan range]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "supplementary",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age]",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "f1106369643055cc64ad32278f3decc431a4856984b882070351a265db14f61d",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8462,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.7222,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9167,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0366
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "3f0f5c65a24d32d94e862a62f267dfc5307b1552c178bdafeeb28eb4e8fc3bd4",
+        "evidence_sha256": "9c820c9a17d5ab3a2587d58b85ccc8168b385e8106baff461bffb58bd05a2682"
+      }
+    }
+  ]
+}
