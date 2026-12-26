@@ -1,0 +1,27 @@
+$ parse_sdrf validate-sdrf -s PXD021404.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Term: AST23-CHIPKO in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: EDi001-A in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: AST23 CRISPR/Cas9 control in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD021404.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD021404.sdrf.tsv -t2
+Files per condition: dict_values([6, 9, 9, 6, 9])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 39 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 39 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 39 times.
+SUCCESS (WARNINGS=3): ../../PXD021404.sdrf.tsv
+exit 0
+$ sdrf-tools reconcile PXD021404.sdrf.tsv --record evidence/pride.json --accession PXD021404
+PXD021404: 2 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [iPSC]
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'TripleTOF 5600+', the annotation says 'TripleTOF 5600'  [TripleTOF 5600+]
+exit 0
+$ sdrf-tools rules PXD021404.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

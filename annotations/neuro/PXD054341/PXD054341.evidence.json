@@ -1,0 +1,218 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD054341.sdrf.tsv",
+ "dataset": "PXD054341",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/raw_headers.tsv"
+  },
+  {
+   "id": "rawm",
+   "kind": "raw-file",
+   "location": "work/raw_headers.json"
+  },
+  {
+   "id": "ids",
+   "kind": "search-output",
+   "location": "evidence/Sample-IDs.txt"
+  },
+  {
+   "id": "quant",
+   "kind": "search-output",
+   "location": "evidence/quant.xlsx"
+  },
+  {
+   "id": "pep",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD054341/230719_FASP_230717_Werner_2084-1__MSe_2ul-01_IA_final_peptide.csv"
+  },
+  {
+   "id": "doc",
+   "kind": "repository",
+   "location": "evidence/Summary_ProteomeXchange.docx"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism], characteristics[strain or breed] (all rows)",
+   "value": "Mus musculus; C57BL/6J",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "loxP mice back-crossed to C57Bl/6J; Cnp-Cre driver in C57Bl/6 background."
+  },
+  {
+   "location": "characteristics[organism part], characteristics[cell type], characteristics[material type], characteristics[sample material] (all rows)",
+   "value": "brain; cell type not available; organism part; myelin-enriched fraction",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Proteome of the biochemically enriched myelin fraction purified from a single brain hemisphere of P30 mice. Myelin is a membrane fraction, so no cell type is asserted."
+  },
+  {
+   "location": "characteristics[age], characteristics[developmental stage], characteristics[sex] (all rows)",
+   "value": "30D; juvenile days 30-44; male",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "P30 mice (Results). The abstract states the deletion was studied in male mice; Methods do not restate the sex of the proteomics animals."
+  },
+  {
+   "location": "characteristics[disease], characteristics[genotype], factor value[genotype] (all rows)",
+   "value": "normal; control / Gtf2i knockout in myelinating glia",
+   "source_ids": [
+    "ids",
+    "quant",
+    "paper"
+   ],
+   "evidence": "Sample-IDs.txt: 2084-2086 Ctrl, 2087-2089 Gtf2i-KO. Paper: Gtf2if/f;Cnp-Cre knockout vs Gtf2if/f Cre-negative littermates. Genetic model, not a disease sample."
+  },
+  {
+   "location": "source name, characteristics[individual], characteristics[biological replicate], assay name, comment[data file], comment[label], comment[fraction identifier] (all rows)",
+   "value": "3 mice per genotype, one row per run",
+   "source_ids": [
+    "quant",
+    "raw",
+    "files",
+    "paper"
+   ],
+   "evidence": "Quantification report project details sheet maps each acquired name to Ctrl/KO and to the mouse (2084 375-1, 2085 376-1, 2086 377-2 control; 2087 375-2, 2088 377-1, 2089 377-4 KO); raw _HEADER.TXT sample descriptions agree."
+  },
+  {
+   "location": "comment[technical replicate] (all rows)",
+   "value": "1-4 per mouse",
+   "source_ids": [
+    "quant",
+    "paper"
+   ],
+   "evidence": "Paper: four technical replicates per mouse. Numbering follows the report columns: S2_T runs -1,-2 = 1,2; FASP runs -1,-2 = 3,4."
+  },
+  {
+   "location": "characteristics[spiked compound] (all rows)",
+   "value": "Hi3 E. coli standard 10 fmol/ul",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "Flow-throughs spiked with 10 fmol/ul Waters Hi3 E. coli (ClpB) peptide standard; sample descriptions say 10fMol/ul Hi3Ecoli."
+  },
+  {
+   "location": "comment[instrument] (all rows)",
+   "value": "SYNAPT G2-Si (S2_T runs); Synapt G2-S HDMS (other runs)",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "_HEADER.TXT Instrument: SYNAPTG2-Si for the S2_T runs, SYNAPT G2-S#UEB183 for the others. The paper names only the G2-S with ion mobility option.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "SYNAPT G2-Si (S2_T runs); Synapt G2-S HDMS (other runs)"
+     },
+     {
+      "source_id": "paper",
+      "value": "Synapt G2-S for all runs"
+     }
+    ],
+    "chosen": "SYNAPT G2-Si (S2_T runs); Synapt G2-S HDMS (other runs)",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "Synapt G2-S for all runs"
+     }
+    ],
+    "status": "resolved",
+    "rule": "acquisition",
+    "note": "Raw headers outrank Methods."
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method], comment[dissociation method], comment[collision energy], comment[scan window lower limit], comment[scan window upper limit], comment[acquisition date] (all rows)",
+   "value": "DIA (MSE); CID; 20 eV;40 eV ramp; 50-2000; per run",
+   "source_ids": [
+    "rawm",
+    "raw",
+    "paper"
+   ],
+   "evidence": "_extern.inf: MSe with high-energy ramp 20 to 40 eV, survey mass 50-2000; dates from _HEADER.TXT."
+  },
+  {
+   "location": "comment[cleavage agent details], comment[reduction reagent], comment[alkylation reagent] (all rows)",
+   "value": "Trypsin; DTT; iodoacetamide",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "FASP: 10 mM DTT, iodoacetamide, 400 ng trypsin."
+  },
+  {
+   "location": "comment[modification parameters] (all rows)",
+   "value": "Carbamidomethyl C fixed; Oxidation M variable",
+   "source_ids": [
+    "pep",
+    "paper"
+   ],
+   "evidence": "Deposited PLGS peptide report (one run): Carbamidomethyl+C on 1181 of 1198 Cys-containing peptide rows, Oxidation+M on a subset. The search settings file is not deposited, so fixed/variable is read from that pattern."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf annotation tool], comment[sdrf template], technology type (all rows)",
+   "value": "v2.0.0; sdrf-skills; templates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Annotation metadata."
+  }
+ ],
+ "limitations": [
+  "Whether S2_T and FASP runs are separate digests or the same digest on two instruments is not stated.",
+  "Fixed/variable status of carbamidomethyl is not in a parameter file.",
+  "Mass tolerances are not stated (PLGS automatic).",
+  "Sex rests on the abstract only."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[modification parameters]",
+   "reason": "fixed/variable inferred from the peptide report",
+   "candidate_sources": [
+    "PLGS workflow parameters"
+   ]
+  },
+  {
+   "column": "comment[technical replicate]",
+   "reason": "numbering order taken from report column names",
+   "candidate_sources": [
+    "paper"
+   ]
+  }
+ ]
+}
