@@ -1,0 +1,547 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD068184.sdrf.tsv",
+ "dataset": "PXD068184",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "18ec65a45b99ec5b5123d7967bb8bec03f1667024ead98bcde9a7781326fbc5b"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "e7c1d3d20379cdf7299cb9bef2d6f60d567d2738d8b4ef33fe6eb7e693d7aac3"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "55b68a8e3f6d4f851ada10adfe5d4784bf925fe0f8f049f3b646585cb19ec011"
+  },
+  {
+   "id": "xlsx",
+   "kind": "search-output",
+   "location": "evidence/diann.xlsx",
+   "sha256": "9b33c1904058393b1321907932b9334f433139dba040de30f14ccda09df4ca9c"
+  },
+  {
+   "id": "tdf",
+   "kind": "raw-file",
+   "location": "evidence/Acera_1_tdf_metadata.txt",
+   "sha256": "df5a6ad4837fc4eb49bff5efc9f6b5a7d106a4517cd43c2e7005c8bebb8b7c21"
+  },
+  {
+   "id": "sinfo",
+   "kind": "raw-file",
+   "location": "evidence/Acera_1_SampleInfo.xml",
+   "sha256": "ea2714ff5042dce94b363ef3568e01f418cb6113b15502b225660ed6f40ce958"
+  },
+  {
+   "id": "link",
+   "kind": "search-output",
+   "location": "evidence/link_check.txt",
+   "sha256": "afbc09603e3698cff6f18b47ec762e539f1fe92d3e5cd6749a1c0772ca80f351"
+  },
+  {
+   "id": "supp1",
+   "kind": "supplementary",
+   "location": "evidence/41531_2026_1504_MOESM2_ESM.xlsx",
+   "sha256": "b72103722d7ce45b9b0aabeb27d43d33c2b5434abf80ba668466c09f01a4dd5b"
+  },
+  {
+   "id": "supp4",
+   "kind": "supplementary",
+   "location": "evidence/41531_2026_1504_MOESM5_ESM.xlsx",
+   "sha256": "d547b28eea9dfcd5a517b64579e31869e2ae556572ccbf374160c14b78731dfe"
+  },
+  {
+   "id": "suppcheck",
+   "kind": "supplementary",
+   "location": "evidence/supp_data1_check.txt",
+   "sha256": "b5858360ebf20e2cc138325583587f8b6ae534e664db5d4c069e7368086ddb7d"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name (all rows)",
+   "value": "LAG sample code",
+   "source_ids": [
+    "xlsx",
+    "link",
+    "files"
+   ],
+   "evidence": "Protein values under a LAG code in the deposited workbook are the same numbers as precursor values under one run path (171/171 columns pick one run; median 87 exact matches, at most 1 for any other run; LAG526 has 1 and LAG533 7 matches, none elsewhere). Detection patterns give the same pairing. The pairing also equals the sample number in the run name (LAG188 = run Acera_188, not deposited) (evidence/link_check.txt)."
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[individual] (all rows)",
+   "value": "LAG sample code",
+   "source_ids": [
+    "xlsx",
+    "link",
+    "files"
+   ],
+   "evidence": "Protein values under a LAG code in the deposited workbook are the same numbers as precursor values under one run path (171/171 columns pick one run; median 87 exact matches, at most 1 for any other run; LAG526 has 1 and LAG533 7 matches, none elsewhere). Detection patterns give the same pairing. The pairing also equals the sample number in the run name (LAG188 = run Acera_188, not deposited) (evidence/link_check.txt)."
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism] (all rows)",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "organism Homo sapiens"
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[organism part] (all rows)",
+   "value": "tear / tear fluid",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "tear fluid collected from the inferior tear meniscus"
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[sample material] (all rows)",
+   "value": "tear / tear fluid",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "tear fluid collected from the inferior tear meniscus"
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[disease] (all rows)",
+   "value": "Parkinson disease / normal",
+   "source_ids": [
+    "xlsx",
+    "paper",
+    "supp1",
+    "supp4",
+    "suppcheck"
+   ],
+   "evidence": "Samples sheet group column GRUPO (control/iPD/E46K/LRRK2)",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "xlsx",
+      "locator": "Samples sheet, GRUPO column",
+      "value": "Parkinson disease / normal"
+     },
+     {
+      "source_id": "supp1",
+      "locator": "column headers",
+      "value": "Header prefixes LRRK2101-107, iPD100 and iPD108-184, Ctrl185-577; differs from the sheet for 90/171 samples"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods / Table 1",
+      "value": "86 controls, 77 iPD, 7 LRRK2-PD (no E46K)"
+     }
+    ],
+    "chosen": "Parkinson disease / normal",
+    "rejected": [
+     {
+      "source_id": "supp1",
+      "value": "Header prefixes LRRK2101-107, iPD100 and iPD108-184, Ctrl185-577; differs from the sheet for 90/171 samples"
+     },
+     {
+      "source_id": "paper",
+      "value": "86 controls, 77 iPD, 7 LRRK2-PD (no E46K)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Both are per-sample tables of the authors (same rank). Supplementary Data 1 column headers label 90 of 171 samples differently although its values are identical per sample number. Supplementary Data 4 (LRRK2-PD vs iPD) is reproduced for 1011/1011 proteins with the Samples sheet labels and 6/1011 with the Supplementary Data 1 header labels, so the sheet is followed (evidence/supp_data1_check.txt). Group counts: sheet 87 control, 76 iPD, 7 LRRK2, 1 E46K; paper 86 control, 77 iPD, 7 LRRK2."
+   }
+  },
+  {
+   "id": "c7",
+   "location": "factor value[disease] (all rows)",
+   "value": "Parkinson disease / normal",
+   "source_ids": [
+    "xlsx",
+    "paper",
+    "supp1",
+    "supp4",
+    "suppcheck"
+   ],
+   "evidence": "Samples sheet group column GRUPO (control/iPD/E46K/LRRK2)",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "xlsx",
+      "locator": "Samples sheet, GRUPO column",
+      "value": "Parkinson disease / normal"
+     },
+     {
+      "source_id": "supp1",
+      "locator": "column headers",
+      "value": "Header prefixes LRRK2101-107, iPD100 and iPD108-184, Ctrl185-577; differs from the sheet for 90/171 samples"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods / Table 1",
+      "value": "86 controls, 77 iPD, 7 LRRK2-PD (no E46K)"
+     }
+    ],
+    "chosen": "Parkinson disease / normal",
+    "rejected": [
+     {
+      "source_id": "supp1",
+      "value": "Header prefixes LRRK2101-107, iPD100 and iPD108-184, Ctrl185-577; differs from the sheet for 90/171 samples"
+     },
+     {
+      "source_id": "paper",
+      "value": "86 controls, 77 iPD, 7 LRRK2-PD (no E46K)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Both are per-sample tables of the authors (same rank). Supplementary Data 1 column headers label 90 of 171 samples differently although its values are identical per sample number. Supplementary Data 4 (LRRK2-PD vs iPD) is reproduced for 1011/1011 proteins with the Samples sheet labels and 6/1011 with the Supplementary Data 1 header labels, so the sheet is followed (evidence/supp_data1_check.txt). Group counts: sheet 87 control, 76 iPD, 7 LRRK2, 1 E46K; paper 86 control, 77 iPD, 7 LRRK2."
+   }
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[disease subtype] (all rows)",
+   "value": "idiopathic / LRRK2-associated / E46K-associated / not applicable",
+   "source_ids": [
+    "xlsx",
+    "paper",
+    "supp1",
+    "supp4",
+    "suppcheck"
+   ],
+   "evidence": "Samples sheet group column",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "xlsx",
+      "locator": "Samples sheet, GRUPO column",
+      "value": "idiopathic / LRRK2-associated / E46K-associated / not applicable"
+     },
+     {
+      "source_id": "supp1",
+      "locator": "column headers",
+      "value": "Header prefixes LRRK2101-107, iPD100 and iPD108-184, Ctrl185-577; differs from the sheet for 90/171 samples"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods / Table 1",
+      "value": "86 controls, 77 iPD, 7 LRRK2-PD (no E46K)"
+     }
+    ],
+    "chosen": "idiopathic / LRRK2-associated / E46K-associated / not applicable",
+    "rejected": [
+     {
+      "source_id": "supp1",
+      "value": "Header prefixes LRRK2101-107, iPD100 and iPD108-184, Ctrl185-577; differs from the sheet for 90/171 samples"
+     },
+     {
+      "source_id": "paper",
+      "value": "86 controls, 77 iPD, 7 LRRK2-PD (no E46K)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Both are per-sample tables of the authors (same rank). Supplementary Data 1 column headers label 90 of 171 samples differently although its values are identical per sample number. Supplementary Data 4 (LRRK2-PD vs iPD) is reproduced for 1011/1011 proteins with the Samples sheet labels and 6/1011 with the Supplementary Data 1 header labels, so the sheet is followed (evidence/supp_data1_check.txt). Group counts: sheet 87 control, 76 iPD, 7 LRRK2, 1 E46K; paper 86 control, 77 iPD, 7 LRRK2."
+   }
+  },
+  {
+   "id": "c9",
+   "location": "factor value[disease subtype] (all rows)",
+   "value": "idiopathic / LRRK2-associated / E46K-associated / not applicable",
+   "source_ids": [
+    "xlsx",
+    "paper",
+    "supp1",
+    "supp4",
+    "suppcheck"
+   ],
+   "evidence": "Samples sheet group column",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "xlsx",
+      "locator": "Samples sheet, GRUPO column",
+      "value": "idiopathic / LRRK2-associated / E46K-associated / not applicable"
+     },
+     {
+      "source_id": "supp1",
+      "locator": "column headers",
+      "value": "Header prefixes LRRK2101-107, iPD100 and iPD108-184, Ctrl185-577; differs from the sheet for 90/171 samples"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods / Table 1",
+      "value": "86 controls, 77 iPD, 7 LRRK2-PD (no E46K)"
+     }
+    ],
+    "chosen": "idiopathic / LRRK2-associated / E46K-associated / not applicable",
+    "rejected": [
+     {
+      "source_id": "supp1",
+      "value": "Header prefixes LRRK2101-107, iPD100 and iPD108-184, Ctrl185-577; differs from the sheet for 90/171 samples"
+     },
+     {
+      "source_id": "paper",
+      "value": "86 controls, 77 iPD, 7 LRRK2-PD (no E46K)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Both are per-sample tables of the authors (same rank). Supplementary Data 1 column headers label 90 of 171 samples differently although its values are identical per sample number. Supplementary Data 4 (LRRK2-PD vs iPD) is reproduced for 1011/1011 proteins with the Samples sheet labels and 6/1011 with the Supplementary Data 1 header labels, so the sheet is followed (evidence/supp_data1_check.txt). Group counts: sheet 87 control, 76 iPD, 7 LRRK2, 1 E46K; paper 86 control, 77 iPD, 7 LRRK2."
+   }
+  },
+  {
+   "id": "c10",
+   "location": "characteristics[recruitment site] (all rows)",
+   "value": "Cruces / Donostia University Hospital",
+   "source_ids": [
+    "xlsx",
+    "paper"
+   ],
+   "evidence": "Samples sheet CENTRO column CRUCES/DONOSTIA; paper names both hospitals"
+  },
+  {
+   "id": "c11",
+   "location": "characteristics[biological replicate] (all rows)",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "one eye per participant, one sample per individual"
+  },
+  {
+   "id": "c12",
+   "location": "assay name (all rows)",
+   "value": "deposited file name",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "170 deposited files; RAR archives of Bruker .d named .d.rar.RAW"
+  },
+  {
+   "id": "c13",
+   "location": "comment[data file] (all rows)",
+   "value": "deposited file name",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "170 deposited files; RAR archives of Bruker .d named .d.rar.RAW"
+  },
+  {
+   "id": "c14",
+   "location": "technology type (all rows)",
+   "value": "data-independent acquisition",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "method dia-PASEF - short gradient.m"
+  },
+  {
+   "id": "c15",
+   "location": "comment[proteomics data acquisition method] (all rows)",
+   "value": "data-independent acquisition",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "method dia-PASEF - short gradient.m"
+  },
+  {
+   "id": "c16",
+   "location": "comment[instrument] (all rows)",
+   "value": "timsTOF Pro",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "InstrumentName timsTOF Pro"
+  },
+  {
+   "id": "c17",
+   "location": "comment[label] (all rows)",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "label-free"
+  },
+  {
+   "id": "c18",
+   "location": "comment[cleavage agent details] (all rows)",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Trypsin 1:50 overnight; search enzyme trypsin, one missed cleavage"
+  },
+  {
+   "id": "c19",
+   "location": "comment[fraction identifier] (all rows)",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "unfractionated, one file per participant"
+  },
+  {
+   "id": "c20",
+   "location": "comment[precursor mass tolerance] (all rows)",
+   "value": "20 ppm",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Precursor and fragment mass tolerances were set to 20 ppm"
+  },
+  {
+   "id": "c21",
+   "location": "comment[fragment mass tolerance] (all rows)",
+   "value": "20 ppm",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Precursor and fragment mass tolerances were set to 20 ppm",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "20 ppm"
+     },
+     {
+      "source_id": "pride",
+      "value": "0.05 Da"
+     }
+    ],
+    "chosen": "20 ppm",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "0.05 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "No deposited parameter file; PRIDE text describes a PEAKS search"
+   }
+  },
+  {
+   "id": "c22",
+   "location": "comment[modification parameters] (all rows)",
+   "value": "Carbamidomethyl C fixed; Oxidation M variable",
+   "source_ids": [
+    "paper",
+    "xlsx"
+   ],
+   "evidence": "paper states both; deposited DIA-NN precursors carry only UniMod:4",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "Carbamidomethyl C fixed; Oxidation M variable"
+     },
+     {
+      "source_id": "xlsx",
+      "value": "Carbamidomethyl C only (no UniMod:35 precursor)"
+     }
+    ],
+    "chosen": "Carbamidomethyl C fixed; Oxidation M variable",
+    "rejected": [
+     {
+      "source_id": "xlsx",
+      "value": "Carbamidomethyl C only (no UniMod:35 precursor)"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "Absence of oxidised precursors in the output is not a parameter file"
+   }
+  },
+  {
+   "id": "c23",
+   "location": "comment[scan window lower limit] (all rows)",
+   "value": "475 / 1000 / 25",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "DiaFrameMsMsWindows precursor range and width, run Acera_1"
+  },
+  {
+   "id": "c24",
+   "location": "comment[scan window upper limit] (all rows)",
+   "value": "475 / 1000 / 25",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "DiaFrameMsMsWindows precursor range and width, run Acera_1"
+  },
+  {
+   "id": "c25",
+   "location": "comment[isolation window width] (all rows)",
+   "value": "475 / 1000 / 25",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "DiaFrameMsMsWindows precursor range and width, run Acera_1"
+  },
+  {
+   "id": "c26",
+   "location": "comment[ms1 scan range] (all rows)",
+   "value": "100m/z-1700m/z",
+   "source_ids": [
+    "tdf"
+   ],
+   "evidence": "MzAcqRange 100-1700, run Acera_1"
+  },
+  {
+   "id": "c27",
+   "location": "comment[sdrf version] (all rows)",
+   "value": "annotation metadata",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "annotation metadata"
+  },
+  {
+   "id": "c28",
+   "location": "comment[sdrf template] (all rows)",
+   "value": "annotation metadata",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "annotation metadata"
+  },
+  {
+   "id": "c29",
+   "location": "comment[sdrf annotation tool] (all rows)",
+   "value": "annotation metadata",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "annotation metadata"
+  }
+ ],
+ "limitations": [
+  "Run-to-sample link: protein values under each LAG code are the same numbers as precursor values of one run; no document states the link in words.",
+  "Sample 88 (LAG188, run Acera_188) has no deposited raw file.",
+  "Age, sex and clinical scores are given only as group summaries.",
+  "Paper states Met oxidation as variable; deposited DIA-NN output shows no oxidised precursor. Oxidation is listed per the paper.",
+  "PRIDE text describes PEAKS search, nanoElute and 0.05 Da (apparently the earlier pilot); the raw metadata, DIA-NN output and paper show dia-PASEF with Evosep.",
+  "Paper says 30 samples-per-day Evosep; the run metadata read names a 60SPD 21 min method. Not written to the SDRF.",
+  "Method values read from one raw file (Acera_1). The raw archive was deleted after reading (URL in files.json). Collision energy is a mobility ramp (about 30-43 eV) and is not written.",
+  "reconcile flags timsTOF Pro with .RAW files: the files are RAR archives of Bruker .d folders.",
+  "Group labels: Supplementary Data 1 headers and paper counts disagree with the deposited Samples sheet; see the conflict on the disease claims."
+ ]
+}
