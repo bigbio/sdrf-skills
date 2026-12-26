@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD063846-DIA-brain.sdrf.tsv  -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: mixed background in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD063846-DIA-brain.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD063846-DIA-brain.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD063846-DIA-brain.sdrf.tsv --record evidence/pride.json --accession PXD063846
+PXD063846: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD063846-DIA-brain.sdrf.tsv -t2
+Conditions (8): dict_keys(['not applicable|Setd5 brain input experiment|Setd5 W834C/W834C', 'not applicable|Setd5 brain input experiment|wild type', 'not applicable|Setd5 brain input experiment|Setd5 W834C/+', 'not applicable|NCOR1 brain IP and input experiment|wild type', 'not applicable|NCOR1 brain IP and input experiment|Ankrd11 Yod/+', 'anti-NCOR1 antibody immunoprecipitation|NCOR1 brain IP and input experiment|wild type', 'anti-NCOR1 antibody immunoprecipitation|NCOR1 brain IP and input experiment|Setd5 W834C/W834C', 'anti-NCOR1 antibody immunoprecipitation|NCOR1 brain IP and input experiment|Ankrd11 Yod/+'])
+Files per condition: dict_values([4, 4, 4, 3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 27 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 27 times.
+SUCCESS (WARNINGS=2): ../../PXD063846-DIA-brain.sdrf.tsv
+exit 0

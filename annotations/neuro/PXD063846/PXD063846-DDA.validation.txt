@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD063846-DDA.sdrf.tsv  -t ms-proteomics -t human -t cell-lines
+WARNING: Term: Flp-In-T-REx-293 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD063846-DDA.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD063846-DDA.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD063846-DDA.sdrf.tsv --record evidence/pride.json --accession PXD063846
+PXD063846: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Fusion Lumos'  [Orbitrap Exploris 480]
+exit 0
+$ parse_sdrf convert-openms -s PXD063846-DDA.sdrf.tsv -t2
+Factor columns: ['factor value[antibody enrichment]', 'factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[sample material]', 'characteristics[strain or breed]']
+Conditions (16): dict_keys(['GFP-Trap immunoprecipitation|EGFP-ANKRD11 S2475P transfected', 'GFP-Trap immunoprecipitation|EGFP-ANKRD11 R2512Q transfected', 'GFP-Trap immunoprecipitation|EGFP-ANKRD11 R2523W transfected', 'GFP-Trap immunoprecipitation|EGFP-ANKRD11 WT transfected', 'GFP-Trap immunoprecipitation|EGFP-ANKRD11 E2522K transfected', 'GFP-Trap immunoprecipitation|EGFP-ANKRD11 L2605R transfected', 'anti-GFP antibody immunoprecipitation|EGFP-SETD5 Q842X transfected', 'anti-GFP antibody immunoprecipitation|EGFP-SETD5 NID transfected', 'anti-GFP antibody immunoprecipitation|EGFP-SETD5 WT transfected', 'anti-GFP antibody immunoprecipitation|EGFP-SETD5 Q224X transfected', 'anti-GFP antibody immunoprecipitation|EGFP-SETD5 E487X transfected', 'RFP-Trap immunoprecipitation|mCherry transfected', 'RFP-Trap immunoprecipitation|TBLR1-mCherry transfected', 'RFP-Trap immunoprecipitation|TBL1XR1 knockout; TBLR1-mCherry D370N transfected', 'RFP-Trap immunoprecipitation|TBL1XR1 knockout; TBLR1-mCherry WT transfected', 'RFP-Trap immunoprecipitation|TBL1XR1 knockout; TBLR1-mCherry G70D transfected'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+SUCCESS (WARNINGS=0): ../../PXD063846-DDA.sdrf.tsv
+exit 0

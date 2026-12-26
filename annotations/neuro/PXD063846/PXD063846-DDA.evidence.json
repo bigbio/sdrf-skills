@@ -1,0 +1,510 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD063846-DDA.sdrf.tsv",
+ "dataset": "PXD063846",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (PMC13385800, doi:10.1038/s41467-026-73227-5)"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "evidence/supp/41467_2026_73227_MOESM1_ESM.pdf"
+  },
+  {
+   "id": "search",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD063846/ (the eight .7z archives: MaxQuant parameters/peptides, DIA-NN reports)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD063846/ (first 256 kB of each .raw; parsed to work/hdr.txt)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/sdrf-templates"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "48 distinct values, per row as in the SDRF",
+   "source_ids": [
+    "files",
+    "raw"
+   ],
+   "evidence": "Deposited file name without the project prefix; corrections listed as separate claims"
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "paper",
+    "files",
+    "search"
+   ],
+   "evidence": "Human 293-derived cells for the transfection IPs (human FASTA in deposited parameters); mouse brain and mouse ESCs otherwise"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "kidney",
+   "source_ids": [
+    "cellosaurus",
+    "paper"
+   ],
+   "evidence": "Tissue of origin of the cell line (kidney for 293 cells, blastocyst for E14TG2a); brain for mouse tissue"
+  },
+  {
+   "location": "characteristics[cell type] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "embryonic stem cells; not applicable to transformed lines; not available for bulk brain nuclear extracts"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1 / 2 / 3",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Three transfections per construct / three animals per genotype; numbered from the Rep token or file order within group"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "normal only for wild-type mouse brain; cell lines and mutant mice have no sourced disease term"
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "cell line",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "cultured lines or tissue"
+  },
+  {
+   "location": "characteristics[age] all rows",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "tissues for molecular analysis taken from 6-week-old mice; cell lines not reported"
+  },
+  {
+   "location": "characteristics[sex] all rows",
+   "value": "female",
+   "source_ids": [
+    "paper",
+    "cellosaurus",
+    "files"
+   ],
+   "evidence": "Cell-line sex from Cellosaurus; brain IPs male only (Methods, Animals); Setd5 input sex from file names"
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "ESC rows embryo stage; otherwise not reported"
+  },
+  {
+   "location": "characteristics[cell line] all rows",
+   "value": "Flp-In-T-REx-293 / HEK293",
+   "source_ids": [
+    "paper",
+    "cellosaurus",
+    "supp"
+   ],
+   "evidence": "HEK293 (ANKRD11 IPs), Flp-In T-REx 293 (SETD5 and TBL1XR1-knockout IPs), E14TG2a (ESCs). For the mCherry/TBLR1-mCherry set the derivative is not stated; the parental HEK293 is recorded"
+  },
+  {
+   "location": "characteristics[cellosaurus accession] all rows",
+   "value": "CVCL_0045 / CVCL_U427",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "CVCL_0045, CVCL_U427, CVCL_9108"
+  },
+  {
+   "location": "characteristics[antibody enrichment] all rows",
+   "value": "GFP-Trap immunoprecipitation / RFP-Trap immunoprecipitation / anti-GFP antibody immunoprecipitation",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Binding assays: GFP-Trap, RFP-Trap, anti-GFP (SETD5) or anti-NCOR1 antibody; inputs not enriched"
+  },
+  {
+   "location": "characteristics[genotype] all rows",
+   "value": "16 distinct values, per row as in the SDRF",
+   "source_ids": [
+    "files",
+    "paper",
+    "supp"
+   ],
+   "evidence": "Construct or genotype from the file-name token, checked against the figure legends. Yod rows: brain samples are heterozygous males (Supplementary Fig. 5c), ESCs are CRISPR E2523K/E2523K clones (Methods)"
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "immunoprecipitate from cell extract",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "IPs from cell or brain nuclear extracts; brain inputs are nuclear extracts; ESC samples are whole-cell extracts (Supplementary Fig. 5c)"
+  },
+  {
+   "location": "characteristics[strain or breed] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "ESCs 129/Ola E14TG2a; mouse tissue for molecular analysis taken from mice on a mixed background"
+  },
+  {
+   "location": "assay name all rows",
+   "value": "48 distinct values, per row as in the SDRF",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one run per sample"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS"
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "one injection per sample"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "48 distinct values, per row as in the SDRF",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited RAW list"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "specification"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "NT=cell-lines;VV=v1.1.0 / NT=human;VV=v1.1.0 / NT=ms-proteomics;VV=v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates applied"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "sdrf-skills v0.3.0"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "raw",
+    "paper",
+    "search"
+   ],
+   "evidence": "Embedded method names (MSOTMS2IT or MaxQuant search: DDA; vDIA with DIA-NN search: DIA)"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "NT=Orbitrap Exploris 480;AC=MS:1003028 / NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Instrument string in each RAW header"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "search"
+   ],
+   "evidence": "trypsin, two missed cleavages"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "label free"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one RAW per sample"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "HCD"
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "27% NCE / not available",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "27 NCE for Lumos DDA; 25.5/27/30 stepped for Exploris DIA; not reported for Exploris DDA and Lumos DIA"
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "search",
+    "paper"
+   ],
+   "evidence": "MaxQuant main search 4.5 ppm"
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.5 Da / 20 ppm",
+   "source_ids": [
+    "search"
+   ],
+   "evidence": "MaxQuant defaults in deposited parameters: 0.5 Da ITMS, 20 ppm FTMS"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "NT=Acetyl;AC=UNIMOD:1;TA=K;MT=Variable / NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed / NT=GG;AC=UNIMOD:121;TA=K;MT=Variable / NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable / not applicable",
+   "source_ids": [
+    "search",
+    "paper"
+   ],
+   "evidence": "From the deposited results: MaxQuant IPs carbamidomethyl C and oxidation M (mCherry set also Acetyl K and GlyGly K); DIA-NN NCOR1 carbamidomethyl C, oxidation M; DIA-NN ESC and Setd5 input carbamidomethyl C, phospho STY"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "NT=orbitrap;AC=MS:1000484 / NT=radial ejection linear ion trap;AC=MS:1000083",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "ion trap for Lumos DDA (MSOTMS2IT), Orbitrap otherwise"
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "13 distinct values, per row as in the SDRF",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "RAW header creation date, per file"
+  },
+  {
+   "location": "factor value[antibody enrichment] all rows",
+   "value": "GFP-Trap immunoprecipitation / RFP-Trap immunoprecipitation / anti-GFP antibody immunoprecipitation",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "mirrors characteristics[antibody enrichment]"
+  },
+  {
+   "location": "factor value[genotype] all rows",
+   "value": "16 distinct values, per row as in the SDRF",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "mirrors characteristics[genotype]"
+  },
+  {
+   "location": "characteristics[cell line] rows ANKRD11_GFP_IP_*",
+   "value": "HEK293",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "HEK293. Results text: GFP fusions transiently expressed in HEK293 cells; Methods list HEK293 (CRL-1573)",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "HEK293",
+      "locator": "Results and Cell culture"
+     },
+     {
+      "source_id": "paper",
+      "value": "HEK293T",
+      "locator": "Figure 2 legend, panel c"
+     }
+    ],
+    "chosen": "HEK293",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "HEK293T"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Only HEK293 is listed as a cultured line in Methods."
+   }
+  },
+  {
+   "location": "characteristics[genotype] rows ANKRD11_GFP_IP_S20, S21",
+   "value": "R2523W",
+   "source_ids": [
+    "files",
+    "search",
+    "paper"
+   ],
+   "evidence": "EGFP-ANKRD11 R2523W transfected. Deposited names say R2512Q; deposited MaxQuant peptide intensities show these are R2523W",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "R2512Q",
+      "locator": "S20_R2512Q_Rep2, S21_R2512Q_Rep3"
+     },
+     {
+      "source_id": "search",
+      "value": "R2523W",
+      "locator": "MaxQuant_peptides.txt: LRLQHSIER (2515-2523) and EKLIVSCEQEILR (2524-2536), which require the R2523 cleavage site, are absent in S19, S20, S21 and present in every other sample including R2512Q S16-S18"
+     },
+     {
+      "source_id": "paper",
+      "value": "R2523W",
+      "locator": "five mutants, n = 3 each"
+     }
+    ],
+    "chosen": "R2523W",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "R2512Q"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The bait sequence itself identifies the mutant; with the deposited names R2523W would have one sample and R2512Q five."
+   }
+  },
+  {
+   "location": "comment[instrument] rows TBLR1_mCherry_TBLR1_KO_TREX_cells_*",
+   "value": "Orbitrap Exploris 480",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Orbitrap Exploris 480. RAW headers",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Orbitrap Exploris 480",
+      "locator": "header instrument string"
+     },
+     {
+      "source_id": "paper",
+      "value": "Orbitrap Fusion Lumos",
+      "locator": "Methods: DDA on Lumos, DIA on Exploris"
+     }
+    ],
+    "chosen": "Orbitrap Exploris 480",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "Orbitrap Fusion Lumos"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "File header is authoritative."
+   }
+  },
+  {
+   "location": "characteristics[biological replicate] row S6_TBLR1_mCherry_Rep6",
+   "value": "3",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "3. Third TBLR1-mCherry sample (S4, S5, S6)",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "Rep6",
+      "locator": "file name"
+     },
+     {
+      "source_id": "paper",
+      "value": "3",
+      "locator": "n = 3 transfections"
+     }
+    ],
+    "chosen": "3",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "Rep6"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Rep6 is a naming slip."
+   }
+  }
+ ],
+ "limitations": [
+  "Split into three SDRFs: DDA human IPs, DIA mouse brain, DIA mouse ESCs (mixed DDA/DIA cannot share a file; brain rows have no cell line).",
+  "Protein N-terminal acetylation is stated in Methods for DIA-NN but appears in no deposited result and is not listed.",
+  "Deposited MaxQuant IP searches used a human FASTA although Methods name a mouse database.",
+  "Reduction and alkylation reagents are not stated and are omitted.",
+  "The cells of the mCherry/TBLR1-mCherry set (S1-S6) are not stated anywhere; HEK293 and human are recorded from the deposited human search and the only human lines in Methods."
+ ]
+}

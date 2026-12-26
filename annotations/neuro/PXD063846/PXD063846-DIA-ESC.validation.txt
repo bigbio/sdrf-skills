@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD063846-DIA-ESC.sdrf.tsv  -t ms-proteomics -t vertebrates -t cell-lines -t dia-acquisition
+WARNING: Term: 129/Ola in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD063846-DIA-ESC.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD063846-DIA-ESC.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD063846-DIA-ESC.sdrf.tsv --record evidence/pride.json --accession PXD063846
+PXD063846: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD063846-DIA-ESC.sdrf.tsv -t2
+Conditions (4): dict_keys(['Setd5 ESC experiment|wild type', 'Setd5 ESC experiment|Setd5 NID mutant: W834C/W834C or deltaKWK/deltaKWK (clone not identified)', 'Ankrd11 ESC experiment|wild type', 'Ankrd11 ESC experiment|Ankrd11 E2523K/E2523K (Yod)'])
+Files per condition: dict_values([3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 12 times.
+SUCCESS (WARNINGS=2): ../../PXD063846-DIA-ESC.sdrf.tsv
+exit 0
