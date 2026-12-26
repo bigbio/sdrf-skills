@@ -1,0 +1,321 @@
+{
+  "artifact_sha256": "77064f31999d9d2fc27a4ab014fe5c37730f42e048f5de31a3cd4037fcce01b1",
+  "schema_version": 1,
+  "artifact": "PXD053803.sdrf.tsv",
+  "dataset": "PXD053803",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://u-picardie.hal.science/hal-05240787/file/2025-122.pdf (doi:10.1016/j.neuro.2025.103312; local copy evidence/dl/paper.pdf)"
+    },
+    {
+      "id": "study",
+      "kind": "search-output",
+      "location": "evidence/dl/msf_AnalysisDefinition.xml (AnalysisDefinition table of https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD053803/TMT7plex_AllRep_PA_Anova_Trembl_Bridge.msf, read by HTTP range requests)"
+    },
+    {
+      "id": "wf",
+      "kind": "search-output",
+      "location": "evidence/dl/msf_Workflows.txt (Workflows table of https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD053803/TMT7plex_AllRep_PA_Anova_Trembl_Bridge.msf)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "comment[label] (all rows unless stated)",
+      "value": "TMT126..TMT131 (7 channels)",
+      "source_ids": [
+        "study"
+      ],
+      "evidence": "StudyDefinition of the deposited msf: each of the four file sets Rep1-Rep4 has samples 'RepN - [126|127N|128N|128C|129N|130C|131]' with factor values Zone and Doses; 126 is SampleType Control with Zone/Doses/Rep = Pool."
+    },
+    {
+      "location": "source name (all rows unless stated)",
+      "value": "per replicate, region and group; pool per replicate",
+      "source_ids": [
+        "study"
+      ],
+      "evidence": "Source names encode the msf file set (Rep), Zone and Doses of each channel. 126 is the pool/bridge channel."
+    },
+    {
+      "location": "comment[data file] (all rows unless stated)",
+      "value": "44 RAW files",
+      "source_ids": [
+        "study",
+        "files"
+      ],
+      "evidence": "File sets list 11 files per replicate with FractionNumber 1-11; all 44 are deposited."
+    },
+    {
+      "location": "comment[fraction identifier] (all rows unless stated)",
+      "value": "1-11",
+      "source_ids": [
+        "study"
+      ],
+      "evidence": "FractionNumber attribute of each File in the msf file sets."
+    },
+    {
+      "location": "assay name (all rows unless stated)",
+      "value": "file stem",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "File stems."
+    },
+    {
+      "location": "characteristics[organism] (all rows unless stated)",
+      "value": "Rattus norvegicus",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Sprague Dawley rats."
+    },
+    {
+      "location": "characteristics[organism part] (all rows unless stated)",
+      "value": "cerebral cortex / hippocampus (channels 127N-131); brain (pool channel 126)",
+      "source_ids": [
+        "study",
+        "paper",
+        "pride"
+      ],
+      "evidence": "msf Zone factor Cortex / Hippocampe per channel; paper 2.3 micro-punch of cortex and hippocampal regions. Pool composition is not stated, so only 'brain'."
+    },
+    {
+      "location": "characteristics[disease] (all rows unless stated)",
+      "value": "normal",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Healthy animals; the study variable is RF-EMF exposure, no disease model."
+    },
+    {
+      "location": "characteristics[sample type] (all rows unless stated)",
+      "value": "study sample; reference (126)",
+      "source_ids": [
+        "study"
+      ],
+      "evidence": "126 is SampleType Control with Pool factors, the bridge channel (file name of the analysis: ..._Bridge)."
+    },
+    {
+      "location": "characteristics[biological replicate] (all rows unless stated)",
+      "value": "4",
+      "source_ids": [
+        "study",
+        "paper"
+      ],
+      "evidence": "msf Rep factor (Rep1-Rep4); paper 3.1 'four individuals inside each group' (the Methods sentence says three biological replicates).",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "study",
+            "value": "4"
+          },
+          {
+            "source_id": "paper",
+            "value": "3",
+            "locator": "Methods 2.3"
+          },
+          {
+            "source_id": "paper",
+            "value": "4",
+            "locator": "Results 3.1"
+          }
+        ],
+        "chosen": "4",
+        "status": "resolved",
+        "rule": "design",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "3"
+          }
+        ],
+        "note": "The deposited analysis has four TMT sets with 11 fractions each."
+      }
+    },
+    {
+      "location": "characteristics[pooled sample] (all rows unless stated)",
+      "value": "pooled (126); not available (others)",
+      "source_ids": [
+        "study",
+        "paper"
+      ],
+      "evidence": "126 is a Pool channel. Paper 2.3 '3 pups per litter' does not say whether a study sample pools pups."
+    },
+    {
+      "location": "characteristics[developmental stage] (all rows unless stated)",
+      "value": "neonate",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Brains harvested from male pups at PND 0 / at birth."
+    },
+    {
+      "location": "characteristics[age] (all rows unless stated)",
+      "value": "0D",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Postnatal day 0."
+    },
+    {
+      "location": "characteristics[sex] (all rows unless stated)",
+      "value": "male",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Surplus male pups."
+    },
+    {
+      "location": "characteristics[strain or breed] (all rows unless stated)",
+      "value": "Sprague Dawley",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods 2.1."
+    },
+    {
+      "location": "characteristics[exposure group] (all rows unless stated)",
+      "value": "sham / Dose1 / Dose2; not applicable (pool)",
+      "source_ids": [
+        "study",
+        "paper"
+      ],
+      "evidence": "msf Doses factor per channel. Paper has two exposed groups (PuM 0.08 W/kg, OcM 0.4 W/kg); no source states which of Dose1/Dose2 is which, so the deposited names are kept."
+    },
+    {
+      "location": "factor value[exposure group] (all rows unless stated)",
+      "value": "sham / Dose1 / Dose2",
+      "source_ids": [
+        "study"
+      ],
+      "evidence": "Same as characteristics[exposure group]."
+    },
+    {
+      "location": "factor value[organism part] (all rows unless stated)",
+      "value": "cerebral cortex / hippocampus",
+      "source_ids": [
+        "study"
+      ],
+      "evidence": "Compared regions."
+    },
+    {
+      "location": "technology type (all rows unless stated)",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "MS study."
+    },
+    {
+      "location": "comment[instrument] (all rows unless stated)",
+      "value": "Orbitrap Fusion",
+      "source_ids": [
+        "pride",
+        "wf"
+      ],
+      "evidence": "PRIDE instrument; raw-file records in the msf name Orbitrap Fusion."
+    },
+    {
+      "location": "comment[cleavage agent details] (all rows unless stated)",
+      "value": "Trypsin",
+      "source_ids": [
+        "wf"
+      ],
+      "evidence": "Sequest HT node Enzyme Name 'Trypsin (Full)', 2 missed cleavages."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] (all rows unless stated)",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "wf"
+      ],
+      "evidence": "Processing template PWF_Tribrid_TMT_Quan_SPS_MS3_SequestHT_Percolator (tribrid DDA with SPS-MS3)."
+    },
+    {
+      "location": "comment[dissociation method] (all rows unless stated)",
+      "value": "collision-induced dissociation",
+      "source_ids": [
+        "wf"
+      ],
+      "evidence": "Workflow description: identification on CID spectra; reporter ions quantified on HCD MS3 (not represented in the single-valued column)."
+    },
+    {
+      "location": "comment[fractionation method] (all rows unless stated)",
+      "value": "High-pH reversed-phase chromatography",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Pierce High pH reversed-phase fractionation."
+    },
+    {
+      "location": "comment[precursor mass tolerance] (all rows unless stated)",
+      "value": "10 ppm",
+      "source_ids": [
+        "wf"
+      ],
+      "evidence": "Sequest HT node. The recalibration node uses 20 ppm."
+    },
+    {
+      "location": "comment[fragment mass tolerance] (all rows unless stated)",
+      "value": "0.6 Da",
+      "source_ids": [
+        "wf"
+      ],
+      "evidence": "Sequest HT node."
+    },
+    {
+      "location": "comment[modification parameters] (all rows unless stated)",
+      "value": "TMT6plex K and N-term fixed; iST-NHS Cys +113.084064 fixed; Oxidation M variable; Acetyl protein N-term variable",
+      "source_ids": [
+        "wf"
+      ],
+      "evidence": "Sequest HT node static and dynamic modifications. iST-NHS has no approved Unimod entry (unimod.org record 2086 is unapproved and absent from OLS), so MM= is given without AC."
+    },
+    {
+      "location": "comment[sdrf version] (all rows unless stated)",
+      "value": "v2.0.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Specification version."
+    },
+    {
+      "location": "comment[sdrf annotation tool] (all rows unless stated)",
+      "value": "sdrf-skills v0.3.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Tool used."
+    },
+    {
+      "location": "comment[sdrf template] (all rows unless stated)",
+      "value": "ms-proteomics, vertebrates",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Rat bottom-up MS."
+    }
+  ],
+  "limitations": [
+    "Which of the deposited Dose1/Dose2 labels is 0.08 W/kg (PuM) and which 0.4 W/kg (OcM) is not stated in any source read.",
+    "Composition of the 126 pool channel is not documented.",
+    "Whether each study sample pools several pups is not stated.",
+    "Collision energy and acquisition dates are not annotated: raw-file headers and embedded methods were not read; optional columns omitted.",
+    "iST-NHS cysteine modification has no approved Unimod accession; OpenMS conversion drops it."
+  ]
+}
