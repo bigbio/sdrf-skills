@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD066175.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: Sprague Dawley in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD066175.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD066175.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD066175.sdrf.tsv --record evidence/pride.json --accession PXD066175
+PXD066175: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD066175.sdrf.tsv -t2
+PROCESSING: ../../PXD066175.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[exposure context]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['methamphetamine', 'saline'])
+Files per condition: dict_values([130, 130])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 520 times.
+SUCCESS (WARNINGS=1): ../../PXD066175.sdrf.tsv
+exit 0

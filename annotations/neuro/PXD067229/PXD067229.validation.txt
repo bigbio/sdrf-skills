@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD067229.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: WA09 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD067229.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD067229.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD067229.sdrf.tsv --record evidence/pride.json --accession PXD067229
+PXD067229: 2 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [embryonic stem cell]
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin, Lys-C as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD067229.sdrf.tsv -t2
+PROCESSING: ../../PXD067229.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (6): dict_keys(['wild type|whole cell', 'wild type|neuronal soma', 'wild type|neuronal projection', 'ASAH1 knockout|whole cell', 'ASAH1 knockout|neuronal soma', 'ASAH1 knockout|neuronal projection'])
+Files per condition: dict_values([36, 36, 36, 36, 36, 36])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 216 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 216 times.
+SUCCESS (WARNINGS=2): ../../PXD067229.sdrf.tsv
+exit 0
