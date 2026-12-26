@@ -1,0 +1,19 @@
+$ parse_sdrf validate-sdrf -s PXD014163.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: Flp-In T-REx 293 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD014163.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD014163.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['BirA* empty vector', 'wild-type cyclin F BirA* fusion', 'cyclin F LP/AA BirA* fusion'])
+Files per condition: dict_values([24, 24, 24])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 72 times.
+SUCCESS (WARNINGS=1): PXD014163.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD014163.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
