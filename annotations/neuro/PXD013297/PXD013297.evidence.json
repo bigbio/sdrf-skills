@@ -1,0 +1,433 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD013297.sdrf.tsv",
+ "dataset": "PXD013297",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "protocol",
+   "kind": "publication",
+   "location": "PMC9076968 doi:10.1016/j.xpro.2022.101166 (STAR Protocols for this dataset; evidence/protocol_paper.txt)"
+  },
+  {
+   "id": "mqpar",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/06/PXD013297/mqpar_Axoplasmproteomeanalysis.xml"
+  },
+  {
+   "id": "rawhead",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/06/PXD013297/20150723_QEP1_EXT_CF_0008-A_mm_PR_DML_120.raw and 20160113_QEP1_EXT_CF_0090-F (first 3 MB; evidence/*.header_strings.txt)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics templates; OLS"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "24 samples",
+   "source_ids": [
+    "pride",
+    "mqpar"
+   ],
+   "evidence": "Names follow the sample names of the deposit's mixture list; sham and peripheral samples that the list names in several mixtures carry a mixture suffix (CFxxxx) so that each run has its own source."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "NEWT 10090."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "sciatic nerve | dorsal root of spinal cord | nerve",
+   "source_ids": [
+    "pride",
+    "protocol"
+   ],
+   "evidence": "SNA and its shams and Peripheral: sciatic nerve; DCA, laminectomy and Central: dorsal roots. For the mixtures CF_0008-0010 (Axotomy+EE and their shams) no source says which nerve was taken, so the record's own term 'proximal nerve segments' is used (nerve). PRIDE organismParts 'Brain' contradicts the protocol and is not used.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "protocol",
+      "value": "sciatic nerve | dorsal root of spinal cord | nerve"
+     },
+     {
+      "source_id": "pride",
+      "value": "Brain",
+      "locator": "organismParts"
+     }
+    ],
+    "chosen": "sciatic nerve | dorsal root of spinal cord | nerve",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Brain"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "axoplasm",
+   "source_ids": [
+    "pride",
+    "protocol"
+   ],
+   "evidence": "Axoplasmic protein lysate extracted from the nerve or root segments."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "protocol"
+   ],
+   "evidence": "Extracted from dissected nerve tissue."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "normal | lesion of sciatic nerve | spinal cord injury | not available",
+   "source_ids": [
+    "pride",
+    "protocol"
+   ],
+   "evidence": "Sham and laminectomy: normal; sciatic nerve axotomy: lesion of sciatic nerve; dorsal column axotomy: spinal cord injury. Axotomy+EE, Central and Peripheral: not available (nerve or injury status not stated)."
+  },
+  {
+   "location": "characteristics[treatment] all rows",
+   "value": "sham surgery | sciatic nerve axotomy | Axotomy+EE | dorsal column axotomy | laminectomy | not available",
+   "source_ids": [
+    "pride",
+    "protocol"
+   ],
+   "evidence": "Group of each sample as named in the mixture list; 'Axotomy+EE' is kept verbatim. Treatment of Central and Peripheral is not stated."
+  },
+  {
+   "location": "factor value[treatment] all rows",
+   "value": "same as characteristics[treatment]",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "factor value[organism part] all rows",
+   "value": "same as characteristics[organism part]",
+   "source_ids": [
+    "pride",
+    "protocol"
+   ],
+   "evidence": "Central vs peripheral comparison."
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "pride",
+    "protocol"
+   ],
+   "evidence": "6-8 weeks (PRIDE) or 8-10 weeks (protocol); adult either way."
+  },
+  {
+   "location": "characteristics[strain or breed] all rows",
+   "value": "C57BL/6J",
+   "source_ids": [
+    "protocol"
+   ],
+   "evidence": "Key resources table of the protocol: C57BL/6J, Charles River."
+  },
+  {
+   "location": "characteristics[sex] all rows",
+   "value": "male",
+   "source_ids": [
+    "protocol"
+   ],
+   "evidence": "Key resources table of the protocol: male."
+  },
+  {
+   "location": "characteristics[sample type] all rows",
+   "value": "study sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Experimental samples."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-6",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Index from the sample names. The mixture list reuses Sham_1-3 (CF_0008-0010 and CF_0014-0016) and Peripheral (CF_0087, 0089, 0090) and does not say whether these are the same preparation; each mixture has its own source name and replicate number (EE-set shams 4-6, Peripheral 1-3)."
+  },
+  {
+   "location": "characteristics[pooled sample] all rows",
+   "value": "pooled",
+   "source_ids": [
+    "pride",
+    "protocol"
+   ],
+   "evidence": "Nerves from 10-15 mice pooled per sample."
+  },
+  {
+   "location": "assay name all rows",
+   "value": "raw file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One run per fraction."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Template."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "72 raw files",
+   "source_ids": [
+    "files",
+    "mqpar"
+   ],
+   "evidence": "All deposited raw files."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1-6",
+   "source_ids": [
+    "pride",
+    "mqpar"
+   ],
+   "evidence": "Six gel fractions A-F (mqpar fractions x01-x06)."
+  },
+  {
+   "location": "comment[fractionation method] all rows",
+   "value": "NT=SDS PAGE;AC=PRIDE:0000568",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "6 fractions after SDS-PAGE, in-gel digestion."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "NT=dimethyl0;AC=PRIDE:0000848 | NT=dimethyl4;AC=PRIDE:0000850",
+   "source_ids": [
+    "pride",
+    "mqpar",
+    "protocol"
+   ],
+   "evidence": "PRIDE mixture list: first-named sample heavy (DimethylLys4/Nter4), second light (Lys0/Nter0)."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "NT=Q Exactive Plus;AC=MS:1002634",
+   "source_ids": [
+    "rawhead",
+    "pride"
+   ],
+   "evidence": "Raw header."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "rawhead",
+    "pride"
+   ],
+   "evidence": "Full MS / dd-MS2 TopN 10."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "rawhead"
+   ],
+   "evidence": "Q Exactive HCD."
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "25 NCE",
+   "source_ids": [
+    "rawhead"
+   ],
+   "evidence": "Embedded method, two files of different batches."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "rawhead"
+   ],
+   "evidence": "MS2 resolution 17,500."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "MaxQuant main search tolerance."
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "20 ppm",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "MaxQuant FTMS MS/MS tolerance."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride",
+    "protocol",
+    "mqpar"
+   ],
+   "evidence": "Trypsin digestion. The MaxQuant search used Trypsin/P specificity, 2 missed cleavages.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "locator": "sampleProcessingProtocol"
+     },
+     {
+      "source_id": "mqpar",
+      "value": "NT=Trypsin/P;AC=MS:1001313",
+      "locator": "enzymes"
+     }
+    ],
+    "chosen": "NT=Trypsin;AC=MS:1001251",
+    "rejected": [
+     {
+      "source_id": "mqpar",
+      "value": "NT=Trypsin/P;AC=MS:1001313"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "The column records the digestion enzyme; Trypsin/P is the search specificity."
+   }
+  },
+  {
+   "location": "characteristics[age] (column absent)",
+   "value": "not available",
+   "source_ids": [
+    "pride",
+    "protocol"
+   ],
+   "evidence": "Sources disagree; age is not written.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "6-8 weeks"
+     },
+     {
+      "source_id": "protocol",
+      "value": "8-10 weeks"
+     }
+    ],
+    "chosen": "not available",
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "The methods of Kong et al. 2020 would settle it."
+   }
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "dithiothreitol."
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "iodoacetamide."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Acetyl protein N-term, Oxidation M, Dimethyl and Dimethyl:2H(4) on K and N-term variable",
+   "source_ids": [
+    "mqpar",
+    "protocol"
+   ],
+   "evidence": "mqpar fixed/variable modifications and label modifications DimethLys0/Nter0, DimethLys4/Nter4."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Spec."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics v2.0.0, vertebrates v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool."
+  }
+ ],
+ "limitations": [
+  "Kong et al. 2020 (Nat Metab, doi:10.1038/s42255-020-0252-3) is not open access; its methods and supplement were not read.",
+  "MaxQuant_Output.zip (23 MB) was not read (download failed).",
+  "SDRF assembled by two sdrf-tools build runs (one per dimethyl channel) with rows concatenated by work/merge.sh, because build rejects two rows per file for dimethyl labels.",
+  "parse_sdrf convert-openms does not recognize the DIMETHYL0/4 labels.",
+  "Whether the samples named Sham_1-3 in the EE and SNA mixtures, and Peripheral in the three central mixtures, are the same preparation is unknown; they are written as separate sources with distinct replicate numbers.",
+  "Age left out: PRIDE says 6-8 weeks, the protocol 8-10 weeks.",
+  "'Axotomy+EE' is described only by that label: organism part is the general term nerve and disease is not available."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[organism part]",
+   "reason": "which nerve the Axotomy+EE mixtures used"
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "identity of reused Sham and Peripheral names unknown"
+  },
+  {
+   "column": "characteristics[sex]",
+   "reason": "taken from the later STAR protocol",
+   "candidate_sources": [
+    "Kong et al. 2020 methods"
+   ]
+  }
+ ]
+}
