@@ -1,0 +1,429 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD031767-dda.sdrf.tsv",
+ "dataset": "PXD031767",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "de15a0e11e761a9100244603555aaee3afca58683c422b17dbe8fff4a82c8ea3"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "67b411e0024ef01637f7fd9cd7cf5da7be92cb2abfa3d039187b1212f622edd7"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (doi:10.1038/s41467-022-29922-0, PMC9033776)",
+   "sha256": "e3793c3ca498f5273bc75432478ed850c7b813cf7e32c826dd02a8b73c3267a8"
+  },
+  {
+   "id": "pep",
+   "kind": "search-output",
+   "location": "first 100 kB of FT_DDA_01.pep.xml (PRIDE PXD031767), Comet parameters",
+   "sha256": "c304bcd51ca4095c0a7c52c6c601e5622c09ea849dce4c1e4843a18936b42eb3"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "file headers (creation time) and embedded instrument methods of all 20 .raw (evidence/deposit/raw_header_dates.json, raw_method_heads.json); full scan filters and instrument model of NPC_Ctrl_1..3, NPC_SZ_1..3, Neuron_Ctrl_4wk_1..3 and Neuron_SZ_4wk_1 read with fisher_py"
+  },
+  {
+   "id": "ont",
+   "kind": "ontology",
+   "location": "OLS through sdrf-tools ols"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9033776.1/ MOESM1,3,4,5 (evidence/deposit/)",
+   "sha256": "e1c742575762b0fdf92ec69e58e37348e26b04584dc5ec8b6e92778cd6e9a0ea"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-12",
+   "value": "file stem without the _4wk token",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "file names give cell type, diagnosis and replicate number; donors are not mapped to files"
+  },
+  {
+   "location": "comment[data file] rows 1-12",
+   "value": "PRIDE raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "file list"
+  },
+  {
+   "location": "assay name rows 1-12",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "derived"
+  },
+  {
+   "location": "characteristics[organism] rows 1-12",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "human hiPSC-derived cells"
+  },
+  {
+   "location": "characteristics[sample material] rows 1-6",
+   "value": "histones acid-extracted from nuclei of hiPSC-derived forebrain neural progenitor cells",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "histones acid extracted from nuclei of the named cells",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "histones acid-extracted from nuclei of hiPSC-derived forebrain neural progenitor cells"
+     },
+     {
+      "source_id": "pride",
+      "value": "histones extracted from nucleoli"
+     }
+    ],
+    "chosen": "histones acid-extracted from nuclei of hiPSC-derived forebrain neural progenitor cells",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "histones extracted from nucleoli"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "the paper methods describe acid extraction from nuclei"
+   }
+  },
+  {
+   "location": "characteristics[sample material] rows 7-12",
+   "value": "histones acid-extracted from nuclei of hiPSCs",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "histones acid extracted from nuclei of the named cells",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "histones acid-extracted from nuclei of hiPSCs"
+     },
+     {
+      "source_id": "pride",
+      "value": "histones extracted from nucleoli"
+     }
+    ],
+    "chosen": "histones acid-extracted from nuclei of hiPSCs",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "histones extracted from nucleoli"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "the paper methods describe acid extraction from nuclei"
+   }
+  },
+  {
+   "location": "characteristics[organism part] rows 1-12",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "pride",
+    "supp"
+   ],
+   "evidence": "the lines derive from Coriell/ATCC fibroblasts, whose tissue of origin is not stated in this study or its supplements; forebrain is the differentiation identity, not an anatomical source",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "cerebellar neuron; brain"
+     },
+     {
+      "source_id": "paper",
+      "value": "fibroblast-derived hiPSC, forebrain differentiation; fibroblast tissue not stated"
+     }
+    ],
+    "chosen": "not available",
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "PRIDE dropdown names the modelled cell, not the source tissue"
+   }
+  },
+  {
+   "location": "characteristics[material type] rows 1-12",
+   "value": "cell",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "cultured cells"
+  },
+  {
+   "location": "characteristics[cell type] rows 1-6",
+   "value": "neural progenitor cell",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "NPC files"
+  },
+  {
+   "location": "characteristics[cell type] rows 7-12",
+   "value": "hiPSC cell",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "iPSC files"
+  },
+  {
+   "location": "factor value[cell type] rows 1-12",
+   "value": "neural progenitor cell | hiPSC cell",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "compared cell types"
+  },
+  {
+   "location": "characteristics[disease] rows 1-12",
+   "value": "schizophrenia | normal",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "SZ and matched control lines; SZ/Ctrl in file names"
+  },
+  {
+   "location": "factor value[disease] rows 1-12",
+   "value": "schizophrenia | normal",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "compared variable"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-12",
+   "value": "1-3 per group",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "paper: n=3 hiPSC and NPC, n=4 neurons per group; file suffix"
+  },
+  {
+   "location": "technology type rows 1-12",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-12",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "DDA with targeted scans",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Data-dependent acquisition"
+     },
+     {
+      "source_id": "paper",
+      "value": "Data-independent acquisition"
+     },
+     {
+      "source_id": "pride",
+      "value": "Data-independent acquisition"
+     }
+    ],
+    "chosen": "Data-dependent acquisition",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "Data-independent acquisition"
+     },
+     {
+      "source_id": "pride",
+      "value": "Data-independent acquisition"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "raw scan filters show data-dependent CID ms2 with SIM and targeted scans (method Histone_CID_targeted_EasyLC) for the NPC runs read; the iPSC runs carry the same method name and settings in their headers"
+   }
+  },
+  {
+   "location": "comment[instrument] rows 1-12",
+   "value": "Orbitrap Velos Pro",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "instrument model of the NPC runs; iPSC runs use the same method on consecutive times",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Orbitrap Velos Pro"
+     },
+     {
+      "source_id": "paper",
+      "value": "Orbitrap Elite"
+     },
+     {
+      "source_id": "pride",
+      "value": "LTQ Orbitrap Elite"
+     }
+    ],
+    "chosen": "Orbitrap Velos Pro",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "Orbitrap Elite"
+     },
+     {
+      "source_id": "pride",
+      "value": "LTQ Orbitrap Elite"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "instrument name in the raw file"
+   }
+  },
+  {
+   "location": "comment[ms1 scan range] rows 1-12",
+   "value": "290m/z-1400m/z",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "FTMS full ms 290-1400"
+  },
+  {
+   "location": "comment[acquisition date] rows 1-12",
+   "value": "per file",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "creation time in file header"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-12",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "digestion to tryptic peptides after derivatisation (Arg-C like cleavage in search)"
+  },
+  {
+   "location": "comment[label] rows 1-12",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "label-free LC-MS/MS"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-12",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one run per sample"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-12",
+   "value": "Propionyl (N-term fixed, K variable), Acetyl, Methyl, Dimethyl, Trimethyl K variable",
+   "source_ids": [
+    "pep",
+    "pride",
+    "paper"
+   ],
+   "evidence": "Comet: add_Nterm_peptide 56.026215; variable K 56.026, 42.011, 70.042 (propionyl+methyl), 28.031, 42.047; the file is a search of a DDA test file in the deposit, not of these runs"
+  },
+  {
+   "location": "comment[dissociation method] rows 1-12",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "@cid35.00"
+  },
+  {
+   "location": "comment[collision energy] rows 1-12",
+   "value": "35% NCE",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "@cid35.00"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-12",
+   "value": "linear ion trap",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "ITMS"
+  },
+  {
+   "location": "comment[sdrf version] rows 1-12",
+   "value": "v2.0.0",
+   "source_ids": [
+    "ont"
+   ],
+   "evidence": "specification version"
+  },
+  {
+   "location": "comment[sdrf template] rows 1-12",
+   "value": "ms-proteomics, human",
+   "source_ids": [
+    "ont"
+   ],
+   "evidence": "templates used by build"
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-12",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "ont"
+   ],
+   "evidence": "producing tool"
+  }
+ ],
+ "limitations": [
+  "Donor identity, age and sex per run are not available; the supplementary files (PMC open-access bucket; MOESM1,3,4,5 read) give per-line ratios under Control/SZ numbers but no demographics.",
+  "characteristics[organism part] is not available on every row: the fibroblast tissue of origin is not stated; sdrf-tools rules reports this as a blocker for manual curation.",
+  "The dataset is split into two SDRFs by acquisition method (-dia neurons, -dda iPSC and NPC), as the specification asks.",
+  "Modifications come from a Comet search of a DDA test file in the deposit; the EpiProfile analysis of these runs has no deposited parameter file.",
+  "Mass tolerances of the analysis are not stated."
+ ]
+}

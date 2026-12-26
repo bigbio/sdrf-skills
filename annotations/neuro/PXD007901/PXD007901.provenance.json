@@ -1,0 +1,324 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD007901",
+  "artifact": "PXD007901.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T02:06:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g5caab0d",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "b44a8666641c36ec7808de8c9a35a6001d24b4bb54a5d2e1d2deb3d5ba2c2fac",
+      "evidence_sha256": "f0f2d80cdd575d9d11906f9b40d0f8412353730ceab45effcbf1ef0d376dd68e"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T03:35:28Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge53c507",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b44a8666641c36ec7808de8c9a35a6001d24b4bb54a5d2e1d2deb3d5ba2c2fac",
+      "sha256_after": "b44a8666641c36ec7808de8c9a35a6001d24b4bb54a5d2e1d2deb3d5ba2c2fac",
+      "evidence_sha256": "f0f2d80cdd575d9d11906f9b40d0f8412353730ceab45effcbf1ef0d376dd68e",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "d475bfc5673e2429e6882bf13a4f0093386d895a59d2acde047978546df0c844",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "xenograft",
+            "location": "characteristics[xenograft] rows 1-20 (column missing; characteristics[xenograft host organism] used)",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows 1-20",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease_detail",
+            "location": "characteristics (MYCN status / risk group) rows 1-20",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_name",
+            "location": "source name rows 1-20",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "b44a8666641c36ec7808de8c9a35a6001d24b4bb54a5d2e1d2deb3d5ba2c2fac",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "oncology-metadata",
+            "version": "1.0.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8048,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.4167,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9286,
+          "design.checks": false,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9062,
+          "reserved.not_available": 0.05
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "235ba3594a3b73b343640b2f60dd6f5b1905382e3452bc9d5be9f22e66a770aa",
+        "evidence_sha256": "f0f2d80cdd575d9d11906f9b40d0f8412353730ceab45effcbf1ef0d376dd68e"
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T03:40:12Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g3a7b3ac",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "b44a8666641c36ec7808de8c9a35a6001d24b4bb54a5d2e1d2deb3d5ba2c2fac",
+      "sha256_after": "92b25c3b9ab882207d769d0d9834950a4d229195a14f1b4ad54c65f9dca3219b",
+      "evidence_sha256": "76e97c27fd2cea60677afb96b837ac9b70a826a97def62cfffb7ce72b64edf00",
+      "changes": {
+        "columns": [
+          "characteristics[genotype]",
+          "characteristics[clinical data]",
+          "characteristics[xenograft]",
+          "characteristics[xenograft host organism]"
+        ],
+        "cells_changed": 80,
+        "runs": [
+          "161028_LA_1_FASPC18_x10_01.raw",
+          "161028_LA_2_FASPC18_x10_01.raw",
+          "161028_LA_3_FASPC18_x10_01.raw",
+          "161028_LA_4_FASPC18_x10_01.raw",
+          "161028_LA_5_FASPC18_x10_01.raw",
+          "161028_LA_6_FASPC18_x10_01.raw",
+          "161028_LA_7_FASPC18_x10_01.raw",
+          "161028_LA_8_FASPC18_x10_01.raw",
+          "161028_LA_9_FASPC18_x10_01.raw",
+          "161028_LA_10_FASPC18_x10_01.raw",
+          "170120_FL_Sample1_01.raw",
+          "170120_FL_Sample2_01.raw",
+          "170120_FL_Sample3_01.raw",
+          "170120_FL_Sample4_01.raw",
+          "170120_FL_Sample5_01.raw",
+          "170120_FL_Sample6_01.raw",
+          "170120_FL_Sample7_01.raw",
+          "170120_FL_Sample8_01.raw",
+          "170120_FL_Sample9_01.raw",
+          "170120_FL_Sample10_01.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[genotype]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[genotype]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[genotype]",
+            "from": null,
+            "to": "MYCN non-amplified",
+            "cells": 20,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[clinical data]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[clinical data]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[clinical data]",
+            "from": null,
+            "to": "high-risk neuroblastoma",
+            "cells": 20,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[xenograft]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[xenograft]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[xenograft]",
+            "from": null,
+            "to": "neuroblastoma patient-derived orthotopic xenograft grown in immunodeficient NSG mice",
+            "cells": 20,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[xenograft host organism]",
+            "header": true,
+            "from": "characteristics[xenograft host organism]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[xenograft host organism]",
+            "from": "Mus musculus",
+            "to": null,
+            "cells": 20,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T04:13:40Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gae22a7b",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "92b25c3b9ab882207d769d0d9834950a4d229195a14f1b4ad54c65f9dca3219b",
+      "sha256_after": "92b25c3b9ab882207d769d0d9834950a4d229195a14f1b4ad54c65f9dca3219b",
+      "evidence_sha256": "76e97c27fd2cea60677afb96b837ac9b70a826a97def62cfffb7ce72b64edf00",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "2d22b5a81529832cc755ed6dc13f877c6fb7df5bb3b91f6c509482ecb64c2242",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "xenograft",
+            "location": "characteristics[xenograft] rows 1-20",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "claim comment[collision energy]; limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_name",
+            "location": "source name rows 1-20",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
