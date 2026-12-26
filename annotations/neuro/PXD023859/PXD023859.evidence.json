@@ -1,0 +1,391 @@
+{
+  "artifact_sha256": "a2f31ca7bb1959aaeeb039e47991c3f75623fb4169cd915998334cec27437b05",
+  "schema_version": 1,
+  "artifact": "PXD023859.sdrf.tsv",
+  "dataset": "PXD023859",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD023859"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC8317211 (doi:10.3389/fnmol.2021.657064); local evidence/manuscript.txt"
+    },
+    {
+      "id": "fig1",
+      "kind": "publication",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8317211.1/fnmol-14-657064-g001.jpg; local evidence/supp_xlsx/fig1.jpg"
+    },
+    {
+      "id": "table1",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8317211.1/Table_1.xlsx; local evidence/supp_xlsx/Table_1.xlsx"
+    },
+    {
+      "id": "mq",
+      "kind": "search-output",
+      "location": "PRIDE PXD023859: VTA_subchonic.txt, NAc_Subchronic.txt, VTA_chronic.txt, NAc_Chronic.txt (MaxQuant protein groups); local evidence/dl/"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "PRIDE PXD023859 raw files, header and embedded instrument method read by HTTP range (work/rawhdr.py, work/dates.py, work/dates.txt)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "PRIDE PXD023859 file list; local evidence/files.json"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "EBI OLS4 lookups through sdrf-tools ols"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics/TERMS.tsv and templates ms-proteomics 2.0.0, vertebrates 1.1.0"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name (all rows)",
+      "value": "<cohort>_<region>_<sample>",
+      "source_ids": [
+        "fig1",
+        "table1"
+      ],
+      "evidence": "Sample labels FC1-FC4, FN1-FN4, MC1-MC4, MN1-MN4, Pool A-D are those of Figure 1B and of the column names of Supplementary Table 1 (FC1-Expt1 ... RF4-Expt2); prefixed by cohort and region. No source states that VTA and NAc samples with the same number come from the same mouse, so no individual is assumed."
+    },
+    {
+      "location": "comment[label] (all rows)",
+      "value": "TMT10plex channels",
+      "source_ids": [
+        "fig1",
+        "table1",
+        "mq"
+      ],
+      "evidence": "Figure 1B: 126 Pool A/C, 127N FC-1/FC-3, 127C FC-2/FC-4, 128N FN-1/FN-3, 128C FN-2/FN-4, 129N MC-1/MC-3, 129C MC-2/MC-4, 130N MN-1/MN-3, 130C MN-2/MN-4, 131 Pool B/D. Checked for all four experiments: the Supplementary Table 1 non-normalized values of each sample column equal the deposited MaxQuant 'Reporter intensity corrected i <experiment>' column of the same position (i=0..9) for most proteins, and no other column (work/match.py)."
+    },
+    {
+      "location": "comment[data file] (all rows)",
+      "value": "40 raw files",
+      "source_ids": [
+        "files",
+        "fig1",
+        "mq"
+      ],
+      "evidence": "Five fractions (suffix A-E) for each of set 1 and set 2 of VTA and NAc, sub-chronic and chronic (8 sets, 40 files). Set1/Set2 of the file name is matched to Expt1/Expt2 (Figure 1B rows 1 and 2) by number. The ten files without 'Lee'/'Chronic' in the name (OTF19-0126..0180_VTA_Set*) are assigned to chronic VTA because the other three experiments are named in their files; they were acquired in January 2019, the other thirty in January 2020."
+    },
+    {
+      "location": "comment[fraction identifier] (all rows)",
+      "value": "1-5",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "High-pH fractions pooled into five (Methods 2.6); A-E of the file name numbered 1-5."
+    },
+    {
+      "location": "assay name (all rows)",
+      "value": "raw file stem",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Derived from the data file name."
+    },
+    {
+      "location": "technology type (all rows)",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "LC-MS/MS/MS."
+    },
+    {
+      "location": "characteristics[sample type] (all rows)",
+      "value": "study sample; reference sample",
+      "source_ids": [
+        "paper",
+        "fig1"
+      ],
+      "evidence": "Eight experimental channels and two pooled reference channels per set."
+    },
+    {
+      "location": "characteristics[organism] (all rows)",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Male and female mice."
+    },
+    {
+      "location": "characteristics[organism part] (all rows)",
+      "value": "ventral tegmental area (UBERON:0002691); shell of nucleus accumbens (UBERON:0012171)",
+      "source_ids": [
+        "paper",
+        "ols",
+        "files"
+      ],
+      "evidence": "1 mm punches of NAc shell- and VTA-enriched regions; region per file from the file name."
+    },
+    {
+      "location": "characteristics[material type] (all rows)",
+      "value": "tissue",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Brain tissue punches, whole tissue homogenates."
+    },
+    {
+      "location": "characteristics[disease] (all rows)",
+      "value": "normal",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Wild-type mice with no disease model; nicotine exposure is a treatment."
+    },
+    {
+      "location": "characteristics[developmental stage] (all rows)",
+      "value": "adult",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Obtained at 9-11 weeks of age; treatment began at 10-12 weeks."
+    },
+    {
+      "location": "characteristics[strain or breed] (all rows)",
+      "value": "C3H/HeJ (sub-chronic); C57BL/6J (chronic)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods, Animals. The paper writes C57Bl/6J and once C567BL/6J (typo in the Figure 1 caption)."
+    },
+    {
+      "location": "characteristics[sex] (all rows)",
+      "value": "female; male; not available for pools",
+      "source_ids": [
+        "fig1",
+        "table1",
+        "paper"
+      ],
+      "evidence": "FC/FN female, MC/MN male. Pools mix both sexes."
+    },
+    {
+      "location": "characteristics[biological replicate] (all rows)",
+      "value": "1-4; pooled",
+      "source_ids": [
+        "fig1"
+      ],
+      "evidence": "Replicate numbers of Figure 1B."
+    },
+    {
+      "location": "characteristics[pooled sample] (all rows)",
+      "value": "not pooled; SN=<eight set members>",
+      "source_ids": [
+        "paper",
+        "fig1"
+      ],
+      "evidence": "2 pooled controls generated by mixing equal amounts of all 8 samples used in each run."
+    },
+    {
+      "location": "characteristics[treatment] (all rows)",
+      "value": "nicotine; saline (sub-chronic control); saccharin (chronic control); not applicable for pools",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Sub-chronic: subcutaneous nicotine or saline in CPP training. Chronic: nicotine in 2% saccharin drinking water for 21 days plus 24 h withdrawal; control 0.2% tartaric acid in 2% saccharin."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] (all rows)",
+      "value": "Data-dependent acquisition (PRIDE:0000627)",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "Data dependent MS2 and SPS-MS3 in the embedded method."
+    },
+    {
+      "location": "comment[instrument] (all rows)",
+      "value": "Orbitrap Fusion (MS:1002416)",
+      "source_ids": [
+        "raw",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Embedded method summary of the raw files reads 'Orbitrap Fusion Method Summary' (read for one file of each experiment); Methods say Orbitrap Fusion Tribrid; the PRIDE instrument field says Orbitrap Fusion Lumos.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw",
+            "value": "Orbitrap Fusion (MS:1002416)"
+          },
+          {
+            "source_id": "paper",
+            "value": "Orbitrap Fusion (MS:1002416)"
+          },
+          {
+            "source_id": "pride",
+            "value": "Orbitrap Fusion Lumos"
+          }
+        ],
+        "chosen": "Orbitrap Fusion (MS:1002416)",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Orbitrap Fusion Lumos"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw file and the Methods outrank the PRIDE dropdown."
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] (all rows)",
+      "value": "Trypsin (MS:1001251)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Trypsin, up to two missed cleavages."
+    },
+    {
+      "location": "comment[modification parameters] (all rows)",
+      "value": "Carbamidomethyl C fixed; TMT6plex K and N-term fixed; Oxidation M and Acetyl protein N-term variable",
+      "source_ids": [
+        "paper",
+        "mq"
+      ],
+      "evidence": "Methods: oxidized methionine and protein N-term acetylation variable, carbamidomethyl fixed, MaxQuant reporter ion MS3 10plex TMT. The TMT tag sites (K and peptide N-term) follow from that isobaric-label setting; no parameter file is deposited."
+    },
+    {
+      "location": "comment[dissociation method] (all rows)",
+      "value": "collision-induced dissociation",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "MS2 CID 35% (identification); MS3 HCD 65% for the reporter ions."
+    },
+    {
+      "location": "comment[collision energy] (all rows)",
+      "value": "35 NCE;65 NCE",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Embedded method: MS2 CID Collision Energy (%) = 35; MS3 HCD = 65."
+    },
+    {
+      "location": "comment[ms2 mass analyzer] (all rows)",
+      "value": "linear ion trap (MS:1000291)",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "MS2 detector type IonTrap."
+    },
+    {
+      "location": "comment[fractionation method] (all rows)",
+      "value": "High-pH reversed-phase chromatography (hpHRP)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods 2.6."
+    },
+    {
+      "location": "comment[ms1 scan range] (all rows)",
+      "value": "380m/z-1580m/z",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Embedded method: Scan Range (m/z) = 380-1580."
+    },
+    {
+      "location": "comment[acquisition date] (all rows)",
+      "value": "per file, 2019-01-14 to 2020-01-14",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Creation time in the header of each of the 40 raw files."
+    },
+    {
+      "location": "comment[sdrf version] (all rows)",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification version."
+    },
+    {
+      "location": "comment[sdrf template] (all rows)",
+      "value": "ms-proteomics v2.0.0; vertebrates v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Templates passed to sdrf-tools build."
+    },
+    {
+      "location": "comment[sdrf annotation tool] (all rows)",
+      "value": "sdrf-skills v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Plugin version of the tool used."
+    },
+    {
+      "location": "factor value[organism part] (all rows)",
+      "value": "mirrors characteristics[organism part]",
+      "source_ids": [
+        "paper",
+        "fig1"
+      ],
+      "evidence": "Compared variable; copied from characteristics[organism part]. Strain is confounded with the nicotine regimen (sub-chronic vs chronic)."
+    },
+    {
+      "location": "factor value[sex] (all rows)",
+      "value": "mirrors characteristics[sex]",
+      "source_ids": [
+        "paper",
+        "fig1"
+      ],
+      "evidence": "Compared variable; copied from characteristics[sex]. Strain is confounded with the nicotine regimen (sub-chronic vs chronic)."
+    },
+    {
+      "location": "factor value[treatment] (all rows)",
+      "value": "mirrors characteristics[treatment]",
+      "source_ids": [
+        "paper",
+        "fig1"
+      ],
+      "evidence": "Compared variable; copied from characteristics[treatment]. Strain is confounded with the nicotine regimen (sub-chronic vs chronic)."
+    },
+    {
+      "location": "factor value[strain or breed] (all rows)",
+      "value": "mirrors characteristics[strain or breed]",
+      "source_ids": [
+        "paper",
+        "fig1"
+      ],
+      "evidence": "Compared variable; copied from characteristics[strain or breed]. Strain is confounded with the nicotine regimen (sub-chronic vs chronic)."
+    }
+  ],
+  "limitations": [
+    "No MaxQuant parameter file or experimental design is deposited. Precursor and fragment tolerances are not given; the paper says unchanged MaxQuant defaults, and the two tolerance columns are left out rather than filled from defaults.",
+    "Set1/Set2 (file names) to Expt1/Expt2 (MaxQuant output) rests on the matching numbers; no source lists raw files per experiment.",
+    "Assignment of the ten OTF19-01xx VTA files to the chronic experiment is by elimination from the file names.",
+    "TMT reagent lot and isotope correction are not reported. Age per mouse is not reported.",
+    "The nicotine dose and regimen differ between cohorts; characteristics[treatment] carries only nicotine/saline/saccharin."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[data file]",
+      "reason": "Chronic VTA file set assigned by elimination; Set number to experiment number by name",
+      "candidate_sources": [
+        "MaxQuant mqpar.xml or summary.txt from the authors"
+      ]
+    }
+  ]
+}

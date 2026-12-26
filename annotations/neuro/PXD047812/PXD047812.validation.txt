@@ -1,0 +1,31 @@
+$ parse_sdrf validate-sdrf -s PXD047812.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: barium chloride in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: NEDH in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 4 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD047812.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD047812.sdrf.tsv -t2
+PROCESSING: ../../PXD047812.sdrf.tsv
+Factor columns: ['factor value[bait]', 'factor value[genotype]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sample material]']
+Conditions (6): dict_keys(['GFP-DDHD2|wild type|none', 'GFP-DDHD2|wild type|barium chloride', 'none|wild type|not available', 'STXBP1-GFP|STXBP1/2 double knockout|none', 'STXBP1-GFP|STXBP1/2 double knockout|barium chloride', 'none|STXBP1/2 double knockout|not available'])
+Files per condition: dict_values([1, 1, 1, 1, 1, 1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 6 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+SUCCESS (WARNINGS=2): ../../PXD047812.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD047812.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD047812.sdrf.tsv --record evidence/pride.json --accession PXD047812
+PXD047812: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Mus musculus and never Rattus norvegicus  [declared 'Rattus norvegicus']
+exit 1
