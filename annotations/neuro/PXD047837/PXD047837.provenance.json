@@ -69,6 +69,145 @@
           }
         ]
       }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T21:44:35Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g44160bf",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "a8373b096a15e69a20227f29b5a9c224539fad369e211ddfae550c346ef2484d",
+      "sha256_after": "3b3a19ad35fab3408e86ad17c94572a2650f0a820ab8f9308e892555d44f40a1",
+      "evidence_sha256": "26660f69727d60341a0ee2bba46b737550e9b642cf8bff8203d7b07a36be2e06",
+      "changes": {
+        "columns": [
+          "characteristics[dose]",
+          "factor value[dose]"
+        ],
+        "cells_changed": 156,
+        "runs": [
+          "ZN_phospho_9plex_Fr1_14811.raw",
+          "ZN_phospho_9plex_Fr2_14812.raw",
+          "ZN_phospho_9plex_Fr3_14813.raw",
+          "ZN_phospho_9plex_Fr4_14814.raw",
+          "ZN_phospho_9plex_Fr5_14815.raw",
+          "ZN_phospho_9plex_Fr6_14816.raw",
+          "ZN_phospho_9plex_Fr7_14818.raw",
+          "ZN_phospho_9plex_Fr8_14819.raw",
+          "ZN_phospho_9plex_Fr9_14820.raw",
+          "ZN_phospho_9plex_Fr10_14830.raw",
+          "ZN_phospho_9plex_Fr11_14831.raw",
+          "ZN_phospho_9plex_Fr12_14832.raw",
+          "ZN_phospho_9plex_Fr8_rerun_14829.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[dose]",
+            "from": "0 nM",
+            "to": "0.01%",
+            "cells": 78,
+            "runs": [
+              "ZN_phospho_9plex_Fr1_14811.raw",
+              "ZN_phospho_9plex_Fr2_14812.raw",
+              "ZN_phospho_9plex_Fr3_14813.raw",
+              "ZN_phospho_9plex_Fr4_14814.raw",
+              "ZN_phospho_9plex_Fr5_14815.raw",
+              "ZN_phospho_9plex_Fr6_14816.raw",
+              "ZN_phospho_9plex_Fr7_14818.raw",
+              "ZN_phospho_9plex_Fr8_14819.raw",
+              "ZN_phospho_9plex_Fr9_14820.raw",
+              "ZN_phospho_9plex_Fr10_14830.raw",
+              "ZN_phospho_9plex_Fr11_14831.raw",
+              "ZN_phospho_9plex_Fr12_14832.raw",
+              "ZN_phospho_9plex_Fr8_rerun_14829.raw"
+            ],
+            "reason": {
+              "note": "PR 9595 review: paper Methods give vehicle DMSO 0.01%"
+            }
+          },
+          {
+            "column": "factor value[dose]",
+            "from": "0 nM",
+            "to": "0.01%",
+            "cells": 78,
+            "runs": [
+              "ZN_phospho_9plex_Fr1_14811.raw",
+              "ZN_phospho_9plex_Fr2_14812.raw",
+              "ZN_phospho_9plex_Fr3_14813.raw",
+              "ZN_phospho_9plex_Fr4_14814.raw",
+              "ZN_phospho_9plex_Fr5_14815.raw",
+              "ZN_phospho_9plex_Fr6_14816.raw",
+              "ZN_phospho_9plex_Fr7_14818.raw",
+              "ZN_phospho_9plex_Fr8_14819.raw",
+              "ZN_phospho_9plex_Fr9_14820.raw",
+              "ZN_phospho_9plex_Fr10_14830.raw",
+              "ZN_phospho_9plex_Fr11_14831.raw",
+              "ZN_phospho_9plex_Fr12_14832.raw",
+              "ZN_phospho_9plex_Fr8_rerun_14829.raw"
+            ],
+            "reason": {
+              "note": "PR 9595 review: paper Methods give vehicle DMSO 0.01%"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T22:04:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g122ace8",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "3b3a19ad35fab3408e86ad17c94572a2650f0a820ab8f9308e892555d44f40a1",
+      "sha256_after": "3b3a19ad35fab3408e86ad17c94572a2650f0a820ab8f9308e892555d44f40a1",
+      "evidence_sha256": "26660f69727d60341a0ee2bba46b737550e9b642cf8bff8203d7b07a36be2e06",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "5e89e468729bd8dbbd0d000de9340ff174fcb400249514f68ae1cf9713d78c30",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "vehicle_dose",
+            "location": "characteristics[dose]/factor value[dose], rows with compound dimethyl sulfoxide",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment_duration",
+            "location": "columns (no exposure duration / time after irradiation)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "fragmentation",
+            "location": "comment[dissociation method]/comment[collision energy] rows 1-117",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_conflict",
+            "location": "comment[modification parameters] claim c40; source mzid",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
     }
   ]
 }

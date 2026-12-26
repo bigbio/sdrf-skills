@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "0533a83df434d83cf4029e027a3abe836bcd5fa789c4520f4ba3ee19e72d873d",
+  "artifact_sha256": "dfb6e984b729656ebd08b1d714a1586b75588dea0cde4a5a6fc13740e116ede1",
   "schema_version": 1,
   "artifact": "PXD045187.sdrf.tsv",
   "dataset": "PXD045187",
@@ -176,7 +176,7 @@
         "files",
         "paper"
       ],
-      "evidence": "Index chosen to separate the three digests of one donor sample; they are not repeat injections"
+      "evidence": "Index chosen to separate the three digests of one donor sample; they are not repeat injections. SDRF has no digest dimension, and without distinct values the three rows would repeat the row coordinate (source name, biological replicate, technical replicate, fraction, label); the digest is given by comment[cleavage agent details]."
     },
     {
       "location": "comment[fraction identifier] rows 1-9",
@@ -222,14 +222,6 @@
         "params"
       ],
       "evidence": "LysC pre-digest then trypsin; chymotrypsin; LysC pre-digest then AspN; search enzymes per digest"
-    },
-    {
-      "location": "comment[precursor mass tolerance] rows 1-9",
-      "value": "20 ppm",
-      "source_ids": [
-        "params"
-      ],
-      "evidence": "precursor_true_tolerance 20 ppm (open search window -150 to +500 Da)"
     },
     {
       "location": "comment[fragment mass tolerance] rows 1-9",
@@ -297,6 +289,7 @@
     "The three digests of one donor are separated by comment[technical replicate] 1-3; they are different digestions, not technical replicates.",
     "Sample 2 carries a heterozygous pathogenic CEP290 variant (paper); donors are healthy and annotated normal.",
     "Acquisition date and collision energy ramp (20-59 eV) are not annotated; only one run header was read.",
-    "The open search allows any mass shift within -150..+500 Da; only the listed fixed and variable modifications are annotated."
+    "The open search allows any mass shift within -150..+500 Da; only the listed fixed and variable modifications are annotated.",
+    "comment[precursor mass tolerance] is left out: the searches were open searches with a precursor window of -150 to +500 Da (the .params files also set precursor_true_tolerance 20 ppm), which the column cannot express."
   ]
 }

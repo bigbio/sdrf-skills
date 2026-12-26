@@ -55,6 +55,104 @@
           }
         ]
       }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T21:44:35Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g44160bf",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "0533a83df434d83cf4029e027a3abe836bcd5fa789c4520f4ba3ee19e72d873d",
+      "sha256_after": "dfb6e984b729656ebd08b1d714a1586b75588dea0cde4a5a6fc13740e116ede1",
+      "evidence_sha256": "90cc2bd33342860daf18b093e6334f69e7428d0c40690371d0acdcf2b1dc220c",
+      "changes": {
+        "columns": [
+          "comment[precursor mass tolerance]"
+        ],
+        "cells_changed": 9,
+        "runs": [
+          "sample1_trypsin.d.zip",
+          "sample1_chymotrypsin.d.zip",
+          "sample1_aspnlysc.d.zip",
+          "sample2_trypsin.d.zip",
+          "sample2_chymotrypsin.d.zip",
+          "sample2_aspnlysc.d.zip",
+          "sample3_trypsin.d.zip",
+          "sample3_chymotrypsin.d.zip",
+          "sample3_aspnlysc.d.zip"
+        ],
+        "values": [
+          {
+            "column": "comment[precursor mass tolerance]",
+            "header": true,
+            "from": "comment[precursor mass tolerance]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "note": "PR 9560 review: open search window cannot be expressed, column left out"
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": "20 ppm",
+            "to": null,
+            "cells": 9,
+            "reason": {
+              "note": "PR 9560 review: open search window cannot be expressed, column left out"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T22:04:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g122ace8",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "dfb6e984b729656ebd08b1d714a1586b75588dea0cde4a5a6fc13740e116ede1",
+      "sha256_after": "dfb6e984b729656ebd08b1d714a1586b75588dea0cde4a5a6fc13740e116ede1",
+      "evidence_sha256": "90cc2bd33342860daf18b093e6334f69e7428d0c40690371d0acdcf2b1dc220c",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "f11d45ae75a196ebd167b90c80c8d8a4c9591837bd3034c1bc8f3f8824071f58",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "missing column comment[precursor mass tolerance]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicate_structure",
+            "location": "comment[technical replicate] rows 1-9",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "comment[instrument] rows 1-9",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
     }
   ]
 }

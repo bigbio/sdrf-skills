@@ -1,16 +1,9 @@
-$ parse_sdrf validate-sdrf -s PXD045187.sdrf.tsv -t ms-proteomics -t human
-Everything seems to be fine. Well done.
+$ parse_sdrf validate-sdrf -s PXD045187.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
 exit 0
 $ sdrf-tools structure PXD045187.sdrf.tsv
 Structure OK: acquisition, template declaration and column order are consistent.
-exit 0
-$ sdrf-tools reconcile PXD045187.sdrf.tsv --record evidence/pride.json --accession PXD045187
-PXD045187: every annotated value agrees with the deposit record.
-exit 0
-$ sdrf-tools rules PXD045187.sdrf.tsv --record evidence/pride.json --files evidence/files.json
-## Curation rules (sdrf-tools rules)
-
-No finding: organism part and label follow the curation rules.
 exit 0
 $ parse_sdrf convert-openms -s PXD045187.sdrf.tsv -t2
 PROCESSING: ../../PXD045187.sdrf.tsv
@@ -18,7 +11,16 @@ Factor columns: []
 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
 Conditions (3): dict_keys(['Homo sapiens|retinal neural layer|not available|1|not pooled|normal|tissue|not available|59Y|male|adult|donor1', 'Homo sapiens|retinal neural layer|not available|2|not pooled|normal|tissue|not available|63Y|male|adult|donor2', 'Homo sapiens|retinal neural layer|not available|3|not pooled|normal|tissue|not available|58Y|female|adult|donor3'])
 Files per condition: dict_values([3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 9 times.
 WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 9 times.
 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 9 times.
-SUCCESS (WARNINGS=2): ../../PXD045187.sdrf.tsv
+SUCCESS (WARNINGS=3): ../../PXD045187.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD045187.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD045187.sdrf.tsv --record evidence/pride.json --accession PXD045187
+PXD045187: every annotated value agrees with the deposit record.
 exit 0

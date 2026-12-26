@@ -76,6 +76,118 @@
           }
         ]
       }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T21:44:35Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g44160bf",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "f4bfa2a2e1ff6741c2d6b3d8db1a86c089344f7887f90c7f598da764e357bd32",
+      "sha256_after": "5ac1df6155d18be5a1b3b9cad4a777a44a4887211181b19085e9a7269b6f3a48",
+      "evidence_sha256": "3c6bdc541d3e1727ecc519e0eb22f715f581de776e20dff071bc260e58d0b09d",
+      "changes": {
+        "columns": [
+          "characteristics[dose]",
+          "factor value[dose]"
+        ],
+        "cells_changed": 8,
+        "runs": [
+          "03189_GA2_P036521_B00_A00_R1.raw",
+          "03189_GB2_P036522_B00_A00_R1.raw",
+          "03189_GC3_P036531_B00_A00_R2.raw",
+          "03189_GD3_P036532_B00_A00_R1.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[dose]",
+            "from": "0 nM",
+            "to": "not available",
+            "cells": 4,
+            "runs": [
+              "03189_GA2_P036521_B00_A00_R1.raw",
+              "03189_GB2_P036522_B00_A00_R1.raw",
+              "03189_GC3_P036531_B00_A00_R2.raw",
+              "03189_GD3_P036532_B00_A00_R1.raw"
+            ],
+            "reason": {
+              "note": "PR 9598 review: DMSO concentration not stated; 0 nM described the absent inhibitor"
+            }
+          },
+          {
+            "column": "factor value[dose]",
+            "from": "0 nM",
+            "to": "not available",
+            "cells": 4,
+            "runs": [
+              "03189_GA2_P036521_B00_A00_R1.raw",
+              "03189_GB2_P036522_B00_A00_R1.raw",
+              "03189_GC3_P036531_B00_A00_R2.raw",
+              "03189_GD3_P036532_B00_A00_R1.raw"
+            ],
+            "reason": {
+              "note": "PR 9598 review: DMSO concentration not stated; 0 nM described the absent inhibitor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T22:04:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g122ace8",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "5ac1df6155d18be5a1b3b9cad4a777a44a4887211181b19085e9a7269b6f3a48",
+      "sha256_after": "5ac1df6155d18be5a1b3b9cad4a777a44a4887211181b19085e9a7269b6f3a48",
+      "evidence_sha256": "3c6bdc541d3e1727ecc519e0eb22f715f581de776e20dff071bc260e58d0b09d",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "46189128e07819124b8e2e781e4fc8a7301918a2295b0146414d6107d44c6019",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "series_controls",
+            "location": "characteristics of rows SH-SY5Y_{XMU-MP-1,Luteolin}_{DMSO,PDofPD}",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "missing column comment[technical replicate]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "lysate_treatment",
+            "location": "characteristics[compound], characteristics[exposure duration]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_conflict",
+            "location": "characteristics[disease] claim c10",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
     }
   ]
 }

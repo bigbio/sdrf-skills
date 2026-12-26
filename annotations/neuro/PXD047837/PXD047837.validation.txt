@@ -1,25 +1,26 @@
-$ parse_sdrf validate-sdrf -s PXD047837.sdrf.tsv -t ms-proteomics -t human -t cell-lines
-Everything seems to be fine. Well done.
-exit=0
+$ parse_sdrf validate-sdrf -s PXD047837.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
 $ sdrf-tools structure PXD047837.sdrf.tsv
 Structure OK: acquisition, template declaration and column order are consistent.
-exit=0
-$ parse_sdrf convert-openms -s ../../PXD047837.sdrf.tsv -t2
+exit 0
+$ parse_sdrf convert-openms -s PXD047837.sdrf.tsv -t2
 PROCESSING: ../../PXD047837.sdrf.tsv
 Factor columns: ['factor value[compound]', 'factor value[dose]', 'factor value[radiation dose]']
 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[culture medium]']
-Conditions (3): dict_keys(['dimethyl sulfoxide|0 nM|0 Gy', 'dimethyl sulfoxide|0 nM|6 Gy', 'AZD1390|100 nM|6 Gy'])
+Conditions (3): dict_keys(['dimethyl sulfoxide|0.01%|0 Gy', 'dimethyl sulfoxide|0.01%|6 Gy', 'AZD1390|100 nM|6 Gy'])
 Files per condition: dict_values([39, 39, 39])
 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 117 times.
 SUCCESS (WARNINGS=1): ../../PXD047837.sdrf.tsv
-exit=0
+exit 0
 $ sdrf-tools rules PXD047837.sdrf.tsv --record evidence/pride.json --files evidence/files.json
 ## Curation rules (sdrf-tools rules)
 
 No finding: organism part and label follow the curation rules.
-exit=0
+exit 0
 $ sdrf-tools reconcile PXD047837.sdrf.tsv --record evidence/pride.json --accession PXD047837
 PXD047837: 1 value(s) disagree with the deposit record:
 
   BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin' but the record's digest names Lys-C
-exit=1
+exit 1
