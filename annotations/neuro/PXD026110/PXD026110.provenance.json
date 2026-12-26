@@ -1,0 +1,176 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD026110",
+  "artifact": "PXD026110.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T13:18:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g1edd6a4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "fbbcae8c3c61387ae991354a9189b6d66d3713d3690bbfdec8543aa8b18c8d96",
+      "evidence_sha256": "caae9b8e2faa10f9013f4fb8d557c4b87c0568f18883641fa394311dd033e76e"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T13:29:35Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g4402055",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "fbbcae8c3c61387ae991354a9189b6d66d3713d3690bbfdec8543aa8b18c8d96",
+      "sha256_after": "fbbcae8c3c61387ae991354a9189b6d66d3713d3690bbfdec8543aa8b18c8d96",
+      "evidence_sha256": "caae9b8e2faa10f9013f4fb8d557c4b87c0568f18883641fa394311dd033e76e",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "656c3091164149f2f4bdc379d2471efd4353287f25cd7e4b67c600fa6c05ed75",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "culture_medium",
+            "location": "characteristics[culture medium] rows 1-8",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest unavailable[0], claims for modifications and cleavage",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] rows 1-8",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T13:38:01Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ge590a5e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "fbbcae8c3c61387ae991354a9189b6d66d3713d3690bbfdec8543aa8b18c8d96",
+      "sha256_after": "f628f658bdeaa2ac3a214e765c32d103e547d3236d3998e124b1ce06d8ac36d1",
+      "evidence_sha256": "ba572547a29a0e1f6e343d65d65b9918c58a5d541b1c5ddec5cad7e88bcea08d",
+      "changes": {
+        "columns": [
+          "characteristics[culture medium]",
+          "comment[proteomics data acquisition method]"
+        ],
+        "cells_changed": 16,
+        "runs": [
+          "20210323_002_S285769_EtOH_500cells_DIA_Rep1_S2-A1_1_1500.d.zip",
+          "20210323_006_S285769_EtOH_500cells_DIA_Rep2_S2-A2_1_1504.d.zip",
+          "20210323_009_S285769_EtOH_500cells_DIA_Rep3_S2-A3_1_1507.d.zip",
+          "20210323_012_S285769_EtOH_500cells_DIA_Rep4_S2-A4_1_1510.d.zip",
+          "20210323_003_S285771_CER_24h_500cells_DIA_Rep1_S2-B1_1_1501.d.zip",
+          "20210323_005_S285771_CER_24h_500cells_DIA_Rep2_S2-B2_1_1503.d.zip",
+          "20210323_010_S285771_CER_24h_500cells_DIA_Rep3_S2-B3_1_1508.d.zip",
+          "20210323_011_S285771_CER_24h_500cells_DIA_Rep4_S2-B4_1_1509.d.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[culture medium]",
+            "from": "not available",
+            "to": "DMEM/F12 supplemented with N2, B27, NEAA, 2-mercaptoethanol, insulin, penicillin and streptomycin",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "SI Appendix differentiation medium"
+            }
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+            "to": "NT=diaPASEF;AC=PRIDE:0000650",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "note": "SI Appendix states diaPASEF"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T14:12:08Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge4198f2",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f628f658bdeaa2ac3a214e765c32d103e547d3236d3998e124b1ce06d8ac36d1",
+      "sha256_after": "f628f658bdeaa2ac3a214e765c32d103e547d3236d3998e124b1ce06d8ac36d1",
+      "evidence_sha256": "ba572547a29a0e1f6e343d65d65b9918c58a5d541b1c5ddec5cad7e88bcea08d",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "dba2f70a87c65c6522f2936c17958d380ff54396402857c647799ca0e006e367",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "passage_number",
+            "location": "characteristics[passage number] rows 1-8",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      },
+      "note": "QC metrics omitted: sdrf-tools qc timed out"
+    }
+  ]
+}
