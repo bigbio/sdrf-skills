@@ -1,0 +1,755 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD031022",
+  "artifact": "PXD031022.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T01:47:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g1421d9e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "7616796c51277424362ab3125eab925fe32d4236fcb089277d851cdf27893821",
+      "evidence_sha256": "0becb85468c25f7aeb07d2bbf7a6554a728eb80ee163ec1109013c6a21b1a5cc",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "7616796c51277424362ab3125eab925fe32d4236fcb089277d851cdf27893821",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "targeted-proteomics",
+            "version": "1.0.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8654,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.5,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.9112,
+          "validation": true,
+          "ontology.valid": 0.875,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9375,
+          "reserved.not_available": 0.0475
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "58233e869b60213a47ffc9a867e09b24460a27ed4b73fd134b72199cea9a0725",
+        "evidence_sha256": "0becb85468c25f7aeb07d2bbf7a6554a728eb80ee163ec1109013c6a21b1a5cc"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T03:16:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7a2f48f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "7616796c51277424362ab3125eab925fe32d4236fcb089277d851cdf27893821",
+      "sha256_after": "7616796c51277424362ab3125eab925fe32d4236fcb089277d851cdf27893821",
+      "evidence_sha256": "0becb85468c25f7aeb07d2bbf7a6554a728eb80ee163ec1109013c6a21b1a5cc",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "eeebb9ad0f183a378cad66e6d49a134745752605ce2c9f3c6de9d07804bb4e6f",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[collision energy] all rows",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "cohort",
+            "location": "all rows (no cohort column)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "spiked_compound",
+            "location": "characteristics[spiked compound] all eight columns, QY",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "panel",
+            "location": "comment[panel name]; comment[ms2 mass analyzer]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "study_group",
+            "location": "characteristics[disease] / factor value[disease] mADS rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_conflict",
+            "location": "comment[proteomics data acquisition method]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T03:24:01Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g304b257",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "7616796c51277424362ab3125eab925fe32d4236fcb089277d851cdf27893821",
+      "sha256_after": "be19aed79596921ff1f20fbab74d5c3b69a1af29f069f7e41352fe9bb3cd613c",
+      "evidence_sha256": "14236644f78ce9804939a34dcd647accf7f15215a72e284dc0c019883c4a86b8",
+      "changes": {
+        "columns": [
+          "characteristics[spiked compound]",
+          "characteristics[cohort]",
+          "characteristics[study group]",
+          "comment[collision energy]",
+          "comment[ms2 mass analyzer]",
+          "comment[panel name]"
+        ],
+        "cells_changed": 2366,
+        "runs": [
+          "190719OLc1_CG-1895-QC--PRM_005b.raw",
+          "190719OLc1_CG-1895-k0171--PRM_006.raw",
+          "190719OLc1_CG-1895-k0183--PRM_007.raw",
+          "190719OLc1_CG-1895-k0102--PRM_008.raw",
+          "190719OLc1_CG-1895-k0071--PRM_009.raw",
+          "190719OLc1_CG-1895-k0150--PRM_010.raw",
+          "190719OLc1_CG-1895-k0155--PRM_011.raw",
+          "190719OLc1_CG-1895-k0134--PRM_012.raw",
+          "190719OLc1_CG-1895-k0167--PRM_013.raw",
+          "190719OLc1_CG-1895-k0025--PRM_014.raw",
+          "190719OLc1_CG-1895-k0077--PRM_015.raw",
+          "190719OLc1_CG-1895-k0106--PRM_016.raw",
+          "190719OLc1_CG-1895-QC--PRM_017.raw",
+          "190719OLc1_CG-1895-k0128--PRM_018.raw",
+          "190719OLc1_CG-1895-k0091--PRM_019.raw",
+          "190719OLc1_CG-1895-k0162--PRM_020.raw",
+          "190719OLc1_CG-1895-k0014--PRM_021.raw",
+          "190719OLc1_CG-1895-k0158--PRM_022.raw",
+          "190719OLc1_CG-1895-k0136--PRM_023.raw",
+          "190719OLc1_CG-1895-k0031--PRM_024.raw",
+          "190719OLc1_CG-1895-k0078--PRM_025.raw",
+          "190719OLc1_CG-1895-k0065--PRM_026.raw",
+          "190719OLc1_CG-1895-k0037--PRM_027.raw",
+          "190719OLc1_CG-1895-k0083--PRM_028.raw",
+          "190719OLc1_CG-1895-k0129--PRM_029.raw",
+          "190719OLc1_CG-1895-QC--PRM_030.raw",
+          "190719OLc1_CG-1895-k0027--PRM_031.raw",
+          "190719OLc1_CG-1895-k0033--PRM_032.raw",
+          "190719OLc1_CG-1895-k0180--PRM_033.raw",
+          "190719OLc1_CG-1895-k0101--PRM_034.raw",
+          "190719OLc1_CG-1895-k0186--PRM_035.raw",
+          "190719OLc1_CG-1895-k0166--PRM_036.raw",
+          "190719OLc1_CG-1895-k0145--PRM_037.raw",
+          "190719OLc1_CG-1895-k0114--PRM_038.raw",
+          "190719OLc1_CG-1895-DMS010126--PRM_039.raw",
+          "190719OLc1_CG-1895-k0086--PRM_040.raw",
+          "190719OLc1_CG-1895-k0149--PRM_041.raw",
+          "190719OLc1_CG-1895-k0011--PRM_042.raw",
+          "190719OLc1_CG-1895-QC--PRM_043.raw",
+          "190719OLc1_CG-1895-k0120--PRM_044.raw",
+          "190719OLc1_CG-1895-k0140--PRM_045.raw",
+          "190719OLc1_CG-1895-k0007--PRM_046.raw",
+          "190719OLc1_CG-1895-k0039--PRM_047.raw",
+          "190719OLc1_CG-1895-k0099--PRM_048.raw",
+          "190719OLc1_CG-1895-k0185--PRM_049.raw",
+          "190719OLc1_CG-1895-k0118--PRM_050.raw",
+          "190719OLc1_CG-1895-k0143--PRM_051.raw",
+          "190719OLc1_CG-1895-k0121--PRM_052.raw",
+          "190719OLc1_CG-1895-k0017--PRM_053.raw",
+          "190719OLc1_CG-1895-AIS27--PRM_054.raw",
+          "190719OLc1_CG-1895-AIS30--PRM_055.raw",
+          "190719OLc1_CG-1895-QC--PRM_056.raw",
+          "190719OLc1_CG-1895-AIS07--PRM_058.raw",
+          "190719OLc1_CG-1895-AIS44--PRM_059.raw",
+          "190719OLc1_CG-1895-AIS06--PRM_060.raw",
+          "190719OLc1_CG-1895-AIS70--PRM_062.raw",
+          "190719OLc1_CG-1895-AIS43--PRM_063.raw",
+          "190719OLc1_CG-1895-AIS21--PRM_064.raw",
+          "190719OLc1_CG-1895-AIS16--PRM_067.raw",
+          "190719OLc1_CG-1895-AIS17--PRM_068.raw",
+          "190719OLc1_CG-1895-QC--PRM_069.raw",
+          "190719OLc1_CG-1895-AIS68--PRM_071.raw",
+          "190719OLc1_CG-1895-AIS41--PRM_072.raw",
+          "190719OLc1_CG-1895-AIS57--PRM_073.raw",
+          "190719OLc1_CG-1895-AIS05--PRM_075.raw",
+          "190719OLc1_CG-1895-AIS11--PRM_076.raw",
+          "190719OLc1_CG-1895-AIS49--PRM_077.raw",
+          "190719OLc1_CG-1895-AIS18--PRM_078.raw",
+          "190719OLc1_CG-1895-AIS62--PRM_079b.raw",
+          "190719OLc1_CG-1895-AIS04--PRM_080b.raw",
+          "190719OLc1_CG-1895-QC--PRM_082.raw",
+          "190719OLc1_CG-1895-AIS80--PRM_083.raw",
+          "190719OLc1_CG-1895-AIS13--PRM_084.raw",
+          "190719OLc1_CG-1895-AIS64--PRM_085.raw",
+          "190719OLc1_CG-1895-AIS31--PRM_086.raw",
+          "190719OLc1_CG-1895-k0141--PRM_087.raw",
+          "190719OLc1_CG-1895-k0113--PRM_088.raw",
+          "190719OLc1_CG-1895-k0093--PRM_089.raw",
+          "190719OLc1_CG-1895-k0170--PRM_090.raw",
+          "190719OLc1_CG-1895-k0108--PRM_091.raw",
+          "190719OLc1_CG-1895-k0096--PRM_092.raw",
+          "190719OLc1_CG-1895-k0131--PRM_093.raw",
+          "190719OLc1_CG-1895-k0142--PRM_094.raw",
+          "190719OLc1_CG-1895-QC--PRM_095.raw",
+          "190719OLc1_CG-1895-k0023--PRM_096.raw",
+          "190719OLc1_CG-1895-k0042--PRM_097.raw",
+          "190719OLc1_CG-1895-k0110--PRM_098.raw",
+          "190719OLc1_CG-1895-k0125--PRM_099.raw",
+          "190719OLc1_CG-1895-k0072--PRM_100.raw",
+          "190719OLc1_CG-1895-k0112--PRM_101.raw",
+          "190719OLc1_CG-1895-K0176--PRM_102.raw",
+          "190719OLc1_CG-1895-k0164--PRM_103.raw",
+          "190719OLc1_CG-1895-k0022--PRM_104.raw",
+          "190719OLc1_CG-1895-k0090--PRM_105.raw",
+          "190719OLc1_CG-1895-k0048--PRM_106.raw",
+          "190719OLc1_CG-1895-k0057--PRM_107.raw",
+          "190719OLc1_CG-1895-QC--PRM_108.raw",
+          "190719OLc1_CG-1895-k0004--PRM_109.raw",
+          "190719OLc1_CG-1895-k0085--PRM_110.raw",
+          "190719OLc1_CG-1895-k0005--PRM_111.raw",
+          "190719OLc1_CG-1895-k0010--PRM_112.raw",
+          "190719OLc1_CG-1895-k0163--PRM_113.raw",
+          "190719OLc1_CG-1895-k0066--PRM_114.raw",
+          "190719OLc1_CG-1895-k0172--PRM_115.raw",
+          "190719OLc1_CG-1895-k0154--PRM_116.raw",
+          "190719OLc1_CG-1895-k0064--PRM_117.raw",
+          "190719OLc1_CG-1895-k0184--PRM_118.raw",
+          "190719OLc1_CG-1895-k0124--PRM_119.raw",
+          "190719OLc1_CG-1895-k0067--PRM_120.raw",
+          "190719OLc1_CG-1895-QC--PRM_121.raw",
+          "190719OLc1_CG-1895-k0100--PRM_122.raw",
+          "190719OLc1_CG-1895-k0119--PRM_123.raw",
+          "190719OLc1_CG-1895-K0178--PRM_124.raw",
+          "190719OLc1_CG-1895-k0159--PRM_125.raw",
+          "190719OLc1_CG-1895-k0147--PRM_126.raw",
+          "190719OLc1_CG-1895-k0138--PRM_127.raw",
+          "190719OLc1_CG-1895-k0122--PRM_128.raw",
+          "190719OLc1_CG-1895-k0018--PRM_129.raw",
+          "190719OLc1_CG-1895-k0173--PRM_130.raw",
+          "190719OLc1_CG-1895-k0182--PRM_131.raw",
+          "190719OLc1_CG-1895-k0087--PRM_132.raw",
+          "190719OLc1_CG-1895-k0153--PRM_133.raw",
+          "190719OLc1_CG-1895-QC--PRM_134.raw",
+          "190719OLc1_CG-1895-k0040--PRM_135.raw",
+          "190719OLc1_CG-1895-k0133--PRM_136.raw",
+          "190719OLc1_CG-1895-AIS45--PRM_137.raw",
+          "190719OLc1_CG-1895-AIS48--PRM_138.raw",
+          "190719OLc1_CG-1895-AIS47--PRM_139.raw",
+          "190719OLc1_CG-1895-AIS34--PRM_140.raw",
+          "190719OLc1_CG-1895-AIS82--PRM_141.raw",
+          "190719OLc1_CG-1895-AIS69--PRM_142.raw",
+          "190719OLc1_CG-1895-AIS40--PRM_144.raw",
+          "190719OLc1_CG-1895-AIS85--PRM_145.raw",
+          "190719OLc1_CG-1895-AIS14--PRM_146.raw",
+          "190719OLc1_CG-1895-QC--PRM_147.raw",
+          "190719OLc1_CG-1895-AIS38--PRM_148.raw",
+          "190719OLc1_CG-1895-AIS67--PRM_150.raw",
+          "190719OLc1_CG-1895-AIS51--PRM_151.raw",
+          "190719OLc1_CG-1895-AIS58--PRM_152.raw",
+          "190719OLc1_CG-1895-AIS53--PRM_154.raw",
+          "190719OLc1_CG-1895-AIS52--PRM_155.raw",
+          "190719OLc1_CG-1895-AIS26--PRM_156.raw",
+          "190719OLc1_CG-1895-AIS24--PRM_157.raw",
+          "190719OLc1_CG-1895-AIS08--PRM_158.raw",
+          "190719OLc1_CG-1895-AIS56--PRM_159.raw",
+          "190719OLc1_CG-1895-QC--PRM_160.raw",
+          "190719OLc1_CG-1895-AIS03--PRM_162.raw",
+          "190719OLc1_CG-1895-AIS61--PRM_163.raw",
+          "190719OLc1_CG-1895-AIS02--PRM_164.raw",
+          "190719OLc1_CG-1895-AIS19--PRM_165.raw",
+          "190719OLc1_CG-1895-AIS15--PRM_166.raw",
+          "190719OLc1_CG-1895-AIS79--PRM_167.raw",
+          "190719OLc1_CG-1895-AIS55--PRM_168.raw",
+          "190719OLc1_CG-1895-AIS65--PRM_169.raw",
+          "190719OLc1_CG-1895-AIS59--PRM_170.raw",
+          "190719OLc1_CG-1895-AIS32--PRM_171.raw",
+          "190719OLc1_CG-1895-AIS33--PRM_172.raw",
+          "190719OLc1_CG-1895-QC--PRM_173.raw",
+          "190719OLc1_CG-1895-AIS81--PRM_174.raw",
+          "190719OLc1_CG-1895-AIS23--PRM_175.raw",
+          "190719OLc1_CG-1895-AIS71--PRM_176.raw",
+          "190719OLc1_CG-1895-AIS20--PRM_177.raw",
+          "190719OLc1_CG-1895-k0130--PRM_182.raw",
+          "190719OLc1_CG-1895-QC--PRM_183.raw",
+          "190719OLc1_CG-1895-AIS28--PRM_194.raw",
+          "190719OLc1_CG-1895-AIS88--PRM_195.raw",
+          "190719OLc1_CG-1895-AIS78--PRM_196.raw",
+          "190719OLc1_CG-1895-AIS22--PRM_198.raw",
+          "190719OLc1_CG-1895-AIS29--PRM_200.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 0,
+            "from": "CT=peptide;QY=0.5 fmol/ul;PS=LSQETEALGR;AC=Q02818;CN=NUCB1",
+            "to": "CT=peptide;PS=LSQETEALGR;AC=Q02818;CN=NUCB1",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 1,
+            "from": "CT=peptide;QY=0.5 fmol/ul;PS=ELQQAVLHMEQR;AC=Q02818;CN=NUCB1",
+            "to": "CT=peptide;PS=ELQQAVLHMEQR;AC=Q02818;CN=NUCB1",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 2,
+            "from": "CT=peptide;QY=0.5 fmol/ul;PS=SSIIFAGGDK;AC=Q7Z3B1;CN=NEGR1",
+            "to": "CT=peptide;PS=SSIIFAGGDK;AC=Q7Z3B1;CN=NEGR1",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 3,
+            "from": "CT=peptide;QY=0.5 fmol/ul;PS=VVVNFAPTIQEIK;AC=Q7Z3B1;CN=NEGR1",
+            "to": "CT=peptide;PS=VVVNFAPTIQEIK;AC=Q7Z3B1;CN=NEGR1",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 4,
+            "from": "CT=peptide;QY=0.5 fmol/ul;PS=FLDTGVVQSDR;AC=Q7Z7M0;CN=MEGF8",
+            "to": "CT=peptide;PS=FLDTGVVQSDR;AC=Q7Z7M0;CN=MEGF8",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 5,
+            "from": "CT=peptide;QY=0.5 fmol/ul;PS=IHIMPSLNPDGFEK;AC=P16870;CN=CPE",
+            "to": "CT=peptide;PS=IHIMPSLNPDGFEK;AC=P16870;CN=CPE",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 6,
+            "from": "CT=peptide;QY=0.5 fmol/ul;PS=AASQPGELKDWFVGR;AC=P16870;CN=CPE",
+            "to": "CT=peptide;PS=AASQPGELKDWFVGR;AC=P16870;CN=CPE",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 7,
+            "from": "CT=peptide;QY=0.5 fmol/ul;PS=GESELYTSDTVMQNPQFIK;AC=O75326;CN=SEMA7A",
+            "to": "CT=peptide;PS=GESELYTSDTVMQNPQFIK;AC=O75326;CN=SEMA7A",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 8,
+            "header": true,
+            "from": null,
+            "to": "characteristics[spiked compound]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 8,
+            "from": null,
+            "to": "CT=mixture;QY=37.5 fmol;CN=SIL peptide mixture;CV=Pepscan",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[cohort]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[cohort]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[cohort]",
+            "from": null,
+            "to": "NL",
+            "cells": 92,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[cohort]",
+            "from": null,
+            "to": "CAN",
+            "cells": 62,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[cohort]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 15,
+            "runs": [
+              "190719OLc1_CG-1895-QC--PRM_005b.raw",
+              "190719OLc1_CG-1895-QC--PRM_017.raw",
+              "190719OLc1_CG-1895-QC--PRM_030.raw",
+              "190719OLc1_CG-1895-QC--PRM_043.raw",
+              "190719OLc1_CG-1895-QC--PRM_056.raw",
+              "190719OLc1_CG-1895-QC--PRM_069.raw",
+              "190719OLc1_CG-1895-QC--PRM_082.raw",
+              "190719OLc1_CG-1895-QC--PRM_095.raw",
+              "190719OLc1_CG-1895-QC--PRM_108.raw",
+              "190719OLc1_CG-1895-QC--PRM_121.raw",
+              "190719OLc1_CG-1895-QC--PRM_134.raw",
+              "190719OLc1_CG-1895-QC--PRM_147.raw",
+              "190719OLc1_CG-1895-QC--PRM_160.raw",
+              "190719OLc1_CG-1895-QC--PRM_173.raw",
+              "190719OLc1_CG-1895-QC--PRM_183.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[study group]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[study group]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              }
+            }
+          },
+          {
+            "column": "characteristics[study group]",
+            "from": null,
+            "to": "mADS non-ADEM",
+            "cells": 56,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              }
+            }
+          },
+          {
+            "column": "characteristics[study group]",
+            "from": null,
+            "to": "mADS ADEM",
+            "cells": 50,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              }
+            }
+          },
+          {
+            "column": "characteristics[study group]",
+            "from": null,
+            "to": "POMS",
+            "cells": 48,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              }
+            }
+          },
+          {
+            "column": "characteristics[study group]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 15,
+            "runs": [
+              "190719OLc1_CG-1895-QC--PRM_005b.raw",
+              "190719OLc1_CG-1895-QC--PRM_017.raw",
+              "190719OLc1_CG-1895-QC--PRM_030.raw",
+              "190719OLc1_CG-1895-QC--PRM_043.raw",
+              "190719OLc1_CG-1895-QC--PRM_056.raw",
+              "190719OLc1_CG-1895-QC--PRM_069.raw",
+              "190719OLc1_CG-1895-QC--PRM_082.raw",
+              "190719OLc1_CG-1895-QC--PRM_095.raw",
+              "190719OLc1_CG-1895-QC--PRM_108.raw",
+              "190719OLc1_CG-1895-QC--PRM_121.raw",
+              "190719OLc1_CG-1895-QC--PRM_134.raw",
+              "190719OLc1_CG-1895-QC--PRM_147.raw",
+              "190719OLc1_CG-1895-QC--PRM_160.raw",
+              "190719OLc1_CG-1895-QC--PRM_173.raw",
+              "190719OLc1_CG-1895-QC--PRM_183.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              }
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": "22 NCE;23 NCE;24 NCE;25 NCE;30 NCE;37 NCE;38 NCE",
+            "to": "22 NCE;23 NCE;24 NCE;25 NCE;26 NCE;27 NCE;28 NCE;29 NCE;30 NCE;31 NCE;34 NCE;37 NCE;38 NCE",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[ms2 mass analyzer]",
+            "header": true,
+            "from": null,
+            "to": "comment[ms2 mass analyzer]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              }
+            }
+          },
+          {
+            "column": "comment[ms2 mass analyzer]",
+            "from": null,
+            "to": "NT=orbitrap;AC=MS:1000484",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              }
+            }
+          },
+          {
+            "column": "comment[panel name]",
+            "from": "custom PRM panel for SEMA7A, CPE, MEGF8, NEGR1 and NUCB1",
+            "to": "custom PRM panel targeting SEMA7A, CPE, MEGF8, NEGR1, NUCB1, CNTFR, CNTN2, NFASC and NRCAM",
+            "cells": 169,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0
+        },
+        {
+          "entry": 1,
+          "finding": 1
+        },
+        {
+          "entry": 1,
+          "finding": 2
+        },
+        {
+          "entry": 1,
+          "finding": 3
+        },
+        {
+          "entry": 1,
+          "finding": 4
+        },
+        {
+          "entry": 1,
+          "finding": 5
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "be19aed79596921ff1f20fbab74d5c3b69a1af29f069f7e41352fe9bb3cd613c",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "targeted-proteomics",
+            "version": "1.0.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8654,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.5,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.9112,
+          "validation": true,
+          "ontology.valid": 0.8889,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9429,
+          "reserved.not_available": 0.0435
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "3077e419199a475c17030cf14a99405fbcea4467bdae624b68dc9e70f8750e93",
+        "evidence_sha256": "14236644f78ce9804939a34dcd647accf7f15215a72e284dc0c019883c4a86b8"
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T03:34:32Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gde8432e",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "be19aed79596921ff1f20fbab74d5c3b69a1af29f069f7e41352fe9bb3cd613c",
+      "sha256_after": "be19aed79596921ff1f20fbab74d5c3b69a1af29f069f7e41352fe9bb3cd613c",
+      "evidence_sha256": "14236644f78ce9804939a34dcd647accf7f15215a72e284dc0c019883c4a86b8",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "5ddaccbc682450e9583a5a2ab7aedf3801c8cb22e4a1fc01064c879260cc372d",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "targeted_technique",
+            "location": "comment[targeted technique] all rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "dissociation",
+            "location": "comment[dissociation method] all rows",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
