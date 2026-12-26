@@ -1,0 +1,25 @@
+$ parse_sdrf validate-sdrf -s PXD060977.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: amyloid-beta 42 fibrils in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: amyloid-beta 40 fibrils in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD060977.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD060977.sdrf.tsv --record evidence/pride.json --accession PXD060977
+PXD060977: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD060977.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD060977.sdrf.tsv -t2
+PROCESSING: ../../PXD060977.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sample material]']
+Conditions (4): dict_keys(['amyloid-beta 42 fibrils', 'Drug Vehicle', 'lipopolysaccharide', 'amyloid-beta 40 fibrils'])
+Files per condition: dict_values([9, 9, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=1): ../../PXD060977.sdrf.tsv
+exit 0
