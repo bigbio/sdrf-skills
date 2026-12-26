@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD013634.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: phosphate buffered saline in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: Sindbis viral vector in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD013634.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD013634.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD013634.sdrf.tsv --record evidence/pride.json --accession PXD013634
+PXD013634: 1 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [recombinant]
+exit 0
+$ parse_sdrf convert-openms -s PXD013634.sdrf.tsv -t2
+Files per condition: dict_values([12, 10, 12, 12])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 46 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 46 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 46 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 46 times.
+SUCCESS (WARNINGS=4): ../../PXD013634.sdrf.tsv
+exit 0
