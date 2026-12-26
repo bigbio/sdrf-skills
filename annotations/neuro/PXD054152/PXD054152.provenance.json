@@ -1,0 +1,258 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD054152",
+  "artifact": "PXD054152.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T09:54:15Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb48fa84",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "ffd82195e99963aff324901e73c64af25cd216db6d86e49712f10d81ac117994",
+      "evidence_sha256": "ecae36a3b2272f4eb2189f63039ba7977839935ac3ddf7f84e3e92fab9e2f8be"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T10:05:35Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gb48fa84",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "ffd82195e99963aff324901e73c64af25cd216db6d86e49712f10d81ac117994",
+      "sha256_after": "ffd82195e99963aff324901e73c64af25cd216db6d86e49712f10d81ac117994",
+      "evidence_sha256": "ecae36a3b2272f4eb2189f63039ba7977839935ac3ddf7f84e3e92fab9e2f8be",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "fe4e07e647f61b9bcc2d559618c2b3a5606adff4ea538364c1384343bc374852",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[acquisition date], all rows except H1_9_1_R2_S1-B8_1_4523.d.7z",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] rows 1-18",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage] rows 1-18",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "claims c14, c15, c27, c28, c29 and limitation 1",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "claims c20, c21, c24 (source gui)",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T10:09:46Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb48fa84",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "ffd82195e99963aff324901e73c64af25cd216db6d86e49712f10d81ac117994",
+      "sha256_after": "f63ef7b11bac4a8acfee202aa84825fe752288445a18775ca06fffa083511448",
+      "evidence_sha256": "9c97c68bf94ebc1ddd2365a604e07af951fb7ca5047917db66a80fc764ba8421",
+      "changes": {
+        "columns": [
+          "characteristics[developmental stage]",
+          "comment[proteomics data acquisition method]",
+          "comment[acquisition date]"
+        ],
+        "cells_changed": 53,
+        "runs": [
+          "H1_9_1_R1_S1-B7_1_4522.d.7z",
+          "H1_9_1_R2_S1-B8_1_4523.d.7z",
+          "H1_9_1_R3_S1-B9_1_4524.d.7z",
+          "H1_9_2_R1_S1-B10_1_4525.d.7z",
+          "H1_9_2_R2_S1-B11_1_4526.d.7z",
+          "H1_9_2_R3_S1-B12_1_4527.d.7z",
+          "H1_9_3_R1_S1-C1_1_4528.d.7z",
+          "H1_9_3_R2_S1-C2_1_4529.d.7z",
+          "H1_9_3_R3_S1-C3_1_4530.d.7z",
+          "HM1_1_R1_S1-A1_1_4500.d.7z",
+          "HM1_1_R2_S1-A2_1_4501.d.7z",
+          "HM1_1_R3_S1-A3_1_4502.d.7z",
+          "HM1_2_R1_S1-A4_1_4503.d.7z",
+          "HM1_2_R2_S1-A5_1_4504.d.7z",
+          "HM1_2_R3_S1-A6_1_4505.d.7z",
+          "HM1_3_R1_S1-A7_1_4506.d.7z",
+          "HM1_3_R2_S1-A8_1_4507.d.7z",
+          "HM1_3_R3_S1-A9_1_4508.d.7z"
+        ],
+        "values": [
+          {
+            "column": "characteristics[developmental stage]",
+            "from": "not available",
+            "to": "blastula stage",
+            "cells": 18,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c33"
+            }
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+            "to": "NT=diaPASEF;AC=PRIDE:0000650",
+            "cells": 18,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c14"
+            }
+          },
+          {
+            "column": "comment[acquisition date]",
+            "from": "not available",
+            "to": "2022-05-09",
+            "cells": 9,
+            "runs": [
+              "HM1_1_R1_S1-A1_1_4500.d.7z",
+              "HM1_1_R2_S1-A2_1_4501.d.7z",
+              "HM1_1_R3_S1-A3_1_4502.d.7z",
+              "HM1_2_R1_S1-A4_1_4503.d.7z",
+              "HM1_2_R2_S1-A5_1_4504.d.7z",
+              "HM1_2_R3_S1-A6_1_4505.d.7z",
+              "HM1_3_R1_S1-A7_1_4506.d.7z",
+              "HM1_3_R2_S1-A8_1_4507.d.7z",
+              "HM1_3_R3_S1-A9_1_4508.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c26"
+            }
+          },
+          {
+            "column": "comment[acquisition date]",
+            "from": "not available",
+            "to": "2022-05-10",
+            "cells": 8,
+            "runs": [
+              "H1_9_1_R1_S1-B7_1_4522.d.7z",
+              "H1_9_1_R3_S1-B9_1_4524.d.7z",
+              "H1_9_2_R1_S1-B10_1_4525.d.7z",
+              "H1_9_2_R2_S1-B11_1_4526.d.7z",
+              "H1_9_2_R3_S1-B12_1_4527.d.7z",
+              "H1_9_3_R1_S1-C1_1_4528.d.7z",
+              "H1_9_3_R2_S1-C2_1_4529.d.7z",
+              "H1_9_3_R3_S1-C3_1_4530.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c26"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Acquisition dates from all 18 raw headers; species/day confound recorded; diaPASEF term; donor developmental stage; manifest cites all headers, drops the settings screenshot."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T10:15:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+geec1138",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f63ef7b11bac4a8acfee202aa84825fe752288445a18775ca06fffa083511448",
+      "sha256_after": "f63ef7b11bac4a8acfee202aa84825fe752288445a18775ca06fffa083511448",
+      "evidence_sha256": "9c97c68bf94ebc1ddd2365a604e07af951fb7ca5047917db66a80fc764ba8421",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "a1ccbc1b3b17a6e3a618b05d80597492c6028ec24505678be966d3884459c48d",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "sample_metadata",
+            "location": "missing column characteristics[sample storage temperature], rows 1-18",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
