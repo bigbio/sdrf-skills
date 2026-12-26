@@ -1,0 +1,100 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD034097",
+  "artifact": "PXD034097.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T16:34:46Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g063ba59",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "dc948aff357199944a4f872985432e361bad065a07250a37e440940f24c19f6c",
+      "evidence_sha256": "ac0c428a0dc8277e61948c7400644413ec3285d41333e7ca49e6b7356a55d86b"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T17:17:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g40af22b",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "dc948aff357199944a4f872985432e361bad065a07250a37e440940f24c19f6c",
+      "sha256_after": "dc948aff357199944a4f872985432e361bad065a07250a37e440940f24c19f6c",
+      "evidence_sha256": "ac0c428a0dc8277e61948c7400644413ec3285d41333e7ca49e6b7356a55d86b",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "2f53d6a968932fd5e7261cea2fb53e1ec6784cf6990b39c1b718f0149c7daec6",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "sample_identity",
+            "location": "source name rows 1-2",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "claims comment[collision energy], comment[ms2 mass analyzer], data acquisition method",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "dc948aff357199944a4f872985432e361bad065a07250a37e440940f24c19f6c",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7857,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.75,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.875,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.913,
+          "reserved.not_available": 0.0286
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "e75429b032ed0f12b2380d3136ecdc038d03210785795d08160a79a5a162cbd9",
+        "evidence_sha256": "ac0c428a0dc8277e61948c7400644413ec3285d41333e7ca49e6b7356a55d86b"
+      }
+    }
+  ]
+}
