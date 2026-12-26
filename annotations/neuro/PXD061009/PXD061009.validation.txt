@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD061009.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: 2907 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: Neurobasal medium in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD061009.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sh -c cd work/oms && parse_sdrf convert-openms -s ../../PXD061009.sdrf.tsv -t2
+PROCESSING: ../../PXD061009.sdrf.tsv
+Factor columns: ['factor value[antibody]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]']
+Conditions (2): dict_keys(['anti-SRGN', 'IgG'])
+Files per condition: dict_values([1, 1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 2 times.
+SUCCESS (WARNINGS=1): ../../PXD061009.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD061009.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD061009.sdrf.tsv --record evidence/pride.json --accession PXD061009
+PXD061009: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
