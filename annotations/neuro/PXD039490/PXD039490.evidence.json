@@ -1,0 +1,373 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD039490.sdrf.tsv",
+ "dataset": "PXD039490",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "zip",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/10/PXD039490/other_files.zip (local evidence/other_files.zip: comet.params, sample-prep xlsx, analysis docx)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/10/PXD039490/ (first 3 MB of each raw file)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "retina_R1-R5, whole_body_WB1-WB5",
+   "source_ids": [
+    "files",
+    "zip"
+   ],
+   "evidence": "Sample IDs LACH-744_R1-5 and LACH-714_WB1-5 in the sample-prep sheet and file names."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Mouse."
+  },
+  {
+   "location": "characteristics[organism part] rows with retina_R*",
+   "value": "retina",
+   "source_ids": [
+    "paper",
+    "zip"
+   ],
+   "evidence": "Retina (with RPE) micro-dissected at E14.5."
+  },
+  {
+   "location": "factor value[organism part] all rows",
+   "value": "retina / whole body",
+   "source_ids": [
+    "paper",
+    "zip"
+   ],
+   "evidence": "Compared groups: retina vs whole body."
+  },
+  {
+   "location": "characteristics[organism part] rows with whole_body_WB*",
+   "value": "whole body",
+   "source_ids": [
+    "pride",
+    "zip",
+    "ols"
+   ],
+   "evidence": "\"whole body w/o lens\" samples; BTO:0001489."
+  },
+  {
+   "location": "characteristics[sample material] rows with retina_R*",
+   "value": "embryonic retina including retinal pigment epithelium",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "\"Whole retina tissue (retina + retinal pigment epithelium)\"."
+  },
+  {
+   "location": "characteristics[sample material] rows with whole_body_WB*",
+   "value": "embryonic whole body without lens",
+   "source_ids": [
+    "zip",
+    "paper"
+   ],
+   "evidence": "Sample sheet, analysis note and file names say body without lens; paper says whole embryonic tissue minus the eye.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "zip",
+      "value": "embryonic whole body without lens"
+     },
+     {
+      "source_id": "paper",
+      "value": "embryonic whole body without eyes"
+     }
+    ],
+    "chosen": "embryonic whole body without lens",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "embryonic whole body without eyes"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The per-sample preparation sheet deposited with the data and the file names are specific to these samples; the paper sentence summarises the earlier study."
+   }
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "tissue / whole organism",
+   "source_ids": [
+    "paper",
+    "zip"
+   ],
+   "evidence": "Dissected retina; cryoground bodies."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Wild-type C57BL/6J embryos."
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "embryo stage",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "E14.5; EFO:0007725."
+  },
+  {
+   "location": "characteristics[embryonic day] all rows",
+   "value": "E14.5",
+   "source_ids": [
+    "paper",
+    "pride",
+    "zip"
+   ],
+   "evidence": "Collected at embryonic day 14.5."
+  },
+  {
+   "location": "characteristics[strain or breed] all rows",
+   "value": "C57BL/6J",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Mice of the background C57BL/6J."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-5 per group",
+   "source_ids": [
+    "paper",
+    "zip"
+   ],
+   "evidence": "Five biological replicates per tissue."
+  },
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One run per sample."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS deposit."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "10 RAW files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "All RAW files."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "zip"
+   ],
+   "evidence": "Unfractionated single injection of 4 ug."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Label-free spectral counting."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "DDA."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Fusion",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Raw headers."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "zip"
+   ],
+   "evidence": "eFASP trypsin 1:20; Comet enzyme number 1."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed, Oxidation M variable",
+   "source_ids": [
+    "zip"
+   ],
+   "evidence": "comet.params add_C_cysteine = 57.021464, variable_mod01 = 15.9949 M."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "ActivationType = CID in the embedded method."
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "35% NCE",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Collision Energy (%) = 35, fixed."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "ion trap",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Detector Type = IonTrap."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "1.25 Da",
+   "source_ids": [
+    "zip",
+    "pride"
+   ],
+   "evidence": "comet.params peptide_mass_tolerance = 1.25 (amu)."
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "1.0005 Da",
+   "source_ids": [
+    "zip",
+    "pride"
+   ],
+   "evidence": "comet.params fragment_bin_tol = 1.0005."
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "TCEP",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "TCEP at 90 C."
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Iodoacetamide",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Alkylation with iodoacetamide."
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2019-10-03 to 2019-10-07 per file",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Creation FILETIME (UTC) in each raw header."
+  },
+  {
+   "location": "comment[ms1 scan range] all rows",
+   "value": "375m/z-1500m/z",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Scan Range (m/z) = 375-1500."
+  },
+  {
+   "location": "comment[isolation window width] all rows",
+   "value": "1.6",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Isolation Window = 1.6, quadrupole."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Annotation metadata set by the annotator."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics 2.0.0, vertebrates 1.1.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Annotation metadata set by the annotator."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Annotation metadata set by the annotator."
+  }
+ ],
+ "limitations": [
+  "Retina pooling: the paper says each replicate is two retinas of one embryo; the deposited sample sheet lists 4 retinas per sample. Pooled-sample column omitted.",
+  "Whole-body samples are re-injections (\"Rerun\") of digests prepared for an earlier study of the same laboratory (lens project LACH-714); they are used here as the comparison group.",
+  "Whole body: without lens (sample sheet, file names) versus eye removed (paper).",
+  "Sex of embryos is not reported.",
+  "results_files_WB-retina.zip and the .ms2/.sqt files were not read."
+ ]
+}

@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD085146-dia.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: neuromelanin-like granules, physiological dose in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: cell debris control in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: neuromelanin-like granules, low dose in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit=0
+$ sdrf-tools structure PXD085146-dia.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[sample material]']
+Conditions (5): dict_keys(['72 hour|neuromelanin-like granules, physiological dose', '24 hour|neuromelanin-like granules, physiological dose', 'not available|cell debris control', '72 hour|neuromelanin-like granules, low dose', '24 hour|neuromelanin-like granules, low dose'])
+Files per condition: dict_values([6, 6, 6, 6, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 30 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 30 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 30 times.
+SUCCESS (WARNINGS=3): PXD085146-dia.sdrf.tsv
+exit=0
+$ sdrf-tools rules PXD085146-dia.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD085146-dia.sdrf.tsv --record evidence/pride.json --accession PXD085146
+PXD085146: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Fusion Lumos', the annotation says 'timsTOF Pro 2'  [Fusion Lumos]
+exit=0
