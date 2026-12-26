@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD014228.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: acrylamide and N-acetylcysteine in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: NT=Dithiothreitol;AC=PRIDE:0000608 in column 'comment[reduction reagent]', is not found in the given ontology list pride;ms; it is a related, broad or narrow synonym of '1,4-dithiothreitol' (CHEBI:18320), not an exact one: use that label if it is the term you mean
+WARNING: Term: NT=Iodoacetamide;AC=PRIDE:0000599 in column 'comment[alkylation reagent]', is not found in the given ontology list pride;ms
+WARNING: Term: wild type in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD014228.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD014228.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD014228.sdrf.tsv --record evidence/pride.json --accession PXD014228
+PXD014228: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit 0
+$ parse_sdrf convert-openms -s PXD014228.sdrf.tsv -t2
+Conditions (3): dict_keys(['control', 'acrylamide', 'acrylamide and N-acetylcysteine'])
+Files per condition: dict_values([8, 8, 8])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 24 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=2): ../../PXD014228.sdrf.tsv
+exit 0
+$ parse_sdrf validate-sdrf -s PXD014228.sdrf.tsv -t ms-proteomics -t vertebrates (after reagent label fix)
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: acrylamide and N-acetylcysteine in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: wild type in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0

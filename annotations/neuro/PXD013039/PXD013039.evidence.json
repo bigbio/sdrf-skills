@@ -1,0 +1,199 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD013039.sdrf.tsv",
+ "dataset": "PXD013039",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC6515515 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "dat",
+   "kind": "search-output",
+   "location": "evidence/dat/F0514*.dat, F0515*.dat (Mascot result headers)"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "evidence/hdr/*_HEADER.TXT (Waters) and *_SampleInfo.xml (Bruker) inside the deposited zips"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, assay name, comment[data file], characteristics[sample material] rows 1-27",
+   "value": "one gel-spot digest per raw file",
+   "source_ids": [
+    "paper",
+    "hdr"
+   ],
+   "evidence": "27 files for the 27 excised rhythmic spots; Bruker sample comments read \"gel 19 bleu - spot N\", Waters descriptions \"2012-26 B/c/D N\""
+  },
+  {
+   "location": "characteristics[pooled sample], characteristics[biological replicate] rows 1-27",
+   "value": "pooled",
+   "source_ids": [
+    "paper",
+    "hdr"
+   ],
+   "evidence": "spots come from 2D-DIGE gels that each carry two randomly multiplexed cerebellum samples plus a pooled internal standard; methods say four matched spots from four gels were pooled; which mice contribute to a file is not reported"
+  },
+  {
+   "location": "characteristics[organism], characteristics[organism part] rows 1-27",
+   "value": "Mus musculus, cerebellum",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "mouse cerebellum"
+  },
+  {
+   "location": "characteristics[strain or breed], characteristics[sex], characteristics[age] rows 1-27",
+   "value": "C57BL/6J, male, 3M",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "male C57BL/6J 3-month-old mice for the proteomic cohort (ZT5/11/17/23)"
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-27",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "3-month-old mice"
+  },
+  {
+   "location": "characteristics[disease] rows 1-27",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "wild-type mice under a normal light/dark cycle"
+  },
+  {
+   "location": "characteristics[material type] rows 1-27",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "half cerebellum extracts"
+  },
+  {
+   "location": "technology type, comment[proteomics data acquisition method] rows 1-27",
+   "value": "MS, data-dependent",
+   "source_ids": [
+    "paper",
+    "hdr"
+   ],
+   "evidence": "automatic switching between MS and MS/MS"
+  },
+  {
+   "location": "comment[instrument] rows 1-27",
+   "value": "maXis 4G (X*.d), Synapt G1 HDMS (W*.raw)",
+   "source_ids": [
+    "paper",
+    "pride",
+    "dat",
+    "hdr"
+   ],
+   "evidence": "Mascot FILE paths place X peak lists under Maxis and W peak lists under Synapt G1"
+  },
+  {
+   "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] rows 1-27",
+   "value": "10 ppm/0.05 Da maXis; 25 ppm/0.07 Da Synapt",
+   "source_ids": [
+    "dat",
+    "paper"
+   ],
+   "evidence": "TOL and ITOL fields of each dat file"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-27",
+   "value": "Carbamidomethyl C fixed; Oxidation M variable",
+   "source_ids": [
+    "dat",
+    "paper"
+   ],
+   "evidence": "MODS=Carbamidomethyl (C), IT_MODS=Oxidation (M) in all 27 dat files"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-27",
+   "value": "Trypsin",
+   "source_ids": [
+    "dat",
+    "paper"
+   ],
+   "evidence": "CLE=Trypsin; in-gel trypsin digestion"
+  },
+  {
+   "location": "comment[dissociation method] rows 1-27",
+   "value": "CID",
+   "source_ids": [
+    "paper",
+    "dat"
+   ],
+   "evidence": "collision-induced dissociation"
+  },
+  {
+   "location": "comment[fractionation method] rows 1-27",
+   "value": "2D gel electrophoresis",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "IEF then SDS-PAGE, spots excised"
+  },
+  {
+   "location": "comment[reduction reagent], comment[alkylation reagent] rows 1-27",
+   "value": "DTT, iodoacetamide",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "DTT and iodoacetamide equilibration of strips; in-gel reduction and alkylation of spots"
+  },
+  {
+   "location": "comment[acquisition date] rows 1-27",
+   "value": "2013",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "Waters Acquired Date; Bruker AnalysisHeader CreationDateTime"
+  },
+  {
+   "location": "comment[label], comment[fraction identifier] rows 1-27",
+   "value": "label free sample, 1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "spot digests analyzed without MS labels; the Cy dyes label only the gel images"
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] rows 1-27",
+   "value": "v2.0.0; ms-proteomics, vertebrates; sdrf-skills",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "annotation metadata written by the producer"
+  }
+ ],
+ "limitations": [
+  "Which mice or time points contribute to each spot digest is not reported, so no time-of-day factor can be given to any run; rows are marked pooled. The time comparison of the study was made on gel images, not in these runs.",
+  "The methods say matched spots from four gels were pooled, while the Bruker sample comments name a single gel (gel 19 bleu).",
+  "The Cy2/Cy3/Cy5 dyes on lysines were not searched and are not listed as modifications.",
+  "The data files are zipped vendor folders, listed under their deposited names."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[pooled sample]",
+   "reason": "composition of the spot material per file is not stated",
+   "candidate_sources": [
+    "author spot-to-gel list"
+   ]
+  }
+ ]
+}
