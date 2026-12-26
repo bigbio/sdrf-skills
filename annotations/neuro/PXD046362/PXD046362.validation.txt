@@ -1,0 +1,19 @@
+$ parse_sdrf validate-sdrf -s PXD046362.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD046362.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD046362.sdrf.tsv -t2
+Conditions (9): dict_keys(['microglial cell|normal|streptavidin-enriched biotinylated proteins', 'neuron|normal|streptavidin-enriched biotinylated proteins', 'astrocyte|normal|streptavidin-enriched biotinylated proteins', 'not applicable|normal|streptavidin-enriched biotinylated proteins', 'not applicable|normal|non-enriched lysate of biotinylated brain sections', 'not applicable|Alzheimer disease|non-enriched lysate of biotinylated brain sections', 'neuron|Alzheimer disease|streptavidin-enriched biotinylated proteins', 'astrocyte|Alzheimer disease|streptavidin-enriched biotinylated proteins', 'microglial cell|Alzheimer disease|streptavidin-enriched biotinylated proteins'])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 3840 times.
+SUCCESS (WARNINGS=1): PXD046362.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD046362.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD046362.sdrf.tsv --record evidence/pride.json --accession PXD046362
+PXD046362: every annotated value agrees with the deposit record.
+exit 0
