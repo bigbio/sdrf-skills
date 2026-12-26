@@ -32,6 +32,7 @@ Before any work on a dataset run
 
     /tmp/claude-0/s/223529176439/scratchpad/campaign/annotated.sh PXD......
 
-It checks `datasets/` and `sandbox/` of sdrf-annotated-datasets (main) and every open pull request.
+It checks `datasets/` and `sandbox/` of sdrf-annotated-datasets (main), every open pull request and
+the active claims on sdrf-annotated-datasets issue 8722 (the caller posts our claims there).
 If it prints anything for the accession, do not annotate it: report ALREADY_ANNOTATED with the printed
 location. Also skip an accession that already has a folder or file under `annotations/`.
