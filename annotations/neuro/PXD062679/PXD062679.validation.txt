@@ -1,0 +1,32 @@
+$ parse_sdrf validate-sdrf -s PXD062679.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: GSC1 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NT=Tris(2-carboxyethyl)phosphine;AC=PRIDE:0000609 in column 'comment[reduction reagent]', is not found in the given ontology list pride;ms
+WARNING: Term: NT=Chloroacetamide;AC=PRIDE:0000600 in column 'comment[alkylation reagent]', is not found in the given ontology list pride;ms
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD062679.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD062679.sdrf.tsv -t2
+PROCESSING: ../../PXD062679.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (2): dict_keys(['JAM3 knockout', 'wild type'])
+Files per condition: dict_values([5, 5])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 10 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 10 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 10 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 10 times.
+SUCCESS (WARNINGS=4): ../../PXD062679.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD062679.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD062679.sdrf.tsv --record evidence/pride.json --accession PXD062679
+PXD062679: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Mus musculus and never Homo sapiens  [declared 'Homo sapiens']
+exit 1

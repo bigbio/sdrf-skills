@@ -1,0 +1,61 @@
+$ parse_sdrf validate-sdrf -s PXD060365.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Term: U251 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NT=Dithiothreitol;AC=PRIDE:0000608 in column 'comment[reduction reagent]', is not found in the given ontology list pride;ms; it is a related, broad or narrow synonym of '1,4-dithiothreitol' (CHEBI:18320), not an exact one: use that label if it is the term you mean
+WARNING: Term: NT=Methyl methanethiosulfonate;AC=PRIDE:0000605 in column 'comment[alkylation reagent]', is not found in the given ontology list pride;ms
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD060365.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD060365.sdrf.tsv -t2
+PROCESSING: ../../PXD060365.sdrf.tsv
+Factor columns: ['factor value[exposure duration]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[cell line authentication]', 'characteristics[culture medium]', 'characteristics[compound]', 'characteristics[dose]']
+Conditions (6): dict_keys(['0 day', '3 day', '6 day', '10 day', '13 day', '21 day'])
+Files per condition: dict_values([5, 5, 5, 5, 5, 5])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 30 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 30 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 30 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 30 times.
+SUCCESS (WARNINGS=4): ../../PXD060365.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD060365.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD060365.sdrf.tsv --record evidence/pride.json --accession PXD060365
+PXD060365: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin/P' but the record's digest names Trypsin
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin digest but only Trypsin/P is declared  [missing: Trypsin]
+exit 1
+$ parse_sdrf validate-sdrf -s PXD060365.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Term: U251 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NT=Dithiothreitol;AC=PRIDE:0000608 in column 'comment[reduction reagent]', is not found in the given ontology list pride;ms; it is a related, broad or narrow synonym of '1,4-dithiothreitol' (CHEBI:18320), not an exact one: use that label if it is the term you mean
+WARNING: Term: NT=Methyl methanethiosulfonate;AC=PRIDE:0000605 in column 'comment[alkylation reagent]', is not found in the given ontology list pride;ms
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD060365.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD060365.sdrf.tsv -t2
+PROCESSING: ../../PXD060365.sdrf.tsv
+Factor columns: ['factor value[exposure duration]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[cell line authentication]', 'characteristics[culture medium]', 'characteristics[compound]', 'characteristics[dose]']
+Conditions (6): dict_keys(['0 day', '3 day', '6 day', '10 day', '13 day', '21 day'])
+Files per condition: dict_values([5, 5, 5, 5, 5, 5])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 30 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 30 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 30 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 30 times.
+SUCCESS (WARNINGS=4): ../../PXD060365.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD060365.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD060365.sdrf.tsv --record evidence/pride.json --accession PXD060365
+PXD060365: every annotated value agrees with the deposit record.
+exit 0

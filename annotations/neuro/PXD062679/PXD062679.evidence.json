@@ -1,0 +1,310 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD062679.sdrf.tsv",
+ "dataset": "PXD062679",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "d535147b244f8e9bdcaf0bd4050d7df3743a80f967f5355b45ab9fe183e4d98b"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "a9caa9765b4b5b5d310e75b7f6b408104b138cda7ee82756819ea724181bd25e"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "doi:10.1016/j.celrep.2025.116194 (abstract only, evidence/manuscript.txt)",
+   "sha256": "a1f22f005a2f11d8bba71a8f7e79ccf34c032a598c55a44f4fe3e7d4989ea1c8"
+  },
+  {
+   "id": "names",
+   "kind": "repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD062679/Sample_names.pdf",
+   "sha256": "929702c8bdc60b7dc40476a63422e8d53c7db424d2e89ab8fb0ed284412f2c90"
+  },
+  {
+   "id": "log",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD062679/report.log.txt",
+   "sha256": "2cedc02a4fe3dbc873805a2f5e5bb703bc4e14da7ebb0665cea834e6fbbe8fa5"
+  },
+  {
+   "id": "matrix",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD062679/result.zip (result/report.pg_matrix.tsv, report.pr_matrix.tsv)",
+   "sha256": "00c2889d3fbeebf55db892f9ee36c5f368ef7b425c99997d93fb9980f29d5732"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-10",
+   "value": "GSC1_WT_1..5, GSC1_KO_1..5",
+   "source_ids": [
+    "names",
+    "files",
+    "pride"
+   ],
+   "evidence": "Names built from line, genotype and replicate number in file names."
+  },
+  {
+   "location": "characteristics[organism] rows 1-10",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "log"
+   ],
+   "evidence": "PRIDE organisms Homo sapiens; human glioblastoma stem-like cells searched against a human database. sdrf-tools reconcile reports Mus musculus from the mouse survival experiments mentioned in the description; the proteomics samples are cultured human cells."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-10",
+   "value": "brain",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Glioblastoma stem-like cells originate from a brain tumour; tissue of origin, the samples are cultured cells."
+  },
+  {
+   "location": "characteristics[cell type] rows 1-10",
+   "value": "glioblastoma multiforme cancer stem cell",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Glioblastoma stem-like cells (BTO:0006345)."
+  },
+  {
+   "location": "characteristics[disease] rows 1-10",
+   "value": "glioblastoma",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Glioblastoma stem-like cells GSC1."
+  },
+  {
+   "location": "characteristics[material type] rows 1-10",
+   "value": "cell line",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organismPart \"Gsc cell line\"."
+  },
+  {
+   "location": "characteristics[cell line] rows 1-10",
+   "value": "GSC1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Sample protocol: pelleted WT and JAMC-/- GSC1."
+  },
+  {
+   "location": "characteristics[genotype] row of JuGA221118_JAM3_5WT_C48812_BF10_1_6098.d.7z (GSC1_WT_5)",
+   "value": "wild type",
+   "source_ids": [
+    "names",
+    "files",
+    "pride",
+    "matrix"
+   ],
+   "evidence": "File names carry KO/WT (JAM3 = JAMC). JAM3 protein is quantified in all five WT runs and in no KO run.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "locator": "file name ..._5WT_C48812...",
+      "value": "wild type"
+     },
+     {
+      "source_id": "names",
+      "locator": "last row, Publication column",
+      "value": "JAM3 knockout"
+     },
+     {
+      "source_id": "matrix",
+      "locator": "JAM3 row, file 5WT quantified",
+      "value": "wild type"
+     }
+    ],
+    "chosen": "wild type",
+    "status": "resolved",
+    "rule": "sample",
+    "rejected": [
+     {
+      "source_id": "names",
+      "value": "JAM3 knockout"
+     }
+    ],
+    "note": "Applies to the 5WT run: the table lists 5KO twice (copy error) and JAM3 is detected in this run."
+   }
+  },
+  {
+   "location": "characteristics[genotype] rows 1-10",
+   "value": "wild type / JAM3 knockout",
+   "source_ids": [
+    "names",
+    "files",
+    "pride",
+    "matrix"
+   ],
+   "evidence": "File names and sample-name table give KO/WT for the other nine runs; matrix agrees."
+  },
+  {
+   "location": "factor value[genotype] rows 1-10",
+   "value": "wild type / JAM3 knockout",
+   "source_ids": [
+    "names",
+    "files",
+    "pride"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-10",
+   "value": "1..5 per genotype",
+   "source_ids": [
+    "names",
+    "pride"
+   ],
+   "evidence": "Five independent samples per genotype; numbering as in the sample names."
+  },
+  {
+   "location": "assay name rows 1-10",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One run per sample."
+  },
+  {
+   "location": "technology type rows 1-10",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "nanoLC-MS."
+  },
+  {
+   "location": "comment[data file] rows 1-10",
+   "value": "10 .d.7z files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "All deposited raw archives."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-10",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "log"
+   ],
+   "evidence": "Unfractionated; 10 files processed, one per sample."
+  },
+  {
+   "location": "comment[label] rows 1-10",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Label-free quantification."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-10",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "pride",
+    "log"
+   ],
+   "evidence": "DIA-PASEF; DIA-NN."
+  },
+  {
+   "location": "comment[instrument] rows 1-10",
+   "value": "NT=timsTOF Pro;AC=MS:1003005",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "TIMS-TOF Pro (protocol and instrument field)."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-10",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Trypsin, one missed cleavage."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-10",
+   "value": "NT=Tris(2-carboxyethyl)phosphine;AC=PRIDE:0000609",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "10 mM TCEP in lysis buffer."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-10",
+   "value": "NT=Chloroacetamide;AC=PRIDE:0000600",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "50 mM chloroacetamide."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-10",
+   "value": "Carbamidomethyl C fixed; Oxidation M variable",
+   "source_ids": [
+    "pride",
+    "matrix"
+   ],
+   "evidence": "Protocol: carbamidomethylation permanent. UniMod:4 and UniMod:35 are the only modifications in the precursor matrix."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-10",
+   "value": "v2.0.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Specification version used."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-10",
+   "value": "ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0, dia-acquisition v1.1.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Human cell line DIA study."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-10",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Tool used."
+  }
+ ],
+ "limitations": [
+  "Paper full text not retrievable (abstract only): GSC1 donor age and sex, DIA window scheme, collision energy and tolerances are not annotated.",
+  "GSC1 has no Cellosaurus entry found by sdrf-tools cellline lookup; cellosaurus accession and name are not available. GSC1 is not in CLO/BTO/EFO (validator warning).",
+  "sdrf-tools reconcile raises organism_contradicted (record names Mus musculus); judged a false positive, see characteristics[organism] claim.",
+  "Acquisition dates and instrument method were not read from raw headers (20-30 GB 7z archives).",
+  "Result files contain no N-terminal acetylation although PRIDE lists acetylated residue; not annotated."
+ ],
+ "unavailable": [
+  {
+   "location": "https://doi.org/10.1016/j.celrep.2025.116194",
+   "reason": "other",
+   "note": "Publisher page returns only a redirect stub to the fetch tool; no PMC copy.",
+   "columns": [
+    "characteristics[age]",
+    "characteristics[sex]"
+   ]
+  }
+ ]
+}
