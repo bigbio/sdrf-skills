@@ -1,0 +1,189 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD028811.sdrf.tsv",
+ "dataset": "PXD028811",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "evidence/supp/proteomes-1432481-supplementary/proteomes-1432481-supplementary.xlsx"
+  },
+  {
+   "id": "mzid",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD028811/peptides_1_1_0.mzid.gz"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, assay name, comment[data file] all rows",
+   "value": "54 samples",
+   "source_ids": [
+    "files",
+    "supp"
+   ],
+   "evidence": "Each deposited .d.7z is named Control_<n> or Park_<code>; the supplement sheet Groups lists samples Ctrl1-Ctrl27, A01, A09, Lag10-Lag91, matching one to one. One archive per participant."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Study of human participants."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "tear",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Methods 2.4: tears collected from the inferior temporal tear meniscus; PRIDE organismParts Tear."
+  },
+  {
+   "location": "characteristics[disease] Control rows; factor value[disease] Control rows",
+   "value": "normal",
+   "source_ids": [
+    "paper",
+    "files",
+    "supp"
+   ],
+   "evidence": "27 healthy control (CT) subjects; files named Control_*, supplement names Ctrl*."
+  },
+  {
+   "location": "characteristics[disease] Park rows; factor value[disease] Park rows",
+   "value": "Parkinson disease",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "24 idiopathic PD patients and 3 symptomatic E46K-SNCA carriers (27 Park_* files); both are analysed as PD patients."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-27 per group",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "54 distinct participants; numbered within group."
+  },
+  {
+   "location": "characteristics[pooled sample] all rows",
+   "value": "not pooled",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Proteomics was analysed per participant (individual data in the supplement)."
+  },
+  {
+   "location": "characteristics[individual] all rows",
+   "value": "participant code",
+   "source_ids": [
+    "supp",
+    "files"
+   ],
+   "evidence": "Participant codes from the supplement sample list."
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Controls were over 40 years of age; PD cohort are adult patients (Table 1)."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "timsTOF Pro",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Methods 2.5: timsTOF Pro with PASEF."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "FASP with trypsin."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "PASEF MS/MS with label-free quantification; database search of MS/MS spectra (no DIA described)."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Oxidation M variable",
+   "source_ids": [
+    "mzid"
+   ],
+   "evidence": "SearchModification list of the deposited PEAKS mzIdentML: fixed Carbamidomethyl C, variable Oxidation M."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "20 ppm",
+   "source_ids": [
+    "mzid",
+    "pride"
+   ],
+   "evidence": "ParentTolerance 20 ppm."
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.05 Da",
+   "source_ids": [
+    "mzid",
+    "pride"
+   ],
+   "evidence": "FragmentTolerance 0.05 Da."
+  },
+  {
+   "location": "comment[label] all rows; comment[fraction identifier] all rows",
+   "value": "label free sample; 1",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Label-free quantification, one unfractionated run per sample."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], technology type all rows",
+   "value": "metadata",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Annotation metadata; mass spectrometry proteomics dataset."
+  }
+ ],
+ "limitations": [
+  "Three of the 27 Park_* participants carry the E46K-SNCA mutation but no source says which files; genotype is left out.",
+  "Age and sex are reported only as cohort summaries: not available per sample.",
+  "Acquisition date and collision energy not read from the .d archives (0.5-1.5 GB each); omitted.",
+  "Deposited data files are 7z-compressed Bruker .d directories.",
+  "The mzIdentML records enzyme NoEnzyme (PEAKS export); trypsin is taken from the methods."
+ ]
+}
