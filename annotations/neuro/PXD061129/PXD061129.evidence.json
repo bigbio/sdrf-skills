@@ -1,0 +1,469 @@
+{
+  "artifact_sha256": "d93bc9bc03adfa1557972b31e1a62e11ce1a970cbec011dbe7fa125b11859236",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD061129"
+    },
+    {
+      "id": "psheet",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD061129/samples.xlsx"
+    },
+    {
+      "id": "matrix",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD061129/ST11-ExpressionMatrix.csv"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD061129/timsTOF.zip"
+    },
+    {
+      "id": "sparc",
+      "kind": "data-repository",
+      "location": "https://doi.org/10.26275/2ege-zaqr"
+    },
+    {
+      "id": "log",
+      "kind": "search-output",
+      "location": "https://doi.org/10.26275/2ege-zaqr"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1101/2024.12.06.626968"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[organism] all rows",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "sparc"
+      ],
+      "evidence": "human donors"
+    },
+    {
+      "location": "characteristics[organism part] all rows",
+      "value": "dorsal root ganglion or dorsal root of spinal cord, per file name ggl/f",
+      "source_ids": [
+        "sparc",
+        "raw"
+      ],
+      "evidence": "SPARC samples: 'Dorsal root ganglion' (ggl) / 'Dorsal root nerve' (nr); PRIDE .d names use ggl/f with the same acquisition numbers as the SPARC sample ids"
+    },
+    {
+      "location": "characteristics[disease] all rows",
+      "value": "normal",
+      "source_ids": [
+        "sparc"
+      ],
+      "evidence": "subjects.xlsx: healthy control for all 8 donors"
+    },
+    {
+      "location": "characteristics[material type] all rows",
+      "value": "tissue",
+      "source_ids": [
+        "paper",
+        "sparc"
+      ],
+      "evidence": "bulk DRG and nerve root tissue"
+    },
+    {
+      "location": "characteristics[pooled sample] all rows",
+      "value": "not pooled",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "each sample from one donor and tissue"
+    },
+    {
+      "location": "characteristics[cell type] all rows",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "bulk tissue, no cell type isolated"
+    },
+    {
+      "location": "characteristics[developmental stage] all rows",
+      "value": "adult",
+      "source_ids": [
+        "sparc"
+      ],
+      "evidence": "age category adult"
+    },
+    {
+      "location": "characteristics[individual] all rows",
+      "value": "per donor",
+      "source_ids": [
+        "sparc"
+      ],
+      "evidence": "SPARC v2 subjects.xlsx and derivative/metadata.csv, by acquisition number"
+    },
+    {
+      "location": "characteristics[age] all rows",
+      "value": "per donor",
+      "source_ids": [
+        "sparc"
+      ],
+      "evidence": "SPARC v2 subjects.xlsx and derivative/metadata.csv, by acquisition number"
+    },
+    {
+      "location": "characteristics[sex] all rows",
+      "value": "per donor",
+      "source_ids": [
+        "sparc"
+      ],
+      "evidence": "SPARC v2 subjects.xlsx and derivative/metadata.csv, by acquisition number"
+    },
+    {
+      "location": "characteristics[individual] rows of files 6_* and 7_*",
+      "value": "files 6_* = DN0245, files 7_* = DN0178",
+      "source_ids": [
+        "sparc",
+        "psheet"
+      ],
+      "evidence": "SPARC version 2 corrects the donor assignment that the PRIDE samples.xlsx still carries",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "psheet",
+            "locator": "samples.xlsx rows sam-1903/1921/1944/1932 and sam-1928/1900/1905/1896",
+            "value": "files 6_* = DN0178, files 7_* = DN0245"
+          },
+          {
+            "source_id": "sparc",
+            "locator": "changelog version 2 and metadata.csv",
+            "value": "files 6_* = DN0245, files 7_* = DN0178"
+          }
+        ],
+        "chosen": "files 6_* = DN0245, files 7_* = DN0178",
+        "rejected": [
+          {
+            "source_id": "psheet",
+            "value": "files 6_* = DN0178, files 7_* = DN0245"
+          }
+        ],
+        "rule": "correction",
+        "status": "resolved"
+      }
+    },
+    {
+      "location": "characteristics[sex] rows of DN0245 and DN0178",
+      "value": "female (files 6_*), male (files 7_*)",
+      "source_ids": [
+        "sparc",
+        "matrix"
+      ],
+      "evidence": "PRIDE matrix columns built with the old donor labels: the column for files 6_* (labelled DN0178, male) has no DDX3Y, RPS4Y1 or EIF1AY; the column for files 7_* (labelled DN0245, female) has them, consistent with the author correction"
+    },
+    {
+      "location": "characteristics[ancestry category] all rows",
+      "value": "per donor",
+      "source_ids": [
+        "psheet",
+        "sparc"
+      ],
+      "evidence": "donor race/ethnicity (White, Black, Hispanic) from subject sheets mapped to HANCESTRO labels"
+    },
+    {
+      "location": "characteristics[biological replicate] all rows",
+      "value": "donor numbered within organism part and sex",
+      "source_ids": [
+        "sparc"
+      ],
+      "evidence": "8 donors, 4 per sex"
+    },
+    {
+      "location": "assay name all rows",
+      "value": "file stem",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "one .d per injection"
+    },
+    {
+      "location": "comment[technical replicate] all rows",
+      "value": "1 or 2 from the file name",
+      "source_ids": [
+        "sparc",
+        "raw",
+        "paper"
+      ],
+      "evidence": "two injections per donor and tissue, merged as technical replicates in the paper"
+    },
+    {
+      "location": "comment[data file] all rows",
+      "value": ".d folder name",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "sample .d folders under timsTOF/ inside timsTOF.zip"
+    },
+    {
+      "location": "technology type all rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "MS proteomics"
+    },
+    {
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "diaPASEF",
+      "source_ids": [
+        "pride",
+        "raw"
+      ],
+      "evidence": "DIA-PASEF method DIA_hDRG_IM0.65-1.35_1.48s_350-1200"
+    },
+    {
+      "location": "comment[instrument] all rows",
+      "value": "timsTOF HT",
+      "source_ids": [
+        "raw",
+        "pride"
+      ],
+      "evidence": "GlobalMetadata InstrumentName"
+    },
+    {
+      "location": "comment[cleavage agent details] all rows",
+      "value": "Trypsin/P",
+      "source_ids": [
+        "log"
+      ],
+      "evidence": "report.log.txt: --cut K*,R*"
+    },
+    {
+      "location": "comment[label] all rows",
+      "value": "label free sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "label-free DIA"
+    },
+    {
+      "location": "comment[fraction identifier] all rows",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "no fractionation"
+    },
+    {
+      "location": "comment[dissociation method] all rows",
+      "value": "beam-type collision-induced dissociation",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "timsTOF HT CID in the collision cell"
+    },
+    {
+      "location": "comment[collision energy] all rows",
+      "value": "26.1 eV;50.4 eV",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "collision energies of the diaPASEF windows in analysis.tdf (50.41 or 50.44 eV upper)"
+    },
+    {
+      "location": "comment[precursor mass tolerance] all rows",
+      "value": "15.45 ppm",
+      "source_ids": [
+        "log"
+      ],
+      "evidence": "first run: Recommended MS1 mass accuracy 15.4502 ppm (automatic mode)"
+    },
+    {
+      "location": "comment[fragment mass tolerance] all rows",
+      "value": "11.72 ppm",
+      "source_ids": [
+        "log"
+      ],
+      "evidence": "first run: Optimised mass accuracy 11.7245 ppm (automatic mode)"
+    },
+    {
+      "location": "comment[reduction reagent] all rows",
+      "value": "Dithiothreitol (DTT)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "10 mM DTT in lysis buffer"
+    },
+    {
+      "location": "comment[alkylation reagent] all rows",
+      "value": "Iodoacetamide (IAA)",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE PTM list: iodoacetamide derivatized residue"
+    },
+    {
+      "location": "comment[modification parameters] all rows",
+      "value": "Oxidation M variable; Acetyl protein N-term variable",
+      "source_ids": [
+        "log",
+        "pride"
+      ],
+      "evidence": "report.log.txt --var-mod UniMod:35 M and UniMod:1 *n; no fixed modification in the command",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "log",
+            "locator": "report.log.txt command line",
+            "value": "no --unimod4 or --fixed-mod"
+          },
+          {
+            "source_id": "pride",
+            "locator": "identifiedPTMStrings",
+            "value": "iodoacetamide derivatized residue"
+          }
+        ],
+        "chosen": "Oxidation M variable; Acetyl protein N-term variable",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "iodoacetamide derivatized residue"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved"
+      }
+    },
+    {
+      "location": "comment[ms2 mass analyzer] all rows",
+      "value": "time-of-flight",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "timsTOF"
+    },
+    {
+      "location": "comment[acquisition date] all rows",
+      "value": "per file",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "GlobalMetadata AcquisitionDateTime, 2024-07-12 to 2024-07-16"
+    },
+    {
+      "location": "comment[ms min im] all rows",
+      "value": "0.65",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "OneOverK0AcqRangeLower"
+    },
+    {
+      "location": "comment[ms max im] all rows",
+      "value": "1.35",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "OneOverK0AcqRangeUpper"
+    },
+    {
+      "location": "comment[ms1 scan range] all rows",
+      "value": "100m/z-1700m/z",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "MzAcqRange 99.99-1700"
+    },
+    {
+      "location": "comment[scan window lower limit] all rows",
+      "value": "350",
+      "source_ids": [
+        "raw",
+        "log"
+      ],
+      "evidence": "diaPASEF windows from 350"
+    },
+    {
+      "location": "comment[scan window upper limit] all rows",
+      "value": "1200",
+      "source_ids": [
+        "raw",
+        "log"
+      ],
+      "evidence": "diaPASEF windows to 1200"
+    },
+    {
+      "location": "comment[isolation window width] all rows",
+      "value": "25",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "IsolationWidth 25.0"
+    },
+    {
+      "location": "comment[sdrf version] all rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "annotation metadata"
+    },
+    {
+      "location": "comment[sdrf template] all rows",
+      "value": "ms-proteomics 2.0.0; human 1.1.0; dia-acquisition 1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "annotation metadata"
+    },
+    {
+      "location": "comment[sdrf annotation tool] all rows",
+      "value": "sdrf-skills 0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "annotation metadata"
+    },
+    {
+      "location": "factor value[organism part] all rows",
+      "value": "mirrors organism part",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "ganglia compared with nerve root"
+    },
+    {
+      "location": "factor value[sex] all rows",
+      "value": "mirrors sex",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "study of sex differences"
+    }
+  ],
+  "limitations": [
+    "The 8 QC injections in timsTOF.zip (6 LC-QC pool of all 32 samples, 2 SP3-QC from donor DN0123, tissue not stated) are not annotated.",
+    "DRG spinal level (L1-L4, one per donor) is not encoded.",
+    "The search did not include a cysteine modification although PRIDE lists iodoacetamide derivatization; a reanalysis would likely want Carbamidomethyl (C) fixed.",
+    "Enzyme is taken from the search; the digestion protocol (Xian et al. 2022) was not read."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[modification parameters]",
+      "reason": "fixed Carbamidomethyl omitted because the authors' search did not set it",
+      "candidate_sources": [
+        "log",
+        "pride"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "artifact": "PXD061129.sdrf.tsv",
+  "dataset": "PXD061129"
+}

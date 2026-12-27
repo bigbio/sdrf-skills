@@ -1,0 +1,40 @@
+$ parse_sdrf validate-sdrf -s PXD061129.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Accession 'pride:0000650' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+
+$ sdrf-tools structure PXD061129.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ parse_sdrf convert-openms -s PXD061129.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD061129/PXD061129.sdrf.tsv
+Factor columns: ['factor value[organism part]', 'factor value[sex]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (4): dict_keys(['dorsal root of spinal cord|male', 'dorsal root ganglion|male', 'dorsal root of spinal cord|female', 'dorsal root ganglion|female'])
+Files per condition: dict_values([8, 8, 8, 8])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 32 times.
+SUCCESS (WARNINGS=1): /home/user/sdrf-skills/annotations/neuro/PXD061129/PXD061129.sdrf.tsv
+exit 0
+
+$ sdrf-tools rules PXD061129.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD061129.sdrf.tsv --record evidence/pride.json --accession PXD061129
+PXD061129: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin/P as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD061129.evidence.json
+PXD061129.evidence.json: valid evidence-manifest
+conflicts: 2 (0 unresolved); uncertainties: 1
+exit 0
+
+$ sdrf-tools manifest-coverage PXD061129.sdrf.tsv PXD061129.evidence.json
+Manifest covers every column with a value (35 column(s)).
+exit 0
+
