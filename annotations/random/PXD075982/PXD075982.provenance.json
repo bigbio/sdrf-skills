@@ -1,0 +1,193 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD075982",
+  "artifact": "PXD075982.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T19:05:46Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g546af82",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "15b5b59835974344010e1bc85383faf47f059a94c666714bbef43ff09caa4349",
+      "evidence_sha256": "fb1a45c6278d70b23b3ec154c1ad297e4aca07102d735afb74381e554d9fbf9b"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:21:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gee4e55a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "15b5b59835974344010e1bc85383faf47f059a94c666714bbef43ff09caa4349",
+      "sha256_after": "15b5b59835974344010e1bc85383faf47f059a94c666714bbef43ff09caa4349",
+      "evidence_sha256": "fb1a45c6278d70b23b3ec154c1ad297e4aca07102d735afb74381e554d9fbf9b",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "a07be4dcc485837624b8aad2ca03d1784111e069e150fa5d65abf9ada21b09c5",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "disease",
+            "location": "characteristics[disease] rows 1-9",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "evidence claims c1, c5, c14, c35; limitations; uncertainties",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "enrichment",
+            "location": "characteristics[enrichment process]",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T19:24:27Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g75a6b34",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "15b5b59835974344010e1bc85383faf47f059a94c666714bbef43ff09caa4349",
+      "sha256_after": "ab8c9523e052568f3c71ef6f943276cd7c64060e9ddecbe0867b6bfb82e47dce",
+      "evidence_sha256": "9c9a3c068c39b4ca231a60a8710e3a86c621c642306bc8258622bf3086bb29e2",
+      "changes": {
+        "columns": [
+          "characteristics[disease]"
+        ],
+        "cells_changed": 9,
+        "runs": [
+          "TB_A1_Slot2-7_1_1964.mzML",
+          "TB_A2_Slot2-8_1_1965.mzML",
+          "TB_A3_Slot2-9_1_1966.mzML",
+          "TB_B1_Slot2-16_1_1967.mzML",
+          "TB_B2_Slot2-17_1_1968.mzML",
+          "TB_B3_Slot2-18_1_1969.mzML",
+          "TB_N1_Slot2-25_1_1970.mzML",
+          "TB_N2_Slot2-26_1_1971.mzML",
+          "TB_N3_Slot2-27_1_1972.mzML"
+        ],
+        "values": [
+          {
+            "column": "characteristics[disease]",
+            "from": "not applicable",
+            "to": "normal",
+            "cells": 9,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c6"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Disease set to normal; run-to-construct claims now cite report.pg_matrix.tsv (checked: bait abundances separate A and B, N by elimination)."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:46:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7bd02f5",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "ab8c9523e052568f3c71ef6f943276cd7c64060e9ddecbe0867b6bfb82e47dce",
+      "sha256_after": "ab8c9523e052568f3c71ef6f943276cd7c64060e9ddecbe0867b6bfb82e47dce",
+      "evidence_sha256": "9c9a3c068c39b4ca231a60a8710e3a86c621c642306bc8258622bf3086bb29e2",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "75dcf33e0174c6f1ee3d038cf6f3db05f498ca3af7c154952a25c183bc1602f6",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "enrichment",
+            "location": "characteristics[enrichment process]",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_coverage",
+            "location": "evidence claims c28, c32, c34, c35 and limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "supplementary",
+            "location": "evidence sources and unavailable",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "conflict_record",
+            "location": "evidence claim c24 conflict.rejected",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
