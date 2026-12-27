@@ -1,0 +1,25 @@
+$ parse_sdrf validate-sdrf -s PXD008892.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition --use_ols_cache_only
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD008892.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD008892.sdrf.tsv -t2
+PROCESSING: ../../PXD008892.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[compound concentration]']
+Conditions (6): dict_keys(['chlorpromazine', 'dimethyl sulfoxide', 'haloperidol', 'hydrochloric acid', 'quetiapine', 'risperidone'])
+Files per condition: dict_values([6, 15, 6, 6, 6, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 45 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 45 times.
+SUCCESS (WARNINGS=2): ../../PXD008892.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD008892.sdrf.tsv --record evidence/pride.json --files work/files_raw.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD008892.sdrf.tsv --record evidence/pride.json --accession PXD008892
+PXD008892: every annotated value agrees with the deposit record.
+exit 0
