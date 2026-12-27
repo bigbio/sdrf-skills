@@ -1,0 +1,178 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD018578",
+  "artifact": "PXD018578.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T13:08:36Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "ed2c580548372caf7f697b96b296e083bfd44b21206d1e35ca8415c9007b7f1e",
+      "evidence_sha256": "70ec834557d6210212ee3b3fb07de7eff980379ed296162279b3eeb5b343bb71"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T16:18:58Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gb1f6215",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "ed2c580548372caf7f697b96b296e083bfd44b21206d1e35ca8415c9007b7f1e",
+      "sha256_after": "ed2c580548372caf7f697b96b296e083bfd44b21206d1e35ca8415c9007b7f1e",
+      "evidence_sha256": "70ec834557d6210212ee3b3fb07de7eff980379ed296162279b3eeb5b343bb71",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "e7552a2bee9defacf1590b6673fd6c208f4f916aa2773aba95b8a4d21a8ec819",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "acquisition_date",
+            "location": "comment[acquisition date], rows of 20181213ld_AS_R1.raw and 20181213ld_AS_R2.raw",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "comment[technical replicate] (column absent)",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T16:49:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gba01ffe",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "ed2c580548372caf7f697b96b296e083bfd44b21206d1e35ca8415c9007b7f1e",
+      "sha256_after": "0087b16c4a0450a96aad169a07945133ba8237d9c4e210c70e472949f56e2b4b",
+      "evidence_sha256": "a686fca2d7411601192324e5fa2c3dd6ed7ebeabfec068062158897d25f60cdc",
+      "changes": {
+        "columns": [
+          "comment[technical replicate]",
+          "comment[acquisition date]"
+        ],
+        "cells_changed": 6,
+        "runs": [
+          "20181213ld_1197_R1.raw",
+          "20181213ld_1197_R2.raw",
+          "20181213ld_AS_R1.raw",
+          "20181213ld_AS_R2.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[technical replicate]",
+            "header": true,
+            "from": null,
+            "to": "comment[technical replicate]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "techrep-1"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "techrep-1"
+            }
+          },
+          {
+            "column": "comment[acquisition date]",
+            "from": "2018-12-13",
+            "to": "2018-12-14",
+            "cells": 2,
+            "runs": [
+              "20181213ld_AS_R1.raw",
+              "20181213ld_AS_R2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "date-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "All four raw headers read."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:22:36Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g531d061",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0087b16c4a0450a96aad169a07945133ba8237d9c4e210c70e472949f56e2b4b",
+      "sha256_after": "0087b16c4a0450a96aad169a07945133ba8237d9c4e210c70e472949f56e2b4b",
+      "evidence_sha256": "a686fca2d7411601192324e5fa2c3dd6ed7ebeabfec068062158897d25f60cdc",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "e500ee7f15a75d4793767909971bd0f9aaf3b03c66394770a1318b5d26d09e71",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "claims for characteristics[organism part], [sex], [developmental stage]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
