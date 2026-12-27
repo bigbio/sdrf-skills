@@ -1,0 +1,41 @@
+$ parse_sdrf validate-sdrf -s PXD025519.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD025519.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD025519.sdrf.tsv -t2
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit 1
+$ sdrf-tools reconcile PXD025519.sdrf.tsv --record evidence/pride.json --accession PXD025519
+PXD025519: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record's digest names Trypsin but not Lys-C; a Lys-C pre-digest is often left out of the record, so cite the paper or the search output
+exit 0
+$ sdrf-tools rules PXD025519.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools check PXD025519.sdrf.tsv
+Hallucination Report: PXD025519.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD025519.evidence.json
+PXD025519.evidence.json: valid evidence-manifest
+conflicts: 2 (1 unresolved: 'comment[precursor mass tolerance]'); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD025519.sdrf.tsv PXD025519.evidence.json
+Manifest covers every column with a value (17 column(s)).
+exit 0

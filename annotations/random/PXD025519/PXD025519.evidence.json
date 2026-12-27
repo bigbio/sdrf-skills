@@ -1,0 +1,232 @@
+{
+  "artifact_sha256": "e2c330c71380e30a82ca56d56a975a9e97c6887d4291af5546c9af1623a2e335",
+  "schema_version": 1,
+  "artifact": "PXD025519.sdrf.tsv",
+  "dataset": "PXD025519",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD025519"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC9286793"
+    },
+    {
+      "id": "s1",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9286793.1/PRCA-16-0-s001.xlsx"
+    },
+    {
+      "id": "txt",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/12/PXD025519/txt.zip"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "source name, assay name, technology type, comment[data file] all rows",
+      "value": "OM_82/84/88, VF_82/84/88",
+      "source_ids": [
+        "pride",
+        "txt"
+      ],
+      "evidence": "one .baf per tissue and donor code"
+    },
+    {
+      "id": "c2",
+      "location": "characteristics[organism] all rows",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "human tissue"
+    },
+    {
+      "id": "c3",
+      "location": "characteristics[organism part], factor value[organism part], characteristics[material type] all rows",
+      "value": "buccal mucosa (OM) or mucosa of vocal fold (VF); tissue",
+      "source_ids": [
+        "paper",
+        "txt"
+      ],
+      "evidence": "paired autopsy samples of vocal fold and buccal mucosa; OM = oral mucosa, VF = vocal fold"
+    },
+    {
+      "id": "c4",
+      "location": "characteristics[biological replicate], characteristics[individual] all rows",
+      "value": "1-3; donor_82, donor_84, donor_88",
+      "source_ids": [
+        "paper",
+        "txt"
+      ],
+      "evidence": "three donors, paired; file names share the donor code"
+    },
+    {
+      "id": "c5",
+      "location": "characteristics[disease], characteristics[cell type] all rows",
+      "value": "not available",
+      "source_ids": [
+        "s1",
+        "paper"
+      ],
+      "evidence": "no disease diagnosis or cell type is assigned to these mucosa samples; Table S1 gives causes of death, not a disease state of the tissue"
+    },
+    {
+      "id": "age-1",
+      "location": "characteristics[age] all rows",
+      "value": "49Y (donor_82); 69Y (donor_84); 65Y (donor_88)",
+      "source_ids": [
+        "s1",
+        "txt"
+      ],
+      "evidence": "Table S2 columns BM_BR1-3 and VF_BR1-3 equal the proteinGroups.txt LFQ columns om82_15655, OM84_15718, om88_15710, vf82_15706, vf84_15657, vf88_15702 for every non-zero protein (1508/1508, 1611/1611, 1434/1434, 1399/1399, 1702/1702, 1544/1544), so BR1=donor 82, BR2=donor 84, BR3=donor 88; Table S1 gives age and sex per BR"
+    },
+    {
+      "id": "sex-1",
+      "location": "characteristics[sex] all rows",
+      "value": "female (donor_82); male (donor_84); female (donor_88)",
+      "source_ids": [
+        "s1",
+        "txt"
+      ],
+      "evidence": "Table S2 columns BM_BR1-3 and VF_BR1-3 equal the proteinGroups.txt LFQ columns om82_15655, OM84_15718, om88_15710, vf82_15706, vf84_15657, vf88_15702 for every non-zero protein (1508/1508, 1611/1611, 1434/1434, 1399/1399, 1702/1702, 1544/1544), so BR1=donor 82, BR2=donor 84, BR3=donor 88; Table S1 gives age and sex per BR"
+    },
+    {
+      "id": "c6",
+      "location": "comment[label], comment[fraction identifier], comment[fractionation method] all rows",
+      "value": "label free sample, 1, not applicable",
+      "source_ids": [
+        "paper",
+        "txt",
+        "pride"
+      ],
+      "evidence": "label-free; one .baf per tissue and donor deposited. The MaxQuant search holds two injections for OM84 (15651, 15718) and VF88 (15702, 15716); the deposit does not say which run each .baf is"
+    },
+    {
+      "id": "c7",
+      "location": "comment[instrument] all rows",
+      "value": "maXis II",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "maXis II ETD",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, mass spectrometry",
+            "value": "maXis II"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments (MS:1001541)",
+            "value": "maXis"
+          }
+        ],
+        "chosen": "maXis II",
+        "rule": "acquisition",
+        "status": "resolved",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "maXis"
+          }
+        ],
+        "note": "Paper Methods rank above the archive structured field; no raw header was read."
+      }
+    },
+    {
+      "id": "c8",
+      "location": "comment[cleavage agent details] all rows",
+      "value": "Trypsin; Lys-C",
+      "source_ids": [
+        "paper",
+        "txt"
+      ],
+      "evidence": "Lys-C predigest then trypsin; MaxQuant summary.txt searched with Trypsin/P"
+    },
+    {
+      "id": "c9",
+      "location": "comment[modification parameters] all rows",
+      "value": "Carbamidomethyl C fixed; Oxidation M variable",
+      "source_ids": [
+        "txt",
+        "paper"
+      ],
+      "evidence": "parameters.txt and summary.txt"
+    },
+    {
+      "id": "c10",
+      "location": "comment[fragment mass tolerance] all rows",
+      "value": "80 ppm",
+      "source_ids": [
+        "txt",
+        "paper"
+      ],
+      "evidence": "parameters.txt MS/MS tol. (TOF) 80 ppm"
+    },
+    {
+      "id": "c11",
+      "location": "comment[precursor mass tolerance] all rows",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "txt"
+      ],
+      "evidence": "the paper prints 0.0006 Da, but 35439 of 107111 MS/MS identifications in the deposited evidence.txt (33%) exceed 0.6 mDa mass error, up to 5.98 mDa, so it did not govern the deposited search; parameters.txt lists no precursor tolerance and no mqpar.xml is deposited",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, data analysis",
+            "value": "0.0006 Da"
+          },
+          {
+            "source_id": "txt",
+            "locator": "evidence.txt, column Mass error [Da]",
+            "value": "identifications up to 5.98 mDa; no tolerance setting recorded"
+          }
+        ],
+        "chosen": "not available",
+        "rule": "search",
+        "status": "unresolved",
+        "note": "The deposited search output contradicts the printed value and states no setting. The mqpar.xml of the search would settle it."
+      }
+    },
+    {
+      "id": "c12",
+      "location": "comment[proteomics data acquisition method], comment[dissociation method] all rows",
+      "value": "DDA, CID",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "top 20 precursor CID"
+    },
+    {
+      "id": "c13",
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+      "value": "v2.0.0; ms-proteomics v2.0.0, human v1.1.0; sdrf-skills v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "tool and specification versions"
+    }
+  ],
+  "limitations": [
+    "Precursor tolerance is not available: the paper's 0.0006 Da is contradicted by the deposited evidence.txt, and no parameter file records the setting. convert-openms rejects the file for this reason.",
+    "OM84 and VF88 were injected twice according to the search output (OM84 15651 and 15718, VF88 15702 and 15716); which injection each deposited .baf holds is not stated. Table S2 used OM84_15718 and VF88_15702.",
+    "The deposited MaxQuant summary lists additional runs (e.g. donors 76, 90, reinke samples) that are not part of the deposited raw files.",
+    "The deposited files are the Bruker .baf containers, not whole .d folders."
+  ]
+}

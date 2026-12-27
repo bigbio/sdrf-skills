@@ -1,0 +1,303 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD025519",
+  "artifact": "PXD025519.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T18:11:24Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g222cdfb",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "562c4890bcc22e53a6822c4b7e5ca7f34f51624891c6665e8660dd701486c37d",
+      "evidence_sha256": "158b9022a04f2747e348a934d4054a77e868f7800cb4119db64203189a358a9b"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:51:02Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge44f04c",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "562c4890bcc22e53a6822c4b7e5ca7f34f51624891c6665e8660dd701486c37d",
+      "sha256_after": "562c4890bcc22e53a6822c4b7e5ca7f34f51624891c6665e8660dd701486c37d",
+      "evidence_sha256": "158b9022a04f2747e348a934d4054a77e868f7800cb4119db64203189a358a9b",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "cc48af4501705f3779dbea248fbf5520f682a0ad529a053c8ee80e33f0b00322",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "demographics",
+            "location": "characteristics[age], characteristics[sex] rows 1-6",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance] rows 1-6",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "claim c7",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "claim c6, limitations",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T20:20:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g398542e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "562c4890bcc22e53a6822c4b7e5ca7f34f51624891c6665e8660dd701486c37d",
+      "sha256_after": "e2c330c71380e30a82ca56d56a975a9e97c6887d4291af5546c9af1623a2e335",
+      "evidence_sha256": "9b65adac33ef98a06cf517f4cc5381121201b990c8db16bc372dae5a8893bcba",
+      "changes": {
+        "columns": [
+          "characteristics[age]",
+          "characteristics[sex]",
+          "comment[precursor mass tolerance]"
+        ],
+        "cells_changed": 18,
+        "runs": [
+          "OM_82.baf",
+          "OM_84.baf",
+          "OM_88.baf",
+          "VF_82.baf",
+          "VF_84.baf",
+          "VF_88.baf"
+        ],
+        "values": [
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "49Y",
+            "cells": 2,
+            "runs": [
+              "OM_82.baf",
+              "VF_82.baf"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "age-1"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "65Y",
+            "cells": 2,
+            "runs": [
+              "OM_88.baf",
+              "VF_88.baf"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "age-1"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "69Y",
+            "cells": 2,
+            "runs": [
+              "OM_84.baf",
+              "VF_84.baf"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "age-1"
+            }
+          },
+          {
+            "column": "characteristics[sex]",
+            "from": "not available",
+            "to": "female",
+            "cells": 4,
+            "runs": [
+              "OM_82.baf",
+              "OM_88.baf",
+              "VF_82.baf",
+              "VF_88.baf"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "sex-1"
+            }
+          },
+          {
+            "column": "characteristics[sex]",
+            "from": "not available",
+            "to": "male",
+            "cells": 2,
+            "runs": [
+              "OM_84.baf",
+              "VF_84.baf"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "sex-1"
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": "0.0006 Da",
+            "to": "not available",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c11"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "e2c330c71380e30a82ca56d56a975a9e97c6887d4291af5546c9af1623a2e335",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.819,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.5833,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.875,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9333,
+          "reserved.not_available": 0.1
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "036b7b640e6e0e3560c260e4f26e66a889f18d4c62181e49eb7b21777f262cf2",
+        "evidence_sha256": "9b65adac33ef98a06cf517f4cc5381121201b990c8db16bc372dae5a8893bcba"
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:41:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ga883d04",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e2c330c71380e30a82ca56d56a975a9e97c6887d4291af5546c9af1623a2e335",
+      "sha256_after": "e2c330c71380e30a82ca56d56a975a9e97c6887d4291af5546c9af1623a2e335",
+      "evidence_sha256": "9b65adac33ef98a06cf517f4cc5381121201b990c8db16bc372dae5a8893bcba",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "aa0bf9271ba1ad8368dafde829192398bd7a6ec94c739465e7808868242fa114",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "claim c6, limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "reanalysis",
+            "location": "comment[precursor mass tolerance] rows 1-6",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
