@@ -1,0 +1,367 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD062182",
+  "artifact": "PXD062182.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T05:12:53Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ge65500a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "f42cea7ad25bf616ca7fd97984dc48b66eda291add888ca500cc923ca4b3fed1",
+      "evidence_sha256": "b1879f19b75d482e766f6c341313b4a502e7678c9827ec25a986d693b0f1dc78",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "f42cea7ad25bf616ca7fd97984dc48b66eda291add888ca500cc923ca4b3fed1",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9333,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.9,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.7778,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0947
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "36d14f0e40ffc84c79d7a84f467876f530850a965866a2f5b520118414ed3480",
+        "evidence_sha256": "b1879f19b75d482e766f6c341313b4a502e7678c9827ec25a986d693b0f1dc78"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:57:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7524c04",
+        "model": "claude-sonnet-5-6",
+        "effort": "1.5",
+        "role": "reviewer"
+      },
+      "sha256_before": "f42cea7ad25bf616ca7fd97984dc48b66eda291add888ca500cc923ca4b3fed1",
+      "sha256_after": "f42cea7ad25bf616ca7fd97984dc48b66eda291add888ca500cc923ca4b3fed1",
+      "evidence_sha256": "b1879f19b75d482e766f6c341313b4a502e7678c9827ec25a986d693b0f1dc78",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "9ae6b8c1f65c2ae5851fc097ecab6c803376d1b146b6c5b575ca3c0f455d08c3",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[isolation window width], row CONTROL1 (SensoryNerveSecretedFactors_Srivastavaetal_CONTROL1.zip)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "reagents",
+            "location": "comment[reduction reagent] (column absent), all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age] (column absent), rows SN-CM-A, SN-CM-B, SN-CM-C",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method], all rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method], all rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T06:39:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g894917f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "f42cea7ad25bf616ca7fd97984dc48b66eda291add888ca500cc923ca4b3fed1",
+      "sha256_after": "aacf835e5915d1e5ed5a6d2e83bf1ff0fc40ab5835691a5906358aaa91d42333",
+      "evidence_sha256": "ceff3b45728ecaf8e887f1278d588981b61269ebfb95bc9eed800cdf42a9e389",
+      "changes": {
+        "columns": [
+          "characteristics[age]",
+          "comment[proteomics data acquisition method]",
+          "comment[reduction reagent]",
+          "comment[isolation window width]"
+        ],
+        "cells_changed": 16,
+        "runs": [
+          "SensoryNerveSecretedFactors_Srivastavaetal_SampleA.zip",
+          "SensoryNerveSecretedFactors_Srivastavaetal_SampleB.zip",
+          "SensoryNerveSecretedFactors_Srivastavaetal_SampleC.zip",
+          "SensoryNerveSecretedFactors_Srivastavaetal_CONTROL1.zip",
+          "SensoryNerveSecretedFactors_Srivastavaetal_CONTROL2.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[age]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[age]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c37"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": null,
+            "to": "7W-8W",
+            "cells": 3,
+            "runs": [
+              "SensoryNerveSecretedFactors_Srivastavaetal_SampleA.zip",
+              "SensoryNerveSecretedFactors_Srivastavaetal_SampleB.zip",
+              "SensoryNerveSecretedFactors_Srivastavaetal_SampleC.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c37"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": null,
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "SensoryNerveSecretedFactors_Srivastavaetal_CONTROL1.zip",
+              "SensoryNerveSecretedFactors_Srivastavaetal_CONTROL2.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c38"
+            }
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": "Data-independent acquisition",
+            "to": "NT=diaPASEF;AC=PRIDE:0000650",
+            "cells": 5,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c18"
+            }
+          },
+          {
+            "column": "comment[reduction reagent]",
+            "header": true,
+            "from": null,
+            "to": "comment[reduction reagent]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c39"
+            }
+          },
+          {
+            "column": "comment[reduction reagent]",
+            "from": null,
+            "to": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+            "cells": 5,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c39"
+            }
+          },
+          {
+            "column": "comment[isolation window width]",
+            "from": "26",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "SensoryNerveSecretedFactors_Srivastavaetal_CONTROL1.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c36"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "aacf835e5915d1e5ed5a6d2e83bf1ff0fc40ab5835691a5906358aaa91d42333",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9282,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.9,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.105
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "98ee256393da45f66b7c41c5d05eec1a65760f7ae276a50975c5587e16d83653",
+        "evidence_sha256": "ceff3b45728ecaf8e887f1278d588981b61269ebfb95bc9eed800cdf42a9e389"
+      },
+      "note": "Round-1 repair: CONTROL1 isolation width not available (different diaPASEF method), TCEP, age, diaPASEF NT/AC (findings 1:3 and 1:4); tdf of all five runs read."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T07:01:06Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gad7b7ed",
+        "model": "claude-sonnet-5-6",
+        "effort": "1.5",
+        "role": "reviewer"
+      },
+      "sha256_before": "aacf835e5915d1e5ed5a6d2e83bf1ff0fc40ab5835691a5906358aaa91d42333",
+      "sha256_after": "aacf835e5915d1e5ed5a6d2e83bf1ff0fc40ab5835691a5906358aaa91d42333",
+      "evidence_sha256": "ceff3b45728ecaf8e887f1278d588981b61269ebfb95bc9eed800cdf42a9e389",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "c7eb5ba3ce30d7b92a6bf65078ceeb513be5ac8e4d82236426654b7eafef7669",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "evidence_locations",
+            "location": "evidence.json sources[].location: paper, zips, sinfo, tdf, sn",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_supplement",
+            "location": "evidence.json limitations: 'Supplementary files of the paper were not read.'",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

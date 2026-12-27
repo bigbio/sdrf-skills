@@ -1,0 +1,182 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD007795",
+  "artifact": "PXD007795.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T00:14:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g65ef1df",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "fbfba798e8965dfd3884fc233b09c99cafe43f66a59e332000eb5ea83042522e",
+      "evidence_sha256": "4ce7f8c092a9749c83301b6b64ccf7d246120115d960a2cfea438471e8b9ce12"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T06:27:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gbf11f84",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "fbfba798e8965dfd3884fc233b09c99cafe43f66a59e332000eb5ea83042522e",
+      "sha256_after": "fbfba798e8965dfd3884fc233b09c99cafe43f66a59e332000eb5ea83042522e",
+      "evidence_sha256": "4ce7f8c092a9749c83301b6b64ccf7d246120115d960a2cfea438471e8b9ce12",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "75a799674cb2e5731470edc9fc6c0801c4d61d6f3e980e9cc37d3a82eb2f2cc2",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[fragment mass tolerance], all 72 rows; evidence claim for it",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sex",
+            "location": "characteristics[sex], WT-1..3 rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T06:40:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g894917f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "fbfba798e8965dfd3884fc233b09c99cafe43f66a59e332000eb5ea83042522e",
+      "sha256_after": "b4a8ad3ba91e2707a174262c5cca8b35347515e6b5b2b0b59f3673eef9df3cd6",
+      "evidence_sha256": "60bb0724b2d54306f6d2bc3b23233241590821a915eb90d5fdf6ae18832b9558",
+      "changes": {
+        "columns": [
+          "comment[fragment mass tolerance]"
+        ],
+        "cells_changed": 72,
+        "runs": [
+          "10mM-A-108-TG2575-18meses-06032017-1.wiff",
+          "20mM-A-108-TG2575-18meses-06032017-2.wiff",
+          "30mM-A-108-TG2575-18meses-06032017-3.wiff",
+          "40mM-A-108-TG2575-18meses-06032017-4.wiff",
+          "50mM-A-108-TG2575-18meses-06032017-5.wiff",
+          "60mM-A-108-TG2575-18meses-06032017-6.wiff",
+          "70mM-A-108-TG2575-18meses-06032017-7.wiff",
+          "80mM-A-108-TG2575-18meses-06032017-8.wiff",
+          "90mM-A-108-TG2575-18meses-06032017-9.wiff",
+          "100mM-A-108-TG2575-18meses-06032017-10.wiff",
+          "150mM-A-108-TG2575-18meses-06032017-11.wiff",
+          "300mM-A-108-TG2575-18meses-06032017-12.wiff"
+        ],
+        "values": [
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": "0.5 Da",
+            "to": "40 ppm",
+            "cells": 72,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "frag-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "b4a8ad3ba91e2707a174262c5cca8b35347515e6b5b2b0b59f3673eef9df3cd6",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9167,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.6842,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9118,
+          "reserved.not_available": 0.0366
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "fb6a3ab2f8b49844b5b83ed5bd9f021e57b9478a5c3db1c65a000524f89105f8",
+        "evidence_sha256": "60bb0724b2d54306f6d2bc3b23233241590821a915eb90d5fdf6ae18832b9558"
+      },
+      "note": "1:1: female sex of WT controls kept and recorded in the manifest as an inference."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T07:01:01Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gad7b7ed",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b4a8ad3ba91e2707a174262c5cca8b35347515e6b5b2b0b59f3673eef9df3cd6",
+      "sha256_after": "b4a8ad3ba91e2707a174262c5cca8b35347515e6b5b2b0b59f3673eef9df3cd6",
+      "evidence_sha256": "60bb0724b2d54306f6d2bc3b23233241590821a915eb90d5fdf6ae18832b9558",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "acf41ecfe60c416946963501d5650da514712d9b07bc4bf3d4878b4432168895",
+        "findings": []
+      }
+    }
+  ]
+}
