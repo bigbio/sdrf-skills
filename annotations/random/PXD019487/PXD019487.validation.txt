@@ -1,0 +1,58 @@
+$ parse_sdrf validate-sdrf -s PXD019487.sdrf.tsv -t ms-proteomics -t invertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+ERROR: Value 'NT=sdrf-skills sdrf-annotate;VV=v0.3.0' does not match required pattern
+WARNING: Term: OregonR in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were validation errors.
+exit code: 1
+
+$ sdrf-tools structure PXD019487.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD019487.sdrf.tsv -t2 (in work/oms)
+PROCESSING: ../../PXD019487.sdrf.tsv
+Factor columns: ['factor value[sample group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[genotype]']
+Conditions (2): dict_keys(['CP190', 'CTCF-N'])
+Files per condition: dict_values([15, 10])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 25 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 25 times.
+SUCCESS (WARNINGS=2): ../../PXD019487.sdrf.tsv
+exit code: 0
+$ sdrf-tools reconcile PXD019487.sdrf.tsv --record evidence/pride.json --accession PXD019487
+PXD019487: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin/P' but the record's digest names Trypsin
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [recombinant]
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin digest but only Trypsin/P is declared  [missing: Trypsin]
+exit code: 1
+
+$ sdrf-tools rules PXD019487.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+=== round 2 (after fixing annotation tool pattern and cleavage agent to preparation enzyme Trypsin)
+$ parse_sdrf validate-sdrf -s PXD019487.sdrf.tsv -t ms-proteomics -t invertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: OregonR in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure PXD019487.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools reconcile PXD019487.sdrf.tsv --record evidence/pride.json --accession PXD019487
+PXD019487: 1 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [recombinant]
+exit code: 0
+
+$ sdrf-tools rules PXD019487.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
