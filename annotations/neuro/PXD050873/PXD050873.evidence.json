@@ -1,0 +1,517 @@
+{
+  "artifact_sha256": "961eababfbb8d17ab85d23457567e26ee8185a3e7f286dd9f859fa7f3cff5e64",
+  "schema_version": 1,
+  "artifact": "PXD050873.sdrf.tsv",
+  "dataset": "PXD050873",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD050873"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD050873/files/all"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC11455619 (doi:10.1016/j.str.2024.08.002); evidence/manuscript.txt"
+    },
+    {
+      "id": "scaffold",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD050873/exceldata.zip : Scaffold 'Samples Report' files of the six iTRAQ experiments (copies in evidence/scaffold/) and their .sqml quantification files"
+    },
+    {
+      "id": "mzid",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD050873/exceldata.zip : mzIdentML exports (Byonic and ProteinPilot searches) of the six experiments"
+    },
+    {
+      "id": "mgf",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD050873/exceldata.zip : spectrum MGF of the spinal cord experiments, reporter intensities matched to the .sqml raw intensities (evidence/scaffold/channel_match_SC-*.txt)"
+    },
+    {
+      "id": "tdf",
+      "kind": "raw-file",
+      "location": "analysis.tdf inside the deposited .d.zip files (instrument, acquisition date, method, sample name)"
+    },
+    {
+      "id": "wiff",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD050873/exceldata.zip : excel data/Dokholyan/iTRAQ.wiff (header strings) and the iTRAQ_Set17_mouse ProteinPilot exports"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics (ms-proteomics 2.0.0, vertebrates 1.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name all rows",
+      "value": "<tissue>_<experiment>_<bait>bait_<replicate>",
+      "source_ids": [
+        "scaffold"
+      ],
+      "evidence": "one source per iTRAQ channel of each of six experiments"
+    },
+    {
+      "location": "characteristics[organism] all rows",
+      "value": "Mus musculus",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "wild-type CD-1 male mouse tissues"
+    },
+    {
+      "location": "characteristics[organism part] all rows",
+      "value": "brain; spinal cord; tibialis anterior",
+      "source_ids": [
+        "paper",
+        "scaffold",
+        "pride"
+      ],
+      "evidence": "Methods: brain, spinal cord and tibialis anterior dissected; experiment folders name the tissue"
+    },
+    {
+      "location": "characteristics[disease] all rows",
+      "value": "normal",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "wild-type mice"
+    },
+    {
+      "location": "characteristics[developmental stage] all rows",
+      "value": "adult",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "17-month-old mice"
+    },
+    {
+      "location": "characteristics[age] all rows",
+      "value": "17M",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Mouse tissues: four 17-month-old male mice"
+    },
+    {
+      "location": "characteristics[sex] all rows",
+      "value": "male",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "male mice"
+    },
+    {
+      "location": "characteristics[strain or breed] all rows",
+      "value": "CD-1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "wild-type black CD-1 male mice"
+    },
+    {
+      "location": "characteristics[material type] all rows",
+      "value": "organism part",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "tissue lysates of dissected organs"
+    },
+    {
+      "location": "characteristics[enrichment process] all rows",
+      "value": "affinity chromatography",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "pull-down with SOD1 bait covalently coupled to magnetic carboxyl beads, acid elution"
+    },
+    {
+      "location": "characteristics[bait protein] rows of the wild-type bait",
+      "value": "wild-type SOD1 dimer",
+      "source_ids": [
+        "scaffold",
+        "paper"
+      ],
+      "evidence": "Scaffold category Reference (WT); Methods: WT dimeric SOD1 beads"
+    },
+    {
+      "location": "characteristics[bait protein] rows of the HQ bait",
+      "value": "SOD1 F20L-H46Q trimer (FH)",
+      "source_ids": [
+        "scaffold",
+        "paper"
+      ],
+      "evidence": "Scaffold category HQ mutants; Methods: F20L-H46Q (FH) trimer. HQ is read as FH (the trimer without G108H), an inference"
+    },
+    {
+      "location": "characteristics[bait protein] rows of the GH bait",
+      "value": "SOD1 H46Q-G108H trimer (HG)",
+      "source_ids": [
+        "scaffold",
+        "paper"
+      ],
+      "evidence": "Scaffold category GH mutants, read as HG (the only trimer with G108H); Methods bead-set sentence",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, sentence listing the coupled bead sets",
+            "value": "SOD1 H46Q-G108H trimer (HG)"
+          },
+          {
+            "source_id": "paper",
+            "locator": "transcriptome Results, and the Methods sentence on coupling purified SOD1 to beads (two places)",
+            "value": "SOD1 H46G-G108H trimer (HG)"
+          }
+        ],
+        "chosen": "SOD1 H46Q-G108H trimer (HG)",
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "The paper spells the HG trimer two ways and no other source read names the residues (the Scaffold exports say only GH). H46Q-G108H is kept provisionally, as the spelling of the sentence that lists the bead sets made for the pull-downs; H46G-G108H occurs twice. The authors, or the construct sequence, would settle it."
+      }
+    },
+    {
+      "location": "factor value[bait protein] rows of the wild-type bait",
+      "value": "wild-type SOD1 dimer",
+      "source_ids": [
+        "scaffold",
+        "paper"
+      ],
+      "evidence": "Scaffold category Reference (WT); Methods: WT dimeric SOD1 beads"
+    },
+    {
+      "location": "factor value[bait protein] rows of the HQ bait",
+      "value": "SOD1 F20L-H46Q trimer (FH)",
+      "source_ids": [
+        "scaffold",
+        "paper"
+      ],
+      "evidence": "Scaffold category HQ mutants; Methods: F20L-H46Q (FH) trimer. HQ is read as FH (the trimer without G108H), an inference"
+    },
+    {
+      "location": "factor value[bait protein] rows of the GH bait",
+      "value": "SOD1 H46Q-G108H trimer (HG)",
+      "source_ids": [
+        "scaffold",
+        "paper"
+      ],
+      "evidence": "Scaffold category GH mutants, read as HG (the only trimer with G108H); Methods bead-set sentence",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, sentence listing the coupled bead sets",
+            "value": "SOD1 H46Q-G108H trimer (HG)"
+          },
+          {
+            "source_id": "paper",
+            "locator": "transcriptome Results, and the Methods sentence on coupling purified SOD1 to beads (two places)",
+            "value": "SOD1 H46G-G108H trimer (HG)"
+          }
+        ],
+        "chosen": "SOD1 H46Q-G108H trimer (HG)",
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "The paper spells the HG trimer two ways and no other source read names the residues (the Scaffold exports say only GH). H46Q-G108H is kept provisionally, as the spelling of the sentence that lists the bead sets made for the pull-downs; H46G-G108H occurs twice. The authors, or the construct sequence, would settle it."
+      }
+    },
+    {
+      "location": "factor value[organism part] all rows",
+      "value": "as characteristics[organism part]",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "tissue-selective interactomes are the comparison"
+    },
+    {
+      "location": "characteristics[biological replicate] all rows",
+      "value": "1-4",
+      "source_ids": [
+        "scaffold",
+        "paper"
+      ],
+      "evidence": "number of the replicate channel within a bait group (numbering in the authors' sample names for spinal cord, channel order elsewhere). The paper reports three replicates; the plexes have four channels per group (three wild-type channels in the spinal cord GH plex)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "scaffold",
+            "locator": "Samples Report: channels per bait category",
+            "value": "1-4"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, pull-down and iTRAQ sections: technical and biological triplicates; three replicates",
+            "value": "1-3"
+          }
+        ],
+        "chosen": "1-4",
+        "rule": "design",
+        "status": "unresolved",
+        "note": "Channels with reporter signal and sample names in the deposited quantification are followed (one row each); whether they are four mice or pull-down replicates, and how the reported triplicates relate to them, is not stated."
+      }
+    },
+    {
+      "location": "comment[label] all rows",
+      "value": "iTRAQ113..iTRAQ121",
+      "source_ids": [
+        "scaffold",
+        "mgf",
+        "paper"
+      ],
+      "evidence": "Brain and muscle: Scaffold sample names state the reporter (e.g. mut1b_WT_113, 'GH Mutant 117'). Spinal cord HQ: reporter intensities match WT1-4 = 113-116, HQ1-4 = 117,118,119,121. Spinal cord GH: GH1-4 = 113-116, WT1-3 = 118,119,121; no sample on 117 (empty rows omitted)"
+    },
+    {
+      "location": "comment[technical replicate] all rows",
+      "value": "1..3 per experiment",
+      "source_ids": [
+        "tdf",
+        "files"
+      ],
+      "evidence": "repeat injections of the same plex: same sample name stem and autosampler position (Slot1-14/15/50/51, Slot2-38/39); numbered in acquisition order"
+    },
+    {
+      "location": "assay name all rows",
+      "value": "file stem",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "one assay per deposited raw file"
+    },
+    {
+      "location": "comment[data file] all rows",
+      "value": "12 deposited .d.zip files",
+      "source_ids": [
+        "files",
+        "tdf"
+      ],
+      "evidence": "deposited Bruker .d archives. Raw files are linked to experiments by name stem and autosampler slot"
+    },
+    {
+      "location": "comment[fraction identifier] all rows",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "no fractionation"
+    },
+    {
+      "location": "comment[instrument] all rows",
+      "value": "NT=timsTOF fleX;AC=MS:1003124",
+      "source_ids": [
+        "tdf",
+        "pride"
+      ],
+      "evidence": "analysis.tdf InstrumentName = timsTOF fleX; PRIDE lists 5800 TOF/TOF",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "tdf",
+            "locator": "GlobalMetadata InstrumentName",
+            "value": "timsTOF fleX"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "5800 TOF/TOF"
+          }
+        ],
+        "chosen": "NT=timsTOF fleX;AC=MS:1003124",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "5800 TOF/TOF"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "tdf"
+      ],
+      "evidence": "PASEF DDA frames (MsMsType 8), DDA methods"
+    },
+    {
+      "location": "comment[dissociation method] all rows",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "tdf"
+      ],
+      "evidence": "collision cell fragmentation in PASEF (collision energies in PasefFrameMsMsInfo)"
+    },
+    {
+      "location": "comment[ms2 mass analyzer] all rows",
+      "value": "NT=time-of-flight;AC=MS:1000084",
+      "source_ids": [
+        "tdf"
+      ],
+      "evidence": "timsTOF fleX"
+    },
+    {
+      "location": "comment[cleavage agent details] all rows",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "mzid"
+      ],
+      "evidence": "Methods: trypsin; Byonic searches used Trypsin/P, ProteinPilot used Trypsin"
+    },
+    {
+      "location": "comment[reduction reagent] all rows",
+      "value": "TCEP",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "100 mM TCEP"
+    },
+    {
+      "location": "comment[alkylation reagent] all rows",
+      "value": "iodoacetamide",
+      "source_ids": [
+        "paper",
+        "mzid"
+      ],
+      "evidence": "84 mM iodoacetamide; Paragon cysteine alkylation = Iodoacetamide"
+    },
+    {
+      "location": "comment[modification parameters] iTRAQ8plex (K, any N-term), all rows",
+      "value": "NT=iTRAQ8plex;AC=UNIMOD:730;MT=Variable",
+      "source_ids": [
+        "mzid"
+      ],
+      "evidence": "SearchModification fixedMod=false in the exports; peptides with unlabelled K or N-term are identified in all six experiments (Byonic: (De)iTRAQ8plex and methyl/dimethyl K in place of the label)",
+      "id": "mod-itraq"
+    },
+    {
+      "location": "comment[modification parameters] Carbamidomethyl (C), all rows",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "paper",
+        "mzid"
+      ],
+      "evidence": "Iodoacetamide alkylation; no unmodified Cys peptide in the three Byonic exports (the ProteinPilot exports hold a few); the exports flag it fixedMod=false",
+      "id": "mod-cam"
+    },
+    {
+      "location": "comment[modification parameters] Methyl and Dimethyl, rows of the spinal cord HQ plex",
+      "value": "Methyl TA=E,K,R; Dimethyl TA=K,R",
+      "source_ids": [
+        "mzid"
+      ],
+      "evidence": "SC-HQ SearchModification: Methyl E,R and Dimethyl R, plus K entries named 'Methyl (-fixed mod)' (-290.1897 = methyl in place of iTRAQ) and 'Dimethyl (-fixed mod)' (-276.1741)",
+      "id": "mod-schq-k"
+    },
+    {
+      "location": "comment[modification parameters] other variable modifications, rows of the Byonic-searched plexes",
+      "value": "brain HQ: Dethiomethyl M, Oxidation H,M,W, Dioxidation M,W; brain GH: Oxidation H,M,W, Dioxidation M,W, Deamidated N,Q; spinal cord HQ: Dethiomethyl M, Deamidated N,Q, Formyl K,S,T",
+      "source_ids": [
+        "mzid"
+      ],
+      "evidence": "mzid SearchModification lists"
+    },
+    {
+      "location": "comment[precursor mass tolerance] all rows",
+      "value": "10 ppm / 20 ppm / 0.025 Da / 0.05 Da by experiment",
+      "source_ids": [
+        "mzid"
+      ],
+      "evidence": "ParentTolerance of each experiment's mzid; applied to all runs of the plex"
+    },
+    {
+      "location": "comment[fragment mass tolerance] all rows",
+      "value": "20 ppm / 30 ppm / 0.05 Da / 0.1 Da by experiment",
+      "source_ids": [
+        "mzid"
+      ],
+      "evidence": "FragmentTolerance of each experiment's mzid"
+    },
+    {
+      "location": "comment[acquisition date] all rows",
+      "value": "2021-02-23 to 2021-08-11 by run",
+      "source_ids": [
+        "tdf"
+      ],
+      "evidence": "GlobalMetadata AcquisitionDateTime"
+    },
+    {
+      "location": "technology type all rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "template default"
+    },
+    {
+      "location": "comment[sdrf version] all rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "specification version"
+    },
+    {
+      "location": "comment[sdrf annotation tool] all rows",
+      "value": "sdrf-skills v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "plugin version"
+    },
+    {
+      "location": "comment[sdrf template] all rows",
+      "value": "ms-proteomics, vertebrates",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates used"
+    }
+  ],
+  "limitations": [
+    "Data files are linked to experiments by name stem and autosampler position. The authors' exports cite only the runs 731 (brain HQ), 732, 561, 562, 138 and 139.",
+    "EChoi_mut1B_long_..._731.d.zip is excluded: it holds methods and a result XML but no analysis.tdf/tdf_bin, so it has no raw spectra. It was the run searched for the brain HQ experiment; its search settings are applied to run 729 of the same plex.",
+    "DZ_V83_3_75ng_Slot1-34_1_126.d.zip is excluded: different sample name, amount and method, not part of any iTRAQ experiment in the deposit or paper.",
+    "Search settings come from the analysed run of each experiment and are applied to its repeat injections, which were not searched.",
+    "ProteinPilot (Paragon, thorough search) experiments (spinal cord HG, muscle) have no explicit variable modification list; only labelling and alkylation modifications are listed. The Scaffold export of the spinal cord HG search reports over 100 observed modification/residue pairs, not listed.",
+    "No search parameter file of the engines was read: modifications come from the mzid exports, which flag every modification as variable. iTRAQ8plex is written Variable (unlabelled peptides are identified in all six experiments); carbamidomethyl is written Fixed from the alkylation chemistry, although the ProteinPilot exports hold a few unmodified Cys peptides.",
+    "HQ = FH (F20L-H46Q) and GH = HG trimer is an inference from the authors' abbreviations. The paper spells the HG trimer H46G-G108H in two places (transcriptome Results; Methods, SOD1 coupling) and H46Q-G108H in one (Methods, list of bead sets); unresolved, H46Q-G108H kept provisionally.",
+    "The paper reports technical and biological triplicates (three replicates), but the plexes have four channels per bait group (three wild-type channels in the spinal cord GH plex). Whether the channels are four mice or pull-down replicates is not stated; they are kept as separate sources.",
+    "exceldata.zip also holds excel data/Dokholyan/iTRAQ.wiff and .wiff.scan, a TripleTOF 5600 iTRAQ mouse acquisition of 2020-10-14 with ProteinPilot exports (iTRAQ_Set17_mouse). It has no rows: it is not a separately deposited data file, the paper does not mention it, and no channel-to-sample map for it was found.",
+    "Collision energy varies per precursor with ion mobility and is not annotated.",
+    "Europe PMC lookup returned HTTP 500 to sdrf-tools fetch; evidence/ was assembled from the PRIDE REST API and PMC full text."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[bait protein]",
+      "reason": "HG trimer spelled H46Q-G108H once and H46G-G108H twice in the paper",
+      "candidate_sources": [
+        "authors"
+      ]
+    },
+    {
+      "column": "factor value[bait protein]",
+      "reason": "HG trimer spelled H46Q-G108H once and H46G-G108H twice in the paper",
+      "candidate_sources": [
+        "authors"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "paper reports three replicates, the plexes have four channels per bait group; replicate type per channel not stated",
+      "candidate_sources": [
+        "authors"
+      ]
+    }
+  ]
+}

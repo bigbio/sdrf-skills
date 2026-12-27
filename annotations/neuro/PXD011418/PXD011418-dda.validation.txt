@@ -1,0 +1,30 @@
+$ parse_sdrf validate-sdrf -s PXD011418-dda.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+
+$ sdrf-tools structure PXD011418-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+ $ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD011418/PXD011418-dda.sdrf.tsv -t2
+ PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD011418/PXD011418-dda.sdrf.tsv
+ Factor columns: ['factor value[injury group]', 'factor value[laterality]', 'factor value[organism part]', 'factor value[sampling time]']
+ Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[individual]']
+ Conditions (20): dict_keys(['single mild TBI (1 hit)|contralateral|cerebral cortex|48 hour', 'single mild TBI (1 hit)|ipsilateral|hippocampal formation|1 week', 'single mild TBI (1 hit)|contralateral|hippocampal formation|1 week', 'single mild TBI (1 hit)|ipsilateral|cerebral cortex|1 week', 'single mild TBI (1 hit)|contralateral|cerebral cortex|1 week', 'sham|ipsilateral|hippocampal formation|48 hour', 'sham|contralateral|hippocampal formation|48 hour', 'sham|ipsilateral|cerebral cortex|48 hour', 'sham|contralateral|cerebral cortex|48 hour', 'repetitive mild TBI (3 hits)|ipsilateral|hippocampal formation|1 week', 'repetitive mild TBI (3 hits)|contralateral|hippocampal formation|1 week', 'repetitive mild TBI (3 hits)|ipsilateral|cerebral cortex|1 week', 'repetitive mild TBI (3 hits)|contralateral|cerebral cortex|1 week', 'repetitive mild TBI (3 hits)|ipsilateral|hippocampal formation|48 hour', 'repetitive mild TBI (3 hits)|contralateral|hippocampal formation|48 hour', 'repetitive mild TBI (3 hits)|ipsilateral|cerebral cortex|48 hour', 'repetitive mild TBI (3 hits)|contralateral|cerebral cortex|48 hour', 'single mild TBI (1 hit)|ipsilateral|hippocampal formation|48 hour', 'single mild TBI (1 hit)|contralateral|hippocampal formation|48 hour', 'single mild TBI (1 hit)|ipsilateral|cerebral cortex|48 hour'])
+ Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 3, 3, 3])
+ WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 72 times.
+ SUCCESS (WARNINGS=1): /home/user/sdrf-skills/annotations/neuro/PXD011418/PXD011418-dda.sdrf.tsv
+ exit 0
+ 
+$ sdrf-tools rules PXD011418-dda.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD011418-dda.sdrf.tsv --record evidence/pride.json --accession PXD011418
+PXD011418: every annotated value agrees with the deposit record.
+exit 0
+

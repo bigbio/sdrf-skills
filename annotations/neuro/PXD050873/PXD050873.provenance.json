@@ -1,0 +1,235 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD050873",
+  "artifact": "PXD050873.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T04:49:24Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g0344b1a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "40117f726013a1a88d605f644a8037e39e5ffa0d0b803d7130d3bec422c29174",
+      "evidence_sha256": "dfc4e0d9457a602ffaa8a1f84dee8a0aa240e1376a2ff95d139e290a56135fd5"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:04:12Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g185f302",
+        "model": "claude-sonnet-5-6",
+        "effort": "1.5",
+        "role": "reviewer"
+      },
+      "sha256_before": "40117f726013a1a88d605f644a8037e39e5ffa0d0b803d7130d3bec422c29174",
+      "sha256_after": "40117f726013a1a88d605f644a8037e39e5ffa0d0b803d7130d3bec422c29174",
+      "evidence_sha256": "dfc4e0d9457a602ffaa8a1f84dee8a0aa240e1376a2ff95d139e290a56135fd5",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "8abfe5e297715e88b908b6141354bda11ab3ad78013dc29810c781a8353499ac",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters] (Methyl TA=E,R; Dimethyl TA=R), rows of Dokh_Choi_WT_HQ1_Slot1-50_1_559.d.zip and Dokh_EChoi_WT_HQ1_half_Slot1-50_1_561.d.zip (16 rows)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "bait_protein",
+            "location": "characteristics[bait protein] and factor value[bait protein] = SOD1 H46Q-G108H trimer (HG), 28 rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "exceldata.zip: excel data/Dokholyan/iTRAQ.wiff and .wiff.scan",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters] NT=iTRAQ8plex MT=Fixed, rows of the Byonic-searched plexes",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicates",
+            "location": "characteristics[biological replicate] 1-4, all rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T05:13:18Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ge65500a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "40117f726013a1a88d605f644a8037e39e5ffa0d0b803d7130d3bec422c29174",
+      "sha256_after": "961eababfbb8d17ab85d23457567e26ee8185a3e7f286dd9f859fa7f3cff5e64",
+      "evidence_sha256": "dd0c3d1d5b9800a5f414894e67e01a3514aa34b4f8f24a3b59ddac6140e3ecc7",
+      "changes": {
+        "columns": [
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 220,
+        "runs": [
+          "EChoi_mut1B_Slot2-38_1_729.d.zip",
+          "EChoi_mut2B_Slot2-39_1_730.d.zip",
+          "EChoi_mut2B_long_Slot2-39_1_732.d.zip",
+          "Dokh_Choi_WT_HQ1_Slot1-50_1_559.d.zip",
+          "Dokh_EChoi_WT_HQ1_half_Slot1-50_1_561.d.zip",
+          "Dokh_Choi_WT_GH2_Slot1-51_1_560.d.zip",
+          "Dokh_EChoi_WT_GH2_half_Slot1-51_1_562.d.zip",
+          "E_Choi_8_200ng_iTRAQ_Slot1-14_1_86.d.zip",
+          "EChoi_8_half_3_Slot1-14_1_138.d.zip",
+          "E_Choi_16_200ng_iTRAQ_Slot1-15_1_87.d.zip",
+          "E_Choi_16_200ng_iTRAQ_Slot1-15_1_89.d.zip",
+          "EChoi_16_half_3_Slot1-15_1_139.d.zip"
+        ],
+        "values": [
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": "NT=iTRAQ8plex;AC=UNIMOD:730;TA=K;MT=Fixed",
+            "to": "NT=iTRAQ8plex;AC=UNIMOD:730;TA=K;MT=Variable",
+            "cells": 94,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "mod-itraq"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": "NT=iTRAQ8plex;AC=UNIMOD:730;PP=Any N-term;MT=Fixed",
+            "to": "NT=iTRAQ8plex;AC=UNIMOD:730;PP=Any N-term;MT=Variable",
+            "cells": 94,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "mod-itraq"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 5,
+            "from": "NT=Methyl;AC=UNIMOD:34;TA=E,R;MT=Variable",
+            "to": "NT=Methyl;AC=UNIMOD:34;TA=E,K,R;MT=Variable",
+            "cells": 16,
+            "runs": [
+              "Dokh_Choi_WT_HQ1_Slot1-50_1_559.d.zip",
+              "Dokh_EChoi_WT_HQ1_half_Slot1-50_1_561.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mod-schq-k"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 6,
+            "from": "NT=Dimethyl;AC=UNIMOD:36;TA=R;MT=Variable",
+            "to": "NT=Dimethyl;AC=UNIMOD:36;TA=K,R;MT=Variable",
+            "cells": 16,
+            "runs": [
+              "Dokh_Choi_WT_HQ1_Slot1-50_1_559.d.zip",
+              "Dokh_EChoi_WT_HQ1_half_Slot1-50_1_561.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mod-schq-k"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Round-1 repair: Lys added to Methyl/Dimethyl of the spinal cord HQ search; iTRAQ8plex written Variable as in the search exports; manifest records the HG trimer spelling and replicate-number disagreements as unresolved conflicts (values unchanged); iTRAQ.wiff in exceldata.zip listed as a limitation."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:57:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7524c04",
+        "model": "claude-sonnet-5-6",
+        "effort": "1.5",
+        "role": "reviewer"
+      },
+      "sha256_before": "961eababfbb8d17ab85d23457567e26ee8185a3e7f286dd9f859fa7f3cff5e64",
+      "sha256_after": "961eababfbb8d17ab85d23457567e26ee8185a3e7f286dd9f859fa7f3cff5e64",
+      "evidence_sha256": "dd0c3d1d5b9800a5f414894e67e01a3514aa34b4f8f24a3b59ddac6140e3ecc7",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "7645bf3a2688a23ac3d05e65cc7f234f307749af93c75e8550ac21685d11da66",
+        "findings": []
+      }
+    }
+  ]
+}

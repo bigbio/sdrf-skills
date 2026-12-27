@@ -1,0 +1,97 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD011418",
+  "artifact": "PXD011418-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T05:12:45Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ge65500a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "7edbdc7597ab00fcdc7639da51c44090b0e9daecd6db9d95d38ca7add923befb",
+      "evidence_sha256": "de0f91b0297e3e83735ab482ee347fec0f7facaa65596644efd5ee387f0d4e7b",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "7edbdc7597ab00fcdc7639da51c44090b0e9daecd6db9d95d38ca7add923befb",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9667,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.8889,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0238
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "2aec19c5732f45e3125aca304a5f35a59899d9b577646aaf4c18461926fefbec",
+        "evidence_sha256": "de0f91b0297e3e83735ab482ee347fec0f7facaa65596644efd5ee387f0d4e7b"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:57:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7524c04",
+        "model": "claude-sonnet-5-6",
+        "effort": "1.5",
+        "role": "reviewer"
+      },
+      "sha256_before": "7edbdc7597ab00fcdc7639da51c44090b0e9daecd6db9d95d38ca7add923befb",
+      "sha256_after": "7edbdc7597ab00fcdc7639da51c44090b0e9daecd6db9d95d38ca7add923befb",
+      "evidence_sha256": "de0f91b0297e3e83735ab482ee347fec0f7facaa65596644efd5ee387f0d4e7b",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "3a3b6647502871969e914ccd7291804436a44d8ec6e7ecc01f1f9f76000aa1d6",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "reagents",
+            "location": "comment[reduction reagent] / comment[alkylation reagent] (columns absent), all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sampling_time",
+            "location": "claims c16 and c19 (groups IV and V); limitations",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
