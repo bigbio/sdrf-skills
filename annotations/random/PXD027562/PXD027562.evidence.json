@@ -1,0 +1,231 @@
+{
+  "artifact_sha256": "c2e0c6226f5d4dbd02b847a8e754559aafc98f75dbe0c5d6db12c8662f7be72f",
+  "schema_version": 1,
+  "artifact": "PXD027562.sdrf.tsv",
+  "dataset": "PXD027562",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD027562"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD027562/files/all"
+    },
+    {
+      "id": "msdata",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD027562/Clarias_magur_muscle_ICAR_NBFGR_01_2021_RAW.mzIdentML"
+    },
+    {
+      "id": "header",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD027562/_HEADER.TXT"
+    },
+    {
+      "id": "method",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD027562/_extern.inf"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-3",
+      "value": "Clarias_magur_muscle_1; Clarias_magur_muscle_2; Clarias_magur_muscle_3",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One source name per deposited file, numbered 01-03 as in the file name; the number is a label and states no replicate relation",
+      "id": "source-name"
+    },
+    {
+      "location": "characteristics[organism] rows 1-3",
+      "value": "Clarias magur",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Clarias magur"
+    },
+    {
+      "location": "characteristics[organism part] rows 1-3",
+      "value": "muscle tissue",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Muscle tissue"
+    },
+    {
+      "location": "assay name rows 1-3",
+      "value": "Clarias_magur_muscle_ICAR_NBFGR_01_2021_RAW.raw.rar; Clarias_magur_muscle_ICAR_NBFGR_02_2021_RAW.raw.rar; Clarias_magur_muscle_ICAR_NBFGR_03_2021_RAW.raw.rar",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "file stem"
+    },
+    {
+      "location": "technology type rows 1-3",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "MS"
+    },
+    {
+      "location": "comment[data file] rows 1-3",
+      "value": "Clarias_magur_muscle_ICAR_NBFGR_01_2021_RAW.raw.rar; Clarias_magur_muscle_ICAR_NBFGR_02_2021_RAW.raw.rar; Clarias_magur_muscle_ICAR_NBFGR_03_2021_RAW.raw.rar",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "deposited .raw.rar files"
+    },
+    {
+      "location": "comment[sdrf version] rows 1-3",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "2.0.0"
+    },
+    {
+      "location": "comment[sdrf template] rows 1-3",
+      "value": "NT=dia-acquisition;VV=v1.1.0; NT=ms-proteomics;VV=v2.0.0; NT=vertebrates;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates"
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-3",
+      "value": "NT=sdrf-skills;VV=v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "sdrf-skills"
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-3",
+      "value": "Data-independent acquisition",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Data-processing protocol: data independent acquisition"
+    },
+    {
+      "location": "comment[instrument] rows 1-3",
+      "value": "NT=Synapt G2 MS;AC=MS:1001778",
+      "source_ids": [
+        "header",
+        "method",
+        "pride"
+      ],
+      "evidence": "_HEADER.TXT: SYNAPT-G2; PRIDE lists Synapt MS and Q-Tof Ultima",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "header",
+            "value": "NT=Synapt G2 MS;AC=MS:1001778"
+          },
+          {
+            "source_id": "pride",
+            "value": "Q-Tof Ultima"
+          }
+        ],
+        "chosen": "NT=Synapt G2 MS;AC=MS:1001778",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Q-Tof Ultima"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "raw header outranks archive structured fields; \"Synapt G2 MS\" is the chosen term for the header value SYNAPT-G2"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-3",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "trypsin"
+    },
+    {
+      "location": "comment[label] rows 1-3",
+      "value": "label free sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "no label in protocol"
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-3",
+      "value": "1",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "unfractionated"
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-3",
+      "value": "50 ppm",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "peptide tolerance 50 ppm"
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-3",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "DTT"
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-3",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "iodoacetamide"
+    },
+    {
+      "location": "comment[modification parameters] rows 1-3",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed; NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "carbamidomethylation and oxidation; fixed/variable assignment inferred from standard use (IAA alkylation = fixed, oxidation = variable)"
+    },
+    {
+      "location": "comment[acquisition date] rows 1-3",
+      "value": "2018-08-22; 2018-08-23",
+      "source_ids": [
+        "msdata",
+        "header"
+      ],
+      "evidence": "startTimeStamp of each converted file: 2018-08-22 (01), 2018-08-23 (02, 03); _HEADER.TXT shows 22-Aug-2018"
+    }
+  ],
+  "limitations": [
+    "No publication for this dataset was found (the group's thermal-stress paper and preprint cite other accessions).",
+    "Sex, developmental stage, disease state and treatment of the fish are not stated.",
+    "Fixed vs variable modification roles are not stated; no search parameter file is deposited (the .mzIdentML files are msdata text dumps).",
+    "RAW.rar archives were not opened; the loose Waters files in the deposit belong to run 01 (_HEADER.TXT acquired name 22082018_ICAR_C_5_1).",
+    "characteristics[biological replicate] and comment[technical replicate] are omitted: no source says whether runs 01-03 are different fish, separate preparations or repeated injections. The separate source names keep the runs distinct and do not assert that they are independent individuals."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "replicate nature of runs 01-03 is not stated; column omitted"
+    }
+  ]
+}

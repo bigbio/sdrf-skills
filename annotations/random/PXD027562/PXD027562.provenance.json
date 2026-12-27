@@ -1,0 +1,271 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD027562",
+  "artifact": "PXD027562.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T17:23:18Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g531d061",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "dcb2637aa3031cfe558bda9c76b935c2e672dc600360f3080069287dbc809195",
+      "evidence_sha256": "da9c76a7f70c9d6bdc3da5b936e230f8a62e864fdb46ced3a396fd287ffd0943"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T18:07:02Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gc4b8845",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "dcb2637aa3031cfe558bda9c76b935c2e672dc600360f3080069287dbc809195",
+      "sha256_after": "dcb2637aa3031cfe558bda9c76b935c2e672dc600360f3080069287dbc809195",
+      "evidence_sha256": "da9c76a7f70c9d6bdc3da5b936e230f8a62e864fdb46ced3a396fd287ffd0943",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "d31d8ff94932d9a7522ed76334d3a6002bf8429e727d964820f91c479fa999e9",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate] rows 1-3 (values 1, 2, 3)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "limitations: loose Waters files",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_identity",
+            "location": "source name rows 1-3",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition_settings",
+            "location": "missing comment[scan window lower/upper limit], comment[collision energy], comment[dissociation method]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "comment[instrument] all rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T18:20:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g206610e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "dcb2637aa3031cfe558bda9c76b935c2e672dc600360f3080069287dbc809195",
+      "sha256_after": "c2e0c6226f5d4dbd02b847a8e754559aafc98f75dbe0c5d6db12c8662f7be72f",
+      "evidence_sha256": "917e9b274716a13419d48c56e097dfcecdd991aba64d384a05e660e5e85f9c44",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]"
+        ],
+        "cells_changed": 3,
+        "runs": [
+          "Clarias_magur_muscle_ICAR_NBFGR_01_2021_RAW.raw.rar",
+          "Clarias_magur_muscle_ICAR_NBFGR_02_2021_RAW.raw.rar",
+          "Clarias_magur_muscle_ICAR_NBFGR_03_2021_RAW.raw.rar"
+        ],
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "header": true,
+            "from": "characteristics[biological replicate]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "no source states the replicate relation of runs 01-03; column omitted"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "Clarias_magur_muscle_ICAR_NBFGR_01_2021_RAW.raw.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "no source states the replicate relation of runs 01-03; column omitted"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "Clarias_magur_muscle_ICAR_NBFGR_02_2021_RAW.raw.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "no source states the replicate relation of runs 01-03; column omitted"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "Clarias_magur_muscle_ICAR_NBFGR_03_2021_RAW.raw.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "no source states the replicate relation of runs 01-03; column omitted"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "c2e0c6226f5d4dbd02b847a8e754559aafc98f75dbe0c5d6db12c8662f7be72f",
+        "templates": [
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          },
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.641,
+          "completeness.acquisition": 0.6667,
+          "completeness.phenotype": 0.2222,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.75,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8421,
+          "reserved.not_available": 0.1852
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "274a6b97ef1c031b845aa8f4f7c4a673fd44c4dc1784a450f508159ca56eed1e",
+        "evidence_sha256": "917e9b274716a13419d48c56e097dfcecdd991aba64d384a05e660e5e85f9c44"
+      },
+      "note": "Omitted the unsupported biological replicate numbering; corrected the manifest limitation on the loose Waters files"
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T18:53:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gae056db",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "c2e0c6226f5d4dbd02b847a8e754559aafc98f75dbe0c5d6db12c8662f7be72f",
+      "sha256_after": "c2e0c6226f5d4dbd02b847a8e754559aafc98f75dbe0c5d6db12c8662f7be72f",
+      "evidence_sha256": "917e9b274716a13419d48c56e097dfcecdd991aba64d384a05e660e5e85f9c44",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "89cbfd56c5f22f284d0036924fdcf4047626e12ab19f967939af2172cb423fef",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "sample_identity",
+            "location": "source name rows 1-3",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition_settings",
+            "location": "missing comment[scan window lower/upper limit] and comment[dissociation method]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "claim 'assay name' and claim 'comment[modification parameters]'",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "comment[instrument] all rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
