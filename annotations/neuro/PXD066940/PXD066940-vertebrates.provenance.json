@@ -1,0 +1,289 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD066940",
+  "artifact": "PXD066940-vertebrates.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T11:01:24Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g68ea2f1",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "68a0ff6818fe871bc222e554e9e993223c975ac7df722b5fd70846d1c56696ff",
+      "evidence_sha256": "b2ffd79a3bb7cba29dafe2ffbfa0f55f6ed7c6440b604b69dcac59a44e5c6952"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T11:32:25Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gc7d4c2b",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "68a0ff6818fe871bc222e554e9e993223c975ac7df722b5fd70846d1c56696ff",
+      "sha256_after": "68a0ff6818fe871bc222e554e9e993223c975ac7df722b5fd70846d1c56696ff",
+      "evidence_sha256": "b2ffd79a3bb7cba29dafe2ffbfa0f55f6ed7c6440b604b69dcac59a44e5c6952",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "6ff0be6062e02a2e72a39c4d1157ab804930ba834635cad60d7336fdfae3c419",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "instrument",
+            "location": "comment[instrument], mouse_brain row (MouseBrain.mzML)",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "age",
+            "location": "characteristics[age], mouse_brain row (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters] (Oxidation M), fetuin_standard row (fetuin.mzML)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "alkylation",
+            "location": "comment[alkylation reagent], fetuin_standard row",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T11:40:11Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g4f0132f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "68a0ff6818fe871bc222e554e9e993223c975ac7df722b5fd70846d1c56696ff",
+      "sha256_after": "001d59338e5019f0534019a32a35b14d45ff73c3fa466243d44ef3833d67e664",
+      "evidence_sha256": "f698d945badff184a0cacb44431462923b3befff1d86aded5e65124b8f0991e4",
+      "changes": {
+        "columns": [
+          "characteristics[age]",
+          "comment[instrument]",
+          "comment[alkylation reagent]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 5,
+        "runs": [
+          "MouseBrain.mzML",
+          "fetuin.mzML"
+        ],
+        "values": [
+          {
+            "column": "characteristics[age]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[age]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "age-mouse"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": null,
+            "to": "3M",
+            "cells": 1,
+            "runs": [
+              "MouseBrain.mzML"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "age-mouse"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": null,
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "fetuin.mzML"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "age-mouse"
+            }
+          },
+          {
+            "column": "comment[instrument]",
+            "from": "NT=Orbitrap Fusion;AC=MS:1002416",
+            "to": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+            "cells": 1,
+            "runs": [
+              "MouseBrain.mzML"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "inst-mouse"
+            }
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": "not available",
+            "to": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+            "cells": 1,
+            "runs": [
+              "fetuin.mzML"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "iaa-fetuin"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "fetuin.mzML"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "mods-fetuin"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "001d59338e5019f0534019a32a35b14d45ff73c3fa466243d44ef3833d67e664",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8833,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.9167,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8974,
+          "reserved.not_available": 0.1
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "0e17b52f6b0415a383a8fa8c6967bcb23ca819707b6e1756ffb7e3e07d237ef8",
+        "evidence_sha256": "f698d945badff184a0cacb44431462923b3befff1d86aded5e65124b8f0991e4"
+      },
+      "note": "Repair of external FAIL. Mouse brain instrument to Fusion Lumos (same serial as Sperm.mzML); fetuin instrument kept Fusion with an unresolved conflict. Age added (3M; fetuin 'not available' because 'not applicable' is not allowed for age). Fetuin variable Oxidation removed; fetuin alkylation IAA."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T12:28:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ged5bd5b",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "001d59338e5019f0534019a32a35b14d45ff73c3fa466243d44ef3833d67e664",
+      "sha256_after": "001d59338e5019f0534019a32a35b14d45ff73c3fa466243d44ef3833d67e664",
+      "evidence_sha256": "f698d945badff184a0cacb44431462923b3befff1d86aded5e65124b8f0991e4",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "593594b67eee7e49317575af8a01bcd6eaa6cc8b008ed0d6197f773d79fd5707",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "source_attribution",
+            "location": "evidence claims 'iaa-fetuin' and 'trypsin', inst-fetuin note, limitations (PXD025859)",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
