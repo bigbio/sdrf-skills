@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD080727.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: protein complex immunoprecipitation in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+$ sdrf-tools structure PXD080727.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD080727.sdrf.tsv -t2
+Conditions (5): dict_keys(['rabbit IgG (negative control)|immunoprecipitate from solubilized chloroplasts', 'anti-TOC34|immunoprecipitate from solubilized chloroplasts', 'anti-TOC75|immunoprecipitate from solubilized chloroplasts', 'anti-TOC159|immunoprecipitate from solubilized chloroplasts', 'not applicable|isolated chloroplasts'])
+Files per condition: dict_values([2, 2, 2, 2, 3])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 11 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 11 times.
+SUCCESS (WARNINGS=2): PXD080727.sdrf.tsv
+exit code: 0
+$ sdrf-tools rules PXD080727.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+$ sdrf-tools reconcile PXD080727.sdrf.tsv --record evidence/pride.json --accession PXD080727
+PXD080727: every annotated value agrees with the deposit record.
+exit code: 0
