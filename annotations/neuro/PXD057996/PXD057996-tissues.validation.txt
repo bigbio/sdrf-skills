@@ -1,0 +1,37 @@
+$ parse_sdrf validate-sdrf -s PXD057996-tissues.sdrf.tsv -t ms-proteomics --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+$ sdrf-tools structure PXD057996-tissues.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s ../../PXD057996-tissues.sdrf.tsv -t2
+PROCESSING: ../../PXD057996-tissues.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[lectin enrichment]', 'characteristics[sex]', 'characteristics[strain or breed]']
+Conditions (6): dict_keys(['not available|cerebrospinal fluid O-glycopeptides', 'not available|prostate tissue O-glycopeptides', 'not available|brain tissue O-glycopeptides', 'not available|cerebellum tissue O-glycopeptides', 'T2|synaptosome O-glycopeptides', 'wild type genotype|synaptosome O-glycopeptides'])
+Files per condition: dict_values([26, 36, 114, 104, 6, 6])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 292 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 292 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 182 times.
+SUCCESS (WARNINGS=3): ../../PXD057996-tissues.sdrf.tsv
+exit=0
+
+$ sdrf-tools rules PXD057996-tissues.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools reconcile PXD057996-tissues.sdrf.tsv --record evidence/pride.json --accession PXD057996
+PXD057996: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Mus musculus and never Homo sapiens  [declared 'Homo sapiens']
+  BLOCKER  run_names_name_another_organ (characteristics[organism part]): 116 of 292 run names name brain, but every row says 'cerebrospinal fluid'  [151128_Fusion_(LC2)_Lasse_Pig_Brain(Nov2015)_try_PNA_2h_ETD_HCD_IEF_1]
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the protocol describes isotope or isobaric labelling  [TMT6plex]
+exit=1
+

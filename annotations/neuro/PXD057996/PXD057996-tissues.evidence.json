@@ -1,0 +1,538 @@
+{
+  "artifact_sha256": "3f35dcb50914407a3be91a0c300b563ae94df059729e95ef12673fb7da4e71f0",
+  "schema_version": 1,
+  "artifact": "PXD057996-tissues.sdrf.tsv",
+  "dataset": "PXD057996",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD057996"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1016/j.jbc.2025.110313"
+    },
+    {
+      "id": "s1",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12269846.1/mmc1.xlsx"
+    },
+    {
+      "id": "s6",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12269846.1/mmc1.xlsx"
+    },
+    {
+      "id": "s8",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12269846.1/mmc1.xlsx"
+    },
+    {
+      "id": "key",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD057996/Key_for_PRIDE_Database.xlsx"
+    },
+    {
+      "id": "zips",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD057996/"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD057996/"
+    },
+    {
+      "id": "cello",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0019"
+    },
+    {
+      "id": "cello_n2a",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0470"
+    },
+    {
+      "id": "cello_cad",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0199"
+    },
+    {
+      "id": "cello_stc",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_J405"
+    },
+    {
+      "id": "psm",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD057996/Madsenetal_Sppl_Data_PSMs.xlsx"
+    },
+    {
+      "id": "atlas",
+      "kind": "publication",
+      "location": "https://doi.org/10.1038/s41467-020-17473-1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "source name all rows",
+      "value": "descriptive names",
+      "source_ids": [
+        "zips",
+        "s6",
+        "s1"
+      ],
+      "evidence": "Names built from the file-name groups of the zip listings; rat sources are named per plex channel because no channel map exists."
+    },
+    {
+      "id": "c2",
+      "location": "comment[data file] all rows",
+      "value": ".raw member names",
+      "source_ids": [
+        "zips",
+        "key"
+      ],
+      "evidence": "Member names of the deposited zips; secretome batch assignment see uncertainties."
+    },
+    {
+      "id": "c3",
+      "location": "characteristics[organism] all rows",
+      "value": "Homo sapiens / Mus musculus / Sus scrofa / Rattus norvegicus",
+      "source_ids": [
+        "s1",
+        "key",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Table S1 species per biosource; Key taxon column. PRIDE organisms field: Homo sapiens only.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "s1",
+            "value": "Homo sapiens / Mus musculus / Sus scrofa / Rattus norvegicus"
+          },
+          {
+            "source_id": "pride",
+            "value": "Homo sapiens"
+          }
+        ],
+        "chosen": "Homo sapiens / Mus musculus / Sus scrofa / Rattus norvegicus",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Homo sapiens"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c4",
+      "location": "characteristics[organism part] all rows",
+      "value": "per biosource",
+      "source_ids": [
+        "s1",
+        "paper"
+      ],
+      "evidence": "Table S1 and paper: CSF, prostate, pig brain and cerebellum; synaptosomes from mouse cortical tissue."
+    },
+    {
+      "id": "c5",
+      "location": "characteristics[disease] all rows",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "s1"
+      ],
+      "evidence": "Neither the paper nor Table S1 states the health or disease of the tissue and fluid donors or animals."
+    },
+    {
+      "id": "c6",
+      "location": "characteristics[biological replicate] all rows",
+      "value": "1..n within group",
+      "source_ids": [
+        "s6",
+        "s1",
+        "zips"
+      ],
+      "evidence": "Prostate_1..3 and two pig preparations per region numbered as distinct sources (whether different individuals is not stated); synaptosome channels 1-3 per genotype; rat channels 1-10 per plex, one per source."
+    },
+    {
+      "id": "c7",
+      "location": "characteristics[sample type] all rows",
+      "value": "study sample / not available",
+      "source_ids": [
+        "s1",
+        "zips",
+        "paper"
+      ],
+      "evidence": "Tissue, CSF and synaptosome rows are biological samples; the role of the individual rat TMT10 channels is not stated anywhere, so it is not available."
+    },
+    {
+      "id": "c8",
+      "location": "characteristics[pooled sample] CSF rows",
+      "value": "pooled",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "CSF samples were pooled and anonymized."
+    },
+    {
+      "id": "c9",
+      "location": "characteristics[sex] all rows",
+      "value": "female / male / not available",
+      "source_ids": [
+        "zips",
+        "s1"
+      ],
+      "evidence": "Synaptosome file names say male; prostate tissue implies male; not stated for CSF, pig or rat."
+    },
+    {
+      "id": "c10",
+      "location": "characteristics[sample material] all rows",
+      "value": "O-glycopeptides of the biosource, or secretome",
+      "source_ids": [
+        "paper",
+        "s1"
+      ],
+      "evidence": "LWAC-enriched glycopeptides of the biosource (Methods, Table S1)."
+    },
+    {
+      "id": "c11",
+      "location": "characteristics[enrichment process] glycoproteomics rows",
+      "value": "sample enrichment / density gradient centrifugation",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Lectin weak affinity chromatography; synaptosomes isolated on a Percoll density gradient."
+    },
+    {
+      "id": "c12",
+      "location": "characteristics[lectin enrichment] glycoproteomics rows",
+      "value": "PNA / VVA / Jacalin",
+      "source_ids": [
+        "s1",
+        "paper"
+      ],
+      "evidence": "Table S1 LWAC lectin per biosource."
+    },
+    {
+      "id": "c13",
+      "location": "characteristics[genotype] all rows",
+      "value": "T2 / wild type genotype / not available",
+      "source_ids": [
+        "zips",
+        "paper"
+      ],
+      "evidence": "Synaptosome channels: file-name groups T2 and WT. CSF, prostate, pig and rat rows: not available; the rat brain file names list WT/T2/T9/T18/T19 without a channel order."
+    },
+    {
+      "id": "c14",
+      "location": "factor value[genotype] all rows",
+      "value": "as characteristics[genotype]",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "Copy of characteristics[genotype]."
+    },
+    {
+      "id": "c15",
+      "location": "factor value[sample material] all rows",
+      "value": "as characteristics[sample material]",
+      "source_ids": [
+        "paper",
+        "s1"
+      ],
+      "evidence": "Copy."
+    },
+    {
+      "id": "c16",
+      "location": "characteristics[strain or breed] synaptosome rows",
+      "value": "C57BL/6J",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Synaptosomes from C57BL/6J background mice."
+    },
+    {
+      "id": "c17",
+      "location": "assay name all rows",
+      "value": "file stem",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "Default."
+    },
+    {
+      "id": "c18",
+      "location": "technology type all rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "MS proteomics."
+    },
+    {
+      "id": "c19",
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "paper",
+        "pride",
+        "raw"
+      ],
+      "evidence": "Data-dependent MS2; PRIDE experiment type."
+    },
+    {
+      "id": "c20",
+      "location": "comment[instrument] all rows",
+      "value": "Orbitrap Velos Pro / Orbitrap Fusion / Orbitrap Fusion Lumos",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "Raw headers per batch: Velos Pro (CSF, Prostate, N2a 2013), Fusion (Pig, N2a 2015, CAD, STC, STC1 secretome), Fusion Lumos (SY5Y, synaptosome, SH-SY5Y secretome). The paper names only Fusion and Lumos.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw",
+            "value": "Orbitrap Velos Pro / Orbitrap Fusion / Orbitrap Fusion Lumos"
+          },
+          {
+            "source_id": "paper",
+            "value": "Orbitrap Fusion / Orbitrap Fusion Lumos"
+          }
+        ],
+        "chosen": "Orbitrap Velos Pro / Orbitrap Fusion / Orbitrap Fusion Lumos",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Orbitrap Fusion / Orbitrap Fusion Lumos"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c21",
+      "location": "comment[cleavage agent details] all rows",
+      "value": "Trypsin",
+      "source_ids": [
+        "s1",
+        "zips"
+      ],
+      "evidence": "Table S1: trypsin for all tissue, fluid and synaptosome preparations; file names agree."
+    },
+    {
+      "id": "c22",
+      "location": "comment[label] all rows",
+      "value": "label free sample / TMT channels",
+      "source_ids": [
+        "zips",
+        "paper"
+      ],
+      "evidence": "Synaptosome TMT6plex channels 126-131 from file names; rat TMT10plex channels; other runs label free."
+    },
+    {
+      "id": "c23",
+      "location": "comment[fraction identifier] all rows",
+      "value": "from file names",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "IEF, high pH and lectin fraction numbers in the names; CSF LWAC10/11 single runs numbered 13, the rat brain wash run 9."
+    },
+    {
+      "id": "c25",
+      "location": "comment[fractionation method] fractionated rows",
+      "value": "Isoelectric focusing / High-pH reversed-phase chromatography",
+      "source_ids": [
+        "zips",
+        "paper"
+      ],
+      "evidence": "IEF and high_pH tokens in file names."
+    },
+    {
+      "id": "c26",
+      "location": "comment[precursor mass tolerance] all rows",
+      "value": "10 ppm",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Sequest HT search."
+    },
+    {
+      "id": "c27",
+      "location": "comment[fragment mass tolerance] all rows",
+      "value": "0.02 Da",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Sequest HT search."
+    },
+    {
+      "id": "c28",
+      "location": "comment[modification parameters] all rows",
+      "value": "Carbamidomethyl, TMT6plex, Oxidation, HexNAc, Hex(1)HexNAc(1)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: carbamidomethyl (and TMT6plex on N-term and K for TMT samples) fixed; Met oxidation, HexNAc and Hex(1)HexNAc(1) on S/T variable."
+    },
+    {
+      "id": "c29",
+      "location": "comment[sdrf version] all rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Specification version of this annotation."
+    },
+    {
+      "id": "c30",
+      "location": "comment[sdrf template] all rows",
+      "value": "templates used",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Set by sdrf-tools build."
+    },
+    {
+      "id": "c31",
+      "location": "comment[sdrf annotation tool] all rows",
+      "value": "sdrf-skills v0.3.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Tool used."
+    },
+    {
+      "id": "c32",
+      "location": "comment[file uri] all rows",
+      "value": "zip URL",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "The deposited zip whose central directory lists the raw file."
+    },
+    {
+      "id": "c33",
+      "location": "characteristics[organism part] rat rows",
+      "value": "brain / cerebellum",
+      "source_ids": [
+        "s1",
+        "zips",
+        "psm"
+      ],
+      "evidence": "Table S1 rat brain and cerebellum (Rapigest, trypsin, Jacalin); file names; PSM table tissue_sample Brain_Rat / Cerebellum_Rat, taxon 10116."
+    },
+    {
+      "id": "c34",
+      "location": "comment[label] rat rows",
+      "value": "TMT10plex channels 126-131",
+      "source_ids": [
+        "zips",
+        "psm",
+        "atlas"
+      ],
+      "evidence": "File names say TMT 10plex / TMT10plex; the atlas paper labels rat digests with TMTsixplex or TMT10plex; search used the TMT6plex mass."
+    },
+    {
+      "id": "c35",
+      "location": "comment[modification parameters] rat rows",
+      "value": "Carbamidomethyl, TMT6plex (K, N-term), Oxidation, HexNAc, Hex(1)HexNAc(1)",
+      "source_ids": [
+        "psm",
+        "paper"
+      ],
+      "evidence": "Modifications in the deposited PSM table for the rat raw files."
+    },
+    {
+      "id": "c36",
+      "location": "comment[instrument] rat rows",
+      "value": "Orbitrap Fusion",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Raw headers of one brain fraction, the brain wash run and one cerebellum fraction."
+    }
+  ],
+  "limitations": [
+    "Rat brain and cerebellum TMT10plex runs (17 files in Rat_subHCD.zip, tissues SDRF) have no channel-to-sample map in the paper, supplement, deposit or the 2020 atlas paper (doi:10.1038/s41467-020-17473-1): each channel is its own source with genotype, sample type, sex and strain not available. Table S1 also lists rat pancreas; no pancreas file is in the listing.",
+    "Female synaptosome runs appear in the Key spreadsheet but are not in Synaptosome.zip; only the male runs are annotated.",
+    "Raw files are members of per-biosource zip archives; comment[data file] is the member name, not a top-level deposited file.",
+    "No Proteome Discoverer .msf or parameter file is deposited (zips hold .raw and .mgf). Modifications, tolerances and enzyme specificity come from the paper methods, which also mention semi-specific trypsin and name only human and mouse databases.",
+    "Dissociation method: glycoproteomics runs use alternating HCD and ETD (with supplemental activation), and the column takes one value, so it is not available on those rows; secretome runs are HCD.",
+    "comment[collision energy] omitted: headers show method-dependent values (e.g. 30 fixed in SY5Y, stepped 50+-15 in STC1_T12, 30+-5 in STC1_T13, 35/27 in Velos runs) that differ from the paper 27+-5; only one file per batch was read.",
+    "Instrument and fraction method for unread files are assigned by batch from the one raw header read per batch.",
+    "Tissues SDRF has no technical replicate column: the replicate structure of repeated preparations is not stated.",
+    "comment[data file] is a member of the zip given in comment[file uri]."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[genotype]",
+      "reason": "Rat brain file names list WT, T2, T9, T18, T19 but give no channel order; cerebellum names list no genotype. Which channels are replicates, references or empty is unknown.",
+      "candidate_sources": [
+        "authors"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "Rat channels are numbered 1-10 per plex, one per source; whether channels are distinct animals, and whether brain and cerebellum share animals, is unknown. Table S1 lists three prostate and two pig extraction types per region, so Prostate_1-3 and the two pig sets per region may be preparations of one tissue rather than distinct individuals.",
+      "candidate_sources": [
+        "authors",
+        "s1"
+      ]
+    },
+    {
+      "column": "characteristics[genotype]",
+      "reason": "STC-1 B4(...) clones are read as B4GALT7 knockouts by analogy with the SH-SY5Y clone names of Table S6. Table S8 lists no STC-1 B4GALT7 clone and the paper describes B4GALT7 knockout in SH-SY5Y only.",
+      "candidate_sources": [
+        "authors"
+      ]
+    },
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "CSF LWAC11 (crude) and LWAC10 (EtOH) single runs are numbered 13 to keep them apart from IEF fractions 1-12; no source states their position. The rat brain high_pH_wash run is numbered 9.",
+      "candidate_sources": [
+        "authors"
+      ]
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "Glycoproteomics runs use both HCD and ETD (raw method, paper, PSM activation column); the column takes one value, so it is not available on those rows.",
+      "candidate_sources": [
+        "paper",
+        "raw"
+      ]
+    },
+    {
+      "column": "characteristics[genotype]",
+      "reason": "Synaptosome channels 126-128 are labelled T2 only in the file names (the paper does not say synaptosomes came from a knockout); FAM20C knockout for SH-SY5Y channels 129-131 is stated only in the file names. STC1 T12/T13 runs are not stated to be knockouts and are not available.",
+      "candidate_sources": [
+        "authors"
+      ]
+    },
+    {
+      "column": "characteristics[cell line]",
+      "reason": "CAD.zip files are named TDM_PC12_WT(Rat); Key and Table S1 call them CAD (mouse, taxon 10090). CAD was taken.",
+      "candidate_sources": [
+        "key",
+        "s1",
+        "zips"
+      ]
+    },
+    {
+      "column": "comment[data file]",
+      "reason": "sushi_stim B1-B5 runs are matched to Table S6 runs SHSY5Y_B1-B5 by batch number and count (the only two secretomics cell lines are SH-SY5Y and STC-1; STC1 runs are named STC1). No source states that \"sushi\" means SH-SY5Y.",
+      "candidate_sources": [
+        "authors"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+$ parse_sdrf validate-sdrf -s PXD057996-cell-lines.sdrf.tsv -t ms-proteomics -t cell-lines --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: 5 mM potassium chloride in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: 100 mM potassium chloride in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: CAD in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: STC-1 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 6 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+$ sdrf-tools structure PXD057996-cell-lines.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s ../../PXD057996-cell-lines.sdrf.tsv -t2
+PROCESSING: ../../PXD057996-cell-lines.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[sample material]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[lectin enrichment]', 'characteristics[sex]', 'characteristics[strain or breed]']
+Conditions (13): dict_keys(['not available|secretome O-glycopeptides|not applicable', 'not available|total cell lysate O-glycopeptides|not applicable', 'wild type genotype|total cell lysate O-glycopeptides|not applicable', 'FAM20C knockout|total cell lysate O-glycopeptides|not applicable', 'wild type genotype|secretome (conditioned medium)|5 mM potassium chloride', 'wild type genotype|secretome (conditioned medium)|100 mM potassium chloride', 'COSMC knockout|secretome (conditioned medium)|5 mM potassium chloride', 'COSMC knockout|secretome (conditioned medium)|100 mM potassium chloride', 'B4GALT7 knockout|secretome (conditioned medium)|5 mM potassium chloride', 'B4GALT7 knockout|secretome (conditioned medium)|100 mM potassium chloride', 'not available|secretome (conditioned medium)|not available', 'C1GALT1 knockout|secretome (conditioned medium)|5 mM potassium chloride', 'C1GALT1 knockout|secretome (conditioned medium)|100 mM potassium chloride'])
+Files per condition: dict_values([26, 76, 24, 24, 152, 152, 40, 40, 80, 80, 96, 40, 40])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 150 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 768 times.
+SUCCESS (WARNINGS=2): ../../PXD057996-cell-lines.sdrf.tsv
+exit=0
+
+$ sdrf-tools rules PXD057996-cell-lines.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools reconcile PXD057996-cell-lines.sdrf.tsv --record evidence/pride.json --accession PXD057996
+PXD057996: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'glutamyl endopeptidase' but the record's digest names Trypsin
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Chymotrypsin' but the record's digest names Trypsin
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the protocol describes isotope or isobaric labelling  [TMT6plex]
+exit=1
+
+$ sdrf-tools provenance check PXD057996-cell-lines.sdrf.tsv --require-reasons
+PXD057996-cell-lines.provenance.json: 5 entries for PXD057996-cell-lines.sdrf.tsv: OK
+  note: values of 2 entries not verified (entries 2, 4): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
+exit=0
