@@ -1,0 +1,35 @@
+$ parse_sdrf validate-sdrf -s PXD005055.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Invalid value 'SN=A2780_37C_rep1;SN=A2780_37C_rep2;SN=A2780_46C_rep1;SN=A2780_46C_rep2;SN=SKOV3_37C_rep1;SN=SKOV3_37C_rep2;SN=SKOV3_46C_rep1;SN=SKOV3_46C_rep2' - must be one of the allowed values
+WARNING: Term: SK-OV-3 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: pooled in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD005055.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2 (in scratch directory)
+PROCESSING: ../../PXD005055.sdrf.tsv
+Factor columns: ['factor value[cell line]', 'factor value[temperature]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[treatment]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]']
+Conditions (5): dict_keys(['A2780|37 °C', 'A2780|46 °C', 'SK-OV-3|37 °C', 'SK-OV-3|46 °C', 'pooled|not applicable'])
+Files per condition: dict_values([48, 48, 48, 48, 24])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 216 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 216 times.
+SUCCESS (WARNINGS=2): ../../PXD005055.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD005055.sdrf.tsv --record evidence/pride.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD005055.sdrf.tsv --record evidence/pride.json --accession PXD005055
+PXD005055: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD005055.evidence.json
+PXD005055.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD005055.sdrf.tsv PXD005055.evidence.json
+Manifest covers every column with a value (35 column(s)).
+exit 0
