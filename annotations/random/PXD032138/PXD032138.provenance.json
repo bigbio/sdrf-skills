@@ -1,0 +1,385 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD032138",
+  "artifact": "PXD032138.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T13:42:27Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "fb36eda139f3da6feffe568ccebe8879fee4f65057b2a0e50f46647b2d1815e1",
+      "evidence_sha256": "9b4615a7da11a969b4fc6cc21cc9ebd4a007a589b9ed3b356f339eb793d25bf2",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "fb36eda139f3da6feffe568ccebe8879fee4f65057b2a0e50f46647b2d1815e1",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7679,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.5333,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8889,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8519,
+          "reserved.not_available": 0.075
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "2a07ece53e8ff1d2f53ca6fdecec9e64012aedc82b077bc87037b34f97075c21",
+        "evidence_sha256": "9b4615a7da11a969b4fc6cc21cc9ebd4a007a589b9ed3b356f339eb793d25bf2"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T16:05:12Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3cf7ca3",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "fb36eda139f3da6feffe568ccebe8879fee4f65057b2a0e50f46647b2d1815e1",
+      "sha256_after": "fb36eda139f3da6feffe568ccebe8879fee4f65057b2a0e50f46647b2d1815e1",
+      "evidence_sha256": "9b4615a7da11a969b4fc6cc21cc9ebd4a007a589b9ed3b356f339eb793d25bf2",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "c650173eb75d8e3fc018422843d48aa674ce64f3395a7b9836c1f4a7581ee863",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[collision energy] rows MA3179, MA3180, MA3309, MA3320",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[fragment mass tolerance] rows MA3179, MA3180, MA3309, MA3320",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[dissociation method] rows MA3179, MA3180, MA3309, MA3320",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "limitations[3]; claim c21",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "collision_energy",
+            "location": "comment[collision energy] mixed-mode rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage] (absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T16:45:12Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g40141da",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "fb36eda139f3da6feffe568ccebe8879fee4f65057b2a0e50f46647b2d1815e1",
+      "sha256_after": "3d2ff0c17ce8fb22af30b3e1f84bb57c0c27697b655fc9f73587dd70bb1d4f66",
+      "evidence_sha256": "2cfc8a18ef7cc8fe74f491cb379ebc2128f7fbe485ace7d5be417793381cbcd1",
+      "changes": {
+        "columns": [
+          "characteristics[developmental stage]",
+          "comment[dissociation method]",
+          "comment[collision energy]",
+          "comment[fragment mass tolerance]"
+        ],
+        "cells_changed": 64,
+        "runs": [
+          "MA2589_HEK293T_parental_biotin60m_Rep1_MA.raw",
+          "MA2590_HEK293T_parental_biotin60m_Rep2_MA.raw",
+          "MA2591_HEK293T_parental_biotin60m_Rep3_MA.raw",
+          "MA2592_HEK293T_mT-NES_biotin60m_Rep1_MA.raw",
+          "MA2593_HEK293T_mT-NES_biotin60m_Rep2_MA.raw",
+          "MA2594_HEK293T_mT-NES_biotin60m_Rep3_MA.raw",
+          "MA2598_HEK293T_mT-V5_biotin60m_Rep1_MA.raw",
+          "MA2599_HEK293T_mT-V5_biotin60m_Rep2_MA.raw",
+          "MA2600_HEK293T_mT-V5_biotin60m_Rep3_MA.raw",
+          "MA2605_HEK293T_mT-CK1g1_biotin30m_Rep1_MA.raw",
+          "MA2607_HEK293T_mT-CK1g1_biotin30m_Rep2_MA.raw",
+          "MA2609_HEK293T_mT-CK1g1_biotin30m_Rep3_MA.raw",
+          "MA2611_HEK293T_mT-CK1g2_biotin30m_Rep1_MA.raw",
+          "MA2613_HEK293T_mT-CK1g2_biotin30m_Rep2_MA.raw",
+          "MA2615_HEK293T_mT-CK1g2_biotin30m_Rep3_MA.raw",
+          "MA2617_HEK293T_mT-CK1g3_biotin30m_Rep1_MA.raw",
+          "MA2619_HEK293T_mT-CK1g3_biotin30m_Rep2_MA.raw",
+          "MA2621_HEK293T_mT-CK1g3_biotin30m_Rep3_MA.raw",
+          "MA2743_HEK293T17_mT_DPB_Rep1.raw",
+          "MA2748_HEK293T17_mT-NLS_DPB_Rep1.raw",
+          "MA2749_HEK293T17_mT-NLS_DPB_Rep2.raw",
+          "MA2754_HEK293T17_mT_DPB_Rep2.raw",
+          "MA2831_HEK293T17_mT-NES_DPB_Rep1.raw",
+          "MA2832_HEK293T17_mT-NES_DPB_Rep2.raw",
+          "MA3179_HEK293T17_mT-CSNK1G3_DPB_Rep1.raw",
+          "MA3180_HEK293T17_mT-CSNK1G3_DPB_Rep2.raw",
+          "MA3309_HEK293T17_Parental_DPB_Rep1.raw",
+          "MA3320_HEK293T17_Parental_DPB_Rep2.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[developmental stage]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[developmental stage]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c28"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": null,
+            "to": "fetal",
+            "cells": 28,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c28"
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "from": "not available",
+            "to": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+            "cells": 4,
+            "runs": [
+              "MA3179_HEK293T17_mT-CSNK1G3_DPB_Rep1.raw",
+              "MA3180_HEK293T17_mT-CSNK1G3_DPB_Rep2.raw",
+              "MA3309_HEK293T17_Parental_DPB_Rep1.raw",
+              "MA3320_HEK293T17_Parental_DPB_Rep2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c23"
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": "30% NCE;35% NCE",
+            "to": "not available",
+            "cells": 24,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "c22"
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": "30% NCE;35% NCE",
+            "to": "35% NCE",
+            "cells": 4,
+            "runs": [
+              "MA3179_HEK293T17_mT-CSNK1G3_DPB_Rep1.raw",
+              "MA3180_HEK293T17_mT-CSNK1G3_DPB_Rep2.raw",
+              "MA3309_HEK293T17_Parental_DPB_Rep1.raw",
+              "MA3320_HEK293T17_Parental_DPB_Rep2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c21"
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": "20 ppm",
+            "to": "0.5 Da",
+            "cells": 4,
+            "runs": [
+              "MA3179_HEK293T17_mT-CSNK1G3_DPB_Rep1.raw",
+              "MA3180_HEK293T17_mT-CSNK1G3_DPB_Rep2.raw",
+              "MA3309_HEK293T17_Parental_DPB_Rep1.raw",
+              "MA3320_HEK293T17_Parental_DPB_Rep2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c26"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 5,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "3d2ff0c17ce8fb22af30b3e1f84bb57c0c27697b655fc9f73587dd70bb1d4f66",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7713,
+          "completeness.acquisition": 0.6984,
+          "completeness.phenotype": 0.6167,
+          "reanalysis.identification": 0.1429,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.875,
+          "reserved.not_available": 0.0906
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "dcbe8d8ab10b55e2a890f69e62e1bd8317d52a7c6cec810d6f4a9c2b9c5208d7",
+        "evidence_sha256": "2cfc8a18ef7cc8fe74f491cb379ebc2128f7fbe485ace7d5be417793381cbcd1"
+      },
+      "note": "Repair after review round 1; embedded methods of all 28 runs read. 1:3 is a manifest-only correction."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:59:40Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g957281a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "3d2ff0c17ce8fb22af30b3e1f84bb57c0c27697b655fc9f73587dd70bb1d4f66",
+      "sha256_after": "3d2ff0c17ce8fb22af30b3e1f84bb57c0c27697b655fc9f73587dd70bb1d4f66",
+      "evidence_sha256": "2cfc8a18ef7cc8fe74f491cb379ebc2128f7fbe485ace7d5be417793381cbcd1",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "a0d0a8c34c5d824d366859b9394d98e769e80b631c90cca761614bcf393d8ab0",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
