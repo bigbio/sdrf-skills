@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD031245.sdrf.tsv -t ms-proteomics --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+
+$ sdrf-tools structure PXD031245.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD031245.sdrf.tsv -t2
+PROCESSING: ../../PXD031245.sdrf.tsv
+Factor columns: ['factor value[developmental stage]', 'factor value[genetic modification]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[strain or breed]']
+Conditions (12): dict_keys(['bloodstream trypomastigote stage|PABP1-TurboID-HA|streptavidin capture of biotinylated proteins', 'bloodstream trypomastigote stage|PABP2-TurboID-HA|streptavidin capture of biotinylated proteins', 'bloodstream trypomastigote stage|none (untagged wild type)|streptavidin capture of biotinylated proteins', 'procyclic trypomastigote stage|eYFP-TurboID-HA|streptavidin capture of biotinylated proteins', 'procyclic trypomastigote stage|MEX67-TurboID-HA|streptavidin capture of biotinylated proteins', 'procyclic trypomastigote stage|NUP158-TurboID-HA|streptavidin capture of biotinylated proteins', 'procyclic trypomastigote stage|PABP1-TurboID-HA|streptavidin capture of biotinylated proteins', 'procyclic trypomastigote stage|PABP2-TurboID-HA|streptavidin capture of biotinylated proteins', 'procyclic trypomastigote stage|none (untagged wild type)|streptavidin capture of biotinylated proteins', 'procyclic trypomastigote stage|MEX67-GFP|cryomill anti-GFP affinity capture', 'procyclic trypomastigote stage|NUP158-eYFP|cryomill anti-GFP affinity capture', 'procyclic trypomastigote stage|none (untagged wild type)|cryomill anti-GFP affinity capture'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 3, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 35 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 35 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 35 times.
+SUCCESS (WARNINGS=3): ../../PXD031245.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools rules PXD031245.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+$ sdrf-tools reconcile PXD031245.sdrf.tsv --record evidence/pride.json --accession PXD031245
+PXD031245: every annotated value agrees with the deposit record.
+exit code: 0
+
