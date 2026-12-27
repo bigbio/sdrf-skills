@@ -1,4 +1,4 @@
-### round 1
+### round 2 (split of the trypsin/Glu-C runs)
 $ parse_sdrf validate-sdrf -s PXD067297.sdrf.tsv -t ms-proteomics --use_ols_cache_only
 WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
 There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
@@ -10,26 +10,27 @@ Structure OK: acquisition, template declaration and column order are consistent.
 
 exit code: 0
 
-$ cd work/conv && parse_sdrf convert-openms -s ../../PXD067297.sdrf.tsv -t2
-PROCESSING: ../../PXD067297.sdrf.tsv
+$ parse_sdrf convert-openms -s PXD067297.sdrf.tsv -t2
+PROCESSING: ../PXD067297.sdrf.tsv
 Factor columns: ['factor value[genotype]', 'factor value[sample preparation]']
 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[culture medium]', 'characteristics[strain]']
-Conditions (16): dict_keys(['pcoB∆(34-109)|periplasmic and outer membrane fraction', '∆pcoAB pAB∆(34-109)|periplasmic and outer membrane fraction', 'wild type|periplasmic and outer membrane fraction', '∆pcoAB pAB|periplasmic and outer membrane fraction', '∆pcoAB pAB∆(3-33)|outer membrane fraction', '∆pcoAB pAB|outer membrane fraction', '∆pcoAB pAB∆(34-85)|periplasmic and outer membrane fraction', '∆pcoAB pAB NEc|periplasmic and outer membrane fraction', '∆pcoAB pAB∆(34-59)|periplasmic and outer membrane fraction', '∆pcoAB pA|periplasmic and outer membrane fraction', '∆pcoAB pB|periplasmic and outer membrane fraction', '∆pcoAB pAB∆(3-33) H49-105A|periplasmic and outer membrane fraction', '∆pcoAB pAB∆(3-33)|periplasmic and outer membrane fraction', '∆pcoAB pAB H49-105A|periplasmic and outer membrane fraction', '∆pcoAB pAB M54-102A|periplasmic and outer membrane fraction', 'not available|periplasmic and outer membrane fraction'])
-Files per condition: dict_values([3, 12, 12, 12, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
-WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 75 times.
-SUCCESS (WARNINGS=1): ../../PXD067297.sdrf.tsv
+Conditions (15): dict_keys(['pcoB∆(34-109)|periplasmic and outer membrane fraction', '∆pcoAB pAB∆(34-109)|periplasmic and outer membrane fraction', 'wild type|periplasmic and outer membrane fraction', '∆pcoAB pAB|periplasmic and outer membrane fraction', '∆pcoAB pAB∆(3-33)|outer membrane fraction', '∆pcoAB pAB|outer membrane fraction', '∆pcoAB pAB∆(34-85)|periplasmic and outer membrane fraction', '∆pcoAB pAB NEc|periplasmic and outer membrane fraction', '∆pcoAB pAB∆(34-59)|periplasmic and outer membrane fraction', '∆pcoAB pA|periplasmic and outer membrane fraction', '∆pcoAB pB|periplasmic and outer membrane fraction', '∆pcoAB pAB∆(3-33) H49-105A|periplasmic and outer membrane fraction', '∆pcoAB pAB∆(3-33)|periplasmic and outer membrane fraction', '∆pcoAB pAB H49-105A|periplasmic and outer membrane fraction', '∆pcoAB pAB M54-102A|periplasmic and outer membrane fraction'])
+Files per condition: dict_values([3, 12, 12, 12, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 72 times.
+SUCCESS (WARNINGS=1): ../PXD067297.sdrf.tsv
 
 exit code: 0
 
-$ sdrf-tools reconcile PXD067297.sdrf.tsv --record evidence/pride.json --accession PXD067297
-PXD067297: every annotated value agrees with the deposit record.
+$ sdrf-tools reconcile PXD067297.sdrf.tsv
+PXD067297: 1 value(s) disagree with the deposit record:
+
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin/glutamyl endopeptidase digest but only Trypsin is declared  [missing: glutamyl endopeptidase]
 
 exit code: 0
 
-$ sdrf-tools rules PXD067297.sdrf.tsv --record evidence/pride.json --files work/files_PXD067297.json
+$ sdrf-tools rules PXD067297.sdrf.tsv
 ## Curation rules (sdrf-tools rules)
 
 No finding: organism part and label follow the curation rules.
 
 exit code: 0
-
