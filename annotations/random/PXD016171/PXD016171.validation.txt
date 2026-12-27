@@ -1,0 +1,51 @@
+$ parse_sdrf validate-sdrf -s PXD016171.sdrf.tsv -t ms-proteomics
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: 13C-bicarbonate isotope tracing in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: [2-13C]acetate isotope tracing in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: 13C-formate isotope tracing in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD016171.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD016171.sdrf.tsv --record evidence/pride.json --accession PXD016171
+PXD016171: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools rules PXD016171.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools check PXD016171.sdrf.tsv
+Hallucination Report: PXD016171.sdrf.tsv
+  Terms checked:     10
+  Verified:          10
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD016171.sdrf.tsv -t2 (scratch dir)
+PROCESSING: PXD016171.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[proteome state]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['13C-bicarbonate isotope tracing', '[2-13C]acetate isotope tracing', '13C-formate isotope tracing'])
+Files per condition: dict_values([5, 6, 6])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 17 times.
+SUCCESS (WARNINGS=1): PXD016171.sdrf.tsv
+
+exit code: 0
