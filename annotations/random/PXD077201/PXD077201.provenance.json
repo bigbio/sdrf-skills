@@ -1,0 +1,237 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD077201",
+  "artifact": "PXD077201.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T17:55:58Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g957281a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "b4e1299305c81ac70f1088cee450d986fd8dc3496fb26fb175fc7b50144af692",
+      "evidence_sha256": "11076bb3ddff49779af4cacf2ea069e62c772f5a258adeda082aeeaad0020d1f"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T17:56:57Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g957281a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "b4e1299305c81ac70f1088cee450d986fd8dc3496fb26fb175fc7b50144af692",
+      "sha256_after": "0816e6dda2b4a66fc39c684215968352d4d9c38d4610fb57f1230cd37bc6ae13",
+      "evidence_sha256": "efad5ff5ec638b4d6390406a313e915f3648bfc795a091ebe5bed0d34ea99940",
+      "changes": {
+        "columns": [
+          "characteristics[organism part]",
+          "characteristics[organism]"
+        ],
+        "cells_changed": 2,
+        "runs": [
+          "271123_Samuel_3.raw"
+        ],
+        "reason": {
+          "note": "fix producer validation errors before first review hand-off"
+        },
+        "values": [
+          {
+            "column": "characteristics[organism part]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[organism part]",
+            "cells": 0
+          },
+          {
+            "column": "characteristics[organism part]",
+            "from": null,
+            "to": "whole organism",
+            "cells": 1
+          },
+          {
+            "column": "characteristics[organism]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[organism]",
+            "cells": 0
+          },
+          {
+            "column": "characteristics[organism]",
+            "from": null,
+            "to": "Arthrospira platensis",
+            "cells": 1
+          }
+        ]
+      },
+      "note": "producer fix of validation errors before review"
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:39:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gabfa3b1",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0816e6dda2b4a66fc39c684215968352d4d9c38d4610fb57f1230cd37bc6ae13",
+      "sha256_after": "0816e6dda2b4a66fc39c684215968352d4d9c38d4610fb57f1230cd37bc6ae13",
+      "evidence_sha256": "efad5ff5ec638b4d6390406a313e915f3648bfc795a091ebe5bed0d34ea99940",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "b3fde28a464dbddf63f4ac08107b0bce7935fc404f8ca1fa75855d9d7f3b7ade",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "organism",
+            "location": "characteristics[organism] row 1",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument_record",
+            "location": "evidence manifest c17",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T19:55:06Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gf2ebe2e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "0816e6dda2b4a66fc39c684215968352d4d9c38d4610fb57f1230cd37bc6ae13",
+      "sha256_after": "2de58a29a43c3e847470b6766589f26016b09af9a7e0773c36dbdc84393443f7",
+      "evidence_sha256": "4e66181ca6862633bb0e3fa59adee85c022826a0a16d69d385dd54522f69bf61",
+      "changes": {
+        "columns": [
+          "characteristics[organism]"
+        ],
+        "cells_changed": 2,
+        "runs": [
+          "271123_Samuel_3.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[organism]",
+            "occurrence": 0,
+            "from": "Arthrospira platensis",
+            "to": "Chlorella vulgaris",
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 0
+              },
+              "claim": "c9"
+            }
+          },
+          {
+            "column": "characteristics[organism]",
+            "occurrence": 1,
+            "header": true,
+            "from": null,
+            "to": "characteristics[organism]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 0
+              },
+              "claim": "c9"
+            }
+          },
+          {
+            "column": "characteristics[organism]",
+            "occurrence": 1,
+            "from": null,
+            "to": "Arthrospira platensis",
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 0
+              },
+              "claim": "c9"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 2,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 2,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:12:22Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g4fda2cb",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "2de58a29a43c3e847470b6766589f26016b09af9a7e0773c36dbdc84393443f7",
+      "sha256_after": "2de58a29a43c3e847470b6766589f26016b09af9a7e0773c36dbdc84393443f7",
+      "evidence_sha256": "4e66181ca6862633bb0e3fa59adee85c022826a0a16d69d385dd54522f69bf61",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "48918e48bf28cfab50a28afad0fadfe3720569fec1ea9edb383795f0298bb7eb",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "organism",
+            "location": "characteristics[organism] column 2",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

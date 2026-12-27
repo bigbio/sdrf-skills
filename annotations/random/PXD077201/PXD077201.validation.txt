@@ -1,0 +1,49 @@
+$ parse_sdrf validate-sdrf -s PXD077201.sdrf.tsv -t ms-proteomics -t metaproteomics
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD077201.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD077201.sdrf.tsv --record evidence/pride.json --accession PXD077201
+PXD077201: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools rules PXD077201.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools check PXD077201.sdrf.tsv
+Hallucination Report: PXD077201.sdrf.tsv
+  Terms checked:     11
+  Verified:          11
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD077201.sdrf.tsv -t2 (scratch dir)
+PROCESSING: PXD077201.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[sample name]', 'characteristics[environmental medium]', 'characteristics[temperature]', 'characteristics[sample storage]', 'characteristics[microbiome source]', 'characteristics[biological replicate]', 'characteristics[organism part]', 'characteristics[organism]', 'characteristics[organism].1']
+Conditions (1): dict_keys(['study sample|consortium_C1|not available|25 °C|freeze-dried, stored in the dark at 4 degrees C|cultivated marine microalgae-cyanobacteria consortium of Chlorella vulgaris and Arthrospira platensis (photobioreactor, modified Guillard F/2 medium, freeze-dried biomass)|1|whole organism|Chlorella vulgaris|Arthrospira platensis'])
+Files per condition: dict_values([1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 1 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 1 times.
+SUCCESS (WARNINGS=2): PXD077201.sdrf.tsv
+
+exit code: 0
+
