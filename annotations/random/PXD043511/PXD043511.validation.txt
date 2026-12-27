@@ -1,0 +1,21 @@
+$ parse_sdrf validate-sdrf -s PXD043511.sdrf.tsv -t human -t cell-lines -t ms-proteomics
+WARNING: Term: MeT-5A in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NP2-hTERT-EGFP in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: NP2 primary mesothelial culture in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD043511.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD043511.sdrf.tsv --record evidence/pride.json --accession PXD043511
+PXD043511: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD043511.sdrf.tsv -t2
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 18 times.
+SUCCESS (WARNINGS=1): ../../PXD043511.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD043511.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
