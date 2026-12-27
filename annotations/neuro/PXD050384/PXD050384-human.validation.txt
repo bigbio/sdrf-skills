@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD050384-human.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+$ sdrf-tools structure PXD050384-human.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s ../../PXD050384-human.sdrf.tsv -t2
+PROCESSING: ../../PXD050384-human.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[organism part]', 'factor value[spike protein staining]', 'factor value[study arm]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[microdissection]', 'characteristics[sampling site]']
+Conditions (11): dict_keys(['normal|cerebral cortex|not applicable|COVID_Human_Brain', 'COVID-19|cerebral cortex|not applicable|COVID_Human_Brain', 'COVID-19|brain|negative|COVID_Human_Brain_LCM', 'COVID-19|brain|positive|COVID_Human_Brain_LCM', 'COVID-19|meninx|not applicable|COVID_Human_Meninges', 'normal|meninx|not applicable|COVID_Human_Meninges', 'COVID-19|skull|not applicable|COVID_Human_Skull', 'normal|skull|not applicable|COVID_Human_Skull', 'Alzheimer disease|cerebral cortex|not applicable|Human_AD_brain_compare_COVID_brain', 'normal|cerebral cortex|not applicable|Human_AD_brain_compare_COVID_brain', 'COVID-19|cerebral cortex|not applicable|Human_AD_brain_compare_COVID_brain'])
+Files per condition: dict_values([8, 11, 6, 6, 10, 10, 10, 10, 3, 7, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 87 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 87 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 51 times.
+SUCCESS (WARNINGS=3): ../../PXD050384-human.sdrf.tsv
+exit=0
+
+$ sdrf-tools rules PXD050384-human.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools reconcile PXD050384-human.sdrf.tsv --record evidence/pride.json --accession PXD050384
+PXD050384: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  run_names_name_another_organ (characteristics[organism part]): 16 of 87 run names name brain, but every row says 'cerebral cortex'  [Alzheimer's, Human Brain_E10_1_1594]
+exit=1
+

@@ -1,0 +1,526 @@
+{
+  "artifact_sha256": "c8b5e84335119b9c62eec320d0dd0c4ce6de9a26063aa44f7aaf19c19ee0c69f",
+  "schema_version": 1,
+  "artifact": "PXD050384-human.sdrf.tsv",
+  "dataset": "PXD050384",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD050384"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1016/j.chom.2024.11.007"
+    },
+    {
+      "id": "supp",
+      "kind": "supplementary",
+      "location": "https://ars.els-cdn.com/content/image/1-s2.0-S1931312824004384-mmc1.pdf"
+    },
+    {
+      "id": "zips",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/"
+    },
+    {
+      "id": "search",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/"
+    },
+    {
+      "id": "tdf",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "source name all rows",
+      "value": "run sample labels with an experiment prefix",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "Built from .d folder names; AD comparison names carry only a group and plate well."
+    },
+    {
+      "id": "c2",
+      "location": "characteristics[sample type] all rows",
+      "value": "study sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "All are biological samples."
+    },
+    {
+      "id": "c3",
+      "location": "characteristics[organism] all rows",
+      "value": "Homo sapiens / Mus musculus",
+      "source_ids": [
+        "zips",
+        "search",
+        "paper"
+      ],
+      "evidence": "Zip names and protein species in each pg_matrix."
+    },
+    {
+      "id": "c4",
+      "location": "characteristics[organism part] all rows",
+      "value": "skull / meninx / cerebral cortex / brain",
+      "source_ids": [
+        "zips",
+        "paper"
+      ],
+      "evidence": "Zip and run names; methods and Figure 3 name brain cortex; LCM, MCAo and TBI samples are stated as brain."
+    },
+    {
+      "id": "c5",
+      "location": "characteristics[cell type] all rows",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Bulk tissue."
+    },
+    {
+      "id": "c6",
+      "location": "characteristics[biological replicate] all rows",
+      "value": "1..n within group; LCM samples numbered 1-6 per staining state",
+      "source_ids": [
+        "zips",
+        "paper"
+      ],
+      "evidence": "Sample numbers in run names; second human preparation batch (Human_Skull_*, Human_Meninges_*) continues as 5..10, matching 10 donors per group; AD comparison numbered by plate well order. Replicate numbers of the LCM rows count samples, not proven distinct donors.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "zips",
+            "value": "1..n within group; LCM samples numbered 1-6 per staining state"
+          },
+          {
+            "source_id": "paper",
+            "value": "LCM: n = 3 COVID-19 patients (Figure 3F)"
+          }
+        ],
+        "chosen": "1..n within group; LCM samples numbered 1-6 per staining state",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "LCM: n = 3 COVID-19 patients (Figure 3F)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c7",
+      "location": "characteristics[disease] all rows",
+      "value": "COVID-19 / normal / Alzheimer disease / brain ischemia / traumatic brain injury; AD comparison 7 control, 3 AD, 6 COVID-19",
+      "source_ids": [
+        "zips",
+        "paper",
+        "supp"
+      ],
+      "evidence": "Run-name groups and study design. Run names are followed; no run-to-patient table exists, so which entry is wrong is not known.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "zips",
+            "value": "COVID-19 / normal / Alzheimer disease / brain ischemia / traumatic brain injury; AD comparison 7 control, 3 AD, 6 COVID-19"
+          },
+          {
+            "source_id": "supp",
+            "value": "Table S4: 6 control, 3 Alzheimer disease, 7 COVID-19"
+          }
+        ],
+        "chosen": "COVID-19 / normal / Alzheimer disease / brain ischemia / traumatic brain injury; AD comparison 7 control, 3 AD, 6 COVID-19",
+        "rejected": [
+          {
+            "source_id": "supp",
+            "value": "Table S4: 6 control, 3 Alzheimer disease, 7 COVID-19"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c8",
+      "location": "characteristics[age] all rows",
+      "value": "not available",
+      "source_ids": [
+        "supp"
+      ],
+      "evidence": "No run-to-patient mapping."
+    },
+    {
+      "id": "c9",
+      "location": "characteristics[sex] all rows",
+      "value": "not available",
+      "source_ids": [
+        "supp",
+        "paper"
+      ],
+      "evidence": "No run-to-patient mapping; mice were of mixed sex."
+    },
+    {
+      "id": "c10",
+      "location": "characteristics[individual] all rows",
+      "value": "not available",
+      "source_ids": [
+        "supp"
+      ],
+      "evidence": "No run-to-patient or animal identifiers."
+    },
+    {
+      "id": "c11",
+      "location": "characteristics[microdissection] all rows",
+      "value": "laser capture microdissection / not applicable",
+      "source_ids": [
+        "paper",
+        "zips"
+      ],
+      "evidence": "Methods: spike-positive and spike-negative regions laser-cut, 30 regions pooled per sample."
+    },
+    {
+      "id": "c12",
+      "location": "characteristics[sampling site] all rows",
+      "value": "skull bone marrow / peri-infarct region / not applicable / not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Skull samples are cells isolated from skull marrow; MCAo proteomics used the peri-infarct region."
+    },
+    {
+      "id": "c13",
+      "location": "characteristics[spike protein staining] all rows",
+      "value": "positive / negative / not applicable",
+      "source_ids": [
+        "zips",
+        "paper"
+      ],
+      "evidence": "LCM_P and LCM_N run names; methods."
+    },
+    {
+      "id": "c14",
+      "location": "characteristics[study arm] all rows",
+      "value": "data zip name",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "One value per deposited experiment."
+    },
+    {
+      "id": "c15",
+      "location": "assay name all rows",
+      "value": "file stem",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "Default."
+    },
+    {
+      "id": "c16",
+      "location": "technology type all rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "MS proteomics."
+    },
+    {
+      "id": "c17",
+      "location": "comment[technical replicate] all rows",
+      "value": "1..n per source",
+      "source_ids": [
+        "zips",
+        "tdf"
+      ],
+      "evidence": "Repeated folders of one sample name, in acquisition-number order."
+    },
+    {
+      "id": "c18",
+      "location": "comment[data file] all rows",
+      "value": ".d folder name",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "Central directory listings."
+    },
+    {
+      "id": "c19",
+      "location": "comment[sdrf version] all rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Specification version."
+    },
+    {
+      "id": "c20",
+      "location": "comment[sdrf template] all rows",
+      "value": "templates used",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Set by sdrf-tools build."
+    },
+    {
+      "id": "c21",
+      "location": "comment[sdrf annotation tool] all rows",
+      "value": "sdrf-skills v0.3.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Tool used."
+    },
+    {
+      "id": "c22",
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "Data-independent acquisition",
+      "source_ids": [
+        "paper",
+        "tdf"
+      ],
+      "evidence": "diaPASEF."
+    },
+    {
+      "id": "c23",
+      "location": "comment[instrument] all rows",
+      "value": "timsTOF SCP",
+      "source_ids": [
+        "tdf",
+        "paper"
+      ],
+      "evidence": "GlobalMetadata InstrumentName."
+    },
+    {
+      "id": "c24",
+      "location": "comment[cleavage agent details] all rows",
+      "value": "Trypsin, Lys-C",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Digestion with trypsin and LysC (search: Trypsin/P, 2 missed cleavages)."
+    },
+    {
+      "id": "c25",
+      "location": "comment[label] all rows",
+      "value": "label free sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "No labelling."
+    },
+    {
+      "id": "c26",
+      "location": "comment[fraction identifier] all rows",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Single-shot."
+    },
+    {
+      "id": "c27",
+      "location": "comment[dissociation method] all rows",
+      "value": "collision-induced dissociation",
+      "source_ids": [
+        "tdf",
+        "paper"
+      ],
+      "evidence": "PASEF collision energy ramp."
+    },
+    {
+      "id": "c28",
+      "location": "comment[modification parameters] all rows",
+      "value": "Carbamidomethyl fixed; Oxidation and protein N-term Acetyl variable only where the deposited precursor matrix has them",
+      "source_ids": [
+        "search",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Modifications present in each pr_matrix. The protocol and the matrices disagree; the matrices are followed.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "search",
+            "value": "Carbamidomethyl fixed; Oxidation and protein N-term Acetyl variable only where the deposited precursor matrix has them"
+          },
+          {
+            "source_id": "paper",
+            "value": "N-terminal acetylation and methionine oxidation variable"
+          },
+          {
+            "source_id": "pride",
+            "value": "N-terminal acetylation and methionine oxidation variable"
+          }
+        ],
+        "chosen": "Carbamidomethyl fixed; Oxidation and protein N-term Acetyl variable only where the deposited precursor matrix has them",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "N-terminal acetylation and methionine oxidation variable"
+          },
+          {
+            "source_id": "pride",
+            "value": "N-terminal acetylation and methionine oxidation variable"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c29",
+      "location": "comment[ms2 mass analyzer] all rows",
+      "value": "time-of-flight",
+      "source_ids": [
+        "tdf"
+      ],
+      "evidence": "timsTOF."
+    },
+    {
+      "id": "c30",
+      "location": "comment[ms min im] all rows",
+      "value": "0.64",
+      "source_ids": [
+        "tdf"
+      ],
+      "evidence": "Method name SCP_diaPASEF_0.64-1.40."
+    },
+    {
+      "id": "c31",
+      "location": "comment[ms max im] all rows",
+      "value": "1.40",
+      "source_ids": [
+        "tdf"
+      ],
+      "evidence": "Same."
+    },
+    {
+      "id": "c32",
+      "location": "comment[scan window lower limit] all rows",
+      "value": "400",
+      "source_ids": [
+        "tdf",
+        "paper"
+      ],
+      "evidence": "DIA windows from m/z 400."
+    },
+    {
+      "id": "c33",
+      "location": "comment[scan window upper limit] all rows",
+      "value": "1000",
+      "source_ids": [
+        "tdf",
+        "paper"
+      ],
+      "evidence": "DIA windows to m/z 1000."
+    },
+    {
+      "id": "c34",
+      "location": "comment[isolation window width] all rows",
+      "value": "25",
+      "source_ids": [
+        "paper",
+        "tdf"
+      ],
+      "evidence": "Methods: 24 x 25 Th from m/z 400 to 1000; DiaFrameMsMsWindows of the analysis.tdf files read: 24 windows of width 25.0."
+    },
+    {
+      "id": "c35",
+      "location": "comment[file uri] all rows",
+      "value": "data zip URL",
+      "source_ids": [
+        "zips",
+        "pride"
+      ],
+      "evidence": "Zip containing the folder."
+    },
+    {
+      "id": "c36",
+      "location": "factor value[disease] all rows",
+      "value": "as characteristics[disease]",
+      "source_ids": [
+        "zips",
+        "paper",
+        "supp"
+      ],
+      "evidence": "Copy of characteristics[disease]."
+    },
+    {
+      "id": "c37",
+      "location": "factor value[organism part] all rows",
+      "value": "as characteristics[organism part]",
+      "source_ids": [
+        "zips",
+        "paper"
+      ],
+      "evidence": "Copy of characteristics[organism part]."
+    },
+    {
+      "id": "c38",
+      "location": "factor value[spike protein staining] all rows",
+      "value": "as characteristics[spike protein staining]",
+      "source_ids": [
+        "zips",
+        "paper"
+      ],
+      "evidence": "Copy of characteristics[spike protein staining]."
+    },
+    {
+      "id": "c39",
+      "location": "factor value[study arm] all rows",
+      "value": "as characteristics[study arm]",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "Copy of characteristics[study arm]."
+    }
+  ],
+  "limitations": [
+    "Raw data are .d folders inside twelve per-experiment zip files (71-218 GB); comment[data file] is the folder name inside the zip given in comment[file uri].",
+    "The deposited DIA-NN matrices contain runs that are not in the data zips (D42 animals of the three infection sets; Brain_Spike_1 of the intravenous-injection brain set); they are not in the SDRF.",
+    "Some deposited .d folders are not columns of the matrices (second acquisitions of Brain_Ctr_1 and Meninges_D5_1, and several intravenous-injection meninges runs); they are annotated, repeated acquisitions as technical replicates.",
+    "Human age, sex and the run-to-patient mapping are not given: Tables S1 and S4 list patients but no run or plate identifiers.",
+    "Variable modifications are those found in each deposited precursor matrix: acetylation and, for the AD comparison and MCAo/TBI sets, methionine oxidation are absent from some, although the protocol names them. No DIA-NN log or parameter file is deposited.",
+    "No mass tolerances (DIA-NN automatic or unreported), reduction or alkylation reagent are recorded; comment[collision energy] is omitted (mobility-ramped; method text 20-59 eV, window table about 25-46 eV).",
+    "Instrument and method were read from 15 of 190 runs, at least one per data zip.",
+    "LCM rows: biological replicate 1-6 per staining state counts samples; the paper reports n=3 patients and no sample-to-donor pairing, so donor identity needs the authors."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[disease]",
+      "reason": "AD comparison: folder names give 7 Control, 3 Alzheimer, 6 COVID; Table S4 lists 6 controls, 3 AD, 7 COVID-19. Folder names were followed.",
+      "candidate_sources": [
+        "authors"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "LCM: 6 spike-positive and 6 spike-negative samples, but the paper reports n=3 patients; which samples share a donor is not stated, so samples are numbered 1-6. Whether human skull, meninges and brain samples share donors is also not stated.",
+      "candidate_sources": [
+        "authors"
+      ]
+    },
+    {
+      "column": "characteristics[treatment]",
+      "reason": "Intravenous-injection sets have 5 animals per group; the protocol says four per group. \"Ctr\" is read as saline there and as mock infection in the infection sets.",
+      "candidate_sources": [
+        "authors"
+      ]
+    },
+    {
+      "column": "characteristics[strain or breed]",
+      "reason": "Strain per experiment is taken from figure legends and methods (infection: K18-hACE2; others: wild type, C57BL/6J); the strain of the MCAo animals is not stated separately.",
+      "candidate_sources": [
+        "paper"
+      ]
+    }
+  ]
+}

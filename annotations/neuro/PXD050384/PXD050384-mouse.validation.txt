@@ -1,0 +1,45 @@
+$ parse_sdrf validate-sdrf -s PXD050384-mouse.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: intravenous saline in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: intravenous influenza hemagglutinin protein in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: intravenous SARS-CoV-2 spike S1 (N501Y) protein in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: mock infection in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: SARS-CoV-2-GFP aerosol inoculation in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: intravenous saline followed by middle cerebral artery occlusion in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: intravenous SARS-CoV-2 spike S1 protein followed by middle cerebral artery occlusion in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: intravenous saline followed by controlled cortical impact in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: intravenous SARS-CoV-2 spike S1 protein followed by controlled cortical impact in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+WARNING: Term: B6.Cg-Tg(K18-ACE2)2Prlmn/J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 13 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+$ sdrf-tools structure PXD050384-mouse.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s ../../PXD050384-mouse.sdrf.tsv -t2
+PROCESSING: ../../PXD050384-mouse.sdrf.tsv
+Factor columns: ['factor value[organism part]', 'factor value[sampling time]', 'factor value[study arm]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[sampling site]']
+Conditions (22): dict_keys(['cerebral cortex|3 day|COVID_Mouse_Brain_SpikeInjection|intravenous saline', 'cerebral cortex|3 day|COVID_Mouse_Brain_SpikeInjection|intravenous influenza hemagglutinin protein', 'cerebral cortex|3 day|COVID_Mouse_Brain_SpikeInjection|intravenous SARS-CoV-2 spike S1 (N501Y) protein', 'meninx|3 day|COVID_Mouse_Meninges_SpikeInjection|intravenous saline', 'meninx|3 day|COVID_Mouse_Meninges_SpikeInjection|intravenous influenza hemagglutinin protein', 'meninx|3 day|COVID_Mouse_Meninges_SpikeInjection|intravenous SARS-CoV-2 spike S1 (N501Y) protein', 'skull|3 day|COVID_Mouse_Skull_SpikeInjection|intravenous saline', 'skull|3 day|COVID_Mouse_Skull_SpikeInjection|intravenous influenza hemagglutinin protein', 'skull|3 day|COVID_Mouse_Skull_SpikeInjection|intravenous SARS-CoV-2 spike S1 (N501Y) protein', 'cerebral cortex|not available|Brain_Infection_RealVirus|mock infection', 'cerebral cortex|28 day|Brain_Infection_RealVirus|SARS-CoV-2-GFP aerosol inoculation', 'cerebral cortex|5 day|Brain_Infection_RealVirus|SARS-CoV-2-GFP aerosol inoculation', 'meninx|not available|Meninges_Infection_RealVirus|mock infection', 'meninx|28 day|Meninges_Infection_RealVirus|SARS-CoV-2-GFP aerosol inoculation', 'meninx|5 day|Meninges_Infection_RealVirus|SARS-CoV-2-GFP aerosol inoculation', 'brain|24 hour|Mouse_Brain_MCAo_and_TBI|intravenous saline followed by middle cerebral artery occlusion', 'brain|24 hour|Mouse_Brain_MCAo_and_TBI|intravenous SARS-CoV-2 spike S1 protein followed by middle cerebral artery occlusion', 'brain|48 day|Mouse_Brain_MCAo_and_TBI|intravenous saline followed by controlled cortical impact', 'brain|48 day|Mouse_Brain_MCAo_and_TBI|intravenous SARS-CoV-2 spike S1 protein followed by controlled cortical impact', 'skull|not available|Skull_Infection_RealVirus|mock infection', 'skull|28 day|Skull_Infection_RealVirus|SARS-CoV-2-GFP aerosol inoculation', 'skull|5 day|Skull_Infection_RealVirus|SARS-CoV-2-GFP aerosol inoculation'])
+Files per condition: dict_values([5, 5, 4, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 6, 5, 5, 5, 5, 4, 4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 103 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 103 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 70 times.
+SUCCESS (WARNINGS=3): ../../PXD050384-mouse.sdrf.tsv
+exit=0
+
+$ sdrf-tools rules PXD050384-mouse.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools reconcile PXD050384-mouse.sdrf.tsv --record evidence/pride.json --accession PXD050384
+PXD050384: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  run_names_name_another_organ (characteristics[organism part]): 47 of 103 run names name brain, but every row says 'cerebral cortex'  [Brain_Ctr_1_A1_1_876]
+exit=1
+
