@@ -1,0 +1,406 @@
+{
+  "artifact_sha256": "2b0ae6a69747326b870c52fbdc9876e2936c19d180d397cd75cf776f2656595a",
+  "schema_version": 1,
+  "artifact": "PXD024524.sdrf.tsv",
+  "dataset": "PXD024524",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD024524"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.3389/fphys.2021.671034"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD024524/24_EAAT3_RBL_bracket_70kD.baf"
+    },
+    {
+      "id": "raw1",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD024524/1_EAAT3_RBL_arrow_250kD.baf"
+    },
+    {
+      "id": "mzid",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD024524/24_EAAT3_RBL_bracket_70kD_F008991.mzid.gz"
+    },
+    {
+      "id": "mzid1",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD024524/1_EAAT3_RBL_arrow_250kD_F008998.mzid.gz"
+    },
+    {
+      "id": "mgf",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD024524/F008991.mgf"
+    },
+    {
+      "id": "cello",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_0045"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-18",
+      "value": "EAAT3_RBL / GFP_RBL / EAAT3_noRBL",
+      "source_ids": [
+        "paper",
+        "pride",
+        "raw"
+      ],
+      "evidence": "Three pull-down samples (GFP-EAAT3 beads + rat brain lysate, GFP beads + lysate, GFP-EAAT3 beads without lysate); the run names inside every .baf header give the bait and, for runs 21-24, 'EAAT3_only'"
+    },
+    {
+      "location": "source name row of 24_EAAT3_RBL_bracket_70kD.baf",
+      "value": "EAAT3_noRBL",
+      "source_ids": [
+        "raw",
+        "pride",
+        "mzid",
+        "mgf"
+      ],
+      "evidence": "Acquisition name in .baf header, mzid and mgf: 24_20190220_EAAT3_only_BD2",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw",
+            "locator": "24 .baf header run name",
+            "value": "EAAT3_noRBL"
+          },
+          {
+            "source_id": "pride",
+            "locator": "deposited file name 24_EAAT3_RBL_bracket_70kD.baf",
+            "value": "EAAT3_RBL"
+          }
+        ],
+        "chosen": "EAAT3_noRBL",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "EAAT3_RBL"
+          }
+        ],
+        "rule": "design",
+        "status": "unresolved",
+        "note": "The acquisition name recorded by the instrument (24_20190220_EAAT3_only_BD2_01_7317.d, also in the mzid and mgf) says EAAT3 only; the deposited file name says RBL, but the RBL lane already has a 70 kD bracket band (file 4). A submitter should confirm."
+      }
+    },
+    {
+      "location": "characteristics[organism] rows 1-14 (EAAT3_RBL, GFP_RBL)",
+      "value": "Rattus norvegicus",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Proteins pulled down from rat brain lysate; bait expressed in HEK293 (human) also present"
+    },
+    {
+      "location": "characteristics[organism] rows 15-18 (EAAT3_noRBL)",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Beads with human GFP-EAAT3 from HEK293, no rat lysate"
+    },
+    {
+      "location": "characteristics[organism part] rows 1-14 (EAAT3_RBL, GFP_RBL)",
+      "value": "brain",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Whole rat brain extracts"
+    },
+    {
+      "location": "characteristics[organism part] rows 15-18 (EAAT3_noRBL)",
+      "value": "kidney",
+      "source_ids": [
+        "cello"
+      ],
+      "evidence": "HEK293 derives from human embryonic kidney"
+    },
+    {
+      "location": "characteristics[disease] rows 1-14 (EAAT3_RBL, GFP_RBL)",
+      "value": "normal",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Untreated rats used for brain lysate; no disease model"
+    },
+    {
+      "location": "characteristics[sample material] rows 1-18",
+      "value": "pull-down type per source",
+      "source_ids": [
+        "paper",
+        "raw"
+      ],
+      "evidence": "Materials and Methods, GFP-Trap pull-down with and without rat brain lysate; negative control GFP beads"
+    },
+    {
+      "location": "factor value[sample material] rows 1-18",
+      "value": "pull-down type per source",
+      "source_ids": [
+        "paper",
+        "raw"
+      ],
+      "evidence": "Materials and Methods, GFP-Trap pull-down with and without rat brain lysate; negative control GFP beads"
+    },
+    {
+      "location": "characteristics[enrichment process] rows 1-18",
+      "value": "sample enrichment",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "GFP-Trap immunoprecipitation and lysate pull-down; no more specific child term of EFO:0009090 exists"
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-18",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "One lane of each pull-down was excised; no replicates deposited"
+    },
+    {
+      "location": "characteristics[sex] rows 15-18 (EAAT3_noRBL)",
+      "value": "female",
+      "source_ids": [
+        "cello"
+      ],
+      "evidence": "Cellosaurus HEK293: female"
+    },
+    {
+      "location": "assay name rows 1-18",
+      "value": "file name",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Deposited .baf files"
+    },
+    {
+      "location": "comment[data file] rows 1-18",
+      "value": "file name",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Deposited .baf files"
+    },
+    {
+      "location": "technology type rows 1-18",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "ms-proteomics template"
+    },
+    {
+      "location": "comment[sdrf version] rows 1-18",
+      "value": "spec and tool versions",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics 2.0.0; sdrf-skills 0.3.0"
+    },
+    {
+      "location": "comment[sdrf template] rows 1-18",
+      "value": "spec and tool versions",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics 2.0.0; sdrf-skills 0.3.0"
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-18",
+      "value": "spec and tool versions",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics 2.0.0; sdrf-skills 0.3.0"
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-18",
+      "value": "gel band 1-7 by molecular weight (250, 130, 100, 70, 50, 45, 15 kD)",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Each file is one excised SDS-PAGE band of a lane; the order is inferred from the MW in the file names"
+    },
+    {
+      "location": "comment[fractionation method] rows 1-18",
+      "value": "NT=Gel electrophoresis;AC=PRIDE:0000567",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "SDS-PAGE, bands excised"
+    },
+    {
+      "location": "comment[instrument] rows 1-18",
+      "value": "NT=compact;AC=MS:1002280",
+      "source_ids": [
+        "raw",
+        "raw1",
+        "paper",
+        "pride"
+      ],
+      "evidence": ".baf headers of all 18 files and the paper: Bruker compact ESI-Q-TOF",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw1",
+            "locator": ".baf header",
+            "value": "NT=compact;AC=MS:1002280"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "Bruker Daltonics micrOTOF series"
+          }
+        ],
+        "chosen": "NT=compact;AC=MS:1002280",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Bruker Daltonics micrOTOF series"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-18",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "Method name in .baf header: Shotgun AutoMSMS"
+    },
+    {
+      "location": "comment[dissociation method] rows 1-18",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw",
+        "mgf"
+      ],
+      "evidence": "Q-TOF collision cell; mgf spectrum titles give collision energies in eV"
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-18",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "mzid"
+      ],
+      "evidence": "Trypsin (Promega) in-gel; search rule Trypsin/P"
+    },
+    {
+      "location": "comment[label] rows 1-18",
+      "value": "label free sample",
+      "source_ids": [
+        "paper",
+        "mzid"
+      ],
+      "evidence": "No isotopic labelling"
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-18",
+      "value": "10 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Methods: mass tolerance 10 ppm (the mzid gives 10 with a mislabelled unit 'second')"
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-18",
+      "value": "0.1 Da",
+      "source_ids": [
+        "paper",
+        "mzid"
+      ],
+      "evidence": "MS/MS tolerance 0.1 Da"
+    },
+    {
+      "location": "comment[modification parameters] rows 1-18",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "mzid",
+        "paper"
+      ],
+      "evidence": "mzid SearchModification of all 18 searches"
+    },
+    {
+      "location": "comment[modification parameters] rows 1-18",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "mzid",
+        "paper"
+      ],
+      "evidence": "mzid SearchModification of all 18 searches"
+    },
+    {
+      "location": "comment[modification parameters] rows of files 1, 3, 21",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T;MT=Variable",
+      "source_ids": [
+        "mzid1",
+        "paper"
+      ],
+      "evidence": "mzid SearchModification Phospho (S T) only in the searches of files 1, 3 and 21 (human database)"
+    }
+  ],
+  "limitations": [
+    "Rat strain, sex and age are not reported.",
+    "Alkylation reagent is not named; the column is left out.",
+    "Acquisition date and collision energy are left out: no acquisition timestamp was located in the .baf header and energies vary by precursor (auto MS/MS stepping).",
+    "Rat pull-down rows also carry the human bait proteins made in HEK293; organism names the prey source.",
+    "The paper does not say which bands of the lanes each file is beyond Figure 1A; molecular weights come from the file names."
+  ],
+  "uncertainties": [
+    {
+      "column": "source name",
+      "reason": "file 24 is named RBL but acquired as EAAT3_only",
+      "candidate_sources": [
+        "submitter"
+      ]
+    },
+    {
+      "column": "factor value[sample material]",
+      "reason": "depends on the file 24 assignment",
+      "candidate_sources": [
+        "submitter"
+      ]
+    },
+    {
+      "column": "characteristics[organism]",
+      "reason": "depends on the file 24 assignment",
+      "candidate_sources": [
+        "submitter"
+      ]
+    },
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "band order inferred from molecular weights in file names",
+      "candidate_sources": [
+        "paper"
+      ]
+    }
+  ]
+}

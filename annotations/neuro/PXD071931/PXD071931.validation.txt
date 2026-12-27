@@ -1,0 +1,53 @@
+$ parse_sdrf validate-sdrf -s PXD071931.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: NT=Dithiothreitol;AC=PRIDE:0000608 in column 'comment[reduction reagent]', is not found in the given ontology list pride;ms
+WARNING: Term: NT=Iodoacetamide;AC=PRIDE:0000599 in column 'comment[alkylation reagent]', is not found in the given ontology list pride;ms
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 4 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD071931.sdrf.tsv -t2
+PROCESSING: PXD071931.sdrf.tsv
+Factor columns: ['factor value[compound]', 'factor value[dose]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[exposure duration]', 'characteristics[sample material]']
+Conditions (5): dict_keys(['compound 32|1 uM', 'compound 32|3 uM', 'dimethyl sulfoxide|0.1%', 'compound 32|0.3 uM', 'crizotinib|1 uM'])
+Files per condition: dict_values([3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 15 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 15 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 15 times.
+SUCCESS (WARNINGS=3): PXD071931.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD071931.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+## round 2
+$ parse_sdrf validate-sdrf -s PXD071931.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD071931.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD071931.sdrf.tsv -t2
+PROCESSING: PXD071931.sdrf.tsv
+Factor columns: ['factor value[compound]', 'factor value[dose]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[exposure duration]', 'characteristics[sample material]']
+Conditions (5): dict_keys(['compound 32|1 uM', 'compound 32|3 uM', 'dimethyl sulfoxide|0.1%', 'compound 32|0.3 uM', 'crizotinib|1 uM'])
+Files per condition: dict_values([3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 15 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 15 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 15 times.
+SUCCESS (WARNINGS=3): PXD071931.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD071931.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
