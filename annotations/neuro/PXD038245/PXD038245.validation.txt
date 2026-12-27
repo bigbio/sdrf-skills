@@ -1,0 +1,31 @@
+$ sdrf-tools reconcile PXD038245.sdrf.tsv --record evidence/pride.json --accession PXD038245
+PXD038245: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD038245.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+
+$ sdrf-tools structure PXD038245.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD038245.sdrf.tsv -t2 (in scratch dir)
+PROCESSING: ../../PXD038245.sdrf.tsv
+Factor columns: ['factor value[age]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (2): dict_keys(['8D', '21D'])
+Files per condition: dict_values([15, 12])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 27 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 27 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 27 times.
+SUCCESS (WARNINGS=3): ../../PXD038245.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools rules PXD038245.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+

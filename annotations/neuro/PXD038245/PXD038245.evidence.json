@@ -1,0 +1,278 @@
+{
+  "artifact_sha256": "7b352d2966ae813647c2ebde8b56d12202a1561d073a53f34b8ede0cff6c0b24",
+  "schema_version": 1,
+  "artifact": "PXD038245.sdrf.tsv",
+  "dataset": "PXD038245",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD038245"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD038245/files/all"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10728713/"
+    },
+    {
+      "id": "mq",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/10/PXD038245/MaxQuantresult.zip"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-27",
+      "value": "SCN_<P8|P21>_B<n>: one per biological replicate",
+      "source_ids": [
+        "files",
+        "paper",
+        "mq"
+      ],
+      "evidence": "Names built from the deposited run names (age, B = biological replicate). The paper reports n=5 SCNs at P8 and n=4 at P21, each in 3 technical replicates (27 runs); the MaxQuant summary.txt groups the runs into the same 9 Experiments (1-4 P21, 5-9 P8) as the B numbers of the deposited names."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-27",
+      "value": "P8: 1-5, P21: 1-4",
+      "source_ids": [
+        "files",
+        "paper",
+        "mq"
+      ],
+      "evidence": "Number within each age group from the B field of the deposited file names; the paper reports n = 5 (P8) and n = 4 (P21) SCNs, each from a different mouse, and MaxQuant Experiments 5-9 (P8) and 1-4 (P21) group the deposited runs the same way. The native raw names in summary.txt label P8 samples #1,#3,#4,#5,#4: B3 (2019-10-30, Experiment 7) and B5 (2019-11-18, Experiment 9) both carry '#4'.",
+      "id": "biorep-1",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "files",
+            "value": "P8: 1-5, P21: 1-4",
+            "locator": "B field of the deposited file names"
+          },
+          {
+            "source_id": "paper",
+            "value": "P8: 1-5, P21: 1-4",
+            "locator": "Results: n = 5 P8 and n = 4 P21 biological replicates"
+          },
+          {
+            "source_id": "mq",
+            "value": "P8 native sample labels #1,#3,#4,#5,#4 (B3 and B5 both #4)",
+            "locator": "txt/summary.txt, Raw file"
+          }
+        ],
+        "chosen": "P8: 1-5, P21: 1-4",
+        "rejected": [
+          {
+            "source_id": "mq",
+            "value": "P8 native sample labels #1,#3,#4,#5,#4 (B3 and B5 both #4)"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "The paper's n = 5 and MaxQuant's separate Experiments 7 and 9 for the two '#4' run sets support two different biological samples; the native '#' labels are not used as replicate numbers."
+      }
+    },
+    {
+      "location": "comment[technical replicate] rows 1-27",
+      "value": "1-3",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "T1-T3 of the deposited file names; paper: each biological replicate analysed in 3 technical replicates."
+    },
+    {
+      "location": "characteristics[organism] rows 1-27",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE organism NEWT:10090; paper: mouse SCN."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-27",
+      "value": "suprachiasmatic nucleus",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Paper: SCN microdissected from individual brain sections (UBERON:0002034 found in OLS)."
+    },
+    {
+      "location": "characteristics[disease] rows 1-27",
+      "value": "normal",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Untreated developing wild-type tissue compared across age; no disease described."
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-27",
+      "value": "postnatal",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Postnatal day 8 and 21 (EFO:0002948 postnatal in OLS)."
+    },
+    {
+      "location": "characteristics[age] rows 1-27; factor value[age] rows 1-27",
+      "value": "8D (P8) / 21D (P21)",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "Age in the file names (P8, P21); paper: before (P8) and after (P21) eye-opening; this is the compared variable."
+    },
+    {
+      "location": "characteristics[sex] rows 1-27",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Paper: tissues from both sexes analysed; the sex of each sample is not stated in the available text."
+    },
+    {
+      "location": "characteristics[strain or breed] rows 1-27",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Strain only in the Supplementary Information, which was not retrievable."
+    },
+    {
+      "location": "characteristics[cell type] rows 1-27",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Bulk tissue."
+    },
+    {
+      "location": "comment[instrument] rows 1-27",
+      "value": "NT=timsTOF Pro;AC=MS:1003005",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Paper: CE-ESI TimsTOF PRO with PASEF; PRIDE lists 'Bruker Daltonics timsTOF series'. Not checked against raw headers (27 archives of 0.4-1.9 GB)."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-27",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "paper",
+        "mq"
+      ],
+      "evidence": "PASEF data-dependent acquisition (paper); MaxQuant pasefMsmsScans table."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-27",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "mq",
+        "pride"
+      ],
+      "evidence": "MaxQuant summary.txt enzyme Trypsin/P; PRIDE protocol: proteins trypsin-digested."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-27",
+      "value": "Carbamidomethyl (C) fixed; Oxidation (M) variable; Acetyl (Protein N-term) variable",
+      "source_ids": [
+        "mq"
+      ],
+      "evidence": "MaxQuantresult.zip txt/summary.txt: 'Fixed modifications' = Carbamidomethyl (C) and 'Variable modifications' = Oxidation (M);Acetyl (Protein N-term) on every raw-file row, including all 27 deposited runs (matched by date and SC number). The deposit does not describe the alkylation step itself; the value is the search setting.",
+      "id": "mods-1",
+      "locators": {
+        "mq": "txt/summary.txt, columns Fixed modifications and Variable modifications"
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-27",
+      "value": "40 ppm",
+      "source_ids": [
+        "mq"
+      ],
+      "evidence": "parameters.txt: MS/MS tol. (TOF) 40 ppm."
+    },
+    {
+      "location": "comment[precursor mass tolerance] (column omitted)",
+      "value": "not available",
+      "source_ids": [
+        "mq"
+      ],
+      "evidence": "Not in parameters.txt; no mqpar.xml deposited. Column left out because convert-openms rejects the reserved word."
+    },
+    {
+      "location": "comment[label] rows 1-27",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE quantification method: Label free; paper: label-free quantification."
+    },
+    {
+      "location": "comment[data file] rows 1-27",
+      "value": "<run>.zip",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Each deposited RAW-category file is one zipped run (27 files, one per row)."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-27",
+      "value": "1",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Unfractionated: one run per injection; no fractionation described (value is build's default for a single file)."
+    },
+    {
+      "id": "separation-1",
+      "location": "comment[separation method] rows 1-27",
+      "value": "NT=capillary electrophoresis;AC=CHMO:0001024",
+      "source_ids": [
+        "pride",
+        "paper",
+        "ols"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: peptides separated and ionized on a custom-built CE-ESI platform; paper: CE-ESI TimsTOF PRO. CHMO:0001024 'capillary electrophoresis' found in OLS. The column term is described for protein separation (top-down); here it records the online peptide separation, which is not LC."
+    }
+  ],
+  "limitations": [
+    "The paper's Supplementary Information (animals, strain, sex, digestion, search settings) was not retrievable; only the main text via PMC was read.",
+    "The deposit is 27 zip archives of Bruker .d runs; comment[data file] holds the archive names, which PRIDE classes as RAW. Raw headers (collision energy, acquisition date, instrument) were not read.",
+    "The MaxQuant raw-file names carry native sample labels (P8 #1,#3,#4,#5,#4; B3 and B5 both '#4') that disagree with the deposited B1-B5; the deposited names, the MaxQuant Experiment grouping and the paper's n = 5 were followed (conflict recorded on claim biorep-1). The native raw name of P21 B4 reads '1 ng suprachiasmatic neural tissue combined' (Experiment 4), while the paper says each biological replicate was analysed individually; the label is not explained.",
+    "Precursor mass tolerance is not in the deposited MaxQuant output (no mqpar.xml); the column is omitted.",
+    "Sex per sample is not stated (both sexes analysed)."
+  ],
+  "unavailable": [
+    {
+      "location": "sdrf-tools fetch PXD038245 (Europe PMC lookup)",
+      "reason": "server-error",
+      "http_status": 500
+    },
+    {
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10728713/fullTextXML",
+      "reason": "server-error",
+      "http_status": 500
+    },
+    {
+      "location": "Supplementary Information of PMC10728713",
+      "reason": "other",
+      "note": "not listed in the PMC open-access bucket or Europe PMC supplementaryFiles"
+    }
+  ]
+}
