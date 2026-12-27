@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD011605.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD011605.sdrf.tsv
+3 structural problem(s):
+  reserved-word-not-allowed [characteristics[cell line]]: 'not applicable' is not an allowed value for this column; omit the column instead
+  reserved-word-not-allowed [characteristics[cellosaurus accession]]: 'not applicable' is not an allowed value for this column; omit the column instead
+  reserved-word-not-allowed [characteristics[cellosaurus name]]: 'not applicable' is not an allowed value for this column; omit the column instead
+exit 1
+$ sdrf-tools rules PXD011605.sdrf.tsv --record evidence/pride.json --files work/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD011605.sdrf.tsv --record evidence/pride.json --accession PXD011605
+PXD011605: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD011605.sdrf.tsv -t2
+PROCESSING: ../../PXD011605.sdrf.tsv
+Factor columns: ['factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sample material]']
+Conditions (4): dict_keys(['embryonic stem cell culture', '45-day cerebral organoid', '30-day cerebral organoid', 'brain tissue'])
+Files per condition: dict_values([30, 45, 15, 15])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 105 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 105 times.
+SUCCESS (WARNINGS=2): ../../PXD011605.sdrf.tsv
+exit 0
