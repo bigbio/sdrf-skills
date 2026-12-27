@@ -1,0 +1,1113 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD021985",
+  "artifact": "PXD021985-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T18:22:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g206610e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "59c0b617d6c5ac8330e1da045ecfbac6a18752f871e71c0f84d081bad405cdc2",
+      "evidence_sha256": "5221effae8c3da8baa31b906ba802d1942be34c606968ab603baefcac4f14bb7"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:02:20Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g123f9f1",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "59c0b617d6c5ac8330e1da045ecfbac6a18752f871e71c0f84d081bad405cdc2",
+      "sha256_after": "59c0b617d6c5ac8330e1da045ecfbac6a18752f871e71c0f84d081bad405cdc2",
+      "evidence_sha256": "5221effae8c3da8baa31b906ba802d1942be34c606968ab603baefcac4f14bb7",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "42b7a3b798b5ee09804c02c0f971fa2bbd25110f76bfaaf8a358c34ab09cc06e",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "10 DDA rows 180413_* and 180416_*: source name, characteristics[biological replicate]",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "replicate",
+            "location": "8 rows 180720_SdS_MEF_100k_*_pool_1/2: comment[technical replicate]",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "treatment_duration",
+            "location": "characteristics[treatment duration] and factor value, MEF DDA rows (180413_*, 180720_*)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T19:12:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gee4e55a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "59c0b617d6c5ac8330e1da045ecfbac6a18752f871e71c0f84d081bad405cdc2",
+      "sha256_after": "4cc03342c5e2e91d6109bf716ec8f5d4214a2382640db17720c5e7a1ae772d51",
+      "evidence_sha256": "b10aa83a85eb2b26a814e4c525b49ee07228c1d51bb42b060c2a32cd8292d3de",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[pooled sample]",
+          "characteristics[treatment duration]",
+          "factor value[treatment duration]",
+          "characteristics[biological replicate]",
+          "comment[technical replicate]"
+        ],
+        "cells_changed": 88,
+        "runs": [
+          "180413_SdS_MEF_DDA_0pt5mM_1.raw",
+          "180413_SdS_MEF_DDA_2mM_1.raw",
+          "180413_SdS_MEF_DDA_8mM_1.raw",
+          "180413_SdS_MEF_DDA_CTRL_1.raw",
+          "180416_SdS_HUVEC_DDA_0pt5mM_1.raw",
+          "180416_SdS_HUVEC_DDA_0pt5mM_2.raw",
+          "180416_SdS_HUVEC_DDA_1mM_2.raw",
+          "180416_SdS_HUVEC_DDA_1mM_3.raw",
+          "180416_SdS_HUVEC_DDA_CTRL_1.raw",
+          "180416_SdS_HUVEC_DDA_CTRL_4.raw",
+          "180720_SdS_MEF_100k_0pt5mM_pool_1.raw",
+          "180720_SdS_MEF_100k_0pt5mM_pool_2.raw",
+          "180720_SdS_MEF_100k_2mM_pool_1.raw",
+          "180720_SdS_MEF_100k_2mM_pool_2.raw",
+          "180720_SdS_MEF_100k_8_mM_pool_1.raw",
+          "180720_SdS_MEF_100k_8_mM_pool_2.raw",
+          "180720_SdS_MEF_100k_Ctrl_pool_1.raw",
+          "180720_SdS_MEF_100k_Ctrl_pool_2.raw"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "HUVEC_48h_Ctrl_rep1",
+            "to": "180416_SdS_HUVEC_DDA_CTRL_1",
+            "cells": 1,
+            "runs": [
+              "180416_SdS_HUVEC_DDA_CTRL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "HUVEC_48h_Ctrl_rep4",
+            "to": "180416_SdS_HUVEC_DDA_CTRL_4",
+            "cells": 1,
+            "runs": [
+              "180416_SdS_HUVEC_DDA_CTRL_4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "HUVEC_48h_GO0p5mM_rep1",
+            "to": "180416_SdS_HUVEC_DDA_0pt5mM_1",
+            "cells": 1,
+            "runs": [
+              "180416_SdS_HUVEC_DDA_0pt5mM_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "HUVEC_48h_GO0p5mM_rep2",
+            "to": "180416_SdS_HUVEC_DDA_0pt5mM_2",
+            "cells": 1,
+            "runs": [
+              "180416_SdS_HUVEC_DDA_0pt5mM_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "HUVEC_48h_GO1mM_rep2",
+            "to": "180416_SdS_HUVEC_DDA_1mM_2",
+            "cells": 1,
+            "runs": [
+              "180416_SdS_HUVEC_DDA_1mM_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "HUVEC_48h_GO1mM_rep3",
+            "to": "180416_SdS_HUVEC_DDA_1mM_3",
+            "cells": 1,
+            "runs": [
+              "180416_SdS_HUVEC_DDA_1mM_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_24h_Ctrl_pool",
+            "to": "180720_SdS_MEF_100k_Ctrl_pool_1",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_Ctrl_pool_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_24h_Ctrl_pool",
+            "to": "180720_SdS_MEF_100k_Ctrl_pool_2",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_Ctrl_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_24h_GO0p5mM_pool",
+            "to": "180720_SdS_MEF_100k_0pt5mM_pool_1",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_0pt5mM_pool_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_24h_GO0p5mM_pool",
+            "to": "180720_SdS_MEF_100k_0pt5mM_pool_2",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_0pt5mM_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_24h_GO2mM_pool",
+            "to": "180720_SdS_MEF_100k_2mM_pool_1",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_2mM_pool_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_24h_GO2mM_pool",
+            "to": "180720_SdS_MEF_100k_2mM_pool_2",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_2mM_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_24h_GO8mM_pool",
+            "to": "180720_SdS_MEF_100k_8_mM_pool_1",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_8_mM_pool_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_24h_GO8mM_pool",
+            "to": "180720_SdS_MEF_100k_8_mM_pool_2",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_8_mM_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_8h_Ctrl_rep1",
+            "to": "180413_SdS_MEF_DDA_CTRL_1",
+            "cells": 1,
+            "runs": [
+              "180413_SdS_MEF_DDA_CTRL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_8h_GO0p5mM_rep1",
+            "to": "180413_SdS_MEF_DDA_0pt5mM_1",
+            "cells": 1,
+            "runs": [
+              "180413_SdS_MEF_DDA_0pt5mM_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_8h_GO2mM_rep1",
+            "to": "180413_SdS_MEF_DDA_2mM_1",
+            "cells": 1,
+            "runs": [
+              "180413_SdS_MEF_DDA_2mM_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "MEF_8h_GO8mM_rep1",
+            "to": "180413_SdS_MEF_DDA_8mM_1",
+            "cells": 1,
+            "runs": [
+              "180413_SdS_MEF_DDA_8mM_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[pooled sample]",
+            "from": "not pooled",
+            "to": "not available",
+            "cells": 10,
+            "runs": [
+              "180413_SdS_MEF_DDA_0pt5mM_1.raw",
+              "180413_SdS_MEF_DDA_2mM_1.raw",
+              "180413_SdS_MEF_DDA_8mM_1.raw",
+              "180413_SdS_MEF_DDA_CTRL_1.raw",
+              "180416_SdS_HUVEC_DDA_0pt5mM_1.raw",
+              "180416_SdS_HUVEC_DDA_0pt5mM_2.raw",
+              "180416_SdS_HUVEC_DDA_1mM_2.raw",
+              "180416_SdS_HUVEC_DDA_1mM_3.raw",
+              "180416_SdS_HUVEC_DDA_CTRL_1.raw",
+              "180416_SdS_HUVEC_DDA_CTRL_4.raw"
+            ],
+            "reason": {
+              "note": "nothing states that the non-pool DDA samples were not pooled"
+            }
+          },
+          {
+            "column": "characteristics[treatment duration]",
+            "from": "24 h",
+            "to": "not available",
+            "cells": 8,
+            "runs": [
+              "180720_SdS_MEF_100k_0pt5mM_pool_1.raw",
+              "180720_SdS_MEF_100k_0pt5mM_pool_2.raw",
+              "180720_SdS_MEF_100k_2mM_pool_1.raw",
+              "180720_SdS_MEF_100k_2mM_pool_2.raw",
+              "180720_SdS_MEF_100k_8_mM_pool_1.raw",
+              "180720_SdS_MEF_100k_8_mM_pool_2.raw",
+              "180720_SdS_MEF_100k_Ctrl_pool_1.raw",
+              "180720_SdS_MEF_100k_Ctrl_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[treatment duration]",
+            "from": "8 h",
+            "to": "not available",
+            "cells": 4,
+            "runs": [
+              "180413_SdS_MEF_DDA_0pt5mM_1.raw",
+              "180413_SdS_MEF_DDA_2mM_1.raw",
+              "180413_SdS_MEF_DDA_8mM_1.raw",
+              "180413_SdS_MEF_DDA_CTRL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "factor value[treatment duration]",
+            "from": "24 h",
+            "to": "not available",
+            "cells": 8,
+            "runs": [
+              "180720_SdS_MEF_100k_0pt5mM_pool_1.raw",
+              "180720_SdS_MEF_100k_0pt5mM_pool_2.raw",
+              "180720_SdS_MEF_100k_2mM_pool_1.raw",
+              "180720_SdS_MEF_100k_2mM_pool_2.raw",
+              "180720_SdS_MEF_100k_8_mM_pool_1.raw",
+              "180720_SdS_MEF_100k_8_mM_pool_2.raw",
+              "180720_SdS_MEF_100k_Ctrl_pool_1.raw",
+              "180720_SdS_MEF_100k_Ctrl_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "factor value[treatment duration]",
+            "from": "8 h",
+            "to": "not available",
+            "cells": 4,
+            "runs": [
+              "180413_SdS_MEF_DDA_0pt5mM_1.raw",
+              "180413_SdS_MEF_DDA_2mM_1.raw",
+              "180413_SdS_MEF_DDA_8mM_1.raw",
+              "180413_SdS_MEF_DDA_CTRL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "header": true,
+            "from": "characteristics[biological replicate]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "pooled",
+            "to": null,
+            "cells": 8,
+            "runs": [
+              "180720_SdS_MEF_100k_0pt5mM_pool_1.raw",
+              "180720_SdS_MEF_100k_0pt5mM_pool_2.raw",
+              "180720_SdS_MEF_100k_2mM_pool_1.raw",
+              "180720_SdS_MEF_100k_2mM_pool_2.raw",
+              "180720_SdS_MEF_100k_8_mM_pool_1.raw",
+              "180720_SdS_MEF_100k_8_mM_pool_2.raw",
+              "180720_SdS_MEF_100k_Ctrl_pool_1.raw",
+              "180720_SdS_MEF_100k_Ctrl_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": null,
+            "cells": 6,
+            "runs": [
+              "180413_SdS_MEF_DDA_0pt5mM_1.raw",
+              "180413_SdS_MEF_DDA_2mM_1.raw",
+              "180413_SdS_MEF_DDA_8mM_1.raw",
+              "180413_SdS_MEF_DDA_CTRL_1.raw",
+              "180416_SdS_HUVEC_DDA_0pt5mM_1.raw",
+              "180416_SdS_HUVEC_DDA_CTRL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": null,
+            "cells": 2,
+            "runs": [
+              "180416_SdS_HUVEC_DDA_0pt5mM_2.raw",
+              "180416_SdS_HUVEC_DDA_1mM_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "180416_SdS_HUVEC_DDA_1mM_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "4",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "180416_SdS_HUVEC_DDA_CTRL_4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "header": true,
+            "from": "comment[technical replicate]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": "1",
+            "to": null,
+            "cells": 14,
+            "runs": [
+              "180413_SdS_MEF_DDA_0pt5mM_1.raw",
+              "180413_SdS_MEF_DDA_2mM_1.raw",
+              "180413_SdS_MEF_DDA_8mM_1.raw",
+              "180413_SdS_MEF_DDA_CTRL_1.raw",
+              "180416_SdS_HUVEC_DDA_0pt5mM_1.raw",
+              "180416_SdS_HUVEC_DDA_0pt5mM_2.raw",
+              "180416_SdS_HUVEC_DDA_1mM_2.raw",
+              "180416_SdS_HUVEC_DDA_1mM_3.raw",
+              "180416_SdS_HUVEC_DDA_CTRL_1.raw",
+              "180416_SdS_HUVEC_DDA_CTRL_4.raw",
+              "180720_SdS_MEF_100k_0pt5mM_pool_1.raw",
+              "180720_SdS_MEF_100k_2mM_pool_1.raw",
+              "180720_SdS_MEF_100k_8_mM_pool_1.raw",
+              "180720_SdS_MEF_100k_Ctrl_pool_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": "2",
+            "to": null,
+            "cells": 4,
+            "runs": [
+              "180720_SdS_MEF_100k_0pt5mM_pool_2.raw",
+              "180720_SdS_MEF_100k_2mM_pool_2.raw",
+              "180720_SdS_MEF_100k_8_mM_pool_2.raw",
+              "180720_SdS_MEF_100k_Ctrl_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Removed sample links, replicate numbers and MEF durations inferred from file names."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:36:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gaf50f64",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "4cc03342c5e2e91d6109bf716ec8f5d4214a2382640db17720c5e7a1ae772d51",
+      "sha256_after": "4cc03342c5e2e91d6109bf716ec8f5d4214a2382640db17720c5e7a1ae772d51",
+      "evidence_sha256": "b10aa83a85eb2b26a814e4c525b49ee07228c1d51bb42b060c2a32cd8292d3de",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "e7e65e322e1a2bcc424912d6f76f8ac28a4c4db9e8f8f3dca5531775925a3a7f",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "source name (and the missing comment[technical replicate]) of 8 rows 180720_SdS_MEF_100k_{Ctrl,0pt5mM,2mM,8_mM}_pool_{1,2}",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "source name of rows 180413_SdS_MEF_DDA_CTRL_1, _0pt5mM_1, _2mM_1 against PXD021985.sdrf.tsv",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "treatment_duration",
+            "location": "characteristics[treatment duration] and factor value[treatment duration] of the 4 rows 180413_SdS_MEF_DDA_*",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest_record",
+            "location": "PXD021985-dda.evidence.json claims c10, c-source and limitations 1 and 3",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest_record",
+            "location": "PXD021985.evidence.json (DIA manifest) limitations 2 and 3, claim c5",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T19:45:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7bd02f5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "4cc03342c5e2e91d6109bf716ec8f5d4214a2382640db17720c5e7a1ae772d51",
+      "sha256_after": "9f14815983948e00ab4afb24f51035f0c5364dca161bf80a49a8c4bdf2f785e1",
+      "evidence_sha256": "073571d7007fa996d82bab16e4191dd3fd2ceb2a45dd55c0c2e48641ac95538c",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[pooled sample]",
+          "characteristics[treatment duration]",
+          "comment[technical replicate]",
+          "factor value[treatment duration]"
+        ],
+        "cells_changed": 40,
+        "runs": [
+          "180413_SdS_MEF_DDA_0pt5mM_1.raw",
+          "180413_SdS_MEF_DDA_2mM_1.raw",
+          "180413_SdS_MEF_DDA_8mM_1.raw",
+          "180413_SdS_MEF_DDA_CTRL_1.raw",
+          "180416_SdS_HUVEC_DDA_0pt5mM_1.raw",
+          "180416_SdS_HUVEC_DDA_0pt5mM_2.raw",
+          "180416_SdS_HUVEC_DDA_1mM_2.raw",
+          "180416_SdS_HUVEC_DDA_1mM_3.raw",
+          "180416_SdS_HUVEC_DDA_CTRL_1.raw",
+          "180416_SdS_HUVEC_DDA_CTRL_4.raw",
+          "180720_SdS_MEF_100k_0pt5mM_pool_1.raw",
+          "180720_SdS_MEF_100k_0pt5mM_pool_2.raw",
+          "180720_SdS_MEF_100k_2mM_pool_1.raw",
+          "180720_SdS_MEF_100k_2mM_pool_2.raw",
+          "180720_SdS_MEF_100k_8_mM_pool_1.raw",
+          "180720_SdS_MEF_100k_8_mM_pool_2.raw",
+          "180720_SdS_MEF_100k_Ctrl_pool_1.raw",
+          "180720_SdS_MEF_100k_Ctrl_pool_2.raw"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "180413_SdS_MEF_DDA_0pt5mM_1",
+            "to": "MEF_8h_GO0p5mM_rep1",
+            "cells": 1,
+            "runs": [
+              "180413_SdS_MEF_DDA_0pt5mM_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "180413_SdS_MEF_DDA_2mM_1",
+            "to": "MEF_8h_GO2mM_rep1",
+            "cells": 1,
+            "runs": [
+              "180413_SdS_MEF_DDA_2mM_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "180413_SdS_MEF_DDA_CTRL_1",
+            "to": "MEF_8h_Ctrl_rep1",
+            "cells": 1,
+            "runs": [
+              "180413_SdS_MEF_DDA_CTRL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "180720_SdS_MEF_100k_0pt5mM_pool_1",
+            "to": "180720_SdS_MEF_100k_0pt5mM_pool",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_0pt5mM_pool_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "180720_SdS_MEF_100k_0pt5mM_pool_2",
+            "to": "180720_SdS_MEF_100k_0pt5mM_pool",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_0pt5mM_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "180720_SdS_MEF_100k_2mM_pool_1",
+            "to": "180720_SdS_MEF_100k_2mM_pool",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_2mM_pool_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "180720_SdS_MEF_100k_2mM_pool_2",
+            "to": "180720_SdS_MEF_100k_2mM_pool",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_2mM_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "180720_SdS_MEF_100k_8_mM_pool_1",
+            "to": "180720_SdS_MEF_100k_8_mM_pool",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_8_mM_pool_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "180720_SdS_MEF_100k_8_mM_pool_2",
+            "to": "180720_SdS_MEF_100k_8_mM_pool",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_8_mM_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "180720_SdS_MEF_100k_Ctrl_pool_1",
+            "to": "180720_SdS_MEF_100k_Ctrl_pool",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_Ctrl_pool_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "180720_SdS_MEF_100k_Ctrl_pool_2",
+            "to": "180720_SdS_MEF_100k_Ctrl_pool",
+            "cells": 1,
+            "runs": [
+              "180720_SdS_MEF_100k_Ctrl_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[pooled sample]",
+            "from": "not available",
+            "to": "not pooled",
+            "cells": 3,
+            "runs": [
+              "180413_SdS_MEF_DDA_0pt5mM_1.raw",
+              "180413_SdS_MEF_DDA_2mM_1.raw",
+              "180413_SdS_MEF_DDA_CTRL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[treatment duration]",
+            "from": "not available",
+            "to": "8 h",
+            "cells": 4,
+            "runs": [
+              "180413_SdS_MEF_DDA_0pt5mM_1.raw",
+              "180413_SdS_MEF_DDA_2mM_1.raw",
+              "180413_SdS_MEF_DDA_8mM_1.raw",
+              "180413_SdS_MEF_DDA_CTRL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 2
+              }
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "header": true,
+            "from": null,
+            "to": "comment[technical replicate]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 14,
+            "runs": [
+              "180413_SdS_MEF_DDA_0pt5mM_1.raw",
+              "180413_SdS_MEF_DDA_2mM_1.raw",
+              "180413_SdS_MEF_DDA_8mM_1.raw",
+              "180413_SdS_MEF_DDA_CTRL_1.raw",
+              "180416_SdS_HUVEC_DDA_0pt5mM_1.raw",
+              "180416_SdS_HUVEC_DDA_0pt5mM_2.raw",
+              "180416_SdS_HUVEC_DDA_1mM_2.raw",
+              "180416_SdS_HUVEC_DDA_1mM_3.raw",
+              "180416_SdS_HUVEC_DDA_CTRL_1.raw",
+              "180416_SdS_HUVEC_DDA_CTRL_4.raw",
+              "180720_SdS_MEF_100k_0pt5mM_pool_1.raw",
+              "180720_SdS_MEF_100k_2mM_pool_1.raw",
+              "180720_SdS_MEF_100k_8_mM_pool_1.raw",
+              "180720_SdS_MEF_100k_Ctrl_pool_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "2",
+            "cells": 4,
+            "runs": [
+              "180720_SdS_MEF_100k_0pt5mM_pool_2.raw",
+              "180720_SdS_MEF_100k_2mM_pool_2.raw",
+              "180720_SdS_MEF_100k_8_mM_pool_2.raw",
+              "180720_SdS_MEF_100k_Ctrl_pool_2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "factor value[treatment duration]",
+            "from": "not available",
+            "to": "8 h",
+            "cells": 4,
+            "runs": [
+              "180413_SdS_MEF_DDA_0pt5mM_1.raw",
+              "180413_SdS_MEF_DDA_2mM_1.raw",
+              "180413_SdS_MEF_DDA_8mM_1.raw",
+              "180413_SdS_MEF_DDA_CTRL_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 2
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 3,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Vial positions re-read from all raw headers: pool pairs share one source name, three MEF DDA runs take the DIA rep1 source names, 180413 DDA duration 8 h. Biological replicate column still omitted (not known for HUVEC and MEF 8 mM DDA; integer or pooled required in every row). DIA manifest c5 and limitations updated."
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:51:58Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7a9edec",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "9f14815983948e00ab4afb24f51035f0c5364dca161bf80a49a8c4bdf2f785e1",
+      "sha256_after": "9f14815983948e00ab4afb24f51035f0c5364dca161bf80a49a8c4bdf2f785e1",
+      "evidence_sha256": "073571d7007fa996d82bab16e4191dd3fd2ceb2a45dd55c0c2e48641ac95538c",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "3d85b0043bd2d28511f92682ee8b1200ca1ec5ac4e2dc4a4c0f3b958935e0d57",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters] all rows; PXD021985-dda.evidence.json c27",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease] HUVEC rows; PXD021985-dda.evidence.json c7",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
