@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "c8b5e84335119b9c62eec320d0dd0c4ce6de9a26063aa44f7aaf19c19ee0c69f",
+  "artifact_sha256": "2aa6eea4de4707c0ecad4f77a6c9787427c3b7c200c88ff209672949339d7547",
   "schema_version": 1,
   "artifact": "PXD050384-human.sdrf.tsv",
   "dataset": "PXD050384",
@@ -33,6 +33,36 @@
       "id": "tdf",
       "kind": "raw-file",
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/"
+    },
+    {
+      "id": "archive_COVID_Human_Brain",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/COVID_Human_Brain.zip"
+    },
+    {
+      "id": "archive_COVID_Human_Brain_LCM",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/COVID_Human_Brain_LCM.zip"
+    },
+    {
+      "id": "archive_COVID_Human_Meninges",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/COVID_Human_Meninges.zip"
+    },
+    {
+      "id": "archive_COVID_Human_Skull",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/COVID_Human_Skull.zip"
+    },
+    {
+      "id": "archive_Human_AD_brain_compare_COVID_brain",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/Human_AD_brain_compare_COVID_brain.zip"
+    },
+    {
+      "id": "diann_log",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/Skull_Infection_RealVirus.zip"
     }
   ],
   "claims": [
@@ -338,18 +368,19 @@
     {
       "id": "c28",
       "location": "comment[modification parameters] all rows",
-      "value": "Carbamidomethyl fixed; Oxidation and protein N-term Acetyl variable only where the deposited precursor matrix has them",
+      "value": "Carbamidomethyl fixed; Oxidation and protein N-term Acetyl variable where the deposited precursor matrix has them; not available where it has none",
       "source_ids": [
         "search",
         "paper",
-        "pride"
+        "pride",
+        "diann_log"
       ],
-      "evidence": "Modifications present in each pr_matrix. The protocol and the matrices disagree; the matrices are followed.",
+      "evidence": "Modified.Sequence of the precursor matrices in the 12 Search_*.zip files: no UniMod:1 precursor for brain real-virus infection, human meninges, the AD comparison and MCAo/TBI; no UniMod:35 precursor for the AD comparison and MCAo/TBI. The DIA-NN log in Skull_Infection_RealVirus.zip (DIANN/Skull_RealVirus.log.txt) enables both (--var-mod UniMod:35, UniMod:1) for that search. No log or parameter file was found for the searches without them, so whether they were set is unknown: those slots are not available. The protocol and the matrices disagree; the matrices are followed for what is listed.",
       "conflict": {
         "observations": [
           {
             "source_id": "search",
-            "value": "Carbamidomethyl fixed; Oxidation and protein N-term Acetyl variable only where the deposited precursor matrix has them"
+            "value": "Carbamidomethyl fixed; Oxidation and protein N-term Acetyl variable where the deposited precursor matrix has them; not available where it has none"
           },
           {
             "source_id": "paper",
@@ -360,7 +391,7 @@
             "value": "N-terminal acetylation and methionine oxidation variable"
           }
         ],
-        "chosen": "Carbamidomethyl fixed; Oxidation and protein N-term Acetyl variable only where the deposited precursor matrix has them",
+        "chosen": "Carbamidomethyl fixed; Oxidation and protein N-term Acetyl variable where the deposited precursor matrix has them; not available where it has none",
         "rejected": [
           {
             "source_id": "paper",
@@ -433,16 +464,6 @@
       "evidence": "Methods: 24 x 25 Th from m/z 400 to 1000; DiaFrameMsMsWindows of the analysis.tdf files read: 24 windows of width 25.0."
     },
     {
-      "id": "c35",
-      "location": "comment[file uri] all rows",
-      "value": "data zip URL",
-      "source_ids": [
-        "zips",
-        "pride"
-      ],
-      "evidence": "Zip containing the folder."
-    },
-    {
       "id": "c36",
       "location": "factor value[disease] all rows",
       "value": "as characteristics[disease]",
@@ -481,14 +502,64 @@
         "zips"
       ],
       "evidence": "Copy of characteristics[study arm]."
+    },
+    {
+      "id": "archive-1",
+      "location": "comment[data file] rows deposited in COVID_Human_Brain.zip",
+      "value": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/COVID_Human_Brain.zip",
+      "source_ids": [
+        "archive_COVID_Human_Brain",
+        "pride"
+      ],
+      "evidence": "Archive location of these data files (comment[file uri] is omitted because its last path segment would be the archive, not the data file). 19 members: CoV_10_B10_1_913.d; CoV_11_B11_1_914.d; CoV_1_B1_1_904.d; CoV_2_B2_1_905.d; CoV_3_B3_1_906.d; CoV_4_B4_1_907.d; CoV_5_B5_1_908.d; CoV_6_B6_1_909.d; CoV_7_B7_1_910.d; CoV_8_B8_1_911.d; CoV_9_B9_1_912.d; Control_1_A1_1_895.d; Control_2_A2_1_896.d; Control_3_A3_1_897.d; Control_4_A4_1_898.d; Control_5_A5_1_899.d; Control_6_A6_1_900.d; Control_7_A7_1_901.d; Control_8_A8_1_902.d."
+    },
+    {
+      "id": "archive-2",
+      "location": "comment[data file] rows deposited in COVID_Human_Brain_LCM.zip",
+      "value": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/COVID_Human_Brain_LCM.zip",
+      "source_ids": [
+        "archive_COVID_Human_Brain_LCM",
+        "pride"
+      ],
+      "evidence": "Archive location of these data files (comment[file uri] is omitted because its last path segment would be the archive, not the data file). 12 members: CoV_LCM_N_1_A7_1_835.d; CoV_LCM_N_2_A8_1_836.d; CoV_LCM_N_3_A9_1_837.d; CoV_LCM_N_4_A10_1_838.d; CoV_LCM_N_5_A11_1_839.d; CoV_LCM_N_6_A12_1_840.d; CoV_LCM_P1_1_A1_1_828.d; CoV_LCM_P_2_A2_1_829.d; CoV_LCM_P_3_A3_1_830.d; CoV_LCM_P_4_A4_1_831.d; CoV_LCM_P_5_A5_1_832.d; CoV_LCM_P_6_A6_1_833.d."
+    },
+    {
+      "id": "archive-3",
+      "location": "comment[data file] rows deposited in COVID_Human_Meninges.zip",
+      "value": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/COVID_Human_Meninges.zip",
+      "source_ids": [
+        "archive_COVID_Human_Meninges",
+        "pride"
+      ],
+      "evidence": "Archive location of these data files (comment[file uri] is omitted because its last path segment would be the archive, not the data file). 20 members: CoV_M_1_A1_1_477.d; CoV_M_2_A2_1_478.d; CoV_M_3_A3_1_479.d; CoV_M_4_A4_1_480.d; Ctr_M_1_A5_1_482.d; Ctr_M_2_A6_1_483.d; Ctr_M_3_A7_1_484.d; Ctr_M_4_A8_1_485.d; Human_Meninges_CoV_1_B7_1_942.d; Human_Meninges_CoV_2_B8_1_943.d; Human_Meninges_CoV_3_B9_1_944.d; Human_Meninges_CoV_4_B10_1_945.d; Human_Meninges_CoV_5_B11_1_946.d; Human_Meninges_CoV_6_B12_1_947.d; Human_Meninges_Ctr_1_B1_1_935.d; Human_Meninges_Ctr_2_B2_1_936.d; Human_Meninges_Ctr_3_B3_1_937.d; Human_Meninges_Ctr_4_B4_1_938.d; Human_Meninges_Ctr_5_B5_1_939.d; Human_Meninges_Ctr_6_B6_1_940.d."
+    },
+    {
+      "id": "archive-4",
+      "location": "comment[data file] rows deposited in COVID_Human_Skull.zip",
+      "value": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/COVID_Human_Skull.zip",
+      "source_ids": [
+        "archive_COVID_Human_Skull",
+        "pride"
+      ],
+      "evidence": "Archive location of these data files (comment[file uri] is omitted because its last path segment would be the archive, not the data file). 20 members: Human_Skull_CoV_1_A7_1_928.d; Human_Skull_CoV_2_A8_1_929.d; Human_Skull_CoV_3_A9_1_930.d; Human_Skull_CoV_4_A10_1_931.d; Human_Skull_CoV_5_A11_1_932.d; Human_Skull_CoV_6_A12_1_933.d; Human_Skull_Ctr_1_A1_1_921.d; Human_Skull_Ctr_2_A2_1_922.d; Human_Skull_Ctr_3_A3_1_923.d; Human_Skull_Ctr_4_A4_1_924.d; Human_Skull_Ctr_5_A5_1_925.d; Human_Skull_Ctr_6_A6_1_926.d; Skull_CoV_1_A2_1_406.d; Skull_CoV_2_A3_1_407.d; Skull_CoV_3_A4_1_408.d; Skull_CoV_4_A5_1_409.d; Skull_Ctr_1_A6_1_411.d; Skull_Ctr_2_A7_1_412.d; Skull_Ctr_3_A8_1_413.d; Skull_Ctr_4_A9_1_414.d."
+    },
+    {
+      "id": "archive-5",
+      "location": "comment[data file] rows deposited in Human_AD_brain_compare_COVID_brain.zip",
+      "value": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD050384/Human_AD_brain_compare_COVID_brain.zip",
+      "source_ids": [
+        "archive_Human_AD_brain_compare_COVID_brain",
+        "pride"
+      ],
+      "evidence": "Archive location of these data files (comment[file uri] is omitted because its last path segment would be the archive, not the data file). 16 members: Alzheimer's, Human Brain_E10_1_1594.d; Alzheimer's, Human Brain_E8_1_1592.d; Alzheimer's, Human Brain_E9_1_1593.d; COVID, Human Brain_G1_1_1595.d; COVID, Human Brain_G2_1_1596.d; COVID, Human Brain_G3_1_1597.d; COVID, Human Brain_G4_1_1598.d; COVID, Human Brain_G5_1_1599.d; COVID, Human Brain_G6_1_1600.d; Control, Human Brain_E1_1_1585.d; Control, Human Brain_E2_1_1586.d; Control, Human Brain_E3_1_1587.d; Control, Human Brain_E4_1_1588.d; Control, Human Brain_E5_1_1589.d; Control, Human Brain_E6_1_1590.d; Control, Human Brain_E7_1_1591.d."
     }
   ],
   "limitations": [
-    "Raw data are .d folders inside twelve per-experiment zip files (71-218 GB); comment[data file] is the folder name inside the zip given in comment[file uri].",
+    "Raw data are .d folders inside twelve per-experiment zip files (71-218 GB); comment[data file] is the folder name inside the zip given in the data-file claims of this manifest.",
     "The deposited DIA-NN matrices contain runs that are not in the data zips (D42 animals of the three infection sets; Brain_Spike_1 of the intravenous-injection brain set); they are not in the SDRF.",
     "Some deposited .d folders are not columns of the matrices (second acquisitions of Brain_Ctr_1 and Meninges_D5_1, and several intravenous-injection meninges runs); they are annotated, repeated acquisitions as technical replicates.",
     "Human age, sex and the run-to-patient mapping are not given: Tables S1 and S4 list patients but no run or plate identifiers.",
-    "Variable modifications are those found in each deposited precursor matrix: acetylation and, for the AD comparison and MCAo/TBI sets, methionine oxidation are absent from some, although the protocol names them. No DIA-NN log or parameter file is deposited.",
+    "Variable modifications are those found in each deposited precursor matrix: acetylation (four searches) and methionine oxidation (AD comparison, MCAo/TBI) are absent from some, although the protocol names them; those slots are not available. A DIA-NN log was found only for the skull real-virus infection search (inside Skull_Infection_RealVirus.zip).",
     "No mass tolerances (DIA-NN automatic or unreported), reduction or alkylation reagent are recorded; comment[collision energy] is omitted (mobility-ramped; method text 20-59 eV, window table about 25-46 eV).",
     "Instrument and method were read from 15 of 190 runs, at least one per data zip.",
     "LCM rows: biological replicate 1-6 per staining state counts samples; the paper reports n=3 patients and no sample-to-donor pairing, so donor identity needs the authors."

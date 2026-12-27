@@ -8,8 +8,8 @@ $ sdrf-tools structure PXD050384-human.sdrf.tsv
 Structure OK: acquisition, template declaration and column order are consistent.
 exit=0
 
-$ parse_sdrf convert-openms -s ../../PXD050384-human.sdrf.tsv -t2
-PROCESSING: ../../PXD050384-human.sdrf.tsv
+$ parse_sdrf convert-openms -s PXD050384-human.sdrf.tsv -t2
+PROCESSING: PXD050384-human.sdrf.tsv
 Factor columns: ['factor value[disease]', 'factor value[organism part]', 'factor value[spike protein staining]', 'factor value[study arm]']
 Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[microdissection]', 'characteristics[sampling site]']
 Conditions (11): dict_keys(['normal|cerebral cortex|not applicable|COVID_Human_Brain', 'COVID-19|cerebral cortex|not applicable|COVID_Human_Brain', 'COVID-19|brain|negative|COVID_Human_Brain_LCM', 'COVID-19|brain|positive|COVID_Human_Brain_LCM', 'COVID-19|meninx|not applicable|COVID_Human_Meninges', 'normal|meninx|not applicable|COVID_Human_Meninges', 'COVID-19|skull|not applicable|COVID_Human_Skull', 'normal|skull|not applicable|COVID_Human_Skull', 'Alzheimer disease|cerebral cortex|not applicable|Human_AD_brain_compare_COVID_brain', 'normal|cerebral cortex|not applicable|Human_AD_brain_compare_COVID_brain', 'COVID-19|cerebral cortex|not applicable|Human_AD_brain_compare_COVID_brain'])
@@ -17,7 +17,7 @@ Files per condition: dict_values([8, 11, 6, 6, 10, 10, 10, 10, 3, 7, 6])
 WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 87 times.
 WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 87 times.
 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 51 times.
-SUCCESS (WARNINGS=3): ../../PXD050384-human.sdrf.tsv
+SUCCESS (WARNINGS=3): PXD050384-human.sdrf.tsv
 exit=0
 
 $ sdrf-tools rules PXD050384-human.sdrf.tsv --record evidence/pride.json --files evidence/files.json
@@ -31,4 +31,9 @@ PXD050384: 1 value(s) disagree with the deposit record:
 
   BLOCKER  run_names_name_another_organ (characteristics[organism part]): 16 of 87 run names name brain, but every row says 'cerebral cortex'  [Alzheimer's, Human Brain_E10_1_1594]
 exit=1
+
+$ sdrf-tools provenance check PXD050384-human.sdrf.tsv --require-reasons
+PXD050384-human.provenance.json: 5 entries for PXD050384-human.sdrf.tsv: OK
+  note: values of 2 entries not verified (entries 2, 4): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
+exit=0
 
