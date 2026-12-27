@@ -1,0 +1,52 @@
+$ parse_sdrf validate-sdrf -s PXD045466-dda.sdrf.tsv -t ms-proteomics --use_ols_cache_only
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+
+$ sdrf-tools structure PXD045466-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD045466-dda.sdrf.tsv -t2
+PROCESSING: ../../PXD045466-dda.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[treatment]', 'characteristics[enrichment process]', 'characteristics[compound concentration]', 'characteristics[strain or breed]']
+Conditions (76): dict_keys(['human IRAK4 kinase-dead', 'human IRAK4 wild type', 'human NEK6 kinase-dead', 'human NEK6 wild type', 'human NEK7 kinase-dead', 'human NEK7 wild type', 'human RAF1 kinase-dead', 'human RAF1 wild type', 'human TBK1 kinase-dead', 'human TBK1 wild type', 'human TLK2 kinase-dead', 'human TLK2 wild type', 'human VRK1 kinase-dead', 'human VRK1 wild type', 'pooled', 'human ABL1 kinase-dead', 'human ABL1 wild type', 'human ABL2 kinase-dead', 'human ABL2 wild type', 'human BMX kinase-dead', 'human BMX wild type', 'human FES kinase-dead', 'human FES wild type', 'human FRK kinase-dead', 'human FRK wild type', 'human FYN kinase-dead', 'human FYN wild type', 'human LCK kinase-dead', 'human LCK wild type', 'human LYN kinase-dead', 'human LYN wild type', 'human SRC kinase-dead', 'human SRC wild type', 'human SRMS kinase-dead', 'human SRMS wild type', 'human SYK kinase-dead', 'human SYK wild type', 'human TEC kinase-dead', 'human TEC wild type', 'human TNK1 kinase-dead', 'human TNK1 wild type', 'v-SRC kinase-dead', 'v-SRC wild type', 'human EPHA1 tyrosine kinase domain kinase-dead', 'human EPHA1 tyrosine kinase domain wild type', 'human EPHA2 tyrosine kinase domain kinase-dead', 'human EPHA2 tyrosine kinase domain wild type', 'human EPHA3 tyrosine kinase domain kinase-dead', 'human EPHA3 tyrosine kinase domain wild type', 'human EPHB1 tyrosine kinase domain kinase-dead', 'human EPHB1 tyrosine kinase domain wild type', 'human EPHB3 tyrosine kinase domain kinase-dead', 'human EPHB3 tyrosine kinase domain wild type', 'human EPHB4 tyrosine kinase domain kinase-dead', 'human EPHB4 tyrosine kinase domain wild type', 'human FGFR2 tyrosine kinase domain kinase-dead', 'human FGFR2 tyrosine kinase domain wild type', 'human FGFR3 tyrosine kinase domain kinase-dead', 'human FGFR3 tyrosine kinase domain wild type', 'human MERTK tyrosine kinase domain kinase-dead', 'human MERTK tyrosine kinase domain wild type', 'human MET tyrosine kinase domain kinase-dead', 'human MET tyrosine kinase domain wild type', 'v-SRC L308A mutant', 'v-SRC L317A mutant', 'v-SRC L360A mutant', 'v-SRC L393A mutant', 'v-SRC L435A mutant', 'v-SRC L452A mutant', 'v-SRC L491A mutant', 'empty landing pad', 'v-SRC V281A mutant', 'v-SRC V292A mutant', 'v-SRC V329A mutant', 'v-SRC V383A mutant', 'v-SRC V394A mutant'])
+Files per condition: dict_values([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 35, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 112 times.
+SUCCESS (WARNINGS=1): ../../PXD045466-dda.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools reconcile PXD045466-dda.sdrf.tsv --record evidence/pride.json --accession PXD045466
+PXD045466: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools rules PXD045466-dda.sdrf.tsv --record evidence/pride.json --files work/files-dda.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+$ sdrf-tools check PXD045466-dda.sdrf.tsv
+Hallucination Report: PXD045466-dda.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD045466-dda.evidence.json
+PXD045466-dda.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 2
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD045466-dda.sdrf.tsv PXD045466-dda.evidence.json
+Manifest covers every column with a value (25 column(s)).
+exit code: 0
+
