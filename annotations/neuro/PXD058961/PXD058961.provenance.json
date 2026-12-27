@@ -1,0 +1,135 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD058961",
+  "artifact": "PXD058961.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T10:37:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ge968a09",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "6f2f16ae2621054d4026d072eb139c40d35c56c34dff04c975ecb6d88931e82d",
+      "evidence_sha256": "807b15429db1f0fff2d8f5680ca3415e73cb21114f37195f049b5bc473c4db8c"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T10:37:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ge968a09",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "6f2f16ae2621054d4026d072eb139c40d35c56c34dff04c975ecb6d88931e82d",
+      "sha256_after": "45236964f19f6ad51a935455c32f58ebb24115bc245073fab9c6da9599d56b2a",
+      "evidence_sha256": "a0697aa73607b6bcd2e25ea832701187073674b74f6e018a866487f0b7197b82",
+      "changes": {
+        "columns": [
+          "comment[precursor mass tolerance]",
+          "comment[fragment mass tolerance]"
+        ],
+        "cells_changed": 24,
+        "runs": [
+          "CX3CR1KO_AD_1.rar",
+          "CX3CR1KO_AD_2.rar",
+          "CX3CR1KO_AD_3.rar",
+          "CX3CR1KO_OldKO_1.rar",
+          "CX3CR1KO_OldKO_2.rar",
+          "CX3CR1KO_OldKO_3.rar",
+          "CX3CR1KO_Old_1.rar",
+          "CX3CR1KO_Old_2.rar",
+          "CX3CR1KO_Old_3.rar",
+          "CX3CR1KO_Young_1.rar",
+          "CX3CR1KO_Young_2.rar",
+          "CX3CR1KO_Young_3.rar"
+        ],
+        "reason": {
+          "note": "tolerances not reported; reserved word columns removed because convert-openms cannot read them"
+        },
+        "values": [
+          {
+            "column": "comment[precursor mass tolerance]",
+            "header": true,
+            "from": "comment[precursor mass tolerance]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": "not available",
+            "to": null,
+            "cells": 12
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "header": true,
+            "from": "comment[fragment mass tolerance]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": "not available",
+            "to": null,
+            "cells": 12
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T12:06:01Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g4f0132f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "45236964f19f6ad51a935455c32f58ebb24115bc245073fab9c6da9599d56b2a",
+      "sha256_after": "45236964f19f6ad51a935455c32f58ebb24115bc245073fab9c6da9599d56b2a",
+      "evidence_sha256": "a0697aa73607b6bcd2e25ea832701187073674b74f6e018a866487f0b7197b82",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "aee9ccb3e12fffdd4996595581385c1ca9f1a4780927cec88107ba25680a3b00",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] rows 1-12",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] rows 1-12",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition_date",
+            "location": "comment[acquisition date]",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
