@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD017993.sdrf.tsv -t ms-proteomics -t human -t targeted-proteomics -t clinical-metadata --use_ols_cache_only
+WARNING: Accession 'pride:0000629' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+$ sdrf-tools structure PXD017993.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ sdrf-tools rules PXD017993.sdrf.tsv --record evidence/pride.json --files work/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (modification: the SDRF lists a SILAC labelling; record: the PRIDE record states SILAC labelling)
+exit=1
+$ sdrf-tools reconcile PXD017993.sdrf.tsv --record evidence/pride.json
+SDRF: every annotated value agrees with the deposit record.
+exit=0
+$ bash -c cd work/oms && parse_sdrf convert-openms -s ../../PXD017993.sdrf.tsv -t2
+PROCESSING: ../../PXD017993.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[enrichment process]', 'factor value[tissue preservation]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[spiked compound]', 'characteristics[spiked compound].1', 'characteristics[spiked compound].2', 'characteristics[spiked compound].3', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[tumor location]']
+Conditions (8): dict_keys(['normal|enrichment of phosphorylated protein|fresh frozen', 'normal|not applicable|fresh frozen', 'glioblastoma|enrichment of phosphorylated protein|fresh frozen', 'glioblastoma|not applicable|fresh frozen', 'normal|enrichment of phosphorylated protein|formalin-fixed paraffin-embedded', 'normal|not applicable|formalin-fixed paraffin-embedded', 'glioblastoma|enrichment of phosphorylated protein|formalin-fixed paraffin-embedded', 'glioblastoma|not applicable|formalin-fixed paraffin-embedded'])
+Files per condition: dict_values([18, 9, 3, 3, 18, 9, 3, 3])
+SUCCESS (WARNINGS=0): ../../PXD017993.sdrf.tsv
+exit=0
