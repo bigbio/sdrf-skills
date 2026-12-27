@@ -1,0 +1,172 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD026177",
+  "artifact": "PXD026177.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T15:46:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gc54165b",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "a553eca6efd05db8c469c508adf3ec4cc61d8ed94dc3a3005ca704526c3eaee3",
+      "evidence_sha256": "6706f95e9300ac0c2f3e74ad70728cbf7b7a8afb9e77e51581f88249c8eb31b3"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T16:44:48Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g40141da",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "a553eca6efd05db8c469c508adf3ec4cc61d8ed94dc3a3005ca704526c3eaee3",
+      "sha256_after": "a553eca6efd05db8c469c508adf3ec4cc61d8ed94dc3a3005ca704526c3eaee3",
+      "evidence_sha256": "6706f95e9300ac0c2f3e74ad70728cbf7b7a8afb9e77e51581f88249c8eb31b3",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "0fcddabfcccbf3353f52472259ce57bf50202565aff29e571c55fcad5974ea1a",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "instrument",
+            "location": "comment[instrument] rows 1-10",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "ms2_mass_analyzer",
+            "location": "comment[ms2 mass analyzer] rows 1-10",
+            "error_class": "source-misread",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T17:08:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+geb12624",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "a553eca6efd05db8c469c508adf3ec4cc61d8ed94dc3a3005ca704526c3eaee3",
+      "sha256_after": "dc91a0e866414abd1d126db1d84b6755d3ea032cf236432021a833af7d636973",
+      "evidence_sha256": "7edc06aad84fa27c02c3da1fad6df865a900b227157ca50756ac6e3ad5c75c02",
+      "changes": {
+        "columns": [
+          "comment[instrument]",
+          "comment[ms2 mass analyzer]"
+        ],
+        "cells_changed": 20,
+        "runs": [
+          "DB_RM_20191003_PlasmaPM_F1_01.raw",
+          "DB_RM_20191003_PlasmaPM_F1_02.raw",
+          "DB_RM_20191003_PlasmaPM_F2_01.raw",
+          "DB_RM_20191003_PlasmaPM_F2_02.raw",
+          "LCA_RM_20191012_PPM_F3_04.raw",
+          "LCA_RM_20191012_PPM_F4_03.raw",
+          "LCA_RM_20191012_PPM_F5F6_01.raw",
+          "LCA_RM_20191012_PPM_F5F6_02.raw",
+          "LCA_RM_20191012_PPM_F7F8_01.raw",
+          "LCA_RM_20191012_PPM_F9_01.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[instrument]",
+            "from": "NT=LTQ Orbitrap Velos;AC=MS:1001742",
+            "to": "NT=ion trap fourier transform ion cyclotron resonance instrument;AC=MS:1003971",
+            "cells": 10,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "instrument-1"
+            }
+          },
+          {
+            "column": "comment[ms2 mass analyzer]",
+            "from": "NT=orbitrap;AC=MS:1000484",
+            "to": "NT=fourier transform ion cyclotron resonance;AC=MS:1000079",
+            "cells": 10,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "ms2-analyzer-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:18:57Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g699af79",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "dc91a0e866414abd1d126db1d84b6755d3ea032cf236432021a833af7d636973",
+      "sha256_after": "dc91a0e866414abd1d126db1d84b6755d3ea032cf236432021a833af7d636973",
+      "evidence_sha256": "7edc06aad84fa27c02c3da1fad6df865a900b227157ca50756ac6e3ad5c75c02",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "58bb59eae7da063ddd8bded50febb7ca1e22d5aecf38ec5ec8decc2ddce56476",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "comment[instrument] rows 1-10",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest claim instrument-1 and top level",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

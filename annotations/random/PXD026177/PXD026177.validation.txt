@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD026177.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: NT=ion trap fourier transform ion cyclotron resonance instrument;AC=MS:1003971 in column 'comment[instrument]', is not found in the given ontology list ms;pride
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+$ sdrf-tools structure PXD026177.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD026177.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]']
+Conditions (1): dict_keys(['Homo sapiens|blood plasma|not applicable|1|normal|sample enrichment|not available|not available'])
+Files per condition: dict_values([10])
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 10 times.
+SUCCESS (WARNINGS=1): PXD026177.sdrf.tsv
+exit code: 0
+$ sdrf-tools rules PXD026177.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+$ sdrf-tools reconcile PXD026177.sdrf.tsv --record evidence/pride.json --accession PXD026177
+PXD026177: every annotated value agrees with the deposit record.
+exit code: 0
