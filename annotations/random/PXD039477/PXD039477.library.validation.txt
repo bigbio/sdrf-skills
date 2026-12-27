@@ -1,0 +1,25 @@
+$ parse_sdrf validate-sdrf -s PXD039477.library.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD039477.library.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD039477.library.sdrf.tsv -t2
+PROCESSING: ../../PXD039477.library.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[sample material]']
+Conditions (1): dict_keys(['pool of empty vector control and ASCL2 overexpression'])
+Files per condition: dict_values([10])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 10 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 20 times.
+SUCCESS (WARNINGS=2): ../../PXD039477.library.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD039477.library.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD039477.library.sdrf.tsv --record evidence/pride.json --accession PXD039477
+PXD039477: every annotated value agrees with the deposit record.
+exit 0
