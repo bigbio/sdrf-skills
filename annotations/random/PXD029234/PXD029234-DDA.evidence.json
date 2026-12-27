@@ -1,312 +1,379 @@
 {
-  "artifact_sha256": "b1858ee2f9bf336d6f5c9071eb85529bc1769e3966161f01447e484e86893f26",
-  "schema_version": 1,
-  "artifact": "PXD029234-DDA.sdrf.tsv",
-  "dataset": "PXD029234",
-  "sources": [
-    {
-      "id": "pride",
-      "kind": "repository",
-      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD029234"
-    },
-    {
-      "id": "summary",
-      "kind": "search-output",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/summary.txt"
-    },
-    {
-      "id": "params",
-      "kind": "search-output",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/parameters.txt"
-    },
-    {
-      "id": "sn",
-      "kind": "search-output",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/20211015_130208_20210208_rve_TP_SettingsSchema_BGS_Factory_Settings.txt"
-    },
-    {
-      "id": "report",
-      "kind": "search-output",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/rve_TP_Report_Proteins.xls"
-    },
-    {
-      "id": "rawdda",
-      "kind": "raw-file",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/20200410_P_04_z0r0_2a.raw"
-    },
-    {
-      "id": "rawdia",
-      "kind": "raw-file",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/20210208_rve_TP_04_z0r0_b.raw"
-    },
-    {
-      "id": "spec",
-      "kind": "specification",
-      "location": "https://github.com/bigbio/proteomics-sample-metadata"
-    }
-  ],
-  "claims": [
-    {
-      "id": "c1",
-      "location": "source name, assay name, technology type, comment[data file] all rows",
-      "value": "one source per sample and preparation",
-      "source_ids": [
-        "pride",
-        "summary",
-        "report"
-      ],
-      "evidence": "27 raw files: 12 phosphopeptide DDA runs and 15 total proteome DIA runs"
-    },
-    {
-      "id": "c2",
-      "location": "characteristics[organism] all rows",
-      "value": "Arabidopsis thaliana",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "PRIDE organism"
-    },
-    {
-      "id": "c3",
-      "location": "characteristics[organism part] all rows",
-      "value": "rosette",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "PRIDE organism part BTO:0001201"
-    },
-    {
-      "id": "c4",
-      "location": "characteristics[developmental stage] all rows",
-      "value": "not available",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "not stated"
-    },
-    {
-      "id": "c5",
-      "location": "characteristics[disease], characteristics[cell type] all rows",
-      "value": "not applicable",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "healthy plant tissue experiment; bulk tissue"
-    },
-    {
-      "id": "c6",
-      "location": "characteristics[strain or breed] all rows",
-      "value": "Col-0",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "project description: wild-type Col-0 background"
-    },
-    {
-      "id": "c7",
-      "location": "characteristics[genotype], factor value[genotype] all rows",
-      "value": "rve4 rve6 rve8 triple mutant / wild type genotype",
-      "source_ids": [
-        "pride",
-        "report",
-        "sn"
-      ],
-      "evidence": "file code r = rve, w = WT, confirmed by R.Condition rve_*/wt_* in the Spectronaut report and settings"
-    },
-    {
-      "id": "c8",
-      "location": "characteristics[sampling time], factor value[sampling time] all rows",
-      "value": "0 hour / 12 hour (zeitgeber time)",
-      "source_ids": [
-        "pride",
-        "report"
-      ],
-      "evidence": "file code z0/z12 matches conditions *_0 and *_12; description refers to ZT0"
-    },
-    {
-      "id": "c9",
-      "location": "characteristics[enrichment process] all rows",
-      "value": "phosphopeptide enrichment (DDA runs); not applicable (total proteome DIA runs)",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "Ti-IMAC enrichment for the DDA runs; unbound total proteome analysed by BoxCarDIA"
-    },
-    {
-      "id": "c10",
-      "location": "characteristics[biological replicate] rows 1, 5-12",
-      "value": "replicate index of the MaxQuant Experiment",
-      "source_ids": [
-        "summary",
-        "pride"
-      ],
-      "evidence": "MaxQuant Experiment index matched on run number; it agrees with the file suffix in these rows"
-    },
-    {
-      "id": "rep-07-13",
-      "location": "characteristics[biological replicate] rows 2, 4",
-      "value": "4",
-      "source_ids": [
-        "summary",
-        "pride"
-      ],
-      "evidence": "runs 07 and 13: Experiment z12r0_4 and z0w0_4, file suffix _2a",
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "summary",
-            "locator": "summary.txt Experiment column",
-            "value": "4"
-          },
-          {
-            "source_id": "pride",
-            "locator": "deposited file name suffix",
-            "value": "2"
-          }
-        ],
-        "chosen": "4",
-        "rule": "design",
-        "status": "resolved",
-        "rejected": [
-          {
-            "source_id": "pride",
-            "value": "2"
-          }
-        ],
-        "note": "The Experiment names set for the search are a result table, which ranks above file names; in summary.txt the raw names also carry letters matching the index (a-d = 1-4)."
-      }
-    },
-    {
-      "id": "rep-10",
-      "location": "characteristics[biological replicate] row 3",
-      "value": "4",
-      "source_ids": [
-        "summary",
-        "pride"
-      ],
-      "evidence": "run 10: Experiment z0r0_4, file suffix _1a",
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "summary",
-            "locator": "summary.txt Experiment column",
-            "value": "4"
-          },
-          {
-            "source_id": "pride",
-            "locator": "deposited file name suffix",
-            "value": "1"
-          }
-        ],
-        "chosen": "4",
-        "rule": "design",
-        "status": "resolved",
-        "rejected": [
-          {
-            "source_id": "pride",
-            "value": "1"
-          }
-        ],
-        "note": "The Experiment names set for the search are a result table, which ranks above file names; in summary.txt the raw names also carry letters matching the index (a-d = 1-4)."
-      }
-    },
-    {
-      "id": "c11",
-      "location": "comment[label], comment[fraction identifier], comment[fractionation method] all rows",
-      "value": "label free sample, 1, not applicable",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "single runs, label-free"
-    },
-    {
-      "id": "c12",
-      "location": "comment[instrument] all rows",
-      "value": "Orbitrap Fusion Lumos",
-      "source_ids": [
-        "pride",
-        "rawdda",
-        "rawdia"
-      ],
-      "evidence": "PRIDE and raw method"
-    },
-    {
-      "id": "c13",
-      "location": "comment[cleavage agent details] all rows",
-      "value": "Trypsin",
-      "source_ids": [
-        "pride",
-        "params"
-      ],
-      "evidence": "sequencing grade trypsin"
-    },
-    {
-      "id": "c14",
-      "location": "comment[modification parameters] all rows",
-      "value": "CAM C, Ox M, Phospho STY (DDA); CAM C, Ox M, Acetyl protein N-term (DIA)",
-      "source_ids": [
-        "summary",
-        "sn",
-        "pride"
-      ],
-      "evidence": "MaxQuant summary.txt and Spectronaut settings"
-    },
-    {
-      "id": "c15",
-      "location": "comment[precursor mass tolerance] all rows",
-      "value": "not available",
-      "source_ids": [
-        "params",
-        "pride"
-      ],
-      "evidence": "parameters.txt has no peptide tolerance, the PRIDE protocol gives none and no mqpar.xml is deposited"
-    },
-    {
-      "id": "c16",
-      "location": "comment[fragment mass tolerance] all rows",
-      "value": "0.5 Da (DDA); not available (DIA)",
-      "source_ids": [
-        "params",
-        "sn"
-      ],
-      "evidence": "MaxQuant ITMS MS/MS tolerance; Spectronaut dynamic"
-    },
-    {
-      "id": "c17",
-      "location": "comment[proteomics data acquisition method] all rows",
-      "value": "DDA (20200410 runs), DIA (20210208 runs)",
-      "source_ids": [
-        "pride",
-        "rawdda",
-        "rawdia"
-      ],
-      "evidence": "BoxCarDIA for total proteome, Universal DDA method for phosphopeptides"
-    },
-    {
-      "id": "c18",
-      "location": "comment[collision energy], comment[ms2 mass analyzer], comment[dissociation method] all rows",
-      "value": "35% NCE ion trap HCD (DDA); 27% NCE Orbitrap HCD (DIA)",
-      "source_ids": [
-        "rawdda",
-        "rawdia"
-      ],
-      "evidence": "embedded instrument methods"
-    },
-    {
-      "id": "c19",
-      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
-      "value": "v2.0.0; templates; sdrf-skills v0.3.0",
-      "source_ids": [
-        "spec"
-      ],
-      "evidence": "tool and specification versions"
-    }
-  ],
-  "limitations": [
-    "The phosphopeptide file names carry a suffix (_1a, _2a, _3a) that differs from the replicate index (1-4) in the deposited MaxQuant summary.txt; the summary index is used for biological replicate, matched on run number.",
-    "Biological replicate indices are assumed to refer to the same plant samples in the phosphopeptide and total proteome sets (same labelling scheme).",
-    "Runs of a fourth/other line (z0g0, z12g0) listed in summary.txt are not deposited.",
-    "No publication linked; developmental stage and growth conditions not reported in the record.",
-    "Precursor tolerance is not available: no deposited file or protocol records it. convert-openms rejects the file for this reason."
-  ]
+ "artifact_sha256": "9e22857093d0bf28246fba02d82a5d7fd134304c48c6a2020c158d09c1a9c067",
+ "schema_version": 1,
+ "artifact": "PXD029234-DDA.sdrf.tsv",
+ "dataset": "PXD029234",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD029234"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1093/plphys/kiac269"
+  },
+  {
+   "id": "summary",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/summary.txt"
+  },
+  {
+   "id": "params",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/parameters.txt"
+  },
+  {
+   "id": "sn",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/20211015_130208_20210208_rve_TP_SettingsSchema_BGS_Factory_Settings.txt"
+  },
+  {
+   "id": "report",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/rve_TP_Report_Proteins.xls"
+  },
+  {
+   "id": "rawdda",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/20200410_P_04_z0r0_2a.raw"
+  },
+  {
+   "id": "rawdia",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/20210208_rve_TP_04_z0r0_b.raw"
+  },
+  {
+   "id": "rawall",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD029234/"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name, assay name, technology type, comment[data file] all rows",
+   "value": "one source per sample and preparation",
+   "source_ids": [
+    "pride",
+    "summary",
+    "report"
+   ],
+   "evidence": "27 raw files: 12 phosphopeptide DDA runs and 15 total proteome DIA runs"
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism] all rows",
+   "value": "Arabidopsis thaliana",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organism"
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism part] all rows",
+   "value": "rosette",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organism part BTO:0001201; publication (Scandola et al. 2022, read in PMC9516735): quick-frozen rosette tissue was used for protein extraction"
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[developmental stage] all rows",
+   "value": "not available",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "neither PRIDE nor the publication names a developmental stage; the publication's time statements (21 days of light exposure; 28 days postimbibition in the Figure 6 legend) name no stage"
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[disease], characteristics[cell type] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "healthy plant tissue experiment; bulk tissue"
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[strain or breed] all rows",
+   "value": "Col-0",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "project description: wild-type Col-0 background; publication: WT Arabidopsis Col-0 and rve 4 6 8 seeds"
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[genotype], factor value[genotype] all rows",
+   "value": "rve4 rve6 rve8 triple mutant / wild type genotype",
+   "source_ids": [
+    "pride",
+    "report",
+    "sn",
+    "paper"
+   ],
+   "evidence": "file code r = rve, w = WT, confirmed by R.Condition rve_*/wt_* in the Spectronaut report and settings; publication compares rve 4 6 8 with WT Col-0"
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[sampling time], factor value[sampling time] all rows",
+   "value": "0 hour / 12 hour (zeitgeber time)",
+   "source_ids": [
+    "pride",
+    "report",
+    "paper"
+   ],
+   "evidence": "file code z0/z12 matches conditions *_0 and *_12; description refers to ZT0; publication: EN/ZT0 and ED/ZT12 time points"
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[enrichment process] all rows",
+   "value": "phosphopeptide enrichment (DDA runs); not applicable (total proteome DIA runs)",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Ti-IMAC enrichment for the DDA runs; unbound total proteome analysed by BoxCarDIA; publication Methods: unbound peptides (total proteome) and phosphopeptides of the Ti-IMAC enrichment"
+  },
+  {
+   "id": "c10",
+   "location": "characteristics[biological replicate] rows 1, 5-12",
+   "value": "replicate index of the MaxQuant Experiment",
+   "source_ids": [
+    "summary",
+    "pride"
+   ],
+   "evidence": "MaxQuant Experiment index matched on run number; it agrees with the file suffix in these rows"
+  },
+  {
+   "id": "rep-07-13",
+   "location": "characteristics[biological replicate] rows 2, 4",
+   "value": "4",
+   "source_ids": [
+    "summary",
+    "pride"
+   ],
+   "evidence": "runs 07 and 13: Experiment z12r0_4 and z0w0_4, file suffix _2a",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "summary",
+      "locator": "summary.txt Experiment column",
+      "value": "4"
+     },
+     {
+      "source_id": "pride",
+      "locator": "deposited file name suffix",
+      "value": "2"
+     }
+    ],
+    "chosen": "4",
+    "rule": "design",
+    "status": "resolved",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "2"
+     }
+    ],
+    "note": "The Experiment names set for the search are a result table, which ranks above file names; in summary.txt the raw names also carry letters matching the index (a-d = 1-4)."
+   }
+  },
+  {
+   "id": "rep-10",
+   "location": "characteristics[biological replicate] row 3",
+   "value": "4",
+   "source_ids": [
+    "summary",
+    "pride"
+   ],
+   "evidence": "run 10: Experiment z0r0_4, file suffix _1a",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "summary",
+      "locator": "summary.txt Experiment column",
+      "value": "4"
+     },
+     {
+      "source_id": "pride",
+      "locator": "deposited file name suffix",
+      "value": "1"
+     }
+    ],
+    "chosen": "4",
+    "rule": "design",
+    "status": "resolved",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "1"
+     }
+    ],
+    "note": "The Experiment names set for the search are a result table, which ranks above file names; in summary.txt the raw names also carry letters matching the index (a-d = 1-4)."
+   }
+  },
+  {
+   "id": "c11",
+   "location": "comment[label], comment[fraction identifier], comment[fractionation method] all rows",
+   "value": "label free sample, 1, not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "single runs, label-free"
+  },
+  {
+   "id": "c12",
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Fusion Lumos",
+   "source_ids": [
+    "pride",
+    "rawdda",
+    "rawdia"
+   ],
+   "evidence": "PRIDE and raw method"
+  },
+  {
+   "id": "c13",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "params",
+    "paper"
+   ],
+   "evidence": "sequencing grade trypsin; publication: sequencing grade trypsin"
+  },
+  {
+   "id": "c14",
+   "location": "comment[modification parameters] all rows",
+   "value": "CAM C, Ox M, Phospho STY (DDA); CAM C, Ox M, Acetyl protein N-term (DIA)",
+   "source_ids": [
+    "summary",
+    "sn",
+    "pride"
+   ],
+   "evidence": "MaxQuant summary.txt and Spectronaut settings"
+  },
+  {
+   "id": "c15",
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "not available",
+   "source_ids": [
+    "params",
+    "pride"
+   ],
+   "evidence": "parameters.txt has no peptide tolerance, the PRIDE protocol gives none and no mqpar.xml is deposited"
+  },
+  {
+   "id": "c16",
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.5 Da (DDA); not available (DIA)",
+   "source_ids": [
+    "params",
+    "sn"
+   ],
+   "evidence": "MaxQuant ITMS MS/MS tolerance; Spectronaut dynamic"
+  },
+  {
+   "id": "c17",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "DDA (20200410 runs), DIA (20210208 runs)",
+   "source_ids": [
+    "pride",
+    "rawdda",
+    "rawdia",
+    "paper"
+   ],
+   "evidence": "BoxCarDIA for total proteome, Universal DDA method for phosphopeptides; publication: BoxCarDIA for protein abundance, DDA for phosphorylation"
+  },
+  {
+   "id": "c18",
+   "location": "comment[collision energy], comment[ms2 mass analyzer], comment[dissociation method] all rows",
+   "value": "35% NCE ion trap HCD (DDA); 27% NCE Orbitrap HCD (DIA)",
+   "source_ids": [
+    "rawdda",
+    "rawdia",
+    "rawall",
+    "paper"
+   ],
+   "evidence": "embedded instrument methods range-read from all 27 deposited raw files: 12/12 DDA HCD, 35 % collision energy, ion trap MS2; 15/15 DIA HCD, 27 % collision energy, Orbitrap MS2. The publication states the same DDA energy and analyser"
+  },
+  {
+   "id": "c19",
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "v2.0.0; templates; sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "tool and specification versions"
+  },
+  {
+   "id": "growth-1",
+   "location": "characteristics[growth condition] all rows",
+   "value": "12h light/12h dark photoperiod; 21\u00b0C day/19\u00b0C night; 0.5x MS agar, then soil",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods, Plant growth: grown on 0.5x MS media with agar, transferred to soil; 12:12 LD photoperiod with 21 C during the day and 19 C at night"
+  },
+  {
+   "id": "age-1",
+   "location": "characteristics[age] all rows",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The publication states no plant age for the proteome samples. Plant growth: \"After 21 days of light exposure, entire plants were collected for analysis\" (after a 3-day dark cold treatment). Figure 6 legend: \"Rosette tissue (28 days postimbibition) was sampled at ZT0, ZT6, ZT12, and ZT18 as outlined in the Materials and methods\" (metabolite samples). The first is a light-exposure duration; the paper otherwise counts days post-imbibition.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Materials and methods, Plant growth",
+      "value": "21 days of light exposure"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Figure 6 legend (metabolite samples)",
+      "value": "28 days postimbibition"
+     }
+    ],
+    "chosen": "not available",
+    "status": "unresolved",
+    "rule": "sample",
+    "note": "Neither statement settles the harvest age of the proteome samples: 21 days counts light exposure only, and the 28-day statement is in the legend for the metabolite samples. A statement of the proteome harvest age by the authors would settle it."
+   }
+  }
+ ],
+ "limitations": [
+  "The phosphopeptide file names carry a suffix (_1a, _2a, _3a) that differs from the replicate index (1-4) in the deposited MaxQuant summary.txt; the summary index is used for biological replicate, matched on run number.",
+  "Runs of a fourth/other line (z0g0, z12g0) listed in summary.txt are not deposited.",
+  "Precursor tolerance is not available: no deposited file or protocol records it. convert-openms rejects the file for this reason.",
+  "The PRIDE record lists no reference; the publication (doi 10.1093/plphys/kiac269) names PXD029234. Its supplementary zip was not read.",
+  "No developmental stage is named by PRIDE or the publication. characteristics[age] is not available: the publication's Methods give 21 days of light exposure after a 3-day dark cold treatment, and its Figure 6 legend gives 28 days postimbibition for the metabolite samples; neither settles the proteome harvest age.",
+  "PRIDE and the publication describe the total proteome as the unbound peptides of the phosphopeptide enrichment, but no source says which DDA run and which DIA run come from one extract: equal replicate numbers in the two SDRFs are not verified to be the same plant material.",
+  "The publication reports n = 4. summary.txt lists four DDA runs per genotype and time point, but only three of each are deposited: z12w0_4, z0r0_1, z0w0_2 and z12r0_2 are absent.",
+  "The methods of the 12 DDA raw files give a 1.6 m/z MS2 isolation window; the PRIDE protocol and the publication say 2.5 m/z. No SDRF column records it."
+ ],
+ "unavailable": [
+  {
+   "location": "PMC9516735 supplementary zip (Europe PMC supplementaryFiles)",
+   "reason": "rate-limited",
+   "http_status": 429,
+   "note": "Reported by the independent review; not retried in this revision."
+  }
+ ]
 }

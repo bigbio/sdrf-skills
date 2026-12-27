@@ -346,6 +346,578 @@
           }
         ]
       }
+    },
+    {
+      "index": 7,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T21:03:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g8e6fc55",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "e999a11af8823b9608e98911ca9fe43e023de754630f29219b91b41e9b3284c8",
+      "sha256_after": "8988113ef4208a15a738ba01eb4db07bb2ec761399a4120b4e864f856deefc26",
+      "evidence_sha256": "b28014722906f3855deea3dead99dba1237aeb00f5fc2ad798536d9c35602625",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[biological replicate]"
+        ],
+        "cells_changed": 4,
+        "runs": [
+          "20210208_rve_TP_08_z0w0_d.raw",
+          "20210208_rve_TP_13_z0w0_c.raw"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "z0w0_rep3_total",
+            "to": "z0w0_rep2_total",
+            "cells": 1,
+            "runs": [
+              "20210208_rve_TP_13_z0w0_c.raw"
+            ],
+            "reason": {
+              "claim": "rep-13",
+              "note": "source name encodes the replicate number"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "z0w0_rep4_total",
+            "to": "z0w0_rep3_total",
+            "cells": 1,
+            "runs": [
+              "20210208_rve_TP_08_z0w0_d.raw"
+            ],
+            "reason": {
+              "claim": "rep-08",
+              "note": "source name encodes the replicate number"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": "2",
+            "cells": 1,
+            "runs": [
+              "20210208_rve_TP_13_z0w0_c.raw"
+            ],
+            "reason": {
+              "claim": "rep-13"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "4",
+            "to": "3",
+            "cells": 1,
+            "runs": [
+              "20210208_rve_TP_08_z0w0_d.raw"
+            ],
+            "reason": {
+              "claim": "rep-08"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 6,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "8988113ef4208a15a738ba01eb4db07bb2ec761399a4120b4e864f856deefc26",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "plants",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7821,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.7778,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8889,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9545,
+          "reserved.not_available": 0.0833
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "8c05c9bf0ac204694ac1babbf3796e137f58417c48707f9f53740310e1d198ea",
+        "evidence_sha256": "b28014722906f3855deea3dead99dba1237aeb00f5fc2ad798536d9c35602625"
+      },
+      "note": "External PR review: replicate of runs 08 and 13 now follows the authors' DIA condition setup and report (3, 2); same-plants assumption between DDA and DIA removed."
+    },
+    {
+      "index": 8,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T21:12:49Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g42eedb9",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "8988113ef4208a15a738ba01eb4db07bb2ec761399a4120b4e864f856deefc26",
+      "sha256_after": "8988113ef4208a15a738ba01eb4db07bb2ec761399a4120b4e864f856deefc26",
+      "evidence_sha256": "b28014722906f3855deea3dead99dba1237aeb00f5fc2ad798536d9c35602625",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "60abda30e4d1ac73895ec306163af78dabbd081a02ed435837bda5ab2c887b0e",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "publication",
+            "location": "characteristics[growth condition] (column absent), rows 1-15; evidence manifest sources and limitations",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[scan window lower limit], comment[scan window upper limit] (absent), rows 1-15",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "claim c18",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T21:26:23Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g42eedb9",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "8988113ef4208a15a738ba01eb4db07bb2ec761399a4120b4e864f856deefc26",
+      "sha256_after": "b805634a8ce406664887d1e90f4410947dba8152f11d515d389589c1535c4720",
+      "evidence_sha256": "d4c2a2df4022251209f466efce5301a4b4ee2ff34a9af8e92a135495d684bcc2",
+      "changes": {
+        "columns": [
+          "characteristics[growth condition]",
+          "characteristics[age]",
+          "comment[scan window lower limit]",
+          "comment[scan window upper limit]"
+        ],
+        "cells_changed": 60,
+        "runs": [
+          "20210208_rve_TP_04_z0r0_b.raw",
+          "20210208_rve_TP_05_z12r0_a.raw",
+          "20210208_rve_TP_06_z0r0_c.raw",
+          "20210208_rve_TP_07_z12w0_c.raw",
+          "20210208_rve_TP_08_z0w0_d.raw",
+          "20210208_rve_TP_09_z0w0_a.raw",
+          "20210208_rve_TP_10_z12w0_b.raw",
+          "20210208_rve_TP_11_z12_r0_d.raw",
+          "20210208_rve_TP_12_z0r0_d.raw",
+          "20210208_rve_TP_13_z0w0_c.raw",
+          "20210208_rve_TP_14_z12w0_a.raw",
+          "20210208_rve_TP_15_z12_w0_d.raw",
+          "20210208_rve_TP_16_z0r0_a.raw",
+          "20210208_rve_TP_17_z12r0_c.raw",
+          "20210208_rve_TP_18_z12_r0_b.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[growth condition]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[growth condition]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 8,
+                "finding": 0
+              },
+              "claim": "growth-1"
+            }
+          },
+          {
+            "column": "characteristics[growth condition]",
+            "from": null,
+            "to": "12h light/12h dark photoperiod; 21°C day/19°C night; 0.5x MS agar, then soil",
+            "cells": 15,
+            "reason": {
+              "finding": {
+                "entry": 8,
+                "finding": 0
+              },
+              "claim": "growth-1"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[age]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 8,
+                "finding": 0
+              },
+              "claim": "age-1"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": null,
+            "to": "21D",
+            "cells": 15,
+            "reason": {
+              "finding": {
+                "entry": 8,
+                "finding": 0
+              },
+              "claim": "age-1"
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window lower limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 8,
+                "finding": 2
+              },
+              "claim": "scan-low"
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "from": null,
+            "to": "349.5",
+            "cells": 15,
+            "reason": {
+              "finding": {
+                "entry": 8,
+                "finding": 2
+              },
+              "claim": "scan-low"
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window upper limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 8,
+                "finding": 2
+              },
+              "claim": "scan-high"
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "from": null,
+            "to": "1400.5",
+            "cells": 15,
+            "reason": {
+              "finding": {
+                "entry": 8,
+                "finding": 2
+              },
+              "claim": "scan-high"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 8,
+          "finding": 0
+        },
+        {
+          "entry": 8,
+          "finding": 1
+        },
+        {
+          "entry": 8,
+          "finding": 2
+        },
+        {
+          "entry": 8,
+          "finding": 3
+        },
+        {
+          "entry": 6,
+          "finding": 0
+        },
+        {
+          "entry": 6,
+          "finding": 1
+        },
+        {
+          "entry": 6,
+          "finding": 2
+        }
+      ],
+      "note": "Added the publication (doi 10.1093/plphys/kiac269): growth condition and age; scan window limits from the Spectronaut settings; n=4 versus three wt_0 runs recorded; raw methods of all runs read for claim c18."
+    },
+    {
+      "index": 10,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T21:41:02Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gd662d72",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b805634a8ce406664887d1e90f4410947dba8152f11d515d389589c1535c4720",
+      "sha256_after": "b805634a8ce406664887d1e90f4410947dba8152f11d515d389589c1535c4720",
+      "evidence_sha256": "d4c2a2df4022251209f466efce5301a4b4ee2ff34a9af8e92a135495d684bcc2",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "66f1b8097c73c07bca4c9b573f10510fccc9e78e5004e6f18d4637aedc468c06",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "age",
+            "location": "characteristics[age] rows 1-15; claim age-1; claim c4; limitations",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "claim c14; limitations (DIA variable modifications)",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 8,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 8,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 8,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 8,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 6,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 6,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 6,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T21:47:27Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gd662d72",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "b805634a8ce406664887d1e90f4410947dba8152f11d515d389589c1535c4720",
+      "sha256_after": "99905b20bf66a64e30c1bc6084eda77f2b9488acde592f8968629f674ac2bee5",
+      "evidence_sha256": "e362e49bd149f3d0f06e90187ae2d9b6e685f173d67b62b8ef134f6b19ef99b7",
+      "changes": {
+        "columns": [
+          "characteristics[age]"
+        ],
+        "cells_changed": 15,
+        "runs": [
+          "20210208_rve_TP_04_z0r0_b.raw",
+          "20210208_rve_TP_05_z12r0_a.raw",
+          "20210208_rve_TP_06_z0r0_c.raw",
+          "20210208_rve_TP_07_z12w0_c.raw",
+          "20210208_rve_TP_08_z0w0_d.raw",
+          "20210208_rve_TP_09_z0w0_a.raw",
+          "20210208_rve_TP_10_z12w0_b.raw",
+          "20210208_rve_TP_11_z12_r0_d.raw",
+          "20210208_rve_TP_12_z0r0_d.raw",
+          "20210208_rve_TP_13_z0w0_c.raw",
+          "20210208_rve_TP_14_z12w0_a.raw",
+          "20210208_rve_TP_15_z12_w0_d.raw",
+          "20210208_rve_TP_16_z0r0_a.raw",
+          "20210208_rve_TP_17_z12r0_c.raw",
+          "20210208_rve_TP_18_z12_r0_b.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[age]",
+            "from": "21D",
+            "to": "not available",
+            "cells": 15,
+            "reason": {
+              "finding": {
+                "entry": 10,
+                "finding": 0
+              },
+              "claim": "age-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 10,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 10,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Review findings: age set to not available (unresolved conflict with both statements of the publication); DIA variable-modification disagreement recorded as a conflict (claim mod-dia)."
+    },
+    {
+      "index": 12,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T21:52:56Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gffb76ef",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "99905b20bf66a64e30c1bc6084eda77f2b9488acde592f8968629f674ac2bee5",
+      "sha256_after": "99905b20bf66a64e30c1bc6084eda77f2b9488acde592f8968629f674ac2bee5",
+      "evidence_sha256": "e362e49bd149f3d0f06e90187ae2d9b6e685f173d67b62b8ef134f6b19ef99b7",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "43538106f9ea79660089f16a0b5979c60deafb4e9e23d93f0a80697967a999de",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "limitations (DIA variable modifications)",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "99905b20bf66a64e30c1bc6084eda77f2b9488acde592f8968629f674ac2bee5",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "plants",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8535,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.7778,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8889,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.963,
+          "reserved.not_available": 0.1
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "13cc3682c8eb5cc760b4b774ec506d58661c10ca60720310245b7f388ca62fd0",
+        "evidence_sha256": "e362e49bd149f3d0f06e90187ae2d9b6e685f173d67b62b8ef134f6b19ef99b7"
+      }
     }
   ]
 }
