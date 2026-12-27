@@ -1,0 +1,39 @@
+$ parse_sdrf validate-sdrf -s PXD084670.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines --use_ols_cache_only
+WARNING: Term: G3.C3 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: EL4 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: E0771 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: MC38 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: X577 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: C57BL/6N in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 8 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+$ sdrf-tools structure PXD084670.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD084670.sdrf.tsv -t2
+Factor columns: ['factor value[cell line]', 'factor value[sample group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[mhc protein complex]']
+Conditions (6): dict_keys(['G3.C3|HPV16 E5-engineered mesenchymal stromal cells', 'EL4|mouse tumor cell line', 'B16|mouse tumor cell line', 'E0771|mouse tumor cell line', 'MC38|mouse tumor cell line', 'X577|mouse tumor cell line'])
+Files per condition: dict_values([3, 2, 2, 2, 2, 2])
+SUCCESS (WARNINGS=0): PXD084670.sdrf.tsv
+exit code: 0
+$ sdrf-tools rules PXD084670.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 12, 13): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+exit code: 1
+$ sdrf-tools reconcile PXD084670.sdrf.tsv --record evidence/pride.json --accession PXD084670
+PXD084670: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Homo sapiens and never Mus musculus  [declared 'Mus musculus']
+  BLOCKER  acquisition_contradicted_by_run_name (comment[proteomics data acquisition method]): 5 of 13 rows say 'Data-dependent acquisition' while the run name says 'Parallel reaction monitoring'  [EL4_PRM]
+exit code: 1
+$ sdrf-tools schema-check --schema evidence-manifest PXD084670.evidence.json
+PXD084670.evidence.json: valid evidence-manifest
+conflicts: 2 (0 unresolved); uncertainties: 4
+exit code: 0
+$ sdrf-tools manifest-coverage PXD084670.sdrf.tsv PXD084670.evidence.json
+Manifest covers every column with a value (26 column(s)).
+exit code: 0

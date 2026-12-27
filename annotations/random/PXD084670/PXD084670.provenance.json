@@ -1,0 +1,401 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD084670",
+  "artifact": "PXD084670.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T13:33:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "256a8ffdedcb0cca8ae7c354967d413574960428ce73a58ae2362ddb9eb3df89",
+      "evidence_sha256": "db4321f68c7ef3f11bba2348161a12e082ea707cd1a464f984c37b1752e06fa8",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "256a8ffdedcb0cca8ae7c354967d413574960428ce73a58ae2362ddb9eb3df89",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8323,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.3889,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.8571,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8148,
+          "reserved.not_available": 0.1099
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "2d2352836c519bc751f9b8079705dc5128e5b432c7ab5e8733f7d0f154c69a3f",
+        "evidence_sha256": "db4321f68c7ef3f11bba2348161a12e082ea707cd1a464f984c37b1752e06fa8"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:19:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gdd7ced0",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "256a8ffdedcb0cca8ae7c354967d413574960428ce73a58ae2362ddb9eb3df89",
+      "sha256_after": "256a8ffdedcb0cca8ae7c354967d413574960428ce73a58ae2362ddb9eb3df89",
+      "evidence_sha256": "db4321f68c7ef3f11bba2348161a12e082ea707cd1a464f984c37b1752e06fa8",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "bab25d4ab878893726159dc895fb795ad2a2bebb36bc01574268df1bd06125e8",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "template",
+            "location": "comment[sdrf template] (all rows)",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "strain",
+            "location": "missing characteristics[strain or breed], rows 4-11",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows 1-3, 12-13",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_line",
+            "location": "characteristics[cell line] rows 1-3",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "rows of the five PRM-named runs",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T15:37:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gbd21153",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "256a8ffdedcb0cca8ae7c354967d413574960428ce73a58ae2362ddb9eb3df89",
+      "sha256_after": "506bc6cfa78edaf4f7bf1ab35d5fc4a549ea9a44298de1e1db2c2aa39e6e34e0",
+      "evidence_sha256": "2bf8a104064fed42cb75f7737f1d27d593c6ebd970e65282f67c9ad06dd0a105",
+      "changes": {
+        "columns": [
+          "characteristics[strain or breed]",
+          "characteristics[cell line]",
+          "comment[sdrf template]",
+          "factor value[cell line]"
+        ],
+        "cells_changed": 32,
+        "runs": [
+          "Service_Rafei_2982_180424_1.raw",
+          "Service_Rafei_2982_180424_2.raw",
+          "Service_Rafei_2982_180424_3.raw",
+          "Service_Rafei_3513_DDA_230426_1.raw",
+          "Service_Rafei_3513_PRM_230426_1.raw",
+          "Service_Rafei_3513_DDA_230426_2.raw",
+          "Service_Rafei_3513_PRM_230426_2.raw",
+          "Service_Rafei_3513_DDA_230426_3.raw",
+          "Service_Rafei_3513_PRM_230426_3.raw",
+          "Service_Rafei_3513_DDA_230426_4.raw",
+          "Service_Rafei_3513_PRM_230426_4.raw",
+          "Service_Rafei_3513_DDA_230426_5.raw",
+          "Service_Rafei_3513_PRM_230426_5.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[strain or breed]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[strain or breed]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c28"
+            }
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "from": null,
+            "to": "C57BL/6",
+            "cells": 6,
+            "runs": [
+              "Service_Rafei_3513_DDA_230426_2.raw",
+              "Service_Rafei_3513_PRM_230426_2.raw",
+              "Service_Rafei_3513_DDA_230426_3.raw",
+              "Service_Rafei_3513_PRM_230426_3.raw",
+              "Service_Rafei_3513_DDA_230426_4.raw",
+              "Service_Rafei_3513_PRM_230426_4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c28"
+            }
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "from": null,
+            "to": "not available",
+            "cells": 5,
+            "runs": [
+              "Service_Rafei_2982_180424_1.raw",
+              "Service_Rafei_2982_180424_2.raw",
+              "Service_Rafei_2982_180424_3.raw",
+              "Service_Rafei_3513_DDA_230426_5.raw",
+              "Service_Rafei_3513_PRM_230426_5.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c28"
+            }
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "from": null,
+            "to": "C57BL/6N",
+            "cells": 2,
+            "runs": [
+              "Service_Rafei_3513_DDA_230426_1.raw",
+              "Service_Rafei_3513_PRM_230426_1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c28"
+            }
+          },
+          {
+            "column": "characteristics[cell line]",
+            "from": "HPV16 E5-engineered mesenchymal stromal cell",
+            "to": "G3.C3",
+            "cells": 3,
+            "runs": [
+              "Service_Rafei_2982_180424_1.raw",
+              "Service_Rafei_2982_180424_2.raw",
+              "Service_Rafei_2982_180424_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c7"
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 2,
+            "header": true,
+            "from": null,
+            "to": "comment[sdrf template]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c29"
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 2,
+            "from": null,
+            "to": "NT=cell-lines;VV=v1.1.0",
+            "cells": 13,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c29"
+            }
+          },
+          {
+            "column": "factor value[cell line]",
+            "from": "HPV16 E5-engineered mesenchymal stromal cell",
+            "to": "G3.C3",
+            "cells": 3,
+            "runs": [
+              "Service_Rafei_2982_180424_1.raw",
+              "Service_Rafei_2982_180424_2.raw",
+              "Service_Rafei_2982_180424_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c13"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "506bc6cfa78edaf4f7bf1ab35d5fc4a549ea9a44298de1e1db2c2aa39e6e34e0",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7834,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.4487,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.8571,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.7931,
+          "reserved.not_available": 0.1143
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "d620baeb7f8e0e58dd4cb38c119b4bfbef965ec6ebb4efbf89449a0f9f6009b9",
+        "evidence_sha256": "2bf8a104064fed42cb75f7737f1d27d593c6ebd970e65282f67c9ad06dd0a105"
+      },
+      "note": "cell-lines template declared; strain from Cellosaurus; G3.C3 used as the line name; PRM runs not in the deposited searches and unsupported organism part recorded as limitations."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:53:29Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ga0cdc5a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "506bc6cfa78edaf4f7bf1ab35d5fc4a549ea9a44298de1e1db2c2aa39e6e34e0",
+      "sha256_after": "506bc6cfa78edaf4f7bf1ab35d5fc4a549ea9a44298de1e1db2c2aa39e6e34e0",
+      "evidence_sha256": "2bf8a104064fed42cb75f7737f1d27d593c6ebd970e65282f67c9ad06dd0a105",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "f1cb169e0c55f56c6e4e4f1989d2e90e9ff31ad2f35527d16d21d9e1836c1b2b",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows 1-3, 12-13",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "annotation_tool",
+            "location": "comment[sdrf annotation tool] all rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
