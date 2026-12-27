@@ -1,0 +1,32 @@
+$ parse_sdrf validate-sdrf -s PXD045415-dda.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: UV irradiation in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: HCT 116 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD045415-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2 (in scratch directory)
+PROCESSING: ../../PXD045415-dda.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[sample material]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[uv dose]']
+Conditions (18): dict_keys(['DDA1 knockout|K-GG remnant peptide immunoaffinity enrichment|untreated', 'wild type|K-GG remnant peptide immunoaffinity enrichment|untreated', 'DDA1 knockout|total proteome (supernatant of K-GG immunoprecipitation)|untreated', 'wild type|total proteome (supernatant of K-GG immunoprecipitation)|untreated', 'GFP-DDB2 knock-in|GFP-Trap immunoprecipitate|not available', 'wild type|GFP-Trap immunoprecipitate|not available', 'CSA-mClover knock-in|GFP-Trap immunoprecipitate|untreated', 'wild type|GFP-Trap immunoprecipitate|untreated', 'CSA-mClover knock-in|GFP-Trap immunoprecipitate|UV irradiation', 'wild type|GFP-Trap immunoprecipitate|UV irradiation', 'CSA knockout|K-GG remnant peptide immunoaffinity enrichment|untreated', 'DDA1 knockout|K-GG remnant peptide immunoaffinity enrichment|UV irradiation', 'wild type|K-GG remnant peptide immunoaffinity enrichment|UV irradiation', 'CSA knockout|K-GG remnant peptide immunoaffinity enrichment|UV irradiation', 'wild type|total proteome (supernatant of K-GG immunoprecipitation)|UV irradiation', 'CSA knockout|total proteome (supernatant of K-GG immunoprecipitation)|UV irradiation', 'CSA knockout|total proteome (supernatant of K-GG immunoprecipitation)|untreated', 'DDA1 knockout|total proteome (supernatant of K-GG immunoprecipitation)|UV irradiation'])
+Files per condition: dict_values([12, 18, 12, 18, 10, 10, 16, 16, 16, 16, 12, 6, 6, 6, 6, 6, 12, 6])
+SUCCESS (WARNINGS=0): ../../PXD045415-dda.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD045415-dda.sdrf.tsv --record evidence/pride.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD045415-dda.sdrf.tsv --record evidence/pride.json --accession PXD045415
+PXD045415: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD045415-dda.evidence.json
+PXD045415-dda.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD045415-dda.sdrf.tsv PXD045415-dda.evidence.json
+Manifest covers every column with a value (36 column(s)).
+exit 0

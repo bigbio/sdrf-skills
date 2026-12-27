@@ -1,0 +1,38 @@
+$ parse_sdrf validate-sdrf -s PXD045415-dia.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: UV irradiation in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: HCT 116 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD045415-dia.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2 (in scratch directory)
+PROCESSING: ../../PXD045415-dia.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sample material]', 'characteristics[uv dose]']
+Conditions (6): dict_keys(['CSA-mClover knock-in|untreated', 'CSA-mClover knock-in|UV irradiation', 'CSA-mClover knock-in; DDA1 knockout|untreated', 'CSA-mClover knock-in; DDA1 knockout|UV irradiation', 'wild type|untreated', 'wild type|UV irradiation'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 18 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 18 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 18 times.
+SUCCESS (WARNINGS=3): ../../PXD045415-dia.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD045415-dia.sdrf.tsv --record evidence/pride.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (record: the PRIDE record states SILAC labelling)
+exit 1
+$ sdrf-tools reconcile PXD045415-dia.sdrf.tsv --record evidence/pride.json --accession PXD045415
+PXD045415: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000315', 'name': 'SILAC'}]
+exit 1
+$ sdrf-tools schema-check --schema evidence-manifest PXD045415-dia.evidence.json
+PXD045415-dia.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD045415-dia.sdrf.tsv PXD045415-dia.evidence.json
+Manifest covers every column with a value (29 column(s)).
+exit 0
