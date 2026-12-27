@@ -23,6 +23,11 @@
       "id": "tdf",
       "kind": "raw-file",
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD070583/MKI0104979_GLU1_1_G-E1_1_14241.d.zip"
+    },
+    {
+      "id": "sne",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD070583/20250925_193434_sp_MJ20250715501_PP20250917655.sne"
     }
   ],
   "claims": [
@@ -197,9 +202,10 @@
       "location": "comment[modification parameters], rows 1-15",
       "value": "CAM (C) fixed; Oxidation (M), protein N-term acetyl variable",
       "source_ids": [
+        "sne",
         "pep"
       ],
-      "evidence": "Spectronaut EG.PrecursorId strings carry [Carbamidomethyl (C)], [Oxidation (M)], [Acetyl (Protein N-term)]; fixed/variable role follows the standard Spectronaut settings"
+      "evidence": "Deposited Spectronaut 19.9 experiment file, SelectFixedAndVariableModificationsSettingsProperty: 'Fixed Modifications' = Carbamidomethyl (C); 'Variable Modifications' = Acetyl (Protein N-term), Oxidation (M). The same three strings appear in the peptide export."
     },
     {
       "id": "c14",
@@ -213,7 +219,7 @@
   ],
   "limitations": [
     "No publication is linked.",
-    "The .sne (446 MB) search settings were not read; fixed/variable roles are inferred from the modification strings in the peptide export.",
+    "Only the first 17 MB of the 446 MB .sne were read: it holds the modification settings (used for c13) and a Trypsin/P digest rule; the cleavage agent column records the trypsin named in the PRIDE protocol.",
     "Tolerances are not stated (XIC width only), so tolerance columns are omitted.",
     "The deposited GS_secretome.sdrf.tsv was not used.",
     "Collision energy is a mobility-dependent ramp (25.5-45.9 eV) and is not written.",
