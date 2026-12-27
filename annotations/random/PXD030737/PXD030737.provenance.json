@@ -1,0 +1,1168 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD030737",
+  "artifact": "PXD030737.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T18:38:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ge967de9",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "4aa263ea7afbcf8e0c80220c9cc0a4f004f49496890c0d1a1a9342c973509a36",
+      "evidence_sha256": "563c77ec85c3e522aabe8640d5b9bf1b7455579682f1ecda3c176be8bd15555a"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T18:42:28Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g4389b35",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "4aa263ea7afbcf8e0c80220c9cc0a4f004f49496890c0d1a1a9342c973509a36",
+      "sha256_after": "87457bfa5974be56b0f95d4767bb9dc7bd78ec7f488639a8ab867e88bffc8521",
+      "evidence_sha256": "fd6d6ed1b5bf83b1b51cb7813f5e846081e02e45ecd31a336e03445b8f5e277a",
+      "changes": {
+        "columns": [
+          "characteristics[organism part]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 22,
+        "runs": [
+          "2021-12-17-KB-SY76-1.raw",
+          "2021-12-17-KB-SY76-2.raw",
+          "2021-12-17-KB-SY76-3.raw",
+          "2021-12-17-KB7-SY76-4.raw",
+          "2021-12-17-KB-SY76-6.raw",
+          "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+          "2021-12-17-KB-SY76-6-unenrich.raw",
+          "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+        ],
+        "reason": {
+          "note": "organism part set to the PRIDE organismParts value and empty modification cells filled after rules and convert-openms checks"
+        },
+        "values": [
+          {
+            "column": "characteristics[organism part]",
+            "from": "not available",
+            "to": "leukocyte",
+            "cells": 11
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": "",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": "",
+            "to": "not available",
+            "cells": 10,
+            "runs": [
+              "2021-12-17-KB-SY76-1.raw",
+              "2021-12-17-KB-SY76-2.raw",
+              "2021-12-17-KB-SY76-3.raw",
+              "2021-12-17-KB7-SY76-4.raw",
+              "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+              "2021-12-17-KB-SY76-6-unenrich.raw",
+              "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+            ]
+          }
+        ]
+      },
+      "note": "fix organism part blocker and empty modification cells before review"
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:13:37Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gee4e55a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "87457bfa5974be56b0f95d4767bb9dc7bd78ec7f488639a8ab867e88bffc8521",
+      "sha256_after": "87457bfa5974be56b0f95d4767bb9dc7bd78ec7f488639a8ab867e88bffc8521",
+      "evidence_sha256": "fd6d6ed1b5bf83b1b51cb7813f5e846081e02e45ecd31a336e03445b8f5e277a",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "9ff51d2402642956807d7a1ca149648224b5b58bd4ceefc2d72dd0ae58871e63",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "characteristics[chemical probe] and factor value[chemical probe], all 11 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters] Carbamidomethyl, 2021-12-17-KB-SY76-6-unenrich.raw",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "all rows; comment[technical replicate] of SY76-6 and SY76-6_unenriched; manifest claims c24 and c25",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[fragment mass tolerance], all rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_source",
+            "location": "characteristics[organism part], [cell type], [disease]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T19:32:45Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g6f3ac7c",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "87457bfa5974be56b0f95d4767bb9dc7bd78ec7f488639a8ab867e88bffc8521",
+      "sha256_after": "8198ca35691a052ea0dbba556c6609b1b8bbed7dc04d366b93c361a9b2e44d99",
+      "evidence_sha256": "3d07e9604e152cb4d90c034e11c7ef26406356a8f767a70387d28f6bd4ef1761",
+      "changes": {
+        "columns": [
+          "characteristics[organism part]",
+          "characteristics[cell type]",
+          "characteristics[disease]",
+          "characteristics[age]",
+          "characteristics[sex]",
+          "characteristics[cell line]",
+          "characteristics[cellosaurus accession]",
+          "characteristics[cellosaurus name]",
+          "comment[sdrf template]",
+          "comment[modification parameters]",
+          "factor value[faims compensation voltage]",
+          "factor value[isolation window width]"
+        ],
+        "cells_changed": 122,
+        "runs": [
+          "2021-12-17-KB-SY76-1.raw",
+          "2021-12-17-KB-SY76-2.raw",
+          "2021-12-17-KB-SY76-3.raw",
+          "2021-12-17-KB7-SY76-4.raw",
+          "2021-12-17-KB-SY76-6.raw",
+          "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+          "2021-12-17-KB-SY76-6-unenrich.raw",
+          "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+        ],
+        "reason": {
+          "finding": {
+            "entry": 2,
+            "finding": 0
+          },
+          "claim": "c16"
+        },
+        "values": [
+          {
+            "column": "characteristics[organism part]",
+            "from": "leukocyte",
+            "to": "blood",
+            "cells": 11,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 4
+              },
+              "claim": "c9"
+            }
+          },
+          {
+            "column": "characteristics[cell type]",
+            "from": "leukocyte",
+            "to": "T cell",
+            "cells": 11,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 4
+              },
+              "claim": "c10"
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "acute leukemia",
+            "to": "T-cell acute lymphoblastic leukemia",
+            "cells": 11,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 4
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "not available",
+            "to": "14Y",
+            "cells": 11,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 4
+              },
+              "claim": "c12"
+            }
+          },
+          {
+            "column": "characteristics[sex]",
+            "from": "not available",
+            "to": "male",
+            "cells": 11,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 4
+              },
+              "claim": "c13"
+            }
+          },
+          {
+            "column": "characteristics[cell line]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[cell line]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 4
+              },
+              "claim": "c17"
+            }
+          },
+          {
+            "column": "characteristics[cell line]",
+            "from": null,
+            "to": "Jurkat",
+            "cells": 11,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 4
+              },
+              "claim": "c17"
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[cellosaurus accession]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 4
+              },
+              "claim": "c18"
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "from": null,
+            "to": "CVCL_0065",
+            "cells": 11,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 4
+              },
+              "claim": "c18"
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[cellosaurus name]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 4
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "from": null,
+            "to": "Jurkat",
+            "cells": 11,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 4
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 2,
+            "header": true,
+            "from": null,
+            "to": "comment[sdrf template]",
+            "cells": 0,
+            "reason": {
+              "note": "cell-lines template added with the Jurkat cell line"
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 2,
+            "from": null,
+            "to": "NT=cell-lines;VV=v1.1.0",
+            "cells": 11,
+            "reason": {
+              "note": "cell-lines template added with the Jurkat cell line"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Variable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "2021-12-17-KB-SY76-6-unenrich.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 1
+              },
+              "claim": "c24"
+            }
+          },
+          {
+            "column": "factor value[faims compensation voltage]",
+            "header": true,
+            "from": null,
+            "to": "factor value[faims compensation voltage]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 2
+              },
+              "claim": "c28"
+            }
+          },
+          {
+            "column": "factor value[faims compensation voltage]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 6,
+            "runs": [
+              "2021-12-17-KB-SY76-1.raw",
+              "2021-12-17-KB-SY76-2.raw",
+              "2021-12-17-KB-SY76-3.raw",
+              "2021-12-17-KB7-SY76-4.raw",
+              "2021-12-17-KB-SY76-6.raw",
+              "2021-12-17-KB-SY76-6-unenrich.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 2
+              },
+              "claim": "c28"
+            }
+          },
+          {
+            "column": "factor value[faims compensation voltage]",
+            "from": null,
+            "to": "-35 V, -45 V, -55 V",
+            "cells": 5,
+            "runs": [
+              "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 2
+              },
+              "claim": "c28"
+            }
+          },
+          {
+            "column": "factor value[isolation window width]",
+            "header": true,
+            "from": null,
+            "to": "factor value[isolation window width]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 2
+              },
+              "claim": "c27"
+            }
+          },
+          {
+            "column": "factor value[isolation window width]",
+            "from": null,
+            "to": "1.6 m/z",
+            "cells": 6,
+            "runs": [
+              "2021-12-17-KB-SY76-1.raw",
+              "2021-12-17-KB-SY76-2.raw",
+              "2021-12-17-KB-SY76-3.raw",
+              "2021-12-17-KB7-SY76-4.raw",
+              "2021-12-17-KB-SY76-6.raw",
+              "2021-12-17-KB-SY76-6-unenrich.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 2
+              },
+              "claim": "c27"
+            }
+          },
+          {
+            "column": "factor value[isolation window width]",
+            "from": null,
+            "to": "0.5 m/z",
+            "cells": 5,
+            "runs": [
+              "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 2,
+                "finding": 2
+              },
+              "claim": "c27"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 2,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 2,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 2,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 2,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 2,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "SI Table S6 and SI Methods (figshare) give the reagent assignment and Jurkat; carbamidomethyl removed from the unenriched run; FAIMS and isolation window added as factor values; fragment tolerance conflict recorded"
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:09:54Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g1df622d",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "8198ca35691a052ea0dbba556c6609b1b8bbed7dc04d366b93c361a9b2e44d99",
+      "sha256_after": "8198ca35691a052ea0dbba556c6609b1b8bbed7dc04d366b93c361a9b2e44d99",
+      "evidence_sha256": "3d07e9604e152cb4d90c034e11c7ef26406356a8f767a70387d28f6bd4ef1761",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "84954f853f8773615e4b7d18f1219e6d218c6344c9cb06bbfb1fa62272841df2",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "factor_value_columns",
+            "location": "factor value[faims compensation voltage] and factor value[isolation window width], all 11 rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "conflict_record",
+            "location": "manifest claim c36, comment[fragment mass tolerance]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "enrichment_conflict",
+            "location": "manifest claim c21",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest_columns",
+            "location": "manifest claim c5",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T20:21:54Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g68db2d7",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "8198ca35691a052ea0dbba556c6609b1b8bbed7dc04d366b93c361a9b2e44d99",
+      "sha256_after": "0adc761b43a46bfcd08381b0fefe6fedd2b28fc6d349fea332715bcb953719f5",
+      "evidence_sha256": "b37edb9ca5f3f598dc1de61b8690f43a7b866ffe32eb915a2cc352d0e4005020",
+      "changes": {
+        "columns": [
+          "comment[faims compensation voltage]",
+          "comment[isolation window width]",
+          "factor value[faims compensation voltage]",
+          "factor value[isolation window width]"
+        ],
+        "cells_changed": 38,
+        "runs": [
+          "2021-12-17-KB-SY76-1.raw",
+          "2021-12-17-KB-SY76-2.raw",
+          "2021-12-17-KB-SY76-3.raw",
+          "2021-12-17-KB7-SY76-4.raw",
+          "2021-12-17-KB-SY76-6.raw",
+          "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+          "2021-12-17-KB-SY76-6-unenrich.raw",
+          "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[faims compensation voltage]",
+            "header": true,
+            "from": null,
+            "to": "comment[faims compensation voltage]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 4,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[faims compensation voltage]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 6,
+            "runs": [
+              "2021-12-17-KB-SY76-1.raw",
+              "2021-12-17-KB-SY76-2.raw",
+              "2021-12-17-KB-SY76-3.raw",
+              "2021-12-17-KB7-SY76-4.raw",
+              "2021-12-17-KB-SY76-6.raw",
+              "2021-12-17-KB-SY76-6-unenrich.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 4,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[faims compensation voltage]",
+            "from": null,
+            "to": "-35 V;-45 V;-55 V",
+            "cells": 5,
+            "runs": [
+              "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 4,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[isolation window width]",
+            "header": true,
+            "from": null,
+            "to": "comment[isolation window width]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 4,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[isolation window width]",
+            "from": null,
+            "to": "1.6",
+            "cells": 6,
+            "runs": [
+              "2021-12-17-KB-SY76-1.raw",
+              "2021-12-17-KB-SY76-2.raw",
+              "2021-12-17-KB-SY76-3.raw",
+              "2021-12-17-KB7-SY76-4.raw",
+              "2021-12-17-KB-SY76-6.raw",
+              "2021-12-17-KB-SY76-6-unenrich.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 4,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[isolation window width]",
+            "from": null,
+            "to": "0.5",
+            "cells": 5,
+            "runs": [
+              "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 4,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "factor value[faims compensation voltage]",
+            "from": "-35 V, -45 V, -55 V",
+            "to": "-35 V;-45 V;-55 V",
+            "cells": 5,
+            "runs": [
+              "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 4,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "factor value[isolation window width]",
+            "from": "1.6 m/z",
+            "to": "1.6",
+            "cells": 6,
+            "runs": [
+              "2021-12-17-KB-SY76-1.raw",
+              "2021-12-17-KB-SY76-2.raw",
+              "2021-12-17-KB-SY76-3.raw",
+              "2021-12-17-KB7-SY76-4.raw",
+              "2021-12-17-KB-SY76-6.raw",
+              "2021-12-17-KB-SY76-6-unenrich.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 4,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "factor value[isolation window width]",
+            "from": "0.5 m/z",
+            "to": "0.5",
+            "cells": 5,
+            "runs": [
+              "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 4,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 4,
+          "finding": 0
+        },
+        {
+          "entry": 4,
+          "finding": 1
+        },
+        {
+          "entry": 4,
+          "finding": 2
+        },
+        {
+          "entry": 4,
+          "finding": 3
+        }
+      ],
+      "note": "Round 2 repair: added FAIMS and isolation comment columns mirrored by the factors; manifest: fragment tolerance conflict rule search, enrichment conflict recorded, file uri claim removed"
+    },
+    {
+      "index": 6,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:39:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g356dc98",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0adc761b43a46bfcd08381b0fefe6fedd2b28fc6d349fea332715bcb953719f5",
+      "sha256_after": "0adc761b43a46bfcd08381b0fefe6fedd2b28fc6d349fea332715bcb953719f5",
+      "evidence_sha256": "b37edb9ca5f3f598dc1de61b8690f43a7b866ffe32eb915a2cc352d0e4005020",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "29b2a78e5c8961b2320ec2495f711fd17188115e365c3080ff1e9d06a192c7fe",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "cleavage_agent",
+            "location": "comment[cleavage agent details], all 11 rows",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters], third and fourth columns",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "conflict_record",
+            "location": "manifest claim c35, comment[precursor mass tolerance]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "0adc761b43a46bfcd08381b0fefe6fedd2b28fc6d349fea332715bcb953719f5",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.881,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.75,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.5333,
+          "design.checks": false,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8293,
+          "reserved.not_available": 0.0687
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "f68357d43fd562cb6b232076fbc6d9a157b2b3161d4bb986295d8fa595c18416",
+        "evidence_sha256": "b37edb9ca5f3f598dc1de61b8690f43a7b866ffe32eb915a2cc352d0e4005020"
+      }
+    },
+    {
+      "index": 7,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T20:49:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g6211886",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "0adc761b43a46bfcd08381b0fefe6fedd2b28fc6d349fea332715bcb953719f5",
+      "sha256_after": "0658e27937ec3935b3c735f521506a7011b44feeed71ea96b16e7d70b5f25be7",
+      "evidence_sha256": "84fb2566e6cc3fb016cbc1f7e37cf45da3b90728d1cbcd6d6ec13d34ff2f0b25",
+      "changes": {
+        "columns": [
+          "comment[cleavage agent details]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 24,
+        "runs": [
+          "2021-12-17-KB-SY76-1.raw",
+          "2021-12-17-KB-SY76-2.raw",
+          "2021-12-17-KB-SY76-3.raw",
+          "2021-12-17-KB7-SY76-4.raw",
+          "2021-12-17-KB-SY76-6.raw",
+          "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+          "2021-12-17-KB-SY76-6-unenrich.raw",
+          "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[cleavage agent details]",
+            "from": "NT=Trypsin/P;AC=MS:1001313",
+            "to": "NT=Trypsin;AC=MS:1001251",
+            "cells": 11,
+            "reason": {
+              "finding": {
+                "entry": 6,
+                "finding": 0
+              },
+              "claim": "c32"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": "not available",
+            "to": "not applicable",
+            "cells": 2,
+            "runs": [
+              "2021-12-17-KB-SY76-6-unenrich.raw",
+              "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 6,
+                "finding": 1
+              },
+              "claim": "c24"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+            "to": "not applicable",
+            "cells": 1,
+            "runs": [
+              "2021-12-15-KB-faims-SY76-6-narrowiso.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 6,
+                "finding": 1
+              },
+              "claim": "c24"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": "not available",
+            "to": "not applicable",
+            "cells": 9,
+            "runs": [
+              "2021-12-17-KB-SY76-1.raw",
+              "2021-12-17-KB-SY76-2.raw",
+              "2021-12-17-KB-SY76-3.raw",
+              "2021-12-17-KB7-SY76-4.raw",
+              "2021-12-17-KB-SY76-6-unenrich.raw",
+              "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 6,
+                "finding": 1
+              },
+              "claim": "c24"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": "not available",
+            "to": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+            "cells": 1,
+            "runs": [
+              "2021-12-15-KB-faims-SY76-6-narrowiso.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 6,
+                "finding": 1
+              },
+              "claim": "c24"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 6,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 6,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 6,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "0658e27937ec3935b3c735f521506a7011b44feeed71ea96b16e7d70b5f25be7",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.881,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.75,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.5333,
+          "design.checks": false,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8293,
+          "reserved.not_available": 0.0444
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "f3da5f8f683ba3c329acbefa3e07ba82447d944949fa6b5f910c32d00a716af4",
+        "evidence_sha256": "84fb2566e6cc3fb016cbc1f7e37cf45da3b90728d1cbcd6d6ec13d34ff2f0b25"
+      },
+      "note": "round-3 repair: digestion enzyme Trypsin, not-applicable padding and reordered modification columns, calibrated precursor tolerance conflict recorded in claim c35"
+    },
+    {
+      "index": 8,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T21:04:26Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g8e6fc55",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0658e27937ec3935b3c735f521506a7011b44feeed71ea96b16e7d70b5f25be7",
+      "sha256_after": "0658e27937ec3935b3c735f521506a7011b44feeed71ea96b16e7d70b5f25be7",
+      "evidence_sha256": "84fb2566e6cc3fb016cbc1f7e37cf45da3b90728d1cbcd6d6ec13d34ff2f0b25",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "e854983c99f35012e2822d2ef8d2cef633e7929f11a7659dd85f02a192ebe8c7",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "acquisition_date",
+            "location": "comment[acquisition date], 2021-12-17-KB-SY76-3.raw; claim c26",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "ancestry_category",
+            "location": "characteristics[ancestry category], all rows; claim c15",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_preparation",
+            "location": "comment[reduction reagent] and comment[alkylation reagent], columns absent",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "manifest claim c24",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "0658e27937ec3935b3c735f521506a7011b44feeed71ea96b16e7d70b5f25be7",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.881,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.75,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.5333,
+          "design.checks": false,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8293,
+          "reserved.not_available": 0.0444
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "f3da5f8f683ba3c329acbefa3e07ba82447d944949fa6b5f910c32d00a716af4",
+        "evidence_sha256": "84fb2566e6cc3fb016cbc1f7e37cf45da3b90728d1cbcd6d6ec13d34ff2f0b25"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+$ parse_sdrf validate-sdrf -s PXD030737.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: enrichment of cysteine-biotinylated peptides in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: no enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: NT=Cys click-chemistry biotin adduct (reagent E);TA=C;MM=477.25221;MT=Variable in column 'comment[modification parameters]', is not found in the given ontology list unimod;mod
+WARNING: Term: NT=Cys click-chemistry biotin adduct (reagent B);TA=C;MM=469.2742;MT=Variable in column 'comment[modification parameters]', is not found in the given ontology list unimod;mod
+WARNING: Term: NT=Cys click-chemistry biotin adduct (reagent C);TA=C;MM=483.20526;MT=Variable in column 'comment[modification parameters]', is not found in the given ontology list unimod;mod
+WARNING: Term: NT=Cys click-chemistry biotin adduct (reagent D);TA=C;MM=421.18961;MT=Variable in column 'comment[modification parameters]', is not found in the given ontology list unimod;mod
+WARNING: Term: NT=Cys click-chemistry biotin adduct (reagent A);TA=C;MM=463.23656;MT=Variable in column 'comment[modification parameters]', is not found in the given ontology list unimod;mod
+WARNING: Term: NT=Cys click-chemistry biotin adduct (reagent F);TA=C;MM=861.45309;MT=Variable in column 'comment[modification parameters]', is not found in the given ontology list unimod;mod
+Most seems to be fine. There were only warnings.
+exit=0
+
+$ sdrf-tools structure PXD030737.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s ../../PXD030737.sdrf.tsv -t2
+PROCESSING: ../../PXD030737.sdrf.tsv
+Factor columns: ['factor value[chemical probe]', 'factor value[enrichment process]', 'factor value[faims compensation voltage]', 'factor value[isolation window width]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (9): dict_keys(['iodoacetamide alkyne + biotin-C4-azide|enrichment of cysteine-biotinylated peptides|not applicable|1.6', 'iodoacetamide alkyne + biotin-d6-azide|enrichment of cysteine-biotinylated peptides|not applicable|1.6', 'phenyliodoacetamide alkyne + biotin-azide|enrichment of cysteine-biotinylated peptides|not applicable|1.6', 'iodoacetamide azide + biotin-alkyne|enrichment of cysteine-biotinylated peptides|not applicable|1.6', 'iodoacetamide alkyne + biotin-azide|enrichment of cysteine-biotinylated peptides|not applicable|1.6', 'iodoacetamide alkyne + biotin-azide|enrichment of cysteine-biotinylated peptides|-35 V;-45 V;-55 V|0.5', 'iodoacetamide alkyne + biotin-azide|no enrichment|not applicable|1.6', 'iodoacetamide alkyne + biotin-azide|no enrichment|-35 V;-45 V;-55 V|0.5', 'iodoacetamide alkyne + biotin tetrapeptide azide|enrichment of cysteine-biotinylated peptides|-35 V;-45 V;-55 V|0.5'])
+Files per condition: dict_values([1, 1, 1, 1, 1, 1, 1, 1, 3])
+WARNING: "Modification not found in Unimod; it is left out of the OpenMS parameters: NT=Cys click-chemistry biotin adduct (reagent E);TA=C;MM=477.25221;MT=Variable" occurred 1 times.
+WARNING: "Modification not found in Unimod; it is left out of the OpenMS parameters: NT=Cys click-chemistry biotin adduct (reagent B);TA=C;MM=469.2742;MT=Variable" occurred 1 times.
+WARNING: "Modification not found in Unimod; it is left out of the OpenMS parameters: NT=Cys click-chemistry biotin adduct (reagent C);TA=C;MM=483.20526;MT=Variable" occurred 1 times.
+WARNING: "Modification not found in Unimod; it is left out of the OpenMS parameters: NT=Cys click-chemistry biotin adduct (reagent D);TA=C;MM=421.18961;MT=Variable" occurred 1 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 2 times.
+WARNING: "Modification not found in Unimod; it is left out of the OpenMS parameters: NT=Cys click-chemistry biotin adduct (reagent A);TA=C;MM=463.23656;MT=Variable" occurred 4 times.
+WARNING: "Modification not found in Unimod; it is left out of the OpenMS parameters: NT=Cys click-chemistry biotin adduct (reagent F);TA=C;MM=861.45309;MT=Variable" occurred 3 times.
+SUCCESS (WARNINGS=7): ../../PXD030737.sdrf.tsv
+exit=0
+
+$ sdrf-tools rules PXD030737.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools reconcile PXD030737.sdrf.tsv --record evidence/pride.json --accession PXD030737
+PXD030737: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit=0
+

@@ -1,0 +1,662 @@
+{
+  "artifact_sha256": "0658e27937ec3935b3c735f521506a7011b44feeed71ea96b16e7d70b5f25be7",
+  "schema_version": 1,
+  "artifact": "PXD030737.sdrf.tsv",
+  "dataset": "PXD030737",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD030737"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1021/acs.analchem.1c04402"
+    },
+    {
+      "id": "pep",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD030737/2021-12-17-KB-SY76-1.pepXML"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD030737/2021-12-15-KB-faims-SY76-6-narrowiso.raw"
+    },
+    {
+      "id": "raw2",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD030737/2021-12-17-KB-SY76-1.raw"
+    },
+    {
+      "id": "si",
+      "kind": "supplementary",
+      "location": "https://doi.org/10.1021/acs.analchem.1c04402.s001"
+    },
+    {
+      "id": "cello",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0065"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "source name all rows",
+      "value": "SY76 sample codes",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Sample codes in file names; unenriched preparations kept separate"
+    },
+    {
+      "id": "c2",
+      "location": "assay name all rows",
+      "value": "file stem",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "File list"
+    },
+    {
+      "id": "c3",
+      "location": "technology type all rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "MS"
+    },
+    {
+      "id": "c4",
+      "location": "comment[data file] all rows",
+      "value": "raw files",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "11 raw files"
+    },
+    {
+      "id": "c6",
+      "location": "comment[fraction identifier] all rows",
+      "value": "1",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "One run per preparation and method"
+    },
+    {
+      "id": "c7",
+      "location": "comment[technical replicate] all rows",
+      "value": "1 or 2",
+      "source_ids": [
+        "raw",
+        "raw2"
+      ],
+      "evidence": "SY76-6 preparations acquired with two methods (FAIMS narrow isolation and no FAIMS)"
+    },
+    {
+      "id": "c8",
+      "location": "characteristics[organism] all rows",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Project record"
+    },
+    {
+      "id": "c9",
+      "location": "characteristics[organism part] all rows",
+      "value": "blood",
+      "source_ids": [
+        "cello",
+        "si",
+        "pride"
+      ],
+      "evidence": "Jurkat (ATCC TIB-152) lysate (SI Methods); Cellosaurus: derived from peripheral blood",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cello",
+            "locator": "derived from site",
+            "value": "blood"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts",
+            "value": "Leukocyte"
+          }
+        ],
+        "chosen": "blood",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Leukocyte"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c10",
+      "location": "characteristics[cell type] all rows",
+      "value": "T cell",
+      "source_ids": [
+        "cello",
+        "si"
+      ],
+      "evidence": "Cellosaurus cell type of Jurkat: T cell"
+    },
+    {
+      "id": "c11",
+      "location": "characteristics[disease] all rows",
+      "value": "T-cell acute lymphoblastic leukemia",
+      "source_ids": [
+        "cello",
+        "si",
+        "pride"
+      ],
+      "evidence": "Disease of the Jurkat donor",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cello",
+            "locator": "disease",
+            "value": "T-cell childhood acute lymphocytic leukemia"
+          },
+          {
+            "source_id": "pride",
+            "locator": "diseases",
+            "value": "acute leukemia"
+          }
+        ],
+        "chosen": "T-cell acute lymphoblastic leukemia",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "acute leukemia"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The SDRF uses the MONDO parent term without the childhood qualifier"
+      }
+    },
+    {
+      "id": "c12",
+      "location": "characteristics[age] all rows",
+      "value": "14Y",
+      "source_ids": [
+        "cello"
+      ],
+      "evidence": "Cellosaurus donor age"
+    },
+    {
+      "id": "c13",
+      "location": "characteristics[sex] all rows",
+      "value": "male",
+      "source_ids": [
+        "cello"
+      ],
+      "evidence": "Cellosaurus donor sex"
+    },
+    {
+      "id": "c14",
+      "location": "characteristics[developmental stage] all rows",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Not stated"
+    },
+    {
+      "id": "c15",
+      "location": "characteristics[ancestry category] all rows",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Not stated"
+    },
+    {
+      "id": "c16",
+      "location": "characteristics[chemical probe] all rows",
+      "value": "reagent combinations A-F",
+      "source_ids": [
+        "si",
+        "paper",
+        "pep"
+      ],
+      "evidence": "SI Table S6 lists the file to reagent assignment (SY76-6: IAA 1 + biotin-azide 2; SY76-2: IAA 1 + biotin-d-azide 3; SY76-3: PIAA 4 + biotin-azide 2; SY76-4: IAAz 5 + biotin-alkyne 6; SY76-1: IAA 1 + biotin-C4-azide 7; SY76-7/8/9: IAA 1 + 8). Unenriched SY76-6 files belong to the reagent combination A comparison (Figure 3B). Cysteine mass shifts in the pepXML files agree"
+    },
+    {
+      "id": "c17",
+      "location": "characteristics[cell line] all rows",
+      "value": "Jurkat",
+      "source_ids": [
+        "si",
+        "raw"
+      ],
+      "evidence": "SI Methods: Jurkat (ATCC TIB-152) proteome was labelled; only cell line named",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "si",
+            "locator": "Proteomic Methods",
+            "value": "Jurkat"
+          },
+          {
+            "source_id": "raw",
+            "locator": "instrument method file name",
+            "value": "HEK293"
+          }
+        ],
+        "chosen": "Jurkat",
+        "rejected": [
+          {
+            "source_id": "raw",
+            "value": "HEK293"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "HEK293 occurs only in the name of the instrument method file, which is reused across samples"
+      }
+    },
+    {
+      "id": "c18",
+      "location": "characteristics[cellosaurus accession] all rows",
+      "value": "CVCL_0065",
+      "source_ids": [
+        "cello"
+      ],
+      "evidence": "Cellosaurus Jurkat"
+    },
+    {
+      "id": "c19",
+      "location": "characteristics[cellosaurus name] all rows",
+      "value": "Jurkat",
+      "source_ids": [
+        "cello"
+      ],
+      "evidence": "Cellosaurus recommended name"
+    },
+    {
+      "id": "c20",
+      "location": "factor value[chemical probe] all rows",
+      "value": "as above",
+      "source_ids": [
+        "pep",
+        "paper"
+      ],
+      "evidence": "Variable of the study"
+    },
+    {
+      "id": "c21",
+      "location": "characteristics[enrichment process] all runs except 2021-12-17-KB-SY76-6-unenrich.raw",
+      "value": "neutravidin enrichment or none",
+      "source_ids": [
+        "si",
+        "paper",
+        "pride"
+      ],
+      "evidence": "SI Table S6 Enriched / Unenriched; file names unenrich"
+    },
+    {
+      "id": "c22",
+      "location": "factor value[enrichment process] all rows",
+      "value": "as above",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Variable of the study"
+    },
+    {
+      "id": "c23",
+      "location": "characteristics[biological replicate] all rows",
+      "value": "1, or 1-3 for SY76-7/8/9",
+      "source_ids": [
+        "si",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Three separately numbered runs of reagent combination F; the paper states experiments were performed in triplicate"
+    },
+    {
+      "id": "c24",
+      "location": "comment[modification parameters] all rows",
+      "value": "per file",
+      "source_ids": [
+        "pep"
+      ],
+      "evidence": "Variable modifications in the deposited pepXML search parameters (closed and labile); the only deposited search of 2021-12-17-KB-SY76-6-unenrich (labile) has no carbamidomethyl. Columns without a further modification are not applicable"
+    },
+    {
+      "id": "c25",
+      "location": "comment[collision energy] all rows",
+      "value": "30% NCE",
+      "source_ids": [
+        "raw",
+        "raw2",
+        "paper"
+      ],
+      "evidence": "Collision Energy (%) = 30"
+    },
+    {
+      "id": "c26",
+      "location": "comment[acquisition date] all rows",
+      "value": "2021-12-16 to 2021-12-18",
+      "source_ids": [
+        "raw",
+        "raw2"
+      ],
+      "evidence": "Raw header creation date (UTC)"
+    },
+    {
+      "id": "c27",
+      "location": "factor value[isolation window width] all rows",
+      "value": "0.5 or 1.6",
+      "source_ids": [
+        "si",
+        "raw",
+        "raw2",
+        "paper"
+      ],
+      "evidence": "Mirrors comment[isolation window width]. SI Table S6 marks the narrower isolation window runs; instrument method Isolation Window"
+    },
+    {
+      "id": "c28",
+      "location": "factor value[faims compensation voltage] all rows",
+      "value": "-35 V;-45 V;-55 V or not applicable",
+      "source_ids": [
+        "si",
+        "raw",
+        "raw2"
+      ],
+      "evidence": "Mirrors comment[faims compensation voltage]. SI Table S6 marks the FAIMS runs; FAIMS settings in the instrument method"
+    },
+    {
+      "id": "c29",
+      "location": "comment[label] all rows",
+      "value": "label free sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "No multiplexed quantification"
+    },
+    {
+      "id": "c30",
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "DDA",
+      "source_ids": [
+        "paper",
+        "raw"
+      ],
+      "evidence": "Data-dependent acquisition"
+    },
+    {
+      "id": "c31",
+      "location": "comment[instrument] all rows",
+      "value": "Orbitrap Eclipse",
+      "source_ids": [
+        "paper",
+        "pride",
+        "raw"
+      ],
+      "evidence": "Header"
+    },
+    {
+      "id": "c32",
+      "location": "comment[cleavage agent details] all rows",
+      "value": "Trypsin",
+      "source_ids": [
+        "si",
+        "pep"
+      ],
+      "evidence": "SI, Proteomic sample preparation: trypsin solution (Worthington Biochemical, LS003740). The MSFragger search rule in the pepXML is stricttrypsin (Trypsin/P)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "si",
+            "locator": "Proteomic sample preparation",
+            "value": "Trypsin"
+          },
+          {
+            "source_id": "pep",
+            "locator": "search_enzyme_name in pepXML",
+            "value": "stricttrypsin (Trypsin/P)"
+          }
+        ],
+        "chosen": "Trypsin",
+        "rejected": [
+          {
+            "source_id": "pep",
+            "value": "stricttrypsin (Trypsin/P)"
+          }
+        ],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "The column records the digestion enzyme; the search cleavage rule is not the preparation value"
+      }
+    },
+    {
+      "id": "c33",
+      "location": "comment[dissociation method] all rows",
+      "value": "HCD",
+      "source_ids": [
+        "paper",
+        "raw"
+      ],
+      "evidence": "HCD 30% NCE"
+    },
+    {
+      "id": "c34",
+      "location": "comment[ms2 mass analyzer] all rows",
+      "value": "orbitrap",
+      "source_ids": [
+        "raw",
+        "raw2"
+      ],
+      "evidence": "Method detector type Orbitrap"
+    },
+    {
+      "id": "c35",
+      "location": "comment[precursor mass tolerance] all rows",
+      "value": "20 ppm",
+      "source_ids": [
+        "si",
+        "pride",
+        "pep"
+      ],
+      "evidence": "Configured value 20 ppm (SI Proteomic Methods, PRIDE, pepXML precursor_mass_lower/upper)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "si",
+            "locator": "Proteomic Methods",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "pride",
+            "locator": "data processing protocol",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "pep",
+            "locator": "precursor_true_tolerance in labile-search pepXML headers (calibrate_mass=2)",
+            "value": "3-5 ppm"
+          }
+        ],
+        "chosen": "20 ppm",
+        "rejected": [
+          {
+            "source_id": "pep",
+            "value": "3-5 ppm"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The labile-search headers give calibrated per-run tolerances; 20 ppm is the configured setting"
+      }
+    },
+    {
+      "id": "c36",
+      "location": "comment[fragment mass tolerance] all rows",
+      "value": "20 ppm",
+      "source_ids": [
+        "si",
+        "pride",
+        "pep"
+      ],
+      "evidence": "Configured value 20 ppm (SI Proteomic Methods: precursor and fragment mass tolerance 20 ppm)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "si",
+            "locator": "Proteomic Methods, protein and peptide identification",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "pride",
+            "locator": "data processing protocol",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "pep",
+            "locator": "fragment_mass_tolerance in pepXML headers (calibrate_mass=2, calibrated spectra)",
+            "value": "7-20 ppm"
+          }
+        ],
+        "chosen": "20 ppm",
+        "rejected": [
+          {
+            "source_id": "pep",
+            "value": "7-20 ppm"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited pepXML headers are written after MSFragger mass calibration (calibrate_mass=2, \"from calibrated spectra\"), so their per-run fragment tolerance is an optimised value, not the configured setting"
+      }
+    },
+    {
+      "id": "c37",
+      "location": "comment[sdrf version] all rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification"
+    },
+    {
+      "id": "c38",
+      "location": "comment[sdrf template] all rows",
+      "value": "ms-proteomics, human, cell-lines",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Templates"
+    },
+    {
+      "id": "c39",
+      "location": "comment[sdrf annotation tool] all rows",
+      "value": "sdrf-skills v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Tool"
+    },
+    {
+      "id": "c40",
+      "location": "comment[faims compensation voltage] all rows",
+      "value": "-35 V;-45 V;-55 V or not applicable",
+      "source_ids": [
+        "si",
+        "raw",
+        "raw2"
+      ],
+      "evidence": "SI Table S6 marks the FAIMS runs; raw headers give CV -35/-45/-55 in those 5 runs and FAIMS not installed in the other 6"
+    },
+    {
+      "id": "c41",
+      "location": "comment[isolation window width] all rows",
+      "value": "0.5 or 1.6",
+      "source_ids": [
+        "si",
+        "raw",
+        "raw2",
+        "paper"
+      ],
+      "evidence": "Instrument method Isolation Window (m/z): 0.5 in the 5 narrow-isolation FAIMS runs, 1.6 in the other 6"
+    },
+    {
+      "id": "c42",
+      "location": "characteristics[enrichment process] run 2021-12-17-KB-SY76-6-unenrich.raw",
+      "value": "no enrichment",
+      "source_ids": [
+        "si",
+        "pride"
+      ],
+      "evidence": "Table S6 lists this file in both the Figure 3A enriched block and the 3B unenriched block; the file name says unenrich",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "si",
+            "locator": "Table S6, Figure 3A enriched block",
+            "value": "enrichment of cysteine-biotinylated peptides"
+          },
+          {
+            "source_id": "si",
+            "locator": "Table S6, Figure 3B unenriched block",
+            "value": "no enrichment"
+          },
+          {
+            "source_id": "pride",
+            "locator": "file name",
+            "value": "no enrichment"
+          }
+        ],
+        "chosen": "no enrichment",
+        "rule": "design",
+        "status": "unresolved",
+        "note": "The authors' table contradicts itself; the 3B block and the file name agree and are taken. An author correction of Table S6 would settle it"
+      }
+    }
+  ],
+  "limitations": [
+    "Reagent masses have no UNIMOD entry and are written as custom modifications with MM",
+    "SI Table S6 does not say whether SY76-6 runs acquired with and without FAIMS are injections of one preparation; they are encoded as technical replicates from the shared sample code"
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "SY76-7/8/9 are a triplicate; the paper does not say whether biological or technical",
+      "candidate_sources": [
+        "paper"
+      ]
+    },
+    {
+      "column": "comment[technical replicate]",
+      "reason": "Same sample code SY76-6 in two acquisition series is read as one preparation",
+      "candidate_sources": [
+        "paper"
+      ]
+    },
+    {
+      "column": "characteristics[enrichment process]",
+      "reason": "SI Table S6 lists 2021-12-17-KB-SY76-6-unenrich under both enriched (3A) and unenriched (3B)",
+      "candidate_sources": [
+        "si",
+        "pride"
+      ]
+    }
+  ]
+}
