@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD053060.sdrf.tsv -t ms-proteomics -t plants
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD053060.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2 (in scratch directory)
+PROCESSING: ../../PXD053060.sdrf.tsv
+Factor columns: ['factor value[growth condition]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[genotype]']
+Conditions (4): dict_keys(['normal temperature (25 °C)|acetyl-lysine antibody-enriched peptides', 'heat stress at 42 °C|acetyl-lysine antibody-enriched peptides', 'normal temperature (25 °C)|total seedling proteome', 'heat stress at 42 °C|total seedling proteome'])
+Files per condition: dict_values([2, 2, 2, 2])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 8 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 8 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 8 times.
+SUCCESS (WARNINGS=3): ../../PXD053060.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD053060.sdrf.tsv --record evidence/pride.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD053060.sdrf.tsv --record evidence/pride.json --accession PXD053060
+PXD053060: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD053060.evidence.json
+PXD053060.evidence.json: valid evidence-manifest
+conflicts: 4 (2 unresolved: 'characteristics[growth condition]', 'factor value[growth condition]'); uncertainties: 2
+exit 0
+$ sdrf-tools manifest-coverage PXD053060.sdrf.tsv PXD053060.evidence.json
+Manifest covers every column with a value (24 column(s)).
+exit 0
