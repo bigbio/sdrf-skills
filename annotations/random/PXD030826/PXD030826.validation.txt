@@ -1,0 +1,35 @@
+$ parse_sdrf validate-sdrf -s PXD030826.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: MDA-MB-231 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: European in column 'characteristics[ancestry category]', is not found in the given ontology list hancestro
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD030826.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD030826.sdrf.tsv -t2
+PROCESSING: ../../PXD030826.sdrf.tsv
+Factor columns: ['factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[spiked compound]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[biorepository]', 'characteristics[culture medium]', 'characteristics[sample storage temperature]']
+Conditions (2): dict_keys(['natural extracellular vesicle', 'engineered extracellular vesicle'])
+Files per condition: dict_values([3, 12])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 15 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 15 times.
+SUCCESS (WARNINGS=2): ../../PXD030826.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD030826.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD030826.sdrf.tsv --record evidence/pride.json --accession PXD030826
+PXD030826: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD030826.evidence.json
+PXD030826.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD030826.sdrf.tsv PXD030826.evidence.json
+Manifest covers every column with a value (33 column(s)).
+exit 0
