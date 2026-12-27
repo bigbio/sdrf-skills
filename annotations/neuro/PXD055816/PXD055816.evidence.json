@@ -1,0 +1,425 @@
+{
+  "artifact_sha256": "c7b6f8f199d7428b7d211e283d06e41c5fb3105f534fdb3905a28036dc85a065",
+  "schema_version": 1,
+  "artifact": "PXD055816.sdrf.tsv",
+  "dataset": "PXD055816",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD055816",
+      "sha256": "efaa52d7b5c939202fab6d211f6e88f8fa10e3c276b4bd51494207d937edfa1e"
+    },
+    {
+      "id": "grouping",
+      "kind": "supplementary",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD055816/Sample_Grouping.xlsx",
+      "sha256": "f8bf208bd65a01915d4680105571c6cef7e3e2244a0322b176066760fcfbff32"
+    },
+    {
+      "id": "quant",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD055816/GeneGroup_Quant_224Samples.csv",
+      "sha256": "6555a3db309e9dec9006a03ed042fe5be34ac9a5d33108ccaf2b9ba2d83ee317"
+    },
+    {
+      "id": "rar-d7",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD055816/mDRG_NeuP_D7-D14.rar"
+    },
+    {
+      "id": "rar-d98",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD055816/mDRG_NeuP_D98.rar"
+    },
+    {
+      "id": "abstract",
+      "kind": "publication",
+      "location": "https://doi.org/10.1016/j.phrs.2024.107552"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name (all rows where set)",
+      "value": "mouse sample names and DRG_Pool_N",
+      "source_ids": [
+        "grouping",
+        "rar-d7",
+        "rar-d98"
+      ],
+      "evidence": "Names are the Sample column of Sample_Grouping.xlsx (224 samples); each .d folder in the two archives is <n>_<Sample>_<date>.d. The 24 further folders are named DRG_Pool_1..24."
+    },
+    {
+      "location": "characteristics[organism] (all rows where set)",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Organism Mus musculus; mouse DRG."
+    },
+    {
+      "location": "characteristics[organism part] (all rows where set)",
+      "value": "dorsal root ganglion",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "\"L3-5 DRG were transferred to lysis buffer\"; PRIDE organism part spinal ganglion (UBERON:0000044)."
+    },
+    {
+      "location": "characteristics[material type] (all rows where set)",
+      "value": "tissue",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Dissected DRG tissue."
+    },
+    {
+      "location": "characteristics[biological replicate] (all rows where set)",
+      "value": "1..n per condition x sex x age x post-operative day; pooled",
+      "source_ids": [
+        "grouping"
+      ],
+      "evidence": "Each sample has its own MouseID; numbering is by the annotator within each factor group. DRG_Pool rows are \"pooled\"."
+    },
+    {
+      "location": "characteristics[pooled sample] (all rows where set)",
+      "value": "not pooled / pooled",
+      "source_ids": [
+        "grouping",
+        "rar-d7",
+        "rar-d98"
+      ],
+      "evidence": "One MouseID per sample (not pooled across mice); DRG_Pool folders are pools by name. Pool composition is not documented."
+    },
+    {
+      "location": "characteristics[disease] (all rows where set)",
+      "value": "neuropathic pain / normal",
+      "source_ids": [
+        "grouping",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Condition SNI = spared nerve injury model of neuropathic pain (project description); Sham and NV (naive) are annotated normal."
+    },
+    {
+      "location": "characteristics[treatment] (all rows where set)",
+      "value": "spared nerve injury / sham intervention / not applicable",
+      "source_ids": [
+        "grouping",
+        "pride"
+      ],
+      "evidence": "Condition column SNI / Sham / NV. SNI has no NCIT/EFO term; NV mice received no intervention."
+    },
+    {
+      "location": "characteristics[sampling time] (all rows where set)",
+      "value": "7/10/14/98 day",
+      "source_ids": [
+        "grouping"
+      ],
+      "evidence": "POD column D7, D10, D14, D98 (post-operative day). For naive mice it is the matched time point the authors give."
+    },
+    {
+      "location": "characteristics[developmental stage] (all rows where set)",
+      "value": "adolescent / adult",
+      "source_ids": [
+        "pride",
+        "grouping"
+      ],
+      "evidence": "\"investigated adolescent (4-week-old) and adult (12-week-old) male and female mice\" describes the age at study start (Age column 4w / 12w). The DRG of the 4w mice with POD D98 were taken 98 days after surgery, at about 18 weeks of age, so those 30 samples are adult; 4w samples at D7-D14 (about 5-6 weeks) are adolescent; 12w samples are adult.",
+      "id": "stage-1"
+    },
+    {
+      "location": "characteristics[age at study start] (all rows where set)",
+      "value": "4W / 12W",
+      "source_ids": [
+        "grouping",
+        "pride"
+      ],
+      "evidence": "Age column 4w / 12w, described as 4- and 12-week-old mice; not the age at tissue collection, which differs by the post-operative interval."
+    },
+    {
+      "location": "characteristics[sex] (all rows where set)",
+      "value": "female / male",
+      "source_ids": [
+        "grouping"
+      ],
+      "evidence": "Sex column F / M."
+    },
+    {
+      "location": "factor value[disease] (all rows where set)",
+      "value": "mirrors characteristics",
+      "source_ids": [
+        "grouping"
+      ],
+      "evidence": "Copy of characteristics[disease]."
+    },
+    {
+      "location": "factor value[treatment] (all rows where set)",
+      "value": "mirrors characteristics",
+      "source_ids": [
+        "grouping"
+      ],
+      "evidence": "Copy of characteristics[treatment]."
+    },
+    {
+      "location": "factor value[sampling time] (all rows where set)",
+      "value": "mirrors characteristics",
+      "source_ids": [
+        "grouping"
+      ],
+      "evidence": "Copy of characteristics[sampling time]."
+    },
+    {
+      "location": "factor value[age at study start] (all rows where set)",
+      "value": "mirrors characteristics",
+      "source_ids": [
+        "grouping"
+      ],
+      "evidence": "Copy of characteristics[age at study start]."
+    },
+    {
+      "location": "factor value[sex] (all rows where set)",
+      "value": "mirrors characteristics",
+      "source_ids": [
+        "grouping"
+      ],
+      "evidence": "Copy of characteristics[sex]."
+    },
+    {
+      "location": "assay name (all rows where set)",
+      "value": "data file stem",
+      "source_ids": [
+        "rar-d7",
+        "rar-d98"
+      ],
+      "evidence": "One .d run per sample."
+    },
+    {
+      "location": "technology type (all rows where set)",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "LC-MS/MS study."
+    },
+    {
+      "location": "comment[data file] (all rows where set)",
+      "value": "248 .d folders",
+      "source_ids": [
+        "rar-d7",
+        "rar-d98"
+      ],
+      "evidence": "Folder names read from the RAR headers of both archives (180 + 68): mDRG_NeuP_D7-D14.rar and mDRG_NeuP_D98.rar. comment[file uri] is omitted because the files are inside archives."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] (all rows where set)",
+      "value": "Data-independent acquisition",
+      "source_ids": [
+        "pride",
+        "rar-d7",
+        "rar-d98"
+      ],
+      "evidence": "PRIDE DIA-PASEF; diaSettings.diasqlite identical in all 248 runs, MS method DIA_DRG_350-1150_IM0.65-1.4_1.59s_20230611.m in all 248 SampleInfo.xml."
+    },
+    {
+      "location": "comment[instrument] (all rows where set)",
+      "value": "NT=timsTOF Pro;AC=MS:1003005",
+      "source_ids": [
+        "rar-d7",
+        "pride"
+      ],
+      "evidence": "analysis.tdf GlobalMetadata InstrumentName = timsTOF Pro (read from run 4900); same MS method in all runs."
+    },
+    {
+      "location": "comment[cleavage agent details] (all rows where set)",
+      "value": "Trypsin and Lys-C",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "\"Protein digestion was done with 2 ug of trypsin/Lys-C\". The DIA-NN in-silico digest used Trypsin/P, 1 missed cleavage."
+    },
+    {
+      "location": "comment[modification parameters] (all rows where set)",
+      "value": "Carbamidomethyl C fixed; Oxidation M variable; Acetyl protein N-term variable",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Data processing protocol: variable methionine oxidation and N-term acetylation; fixed carbamidomethylation of cysteine (and N-term Met excision, which is not a UNIMOD modification)."
+    },
+    {
+      "location": "comment[reduction reagent] (all rows where set)",
+      "value": "Dithiothreitol",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "5 mM DTT, 30 min at 60 C."
+    },
+    {
+      "location": "comment[alkylation reagent] (all rows where set)",
+      "value": "Iodoacetamide",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "20 mM iodoacetamide, 30 min."
+    },
+    {
+      "location": "comment[label] (all rows where set)",
+      "value": "label free sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE quantification: label free."
+    },
+    {
+      "location": "comment[fraction identifier] (all rows where set)",
+      "value": "1",
+      "source_ids": [
+        "rar-d7",
+        "rar-d98"
+      ],
+      "evidence": "One run per sample, no fractions."
+    },
+    {
+      "location": "comment[dissociation method] (all rows where set)",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "rar-d7",
+        "ols"
+      ],
+      "evidence": "timsTOF PASEF collision cell; analysis.tdf DiaFrameMsMsWindows give collision energies of about 26-50 eV."
+    },
+    {
+      "location": "comment[ms2 mass analyzer] (all rows where set)",
+      "value": "time-of-flight",
+      "source_ids": [
+        "rar-d7",
+        "ols"
+      ],
+      "evidence": "timsTOF Pro analyses fragments by time of flight."
+    },
+    {
+      "location": "comment[isolation window width] (all rows where set)",
+      "value": "25",
+      "source_ids": [
+        "rar-d7",
+        "rar-d98"
+      ],
+      "evidence": "All DiaFrameMsMsWindows isolation widths are 25.0 m/z (run 4900; diaSettings identical in all runs)."
+    },
+    {
+      "location": "comment[scan window lower limit] (all rows where set)",
+      "value": "349.85",
+      "source_ids": [
+        "rar-d7"
+      ],
+      "evidence": "Lowest window centre 362.35 minus half width 12.5."
+    },
+    {
+      "location": "comment[scan window upper limit] (all rows where set)",
+      "value": "1149.85",
+      "source_ids": [
+        "rar-d7"
+      ],
+      "evidence": "Highest window centre 1137.35 plus 12.5."
+    },
+    {
+      "location": "comment[ms1 scan range] (all rows where set)",
+      "value": "100m/z-1700m/z",
+      "source_ids": [
+        "rar-d7"
+      ],
+      "evidence": "GlobalMetadata MzAcqRangeLower/Upper 100/1700."
+    },
+    {
+      "location": "comment[ms min im] (all rows where set)",
+      "value": "0.65",
+      "source_ids": [
+        "rar-d7"
+      ],
+      "evidence": "OneOverK0AcqRangeLower 0.65."
+    },
+    {
+      "location": "comment[ms max im] (all rows where set)",
+      "value": "1.4",
+      "source_ids": [
+        "rar-d7"
+      ],
+      "evidence": "OneOverK0AcqRangeUpper 1.40."
+    },
+    {
+      "location": "comment[acquisition date] (all rows where set)",
+      "value": "per run",
+      "source_ids": [
+        "rar-d7",
+        "rar-d98"
+      ],
+      "evidence": "SampleInfo.xml AnalysisHeader CreationDateTime of each of the 248 runs (date part)."
+    },
+    {
+      "location": "comment[sdrf version] (all rows where set)",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Format metadata written by the annotation workflow."
+    },
+    {
+      "location": "comment[sdrf template] (all rows where set)",
+      "value": "ms-proteomics, vertebrates, dia-acquisition",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Format metadata written by the annotation workflow."
+    },
+    {
+      "location": "comment[sdrf annotation tool] (all rows where set)",
+      "value": "sdrf-annotate v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Format metadata written by the annotation workflow."
+    }
+  ],
+  "limitations": [
+    "Full text of the publication (Pharmacological Research 2025) could not be retrieved; only the abstract was read. No supplement was available.",
+    "Mouse strain is not stated in the PRIDE record or sample table: not available.",
+    "The composition and purpose of the 24 DRG_Pool runs are not documented (presumably pooled reference runs); each is kept as its own source and all sample characteristics are not available.",
+    "Precursor and fragment tolerances were set to automatic in DIA-NN and no search log is deposited: not available. parse_sdrf convert-openms therefore fails on this file.",
+    "Technical replicate is not stated: column omitted.",
+    "Instrument name, windows and ion mobility range were read from the analysis.tdf of one run (4900); for the other 247 runs only the identical DIA settings and MS method name were checked.",
+    "Laterality of the DRG (ipsilateral or bilateral) is not stated.",
+    "The DIA-NN search used Trypsin/P while the preparation used trypsin/Lys-C."
+  ],
+  "unavailable": [
+    {
+      "location": "https://www.sciencedirect.com/science/article/pii/S1043661824004973/pdf",
+      "reason": "captcha",
+      "http_status": 403,
+      "attempts": 1,
+      "fallback": "pride"
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[developmental stage]",
+      "reason": "\"adolescent\" is the authors' wording and has no exact EFO term."
+    },
+    {
+      "column": "characteristics[pooled sample]",
+      "reason": "DRG_Pool runs: pool membership unknown.",
+      "candidate_sources": [
+        "the publication full text"
+      ]
+    }
+  ]
+}
