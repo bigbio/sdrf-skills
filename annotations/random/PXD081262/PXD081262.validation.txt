@@ -1,0 +1,36 @@
+$ parse_sdrf validate-sdrf -s PXD081262.sdrf.tsv -t ms-proteomics -t invertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD081262.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ cp PXD081262.sdrf.tsv /home/user/sdrf-skills/annotations/random/PXD081262/work/tmpoxac8fl2/ && cd /home/user/sdrf-skills/annotations/random/PXD081262/work/tmpoxac8fl2 && parse_sdrf convert-openms -s PXD081262.sdrf.tsv -t2
+PROCESSING: PXD081262.sdrf.tsv
+Factor columns: ['factor value[organism]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism part]', 'characteristics[cell type]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]']
+Conditions (2): dict_keys(['Drosophila arizonae', 'Drosophila mojavensis mojavensis'])
+Files per condition: dict_values([3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 6 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 6 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+SUCCESS (WARNINGS=3): PXD081262.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD081262.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD081262.sdrf.tsv --record evidence/pride.json --accession PXD081262
+PXD081262: every annotated value agrees with the deposit record.
+
+exit code: 0
