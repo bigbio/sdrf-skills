@@ -1,0 +1,359 @@
+{
+  "artifact_sha256": "6712a2f7002acdac7e76614d57d1f3bcc1344d4889680682521bf8c399617ab1",
+  "schema_version": 1,
+  "artifact": "PXD030282.sdrf.tsv",
+  "dataset": "PXD030282",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD030282"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD030282/files/all"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.34133/2022/9897425"
+    },
+    {
+      "id": "rawA",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/10/PXD030282/1118_Log_vs_sta.zip"
+    },
+    {
+      "id": "rawB",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/10/PXD030282/Raw_1118_vs_sps.zip"
+    },
+    {
+      "id": "search",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/10/PXD030282/Search_1118_Log_vs_Sta.zip"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    },
+    {
+      "id": "searchB",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/10/PXD030282/search_1118_vs_sps.zip"
+    },
+    {
+      "id": "supp",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10521692.1/9897425.f1.zip"
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[organism] rows 1-141",
+      "value": "Synechococcus elongatus",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Strain L1118 and Lsps are engineered Synechococcus elongatus PCC 7942 (paper 2.2-2.3). Species-level NCBITaxon:32046 used because parse_sdrf rejects the PCC 7942 strain label."
+    },
+    {
+      "location": "characteristics[strain] rows 1-141",
+      "value": "L1118 / Lsps",
+      "source_ids": [
+        "pride",
+        "paper",
+        "search"
+      ],
+      "evidence": "PRIDE: strain L1118 (high limonene producer) and sucrose mutant Lsps (sps knockout); Log/Sta runs are L1118 (search folder 20160920_1118_..)."
+    },
+    {
+      "location": "characteristics[growth phase] rows 1-141",
+      "value": "logarithmic growth phase / stationary phase / not available",
+      "source_ids": [
+        "pride",
+        "files",
+        "supp"
+      ],
+      "evidence": "Set A folder and search file names log-1..3 and sta-1..3; PRIDE: high vs low limonene production phase. The paper compares day 2 with day 7 of L1118, so log = day 2 and sta = day 7 is likely but not stated for the deposited files, and no day is written. Set B (sps comparison) gives no growth time. The supplement disagrees on the late day: Supplementary_v5.docx Table S2 says day 2 vs day 7 (as the paper does), the header of DatasetS1.xlsx sheet Proteomics_LOG,STA says day 2 and day 5."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-141",
+      "value": "not applicable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Whole cyanobacterial cultures."
+    },
+    {
+      "location": "characteristics[cell type] rows 1-141",
+      "value": "not applicable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Unicellular bacterium."
+    },
+    {
+      "location": "characteristics[disease] rows 1-141",
+      "value": "not applicable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Not a disease study."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-141",
+      "value": "1-3 within each group; set B L1118 has 1 and 2",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Three biological replicates per strain (paper 2.5); numbers from folder names (log-1..3, sta-1..3, L1118_1..3, Lsps_1..3). L1118_3 is omitted."
+    },
+    {
+      "location": "factor value[sample group] rows 1-141",
+      "value": "L1118 log phase, L1118 stationary phase, L1118, Lsps",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The two comparisons: Log vs Sta and L1118 vs Lsps."
+    },
+    {
+      "location": "comment[data file] rows 1-141",
+      "value": "<folder>/<n>.raw inside the two deposited zip archives (141 of 153 entries)",
+      "source_ids": [
+        "rawA",
+        "rawB"
+      ],
+      "evidence": "Set A folders (2016..._1118_*) are entries of 1118_Log_vs_sta.zip; Raw_1118_vs_sps/* are entries of Raw_1118_vs_sps.zip. Raw files exist only inside these archives, so no file URI. 12 deposited raw files are not written (see limitations)."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-141",
+      "value": "1..13 (MudPIT step); Lsps_2 1..11",
+      "source_ids": [
+        "rawA",
+        "rawB",
+        "searchB"
+      ],
+      "evidence": "Method name and acquisition time in the headers of all 153 deposited raw files: 031115_MudPIT_first, _10, _15, _20, _25, _30, _35, _40, _45, _50, _60, _Last, _wash are steps 1-13, acquired consecutively. File number equals step number in all kept files except Lsps_3/14.raw: it is the _Last run (step 12) that follows step 11 (11-12 10:51), before the wash 13.raw (12:41). Not written: Lsps_1/14.raw (second wash after 13.raw); Lsps_2/12.raw (_Last, 54 kB, acquired 11-09, ten days after steps 1-11); Lsps_3/12.raw (second _Last, acquired 11-10, before this series began) and Lsps_3/15.raw (second _first, acquired 11-09)."
+    },
+    {
+      "location": "comment[fractionation method] rows 1-141",
+      "value": "SCX (MudPIT)",
+      "source_ids": [
+        "rawA",
+        "rawB"
+      ],
+      "evidence": "Raw header methods 031115_MudPIT_* (salt-step series) in both archives; set A acquisition folder named '240 ug_SCX'. Rows of L1118_3, which have no MudPIT method, are not written."
+    },
+    {
+      "location": "comment[label] rows 1-141",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "NSAF label-free quantification (paper figure 2)."
+    },
+    {
+      "location": "comment[instrument] rows 1-141",
+      "value": "Set A: LTQ MS:1000447; Set B: Orbitrap Velos Pro MS:1003096",
+      "source_ids": [
+        "rawA",
+        "rawB",
+        "pride"
+      ],
+      "evidence": "Raw header of 20160920_1118_Sta-3/1.raw reads 'LTQ MS' (2016); header of Raw_1118_vs_sps/L1118_1/1.raw reads 'Orbitrap Velos Pro MS' (2018). PRIDE field says LTQ Orbitrap Velos; the paper says LTQ. Headers of one file per zip read; other files assumed the same.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap Velos"
+          },
+          {
+            "source_id": "rawA",
+            "value": "LTQ"
+          },
+          {
+            "source_id": "rawB",
+            "value": "Orbitrap Velos Pro"
+          }
+        ],
+        "chosen": "Set A: LTQ MS:1000447; Set B: Orbitrap Velos Pro MS:1003096",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap Velos"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Raw headers outrank the archive field; the two zips were acquired on different instruments."
+      }
+    },
+    {
+      "location": "comment[dissociation method] rows 1-141",
+      "value": "collision-induced dissociation",
+      "source_ids": [
+        "rawA",
+        "rawB"
+      ],
+      "evidence": "Raw headers: Activation Type CID."
+    },
+    {
+      "location": "comment[collision energy] rows 1-141",
+      "value": "35 NCE",
+      "source_ids": [
+        "rawA",
+        "rawB"
+      ],
+      "evidence": "Raw headers: Normalized Coll. Energy 35.0, activation Q 0.25, 30 ms."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-141",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "rawA",
+        "rawB"
+      ],
+      "evidence": "Raw header: 6 scan events with dynamic exclusion enabled (top-5 style method)."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-141",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "One microgram trypsin (Promega) digestion overnight (paper 2.6; PRIDE sample protocol)."
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-141",
+      "value": "DTT",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "8 M urea and 5 mM DTT, 37 C 1 h."
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-141",
+      "value": "Iodoacetamide",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "15 mM iodoacetamide, 15 min in the dark."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-141",
+      "value": "Carbamidomethyl (C) fixed",
+      "source_ids": [
+        "paper",
+        "search"
+      ],
+      "evidence": "Inferred from the iodoacetamide step; ProLuCID parameters are not deposited. No variable modification is documented in DTASelect output, none written."
+    },
+    {
+      "location": "comment[sdrf version] rows 1-141",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification version for new SDRF."
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-141",
+      "value": "NT=sdrf-annotate;VV=v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Annotation workflow."
+    },
+    {
+      "location": "comment[sdrf template] rows 1-141",
+      "value": "ms-proteomics v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Template passed to build."
+    },
+    {
+      "location": "technology type rows 1-141",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Filled by build."
+    },
+    {
+      "location": "assay name rows 1-141",
+      "value": "file stems",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Derived by build from comment[data file]."
+    },
+    {
+      "location": "source name rows 1-141",
+      "value": "A_log_1..3, A_sta_1..3, B_L1118_1..2, B_Lsps_1..3",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One source per MudPIT series (zip folder). Folder L1118_3 is not a MudPIT series and is not written."
+    },
+    {
+      "location": "characteristics[sample group] rows 1-141",
+      "value": "L1118 log phase, L1118 stationary phase, L1118, Lsps",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Same value as the factor: the two comparisons Log vs Sta and L1118 vs Lsps."
+    }
+  ],
+  "limitations": [
+    "Whether the L1118 series of the sps comparison (set B) are the same cultures as the log or stationary series (set A) is not stated; they are separate sources.",
+    "Sampling day of the log and stationary series is not stated in the deposit (the paper compares day 2 with day 7); no day is written.",
+    "Precursor and fragment tolerances, variable modifications and the exact ProLuCID parameters are not deposited; tolerance columns are left out (convert-openms cannot read 'not available').",
+    "Technical replicates: none documented; the column is absent.",
+    "Organism is species-level because the PCC 7942 strain label is rejected by the validator.",
+    "The raw files are only available inside two zip archives (3.5 GB and 9.9 GB). Method names and acquisition times were read from the headers of all 153 raw files; instrument and fragmentation settings were read by the producer from one header per archive (the round-1 review reports reading all 153).",
+    "Not written: the 8 runs Raw_1118_vs_sps/L1118_3/1.raw-8.raw. Each is a separate 120 min single-gradient run with Method1_18ul (data folder 021818\\DAY7-1, search folder 9_day7_3), not a MudPIT step. Whether they are fractions or repeat injections of one preparation is not documented. The authors' search file L1118_3 includes all eight.",
+    "Not written: Lsps_1/14.raw, Lsps_2/12.raw, Lsps_3/12.raw, Lsps_3/15.raw (repeated or out-of-series step methods). Whether the authors' analysis used them as fractions or repeats is not documented. Their .sepr search files name Lsps_1 runs 1-13 (not 14), Lsps_2 runs 1-13 and Lsps_3 runs 1-15 (12 and 15 included).",
+    "Lsps_2 has steps 1-11 only, and 11.raw is small (9 MB); no _Last or _wash run of that series is deposited apart from the 54 kB 12.raw.",
+    "The authors' search names also include runs that are not deposited (L1118_1: 2-1, 3-1; Lsps_2: 13).",
+    "The PCC 7942 background is not in the SDRF: organism is species-level and strain holds L1118 / Lsps."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[growth phase]",
+      "reason": "Sampling day of log and stationary series not stated for the deposited files.",
+      "candidate_sources": [
+        "authors",
+        "paper supplement"
+      ]
+    },
+    {
+      "column": "comment[data file]",
+      "reason": "Replicate and fraction structure of the L1118_3 runs and of four repeated-step runs is unknown; their rows are omitted.",
+      "candidate_sources": [
+        "authors"
+      ]
+    },
+    {
+      "column": "characteristics[sample group]",
+      "reason": "The omitted L1118_3 runs come from a folder named DAY7-1, so the set B L1118 sample may be a day 7 culture; growth time of set B is not documented.",
+      "candidate_sources": [
+        "authors"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+$ parse_sdrf validate-sdrf -s PXD030282.sdrf.tsv -t ms-proteomics
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+ERROR: Term: Synechococcus elongatus PCC 7942 = FACHB-805 in column 'characteristics[organism]', is not found in the given ontology list ncbitaxon
+There were validation errors.
+exit code: 1
+
+$ sdrf-tools structure PXD030282.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD030282.sdrf.tsv -t2 (in work/oms)
+PROCESSING: ../../PXD030282.sdrf.tsv
+Factor columns: ['factor value[sample group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[growth phase]', 'characteristics[strain]']
+Conditions (4): dict_keys(['L1118 stationary phase', 'L1118 log phase', 'L1118', 'Lsps'])
+Files per condition: dict_values([39, 39, 34, 41])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 153 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 153 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 153 times.
+SUCCESS (WARNINGS=3): ../../PXD030282.sdrf.tsv
+exit code: 0
+$ sdrf-tools reconcile PXD030282.sdrf.tsv --record evidence/pride.json --accession PXD030282
+PXD030282: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+$ sdrf-tools rules PXD030282.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+=== round 2 (organism set to the species-level term: parse_sdrf rejects the strain label with ' = ')
+$ parse_sdrf validate-sdrf -s PXD030282.sdrf.tsv -t ms-proteomics
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure PXD030282.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD030282.sdrf.tsv -t2 (in work/oms)
+PROCESSING: ../../PXD030282.sdrf.tsv
+Factor columns: ['factor value[sample group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[growth phase]', 'characteristics[strain]']
+Conditions (4): dict_keys(['L1118 stationary phase', 'L1118 log phase', 'L1118', 'Lsps'])
+Files per condition: dict_values([39, 39, 34, 41])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 153 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 153 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 153 times.
+SUCCESS (WARNINGS=3): ../../PXD030282.sdrf.tsv
+exit code: 0
+$ sdrf-tools reconcile PXD030282.sdrf.tsv --record evidence/pride.json --accession PXD030282
+PXD030282: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+$ sdrf-tools rules PXD030282.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+=== round 3 (revision after review: 12 runs without an establishable fraction/replicate structure not written)
+$ sdrf-tools build --samples work/samples.tsv --technical work/technical.tsv --files work/files_scope.json -t ms-proteomics -o PXD030282.sdrf.tsv
+wrote PXD030282.sdrf.tsv: 141 rows x 27 columns
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD030282.sdrf.tsv -t ms-proteomics
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure PXD030282.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s ../../PXD030282.sdrf.tsv -t2
+PROCESSING: ../../PXD030282.sdrf.tsv
+Factor columns: ['factor value[sample group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[growth phase]', 'characteristics[strain]']
+Conditions (4): dict_keys(['L1118 stationary phase', 'L1118 log phase', 'L1118', 'Lsps'])
+Files per condition: dict_values([39, 39, 26, 37])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 141 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 141 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 141 times.
+SUCCESS (WARNINGS=3): ../../PXD030282.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools reconcile PXD030282.sdrf.tsv --record evidence/pride.json --accession PXD030282
+PXD030282: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+$ sdrf-tools rules PXD030282.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+$ sdrf-tools check PXD030282.sdrf.tsv
+Hallucination Report: PXD030282.sdrf.tsv
+  Terms checked:     10
+  Verified:          10
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD030282.evidence.json
+PXD030282.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 3
+exit code: 0
+
