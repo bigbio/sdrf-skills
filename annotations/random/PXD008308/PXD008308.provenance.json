@@ -1,0 +1,218 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD008308",
+  "artifact": "PXD008308.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T18:26:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g206610e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "bbc5c651f5fc4b062bc928c324b79646312a9d5e60d0c820b6b953c21a333443",
+      "evidence_sha256": "92db7cd046670934ef64b588d06a25452240c8bf59ac2403d7cc5c6172beea47"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:10:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g546af82",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "bbc5c651f5fc4b062bc928c324b79646312a9d5e60d0c820b6b953c21a333443",
+      "sha256_after": "bbc5c651f5fc4b062bc928c324b79646312a9d5e60d0c820b6b953c21a333443",
+      "evidence_sha256": "92db7cd046670934ef64b588d06a25452240c8bf59ac2403d7cc5c6172beea47",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "4ea8d2f72207a13646859808e4a83960750a0f83e424b2feae438ed206c579b7",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "organism",
+            "location": "characteristics[organism] rows 1-2",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "spiked_compound",
+            "location": "characteristics[spiked compound] column absent",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T19:27:36Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g6755f18",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "bbc5c651f5fc4b062bc928c324b79646312a9d5e60d0c820b6b953c21a333443",
+      "sha256_after": "8544519543a9e30598bec806278c107bc3b724eaa6fca7a0c1132b2673d73bd8",
+      "evidence_sha256": "9dbe8202cf093780718d9e036923891a933e7296f8e6559860c594c94692b0fb",
+      "changes": {
+        "columns": [
+          "characteristics[organism]",
+          "characteristics[strain]"
+        ],
+        "cells_changed": 4,
+        "runs": [
+          "Mic_Ctrl_.raw.zip",
+          "Mic_GAPDH.raw.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[organism]",
+            "from": "Paracoccidioides lutzii Pb01",
+            "to": "Paracoccidioides lutzii",
+            "cells": 2,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c7"
+            }
+          },
+          {
+            "column": "characteristics[strain]",
+            "from": "ATCC MYA-826",
+            "to": "Pb01 (ATCC MYA-826)",
+            "cells": 2,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c8"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "deferred"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "8544519543a9e30598bec806278c107bc3b724eaa6fca7a0c1132b2673d73bd8",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8519,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.6667,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.875,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8889,
+          "reserved.not_available": 0.1071
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "748ceab62210bc64fac95268ef555c08c8fd06e33307ff14c0217eb87bd226b2",
+        "evidence_sha256": "9dbe8202cf093780718d9e036923891a933e7296f8e6559860c594c94692b0fb"
+      },
+      "note": "round-1 repair: organism to the NCBITaxon label, Pb01 moved to strain; spiked compound not encoded (amounts differ), listed in limitations"
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:30:59Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g0766c60",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "8544519543a9e30598bec806278c107bc3b724eaa6fca7a0c1132b2673d73bd8",
+      "sha256_after": "8544519543a9e30598bec806278c107bc3b724eaa6fca7a0c1132b2673d73bd8",
+      "evidence_sha256": "9dbe8202cf093780718d9e036923891a933e7296f8e6559860c594c94692b0fb",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "b8edb1db87aa352f4f3c2f026c5773a681997f1937c5ad223487a93262bbbc50",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "spiked_compound",
+            "location": "characteristics[spiked compound] column absent",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease] rows 1-2",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "enrichment_process",
+            "location": "characteristics[enrichment process] rows 1-2",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "strain",
+            "location": "characteristics[strain] column",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "evidence manifest claims c5 and c19",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
