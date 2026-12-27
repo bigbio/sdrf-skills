@@ -1,0 +1,124 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD070583",
+  "artifact": "PXD070583.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T14:03:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "7c17d2b67622fc8cbb338bcd93dbe49aa4033384a519649bd1bf339bbc0ff0a9",
+      "evidence_sha256": "ef15cee60e5e130a2e91fc633de86f0832be703baf4122dce74c6c361c20f136",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "7c17d2b67622fc8cbb338bcd93dbe49aa4033384a519649bd1bf339bbc0ff0a9",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8056,
+          "completeness.acquisition": 0.6667,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.7778,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0044
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "be6de0bc43e11ad0a2f94ea31065d7664524a53b802f41ee2e8df4b928bf9b08",
+        "evidence_sha256": "ef15cee60e5e130a2e91fc633de86f0832be703baf4122dce74c6c361c20f136"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T14:41:54Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "7c17d2b67622fc8cbb338bcd93dbe49aa4033384a519649bd1bf339bbc0ff0a9",
+      "sha256_after": "7c17d2b67622fc8cbb338bcd93dbe49aa4033384a519649bd1bf339bbc0ff0a9",
+      "evidence_sha256": "ef15cee60e5e130a2e91fc633de86f0832be703baf4122dce74c6c361c20f136",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "d5582c2db597935ef0b23f18a7e0b2ac645162aa3bbd6dd8bcfe5e728cffec05",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "acquisition_date",
+            "location": "comment[acquisition date] GLU4 (MKI0104982_GLU4_4_G-E4_1_14244.d.zip)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] rows 1-15",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] rows 1-15",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[scan window lower limit], comment[scan window upper limit], comment[dissociation method], comment[ms2 mass analyzer] (missing), rows 1-15",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest claim c9",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest claims c8, c11",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

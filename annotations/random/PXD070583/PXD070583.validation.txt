@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD070583.sdrf.tsv -t ms-proteomics -t dia-acquisition --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD070583.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD070583.sdrf.tsv -t2
+PROCESSING: PXD070583.sdrf.tsv
+Factor columns: ['factor value[carbon source]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[sample material]', 'characteristics[strain or breed]']
+Conditions (3): dict_keys(['glucose', 'maltose', 'starch hydrolysate'])
+Files per condition: dict_values([5, 5, 5])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 15 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 15 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 15 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 15 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 15 times.
+SUCCESS (WARNINGS=5): PXD070583.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD070583.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD070583.sdrf.tsv --record evidence/pride.json --accession PXD070583
+PXD070583: every annotated value agrees with the deposit record.
+exit 0

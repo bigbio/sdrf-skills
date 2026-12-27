@@ -1,0 +1,236 @@
+{
+  "artifact_sha256": "7c17d2b67622fc8cbb338bcd93dbe49aa4033384a519649bd1bf339bbc0ff0a9",
+  "schema_version": 1,
+  "artifact": "PXD070583.sdrf.tsv",
+  "dataset": "PXD070583",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD070583"
+    },
+    {
+      "id": "pep",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD070583/peptide.xls"
+    },
+    {
+      "id": "pg",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD070583/protein.xls"
+    },
+    {
+      "id": "tdf",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD070583/MKI0104979_GLU1_1_G-E1_1_14241.d.zip"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "source name; characteristics[biological replicate]; characteristics[carbon source]; factor value[carbon source]; assay name, rows 1-15",
+      "value": "GLU/MAL/HYDRO, replicates 1-5",
+      "source_ids": [
+        "pride",
+        "pg"
+      ],
+      "evidence": "Three carbon sources with 5 biological replicates each; file names GLU1-5, MAL1-5, HYDRO1-5 match the Spectronaut column headers"
+    },
+    {
+      "id": "c2",
+      "location": "characteristics[organism]; characteristics[strain or breed], rows 1-15",
+      "value": "Galdieria sulphuraria SAG 108.79",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "projectDescription: Galdieria sulphuraria (strain SAG 108.79)"
+    },
+    {
+      "id": "c3",
+      "location": "characteristics[organism part]; characteristics[sample material], rows 1-15",
+      "value": "culture supernatant",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "sampleProcessingProtocol: 100 mL culture supernatant collected; secretome"
+    },
+    {
+      "id": "c4",
+      "location": "characteristics[disease], rows 1-15",
+      "value": "not applicable",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "algal culture, no disease"
+    },
+    {
+      "id": "c5",
+      "location": "characteristics[sampling time], rows 1-15",
+      "value": "day 3 glucose; day 4 maltose and hydrolysate",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "sampleProcessingProtocol: exponential phase day 3 (glucose), day 4 (hydrolysate, maltose)"
+    },
+    {
+      "id": "c6",
+      "location": "technology type; comment[label]; comment[fraction identifier]; comment[data file], rows 1-15",
+      "value": "label free, unfractionated",
+      "source_ids": [
+        "pride",
+        "pg"
+      ],
+      "evidence": "MaxLFQ label-free quantification; one .d.zip per sample"
+    },
+    {
+      "id": "c7",
+      "location": "comment[proteomics data acquisition method], rows 1-15",
+      "value": "Data-independent acquisition (diaPASEF)",
+      "source_ids": [
+        "pride",
+        "tdf"
+      ],
+      "evidence": "dataProcessingProtocol: DIA mode; analysis.tdf has DIA windows (method 13Da_66Win_073s.m)"
+    },
+    {
+      "id": "c8",
+      "location": "comment[instrument], rows 1-15",
+      "value": "timsTOF HT",
+      "source_ids": [
+        "tdf",
+        "pride"
+      ],
+      "evidence": "analysis.tdf GlobalMetadata InstrumentName = timsTOF HT (13 of 15 files read)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "tdf",
+            "locator": "GlobalMetadata InstrumentName",
+            "value": "timsTOF HT"
+          },
+          {
+            "source_id": "pride",
+            "locator": "dataProcessingProtocol",
+            "value": "timsTOF Ultra2"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "Q Exactive HF"
+          }
+        ],
+        "chosen": "timsTOF HT",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "timsTOF Ultra2"
+          },
+          {
+            "source_id": "pride",
+            "value": "Q Exactive HF"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c9",
+      "location": "comment[isolation window width]; comment[ms1 scan range], rows 1-15",
+      "value": "13 m/z windows; 300-1500 m/z",
+      "source_ids": [
+        "tdf",
+        "pride"
+      ],
+      "evidence": "analysis.tdf: 66 windows, all 13 Th; MzAcqRange 300-1500. PRIDE protocol states 100-1700 m/z",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "tdf",
+            "value": "300-1500 m/z"
+          },
+          {
+            "source_id": "pride",
+            "value": "100-1700 m/z"
+          }
+        ],
+        "chosen": "13 m/z windows; 300-1500 m/z",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "100-1700 m/z"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c10",
+      "location": "comment[acquisition date], rows 1-15",
+      "value": "2025-09-25",
+      "source_ids": [
+        "tdf"
+      ],
+      "evidence": "analysis.tdf AcquisitionDateTime for all 13 files read; HYDRO3 (HTTP 403) and GLU4 (connection reset) not read and left not available"
+    },
+    {
+      "id": "c11",
+      "location": "comment[cleavage agent details], rows 1-15",
+      "value": "Trypsin",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "digested overnight with trypsin 1:50"
+    },
+    {
+      "id": "c12",
+      "location": "comment[reduction reagent]; comment[alkylation reagent], rows 1-15",
+      "value": "TCEP; iodoacetamide",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "10 mM TCEP, 40 mM iodoacetamide"
+    },
+    {
+      "id": "c13",
+      "location": "comment[modification parameters], rows 1-15",
+      "value": "CAM (C) fixed; Oxidation (M), protein N-term acetyl variable",
+      "source_ids": [
+        "pep"
+      ],
+      "evidence": "Spectronaut EG.PrecursorId strings carry [Carbamidomethyl (C)], [Oxidation (M)], [Acetyl (Protein N-term)]; fixed/variable role follows the standard Spectronaut settings"
+    },
+    {
+      "id": "c14",
+      "location": "comment[sdrf version]; comment[sdrf template]; comment[sdrf annotation tool], rows 1-15",
+      "value": "v2.0.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "SDRF metadata"
+    }
+  ],
+  "limitations": [
+    "No publication is linked.",
+    "The .sne (446 MB) search settings were not read; fixed/variable roles are inferred from the modification strings in the peptide export.",
+    "Tolerances are not stated (XIC width only), so tolerance columns are omitted.",
+    "The deposited GS_secretome.sdrf.tsv was not used.",
+    "Collision energy is a mobility-dependent ramp (25.5-45.9 eV) and is not written.",
+    "HYDRO3 (HTTP 403) and GLU4 (connection reset) headers not read; acquisition date not available for those runs.",
+    "No organism template: red alga; templates ms-proteomics and dia-acquisition only."
+  ],
+  "unavailable": [
+    {
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD070583/MKI0104991_HYDRO3_13_G-F1_1_14253.d.zip",
+      "reason": "other",
+      "http_status": 403,
+      "note": "range request refused"
+    },
+    {
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD070583/MKI0104982_GLU4_4_G-E4_1_14244.d.zip",
+      "reason": "server-error",
+      "note": "connection reset"
+    }
+  ]
+}
