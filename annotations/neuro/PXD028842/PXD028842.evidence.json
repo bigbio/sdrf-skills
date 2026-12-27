@@ -1,0 +1,343 @@
+{
+  "artifact_sha256": "133dd901b7c7e9ea77e0d3fef27f786007554cae41ec5c831984003146a24939",
+  "schema_version": 1,
+  "artifact": "PXD028842.sdrf.tsv",
+  "dataset": "PXD028842",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD028842"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD028842/files"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1038/s41531-021-00249-9"
+    },
+    {
+      "id": "paperxml",
+      "kind": "publication",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8633286.1/PMC8633286.1.xml"
+    },
+    {
+      "id": "table",
+      "kind": "supplementary",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD028842/AnalysesToSamplesTable.xlsx"
+    },
+    {
+      "id": "params",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD028842/ProteinIDdata.zip"
+    },
+    {
+      "id": "zips",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD028842/Sample3_raw.zip"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name all rows",
+      "value": "Sample<n>",
+      "source_ids": [
+        "table"
+      ],
+      "evidence": "Column \"Sample, gender, class\" gives the sample number; one source per number (25)."
+    },
+    {
+      "location": "characteristics[organism] all rows",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE organism Homo sapiens; patients and controls."
+    },
+    {
+      "location": "characteristics[organism part] all rows",
+      "value": "cerebrospinal fluid",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "CSF samples by lumbar puncture."
+    },
+    {
+      "location": "characteristics[biological replicate] all rows",
+      "value": "1..n within disease group",
+      "source_ids": [
+        "table"
+      ],
+      "evidence": "Each sample number is one individual; numbered within Control (10), PD (10), MSA (5)."
+    },
+    {
+      "location": "characteristics[pooled sample] all rows",
+      "value": "not pooled",
+      "source_ids": [
+        "paper",
+        "table"
+      ],
+      "evidence": "Each analysis set belongs to one numbered participant."
+    },
+    {
+      "location": "characteristics[disease] all rows",
+      "value": "normal | Parkinson disease | multiple system atrophy",
+      "source_ids": [
+        "table",
+        "paper"
+      ],
+      "evidence": "Table class Control/PD/MSA per sample; controls are non-neurological controls free of neurological disease."
+    },
+    {
+      "location": "characteristics[material type] all rows",
+      "value": "organism part",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Body fluid sample (CSF)."
+    },
+    {
+      "location": "characteristics[depletion] all rows",
+      "value": "depletion",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "MARS-14 affinity column depleted the 14 most abundant proteins."
+    },
+    {
+      "location": "characteristics[sex] all rows",
+      "value": "male | female",
+      "source_ids": [
+        "table",
+        "paperxml"
+      ],
+      "evidence": "Sex per sample from the deposited table (M/F)."
+    },
+    {
+      "location": "characteristics[developmental stage] all rows",
+      "value": "adult",
+      "source_ids": [
+        "paperxml"
+      ],
+      "evidence": "Table 2: age at inclusion 58.9 +/- 6.8, 61.4 +/- 7.9, 59.4 +/- 7.8 years; adult patients. Cohort-level statement."
+    },
+    {
+      "location": "characteristics[individual] all rows",
+      "value": "Sample<n>",
+      "source_ids": [
+        "table"
+      ],
+      "evidence": "Deposited participant number."
+    },
+    {
+      "location": "assay name all rows",
+      "value": "file stem",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "Stem of the deposited .d folder."
+    },
+    {
+      "location": "technology type all rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "LC-MS/MS shotgun."
+    },
+    {
+      "location": "comment[data file] all rows",
+      "value": "<analysis>.d inside Sample<n>_raw.zip",
+      "source_ids": [
+        "zips",
+        "table"
+      ],
+      "evidence": "Central directory of each of the 25 zips lists 20 .d folders whose SAMPLE<n>_F<k> prefixes equal the table analysis names. The table names the archive of sample 28 Sample29_raw.zip; the deposit holds Sample28_raw.zip with SAMPLE28 folders."
+    },
+    {
+      "location": "comment[fraction identifier] all rows",
+      "value": "1-20",
+      "source_ids": [
+        "table",
+        "paper"
+      ],
+      "evidence": "Fraction column of the table; 20 high-pH RP fractions per sample."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "maXis method file has MSMSAuto precursor selection (data-dependent auto MS/MS)."
+    },
+    {
+      "location": "comment[instrument] all rows",
+      "value": "maXis 4G",
+      "source_ids": [
+        "zips",
+        "paper"
+      ],
+      "evidence": "microTOFQMaxAcquisition.method header: maXis 4G Method, configuration maXis4G; paper: maXis 4G ETD. PRIDE says maXis (family name)."
+    },
+    {
+      "location": "comment[cleavage agent details] all rows",
+      "value": "Trypsin",
+      "source_ids": [
+        "paper",
+        "params"
+      ],
+      "evidence": "Discovery: after tryptic digestion; MaxQuant special AAs KR. The Lys-C + trypsin protocol in the paper belongs to the SRM validation, not this dataset."
+    },
+    {
+      "location": "comment[label] all rows",
+      "value": "label free sample",
+      "source_ids": [
+        "paper",
+        "params"
+      ],
+      "evidence": "No isotope label; MaxQuant LFQ."
+    },
+    {
+      "location": "comment[dissociation method] all rows",
+      "value": "collision-induced dissociation",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "Q-TOF CID auto MS/MS in the method file (fragmentation mode 0, no ETD use in MS/MS settings); inferred."
+    },
+    {
+      "location": "comment[fractionation method] all rows",
+      "value": "High-pH reversed-phase chromatography (hpHRP)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "20 fractions by high pH reversed-phase C18 LC."
+    },
+    {
+      "location": "comment[fragment mass tolerance] all rows",
+      "value": "40 ppm",
+      "source_ids": [
+        "params"
+      ],
+      "evidence": "parameters.txt: MS/MS tol. (TOF) 40 ppm."
+    },
+    {
+      "location": "comment[modification parameters] all rows",
+      "value": "Carbamidomethyl C fixed; Acetyl protein N-term, Oxidation M, Deamidated N,Q variable",
+      "source_ids": [
+        "paper",
+        "pride",
+        "params"
+      ],
+      "evidence": "Paper and PRIDE list these. parameters.txt states only Carbamidomethyl (C) as fixed modification and names an Oxidation (M) site table; the variable modifications are not listed in it."
+    },
+    {
+      "location": "comment[acquisition date] all rows",
+      "value": "2015-03-11 .. 2015-04-08",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "CreationDateTime of SampleInfo.xml in each of the 500 .d folders."
+    },
+    {
+      "location": "comment[ms min mz] all rows",
+      "value": "50m/z",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "Mode_ScanBegin 50 in the method file."
+    },
+    {
+      "location": "comment[ms max mz] all rows",
+      "value": "2200m/z",
+      "source_ids": [
+        "zips"
+      ],
+      "evidence": "Mode_ScanEnd 2200 in the method file."
+    },
+    {
+      "location": "comment[sdrf version] all rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification version."
+    },
+    {
+      "location": "comment[sdrf template] all rows",
+      "value": "ms-proteomics 2.0.0, human 1.1.0, clinical-metadata 1.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Templates used."
+    },
+    {
+      "location": "comment[sdrf annotation tool] all rows",
+      "value": "sdrf-skills v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Annotation tool."
+    },
+    {
+      "location": "factor value[disease] all rows",
+      "value": "as characteristics[disease]",
+      "source_ids": [
+        "table",
+        "paper"
+      ],
+      "evidence": "Compared groups."
+    },
+    {
+      "location": "characteristics[sex] PD rows",
+      "value": "6 male / 4 female",
+      "source_ids": [
+        "table",
+        "paperxml"
+      ],
+      "evidence": "Per-sample table versus group count in Table 2.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "table",
+            "value": "6 male / 4 female"
+          },
+          {
+            "source_id": "paperxml",
+            "value": "7 male / 3 female"
+          }
+        ],
+        "chosen": "6 male / 4 female",
+        "rejected": [
+          {
+            "source_id": "paperxml",
+            "value": "7 male / 3 female"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The per-sample deposited table maps each file set to a sex; the group count does not identify samples."
+      }
+    }
+  ],
+  "limitations": [
+    "Individual ages are not published (only group mean +/- SD), so characteristics[age] is not available.",
+    "The paper Table 2 gives discovery sex counts PD 7/3 (men/women); the deposited per-sample table gives 6 male and 4 female PD samples (control 6/4 and MSA 3/2 agree). The per-sample table is used.",
+    "Precursor mass tolerance is not stated in the paper, the record or parameters.txt; left out.",
+    "The variable modifications rest on the paper and PRIDE; parameters.txt does not list them.",
+    "Method file was read from one run (SAMPLE3_F10); all 500 SampleInfo.xml files name the same MS method file.",
+    "Dissociation method is inferred from the Q-TOF method.",
+    "comment[data file] names .d folders inside the per-sample zip archives; no comment[file uri] column (not in the templates)."
+  ]
+}
