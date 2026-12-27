@@ -1,0 +1,229 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD075636.sdrf.tsv",
+ "artifact_sha256": "50e1fa3c4a2160b300400e75f153dee4859476588895aba185294f7303482430",
+ "dataset": "PXD075636",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD075636"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD075636/files"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1210/endocr/bqag073"
+  },
+  {
+   "id": "cello",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0398"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD075636/Ctrl_Egr1_1.raw"
+  },
+  {
+   "id": "pg",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD075636/Pulldown-proteinGroups.renamed.3br.txt"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "characteristics[organism], characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name], characteristics[cell type], characteristics[material type] all rows",
+   "value": "LbetaT2 mouse gonadotrope",
+   "source_ids": [
+    "paper",
+    "cello",
+    "pride"
+   ],
+   "evidence": "LbetaT2 cells, Cellosaurus CVCL_0398."
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism part], characteristics[sex], characteristics[disease], characteristics[age], characteristics[developmental stage] all rows",
+   "value": "pituitary gland; female; not available",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus: derived from pituitary gland, female, age unspecified."
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[subcellular fraction] all rows",
+   "value": "nucleus",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Nuclear extracts."
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[enrichment process], characteristics[enrichment method], characteristics[affinity bait], factor value[affinity bait] all rows",
+   "value": "DNA pulldown or co-IP; four baits",
+   "source_ids": [
+    "paper",
+    "pride",
+    "raw"
+   ],
+   "evidence": "_LH/_FSH biotinylated promoter pulldowns, _Egr1/_cFos immunoprecipitations; embedded sample names of the IP runs agree (for example 'No Tx EGR1')."
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[treatment], factor value[treatment] all rows",
+   "value": "GnRH 10 nM 2 h or vehicle",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "GnRH_/Ctrl_ file prefix."
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "Three independent experiments; replicate number in file name."
+  },
+  {
+   "id": "c7",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No labelling."
+  },
+  {
+   "id": "c8",
+   "location": "comment[instrument], comment[proteomics data acquisition method], comment[dissociation method], comment[collision energy], comment[ms1 scan range], comment[ms2 mass analyzer] all rows",
+   "value": "Orbitrap Fusion; DDA; CID or HCD per run; 35%; 375-1500; ion trap",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Embedded method of all 24 raw headers: UM_250min_CID.meth for replicates 1-2 of the pulldowns, UM_250min_HCD.meth for the rest; MS1 Orbitrap, MS2 ion trap, 35%."
+  },
+  {
+   "id": "c9",
+   "location": "comment[cleavage agent details], comment[precursor mass tolerance] all rows",
+   "value": "Trypsin; 6 ppm",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "MaxQuant 2.1.4.0 settings as stated."
+  },
+  {
+   "id": "c10",
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "pride",
+    "raw"
+   ],
+   "evidence": "Paper and PRIDE state 10 ppm; all 24 embedded methods record ion-trap MS2 (rapid scan), which a 10 ppm fragment tolerance does not describe; no parameter file is deposited.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "10 ppm"
+     },
+     {
+      "source_id": "pride",
+      "value": "10 ppm"
+     },
+     {
+      "source_id": "raw",
+      "value": "ion-trap MS2, no ppm tolerance stated"
+     }
+    ],
+    "chosen": "not available",
+    "status": "unresolved",
+    "rule": "search",
+    "note": "The MaxQuant mqpar.xml of the analysis would settle which fragment tolerance was applied."
+   }
+  },
+  {
+   "id": "c11",
+   "location": "characteristics[strain or breed] all rows",
+   "value": "C57BL/6 x BALB/c",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Cellosaurus CVCL_0398, CC Breed/subspecies: C57BL/6 x BALB/c transgenic."
+  },
+  {
+   "id": "c12",
+   "location": "comment[technical replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "One raw file per sample."
+  },
+  {
+   "id": "c13",
+   "location": "comment[modification parameters] all rows",
+   "value": "Oxidation M variable",
+   "source_ids": [
+    "pg"
+   ],
+   "evidence": "proteinGroups has Oxidation (M) site columns; no other modification is stated."
+  },
+  {
+   "id": "c14",
+   "location": "comment[fractionation method] all rows",
+   "value": "SDS-PAGE",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Each sample was run on a gel and its lane excised; one raw file per lane."
+  },
+  {
+   "id": "meta",
+   "location": "source name, assay name, technology type, comment[data file], comment[file uri], comment[fraction identifier], comment[technical replicate], comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "structural",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "File names from the PRIDE file list; source and assay names derive from them; version, template and tool stamps follow the specification."
+  }
+ ],
+ "limitations": [
+  "No alkylation or fixed modification is stated anywhere; carbamidomethylation is not recorded although in-gel protocols usually include it.",
+  "The stated 10 ppm fragment tolerance does not fit ion-trap MS2 spectra, so comment[fragment mass tolerance] is left out (the OpenMS converter cannot read not available there).",
+  "The embedded sample names of the DNA pulldown runs (RR1-RR5) do not name the condition; the deposited file names are used.",
+  "The deposited sample_metadata.xlsx was not used as evidence: its organism part and cell type accessions increase row by row.",
+  "Replicates were acquired between 2020 and 2021 with two fragmentation methods, confounded with replicate in the pulldowns."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[fragment mass tolerance]",
+   "reason": "paper and PRIDE say 10 ppm, the raw methods say ion-trap MS2"
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "fixed modifications unreported"
+  }
+ ]
+}

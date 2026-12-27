@@ -1,0 +1,35 @@
+$ parse_sdrf validate-sdrf -s PXD075636.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines --use_ols_cache_only
+WARNING: Term: vehicle (PBS), 2 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: GnRH 10 nM, 2 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: NT=SDS polyacrylamide gel electrophoresis;AC=PRIDE:0000568 in column 'comment[fractionation method]', is not found in the given ontology list pride
+WARNING: Term: C57BL/6 x BALB/c in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 5 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD075636.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD075636.sdrf.tsv -t2
+PROCESSING: ../../PXD075636.sdrf.tsv
+Factor columns: ['factor value[affinity bait]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[age]', 'characteristics[enrichment method]', 'characteristics[subcellular fraction]']
+Conditions (8): dict_keys(['anti-Egr1 antibody (sc-110)|vehicle (PBS), 2 h', 'FSHbeta promoter DNA|vehicle (PBS), 2 h', 'LHbeta promoter DNA|vehicle (PBS), 2 h', 'anti-cFOS antibody (sc-253)|vehicle (PBS), 2 h', 'anti-Egr1 antibody (sc-110)|GnRH 10 nM, 2 h', 'FSHbeta promoter DNA|GnRH 10 nM, 2 h', 'LHbeta promoter DNA|GnRH 10 nM, 2 h', 'anti-cFOS antibody (sc-253)|GnRH 10 nM, 2 h'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3])
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 24 times.
+SUCCESS (WARNINGS=1): ../../PXD075636.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD075636.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD075636.sdrf.tsv --record evidence/pride.json --accession PXD075636
+PXD075636: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD075636.evidence.json
+PXD075636.evidence.json: valid evidence-manifest
+conflicts: 1 (1 unresolved: 'comment[fragment mass tolerance]'); uncertainties: 2
+exit 0
+$ sdrf-tools manifest-coverage PXD075636.sdrf.tsv PXD075636.evidence.json
+Manifest covers every column with a value (31 column(s)).
+exit 0
