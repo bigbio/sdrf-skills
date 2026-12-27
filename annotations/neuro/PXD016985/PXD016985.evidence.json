@@ -1,0 +1,580 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD016985.sdrf.tsv",
+ "artifact_sha256": "ea981760623014d35d2254f1815416d0413ab24c0cc317122149d6f57a8e2326",
+ "dataset": "PXD016985",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "87f460208d61309c1f52d0664a5cc6747d8ba1095917933ace0046f96ecb07e3"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "a42e67100e4e2b6f9983809bf2f945dda80c31470b3922b54a438c50ef92a0c9"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "06a55913b8f327dc1eed1785896d66ec9a129812abb465450bf418c5e82bf183"
+  },
+  {
+   "id": "si",
+   "kind": "supplementary",
+   "location": "evidence/supp/pr1c00653_si_001.pdf",
+   "sha256": "dcba74d33351f88a5345833de8a09b6ea8af32b6a65ed182feead5af307a0d63"
+  },
+  {
+   "id": "si-s4",
+   "kind": "supplementary",
+   "location": "evidence/supp/pr1c00653_si_002.xlsx",
+   "sha256": "be232ddbb4f22238bf40c4ba4585231c57bc73bb413c3ab617b122d553a0b542"
+  },
+  {
+   "id": "si-s5",
+   "kind": "supplementary",
+   "location": "evidence/supp/pr1c00653_si_003.xlsx",
+   "sha256": "d3830d947c9f2f90117294f55bd5a30f5811dd0a91316b80650e74a790714525"
+  },
+  {
+   "id": "si-s6",
+   "kind": "supplementary",
+   "location": "evidence/supp/pr1c00653_si_004.xlsx",
+   "sha256": "b3e715b7efe575f02a22144cdbcee02ac29c1a3f9c07cb048d990502a0c6f888"
+  },
+  {
+   "id": "si-s7",
+   "kind": "supplementary",
+   "location": "evidence/supp/pr1c00653_si_005.xlsx",
+   "sha256": "35530e9e1ee60336d143db3ddd760af44841614c0081d8f2a91e0c5f2ae91cb9"
+  },
+  {
+   "id": "msf",
+   "kind": "search-output",
+   "location": "evidence/msf_workflows/ (Workflows and WorkflowInputFiles tables of 51 deposited .msf, read by HTTP range)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "evidence/raw_metadata.json (header date and embedded instrument method, merged with msf input-file table)",
+   "sha256": "43fa97b9b918f7ef2ec961cb49fbdb638bee95ea78eb9c5d65e1469e5e702bdf"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-1024 except rows 25-32, 57-64, 89-96, 121-128, 153-160",
+   "value": "PD1mo-1..9, PD6mo-1..7, PDS-1..8, WT1mo-1..8",
+   "source_ids": [
+    "si",
+    "pride",
+    "msf",
+    "files"
+   ],
+   "evidence": "Mouse identifiers of SI Figure S1 and Tables S1-S2. Data file names map Park_1mo_N/Park1mo-N to PD1mo-N, Park_6mo_N to PD6mo-N, Park_Syptm_N/Park_syptm_N to PDS-N, Aging_1mo_N to WT1mo-N; the instrument groups listed per mouse in the PRIDE protocol are consistent with this. The mouse named by the msf files and their input lists (matched to deposited files by exact byte size where the local names differ) agrees, except for the E3 runs of PD1mo-1 to PD1mo-5 (claim source-name-pd1mo-e3).",
+   "id": "source-name"
+  },
+  {
+   "id": "source-name-pd1mo-e3",
+   "location": "source name rows 25-32, 57-64, 89-96, 121-128, 153-160 (runs Park_1mo_1..5_E3_ID47166..47170)",
+   "value": "Park_1mo_1_E3_ID47166=PD1mo-1; Park_1mo_2_E3_ID47167=PD1mo-2; Park_1mo_3_E3_ID47168=PD1mo-3; Park_1mo_4_E3_ID47169=PD1mo-4; Park_1mo_5_E3_ID47170=PD1mo-5",
+   "source_ids": [
+    "files",
+    "msf"
+   ],
+   "evidence": "Deposited file names give each E3 run the same mouse number as its E1/E2 runs. The deposited .msf files of four PD1mo searches combine E1/E2 of one mouse with an E3 file that is, by exact byte size, the deposited E3 file of another mouse.",
+   "locators": {
+    "msf": "WorkflowInputFiles table (FileName, FileSize) of the Park_1mo_{1,2,3,5} E msf",
+    "files": "PRIDE file names and FTP Content-Length"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "Park_1mo_1_E3_ID47166=PD1mo-1; Park_1mo_2_E3_ID47167=PD1mo-2; Park_1mo_3_E3_ID47168=PD1mo-3; Park_1mo_4_E3_ID47169=PD1mo-4; Park_1mo_5_E3_ID47170=PD1mo-5"
+     },
+     {
+      "source_id": "msf",
+      "value": "PD1mo-1 search: Park_1mo_5_E3_ID47170; PD1mo-2 search: Park_1mo_1_E3_ID47166; PD1mo-3 search: Park_1mo_4_E3_ID47169; PD1mo-5 search: Park_1mo_3_E3_ID47168; PD1mo-4 search msf not on FTP"
+     }
+    ],
+    "chosen": "Park_1mo_1_E3_ID47166=PD1mo-1; Park_1mo_2_E3_ID47167=PD1mo-2; Park_1mo_3_E3_ID47168=PD1mo-3; Park_1mo_4_E3_ID47169=PD1mo-4; Park_1mo_5_E3_ID47170=PD1mo-5",
+    "rejected": [
+     {
+      "source_id": "msf",
+      "value": "PD1mo-1 search: Park_1mo_5_E3_ID47170; PD1mo-2 search: Park_1mo_1_E3_ID47166; PD1mo-3 search: Park_1mo_4_E3_ID47169; PD1mo-5 search: Park_1mo_3_E3_ID47168; PD1mo-4 search msf not on FTP"
+     }
+    ],
+    "rule": "design",
+    "status": "unresolved",
+    "note": "The value follows the file names against a result-table source. Reason: reporter-ion profiles (ReporterQuanResults, sampled leaf pages; each spectrum's 8 channels 113-121 divided by their mean, then averaged per input file) fit the file-name mapping. ID47170 in the PD1mo-1 msf = 1.04 1.07 1.39 1.37 0.80 0.81 0.74 0.77, PD1mo-5 E1 = 1.05 1.07 1.41 1.40 0.80 0.80 0.71 0.76. ID47166 in the PD1mo-2 msf = 1.37 1.12 1.25 1.07 0.88 0.82 0.82 0.67, PD1mo-1 E1 = 1.37 1.12 1.29 1.06 0.86 0.82 0.80 0.67. ID47168 in the PD1mo-5 msf = 1.35 1.34 0.89 0.75 1.14 0.89 0.71 0.92, PD1mo-3 E1 = 1.40 1.40 0.88 0.69 1.20 0.87 0.65 0.91. ID47169 in the PD1mo-3 msf = 1.01 1.32 0.96 1.25 0.92 0.69 0.94 0.89 matches none of the E1 profiles of mice 1, 2, 3 or 5; it is assigned to PD1mo-4 by file name and exclusion, with no enriched E1 reference for that mouse in the msf files. ID47167 (PD1mo-2) is not on FTP, appears in none of the inspected msf input lists and rests on the file name only. This comparison is a consistency check, not the source of the value."
+   }
+  },
+  {
+   "location": "assay name rows 1-1024",
+   "value": "data file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One assay per raw file, shared by its 8 channels."
+  },
+  {
+   "location": "technology type rows 1-1024",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride",
+    "spec"
+   ],
+   "evidence": "LC-MS/MS study."
+  },
+  {
+   "location": "characteristics[organism] rows 1-1024",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organism and Methods."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-1024",
+   "value": "brain",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Brains removed and lysed."
+  },
+  {
+   "location": "characteristics[material type] rows 1-1024",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Brain tissue cell lysates."
+  },
+  {
+   "location": "characteristics[sex] rows 1-1024",
+   "value": "female",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "All A53T and WT mice were females."
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-1024",
+   "value": "B6.Cg-Tg(Prnp-SNCA*A53T)23Mkle/J; C57BL/6J",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: strain of the A53T and WT mice."
+  },
+  {
+   "location": "characteristics[genotype] rows 1-1024",
+   "value": "Tg(Prnp-SNCA*A53T)23Mkle; wild type genotype",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Transgenic A53T human alpha-synuclein versus wild type C57BL/6J."
+  },
+  {
+   "location": "characteristics[disease] rows 1-1024",
+   "value": "Parkinson disease; normal",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Transgenic mice are the PD mouse model (called PD mice at all three time points, including presymptomatic 1 and 6 months); WT mice are healthy controls."
+  },
+  {
+   "location": "characteristics[age] rows 1-1024",
+   "value": "1M; 6M; 9M-16M",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Euthanized at 1 month, 6 months, or on becoming symptomatic at 9 to 16 months. The per-mouse age of symptomatic mice is not stated, so the range is given."
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-1024",
+   "value": "adult; not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Inferred from age for mice of 6 months and older; not stated for 1-month mice."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-1024",
+   "value": "1-9",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "Index in the mouse identifier."
+  },
+  {
+   "location": "characteristics[sample material] rows 1-1024",
+   "value": "methionine-containing peptide-enriched fraction; non-enriched peptide fraction",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Combined iTRAQ sample was desalted (non-enriched) and an aliquot enriched for methionine peptides (Pi3 kit); E1-E3 and NE in file names; paper: 3 runs of enriched and 1 of non-enriched per mouse."
+  },
+  {
+   "location": "characteristics[guanidinium chloride concentration] rows 1-1024",
+   "value": "0.8 M; 1.1 M; 1.2 M; 1.4 M; 1.6 M; 1.8 M; 2.0 M; 2.5 M",
+   "source_ids": [
+    "si",
+    "paper"
+   ],
+   "evidence": "Figure S1 gives the reporter used for each concentration for every mouse, including the permuted orders of PD1mo-6..9, PD6mo-4, -6 and -7."
+  },
+  {
+   "location": "comment[label] rows 1-1024",
+   "value": "ITRAQ113-ITRAQ121",
+   "source_ids": [
+    "si",
+    "paper"
+   ],
+   "evidence": "iTRAQ 8-plex, one set per mouse, channel by concentration from Figure S1."
+  },
+  {
+   "location": "comment[technical replicate] rows 1-1024",
+   "value": "1-3",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Three technical replicate runs of the enriched sample (E1-E3), one of the non-enriched."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-1024",
+   "value": "1 non-enriched; 2 enriched",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Annotation convention, not chromatographic fractions: separates the non-enriched and enriched preparations of one combined sample."
+  },
+  {
+   "location": "comment[data file] rows 1-1024",
+   "value": "128 raw files",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "PRIDE file list; 19 of them are listed by the API but absent from the FTP directory."
+  },
+  {
+   "location": "comment[instrument] rows 1-1024",
+   "value": "Q Exactive HF; Orbitrap Fusion; Orbitrap Fusion Lumos",
+   "source_ids": [
+    "raw",
+    "msf",
+    "paper",
+    "si",
+    "pride"
+   ],
+   "evidence": "Raw headers and msf input-file tables. PDS-1..5 (FSN20560 files) were acquired on an Orbitrap Fusion Lumos although paper and PRIDE sample processing protocol name a Q Exactive HF (SI: Q Exactive). Five files without either record take the instrument of their sibling runs (inferred).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Orbitrap Fusion Lumos"
+     },
+     {
+      "source_id": "msf",
+      "value": "Orbitrap Fusion Lumos"
+     },
+     {
+      "source_id": "paper",
+      "value": "Q Exactive HF"
+     },
+     {
+      "source_id": "si",
+      "value": "Q Exactive"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "chosen": "Q Exactive HF; Orbitrap Fusion; Orbitrap Fusion Lumos",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "Q Exactive HF"
+     },
+     {
+      "source_id": "si",
+      "value": "Q Exactive"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Applies to PDS-1..5 only; the raw headers are the acquisition record."
+   }
+  },
+  {
+   "location": "comment[collision energy] rows 1-1024",
+   "value": "30% NCE; 40% NCE; 38% NCE; not available",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Embedded methods of read headers: HF nce 30, Fusion 40 (also in Methods), Lumos 38. Files whose header was not read take the value of their instrument (inferred); 4 files absent from FTP are not available."
+  },
+  {
+   "location": "comment[acquisition date] rows 1-1024",
+   "value": "2016-01-29 to 2019-06-07; not available",
+   "source_ids": [
+    "raw",
+    "msf"
+   ],
+   "evidence": "Raw header creation date or msf input-file date (they agree where both exist)."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-1024",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "paper",
+    "pride",
+    "raw",
+    "msf"
+   ],
+   "evidence": "HCD."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-1024",
+   "value": "orbitrap",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "Fragments analyzed in the Orbitrap; Fusion and Lumos methods say Detector Type = Orbitrap."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-1024",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Data-dependent MS/MS."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-1024",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "msf"
+   ],
+   "evidence": "Methods: digested with trypsin; msf enzyme Trypsin (Full)."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-1024",
+   "value": "Tris(2-carboxyethyl)phosphine (TCEP)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Disulfides reduced with 5 mM TCEP, both protocols.",
+   "id": "reduction"
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-1024",
+   "value": "Methyl methanethiosulfonate (MMTS)",
+   "source_ids": [
+    "paper",
+    "msf"
+   ],
+   "evidence": "MMTS; msf static Methylthio.",
+   "id": "alkylation"
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-1024",
+   "value": "10 ppm",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "msf and Methods."
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-1024",
+   "value": "0.02 Da",
+   "source_ids": [
+    "msf",
+    "paper",
+    "pride"
+   ],
+   "evidence": "All 51 msf use 0.02 Da; Methods and PRIDE say 0.6 Da.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "msf",
+      "value": "0.02 Da"
+     },
+     {
+      "source_id": "paper",
+      "value": "0.6 Da"
+     },
+     {
+      "source_id": "pride",
+      "value": "0.6 Da"
+     }
+    ],
+    "chosen": "0.02 Da",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "0.6 Da"
+     },
+     {
+      "source_id": "pride",
+      "value": "0.6 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1-1024",
+   "value": "Methylthio C fixed; iTRAQ8plex K and N-term fixed; Oxidation M, Deamidated N/Q, Acetyl protein N-term variable",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "All 51 msf agree. Methods also name arginine deamidation and omit protein N-terminal acetylation."
+  },
+  {
+   "location": "comment[modification parameters] deamidation target, rows 1-1024",
+   "value": "N,Q",
+   "source_ids": [
+    "msf",
+    "paper",
+    "pride"
+   ],
+   "evidence": "msf DynamicModification Deamidated (N, Q).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "msf",
+      "value": "N,Q"
+     },
+     {
+      "source_id": "paper",
+      "value": "N,Q,R"
+     },
+     {
+      "source_id": "pride",
+      "value": "N,Q,R"
+     }
+    ],
+    "chosen": "N,Q",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "N,Q,R"
+     },
+     {
+      "source_id": "pride",
+      "value": "N,Q,R"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[sample preparation batch] rows 1-1024",
+   "value": "TCEP quench, filter-aided sample preparation; methionine quench, trichloroacetic acid precipitation",
+   "source_ids": [
+    "si",
+    "paper"
+   ],
+   "evidence": "SI Table S1/S2 footnotes assign each mouse to a protocol."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-1024",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-1024",
+   "value": "ms-proteomics v2.0.0; vertebrates v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates used."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-1024",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool used."
+  },
+  {
+   "location": "factor value[genotype] rows 1-1024",
+   "value": "as characteristics[genotype]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "factor value[age] rows 1-1024",
+   "value": "as characteristics[age]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "factor value[guanidinium chloride concentration] rows 1-1024",
+   "value": "as characteristics",
+   "source_ids": [
+    "paper",
+    "si"
+   ],
+   "evidence": "SPROX denaturant series."
+  }
+ ],
+ "limitations": [
+  "19 raw files and 13 msf files listed by the PRIDE API are not in the FTP directory; the SDRF lists all 128 raw files of the record.",
+  "Instrument of Park1mo-7_NE, Park_syptm_7_NE, Park_1mo_2_E3, Park_Syptm_2_E3 and Park_Syptm_3_E3 is inferred from sibling runs.",
+  "Collision energy of files without a header read is inferred from the instrument method; for the 4 files absent from FTP it is not available.",
+  "Age of each symptomatic mouse (9-16 months) is not assigned to an identifier.",
+  "Disease value Parkinson disease is given to transgenic mice also at presymptomatic ages (1 and 6 months).",
+  "comment[fraction identifier] 1/2 is a convention for non-enriched/enriched preparations.",
+  "The PRIDE record also describes 6-month and 18-month WT data from an earlier study; no files of them are in this deposit.",
+  "Developmental stage of 1-month mice is not stated.",
+  "The deposited .msf files of the PD1mo-1, -2, -3 and -5 searches attach the E3 run of another mouse (ID47170, ID47166, ID47169, ID47168) than the file names do; the source name of the 40 E3 rows of PD1mo-1..5 follows the file names (unresolved conflict). Reporter-ion profiles support this for ID47166, ID47168 and ID47170; ID47169 rests on the file name and exclusion, ID47167 (not on FTP) on the file name only. Published per-mouse results that used those searches may have mixed E3 runs between mice.",
+  "SI Tables S4-S7 (si_002 to si_005): headers and first rows read only; they hold per-peptide denaturation and statistics data keyed by mouse identifier and are not used for any SDRF value."
+ ],
+ "uncertainties": [
+  {
+   "column": "source name",
+   "reason": "E3 runs of PD1mo-1..5: deposited .msf search inputs group them with other mice than the file names do.",
+   "candidate_sources": [
+    "files",
+    "msf"
+   ]
+  }
+ ]
+}
