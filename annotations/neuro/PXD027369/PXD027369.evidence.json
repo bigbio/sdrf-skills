@@ -1,0 +1,258 @@
+{
+  "artifact_sha256": "a3c39947ce8315d40c0f5c159b4e5ad30f12392a567ef2bc63a796161abe1134",
+  "schema_version": 1,
+  "artifact": "PXD027369.sdrf.tsv",
+  "dataset": "PXD027369",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD027369"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1021/acsomega.4c04712"
+    },
+    {
+      "id": "csv",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/10/PXD027369/Organoids_LSD_poteins.csv"
+    },
+    {
+      "id": "rar",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/10/PXD027369/Organoid_LSD1.rar"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/10/PXD027369/Organoid_LSD1.rar"
+    },
+    {
+      "id": "cvcl",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_F178"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "id": "design",
+      "location": "source name; characteristics[biological replicate]; comment[technical replicate]; comment[fraction identifier]; comment[data file]; assay name",
+      "value": "6 organoid samples (3 control, 3 LSD) x 2 technical replicates x 3 fractions",
+      "source_ids": [
+        "csv",
+        "rar",
+        "raw",
+        "paper"
+      ],
+      "evidence": "Protein table groups columns MB94-1/2, MB99-1/2, MB104-1/2 under CTR and MB92-1/2, MB97-1/2, MB102-1/2 under L10. RAR holds 36 raw folders JMN_<MB>_F01..F03_R001/R002; _HEADER.TXT inlet methods F_1_13p7 and F_3_50p0 match the discontinuous ACN steps 13/18/50%; paper: technical duplicates of biological triplicates."
+    },
+    {
+      "id": "lsd",
+      "location": "characteristics[treatment]; factor value[treatment]",
+      "value": "LSD 10 nM for 24 h; untreated",
+      "source_ids": [
+        "pride",
+        "csv",
+        "paper"
+      ],
+      "evidence": "PRIDE protocol: 24 h with 10 nM LSD, control only medium; table group label L10. The listed paper reports a 100 nM experiment and cites this accession with PXD037814.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol",
+            "value": "10 nM"
+          },
+          {
+            "source_id": "csv",
+            "locator": "group header L10",
+            "value": "10 nM"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods",
+            "value": "100 nM"
+          }
+        ],
+        "chosen": "LSD 10 nM for 24 h; untreated",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "100 nM"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "org",
+      "location": "characteristics[organism]",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Human iPSC-derived cerebral organoids."
+    },
+    {
+      "id": "part",
+      "location": "characteristics[organism part]",
+      "value": "brain",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Cerebral organoids are brain models; no organoid anatomy term."
+    },
+    {
+      "id": "sm",
+      "location": "characteristics[sample material]",
+      "value": "cerebral organoid",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "45-day-old human cerebral organoids."
+    },
+    {
+      "id": "dis",
+      "location": "characteristics[disease]",
+      "value": "normal",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "iPSC line from a healthy female donor."
+    },
+    {
+      "id": "line",
+      "location": "characteristics[cell line]; characteristics[cellosaurus accession]; characteristics[cellosaurus name]; characteristics[sex]; characteristics[age]",
+      "value": "GM23279A, CVCL_F178, female 36Y donor",
+      "source_ids": [
+        "paper",
+        "cvcl"
+      ],
+      "evidence": "Paper (same lab, data statement cites PXD027369): 'GM23279A, an hiPSC line from a healthy female donor'; Cellosaurus donor age 36Y."
+    },
+    {
+      "id": "tmpl",
+      "location": "technology type; comment[sdrf template]; comment[sdrf version]; comment[sdrf annotation tool]",
+      "value": "mass spectrometry; SDRF v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Templates and specification version."
+    },
+    {
+      "id": "acq",
+      "location": "comment[proteomics data acquisition method]; comment[dissociation method]; comment[ms1 scan range]",
+      "value": "DIA (HDMSE), CID in transfer cell, 50-2000 m/z",
+      "source_ids": [
+        "pride",
+        "paper",
+        "raw"
+      ],
+      "evidence": "_extern.inf of MB94 F01 R001 (HDMSE_54min): low/high energy functions, survey 50-2000, transfer CE 19-53 eV."
+    },
+    {
+      "id": "inst",
+      "location": "comment[instrument]",
+      "value": "SYNAPT G2-Si",
+      "source_ids": [
+        "raw",
+        "paper",
+        "pride"
+      ],
+      "evidence": "_HEADER.TXT 'SYNAPTG2-Si#UGA242'; paper says Synapt G2-Si; PRIDE lists Synapt MS."
+    },
+    {
+      "id": "enz",
+      "location": "comment[cleavage agent details]",
+      "value": "Trypsin",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "In-gel trypsin digestion."
+    },
+    {
+      "id": "frac",
+      "location": "comment[fractionation method]",
+      "value": "reversed-phase chromatography",
+      "source_ids": [
+        "paper",
+        "raw"
+      ],
+      "evidence": "First-dimension C18 column, discontinuous ACN steps, three fractions."
+    },
+    {
+      "id": "redalk",
+      "location": "comment[reduction reagent]; comment[alkylation reagent]",
+      "value": "DTT; iodoacetamide",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "DTT reduction, iodoacetamide alkylation."
+    },
+    {
+      "id": "label",
+      "location": "comment[label]",
+      "value": "label free sample",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Label-free."
+    },
+    {
+      "id": "mods",
+      "location": "comment[modification parameters]",
+      "value": "Carbamidomethyl fixed; Oxidation M variable",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Data processing protocol."
+    }
+  ],
+  "limitations": [
+    "The study describing the 10 nM experiment (Ornelas et al., Exp Neurol 2022, doi:10.1016/j.expneurol.2022.114148; preprint doi:10.1101/866814) was not read: the download of its PDF was denied by the session permission classifier (and bioRxiv answered 429 before that).",
+    "iPSC line, sex, age and disease come from the later paper listed on the PRIDE record, which describes a 100 nM experiment by the same group.",
+    "MB numbers are mapped to biological replicates 1-3 in ascending order within each group; pairing of control and LSD organoids by batch is not encoded.",
+    "comment[data file] names are Waters .raw folders inside Organoid_LSD1.rar (names read from the RAR headers), so comment[file uri] is omitted.",
+    "Collision energy is a high-energy ramp (transfer 19-53 eV; low energy trap 4 eV) that the column cannot express; left out.",
+    "Only two raw folders (MB94 F01 R001, MB102 F03 R002) had headers read.",
+    "Precursor and fragment tolerances are Progenesis ion-accounting defaults and not recorded: not available; parse_sdrf convert-openms stops on this file.",
+    "Developmental stage and cell type are not stated for the organoids."
+  ],
+  "unavailable": [
+    {
+      "location": "https://doi.org/10.1016/j.expneurol.2022.114148",
+      "reason": "other",
+      "note": "PDF download through Unpaywall denied by the session permission classifier; not retried by another route",
+      "columns": [
+        "characteristics[cell line]",
+        "characteristics[age]",
+        "characteristics[sex]",
+        "characteristics[treatment]"
+      ]
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[cell line]",
+      "reason": "taken from a paper reporting a different dose experiment of the same group",
+      "candidate_sources": [
+        "https://doi.org/10.1016/j.expneurol.2022.114148"
+      ]
+    }
+  ]
+}
