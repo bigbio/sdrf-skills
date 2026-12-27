@@ -1,0 +1,36 @@
+$ parse_sdrf validate-sdrf -s PXD056647.sdrf.tsv -t ms-proteomics -t plants -t dia-acquisition --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: positive control (agent not reported) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: cinnamon essential oil 6% in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: negative control (1% Tween 20) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+$ sdrf-tools structure PXD056647.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD056647.sdrf.tsv -t2
+PROCESSING: PXD056647.sdrf.tsv
+Factor columns: ['factor value[sample material]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[developmental stage]', 'characteristics[growth condition]', 'characteristics[age]']
+Conditions (6): dict_keys(['membrane fraction|positive control (agent not reported)', 'membrane fraction|cinnamon essential oil 6%', 'membrane fraction|negative control (1% Tween 20)', 'soluble fraction|positive control (agent not reported)', 'soluble fraction|cinnamon essential oil 6%', 'soluble fraction|negative control (1% Tween 20)'])
+Files per condition: dict_values([4, 4, 4, 4, 4, 4])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 24 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 48 times.
+SUCCESS (WARNINGS=2): PXD056647.sdrf.tsv
+exit code: 0
+$ sdrf-tools rules PXD056647.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+$ sdrf-tools reconcile PXD056647.sdrf.tsv --record evidence/pride.json --accession PXD056647
+PXD056647: every annotated value agrees with the deposit record.
+exit code: 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD056647.evidence.json
+PXD056647.evidence.json: valid evidence-manifest
+conflicts: 2 (0 unresolved); uncertainties: 2
+exit code: 0
+$ sdrf-tools manifest-coverage PXD056647.sdrf.tsv PXD056647.evidence.json
+Manifest covers every column with a value (26 column(s)).
+exit code: 0
