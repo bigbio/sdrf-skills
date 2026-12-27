@@ -1,0 +1,638 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD033844",
+  "artifact": "PXD033844.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T08:36:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb2b0b32",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "fbe23172f1464ae9022036943fcddd668783eb9e61f588e6d6c3141b984719ed",
+      "evidence_sha256": "85735e0de5a85ebf45e24115d7b9d86930c8fc4e9409f69f680a0ad00aa8c66c"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T09:05:20Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gc8b5030",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "fbe23172f1464ae9022036943fcddd668783eb9e61f588e6d6c3141b984719ed",
+      "sha256_after": "fbe23172f1464ae9022036943fcddd668783eb9e61f588e6d6c3141b984719ed",
+      "evidence_sha256": "85735e0de5a85ebf45e24115d7b9d86930c8fc4e9409f69f680a0ad00aa8c66c",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "e951dda49576203fdc03b550ee90e81ad0fa14faca7131e8794177463ecc18cf",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "file_mapping",
+            "location": "comment[associated data file] (column absent), all 12 rows; comment[data file] <run>_analysis.tdf_bin",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width] (columns absent), all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage] (column absent), all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[treatment], all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T09:08:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gbb13207",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "fbe23172f1464ae9022036943fcddd668783eb9e61f588e6d6c3141b984719ed",
+      "sha256_after": "e07085008d7fa3fbafd741b1e13ab527acd3a53260376880d835b94319499b1c",
+      "evidence_sha256": "155f9e7fd50da1b039c9ca4c9127934945405908263569f73ddb73b60c3244b9",
+      "changes": {
+        "columns": [
+          "characteristics[developmental stage]",
+          "characteristics[dose]",
+          "characteristics[exposure duration]",
+          "comment[sdrf template]",
+          "comment[scan window lower limit]",
+          "comment[scan window upper limit]",
+          "comment[isolation window width]",
+          "comment[associated data file]"
+        ],
+        "cells_changed": 96,
+        "runs": [
+          "camp1_analysis.tdf_bin",
+          "camp2_analysis.tdf_bin",
+          "camp3_analysis.tdf_bin",
+          "DMSO1_analysis.tdf_bin",
+          "DMSO2_analysis.tdf_bin",
+          "DMSO3_analysis.tdf_bin",
+          "Nar1_analysis.tdf_bin",
+          "Nar2_analysis.tdf_bin",
+          "Nar3_analysis.tdf_bin",
+          "Tor1_analysis.tdf_bin",
+          "Tor2_analysis.tdf_bin",
+          "Tor3_analysis.tdf_bin"
+        ],
+        "values": [
+          {
+            "column": "characteristics[developmental stage]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[developmental stage]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c35"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": null,
+            "to": "fetal stage",
+            "cells": 12,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c35"
+            }
+          },
+          {
+            "column": "characteristics[dose]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[dose]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c36"
+            }
+          },
+          {
+            "column": "characteristics[dose]",
+            "from": null,
+            "to": "0.1 uM",
+            "cells": 3,
+            "runs": [
+              "Nar1_analysis.tdf_bin",
+              "Nar2_analysis.tdf_bin",
+              "Nar3_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c36"
+            }
+          },
+          {
+            "column": "characteristics[dose]",
+            "from": null,
+            "to": "1 uM",
+            "cells": 3,
+            "runs": [
+              "camp1_analysis.tdf_bin",
+              "camp2_analysis.tdf_bin",
+              "camp3_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c36"
+            }
+          },
+          {
+            "column": "characteristics[dose]",
+            "from": null,
+            "to": "10 uM",
+            "cells": 3,
+            "runs": [
+              "Tor1_analysis.tdf_bin",
+              "Tor2_analysis.tdf_bin",
+              "Tor3_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c36"
+            }
+          },
+          {
+            "column": "characteristics[dose]",
+            "from": null,
+            "to": "not available",
+            "cells": 3,
+            "runs": [
+              "DMSO1_analysis.tdf_bin",
+              "DMSO2_analysis.tdf_bin",
+              "DMSO3_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c36"
+            }
+          },
+          {
+            "column": "characteristics[exposure duration]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[exposure duration]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c37"
+            }
+          },
+          {
+            "column": "characteristics[exposure duration]",
+            "from": null,
+            "to": "24 hour",
+            "cells": 12,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c37"
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 4,
+            "header": true,
+            "from": null,
+            "to": "comment[sdrf template]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c32"
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 4,
+            "from": null,
+            "to": "NT=clinical-metadata;VV=v1.0.0",
+            "cells": 12,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c32"
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window lower limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c38"
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "from": null,
+            "to": "400",
+            "cells": 12,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c38"
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window upper limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c39"
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "from": null,
+            "to": "1201",
+            "cells": 12,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c39"
+            }
+          },
+          {
+            "column": "comment[isolation window width]",
+            "header": true,
+            "from": null,
+            "to": "comment[isolation window width]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c40"
+            }
+          },
+          {
+            "column": "comment[isolation window width]",
+            "from": null,
+            "to": "26",
+            "cells": 12,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c40"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "header": true,
+            "from": null,
+            "to": "comment[associated data file]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "DMSO1_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "DMSO1_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "DMSO2_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "DMSO2_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "DMSO3_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "DMSO3_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "Nar1_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "Nar1_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "Nar2_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "Nar2_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "Nar3_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "Nar3_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "Tor1_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "Tor1_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "Tor2_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "Tor2_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "Tor3_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "Tor3_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "camp1_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "camp1_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "camp2_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "camp2_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          },
+          {
+            "column": "comment[associated data file]",
+            "from": null,
+            "to": "camp3_analysis.tdf",
+            "cells": 1,
+            "runs": [
+              "camp3_analysis.tdf_bin"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c34"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0
+        },
+        {
+          "entry": 1,
+          "finding": 1
+        },
+        {
+          "entry": 1,
+          "finding": 2
+        },
+        {
+          "entry": 1,
+          "finding": 3
+        }
+      ],
+      "note": "Repairs for the round-1 review findings"
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T09:51:15Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3158754",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e07085008d7fa3fbafd741b1e13ab527acd3a53260376880d835b94319499b1c",
+      "sha256_after": "e07085008d7fa3fbafd741b1e13ab527acd3a53260376880d835b94319499b1c",
+      "evidence_sha256": "155f9e7fd50da1b039c9ca4c9127934945405908263569f73ddb73b60c3244b9",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "403c3a0a5f14df210a42e191db247cbe469d9c82f04a488b00bb56172ecd6d51",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "source_conflict",
+            "location": "evidence manifest claims c39, c40 (comment[scan window upper limit], comment[isolation window width])",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[collision energy] (column absent), all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest_provenance",
+            "location": "evidence manifest claims c31-c33",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

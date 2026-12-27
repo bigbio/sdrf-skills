@@ -1,0 +1,38 @@
+$ parse_sdrf validate-sdrf -s PXD033844.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition -t clinical-metadata --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: narciclasine in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: torin 2 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: HMC3 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: fetal stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 5 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+
+$ sdrf-tools structure PXD033844.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD033844.sdrf.tsv --record evidence/pride.json --files work/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD033844.sdrf.tsv --record evidence/pride.json --accession PXD033844
+PXD033844: 1 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [iPSC]
+exit 0
+
+$ parse_sdrf convert-openms -s ../../PXD033844.sdrf.tsv -t2
+PROCESSING: ../../PXD033844.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[dose]', 'characteristics[exposure duration]']
+Conditions (4): dict_keys(['camptothecin', 'dimethyl sulfoxide', 'narciclasine', 'torin 2'])
+Files per condition: dict_values([3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 12 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=4): ../../PXD033844.sdrf.tsv
+exit 0
