@@ -1,0 +1,415 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD071035",
+  "artifact": "PXD071035.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T15:19:22Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gdd7ced0",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "dd82bfd0ad7fc74f3ebb1d2835a0b1a609285c173d9cbe7442a2b33d8f92c97b",
+      "evidence_sha256": "3b2eee75ec534997bbc403a9c8843f1d886109b4a0077341fd34386b9f4ca16e",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "dd82bfd0ad7fc74f3ebb1d2835a0b1a609285c173d9cbe7442a2b33d8f92c97b",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8056,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.6,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0968
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "5b14c166cab3590a9c18816da9354f774b32226f6288e1fd166fbef26cf576dc",
+        "evidence_sha256": "3b2eee75ec534997bbc403a9c8843f1d886109b4a0077341fd34386b9f4ca16e"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T16:05:12Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3cf7ca3",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "dd82bfd0ad7fc74f3ebb1d2835a0b1a609285c173d9cbe7442a2b33d8f92c97b",
+      "sha256_after": "dd82bfd0ad7fc74f3ebb1d2835a0b1a609285c173d9cbe7442a2b33d8f92c97b",
+      "evidence_sha256": "9779b5cdc56e80f73745b2d2ad2d4fdd29421cd5d7bf2e91ae62d2c16ad856ed",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "afdebd3b96734bf3cbd7926674c89b2d3053da13984cf575e74c20003c235701",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "conflict_record",
+            "location": "evidence claim c8; characteristics/factor value[hydrogen-deuterium exchange time] 1 h, 2 h, 4 h rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "collision_energy",
+            "location": "comment[collision energy] (absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicates",
+            "location": "comment[technical replicate] peptide_mapping rows",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method]",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_conflicts",
+            "location": "comment[ms1 scan range], comment[instrument]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "refolding_time",
+            "location": "characteristics[refolding time] refolded rows",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T16:44:40Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g40141da",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "dd82bfd0ad7fc74f3ebb1d2835a0b1a609285c173d9cbe7442a2b33d8f92c97b",
+      "sha256_after": "d8e815a994482899d5048348c067eb07cf07c74c589d098a8a58f8fe5a2b794a",
+      "evidence_sha256": "6c3e8372eaee560bb100e909c4f4754d53c8ec1852046748acc89e88912536a7",
+      "changes": {
+        "columns": [
+          "characteristics[refolding time]",
+          "comment[proteomics data acquisition method]",
+          "factor value[refolding time]"
+        ],
+        "cells_changed": 173,
+        "runs": [
+          "20210924_S_RM_BS3_PepMap_RampHigh_01.raw",
+          "20210924_S_RM_BS3_PepMap_RampLow_01.raw",
+          "20210924_S_RM_BS3_PepMap_RampMed_01.raw",
+          "20210924_S_RM_BS3_PepMap_RampMix_01.raw",
+          "20210929_S_RM_BS3_Ctrl_H2O_01.raw",
+          "20211005_S_RM_BS3_Ctrl_H2O_01.raw",
+          "20211007_S_RM_BS3_Ctrl3_H2O_01.raw",
+          "20210929_S_RM_BS3_Ctrl_10sec_01.raw",
+          "20211005_S_RM_BS3_Ctrl2_10sec_01.raw",
+          "20211005_S_RM_BS3_Ctrl3_10sec_01.raw",
+          "20210929_S_RM_BS3_Ctrl_1min_01.raw",
+          "20211006_S_RM_BS3_Ctrl2_1min_01.raw",
+          "20211006_S_RM_BS3_Ctrl3_1min_01.raw",
+          "20210929_S_RM_BS3_Ctrl_10min_01.raw",
+          "20211006_S_RM_BS3_Ctrl2_10min_01.raw",
+          "20211006_S_RM_BS3_Ctrl3_10min_01.raw",
+          "20210930_S_RM_BS3_Ctrl_30min_01.raw",
+          "20211006_S_RM_BS3_Ctrl2_30min_01.raw",
+          "20211006_S_RM_BS3_Ctrl3_30min_01.raw",
+          "20210930_S_RM_BS3_Ctrl_1h_01.raw",
+          "20211007_S_RM_BS3_Ctrl2_1h_01.raw",
+          "20211007_S_RM_BS3_Ctrl3_1h_01.raw",
+          "20210930_S_RM_BS3_Ctrl_2h_01.raw",
+          "20211007_S_RM_BS3_Ctrl2_2h_01.raw",
+          "20211007_S_RM_BS3_Ctrl3_2h_01.raw",
+          "20211001_S_RM_BS3_Ctrl_4h_01.raw",
+          "20211008_S_RM_BS3_Ctrl2_4h_01.raw",
+          "20211008_S_RM_BS3_Ctrl3_4h_01.raw",
+          "20211001_S_RM_BS3_Refold_H2O_01.raw",
+          "20211006_S_RM_BS3_Refold2_H2O_01.raw",
+          "20211008_S_RM_BS3_Refold3_H2O_01.raw",
+          "20210929_S_RM_BS3_Refold_10sec_01.raw",
+          "20211005_S_RM_BS3_Refold2_10sec_01.raw",
+          "20211005_S_RM_BS3_Refold3_10sec_01.raw",
+          "20210929_S_RM_BS3_Refold_1min_01.raw",
+          "20211006_S_RM_BS3_Refold2_1min_01.raw",
+          "20211006_S_RM_BS3_Refold3_1min_01.raw",
+          "20210929_S_RM_BS3_Refold_10min_01.raw",
+          "20211006_S_RM_BS3_Refold2_10min_01.raw",
+          "20211006_S_RM_BS3_Refold3_10min_01.raw",
+          "20210930_S_RM_BS3_Refold_30min_01.raw",
+          "20211006_S_RM_BS3_Refold2_30min_01.raw",
+          "20211006_S_RM_BS3_Refold3_30min_01.raw",
+          "20210930_S_RM_BS3_Refold_1h_01.raw",
+          "20211007_S_RM_BS3_Refold2_1h_01.raw",
+          "20211007_S_RM_BS3_Refold3_1h_01.raw",
+          "20210930_S_RM_BS3_Refold_2h_01.raw",
+          "20211007_S_RM_BS3_Refold2_2h_01.raw",
+          "20211007_S_RM_BS3_Refold3_2h_01.raw",
+          "20211001_S_RM_BS3_Refold_4h_01.raw",
+          "20211008_S_RM_BS3_Refold2_4h_01.raw",
+          "20211008_S_RM_BS3_Refold3_4h_01.raw",
+          "211103_BS3_Ctrl_H2O_01.raw",
+          "211213_BS3_Ctrl_H2O_02.raw",
+          "220608_BS3_Ctrl_H2O_03.raw",
+          "211214_BS3_D2O_Denat_83mspH95_01.raw",
+          "211217_BS3_D2O_Denat_83mspH95_02.raw",
+          "220725__BS3_D2O_Denat_83mspH95_03.raw",
+          "211214_BS3_D2O_Natif_83mspH95_01.raw",
+          "211215_BS3_D2O_Natif_02.raw",
+          "211215_BS3_D2O_Natif_03.raw",
+          "211213_BS3_D2O_21msTP_83mspH95_01.raw",
+          "211213_BS3_D2O_21msTP_83mspH95_02.raw",
+          "211213_BS3_D2O_21msTP_83mspH95_03.raw",
+          "211215_BS3_D2O_203msTP_83mspH95_01.raw",
+          "211215_BS3_D2O_203msTP_83mspH95_02.raw",
+          "211215_BS3_D2O_203msTP_83mspH95_03.raw",
+          "220124_BS3_D2O_300msTP_83mspH95_01.raw",
+          "220124_BS3_D2O_300msTP_83mspH95_02.raw",
+          "220124_BS3_D2O_300msTP_83mspH95_03.raw",
+          "211216_BS3_D2O_500msTP_83mspH95_01.raw",
+          "211216_BS3_D2O_500msTP_83mspH95_02.raw",
+          "211216_BS3_D2O_500msTP_83mspH95_03.raw",
+          "220124_BS3_D2O_700msTP_83mspH95_01.raw",
+          "220124_BS3_D2O_700msTP_83mspH95_02.raw",
+          "220124_BS3_D2O_700msTP_83mspH95_03.raw",
+          "220126_BS3_D2O_1sTP_83mspH95_01.raw",
+          "220126_BS3_D2O_1sTP_83mspH95_02.raw",
+          "220126_BS3_D2O_1sTP_83mspH95_03.raw",
+          "220125_BS3_D2O_2sTP_83mspH95_01.raw",
+          "220125_BS3_D2O_2sTP_83mspH95_02.raw",
+          "220125_BS3_D2O_2sTP_83mspH95_03.raw",
+          "220125_BS3_D2O_3sTP_83mspH95_01.raw",
+          "220125_BS3_D2O_3sTP_83mspH95_02.raw",
+          "220125_BS3_D2O_3sTP_83mspH95_03.raw",
+          "211214_BS3_D2O_5sTP_83mspH95_01.raw",
+          "211216_BS3_D2O_5sTP_83mspH95_02.raw",
+          "211216_BS3_D2O_5sTP_83mspH95_03.raw",
+          "211215_BS3_D2O_10sTP_83mspH95_01.raw",
+          "211216_BS3_D2O_10sTP_83mspH95_02.raw",
+          "211216_BS3_D2O_10sTP_83mspH95_03.raw",
+          "211216_BS3_D2O_30sTP_83mspH95_01.raw",
+          "211217_BS3_D2O_30sTP_83mspH95_02.raw",
+          "211217_BS3_D2O_30sTP_83mspH95_03.raw",
+          "220725_BS3_D2O_1min_01.raw",
+          "220725_BS3_D2O_1min_02.raw",
+          "220725_BS3_D2O_1min_03.raw",
+          "220725_BS3_D2O_1min30_01.raw",
+          "220725_BS3_D2O_1min30_02.raw",
+          "220725_BS3_D2O_1min30_03.raw",
+          "220725_BS3_D2O_3min_01.raw",
+          "220725_BS3_D2O_3min_02.raw",
+          "220725_BS3_D2O_3min_03.raw",
+          "220725_BS3_D2O_5min_01.raw",
+          "220725_BS3_D2O_5min_02.raw",
+          "220725_BS3_D2O_5min_03.raw",
+          "220725_BS3_D2O_7min_01.raw",
+          "220725_BS3_D2O_7min_02.raw",
+          "220725_BS3_D2O_7min_03.raw",
+          "220725_BS3_D2O_10min_01.raw",
+          "220725_BS3_D2O_10min_02.raw",
+          "220725_BS3_D2O_10min_03.raw",
+          "211213_BS3_D2O_100Deut_01.raw",
+          "211213_BS3_D2O_100Deut_02.raw",
+          "211213_BS3_D2O_100Deut_03.raw",
+          "220608_BS3_D2O_100Deut_2M_2h30_01.raw",
+          "220608_BS3_D2O_100Deut_2M_4h30_01.raw",
+          "220608_BS3_D2O_100Deut_2M_20h_01.raw",
+          "220608_BS3_D2O_100Deut_2M_24h_01.raw",
+          "220608_BS3_D2O_100Deut_2M_48h_01.raw",
+          "220608_BS3_D2O_100Deut_8M_2h30_01.raw",
+          "220608_BS3_D2O_100Deut_8M_4h30_01.raw",
+          "220608_BS3_D2O_100Deut_8M_20h_01.raw",
+          "220608_BS3_D2O_100Deut_8M_24h_01.raw",
+          "220608_BS3_D2O_100Deut_8M_48h_01.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[refolding time]",
+            "from": "not applicable",
+            "to": "4 h",
+            "cells": 24,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c9"
+            }
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": "Data-independent acquisition",
+            "to": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+            "cells": 125,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c15"
+            }
+          },
+          {
+            "column": "factor value[refolding time]",
+            "from": "not applicable",
+            "to": "4 h",
+            "cells": 24,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c13"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "rejected"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 5,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "d8e815a994482899d5048348c067eb07cf07c74c589d098a8a58f8fe5a2b794a",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8056,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.8,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0968
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "d4f46bcd1c327462c8b6fea3a7b0a3d6c8ec579301c6c954113faabff3959dbd",
+        "evidence_sha256": "6c3e8372eaee560bb100e909c4f4754d53c8ec1852046748acc89e88912536a7"
+      },
+      "note": "Repair after review round 1. 1:0: exchange-time conflict now unresolved under design with the DynamX export (manifest only). 1:1: ramps cannot be written in comment[collision energy]; recorded in limitations. 1:2 rejected: the four runs are one sample and need distinct technical replicate numbers for unique rows; the ramps are stated in the manifest. 1:4: ms1 range and instrument conflicts recorded."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:59:40Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g957281a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "d8e815a994482899d5048348c067eb07cf07c74c589d098a8a58f8fe5a2b794a",
+      "sha256_after": "d8e815a994482899d5048348c067eb07cf07c74c589d098a8a58f8fe5a2b794a",
+      "evidence_sha256": "6c3e8372eaee560bb100e909c4f4754d53c8ec1852046748acc89e88912536a7",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "632b8a1d6e83bd72d6dab3cf292aa93bc92df4583964390db911b1edb775469b",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "replicates",
+            "location": "comment[technical replicate] peptide_mapping rows 4 PepMap runs",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

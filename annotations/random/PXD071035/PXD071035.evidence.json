@@ -1,0 +1,382 @@
+{
+  "artifact_sha256": "d8e815a994482899d5048348c067eb07cf07c74c589d098a8a58f8fe5a2b794a",
+  "schema_version": 1,
+  "artifact": "PXD071035.sdrf.tsv",
+  "dataset": "PXD071035",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD071035"
+    },
+    {
+      "id": "sheet",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD071035/FileDescription.xlsx"
+    },
+    {
+      "id": "statedata",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD071035/BS3_refoldability_StateData.csv"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD071035/On-exchange.rar"
+    },
+    {
+      "id": "raw2",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD071035/RawPepMap.rar"
+    },
+    {
+      "id": "raw3",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD071035/Pulse-labelling.rar"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "characteristics[organism] all rows",
+      "value": "Bacillus licheniformis",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "BS3 beta-lactamase of B. licheniformis."
+    },
+    {
+      "id": "c2",
+      "location": "characteristics[organism part] all rows",
+      "value": "not applicable",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Purified protein of a bacterium."
+    },
+    {
+      "id": "c3",
+      "location": "characteristics[disease] all rows",
+      "value": "not applicable",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Purified protein."
+    },
+    {
+      "id": "c4",
+      "location": "characteristics[biological replicate] all rows",
+      "value": "1",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "One protein, triplicate experiments recorded as technical replicates."
+    },
+    {
+      "id": "c5",
+      "location": "comment[technical replicate] all rows, per run",
+      "value": "Assay 01-03 (peptide mapping: the four trap-ramp runs numbered 1-4)",
+      "source_ids": [
+        "sheet",
+        "pride"
+      ],
+      "evidence": "FileDescription.xlsx assay numbers. The four peptide-mapping runs are each labelled Assay 01 and differ in trap collision ramp (Low 10-30 V = 2, Med 15-35 V = 3, High 20-45 V = 1, Mix 10-45 V = 4); they are numbered as repeat runs of one sample to keep rows unique."
+    },
+    {
+      "id": "c6",
+      "location": "characteristics[experiment] all rows, per run",
+      "value": "peptide mapping; refoldability continuous exchange; folding pulse labelling",
+      "source_ids": [
+        "sheet",
+        "pride"
+      ],
+      "evidence": "Sheets of FileDescription.xlsx and protocol."
+    },
+    {
+      "id": "c7",
+      "location": "characteristics[protein state] all rows, per run",
+      "value": "native, refolded, refolding, controls",
+      "source_ids": [
+        "sheet",
+        "pride"
+      ],
+      "evidence": "FileDescription.xlsx descriptions."
+    },
+    {
+      "id": "c8",
+      "location": "characteristics[hydrogen-deuterium exchange time] all rows, per run 30 min to 4 h exchange rows",
+      "value": "30 min, 1 h, 2 h, 4 h",
+      "source_ids": [
+        "pride",
+        "sheet",
+        "statedata"
+      ],
+      "evidence": "Left unresolved: the authors sheet (first in the design source order) says 30/120/240/480 min, but the deposited DynamX export BS3_refoldability_StateData.csv has exposures 30, 60, 120, 240 min and no 480, and the file names (30min, 1h, 2h, 4h) and PRIDE protocol agree with it.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "sheet",
+            "value": "30, 120, 240, 480 min"
+          },
+          {
+            "source_id": "statedata",
+            "value": "30 min, 1 h, 2 h, 4 h"
+          },
+          {
+            "source_id": "pride",
+            "value": "30 min, 1 h, 2 h, 4 h"
+          }
+        ],
+        "chosen": "30 min, 1 h, 2 h, 4 h",
+        "status": "unresolved",
+        "rule": "design",
+        "note": "DynamX export (Exposure 30, 60, 120, 240 min) and run file names support the value used; the sheet labels were not corrected by the authors."
+      }
+    },
+    {
+      "id": "c9",
+      "location": "characteristics[refolding time] all rows, per run",
+      "value": "21 ms to 10 min (pulse labelling); 4 h (refolded samples of the refoldability set); not applicable otherwise",
+      "source_ids": [
+        "sheet",
+        "pride"
+      ],
+      "evidence": "FileDescription.xlsx folding times; PRIDE sample protocol: refolding by 10-fold dilution followed by 4 h incubation at 25 C before exchange."
+    },
+    {
+      "id": "c10",
+      "location": "factor value[experiment] all rows",
+      "value": "as characteristics[experiment]",
+      "source_ids": [
+        "sheet"
+      ],
+      "evidence": "Compared variable."
+    },
+    {
+      "id": "c11",
+      "location": "factor value[protein state] all rows",
+      "value": "as characteristics[protein state]",
+      "source_ids": [
+        "sheet"
+      ],
+      "evidence": "Compared variable."
+    },
+    {
+      "id": "c12",
+      "location": "factor value[hydrogen-deuterium exchange time] all rows",
+      "value": "as characteristics[hydrogen-deuterium exchange time]",
+      "source_ids": [
+        "sheet"
+      ],
+      "evidence": "Compared variable."
+    },
+    {
+      "id": "c13",
+      "location": "factor value[refolding time] all rows",
+      "value": "as characteristics[refolding time]",
+      "source_ids": [
+        "sheet"
+      ],
+      "evidence": "Compared variable."
+    },
+    {
+      "id": "c14",
+      "location": "comment[data file] all rows",
+      "value": ".raw folders inside the three deposited RAR archives",
+      "source_ids": [
+        "sheet",
+        "raw",
+        "raw2",
+        "raw3"
+      ],
+      "evidence": "Folder names from the archive listings and FileDescription.xlsx."
+    },
+    {
+      "id": "c15",
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "Data-independent acquisition",
+      "source_ids": [
+        "raw",
+        "raw2",
+        "raw3",
+        "sheet"
+      ],
+      "evidence": "MSe: embedded _extern.inf has a low-energy and a ramped high-energy function."
+    },
+    {
+      "id": "c16",
+      "location": "comment[instrument] all rows",
+      "value": "Synapt G2-Si HDMS",
+      "source_ids": [
+        "pride",
+        "sheet",
+        "raw"
+      ],
+      "evidence": "Protocol and sheet; raw header SYNAPTG2-Si. The PRIDE instrument field says Synapt MS.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw",
+            "value": "Synapt G2-Si HDMS"
+          },
+          {
+            "source_id": "pride",
+            "value": "Synapt MS"
+          }
+        ],
+        "chosen": "Synapt G2-Si HDMS",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Synapt MS"
+          }
+        ],
+        "status": "resolved",
+        "rule": "acquisition"
+      }
+    },
+    {
+      "id": "c17",
+      "location": "comment[cleavage agent details] all rows",
+      "value": "PepsinA",
+      "source_ids": [
+        "pride",
+        "sheet"
+      ],
+      "evidence": "Immobilised pepsin column (Enzymate BEH)."
+    },
+    {
+      "id": "c18",
+      "location": "comment[dissociation method] all rows",
+      "value": "beam-type collision-induced dissociation",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Collision-cell energy ramp."
+    },
+    {
+      "id": "c19",
+      "location": "comment[label] all rows",
+      "value": "label free sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "No isotopic quantification label (deuterium exchange is the measurement)."
+    },
+    {
+      "id": "c20",
+      "location": "comment[fraction identifier] all rows",
+      "value": "1",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "No fractionation."
+    },
+    {
+      "id": "c21",
+      "location": "comment[precursor mass tolerance] all rows",
+      "value": "not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PLGS automatic tolerances."
+    },
+    {
+      "id": "c22",
+      "location": "comment[fragment mass tolerance] all rows",
+      "value": "not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PLGS automatic tolerances."
+    },
+    {
+      "id": "c23",
+      "location": "comment[modification parameters] all rows",
+      "value": "not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "No search modifications stated."
+    },
+    {
+      "id": "c24",
+      "location": "comment[ms1 scan range] all rows",
+      "value": "50-1950 m/z",
+      "source_ids": [
+        "raw",
+        "raw2",
+        "raw3",
+        "pride"
+      ],
+      "evidence": "Survey start/end mass 50/1950 in _extern.inf (runs read from all three archives); the PRIDE protocol says 50-2000 m/z.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw",
+            "value": "50-1950 m/z"
+          },
+          {
+            "source_id": "pride",
+            "value": "50-2000 m/z"
+          }
+        ],
+        "chosen": "50-1950 m/z",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "50-2000 m/z"
+          }
+        ],
+        "status": "resolved",
+        "rule": "acquisition"
+      }
+    },
+    {
+      "id": "hdx",
+      "location": "characteristics[hydrogen-deuterium exchange time] other rows",
+      "value": "0 s, 10 s, 1 min, 10 min; fully deuterated control incubation times; not applicable",
+      "source_ids": [
+        "pride",
+        "sheet"
+      ],
+      "evidence": "Protocol, file names and FileDescription.xlsx."
+    }
+  ],
+  "limitations": [
+    "comment[data file] names .raw folders inside RawPepMap.rar, On-exchange.rar and Pulse-labelling.rar; comment[file uri] is omitted.",
+    "No comment[collision energy]: MSe runs ramp the trap collision voltage and the column format (NCE or eV; semicolon values mean stepped energies) cannot express a ramp. Ramps: peptide mapping RampLow 10-30 V, RampMed 15-35 V, RampHigh 20-45 V, RampMix 10-45 V (FileDescription.xlsx; _extern.inf read for High, Med, Mix); the exchange and pulse-labelling runs sampled had 15-45 V (not every run was read).",
+    "The sheet lists 220725_BS3_D2O_Denat_83mspH95_03.raw; inside the archive the folder has a double underscore, which is used here. The sheet counts 46 exchange files; 48 are listed and deposited.",
+    "Embedded methods were read for a sample of runs from each archive, not all 125.",
+    "The paper (10.1016/j.jmb.2026.170097) was not available."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[hydrogen-deuterium exchange time]",
+      "reason": "Sheet says 30/120/240/480 min; file names, PRIDE protocol and DynamX export say 30 min, 1 h, 2 h, 4 h (used)."
+    },
+    {
+      "column": "factor value[hydrogen-deuterium exchange time]",
+      "reason": "Same unresolved disagreement as the characteristics column."
+    },
+    {
+      "column": "comment[technical replicate]",
+      "reason": "Triplicates may be independent exchange experiments on one protein preparation; recorded as technical replicates."
+    },
+    {
+      "column": "characteristics[protein state]",
+      "reason": "Files named 100Deut_2M are described as 2.6M GdmCl in the sheet; the sheet value is used."
+    }
+  ],
+  "unavailable": [
+    {
+      "location": "https://doi.org/10.1016/j.jmb.2026.170097",
+      "reason": "paywall"
+    }
+  ]
+}
