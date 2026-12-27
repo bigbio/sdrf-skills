@@ -1,0 +1,103 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD001398",
+  "artifact": "PXD001398.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T04:54:23Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb86dc9d",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "62295b27007ba9ab7f6fc8bfde17a414ac35793226f9e2df54e2b90d84f0594a",
+      "evidence_sha256": "dc97bf8c34e1054b650df9a53fd214874980520f0e8745110856983e13e422a2"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:07:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g185f302",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "62295b27007ba9ab7f6fc8bfde17a414ac35793226f9e2df54e2b90d84f0594a",
+      "sha256_after": "62295b27007ba9ab7f6fc8bfde17a414ac35793226f9e2df54e2b90d84f0594a",
+      "evidence_sha256": "83d3b173a38359963d76a6485561ad45d0cded24f6343a4b7ab3ff2946d20a8a",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "dbb5e9bb40a90837a432f104f5aa6fdceacd05b90f5e9288ffe006086d641e7b",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "pooling",
+            "location": "source name CAM1 and Mouse-NORM1 (rows with those names)",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "template",
+            "location": "comment[sdrf template] and characteristics[age] (column absent), rows 1-52",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "factor",
+            "location": "factor value columns",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "62295b27007ba9ab7f6fc8bfde17a414ac35793226f9e2df54e2b90d84f0594a",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8349,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.5342,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 1.0,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9375,
+          "reserved.not_available": 0.1375
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "3b8ae6f076e0b7d418a5b785879d6c2f0ddb797e51a53905c15d044ee6297bef",
+        "evidence_sha256": "83d3b173a38359963d76a6485561ad45d0cded24f6343a4b7ab3ff2946d20a8a"
+      }
+    }
+  ]
+}

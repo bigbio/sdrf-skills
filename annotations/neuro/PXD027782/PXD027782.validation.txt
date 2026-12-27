@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD027782.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+
+$ sdrf-tools structure PXD027782.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD027782.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD027782.sdrf.tsv --record evidence/pride.json --accession PXD027782
+PXD027782: every annotated value agrees with the deposit record.
+exit 0
+
+$ parse_sdrf convert-openms -s PXD027782.sdrf.tsv -t2
+(interrupted by a container restart; rerun separately)
+SUCCESS (WARNINGS=2): PXD027782.sdrf.tsv (technical replicate absent; no TA= for N-term modifications)
+exit 0

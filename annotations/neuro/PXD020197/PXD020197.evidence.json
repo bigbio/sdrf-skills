@@ -1,0 +1,412 @@
+{
+  "artifact_sha256": "aba1ac0248e74cfaed16f268ad644e22faa3e0bbef63d921aa8cd7655847d99c",
+  "schema_version": 1,
+  "artifact": "PXD020197.sdrf.tsv",
+  "dataset": "PXD020197",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "design",
+      "kind": "search-output",
+      "location": "evidence/MDVExpDesign.xlsx (PRIDE; sheets DataSet1, DataSet2, ControlSucrose, All WT)"
+    },
+    {
+      "id": "params",
+      "kind": "search-output",
+      "location": "evidence/params/ (MaxQuant parameters, experimental designs and modificationSpecificPeptides tables read from PINK1colonydata.zip, Parkincolonydata.zip, Modificationdata.zip on PRIDE)"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "evidence/raw/ (analysis.tdf GlobalMetadata of Trempe_1_Slot1-10_1_3347, Trempe_1_Slot2-10_1_2438, Trempe_10_Slot1-46_1_4269; method file of 3347)"
+    },
+    {
+      "id": "abstract",
+      "kind": "publication",
+      "location": "doi:10.1021/acs.jproteome.0c00506, PMID:33242952 (abstract only)"
+    },
+    {
+      "id": "si",
+      "kind": "supplementary",
+      "location": "evidence/si/si_006.pdf (ACS supplement pr0c00506_si_006, figshare 25612432)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "EBI OLS via sdrf-tools ols"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-129",
+      "value": "<colony>col_<genotype>_<group>_<preparation date>",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "Design sheets give colony, genotype, mitochondria/MDV, antimycin +/- and preparation date per raw file; rows of the same combination are loads (5 and 25/30 ug, repeated injections) of one preparation"
+    },
+    {
+      "location": "comment[data file] rows 1-129",
+      "value": "129 deposited .d.zip files",
+      "source_ids": [
+        "files",
+        "design"
+      ],
+      "evidence": "Design rows map to raw file names; 'b' and second-load files are listed in the design notes; all 129 files used once"
+    },
+    {
+      "location": "comment[label] rows 1-129",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "params"
+      ],
+      "evidence": "Label-free quantification (MaxQuant LFQ)"
+    },
+    {
+      "location": "comment[technical replicate] rows 1-129",
+      "value": "1-4 within a source",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "Numbered by load (first, then second), then by sample number, so for mitochondria with two amounts the order follows the sheet numbering"
+    },
+    {
+      "location": "characteristics[organism] rows 1-129",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "abstract"
+      ],
+      "evidence": "mouse brain"
+    },
+    {
+      "location": "characteristics[organism part] rows 1-129",
+      "value": "brain",
+      "source_ids": [
+        "pride",
+        "abstract"
+      ],
+      "evidence": "MDVs and mitochondria from mouse brain"
+    },
+    {
+      "location": "characteristics[disease] wild type rows",
+      "value": "normal",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "Wild-type littermate brains; knockout rows are left not available because no disease state is reported for them"
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-129",
+      "value": "preparation index per colony",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "PINK1: 2019-12-01, -09, -11 = 1-3; Parkin: 2019-12-01, 2020-01-27, 02-11, 02-13 = 1-4; sucrose controls reuse the Parkin date index"
+    },
+    {
+      "location": "characteristics[genotype] rows 1-129",
+      "value": "wild type | Pink1 knockout | Prkn knockout",
+      "source_ids": [
+        "design",
+        "abstract"
+      ],
+      "evidence": "Design 'name' column: PINK1/Parkin WT or KO"
+    },
+    {
+      "location": "characteristics[mouse colony] rows 1-129",
+      "value": "PINK1 colony | Parkin colony",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "Parkin/PINK1 prefix of the sample name; the January 2019-12-01 Parkin samples are listed on the PINK1-colony sheet but are named Parkin"
+    },
+    {
+      "location": "characteristics[sample material] rows 1-129",
+      "value": "mitochondria | mitochondria-derived vesicles | mitochondrial pellet after in vitro budding assay | pellet/suspended layer of sucrose gradient fraction 21-22",
+      "source_ids": [
+        "design",
+        "pride"
+      ],
+      "evidence": "Design 'Sample type' column"
+    },
+    {
+      "location": "characteristics[treatment] MDV and budding-assay rows",
+      "value": "antimycin A | dimethyl sulfoxide",
+      "source_ids": [
+        "design",
+        "si",
+        "pride"
+      ],
+      "evidence": "ControlSucrose sheet: 'BA +' = budding assay with antimycin A, 'BA -' with DMSO; Figure S6 legend: MDV samples without (MDV-) or with (MDV+) antimycin A, DMSO vs antimycin A. Applying this to '+ MDV'/'- MDV' of the design sheets is direct from the legend's MDV-/MDV+ notation"
+    },
+    {
+      "location": "characteristics[sample amount] rows 1-129",
+      "value": "0.5, 5, 25 or 30 microgram",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "Design column 'ug'"
+    },
+    {
+      "location": "characteristics[preparation date] rows 1-129",
+      "value": "2019-12-01 to 2020-02-13",
+      "source_ids": [
+        "design",
+        "raw"
+      ],
+      "evidence": "Design column 'date' (day/month/year); acquisitions in the checked raw files are later (2019-12-22, 2020-03-13, 2020-06-20)"
+    },
+    {
+      "location": "factor value[genotype] rows 1-129",
+      "value": "as characteristics[genotype]",
+      "source_ids": [
+        "abstract"
+      ],
+      "evidence": "MDV proteomes of wild type vs PINK1-/- and Parkin-/-"
+    },
+    {
+      "location": "factor value[sample material] rows 1-129",
+      "value": "as characteristics[sample material]",
+      "source_ids": [
+        "abstract"
+      ],
+      "evidence": "MDV vs parental mitochondria comparison"
+    },
+    {
+      "location": "factor value[treatment] rows 1-129",
+      "value": "as characteristics[treatment]",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Data processing protocol: antimycin A treatment or genotype"
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-129",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "pride",
+        "raw"
+      ],
+      "evidence": "data-dependent auto-MS/MS with PASEF; analysis.tdf MsMsType 8 (PASEF DDA)"
+    },
+    {
+      "location": "comment[instrument] rows 1-129",
+      "value": "timsTOF Pro",
+      "source_ids": [
+        "raw",
+        "pride"
+      ],
+      "evidence": "InstrumentName 'timsTOF Pro' in three analysis.tdf files"
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-129",
+      "value": "Lys-C; Trypsin",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Lys-C pre-digestion then trypsin; search enzyme Trypsin (not before P)"
+    },
+    {
+      "location": "comment[dissociation method] rows 1-129",
+      "value": "collision-induced dissociation",
+      "source_ids": [
+        "pride",
+        "raw"
+      ],
+      "evidence": "timsTOF PASEF collision-induced fragmentation"
+    },
+    {
+      "location": "comment[ms2 mass analyzer] rows 1-129",
+      "value": "time-of-flight",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "timsTOF Pro"
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-129",
+      "value": "40 ppm",
+      "source_ids": [
+        "params"
+      ],
+      "evidence": "MS/MS tol. (TOF) 40 ppm in all four parameter tables"
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-129",
+      "value": "TCEP",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "reduced with 2.5 mM TCEP"
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-129",
+      "value": "iodoacetamide",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "10 mM iodoacetamide"
+    },
+    {
+      "location": "comment[fractionation method] rows 1-129",
+      "value": "not applicable",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "single LC-MS run per load"
+    },
+    {
+      "location": "comment[modification parameters] colony runs",
+      "value": "Carbamidomethyl C fixed; Oxidation M,C,Y; Nitrosyl Y; Acetyl protein N-term",
+      "source_ids": [
+        "params",
+        "pride"
+      ],
+      "evidence": "PINK1 and Parkin colony parameters: Oxidation (M), Acetyl (Protein N-term), nitrosylation (Y), Hydroxylation (Y), Hydroxylation (C); mass differences in PINK1 modificationSpecificPeptides: hydroxylation +15.995, nitrosylation +28.99; carbamidomethyl fixed from the protocol"
+    },
+    {
+      "location": "comment[modification parameters] All WT subset (20 runs)",
+      "value": "adds Nitro Y",
+      "source_ids": [
+        "params"
+      ],
+      "evidence": "AllWTtyrosinenitration search (MaxQuant 1.6.14.0) re-searched the 20 All WT runs with Tyrosine nitration"
+    },
+    {
+      "location": "comment[modification parameters] sucrose control runs (21)",
+      "value": "Carbamidomethyl; Oxidation M,Y; Nitro Y; Acetyl",
+      "source_ids": [
+        "params",
+        "pride"
+      ],
+      "evidence": "ControlSucrose parameters: Oxidation (M), Acetyl, Tyrosine nitration (+44.985), Tyrosine hydroxylation (+15.995)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "carbamidomethyl, oxidation M, Y nitrosylation, C/Y hydroxylation, N-term acetyl"
+          },
+          {
+            "source_id": "params",
+            "value": "Carbamidomethyl; Oxidation M,Y; Nitro Y; Acetyl"
+          }
+        ],
+        "chosen": "Carbamidomethyl; Oxidation M,Y; Nitro Y; Acetyl",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "carbamidomethyl, oxidation M, Y nitrosylation, C/Y hydroxylation, N-term acetyl"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "deposited parameter file of this search outranks the protocol text"
+      }
+    },
+    {
+      "location": "comment[sdrf version] rows 1-129",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "specification version"
+    },
+    {
+      "location": "comment[sdrf template] rows 1-129",
+      "value": "ms-proteomics v2.0.0; vertebrates v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates"
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-129",
+      "value": "sdrf-skills v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "tool"
+    },
+    {
+      "location": "technology type rows 1-129",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "MS"
+    },
+    {
+      "location": "assay name rows 1-129",
+      "value": "file stem",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "derived from the data file name"
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-129",
+      "value": "1",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "unfractionated"
+    }
+  ],
+  "limitations": [
+    "Main paper and bioRxiv preprint text not readable (paywall; bioRxiv HTTP 429): mouse strain, age, sex and number of animals per preparation are not available.",
+    "comment[collision energy] omitted: the raw files show a mobility-dependent ramp (about 20.6-56.6 eV), not the single 42 eV of the protocol.",
+    "Precursor mass tolerance not recorded in the deposited parameter tables.",
+    "comment[acquisition date] omitted: raw headers were read for 3 of 129 files only."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "Whether the sucrose-control mitochondria of a date are the same preparation as the Parkin colony samples of that date is not stated; they have separate source names",
+      "candidate_sources": [
+        "paper methods"
+      ]
+    },
+    {
+      "column": "source name",
+      "reason": "Mitochondria loaded at 5 and 25/30 ug of the same date and genotype are treated as one biological sample",
+      "candidate_sources": [
+        "paper methods"
+      ]
+    }
+  ],
+  "unavailable": [
+    {
+      "location": "doi:10.1021/acs.jproteome.0c00506",
+      "reason": "paywall",
+      "fallback": "abstract"
+    },
+    {
+      "location": "https://www.biorxiv.org/content/10.1101/2020.07.06.189993v1",
+      "reason": "rate-limited",
+      "http_status": 429,
+      "attempts": 6,
+      "columns": [
+        "characteristics[strain or breed]",
+        "characteristics[sex]",
+        "characteristics[developmental stage]"
+      ],
+      "fallback": "abstract"
+    }
+  ]
+}

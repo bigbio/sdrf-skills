@@ -1,0 +1,27 @@
+$ parse_sdrf validate-sdrf -s PXD020197.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+$ sdrf-tools structure PXD020197.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ sdrf-tools rules PXD020197.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools reconcile PXD020197.sdrf.tsv --record evidence/pride.json --accession PXD020197
+PXD020197: every annotated value agrees with the deposit record.
+exit=0
+$ parse_sdrf convert-openms -s PXD020197.sdrf.tsv -t2
+exit=1
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+# probe only (temporary copy with a placeholder precursor tolerance, never written to the SDRF): does the rest convert?
+exit=0
+Files per condition: dict_values([6, 6, 12, 14, 12, 31, 8, 6, 16, 3, 3, 3, 3, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 129 times.
+SUCCESS (WARNINGS=1): /tmp/tmp.9uLDROz8RH/probe.sdrf.tsv
+
+Note: convert-openms on the SDRF stops only at comment[precursor mass tolerance] = not available (no value recorded in the deposited parameter tables; none invented). The probe above converts with a placeholder in a temporary copy.

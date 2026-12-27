@@ -1,0 +1,103 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD060073",
+  "artifact": "PXD060073.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T04:54:23Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb86dc9d",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "64f3b212a89aceff337a74e7a2dca15ddf9b941445e7d9de69a77f340ee917f7",
+      "evidence_sha256": "4eb9d52f241453ffb8490cfa4b89b3e1f8aa9d40bf55791d0c24582a663e7ec2"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:06:57Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g185f302",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "64f3b212a89aceff337a74e7a2dca15ddf9b941445e7d9de69a77f340ee917f7",
+      "sha256_after": "64f3b212a89aceff337a74e7a2dca15ddf9b941445e7d9de69a77f340ee917f7",
+      "evidence_sha256": "467d2aed72f977bf607adf0bc4ab02a6af11dfc33a8713cd8f30d1e2dcd79b48",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "83e253acc7a180ff3ec043630ddefa459b16e11f1be81cc98e6552dbde771ccf",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age] rows 1-4; evidence manifest",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "scan_range",
+            "location": "comment[ms2 scan range] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "supplementary",
+            "location": "evidence manifest sources/limitations/unavailable",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "64f3b212a89aceff337a74e7a2dca15ddf9b941445e7d9de69a77f340ee917f7",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 1.0,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9444,
+          "reserved.not_available": 0.0952
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "f946bd5e9e0c0692bcc858b8db34a1b027079a2a224e6e973ef60fef992f797e",
+        "evidence_sha256": "467d2aed72f977bf607adf0bc4ab02a6af11dfc33a8713cd8f30d1e2dcd79b48"
+      }
+    }
+  ]
+}
