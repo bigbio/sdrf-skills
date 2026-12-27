@@ -1,0 +1,231 @@
+{
+  "artifact_sha256": "37dba10bb8de327d32fbbfd919b286b6283050803a2b16ca9b0c51ea1e78c835",
+  "schema_version": 1,
+  "artifact": "PXD050160.sdrf.tsv",
+  "dataset": "PXD050160",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json (https://www.ebi.ac.uk/pride/archive/projects/PXD050160)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json (PRIDE file list)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (PMC12676041)"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "evidence/raw/: _HEADER.TXT and _extern.inf of all seven .raw folders, extracted by range reads from EAN_Samples.rar and EAHpx.rar"
+    },
+    {
+      "id": "results",
+      "kind": "search-output",
+      "location": "evidence/Proteins.csv; https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/06/PXD050160/Proteins.csv and Peptides.csv"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics/README.adoc"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], technology type, all rows",
+      "value": "v2.0.0 / templates / sdrf-skills",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification version 2.0.0, the template set passed to sdrf-tools build, and the annotating tool."
+    },
+    {
+      "id": "c2",
+      "location": "comment[data file] rows 1-7",
+      "value": "7 .raw folders inside EAN_Samples.rar (NxEV) and EAHpx.rar (HxEV)",
+      "source_ids": [
+        "raw",
+        "files"
+      ],
+      "evidence": "RAR member listing of both archives."
+    },
+    {
+      "id": "c3",
+      "location": "source name, factor value[treatment], characteristics[treatment], rows 1-7",
+      "value": "NxEV = normoxia, HxEV = hypoxia",
+      "source_ids": [
+        "results",
+        "paper",
+        "raw"
+      ],
+      "evidence": "Progenesis design header groups the columns as EAHpx and EAN; EAN = astrocyte EVs normoxia, EAHpx = hypoxia (6 h, then 42 h recovery)."
+    },
+    {
+      "id": "c4",
+      "location": "comment[technical replicate], characteristics[biological replicate], rows 1-7",
+      "value": "one vial per condition, injected repeatedly",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "_HEADER.TXT Bottle Number 2:A,4 for all four EAN runs and 2:A,5 for all three EAHpx runs; paper: tryptic peptides separated by triplicate. The EAN run named AREA (20 March) is numbered 4; the authors include it in the Progenesis EAN group."
+    },
+    {
+      "id": "c5",
+      "location": "characteristics[organism], characteristics[strain or breed], rows 1-7",
+      "value": "Rattus norvegicus, Wistar",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Primary astrocytes from Wistar rats."
+    },
+    {
+      "id": "c6",
+      "location": "characteristics[organism part], characteristics[cell type], rows 1-7",
+      "value": "cerebral cortex, astrocyte",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Primary astrocytes isolated from cortices; ~98% GFAP positive."
+    },
+    {
+      "id": "c7",
+      "location": "characteristics[developmental stage], characteristics[age], rows 1-7",
+      "value": "neonate, 1D-2D",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: primary astrocytes were isolated from the cortices of 1-2-day-old Wistar rats (age of the donor animals, written in the specification age-range format)."
+    },
+    {
+      "id": "c8",
+      "location": "characteristics[disease] rows 1-7",
+      "value": "normal",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Healthy primary cultures; hypoxia is the experimental treatment."
+    },
+    {
+      "id": "c9",
+      "location": "characteristics[sample material], characteristics[depletion], rows 1-7",
+      "value": "extracellular vesicles; depletion",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "EVs by ultracentrifugation of conditioned medium; samples processed with ProteoMiner, described by the authors as albumin depletion."
+    },
+    {
+      "id": "c10",
+      "location": "comment[instrument] rows 1-7",
+      "value": "SYNAPT G2-Si",
+      "source_ids": [
+        "raw",
+        "paper",
+        "pride"
+      ],
+      "evidence": "_HEADER.TXT Instrument SYNAPTG2-Si#UGA582."
+    },
+    {
+      "id": "c11",
+      "location": "comment[proteomics data acquisition method], comment[dissociation method], comment[ms2 mass analyzer], rows 1-7",
+      "value": "DIA (HDMSE), CID, TOF",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "HDMSE_130min.EXP; transfer-cell CID with ramp 19-55 eV."
+    },
+    {
+      "id": "c12",
+      "location": "comment[ms1 scan range], comment[ms2 scan range], rows 1-7",
+      "value": "50-2000 m/z",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "_extern.inf survey and MS/MS mass range 50-2000."
+    },
+    {
+      "id": "c13",
+      "location": "comment[acquisition date] rows 1-7",
+      "value": "2021-03-19 to 2021-03-22",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "_HEADER.TXT Acquired Date per run."
+    },
+    {
+      "id": "c14",
+      "location": "comment[cleavage agent details] rows 1-7",
+      "value": "Trypsin and Lys-C",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Digested with the Lys-C/Trypsin mix of the iST kit; the database search used trypsin."
+    },
+    {
+      "id": "c15",
+      "location": "comment[label], comment[fraction identifier], rows 1-7",
+      "value": "label free sample, 1",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Label-free, no fractionation."
+    },
+    {
+      "id": "c16",
+      "location": "comment[modification parameters] rows 1-7",
+      "value": "Carbamidomethyl C fixed; Oxidation M, Amidated C-term, Deamidated N,Q, Phospho S,T,Y variable",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Search parameters in Methods and PRIDE data protocol."
+    },
+    {
+      "id": "c17",
+      "location": "characteristics[material type] rows 1-7",
+      "value": "not applicable",
+      "source_ids": [
+        "paper",
+        "spec"
+      ],
+      "evidence": "The analysed material is extracellular vesicles pelleted from astrocyte conditioned medium; none of the column's allowed values (tissue, cell, cell line, organism part, whole organism, synthetic) describes vesicles. The vesicle identity is in characteristics[sample material]."
+    }
+  ],
+  "limitations": [
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are not available, so parse_sdrf convert-openms -t2 stops with \"Cannot read precursor mass tolerance\"; no value was invented to satisfy it. Progenesis used \"automatic\" tolerances.",
+    "comment[collision energy] is a 19-55 eV ramp that the column pattern cannot hold; left not available.",
+    "Whether the injected vial per condition pools the three pull-downs or cultures is not stated; three cultures and triplicate pull-downs are described.",
+    "characteristics[sex] of the neonatal donors not reported.",
+    "comment[file uri] omitted: it cannot be set per run; EAN_* runs are in EAN_Samples.rar, EAHpx_* in EAHpx.rar.",
+    "Reduction and alkylation reagents of the iST kit are not named.",
+    "Supplementary table of the paper (publisher site) was not retrieved."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "single vial per condition inferred from identical autosampler position; the number of cultures behind it is unstated",
+      "candidate_sources": [
+        "authors"
+      ]
+    }
+  ],
+  "unavailable": [
+    {
+      "location": "publisher supplementary material of 10.2174/011570159X359837250611052037",
+      "reason": "other",
+      "note": "not in Europe PMC full text; not retrieved"
+    }
+  ]
+}

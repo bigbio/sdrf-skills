@@ -1,0 +1,303 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD050160",
+  "artifact": "PXD050160.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T04:54:23Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb86dc9d",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "b176840023ae7add10fb52ecc4eaca4958d41698cd994c633b6b801c089c38bc",
+      "evidence_sha256": "882a800f7a3a18a5b150b44caa7eb351bab70636b6d81dcb95dc07ebc1c39d77"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:07:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g185f302",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b176840023ae7add10fb52ecc4eaca4958d41698cd994c633b6b801c089c38bc",
+      "sha256_after": "b176840023ae7add10fb52ecc4eaca4958d41698cd994c633b6b801c089c38bc",
+      "evidence_sha256": "e9da7ea3cc49d816c731c6293a43ffc15a1fc6cb89274568041b8f3894b5ada4",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "9334f39b9758e05b9579bb8d7a9a71997be6b2adbab4a0a5bbb9b2267537951d",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "age",
+            "location": "characteristics[age] rows 1-7",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "material_type",
+            "location": "characteristics[material type] rows 1-7",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "b176840023ae7add10fb52ecc4eaca4958d41698cd994c633b6b801c089c38bc",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8462,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 1.0,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9375,
+          "reserved.not_available": 0.1333
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "7258a29caa830778e436237d5b26cc21690beacce7b706582715a63c716509de",
+        "evidence_sha256": "e9da7ea3cc49d816c731c6293a43ffc15a1fc6cb89274568041b8f3894b5ada4"
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T05:09:12Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g185f302",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "b176840023ae7add10fb52ecc4eaca4958d41698cd994c633b6b801c089c38bc",
+      "sha256_after": "37dba10bb8de327d32fbbfd919b286b6283050803a2b16ca9b0c51ea1e78c835",
+      "evidence_sha256": "343e86ff9d1d57c903e6e6c17e3a2a596d3cb7552a3931dc1b73d33a5e06eccb",
+      "changes": {
+        "columns": [
+          "characteristics[material type]",
+          "characteristics[age]"
+        ],
+        "cells_changed": 14,
+        "runs": [
+          "20210322_308_EAN_HDMSE_001.raw",
+          "20210322_308_EAN_HDMSE_002.raw",
+          "20210322_308_EAN_HDMSE_003.raw",
+          "20210320_308_EAN_HDMSE_AREA.raw",
+          "20210319_309_EAHpx_HDMSE_002.raw",
+          "20210319_309_EAHpx_HDMSE_003.raw",
+          "20210319_309_EAHpx_HDMSE_004.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[material type]",
+            "from": "cell",
+            "to": "not applicable",
+            "cells": 7,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c17"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "1-2 days postnatal",
+            "to": "1D-2D",
+            "cells": 7,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c7"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "37dba10bb8de327d32fbbfd919b286b6283050803a2b16ca9b0c51ea1e78c835",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8462,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 1.0,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9412,
+          "reserved.not_available": 0.1333
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "194f0db08d85e01137729891be15d5e5254e9bd64c9bd3fad5a0d1b5e56fcf73",
+        "evidence_sha256": "343e86ff9d1d57c903e6e6c17e3a2a596d3cb7552a3931dc1b73d33a5e06eccb"
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:30:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gce429d6",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "37dba10bb8de327d32fbbfd919b286b6283050803a2b16ca9b0c51ea1e78c835",
+      "sha256_after": "37dba10bb8de327d32fbbfd919b286b6283050803a2b16ca9b0c51ea1e78c835",
+      "evidence_sha256": "343e86ff9d1d57c903e6e6c17e3a2a596d3cb7552a3931dc1b73d33a5e06eccb",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "e8077931fe1992096275ef725146786479f678c73389b5040884672d89baf628",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "source_conflict",
+            "location": "evidence manifest claim c8, characteristics[disease] rows 1-7",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sources_not_read",
+            "location": "evidence manifest unavailable and limitations (publisher supplementary material)",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_uri",
+            "location": "evidence manifest limitations (comment[file uri])",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "dia_scan_window",
+            "location": "comment[scan window lower limit] and comment[scan window upper limit] (absent), rows 1-7",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "37dba10bb8de327d32fbbfd919b286b6283050803a2b16ca9b0c51ea1e78c835",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8462,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 1.0,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9412,
+          "reserved.not_available": 0.1333
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "194f0db08d85e01137729891be15d5e5254e9bd64c9bd3fad5a0d1b5e56fcf73",
+        "evidence_sha256": "343e86ff9d1d57c903e6e6c17e3a2a596d3cb7552a3931dc1b73d33a5e06eccb"
+      }
+    }
+  ]
+}
