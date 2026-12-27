@@ -1,0 +1,27 @@
+$ parse_sdrf validate-sdrf -s PXD037814.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition --use_ols_cache_only
+WARNING: Term: GM23279 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD037814.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../PXD037814.sdrf.tsv -t2
+PROCESSING: ../../PXD037814.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[treatment]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['Homo sapiens|brain|not available|1|pooled|normal|Lysergide|European ancestry|36Y|female|GM23279|GM23279|CVCL_F178|GM23279|cerebral organoid', 'Homo sapiens|brain|not available|2|pooled|normal|Lysergide|European ancestry|36Y|female|GM23279|GM23279|CVCL_F178|GM23279|cerebral organoid', 'Homo sapiens|brain|not available|3|pooled|normal|Lysergide|European ancestry|36Y|female|GM23279|GM23279|CVCL_F178|GM23279|cerebral organoid'])
+Files per condition: dict_values([6, 6, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 18 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 18 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 18 times.
+SUCCESS (WARNINGS=3): ../../PXD037814.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD037814.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD037814.sdrf.tsv --record evidence/pride.json --accession PXD037814
+PXD037814: every annotated value agrees with the deposit record.
+exit 0

@@ -1,0 +1,276 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD017979",
+  "artifact": "PXD017979.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T07:08:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "claude-code",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "89f7e5f3751b9d022fc4b73f3a960a35302035f7e300b19c3c95964b8465ad08",
+      "evidence_sha256": "aa60925d50a32ffc33ee38173f86885c212a424b04688a234c0332b627cb3ee4"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T08:05:58Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gf25dd32",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "89f7e5f3751b9d022fc4b73f3a960a35302035f7e300b19c3c95964b8465ad08",
+      "sha256_after": "89f7e5f3751b9d022fc4b73f3a960a35302035f7e300b19c3c95964b8465ad08",
+      "evidence_sha256": "aa60925d50a32ffc33ee38173f86885c212a424b04688a234c0332b627cb3ee4",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "1ef3afdac5bc4a6f8c845a3db9f3bba9a0005920aa8f229c0c2d80196d3818f5",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "genotype",
+            "location": "characteristics[genotype] rows 1-8",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[treatment] DTu rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "assay_name",
+            "location": "assay name rows 1-8",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "89f7e5f3751b9d022fc4b73f3a960a35302035f7e300b19c3c95964b8465ad08",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7651,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.7778,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8889,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8621,
+          "reserved.not_available": 0.1111
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "5d5d11cd4a5bf0e5be809f833ec5b9bd7601e37c325dda16423ab253323b1aae",
+        "evidence_sha256": "aa60925d50a32ffc33ee38173f86885c212a424b04688a234c0332b627cb3ee4"
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T08:08:12Z",
+      "actor": {
+        "kind": "agent",
+        "name": "claude-code",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "89f7e5f3751b9d022fc4b73f3a960a35302035f7e300b19c3c95964b8465ad08",
+      "sha256_after": "5ae3a6a5783e76375b6731b264f89770f3e45dc7d6109dc2c7e4b014871c19be",
+      "evidence_sha256": "26472731cb59fc429fa6cb29de9abc4d35b7517ba269aa1742b2fd0b85dfcabe",
+      "changes": {
+        "columns": [
+          "characteristics[genotype]"
+        ],
+        "cells_changed": 8,
+        "runs": [
+          "DC1_B1_01_5872.baf",
+          "DC2_B5_01_5910.baf",
+          "DC3_B2_01_6037.baf",
+          "DC4_B3_01_6031.baf",
+          "DTu1_B3_01_5905.baf",
+          "DTu2_B7_01_5914.baf",
+          "DTu3_B2_01_6029.baf",
+          "DTu4_B4_01_6033.baf"
+        ],
+        "values": [
+          {
+            "column": "characteristics[genotype]",
+            "from": "tau-GFP knock-in",
+            "to": "tau-GFP transgene",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "5ae3a6a5783e76375b6731b264f89770f3e45dc7d6109dc2c7e4b014871c19be",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7651,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.7778,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8889,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8621,
+          "reserved.not_available": 0.1111
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "572202ca8bb42c0cb966e7827b8dbf35efdfe71c58156158775258c7ae14a8cd",
+        "evidence_sha256": "26472731cb59fc429fa6cb29de9abc4d35b7517ba269aa1742b2fd0b85dfcabe"
+      },
+      "note": "Genotype reworded to tau-GFP transgene: no source states a knock-in; the line reference cited by the paper (Pratt 2000) describes a tau-GFP transgene."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T08:44:10Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gb2b0b32",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "5ae3a6a5783e76375b6731b264f89770f3e45dc7d6109dc2c7e4b014871c19be",
+      "sha256_after": "5ae3a6a5783e76375b6731b264f89770f3e45dc7d6109dc2c7e4b014871c19be",
+      "evidence_sha256": "26472731cb59fc429fa6cb29de9abc4d35b7517ba269aa1742b2fd0b85dfcabe",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "8445b37c1957a009dbe7e615aa32d0de3819dd1d6d277f01023e6d5a0a55121e",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[treatment] DTu rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "assay_name",
+            "location": "assay name rows 1-8",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "5ae3a6a5783e76375b6731b264f89770f3e45dc7d6109dc2c7e4b014871c19be",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7651,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.7778,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8889,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8621,
+          "reserved.not_available": 0.1111
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "572202ca8bb42c0cb966e7827b8dbf35efdfe71c58156158775258c7ae14a8cd",
+        "evidence_sha256": "26472731cb59fc429fa6cb29de9abc4d35b7517ba269aa1742b2fd0b85dfcabe"
+      }
+    }
+  ]
+}
