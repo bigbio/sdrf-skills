@@ -14,15 +14,15 @@ $ parse_sdrf convert-openms -s PXD037497.sdrf.tsv -t2
 PROCESSING: PXD037497.sdrf.tsv
 Factor columns: ['factor value[genotype]']
 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]']
-Conditions (5): dict_keys(['hecd-1 mutant', 'ubr-5(mj638)', 'wild type', 'snfc-5(mj633); swsn-1(ku355)', 'ubr-5(mj638); snfc-5(mj633); swsn-1(ku355)'])
-Files per condition: dict_values([4, 4, 8, 4, 4])
-WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 24 times.
-WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+Conditions (3): dict_keys(['hecd-1 mutant', 'ubr-5(mj638)', 'wild type'])
+Files per condition: dict_values([4, 4, 4])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
 SUCCESS (WARNINGS=2): PXD037497.sdrf.tsv
 
 exit code: 0
 
-$ sdrf-tools rules PXD037497.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+$ sdrf-tools rules PXD037497.sdrf.tsv --record evidence/pride.json --files work/files.PXD037497.json
 ## Curation rules (sdrf-tools rules)
 
 No finding: organism part and label follow the curation rules.
@@ -41,12 +41,11 @@ conflicts: 1 (0 unresolved); uncertainties: 0
 exit code: 0
 
 $ sdrf-tools manifest-coverage PXD037497.sdrf.tsv PXD037497.evidence.json
-Manifest covers every column with a value (22 column(s)).
+Manifest covers every column with a value (21 column(s)).
 
 exit code: 0
 
-$ sdrf-tools review-gate track PXD037497.sdrf.tsv --cwd /home/user/sdrf-skills
-PXD037497.sdrf.tsv
-
+$ sdrf-tools provenance check PXD037497.sdrf.tsv --require-reasons
+PXD037497.provenance.json: 5 entries for PXD037497.sdrf.tsv: OK
+  note: values of 2 entries not verified (entries 2, 4): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
 exit code: 0
-
