@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD031848-DDA.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+
+$ sdrf-tools structure PXD031848-DDA.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/random/PXD031848/PXD031848-DDA.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/random/PXD031848/PXD031848-DDA.sdrf.tsv
+Factor columns: ['factor value[activity probe]', 'factor value[compound concentration]', 'factor value[compound]', 'factor value[injected peptide amount]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[culture medium]', 'characteristics[sample material]']
+Conditions (29): dict_keys(['none|not applicable|DMSO|not available', 'HA-Ub-PA|not applicable|DMSO|not available', 'HA-Ub-PA|0.2 uM|FT827|not available', 'HA-Ub-PA|1 uM|FT827|not available', 'HA-Ub-PA|5 uM|FT827|not available', 'HA-Ub-PA|25 uM|FT827|not available', 'HA-Ub-PA|0.2 uM|HBX41108|not available', 'HA-Ub-PA|1 uM|HBX41108|not available', 'HA-Ub-PA|5 uM|HBX41108|not available', 'HA-Ub-PA|25 uM|HBX41108|not available', 'HA-Ub-PA|50 uM|HBX41108|not available', 'HA-Ub-PA|100 uM|HBX41108|not available', 'HA-Ub-PA|0.2 uM|P22077|not available', 'HA-Ub-PA|1 uM|P22077|not available', 'HA-Ub-PA|5 uM|P22077|not available', 'HA-Ub-PA|25 uM|P22077|not available', 'HA-Ub-PA|50 uM|P22077|not available', 'HA-Ub-PA|100 uM|P22077|not available', 'HA-Ub-PA|0.2 uM|PR619|not available', 'HA-Ub-PA|1 uM|PR619|not available', 'HA-Ub-PA|5 uM|PR619|not available', 'HA-Ub-PA|25 uM|PR619|not available', 'HA-Ub-PA|50 uM|PR619|not available', 'HA-Ub-PA|100 uM|PR619|not available', 'HA-Ub-PA|not applicable|none|100 ng', 'HA-Ub-PA|not applicable|none|150 ng', 'HA-Ub-PA|not applicable|none|20 ng', 'HA-Ub-PA|not applicable|none|500 ng', 'HA-Ub-PA|not applicable|none|50 ng'])
+Files per condition: dict_values([1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 37 times.
+SUCCESS (WARNINGS=1): /home/user/sdrf-skills/annotations/random/PXD031848/PXD031848-DDA.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools reconcile PXD031848-DDA.sdrf.tsv --record evidence/pride.json --accession PXD031848
+PXD031848: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools rules PXD031848-DDA.sdrf.tsv --record evidence/pride.json --files work/files_DDA.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
