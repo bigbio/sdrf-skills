@@ -1,0 +1,25 @@
+$ parse_sdrf validate-sdrf -s PXD036906-neurons.sdrf.tsv -t ms-proteomics -t vertebrates --skip-ontology
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD036906-neurons.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD036906-neurons.sdrf.tsv -t2
+PROCESSING: ../../PXD036906-neurons.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['wild type', 'Sacs knockout (Sacs-/-)', 'not available'])
+Files per condition: dict_values([72, 72, 96])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 480 times.
+SUCCESS (WARNINGS=1): ../../PXD036906-neurons.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD036906-neurons.sdrf.tsv --record evidence/pride.json --files evidence/files_neurons.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD036906-neurons.sdrf.tsv --record evidence/pride.json --accession PXD036906
+PXD036906: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive HF', the annotation says 'Orbitrap Fusion Lumos'  [QExactive HF]
+exit 0

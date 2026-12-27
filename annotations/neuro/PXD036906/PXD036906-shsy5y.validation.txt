@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD036906-shsy5y.sdrf.tsv -t ms-proteomics -t human -t cell-lines --skip-ontology
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD036906-shsy5y.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD036906-shsy5y.sdrf.tsv -t2
+PROCESSING: ../../PXD036906-shsy5y.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['wild type', 'SACS M783* truncation knockout'])
+Files per condition: dict_values([53, 53])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 106 times.
+SUCCESS (WARNINGS=1): ../../PXD036906-shsy5y.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD036906-shsy5y.sdrf.tsv --record evidence/pride.json --files evidence/files_shsy5y.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD036906-shsy5y.sdrf.tsv --record evidence/pride.json --accession PXD036906
+PXD036906: every annotated value agrees with the deposit record.
+exit 0
