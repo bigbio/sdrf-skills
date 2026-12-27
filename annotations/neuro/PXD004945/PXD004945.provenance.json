@@ -1,0 +1,344 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD004945",
+  "artifact": "PXD004945.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T07:57:29Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga7a3068",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "0fa50114e3a41b3f76174d7be3320551c0aabc279a7a07ee2a99ce97d4cbdbed",
+      "evidence_sha256": "45abcbb9075681654d36d9adb8ded8ea7e540d5d55dca01333acee1ff8991bdd"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T09:24:44Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gaeff592",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0fa50114e3a41b3f76174d7be3320551c0aabc279a7a07ee2a99ce97d4cbdbed",
+      "sha256_after": "0fa50114e3a41b3f76174d7be3320551c0aabc279a7a07ee2a99ce97d4cbdbed",
+      "evidence_sha256": "45abcbb9075681654d36d9adb8ded8ea7e540d5d55dca01333acee1ff8991bdd",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "5e83d7341ed07e05c7ec03f12e6570c8a76bf6fa645c4cd912876922a53069a9",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "file_mapping",
+            "location": "comment[data file] / assay name V20150723-02 and V20150723-03 (FT SILAC3 rows and MEKi rows, 10 rows)",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "source name PC9_heavy_standard_in_mut / _in_wt / _in_ctl (12 histone rows)",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_preparation",
+            "location": "comment[reduction reagent] and comment[alkylation reagent], purified histones rows (12)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "claims",
+            "location": "evidence claim comment[file uri] and limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cleavage_agent",
+            "location": "comment[cleavage agent details] all SILAC/LF rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "modification_parameters",
+            "location": "comment[modification parameters] Phospho, histone rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[collision energy] histone rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sampling_time",
+            "location": "characteristics[sampling time] untreated rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "fraction",
+            "location": "comment[fraction identifier] dual-inhibitor rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T09:28:54Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gd1928bb",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "0fa50114e3a41b3f76174d7be3320551c0aabc279a7a07ee2a99ce97d4cbdbed",
+      "sha256_after": "07df74aebb7b04e11f8d0fcb5b0aa556671bfa9e440fa4ae7854fb2d9f42eec5",
+      "evidence_sha256": "8560c10edef0e744dbc321fd7ec4cf9ed78397d230dde6dfb48a35e8e9f322c1",
+      "changes": {
+        "columns": [
+          "assay name",
+          "comment[reduction reagent]",
+          "comment[alkylation reagent]"
+        ],
+        "cells_changed": 34,
+        "runs": [
+          "V20150723-02.raw",
+          "V20150723-03.raw",
+          "20151111_Fus1_Histones_IDH1mutstock-PC9_d10Pr2O_SILAC_2ul_bis.raw",
+          "20151111_Fus1_Histones_IDH1wt-PC9_d10Pr2O_SILAC_2ul.raw",
+          "20151111_Fus1_Histones_IDH1wt-PC9_d10Pr2O_SILAC_2ul_bis.raw",
+          "20151111_Fus1_Histones_ctl-PC9_d10Pr2O_SILAC_2ul.raw",
+          "20151111_Fus1_Histones_ctl-PC9_d10Pr2O_SILAC_2ul_bis.raw",
+          "20151111_Fus1_Histones_IDH1mutstock-PC9_d10Pr2O_SILAC_2ul.raw"
+        ],
+        "values": [
+          {
+            "column": "assay name",
+            "from": "V20150723-02",
+            "to": "V20150723-02_FT",
+            "cells": 3,
+            "runs": [
+              "V20150723-02.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "assay-1"
+            }
+          },
+          {
+            "column": "assay name",
+            "from": "V20150723-03",
+            "to": "V20150723-03_FT",
+            "cells": 3,
+            "runs": [
+              "V20150723-03.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "assay-1"
+            }
+          },
+          {
+            "column": "assay name",
+            "from": "V20150723-02",
+            "to": "V20150723-02_MEKi",
+            "cells": 2,
+            "runs": [
+              "V20150723-02.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "assay-1"
+            }
+          },
+          {
+            "column": "assay name",
+            "from": "V20150723-03",
+            "to": "V20150723-03_MEKi",
+            "cells": 2,
+            "runs": [
+              "V20150723-03.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "assay-1"
+            }
+          },
+          {
+            "column": "comment[reduction reagent]",
+            "from": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+            "to": "not available",
+            "cells": 12,
+            "runs": [
+              "20151111_Fus1_Histones_IDH1mutstock-PC9_d10Pr2O_SILAC_2ul_bis.raw",
+              "20151111_Fus1_Histones_IDH1wt-PC9_d10Pr2O_SILAC_2ul.raw",
+              "20151111_Fus1_Histones_IDH1wt-PC9_d10Pr2O_SILAC_2ul_bis.raw",
+              "20151111_Fus1_Histones_ctl-PC9_d10Pr2O_SILAC_2ul.raw",
+              "20151111_Fus1_Histones_ctl-PC9_d10Pr2O_SILAC_2ul_bis.raw",
+              "20151111_Fus1_Histones_IDH1mutstock-PC9_d10Pr2O_SILAC_2ul.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "reduction-1"
+            }
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+            "to": "not available",
+            "cells": 12,
+            "runs": [
+              "20151111_Fus1_Histones_IDH1mutstock-PC9_d10Pr2O_SILAC_2ul_bis.raw",
+              "20151111_Fus1_Histones_IDH1wt-PC9_d10Pr2O_SILAC_2ul.raw",
+              "20151111_Fus1_Histones_IDH1wt-PC9_d10Pr2O_SILAC_2ul_bis.raw",
+              "20151111_Fus1_Histones_ctl-PC9_d10Pr2O_SILAC_2ul.raw",
+              "20151111_Fus1_Histones_ctl-PC9_d10Pr2O_SILAC_2ul_bis.raw",
+              "20151111_Fus1_Histones_IDH1mutstock-PC9_d10Pr2O_SILAC_2ul.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "alkylation-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "rejected"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Blocker fixed by assay names (_FT/_MEKi); comment[file uri] not added because the spec requires its last path segment to equal comment[data file] and the files are inside zips. PC9 one-source-name finding rejected: not representable without inventing a fraction or replicate (see limitations)."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T09:58:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g2320533",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "07df74aebb7b04e11f8d0fcb5b0aa556671bfa9e440fa4ae7854fb2d9f42eec5",
+      "sha256_after": "07df74aebb7b04e11f8d0fcb5b0aa556671bfa9e440fa4ae7854fb2d9f42eec5",
+      "evidence_sha256": "8560c10edef0e744dbc321fd7ec4cf9ed78397d230dde6dfb48a35e8e9f322c1",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "88516976e5f43797ee565a11016b2b4422f73e4ee3950e99532a2d8af2adc4b7",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "comment[data file] V20150723-02.raw and V20150723-03.raw (10 rows)",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "source name PC9_heavy_standard_in_* (12 histone rows)",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "modification_parameters",
+            "location": "comment[modification parameters] Phospho, histone rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[collision energy] histone rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sampling_time",
+            "location": "characteristics[sampling time] untreated rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sources",
+            "location": "evidence manifest sources; histone rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
