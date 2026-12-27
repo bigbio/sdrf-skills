@@ -1,0 +1,73 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD057057",
+  "artifact": "PXD057057.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T16:48:56Z",
+      "actor": {
+        "kind": "agent",
+        "name": "claude-code",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "7b16e678586681bb7d8b7bd12e44c37b98e7c673e4243feddc955ee38058dd32",
+      "evidence_sha256": "45561866e040f130c48344d0d3f1be58d19336cf204db8cf9dd2b8b037302ba0"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T17:16:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g40af22b",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "7b16e678586681bb7d8b7bd12e44c37b98e7c673e4243feddc955ee38058dd32",
+      "sha256_after": "7b16e678586681bb7d8b7bd12e44c37b98e7c673e4243feddc955ee38058dd32",
+      "evidence_sha256": "45561866e040f130c48344d0d3f1be58d19336cf204db8cf9dd2b8b037302ba0",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "3ed8129b1d23ff5defe5c035416451df1f29ee0401442771ed948751171fc0a0",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method], 176 exchange/control rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "material_type",
+            "location": "characteristics[material type], all 179 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "column_namespace",
+            "location": "characteristics[archive file], all rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest_conflicts",
+            "location": "manifest: metal ion, instrument, acquisition claims",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

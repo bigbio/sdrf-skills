@@ -1,0 +1,36 @@
+$ parse_sdrf validate-sdrf -s PXD026825.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Term: mock infection in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: Zika virus Brazilian strain infection in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: dengue virus type 2 infection in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: Zika virus MR766 infection in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 5 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD026825.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD026825.sdrf.tsv -t2
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit 1
+$ sdrf-tools reconcile PXD026825.sdrf.tsv --record evidence/pride.json --accession PXD026825
+PXD026825: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD026825.sdrf.tsv --record evidence/pride.json --files work/files_inner.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+23 more)): `not applicable` on Homo sapiens, a multicellular organism: give the anatomical part, or `multicellular organism` for whole organisms.
+exit 1

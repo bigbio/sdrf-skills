@@ -1,0 +1,75 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD082164",
+  "artifact": "PXD082164.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T17:11:38Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g40af22b",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "e560ddea61e9e05b09e198f9f6673b0e81bdab1c6b76b6044cb90730fd5c625d",
+      "evidence_sha256": "0eaa518e53ac9ef7c35b7ba55366ee26b3000754773645e9269ff34109656211",
+      "note": "External reviewer hand-off"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T19:49:58Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g8982b7a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e560ddea61e9e05b09e198f9f6673b0e81bdab1c6b76b6044cb90730fd5c625d",
+      "sha256_after": "e560ddea61e9e05b09e198f9f6673b0e81bdab1c6b76b6044cb90730fd5c625d",
+      "evidence_sha256": "0eaa518e53ac9ef7c35b7ba55366ee26b3000754773645e9269ff34109656211",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "e7ca87254fb5912386cd826ae1a966f9ca9ca696a0a6e835135d5e95c7754211",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "organism_part",
+            "location": "characteristics[organism part] 51 rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "source name, individual, disease, MYCN status, disease staging, sample group, cell type, material type and factor values of the 12 rows with data files _DBE_, _JED_, _GKX_, _GGU_",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "individual",
+            "location": "characteristics[individual] MaxNB272 and MaxFIB293 rows",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "unknown_samples",
+            "location": "rows with data files _JEA_, _IJY_, _LVG_",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

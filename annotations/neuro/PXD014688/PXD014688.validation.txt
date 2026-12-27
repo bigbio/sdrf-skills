@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD014688.sdrf.tsv -t ms-proteomics -t invertebrates
+WARNING: Term: commissural ganglion in column 'characteristics[organism part]', is not found in the given ontology list uberon;bto
+WARNING: Term: pericardial organ in column 'characteristics[organism part]', is not found in the given ontology list uberon;bto
+WARNING: Term: sinus gland in column 'characteristics[organism part]', is not found in the given ontology list uberon;bto
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2
+ValueError: Error: Cannot read fragment mass tolerance: not applicable
+exit 1
+$ sdrf-tools rules
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile
+PXD014688: every annotated value agrees with the deposit record.
+exit 0
+
+Note: convert-openms stops on the MALDI rows (MS1 only, fragment mass tolerance 'not applicable'). It also does not accept DIMETHYL labels in this sdrf-pipelines version (ESI-only subset: 'Label DIMETHYL0 is not recognized').
+The SDRF was built with work/build_dimethyl.py, which adds DIMETHYL0/2/4/6 to the channel labels tools/build.py recognises.

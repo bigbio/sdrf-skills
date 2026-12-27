@@ -1,0 +1,230 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD053787",
+  "artifact": "PXD053787-tcells.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T08:40:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb2b0b32",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "4bdb994d97f667dac8abadfcbe9edce870a05be970b18b6047d9c3b54a8a4c1d",
+      "evidence_sha256": "489e8239aa6a08e3d678a7b8fa9659d37240e428e59c9309dfc539f5496ffc74"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T10:28:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge968a09",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "4bdb994d97f667dac8abadfcbe9edce870a05be970b18b6047d9c3b54a8a4c1d",
+      "sha256_after": "4bdb994d97f667dac8abadfcbe9edce870a05be970b18b6047d9c3b54a8a4c1d",
+      "evidence_sha256": "489e8239aa6a08e3d678a7b8fa9659d37240e428e59c9309dfc539f5496ffc74",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "61fba38134f28366f36fc0c0205d92fdb5965be04dba5507e2efdcc5ae8da669",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance] rows 1-2",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[fragment mass tolerance] rows 1-2",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "record",
+            "location": "evidence manifest precursor tolerance conflict and limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "record",
+            "location": "evidence manifest claim c8",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows 1-2",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T11:01:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g68ea2f1",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "4bdb994d97f667dac8abadfcbe9edce870a05be970b18b6047d9c3b54a8a4c1d",
+      "sha256_after": "9d8bedadd13ce3470c9eb98ac3968e3457cfe13fcdbadc2ca405ebf62d5c962c",
+      "evidence_sha256": "83169f2c7e0ec06dd8817cf09ed37c8dd2e641efd60af0aab733f46215c4b88a",
+      "changes": {
+        "columns": [
+          "comment[precursor mass tolerance]",
+          "comment[fragment mass tolerance]"
+        ],
+        "cells_changed": 4,
+        "runs": [
+          "170421OFc1_RP-1437-Tcells-R1_C019.raw",
+          "170421OFc1_RP-1437-Tcells-R2_C036.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": "5 ppm",
+            "to": "10 ppm",
+            "cells": 2,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c23"
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": "0.25 Da",
+            "to": "0.5 Da",
+            "cells": 2,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c24"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "tolerances from the PRIDE record; claim c8 corrected to the two T cell runs; blood marked as inference (curation rules refuse not available)"
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T12:15:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g4f0132f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "9d8bedadd13ce3470c9eb98ac3968e3457cfe13fcdbadc2ca405ebf62d5c962c",
+      "sha256_after": "9d8bedadd13ce3470c9eb98ac3968e3457cfe13fcdbadc2ca405ebf62d5c962c",
+      "evidence_sha256": "83169f2c7e0ec06dd8817cf09ed37c8dd2e641efd60af0aab733f46215c4b88a",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "50703ca6a38bbc5bfd01f62280c89a0b30924a21acdac3fea228a68f7ffbde3a",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "record",
+            "location": "evidence manifest uncertainties",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "9d8bedadd13ce3470c9eb98ac3968e3457cfe13fcdbadc2ca405ebf62d5c962c",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8381,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.4167,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9,
+          "reserved.not_available": 0.0588
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "7163fdd443aaa501e937528f906449b9013a72bd6ca8cb44b79edce812b50c82",
+        "evidence_sha256": "83169f2c7e0ec06dd8817cf09ed37c8dd2e641efd60af0aab733f46215c4b88a"
+      }
+    }
+  ]
+}

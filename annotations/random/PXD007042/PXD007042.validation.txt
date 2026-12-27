@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD007042.sdrf.tsv -t ms-proteomics
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term 'NT=LTQ Orbitrap Elite;AC=MS:1001910' in column 'comment[instrument]' is an exact synonym of 'Orbitrap Elite' (MS:1001910); use the label
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD007042.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD007042.sdrf.tsv -t2
+PROCESSING: PXD007042.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[immunoprecipitation experiment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[immunoprecipitation]']
+Conditions (4): dict_keys(['WT-GFP|CCR4-1 experiment', 'CCR4-1::GFP|CCR4-1 experiment', 'WT-GFP|CAF1ΔC experiment', 'CAF1ΔC::GFP|CAF1ΔC experiment'])
+Files per condition: dict_values([2, 2, 3, 3])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 10 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 10 times.
+SUCCESS (WARNINGS=2): PXD007042.sdrf.tsv
+exit 0
+$ sdrf-tools reconcile PXD007042.sdrf.tsv --record evidence/pride.json --accession PXD007042
+PXD007042: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD007042.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD007042.evidence.json
+PXD007042.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD007042.sdrf.tsv PXD007042.evidence.json
+Manifest covers every column with a value (21 column(s)).
+exit 0

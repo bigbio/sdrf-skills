@@ -1,0 +1,30 @@
+$ parse_sdrf validate-sdrf -s PXD005240-topdown.sdrf.tsv -t ms-proteomics -t human -t top-down --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+
+$ sdrf-tools structure PXD005240-topdown.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/random/PXD005240/PXD005240-topdown.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/random/PXD005240/PXD005240-topdown.sdrf.tsv
+Factor columns: ['factor value[reaction]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[sample material]']
+Conditions (4): dict_keys(['in vitro reaction ADPR', 'in vitro reaction RibPhos', 'NAD without SdeA', 'SdeA without NAD'])
+Files per condition: dict_values([1, 1, 1, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 4 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 4 times.
+SUCCESS (WARNINGS=2): /home/user/sdrf-skills/annotations/random/PXD005240/PXD005240-topdown.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools reconcile PXD005240-topdown.sdrf.tsv --record evidence/pride.json --accession PXD005240
+PXD005240: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools rules PXD005240-topdown.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4): `not applicable` on Homo sapiens, a multicellular organism: give the anatomical part, or `multicellular organism` for whole organisms.
+exit code: 1
+

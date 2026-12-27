@@ -1,0 +1,23 @@
+Note: clinical-metadata was tried first and dropped: its base technology-type list rejects the metabolomics value. Online validation stalled and was stopped.
+
+$ parse_sdrf validate-sdrf -s PXD036199.sdrf.tsv -t ms-metabolomics -t human --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Invalid value 'metabolite profiling by mass spectrometry' - must be one of the allowed values
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+
+$ sdrf-tools structure PXD036199.sdrf.tsv
+1 structural problem(s):
+  duplicate-row-coordinate [source name]: 490 row(s) repeat a coordinate that must be unique: 'CON_1' (bio 1, tech 1, fraction 1) x4; 'CON_2' (bio 1, tech 1, fraction 1) x4; ...
+exit 1
+
+$ sdrf-tools reconcile PXD036199.sdrf.tsv --record evidence/pride.json --accession PXD036199
+PXD036199: every annotated value agrees with the deposit record.
+exit 0
+
+$ sdrf-tools rules PXD036199.sdrf.tsv --record evidence/pride.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

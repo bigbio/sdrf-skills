@@ -12,12 +12,13 @@ exit code: 0
 $ sdrf-tools structure PXD084670.sdrf.tsv
 Structure OK: acquisition, template declaration and column order are consistent.
 exit code: 0
-$ parse_sdrf convert-openms -s PXD084670.sdrf.tsv -t2
-Factor columns: ['factor value[cell line]', 'factor value[sample group]']
+$ parse_sdrf convert-openms -s ../../PXD084670.sdrf.tsv -t2
+PROCESSING: ../../PXD084670.sdrf.tsv
+Factor columns: ['factor value[cell line]']
 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[mhc protein complex]']
-Conditions (6): dict_keys(['G3.C3|HPV16 E5-engineered mesenchymal stromal cells', 'EL4|mouse tumor cell line', 'B16|mouse tumor cell line', 'E0771|mouse tumor cell line', 'MC38|mouse tumor cell line', 'X577|mouse tumor cell line'])
+Conditions (6): dict_keys(['G3.C3', 'EL4', 'B16', 'E0771', 'MC38', 'X577'])
 Files per condition: dict_values([3, 2, 2, 2, 2, 2])
-SUCCESS (WARNINGS=0): PXD084670.sdrf.tsv
+SUCCESS (WARNINGS=0): ../../PXD084670.sdrf.tsv
 exit code: 0
 $ sdrf-tools rules PXD084670.sdrf.tsv --record evidence/pride.json --files evidence/files.json
 ## Curation rules (sdrf-tools rules)
@@ -32,8 +33,12 @@ PXD084670: 2 value(s) disagree with the deposit record:
 exit code: 1
 $ sdrf-tools schema-check --schema evidence-manifest PXD084670.evidence.json
 PXD084670.evidence.json: valid evidence-manifest
-conflicts: 2 (0 unresolved); uncertainties: 4
+conflicts: 2 (0 unresolved); uncertainties: 3
 exit code: 0
 $ sdrf-tools manifest-coverage PXD084670.sdrf.tsv PXD084670.evidence.json
-Manifest covers every column with a value (26 column(s)).
+Manifest covers every column with a value (23 column(s)).
+exit code: 0
+$ sdrf-tools provenance check PXD084670.sdrf.tsv --require-reasons
+PXD084670.provenance.json: 5 entries for PXD084670.sdrf.tsv: OK
+  note: values of 2 entries not verified (entries 2, 4): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
 exit code: 0

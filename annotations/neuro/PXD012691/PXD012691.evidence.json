@@ -6,14 +6,14 @@
   {
    "id": "pride",
    "kind": "repository",
-   "location": "evidence/pride.json",
-   "sha256": "c7ff1975be0506a34e07c224723509f838a1073254d7001918c13afef8fc2a77"
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD012691",
+   "sha256": "58199fd6542198e676cf17c27d76744f79bf72f7c1bdd8386a8c821de20ea7d6"
   },
   {
    "id": "paper",
    "kind": "publication",
-   "location": "evidence/manuscript.txt",
-   "sha256": "d11b8a2d2469e5e4a3d2d68c66bbc4df415c9f4f58fdfcaf726152afecc80ff9"
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7312481/fullTextXML",
+   "sha256": "7a5655c94883d58fd8cc1dddde268d14ea620af53834286f5ce344d5f0f82c2e"
   },
   {
    "id": "tx",
@@ -30,23 +30,29 @@
   {
    "id": "raw",
    "kind": "raw-file",
-   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD012691/ (header and method strings of the 15 .raw files, read by range requests)"
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD012691/"
+  },
+  {
+   "id": "agil-wt",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD012691/WT.zip"
   },
   {
    "id": "agil",
    "kind": "raw-file",
-   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD012691/WT.zip and https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD012691/1ppm.zip (AcqData/Devices.xml, Contents.xml, sample_info.xml, read by range requests)"
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD012691/1ppm.zip"
   },
   {
    "id": "files",
    "kind": "repository",
-   "location": "evidence/files.json",
-   "sha256": "91c9ceed91571fb131c8cb234923969babdfcf94926de7257bfaa11607911ef9"
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD012691/files?pageSize=100",
+   "sha256": "425a98114a09ed4cf6320d00634d10755cf657ce5df1bfab59757414c5bff8ee"
   },
   {
    "id": "spec",
    "kind": "specification",
-   "location": "spec/sdrf-proteomics/TERMS.tsv"
+   "location": "https://raw.githubusercontent.com/bigbio/proteomics-sample-metadata/f499c68b872d3f05579ecdbffa430a783cc8dd59/sdrf-proteomics/TERMS.tsv",
+   "sha256": "934a02a776b757d9960b6bdbea35eb626425402686eb9a3ba54d7786193e3963"
   }
  ],
  "claims": [
@@ -57,6 +63,7 @@
     "tx",
     "rx",
     "paper",
+    "agil-wt",
     "agil",
     "files"
    ],
@@ -126,20 +133,88 @@
    "value": "data-dependent acquisition",
    "source_ids": [
     "paper",
+    "agil-wt",
     "agil",
     "raw"
    ],
    "evidence": "QExactive Top10 DDA; Agilent max 20 precursors per cycle."
   },
   {
-   "location": "comment[instrument], comment[ms2 mass analyzer], rows 1-23",
-   "value": "Q Exactive/orbitrap for .raw, 6550A iFunnel Q-TOF/TOF for .d",
+   "id": "instrument-d",
+   "location": "comment[instrument], rows of CWT1_1.d, CWT1_2.d, CWT2_1.d, CAR1_rep1.d, CAR1_rep2.d, CAR1_rep3.d, CAR2_rep1.d, CAR2_rep2.d",
+   "value": "NT=6550A iFunnel Q-TOF LC/MS;AC=MS:1002784",
+   "source_ids": [
+    "agil-wt",
+    "agil",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Devices.xml of each of the eight .d folders names device QTOF, model G6550A, and each holds MassHunter AcqData (MSScan.bin, MSProfile.bin, MSPeak.bin). The paper names a Q Exactive and an Agilent 6550 system. The PRIDE record lists only \"orbitrap\".",
+   "locators": {
+    "pride": "project record, instruments",
+    "agil-wt": "WT/CWT*.d/AcqData/Devices.xml",
+    "agil": "1 ppm/CAR*.d/AcqData/Devices.xml",
+    "paper": "Methods 4.16"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "agil-wt",
+      "locator": "WT/CWT*.d/AcqData/Devices.xml",
+      "value": "G6550A QTOF"
+     },
+     {
+      "source_id": "agil",
+      "locator": "1 ppm/CAR*.d/AcqData/Devices.xml",
+      "value": "G6550A QTOF"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods 4.16",
+      "value": "QExactive; Agilent 6550 (no run assignment)"
+     },
+     {
+      "source_id": "pride",
+      "locator": "project record, instruments",
+      "value": "orbitrap"
+     }
+    ],
+    "chosen": "NT=6550A iFunnel Q-TOF LC/MS;AC=MS:1002784",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "orbitrap"
+     },
+     {
+      "source_id": "paper",
+      "value": "QExactive; Agilent 6550 (no run assignment)"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The embedded acquisition metadata of each run decides over the dataset-level PRIDE field and the paper, which names both instruments without saying which run used which (only its 6550 part applies to these rows; G6550A matches it). The publication gate (sdrf-annotated-datasets .github/scripts/sdrf_review.py, VENDOR_PATTERNS) has no Agilent entry, so in this mixed Thermo/Agilent file it counts the 8 .d files as impossible (instrument_cannot_write_data_file). This is a gap in the gate, not an error in the value."
+   }
+  },
+  {
+   "id": "instrument-raw",
+   "location": "comment[instrument], rows of the 15 .raw runs",
+   "value": "NT=Q Exactive;AC=MS:1001911",
    "source_ids": [
     "raw",
+    "paper"
+   ],
+   "evidence": "Thermo .raw headers name Q Exactive; paper Methods 4.16 names a Q Exactive."
+  },
+  {
+   "location": "comment[ms2 mass analyzer], rows 1-23",
+   "value": "time-of-flight for .d, orbitrap for .raw",
+   "source_ids": [
+    "raw",
+    "agil-wt",
     "agil",
     "paper"
    ],
-   "evidence": "Thermo headers name Q Exactive; Agilent Devices.xml names G6550A QTOF for all eight .d folders."
+   "evidence": "Follows the instrument of each run: Q-TOF (Agilent G6550A) or Q Exactive."
   },
   {
    "location": "comment[dissociation method], rows 1-23",
@@ -165,6 +240,7 @@
    "value": "per run",
    "source_ids": [
     "raw",
+    "agil-wt",
     "agil"
    ],
    "evidence": "Thermo header FILETIME; Agilent Contents.xml AcquiredTime."
@@ -223,7 +299,8 @@
   "Treatment arm is confounded with instrument: control and 1 ppm on the Agilent Q-TOF (2016-2017), 0.1 ppm on the Q Exactive (2018). Recovery runs are all Q Exactive.",
   "CWT2_1.d sample_info.xml gives Sample Name CWT1 and the same vial position as CWT1; CAR2_rep2.d gives the vial position of CAR1. The deposited file names and spreadsheet columns were followed.",
   "Methods also say replicates from each group were pooled; the deposited per-run results keep two pools per group.",
-  "Sex not reported; recovery-group age at sacrifice not reported."
+  "Sex not reported; recovery-group age at sacrifice not reported.",
+  "The publication gate reports instrument_cannot_write_data_file on the 8 .d rows because its vendor table lacks Agilent; the instrument is confirmed by AcqData/Devices.xml in WT.zip and 1ppm.zip, so the value is kept."
  ],
  "uncertainties": [
   {

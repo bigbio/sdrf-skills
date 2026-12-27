@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD002511.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines -t dia-acquisition
+WARNING: Term: pEGFPN1-AIRE transfection in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: pEGFPN1 empty vector transfection in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: GC-1spg in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD002511.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2 (in scratch directory)
+PROCESSING: ../../PXD002511.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[age]']
+Conditions (2): dict_keys(['pEGFPN1-AIRE transfection', 'pEGFPN1 empty vector transfection'])
+Files per condition: dict_values([9, 9])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 18 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 18 times.
+SUCCESS (WARNINGS=2): ../../PXD002511.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD002511.sdrf.tsv --record evidence/pride.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD002511.sdrf.tsv --record evidence/pride.json --accession PXD002511
+PXD002511: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD002511.evidence.json
+PXD002511.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD002511.sdrf.tsv PXD002511.evidence.json
+Manifest covers every column with a value (23 column(s)).
+exit 0

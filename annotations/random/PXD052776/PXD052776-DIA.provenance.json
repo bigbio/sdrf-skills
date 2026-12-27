@@ -1,0 +1,132 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD052776",
+  "artifact": "PXD052776-DIA.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T18:24:57Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g206610e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "b8a44e928484517734639a3639bda42ea1baf708bea8043ff4b6c8838eb93fbc",
+      "evidence_sha256": "6b8b80c9e220ff15f1c5c73c016964af111d306de478995038327acdd87394a1"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T18:33:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gf244bbc",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "b8a44e928484517734639a3639bda42ea1baf708bea8043ff4b6c8838eb93fbc",
+      "sha256_after": "342a098b3eee77c872e667c8a4db0828cd63d4c321218407ee18954c15521f80",
+      "evidence_sha256": "4246ecebd93a6ff0520eb9e521105094d1036fe8de1a6941789d9aad79c2bc82",
+      "changes": {
+        "columns": [
+          "factor value[enrichment process]",
+          "factor value[protein variant]"
+        ],
+        "cells_changed": 18,
+        "runs": [
+          "20231016-DIA-IP-N1-Klac.raw",
+          "20231016-DIA-IP-N1-OEt.raw",
+          "20231016-DIA-IP-N1-con.raw",
+          "20231016-DIA-IP-N2-Klac.raw",
+          "20231016-DIA-IP-N2-OEt.raw",
+          "20231016-DIA-IP-N2-con.raw",
+          "20231016-DIA-IP-N3-Klac.raw",
+          "20231016-DIA-IP-N3-OEt.raw",
+          "20231016-DIA-IP-N3-con.raw"
+        ],
+        "reason": {
+          "note": "structure check: purified run moved to its own file, constant or reserved-only factor columns and reserved-word cell line columns removed"
+        },
+        "values": [
+          {
+            "column": "factor value[enrichment process]",
+            "header": true,
+            "from": "factor value[enrichment process]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "factor value[enrichment process]",
+            "from": "immunoprecipitation",
+            "to": null,
+            "cells": 9
+          },
+          {
+            "column": "factor value[protein variant]",
+            "header": true,
+            "from": "factor value[protein variant]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "factor value[protein variant]",
+            "from": "ALDOA-K147 lactylation construct (FLAG)",
+            "to": null,
+            "cells": 9
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:33:32Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g6f3ac7c",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "342a098b3eee77c872e667c8a4db0828cd63d4c321218407ee18954c15521f80",
+      "sha256_after": "342a098b3eee77c872e667c8a4db0828cd63d4c321218407ee18954c15521f80",
+      "evidence_sha256": "4246ecebd93a6ff0520eb9e521105094d1036fe8de1a6941789d9aad79c2bc82",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "c29aa67f27d7a0e6686851cc566a762c30497d4b8e1ff963ce82a7adbc673f1c",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "replicate",
+            "location": "characteristics[biological replicate] and source name _rep1.._rep3, rows 1-9",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "characteristics[protein variant], characteristics[compound], factor value[compound] on the three HEK293T_IP_con rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest sources[raw] and claims for acquisition, collision energy, protein variant",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

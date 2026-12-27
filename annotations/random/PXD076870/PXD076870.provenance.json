@@ -105,6 +105,357 @@
           }
         ]
       }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T16:22:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb1f6215",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "29b7226b600600c5ac11a15ab80f89c9448c83c3b31fefa788c575926b5d42b7",
+      "sha256_after": "78a9d5d2cc760f26b52a2be91b2ad77c0bd9b9a6e0b1a30eac3d2235689d7922",
+      "evidence_sha256": "f5a298503ab54612f9c3bd45b691d5bb9a626f15227be86f199109edc5f694fd",
+      "changes": {
+        "columns": [
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 5,
+        "runs": [
+          "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_1_GD5_1_2244.d.zip"
+        ],
+        "values": [
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_1_GD5_1_2244.d.zip"
+            ],
+            "reason": {
+              "claim": "c20-native",
+              "note": "No deposited ProteinPilot search includes the native GD5 run, so its searched modifications are undocumented."
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": "NT=Amidated;AC=UNIMOD:2;PP=Any C-term;MT=Variable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_1_GD5_1_2244.d.zip"
+            ],
+            "reason": {
+              "claim": "c20-native",
+              "note": "No deposited ProteinPilot search includes the native GD5 run, so its searched modifications are undocumented."
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": "NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_1_GD5_1_2244.d.zip"
+            ],
+            "reason": {
+              "claim": "c20-native",
+              "note": "No deposited ProteinPilot search includes the native GD5 run, so its searched modifications are undocumented."
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": "NT=Glu->pyro-Glu;AC=UNIMOD:27;TA=E;PP=Any N-term;MT=Variable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_1_GD5_1_2244.d.zip"
+            ],
+            "reason": {
+              "claim": "c20-native",
+              "note": "No deposited ProteinPilot search includes the native GD5 run, so its searched modifications are undocumented."
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 4,
+            "from": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_1_GD5_1_2244.d.zip"
+            ],
+            "reason": {
+              "claim": "c20-native",
+              "note": "No deposited ProteinPilot search includes the native GD5 run, so its searched modifications are undocumented."
+            }
+          }
+        ]
+      },
+      "note": "Review comment on PR 10487. Native-run modification parameters set to not available. MT=Variable kept for GD6, GD7 and GD8: the deposited ProteinPilot FDR reports give the search settings, and Paragon has no fixed modification setting. Evidence manifest corrected (settings are readable)."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T16:51:12Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gba01ffe",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "78a9d5d2cc760f26b52a2be91b2ad77c0bd9b9a6e0b1a30eac3d2235689d7922",
+      "sha256_after": "78a9d5d2cc760f26b52a2be91b2ad77c0bd9b9a6e0b1a30eac3d2235689d7922",
+      "evidence_sha256": "f5a298503ab54612f9c3bd45b691d5bb9a626f15227be86f199109edc5f694fd",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "db3705d1394e3607241406e5f48247d1b1a361654bfb9c371fba08933bbe8fe2",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance] and comment[fragment mass tolerance], rows GD6, GD7, GD8; evidence manifest claims c17, c18",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "modification_reserved_word",
+            "location": "comment[modification parameters], row venom_peptidome_native (sixth column)",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "factor_naming",
+            "location": "factor value[sample preparation]",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_identity",
+            "location": "source name rows 1-4",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument_conflict",
+            "location": "comment[instrument]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "collection_metadata",
+            "location": "characteristics[geographic location] (absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T17:09:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+geb12624",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "78a9d5d2cc760f26b52a2be91b2ad77c0bd9b9a6e0b1a30eac3d2235689d7922",
+      "sha256_after": "142e8ed3057fc3d4b7e2dfe661276058bb38346deb79983b6edd22801d8fc0e0",
+      "evidence_sha256": "adf563601af6528a7284cd55f2d0d851e80b205bc545e07f1e21c069ea0c59da",
+      "changes": {
+        "columns": [
+          "comment[precursor mass tolerance]",
+          "comment[fragment mass tolerance]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 7,
+        "runs": [
+          "5471_BRIMS_DDA_RSLC_2col-78min_P_C_FASP_1_GD8_1_2253.d.zip",
+          "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_1_GD5_1_2244.d.zip",
+          "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_RA_1_GD6_1_2247.d.zip",
+          "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_RA_dT_1_GD7_1_2250.d.zip"
+        ],
+        "values": [
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": "not available",
+            "to": "0.05 Da",
+            "cells": 3,
+            "runs": [
+              "5471_BRIMS_DDA_RSLC_2col-78min_P_C_FASP_1_GD8_1_2253.d.zip",
+              "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_RA_1_GD6_1_2247.d.zip",
+              "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_RA_dT_1_GD7_1_2250.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "c17",
+              "note": "Both deposited ProteinPilot FDR reports record an MS1 initial mass error tolerance of 0.05 Da for the searches of GD6, GD7 and GD8."
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": "not available",
+            "to": "0.1 Da",
+            "cells": 3,
+            "runs": [
+              "5471_BRIMS_DDA_RSLC_2col-78min_P_C_FASP_1_GD8_1_2253.d.zip",
+              "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_RA_1_GD6_1_2247.d.zip",
+              "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_RA_dT_1_GD7_1_2250.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "c18",
+              "note": "Both deposited ProteinPilot FDR reports record an MS2 initial mass error tolerance of 0.1 Da for the searches of GD6, GD7 and GD8."
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 5,
+            "from": "not applicable",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "5471_BRIMS_DDA_RSLC_2col-78min_high-sense_P_C_low_1_GD5_1_2244.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              },
+              "claim": "c20-native",
+              "note": "The GD5 run is in no deposited search, so all six modification cells are unknown rather than not applicable."
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 3,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 1,
+          "resolution": "set-not-available"
+        }
+      ],
+      "note": "Second review round: added Paragon's initial search tolerances on GD6-GD8, made the sixth GD5 modification cell not available, and added the Cys feature set to claim c20."
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:32:20Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g22041c2",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "142e8ed3057fc3d4b7e2dfe661276058bb38346deb79983b6edd22801d8fc0e0",
+      "sha256_after": "142e8ed3057fc3d4b7e2dfe661276058bb38346deb79983b6edd22801d8fc0e0",
+      "evidence_sha256": "adf563601af6528a7284cd55f2d0d851e80b205bc545e07f1e21c069ea0c59da",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "810f14573f54710ed2691a3b9d95e1e53671959f72ad7285656d8dbab5bafc46",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "factor_naming",
+            "location": "factor value[sample preparation]",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_identity",
+            "location": "source name rows 1-4",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument_conflict",
+            "location": "comment[instrument]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "collection_metadata",
+            "location": "characteristics[geographic location] (absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "142e8ed3057fc3d4b7e2dfe661276058bb38346deb79983b6edd22801d8fc0e0",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "invertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7902,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.4444,
+          "reanalysis.identification": 0.75,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9231,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.1429
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "35f10792b70b0abd73503a6da0c66ba5a96aabc4683f0052885c5976e7a83af9",
+        "evidence_sha256": "adf563601af6528a7284cd55f2d0d851e80b205bc545e07f1e21c069ea0c59da"
+      }
     }
   ]
 }

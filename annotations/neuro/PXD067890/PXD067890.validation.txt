@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD067890.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD067890.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD067890.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD067890.sdrf.tsv --record evidence/pride.json --accession PXD067890
+PXD067890: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Rattus norvegicus and never Homo sapiens  [declared 'Homo sapiens']
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'TripleTOF 5600+', the annotation says 'Q Exactive'  [TripleTOF 5600+]
+  MAJOR    disease_with_control_arm_in_record (characteristics[disease]): the record describes a control arm, so 'postherpetic neuralgia' cannot hold for every row  [healthy control]
+exit 1
+
+$ parse_sdrf convert-openms -s ../../PXD067890.sdrf.tsv -t2
+PROCESSING: ../../PXD067890.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[depletion]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (2): dict_keys(['postherpetic neuralgia', 'normal'])
+Files per condition: dict_values([45, 45])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 90 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 180 times.
+SUCCESS (WARNINGS=2): ../../PXD067890.sdrf.tsv
+exit 0
+

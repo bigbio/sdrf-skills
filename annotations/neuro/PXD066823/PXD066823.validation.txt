@@ -1,0 +1,30 @@
+$ parse_sdrf validate-sdrf -s PXD066823.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: N2B27 medium in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: N2B27 differentiation medium in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: fetal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD066823.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ parse_sdrf convert-openms -s PXD066823.sdrf.tsv -t2
+PROCESSING: PXD066823.sdrf.tsv
+Factor columns: ['factor value[cell type]', 'factor value[immunoprecipitation bait]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]']
+Conditions (5): dict_keys(['not available|empty vector control', 'not available|HA-RBMX', 'not available|HA-RBMXL1', 'neural stem cell|endogenous RBMX/RBMXL1', 'neuron|endogenous RBMX/RBMXL1'])
+Files per condition: dict_values([4, 4, 4, 4, 4])
+SUCCESS (WARNINGS=0): PXD066823.sdrf.tsv
+exit 0
+
+$ sdrf-tools rules PXD066823.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD066823.sdrf.tsv --record evidence/pride.json --accession PXD066823
+PXD066823: every annotated value agrees with the deposit record.
+exit 0
+

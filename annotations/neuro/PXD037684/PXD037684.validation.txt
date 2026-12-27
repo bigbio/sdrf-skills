@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD037684.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD037684.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD037684.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD037684.sdrf.tsv --record evidence/pride.json --accession PXD037684
+PXD037684: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD037684.sdrf.tsv -t2
+PROCESSING: ../../PXD037684.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[cohort]']
+Conditions (3): dict_keys(['normal', 'Parkinson disease', 'not applicable'])
+Files per condition: dict_values([600, 600, 72])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1272 times.
+SUCCESS (WARNINGS=1): ../../PXD037684.sdrf.tsv
+exit 0

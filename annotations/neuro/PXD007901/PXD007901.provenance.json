@@ -319,6 +319,146 @@
           }
         ]
       }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T21:37:43Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga553f75",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "92b25c3b9ab882207d769d0d9834950a4d229195a14f1b4ad54c65f9dca3219b",
+      "sha256_after": "f1be951c7f58448477358a15d5132038767886a0fc70b48e9b406534abfa6326",
+      "evidence_sha256": "fd37613ea20497b170518c8f938b04ac28b7c9a8a68f2079e39fe55140ab9185",
+      "changes": {
+        "columns": [
+          "characteristics[organism part]"
+        ],
+        "cells_changed": 20,
+        "runs": [
+          "161028_LA_1_FASPC18_x10_01.raw",
+          "161028_LA_2_FASPC18_x10_01.raw",
+          "161028_LA_3_FASPC18_x10_01.raw",
+          "161028_LA_4_FASPC18_x10_01.raw",
+          "161028_LA_5_FASPC18_x10_01.raw",
+          "161028_LA_6_FASPC18_x10_01.raw",
+          "161028_LA_7_FASPC18_x10_01.raw",
+          "161028_LA_8_FASPC18_x10_01.raw",
+          "161028_LA_9_FASPC18_x10_01.raw",
+          "161028_LA_10_FASPC18_x10_01.raw",
+          "170120_FL_Sample1_01.raw",
+          "170120_FL_Sample2_01.raw",
+          "170120_FL_Sample3_01.raw",
+          "170120_FL_Sample4_01.raw",
+          "170120_FL_Sample5_01.raw",
+          "170120_FL_Sample6_01.raw",
+          "170120_FL_Sample7_01.raw",
+          "170120_FL_Sample8_01.raw",
+          "170120_FL_Sample9_01.raw",
+          "170120_FL_Sample10_01.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[organism part]",
+            "from": "adrenal gland",
+            "to": "not available",
+            "cells": 20,
+            "reason": {
+              "claim": "organism-part"
+            }
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "f1be951c7f58448477358a15d5132038767886a0fc70b48e9b406534abfa6326",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "oncology-metadata",
+            "version": "1.0.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7571,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.25,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": null,
+          "ontology.valid": 0.9286,
+          "design.checks": false,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9118,
+          "reserved.not_available": 0.0714
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "error"
+          }
+        },
+        "report_sha256": "b1e7b7fd033c635b00687225654416b55b3e56decf5e23566eddab5734dcb5b1",
+        "evidence_sha256": "fd37613ea20497b170518c8f938b04ac28b7c9a8a68f2079e39fe55140ab9185"
+      },
+      "note": "External PR review comment 5062653652: implantation site of other papers does not give the tissue of these tumors."
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T22:39:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g2fe8720",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f1be951c7f58448477358a15d5132038767886a0fc70b48e9b406534abfa6326",
+      "sha256_after": "f1be951c7f58448477358a15d5132038767886a0fc70b48e9b406534abfa6326",
+      "evidence_sha256": "fd37613ea20497b170518c8f938b04ac28b7c9a8a68f2079e39fe55140ab9185",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "8850decc71b20496aae51f666b7bdf4b4b1e5525a2366b1d9692a5600edc7c4c",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows 1-20",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "xenograft",
+            "location": "characteristics[xenograft] rows 1-20; limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_name",
+            "location": "source name rows 1-20",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,31 @@
+$ parse_sdrf validate-sdrf -s PXD014652.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: alternating magnetic field in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: temozolomide and alternating magnetic field in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: lipid magnetic nanovectors in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: lipid magnetic nanovectors and alternating magnetic field in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: temozolomide-loaded lipid magnetic nanovectors in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: temozolomide-loaded lipid magnetic nanovectors and alternating magnetic field in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term 'no treatment' in column 'characteristics[treatment]' is an exact synonym of 'No Treatment for Diabetes' (NCIT:C99994); use the label
+WARNING: Term: U-87MG ATCC in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD014652.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD014652.sdrf.tsv -t2
+Conditions (8): dict_keys(['no treatment', 'alternating magnetic field', 'temozolomide', 'temozolomide and alternating magnetic field', 'lipid magnetic nanovectors', 'lipid magnetic nanovectors and alternating magnetic field', 'temozolomide-loaded lipid magnetic nanovectors', 'temozolomide-loaded lipid magnetic nanovectors and alternating magnetic field'])
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 24 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=2): ../../PXD014652.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD014652.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD014652.sdrf.tsv --record evidence/pride.json --accession PXD014652
+PXD014652: every annotated value agrees with the deposit record.
+exit 0

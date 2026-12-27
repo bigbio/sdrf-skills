@@ -1,0 +1,485 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD076278",
+  "artifact": "PXD076278.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T05:55:45Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g04fb7f8",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "04cb3edc0c632899d13cbdfe4a814274418f84b6ff0e0f4becd5ed7f7d693b5c",
+      "evidence_sha256": "f72539c20d25bcb10615c0720bf1cf140e77f2bee85d927a7dde2f1c81b40a24"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T06:31:24Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gaf0da63",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "04cb3edc0c632899d13cbdfe4a814274418f84b6ff0e0f4becd5ed7f7d693b5c",
+      "sha256_after": "04cb3edc0c632899d13cbdfe4a814274418f84b6ff0e0f4becd5ed7f7d693b5c",
+      "evidence_sha256": "f72539c20d25bcb10615c0720bf1cf140e77f2bee85d927a7dde2f1c81b40a24",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "7aeb4a8374ad4557c747b02061d0cba3df15d845e9cfe43ab7e044147da61aee",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "extraction_temperature",
+            "location": "characteristics[extraction temperature] and factor value[extraction temperature], all 12 Pooled_* rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "centrifugation",
+            "location": "characteristics[centrifugation], 16 synaptosome-study rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[scan window lower limit]/upper limit",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate], pilot rows",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sources",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "04cb3edc0c632899d13cbdfe4a814274418f84b6ff0e0f4becd5ed7f7d693b5c",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7659,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.4638,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.6957,
+          "validation": true,
+          "ontology.valid": 0.9167,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9231,
+          "reserved.not_available": 0.0705
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "ce37f57fbcd9f22465436c79a8ac0499cf1c601e6381a09b407fc238a2f7e5f0",
+        "evidence_sha256": "f72539c20d25bcb10615c0720bf1cf140e77f2bee85d927a7dde2f1c81b40a24"
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T06:38:28Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga2abb5a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "04cb3edc0c632899d13cbdfe4a814274418f84b6ff0e0f4becd5ed7f7d693b5c",
+      "sha256_after": "66dbafdcbdd7d8adce2df2f2e103a970834900df22f26ba86b823bbc3dc75830",
+      "evidence_sha256": "1eef0bc82fb4bb8b5258dc4eb104d0a7d270de90e9471b4e487b5e85ec30d40d",
+      "changes": {
+        "columns": [
+          "characteristics[centrifugation]",
+          "characteristics[extraction temperature]",
+          "comment[scan window lower limit]",
+          "comment[scan window upper limit]",
+          "factor value[centrifugation]",
+          "factor value[extraction temperature]"
+        ],
+        "cells_changed": 240,
+        "runs": [
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Post_A-1_S1-A5_1_11377.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Post_A-2_S1-A6_1_11409.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Post_A-3_S1-A7_1_11361.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Post_A-4_S1-A8_1_11393.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Post_B-1_S1-C5_1_11385.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Post_B-2_S1-C6_1_11417.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Post_B-3_S1-C7_1_11368.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Post_B-4_S1-C8_1_11401.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Pre_A-1_S1-A1_1_11376.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Pre_A-2_S1-A2_1_11408.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Pre_A-3_S1-A3_1_11360.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Pre_A-4_S1-A4_1_11392.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Pre_B-1_S1-C1_1_11384.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Pre_B-2_S1-C2_1_11416.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Pre_B-3_S1-C3_1_11367.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_NBR_Pre_B-4_S1-C4_1_11400.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Post_A-1_S1-B5_1_11379.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Post_A-2_S1-B6_1_11411.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Post_A-3_S1-B7_1_11375.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Post_A-4_S1-B8_1_11395.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Post_B-1_S1-D5_1_11387.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Post_B-2_S1-D6_1_11419.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Post_B-3_S1-D7_1_11370.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Post_B-4_S1-D8_1_11403.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Pre_A-1_S1-B1_1_11378.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Pre_A-2_S1-B2_1_11410.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Pre_A-3_S1-B3_1_11362.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Pre_A-4_S1-B4_1_11394.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Pre_B-1_S1-D1_1_11386.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Pre_B-2_S1-D2_1_11418.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Pre_B-3_S1-D3_1_11369.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_55C_SCHI-AD_Pre_B-4_S1-D4_1_11402.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Post_A-1_S1-E5_1_11381.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Post_A-2_S1-E6_1_11413.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Post_A-3_S1-E7_1_11364.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Post_A-4_S1-E8_1_11397.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Post_B-1_S1-G5_1_11389.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Post_B-2_S1-G6_1_11421.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Post_B-3_S1-G7_1_11372.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Post_B-4_S1-G8_1_11405.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Pre_A-1_S1-E1_1_11380.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Pre_A-2_S1-E2_1_11412.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Pre_A-3_S1-E3_1_11363.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Pre_A-4_S1-E4_1_11396.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Pre_B-1_S1-G1_1_11388.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Pre_B-2_S1-G2_1_11420.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Pre_B-3_S1-G3_1_11371.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_NBR_Pre_B-4_S1-G4_1_11404.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Post_A-1_S1-F5_1_11383.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Post_A-2_S1-F6_1_11415.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Post_A-3_S1-F7_1_11366.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Post_A-4_S1-F8_1_11399.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Post_B-1_S1-H5_1_11391.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Post_B-2_S1-H6_1_11423.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Post_B-3_S1-H7_1_11374.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Post_B-4_S1-H8_1_11407.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Pre_A-1_S1-F1_1_11382.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Pre_A-2_S1-F2_1_11414.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Pre_A-3_S1-F3_1_11365.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Pre_A-4_S1-F4_1_11398.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Pre_B-1_S1-H1_1_11390.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Pre_B-2_S1-H2_1_11422.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Pre_B-3_S1-H3_1_11373.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_95C_SCHI-AD_Pre_B-4_S1-H4_1_11406.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_10mg-1_S1-A9_1_11425.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_10mg-2_S1-A10_1_11429.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_10mg-3_S1-A11_1_11433.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_1mg-1_S1-D9_1_11428.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_1mg-2_S1-D10_1_11432.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_1mg-3_S1-D11_1_11436.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_2p5mg-1_S1-C9_1_11427.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_2p5mg-2_S1-C10_1_11431.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_2p5mg-3_S1-C11_1_11435.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_5mg-1_S1-B9_1_11426.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_5mg-2_S1-B10_1_11430.d.zip",
+          "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_5mg-3_S1-B11_1_11434.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S03_S1-A3_1_3115.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S04_S1-A4_1_3116.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S07_S1-A7_1_3119.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S08_S1-A8_1_3120.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S15_S1-B3_1_3139.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S16_S1-B4_1_3140.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S19_S1-B7_1_3143.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S20_S1-B8_1_3144.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S25_S1-C1_1_3125.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S26_S1-C2_1_3126.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S35_S1-C11_1_3135.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S36_S1-C12_1_3136.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S39_S1-D3_1_3103.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S40_S1-D4_1_3104.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S47_S1-D11_1_3111.d.zip",
+          "20240910_froig_NBB-Psy-syn_DIA_S48_S1-D12_1_3112.d.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[centrifugation]",
+            "from": "not available",
+            "to": "post-centrifugation",
+            "cells": 16,
+            "runs": [
+              "20240910_froig_NBB-Psy-syn_DIA_S03_S1-A3_1_3115.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S04_S1-A4_1_3116.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S07_S1-A7_1_3119.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S08_S1-A8_1_3120.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S15_S1-B3_1_3139.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S16_S1-B4_1_3140.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S19_S1-B7_1_3143.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S20_S1-B8_1_3144.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S25_S1-C1_1_3125.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S26_S1-C2_1_3126.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S35_S1-C11_1_3135.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S36_S1-C12_1_3136.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S39_S1-D3_1_3103.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S40_S1-D4_1_3104.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S47_S1-D11_1_3111.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S48_S1-D12_1_3112.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "characteristics[centrifugation]"
+            }
+          },
+          {
+            "column": "characteristics[extraction temperature]",
+            "from": "95 °C",
+            "to": "not available",
+            "cells": 12,
+            "runs": [
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_10mg-1_S1-A9_1_11425.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_10mg-2_S1-A10_1_11429.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_10mg-3_S1-A11_1_11433.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_1mg-1_S1-D9_1_11428.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_1mg-2_S1-D10_1_11432.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_1mg-3_S1-D11_1_11436.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_2p5mg-1_S1-C9_1_11427.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_2p5mg-2_S1-C10_1_11431.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_2p5mg-3_S1-C11_1_11435.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_5mg-1_S1-B9_1_11426.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_5mg-2_S1-B10_1_11430.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_5mg-3_S1-B11_1_11434.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "characteristics[extraction temperature]"
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window lower limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "comment[scan window lower limit]"
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "from": null,
+            "to": "300",
+            "cells": 92,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "comment[scan window lower limit]"
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window upper limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "comment[scan window upper limit]"
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "from": null,
+            "to": "1200",
+            "cells": 92,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "comment[scan window upper limit]"
+            }
+          },
+          {
+            "column": "factor value[centrifugation]",
+            "from": "not available",
+            "to": "post-centrifugation",
+            "cells": 16,
+            "runs": [
+              "20240910_froig_NBB-Psy-syn_DIA_S03_S1-A3_1_3115.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S04_S1-A4_1_3116.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S07_S1-A7_1_3119.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S08_S1-A8_1_3120.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S15_S1-B3_1_3139.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S16_S1-B4_1_3140.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S19_S1-B7_1_3143.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S20_S1-B8_1_3144.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S25_S1-C1_1_3125.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S26_S1-C2_1_3126.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S35_S1-C11_1_3135.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S36_S1-C12_1_3136.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S39_S1-D3_1_3103.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S40_S1-D4_1_3104.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S47_S1-D11_1_3111.d.zip",
+              "20240910_froig_NBB-Psy-syn_DIA_S48_S1-D12_1_3112.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "factor value[centrifugation]"
+            }
+          },
+          {
+            "column": "factor value[extraction temperature]",
+            "from": "95 °C",
+            "to": "not available",
+            "cells": 12,
+            "runs": [
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_10mg-1_S1-A9_1_11425.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_10mg-2_S1-A10_1_11429.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_10mg-3_S1-A11_1_11433.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_1mg-1_S1-D9_1_11428.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_1mg-2_S1-D10_1_11432.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_1mg-3_S1-D11_1_11436.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_2p5mg-1_S1-C9_1_11427.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_2p5mg-2_S1-C10_1_11431.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_2p5mg-3_S1-C11_1_11435.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_5mg-1_S1-B9_1_11426.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_5mg-2_S1-B10_1_11430.d.zip",
+              "20231109_fkuhn_Tissue-extraction-pilot_DIA_Pooled_5mg-3_S1-B11_1_11434.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "factor value[extraction temperature]"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T07:04:20Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ga2abb5a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "66dbafdcbdd7d8adce2df2f2e103a970834900df22f26ba86b823bbc3dc75830",
+      "sha256_after": "66dbafdcbdd7d8adce2df2f2e103a970834900df22f26ba86b823bbc3dc75830",
+      "evidence_sha256": "1eef0bc82fb4bb8b5258dc4eb104d0a7d270de90e9471b4e487b5e85ec30d40d",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "f26beeb7f78c7825381c8f2ea8bba9a2571be75baad8a83aee4b8433783056c8",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "demographics",
+            "location": "characteristics[age] and characteristics[sex], all 64 pilot rows (NDC_* and AD_*)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method], all rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sources",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

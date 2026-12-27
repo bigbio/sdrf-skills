@@ -1,0 +1,506 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD022662.sdrf.tsv",
+ "dataset": "PXD022662",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD022662"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD022662/files/all (file names encode matrix, genotype, inhibitor dose, amount and run number)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC7833208 (Nirujogi et al. 2021, Biochem J 478:299); evidence/manuscript.txt"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7833208.1/BCJ-478-299-s1.pdf, -s2.xlsx, -s3.xlsx (replicate tables naming raw files)"
+  },
+  {
+   "id": "sky",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/03/PXD022662/*.sky Skyline documents (replicate to raw file lists, instrument, acquisition date; per-run peptide areas)"
+  },
+  {
+   "id": "params",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/03/PXD022662/parameters.txt, LRRK2_Antibody_20190510_parameters.txt, LRRK2_8G10_parameters.txt, LRRK2_UDD2_UDD3_parameters.txt and the experiment names in the matching proteinGroups files"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "embedded instrument method in the first 4 MB of one deposited raw file per acquisition date and type"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics (ms-proteomics 2.0.0)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "file name stem (plus run number for cell and tissue replicates; donor, treatment and assay for neutrophils)",
+   "source_ids": [
+    "files",
+    "supp"
+   ],
+   "evidence": "names derived from the deposited file names and supplement replicate tables"
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens; Mus musculus; Bos taurus; not applicable",
+   "source_ids": [
+    "files",
+    "paper",
+    "supp"
+   ],
+   "evidence": "MEFs and tissues mouse; neutrophils, A549, HeLa human; synthetic peptides in bovine serum albumin digest (Bos taurus); synthetic-peptide-only runs not applicable"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "brain, lung, kidney, spleen, blood, uterine cervix, embryo, blood serum",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "tissue from file name; neutrophils from blood; embryonic fibroblasts from embryos; bovine serum albumin matrix is a serum protein; A549 lung and HeLa cervix"
+  },
+  {
+   "location": "characteristics[cell type] all rows",
+   "value": "embryonic fibroblast; neutrophil",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Methods: MEFs and neutrophils"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "normal; Parkinson disease; lung carcinoma; cervical adenocarcinoma",
+   "source_ids": [
+    "paper",
+    "supp"
+   ],
+   "evidence": "healthy donors and mice normal; VPS35 D620N donors are Parkinson's patients; cell-line diseases"
+  },
+  {
+   "location": "characteristics[cell line name] all rows",
+   "value": "A549; HeLa",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "HeLa digest (name/paper); Rab8A and Rab10 knockout A549 digests (LOD with IP, paper Figure 2); A549 for the human antibody test runs, the only human cell digest the paper names for those tests"
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "cell; cell line; tissue; synthetic",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "sample preparation in Methods and figure legends"
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "embryo; adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "MEFs from E12.5 embryos; six-month-old mice"
+  },
+  {
+   "location": "characteristics[age] all rows",
+   "value": "6M (mouse tissues)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Figure 8 and 9 legends"
+  },
+  {
+   "location": "characteristics[sex] all rows",
+   "value": "female (HeLa only); otherwise not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "HeLa is a female line; mouse and donor sex not reported"
+  },
+  {
+   "location": "characteristics[strain or breed] all rows",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "strain not reported"
+  },
+  {
+   "location": "characteristics[genotype] all rows",
+   "value": "wild type; VPS35 D620N; LRRK2 R1441C; LRRK2 A2016T; RAB8A/RAB10 knockout",
+   "source_ids": [
+    "files",
+    "paper",
+    "supp"
+   ],
+   "evidence": "encoded in file names and confirmed by figure legends (MEFs and mice homozygous knock-in)"
+  },
+  {
+   "location": "factor value[genotype] all rows",
+   "value": "as characteristics[genotype]",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "compared variable"
+  },
+  {
+   "location": "characteristics[treatment] all rows",
+   "value": "MLi-2; DMSO; vehicle; Untreated Control",
+   "source_ids": [
+    "files",
+    "paper",
+    "supp"
+   ],
+   "evidence": "MLi-2 LRRK2 inhibitor from file names; tissue controls received vehicle (cyclodextrin)"
+  },
+  {
+   "location": "factor value[treatment] all rows",
+   "value": "as characteristics[treatment]",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "compared variable"
+  },
+  {
+   "location": "characteristics[treatment concentration] all rows",
+   "value": "0.3-300 nM; 100 nM (R1441C MEFs); 30 mg/kg (mice)",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "doses from file names (03nM read as 0.3 nM); Figure 7 legend 100 nM; Figures 8-9 legends 30 mg/kg"
+  },
+  {
+   "location": "factor value[treatment concentration] all rows",
+   "value": "as characteristics[treatment concentration]",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "compared variable"
+  },
+  {
+   "location": "factor value[organism part] all rows",
+   "value": "as characteristics[organism part]",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "tissues compared"
+  },
+  {
+   "location": "characteristics[treatment duration] all rows",
+   "value": "90 min (MEFs); 2 h (mice)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Figure legends 4, 6, 7, 8, 9"
+  },
+  {
+   "location": "characteristics[enrichment process] all rows",
+   "value": "immunoprecipitation",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "pRab/LRRK2 peptide immunoprecipitation; total Rab and direct-digest runs not enriched"
+  },
+  {
+   "location": "characteristics[antibody] all rows",
+   "value": "pan-pRab; UDD1; UDD2; 8G10; UDD3; C-terminal LRRK2; beads control; multiplex",
+   "source_ids": [
+    "paper",
+    "files",
+    "supp",
+    "params"
+   ],
+   "evidence": "Methods and key resources table; antibody runs named by antibody (810 = 8G10, Dardarin = C-terminal antibody, CTR_Beads = empty beads)"
+  },
+  {
+   "location": "factor value[antibody] all rows",
+   "value": "as characteristics[antibody]",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "compared variable in antibody tests"
+  },
+  {
+   "location": "characteristics[antibody amount] all rows",
+   "value": "100 pg to 1 ug",
+   "source_ids": [
+    "files",
+    "sky"
+   ],
+   "evidence": "antibody titration in the 20180421 file names"
+  },
+  {
+   "location": "characteristics[immunoprecipitation round] all rows",
+   "value": "1; 2",
+   "source_ids": [
+    "files",
+    "sky",
+    "paper"
+   ],
+   "evidence": "IP01/IP02 and IP/IPFT01 (flow-through re-immunoprecipitation)"
+  },
+  {
+   "location": "characteristics[synthetic peptide] all rows",
+   "value": "synthetic; not synthetic",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "runs whose only analytes are synthetic peptides"
+  },
+  {
+   "location": "characteristics[spiked compound] all rows",
+   "value": "heavy peptide standards 100 fmol (pRab/LRRK2) or 50 fmol (total Rab); light/heavy pairs in calibration runs",
+   "source_ids": [
+    "paper",
+    "files",
+    "supp"
+   ],
+   "evidence": "figure legends 4-10 and limit-of-detection Methods; calibration amounts from file names (A = attomol, F = femtomol, P = picomol), matching the amounts listed in Figure 2"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "run number for cell and tissue samples; donor for neutrophils; 1 for technical tests",
+   "source_ids": [
+    "paper",
+    "files",
+    "supp"
+   ],
+   "evidence": "two to four independent experiments; neutrophil donors from supplement tables"
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "run number of repeat preparations or injections",
+   "source_ids": [
+    "files",
+    "supp",
+    "sky"
+   ],
+   "evidence": "duplicates per neutrophil donor (supplement); 201116 neutrophil total Rab reruns numbered after the originals"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1-44 for the MEF proteome fractions, else 1",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "bRP fraction number in the file name"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "740 of 988 deposited raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "all deposited raw files except 248 blank runs (_BL)"
+  },
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one assay per raw file"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "endogenous peptides unlabelled; heavy standards spiked in"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Q Exactive HF-X; Orbitrap Exploris 480 (fractions); Orbitrap Fusion (20180421)",
+   "source_ids": [
+    "raw",
+    "sky",
+    "pride"
+   ],
+   "evidence": "embedded methods; 20180421 runs from the Skyline document. PRIDE lists only Q Exactive HF",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "locator": "instrument method header",
+      "value": "Q Exactive HF-X"
+     },
+     {
+      "source_id": "pride",
+      "locator": "instruments",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "chosen": "Q Exactive HF-X; Orbitrap Exploris 480 (fractions); Orbitrap Fusion (20180421)",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "PRM (PRIDE:0000629); DDA (PRIDE:0000627)",
+   "source_ids": [
+    "raw",
+    "files"
+   ],
+   "evidence": "method names"
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "27% NCE (PRM), 25/30% NCE (optimisation), 30% NCE (fractions)",
+   "source_ids": [
+    "raw",
+    "files",
+    "paper"
+   ],
+   "evidence": "embedded methods"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "HCD"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "orbitrap",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "30K or 15K MS2 resolution"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "params"
+   ],
+   "evidence": "Methods"
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "TCEP; DTT",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "S-Trap protocol TCEP; knockout A549 digests DTT; not available for BSA/HeLa/peptide runs"
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "iodoacetamide",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Methods"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "carbamidomethyl C, phospho ST; heavy K and R for the Sequest-searched peptide runs; Oxidation M, Acetyl protein N-term, Deamidation NQ for MaxQuant searches",
+   "source_ids": [
+    "params",
+    "paper"
+   ],
+   "evidence": "database search settings; PRM runs list carbamidomethyl and phospho of the targeted peptides; heavy isotopes belong to the spiked standards"
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "4.5 ppm (MaxQuant); 10 ppm (Sequest); not available (PRM)",
+   "source_ids": [
+    "params",
+    "paper"
+   ],
+   "evidence": "search settings; MaxQuant default main search"
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "20 ppm (MaxQuant); 0.05 Da (Sequest); not available (PRM)",
+   "source_ids": [
+    "params",
+    "paper"
+   ],
+   "evidence": "search settings"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "template default"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "specification version"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "plugin version"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "mixed-organism dataset; no organism template applies to all rows"
+  }
+ ],
+ "limitations": [
+  "248 blank runs (file names ending _BL) are not listed; reading _BL as blank is inferred from the names.",
+  "Neutrophil total Rab runs (201114/201116) carry the donor and treatment of the pRab run with the same suffix. Supplement table S3 labels the total Rab values with the pRab run names; its peak areas match the Skyline areas of the total Rab run with the same suffix for most samples (no other suffix matched), and no match was found for suffixes 20, 21, 22, 25, 27 and 28.",
+  "Antibody test runs (190509 and Wt 20180926): A549 is inferred (human database search; the paper names A549 as the human digest for the antibody tests, supplementary figure S3), not stated per file. The meaning of RG in the other 20180926 names is unknown; organism part, disease and genotype are not available for those rows.",
+  "Label: all runs are label free samples. Heavy isotope peptides are spiked internal standards (recorded as spiked compound), and SILAC-type modifications in the 11Rabs search describe those standards, not a metabolic labelling of samples.",
+  "11Rabs runs (200723): read as synthetic phosphopeptide mixtures from the names and supplement figure S1/S5 context; matrix and amounts unknown.",
+  "Biological replicate numbers follow the file run number; the same number in different conditions is not the same animal or preparation.",
+  "Run numbers are read as independent experiments for MEFs, tissues and IC50 series, following the legends; which runs were injections of one preparation is not stated.",
+  "PRIDE experiment metadata lists Q Exactive HF only.",
+  "PRM mass tolerances are not reported.",
+  "Rows with calibration amounts use two spiked compound columns (light, heavy).",
+  "Healthy donors' VPS35 genotype is not available. Donor age and sex and mouse sex and strain are not reported.",
+  "48 concatenated fractions are described; 44 fraction files are deposited."
+ ]
+}

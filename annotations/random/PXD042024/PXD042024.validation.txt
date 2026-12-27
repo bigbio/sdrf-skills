@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD042024.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit=0
+
+$ sdrf-tools structure PXD042024.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s ../../PXD042024.sdrf.tsv -t2
+PROCESSING: ../../PXD042024.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (2): dict_keys(['untreated', 'Vitamin D-Binding Protein'])
+Files per condition: dict_values([4, 4])
+SUCCESS (WARNINGS=0): ../../PXD042024.sdrf.tsv
+exit=0
+
+$ sdrf-tools rules PXD042024.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools reconcile PXD042024.sdrf.tsv --record evidence/pride.json --accession PXD042024
+PXD042024: every annotated value agrees with the deposit record.
+exit=0
+

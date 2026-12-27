@@ -20,6 +20,16 @@
    "location": "evidence/manuscript.txt"
   },
   {
+   "id": "reuse-mtor",
+   "kind": "publication",
+   "location": "evidence/paper_PMC8448888.txt"
+  },
+  {
+   "id": "reuse-mito",
+   "kind": "publication",
+   "location": "evidence/paper_PMC8224296.txt"
+  },
+  {
    "id": "zips",
    "kind": "raw-file",
    "location": "Central directory entry names of the 16 .d.zip archives under https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD006907/"
@@ -126,9 +136,11 @@
    "source_ids": [
     "zips",
     "files",
-    "csv"
+    "csv",
+    "reuse-mtor",
+    "reuse-mito"
    ],
-   "evidence": "Inferred: each group has two archives, 1st and 2nd, each with its own injection series (e.g. D1-r001..3 and D2-r001..3); 6w csv columns are D1a-c and D2a-c. No source states that the sets are distinct animals or pools."
+   "evidence": "Each group has two archives, 1st and 2nd, each with its own injection series (e.g. D1-r001..3 and D2-r001..3); 6w csv columns are D1a-c and D2a-c. Two later papers from the depositing lab (Amal) that reuse PXD006907 state that biological replicates are pools. PMC8448888 (doi 10.1038/s41398-021-01578-2), juvenile (6-8 weeks) cortex of ASD, AD and WT mice: 'Per each of the biological replicate, three cortex tissue samples from three mice were pooled. Two biological replicates each containing three technical replicates were run.' PMC8224296 (doi 10.3390/brainsci11060677), cortex of juvenile InsG3680(+/+) mice (WT not mentioned in that sentence): 'Three to four cortex tissue samples from 3–4 mice were pooled for each biological replicate.' Inferred: that the 1st/2nd archives are these two replicates. Limits: the explicit pool statements cover juvenile cortex only, so for striatum and 4 month mice the reading rests on the archive names; the sources differ on pool size (3 vs 3-4 mice), and two pools of 3 do not add up to the record's n=8 per 6 week group."
   },
   {
    "location": "characteristics[material type] all rows",
@@ -236,9 +248,10 @@
    "location": "comment[cleavage agent details] all rows",
    "value": "Trypsin",
    "source_ids": [
-    "cov"
+    "cov",
+    "reuse-mtor"
    ],
-   "evidence": "Inferred: in the top 25 proteins of each 4m table, 193/198 peptide N-side and 192/195 C-side boundaries follow K or R (both residues occur), as expected for trypsin. PRIDE and the main text do not name the enzyme; the SI was not readable."
+   "evidence": "In the top 25 proteins of each 4m table, 193/198 peptide N-side and 192/195 C-side boundaries follow K or R (both residues occur), as expected for trypsin. PMC8448888, a later paper of the same lab reusing PXD006907, states for its juvenile cortex samples: 'Protein samples were then trypsinized (Promega, Wisconsin, USA, Cat. No. V5111) at 37 °C for 4 h'. Inferred for striatum and 4 month rows. PRIDE and the main text of the original paper do not name the enzyme; its SI was not readable."
   },
   {
    "location": "comment[dissociation method] all rows",
@@ -341,9 +354,9 @@
   }
  ],
  "limitations": [
-  "Supplementary information (NIHMS1017564 SI.pdf and tables) not read: PMC served a bot check, the open-access bucket lists no supplements. Digestion, pooling and LC details come from it.",
-  "Trypsin is inferred from peptide boundaries in the deposited protein tables, not stated by a read source.",
-  "Number of mice per sample is unknown (record: n=8 per 6 week group, n=6 per adult group; two sets per group), so pooling is not encoded and biological replicate 1/2 rests on the 1st/2nd archive names.",
+  "Supplementary information (NIHMS1017564 SI.pdf and tables) of the original paper not read: PMC served a bot check, the open-access bucket lists no supplements. Its digestion, pooling and LC details were therefore not checked.",
+  "Trypsin is stated only by a later reuse paper (PMC8448888, juvenile cortex); for striatum and 4 month mice it rests on peptide boundaries in the deposited protein tables.",
+  "Pools are stated only by two later reuse papers and only for juvenile cortex, with differing pool size (3 vs 3–4 mice; record: n=8 per 6 week group, n=6 per adult group, two sets per group). No read source maps mice to archives or describes pooling for striatum or 4 month mice, so pooling is not encoded in the SDRF and biological replicate 1/2 rests on the 1st/2nd archive names.",
   "One row per archive; the technical replicate injections inside an archive cannot be listed as separate rows because comment[data file] is the deposited archive.",
   "4m 2nd-set archives (AWT2, AKO2, ASWT2, ASKO2) hold REP1-3 and FT_1-3 runs; no read source says what FT is. If FT is a flow-through fraction, those runs are not enriched.",
   "The deposited 4m protein tables list only 1st-set runs (CA, DA, SCA, SDA).",
@@ -355,14 +368,15 @@
  "uncertainties": [
   {
    "column": "characteristics[biological replicate]",
-   "reason": "1st/2nd set read as two biological replicates",
+   "reason": "1st/2nd set read as two biological replicates; pool statements (reuse papers) cover juvenile cortex only and differ in pool size",
    "candidate_sources": [
-    "SI.pdf"
+    "SI.pdf",
+    "authors"
    ]
   },
   {
    "column": "comment[cleavage agent details]",
-   "reason": "inferred from peptide boundaries",
+   "reason": "stated by a reuse paper for juvenile cortex only; inferred for the other samples",
    "candidate_sources": [
     "SI.pdf"
    ]

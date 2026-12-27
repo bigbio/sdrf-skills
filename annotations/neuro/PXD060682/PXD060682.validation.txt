@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD060682.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD060682.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD060682.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD060682.sdrf.tsv --record evidence/pride.json --accession PXD060682
+PXD060682: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD060682.sdrf.tsv -t2
+PROCESSING: ../../PXD060682.sdrf.tsv
+Factor columns: ['factor value[bait]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['BRI23 retinal dystrophy mutant peptide', 'BRI23 wild-type peptide', 'beads without peptide (negative control)'])
+Files per condition: dict_values([4, 4, 4])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 12 times.
+SUCCESS (WARNINGS=1): ../../PXD060682.sdrf.tsv
+exit 0

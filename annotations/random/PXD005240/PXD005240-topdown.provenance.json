@@ -1,0 +1,475 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD005240",
+  "artifact": "PXD005240-topdown.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T14:30:47Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "63b2e32326dcf84c25c29a24da37a00f804889e3a4da75fb72edb8a987acea79",
+      "evidence_sha256": "f19f7730344a42a981884eb07be0a017576f592032944b42c195c02a092d16ef"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:42:07Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g082186a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "63b2e32326dcf84c25c29a24da37a00f804889e3a4da75fb72edb8a987acea79",
+      "sha256_after": "63b2e32326dcf84c25c29a24da37a00f804889e3a4da75fb72edb8a987acea79",
+      "evidence_sha256": "f19f7730344a42a981884eb07be0a017576f592032944b42c195c02a092d16ef",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "383f83d7b387ce2746d9629734ec427ceab4fcbc7ebbb034989a1aa745bd148c",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "modifications",
+            "location": "comment[modification parameters], all 4 rows (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "design",
+            "location": "characteristics[reaction] / factor value[reaction], ADPR and RibPhos rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[top-down approach], all rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "fractionation",
+            "location": "top-down rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "comment[instrument] and PXD005240 evidence claim",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T16:45:32Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g40141da",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "63b2e32326dcf84c25c29a24da37a00f804889e3a4da75fb72edb8a987acea79",
+      "sha256_after": "6da147aec124d2473bcf1ad8aea577a0ec885d65b81b2ecaaa5bae2f9f61a5c4",
+      "evidence_sha256": "2587707c49cc9722cb208ddac339aa28c74750ba41a1965af5c81bd4aea717e1",
+      "changes": {
+        "columns": [
+          "characteristics[reaction]",
+          "comment[fractionation method]",
+          "comment[modification parameters]",
+          "comment[top-down approach]",
+          "comment[ms1 resolution]",
+          "comment[ms2 resolution]",
+          "factor value[reaction]"
+        ],
+        "cells_changed": 28,
+        "runs": [
+          "160704_FS1_TC_FlorianBonn_UbTopdownADPR_160704134013.raw",
+          "160704_FS1_TC_FlorianBonn_UbTopdownRibPhos.raw",
+          "161014_FS1_TC_UbTopDownNAD_noSDEA.raw",
+          "161014_FS1_TC_UbTopDownSDEA_noNAD.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[reaction]",
+            "from": "ADP-ribosylation reaction (file label ADPR)",
+            "to": "in vitro reaction ADPR",
+            "cells": 1,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_UbTopdownADPR_160704134013.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "reaction"
+            }
+          },
+          {
+            "column": "characteristics[reaction]",
+            "from": "phosphoribosylation reaction (file label RibPhos)",
+            "to": "in vitro reaction RibPhos",
+            "cells": 1,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_UbTopdownRibPhos.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "reaction"
+            }
+          },
+          {
+            "column": "comment[fractionation method]",
+            "header": true,
+            "from": null,
+            "to": "comment[fractionation method]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "sec"
+            }
+          },
+          {
+            "column": "comment[fractionation method]",
+            "from": null,
+            "to": "NT=Size-exclusion chromatography (SEC);AC=PRIDE:0000557",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "sec"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "header": true,
+            "from": null,
+            "to": "comment[modification parameters]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": null,
+            "to": "NT=ADP-Ribosyl;AC=UNIMOD:213;TA=R;MT=Variable",
+            "cells": 2,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_UbTopdownADPR_160704134013.raw",
+              "160704_FS1_TC_FlorianBonn_UbTopdownRibPhos.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": null,
+            "to": "not applicable",
+            "cells": 2,
+            "runs": [
+              "161014_FS1_TC_UbTopDownNAD_noSDEA.raw",
+              "161014_FS1_TC_UbTopDownSDEA_noNAD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "header": true,
+            "from": null,
+            "to": "comment[modification parameters]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": null,
+            "to": "NT=phosphoRibosyl;AC=UNIMOD:1356;TA=R;MT=Variable",
+            "cells": 2,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_UbTopdownADPR_160704134013.raw",
+              "160704_FS1_TC_FlorianBonn_UbTopdownRibPhos.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": null,
+            "to": "not applicable",
+            "cells": 2,
+            "runs": [
+              "161014_FS1_TC_UbTopDownNAD_noSDEA.raw",
+              "161014_FS1_TC_UbTopDownSDEA_noNAD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[top-down approach]",
+            "from": "top-down proteomics",
+            "to": "NT=top-down proteomics;AC=MS:1003351",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "approach"
+            }
+          },
+          {
+            "column": "comment[ms1 resolution]",
+            "header": true,
+            "from": null,
+            "to": "comment[ms1 resolution]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "ms1res"
+            }
+          },
+          {
+            "column": "comment[ms1 resolution]",
+            "from": null,
+            "to": "120000",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "ms1res"
+            }
+          },
+          {
+            "column": "comment[ms2 resolution]",
+            "header": true,
+            "from": null,
+            "to": "comment[ms2 resolution]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "ms2res"
+            }
+          },
+          {
+            "column": "comment[ms2 resolution]",
+            "from": null,
+            "to": "120000",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "ms2res"
+            }
+          },
+          {
+            "column": "factor value[reaction]",
+            "from": "ADP-ribosylation reaction (file label ADPR)",
+            "to": "in vitro reaction ADPR",
+            "cells": 1,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_UbTopdownADPR_160704134013.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "factor-reaction"
+            }
+          },
+          {
+            "column": "factor value[reaction]",
+            "from": "phosphoribosylation reaction (file label RibPhos)",
+            "to": "in vitro reaction RibPhos",
+            "cells": 1,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_UbTopdownRibPhos.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "factor-reaction"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "6da147aec124d2473bcf1ad8aea577a0ec885d65b81b2ecaaa5bae2f9f61a5c4",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "top-down",
+            "version": "1.0.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8194,
+          "completeness.acquisition": 0.6667,
+          "completeness.phenotype": 0.5833,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.8571,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.875,
+          "reserved.not_available": 0.0303
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "015467dfe7334113222267615e918aa77186d310cc9d23a80ecffaaef4e1bdd8",
+        "evidence_sha256": "2587707c49cc9722cb208ddac339aa28c74750ba41a1965af5c81bd4aea717e1"
+      },
+      "note": "Round-1 repairs checked against all raw scan filters and trailers of the files, deposited search settings and identification table."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:15:01Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g699af79",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "6da147aec124d2473bcf1ad8aea577a0ec885d65b81b2ecaaa5bae2f9f61a5c4",
+      "sha256_after": "6da147aec124d2473bcf1ad8aea577a0ec885d65b81b2ecaaa5bae2f9f61a5c4",
+      "evidence_sha256": "2587707c49cc9722cb208ddac339aa28c74750ba41a1965af5c81bd4aea717e1",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "6e75387ba4a6e74a43c7815146a78a34f9ac67d8e24a1629abcf3563a469343a",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "sample_material",
+            "location": "PXD005240-topdown.evidence.json claim characteristics[sample material] rows 1-4",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

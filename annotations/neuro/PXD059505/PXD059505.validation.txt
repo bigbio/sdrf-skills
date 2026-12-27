@@ -1,0 +1,39 @@
+$ parse_sdrf validate-sdrf -s PXD059505.sdrf.tsv -t ms-imaging -t vertebrates --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: flyback in column 'comment[scan pattern]', is not found in the given ontology list pride
+WARNING: Term: processed in column 'comment[ibd binary type]', is not found in the given ontology list pride
+WARNING: Term: thaw mounting in column 'comment[mounting method]', is not found in the given ontology list pride
+WARNING: Invalid value 'MALDI mass spectrometry imaging' - must be one of the allowed values
+WARNING: Term: CD-1 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 5 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+$ sdrf-tools structure PXD059505.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ sdrf-tools reconcile PXD059505.sdrf.tsv --record evidence/pride.json --accession PXD059505
+PXD059505: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  run_names_name_another_organ (characteristics[organism part]): 4 of 4 run names name brain, but every row says 'cerebellum'  [Mouse_brain_tryptic_digest_10um_Fig4F]
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive HF-X', the annotation says 'Q Exactive HF'  [Q Exactive HF-X]
+exit=1
+$ sdrf-tools rules PXD059505.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ parse_sdrf convert-openms -s PXD059505.sdrf.tsv -t2
+PROCESSING: PXD059505.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sample stabilization]', 'characteristics[condition]', 'characteristics[analyte class]', 'characteristics[tissue modification]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]']
+Conditions (1): dict_keys(['study sample|Mus musculus|cerebellum|not available|normal|tissue|fresh frozen|not applicable|peptide|on-tissue digestion|adult|CD-1|male|6W-8W'])
+Files per condition: dict_values([4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 4 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 4 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 4 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 4 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 4 times.
+WARNING: "The comment[proteomics data acquisition method] column is missing, default Data-Dependent Acquisition" occurred 4 times.
+SUCCESS (WARNINGS=6): PXD059505.sdrf.tsv
+exit=0

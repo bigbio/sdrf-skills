@@ -44,3 +44,9 @@ When Europe PMC or PMC refuses a supplement (HTTP 500/503 or a bot check), try t
 ## Sources: PRIDE only
 
 Annotate only datasets that have a PRIDE record, and take nothing from MassIVE: no MassIVE (MSV) records, files or metadata. If a dataset is not in PRIDE, report it as skipped.
+
+- `characteristics[biological replicate]`: number individuals 1..n within each factor group. Never write a placeholder 1 for distinct individuals; repeated preparations or injections of one individual keep its number.
+- Evidence manifest `sources[].location` must be a public URL or DOI (PRIDE API, PRIDE FTP file, doi.org, PMC). Never a local path such as `evidence/...` or `work/...`.
+- Related preparations of one biological sample (total/phospho, cytosol/organelle) must not be encoded as chromatographic fractions: `convert-openms` would merge them. Keep separate source names, link them with a shared `characteristics[individual]` or biological replicate, and check the converter output.
+
+- `comment[file uri]`: its last path segment MUST equal `comment[data file]` (spec). When the data files sit inside an archive (.zip/.rar), omit the column and record the archive location in the evidence manifest.

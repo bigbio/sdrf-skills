@@ -1,0 +1,125 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD069736",
+  "artifact": "PXD069736.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T15:56:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g11ffe92",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "90a4d184c6d708923bf2f27a125882f62d21004a275623fff6982668b0b2e1ea",
+      "evidence_sha256": "d5364a11d6d6dd6289a989317a4274413883ebf7f7230780692cae2f9ee60362"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T16:27:23Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g303f762",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "90a4d184c6d708923bf2f27a125882f62d21004a275623fff6982668b0b2e1ea",
+      "sha256_after": "90a4d184c6d708923bf2f27a125882f62d21004a275623fff6982668b0b2e1ea",
+      "evidence_sha256": "d5364a11d6d6dd6289a989317a4274413883ebf7f7230780692cae2f9ee60362",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "c8aad08548f1ada8c980cc824282bb33c4b923a045d0ba06cb680ac220910c21",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "channel_map",
+            "location": "comment[label] with source name, characteristics[biological replicate], [differentiation day], [cell type] and factor value, rows 1-132",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_type",
+            "location": "characteristics[cell type] rows for 4 days",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "missing comment[technical replicate], all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "supplement",
+            "location": "evidence manifest sources/unavailable",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "scope",
+            "location": "study level",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T16:29:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g35ed3d2",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "90a4d184c6d708923bf2f27a125882f62d21004a275623fff6982668b0b2e1ea",
+      "sha256_after": "90a4d184c6d708923bf2f27a125882f62d21004a275623fff6982668b0b2e1ea",
+      "evidence_sha256": "cb9adbc13d3e16d846cfb565887009460df720cc7d0459712f559036c25936a5",
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "deferred"
+        }
+      ],
+      "note": "Repair round 1: SDRF unchanged. Supplementary Data 1-8 and Source Data read from the PMC open-access bucket; no TMT channel-to-sample table found. Dataset BLOCKED until a deposit, publication or author channel table exists. Minor cell type and technical replicate findings deferred because the SDRF is left as is. Manifest lists the two supplement archives."
+    }
+  ]
+}

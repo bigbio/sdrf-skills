@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD062083.sdrf.tsv",
- "artifact_sha256": "f8c99b41a681126312c16155019e2b713536f4defe9fa92ec4f28a808112efaa",
+ "artifact_sha256": "04ce17cb5e757b8809026713551d198ff9cdd9fa6155f09fb0a0e23ee3f8d493",
  "dataset": "PXD062083",
  "sources": [
   {
@@ -48,7 +48,7 @@
     "files",
     "pride"
    ],
-   "evidence": "Built from the genotype and run number."
+   "evidence": "Built from the genotype and the run-name number, one name per deposited run. The number is a run label; it does not establish that the runs are distinct biological samples."
   },
   {
    "location": "characteristics[organism] rows 1-9",
@@ -123,14 +123,6 @@
     "pride"
    ],
    "evidence": "Cell line."
-  },
-  {
-   "location": "characteristics[biological replicate] rows 1-9",
-   "value": "1, 2, 3",
-   "source_ids": [
-    "files"
-   ],
-   "evidence": "Run-name suffix _1.._3 in each group; whether they are biological replicates is not stated."
   },
   {
    "location": "characteristics[sample material] rows 1-9",
@@ -357,7 +349,8 @@
   "Precursor and fragment tolerances are not in the deposited mzid or the protocol; the columns are omitted.",
   "Fixed/variable status of the modifications is inferred from the identified peptides.",
   "Reduction and alkylation reagents, digestion procedure and culture conditions are not described.",
-  "parse_sdrf convert-openms rejects \"not available\" tolerances, so they are left out rather than filled."
+  "parse_sdrf convert-openms rejects \"not available\" tolerances, so they are left out rather than filled.",
+  "characteristics[biological replicate] is not given. A Nature Communications article on the same HAP1 knockout model (doi:10.1038/s41467-026-81149-5) appeared on 2026-12-19 according to Crossref; its text could not be retrieved, so whether it describes these nine runs is unknown."
  ],
  "uncertainties": [
   {
@@ -369,10 +362,19 @@
   },
   {
    "column": "characteristics[biological replicate]",
-   "reason": "Suffix 1-3 may be biological or technical replicates.",
+   "reason": "Whether runs _1.._3 of a genotype are biological or technical replicates is not stated, so the column is left out. Each source name is then read as a distinct sample, which no read source confirms.",
    "candidate_sources": [
-    "authors"
+    "authors",
+    "doi:10.1038/s41467-026-81149-5"
    ]
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.nature.com/articles/s41467-026-81149-5",
+   "reason": "server-error",
+   "http_status": 503,
+   "note": "Springer Nature service unavailable on repeated requests"
   }
  ]
 }

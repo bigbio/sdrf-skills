@@ -1,0 +1,69 @@
+$ parse_sdrf validate-sdrf -s PXD006916.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+
+exit code: 0
+
+$ sdrf-tools structure PXD006916.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD006916.sdrf.tsv -t2
+PROCESSING: PXD006916.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[strain]']
+Conditions (2): dict_keys(['wild type', 'tssE deletion'])
+Files per condition: dict_values([7, 7])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 14 times.
+SUCCESS (WARNINGS=1): PXD006916.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD006916.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (record: the PRIDE record states TMT labelling)
+
+exit code: 1
+
+$ sdrf-tools reconcile PXD006916.sdrf.tsv --record evidence/pride.json --accession PXD006916
+PXD006916: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+
+exit code: 1
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD006916.evidence.json
+warning: claims[8].conflict is unresolved, but the claim's value '1; 2; 3; 4; 5; 6; 7' is not a reserved word and 'characteristics[biological replicate]' is not in limitations or uncertainties
+PXD006916.evidence.json: valid evidence-manifest
+conflicts: 2 (1 unresolved: 'characteristics[biological replicate]'); uncertainties: 0
+
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD006916.sdrf.tsv PXD006916.evidence.json
+Manifest covers every column with a value (20 column(s)).
+
+exit code: 0
+
+$ sdrf-tools review-gate track PXD006916.sdrf.tsv --cwd /home/user/sdrf-skills
+PXD006916.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD006916.evidence.json
+PXD006916.evidence.json: valid evidence-manifest
+conflicts: 2 (1 unresolved: 'characteristics[biological replicate]'); uncertainties: 1
+
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD006916.sdrf.tsv PXD006916.evidence.json
+Manifest covers every column with a value (20 column(s)).
+
+exit code: 0
+
+$ sdrf-tools review-gate track PXD006916.sdrf.tsv --cwd /home/user/sdrf-skills
+PXD006916.sdrf.tsv
+
+exit code: 0
+

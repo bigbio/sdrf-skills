@@ -1,0 +1,322 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD040855.sdrf.tsv",
+ "dataset": "PXD040855",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "map",
+   "kind": "data-repository",
+   "location": "evidence/Correspondance_echantillons_IP.pdf"
+  },
+  {
+   "id": "mqpar",
+   "kind": "search-output",
+   "location": "evidence/mqpar1.6.6_juga200904_IPnoMBR.xml"
+  },
+  {
+   "id": "summary",
+   "kind": "search-output",
+   "location": "evidence/summary.txt"
+  },
+  {
+   "id": "params",
+   "kind": "search-output",
+   "location": "evidence/parameters.txt"
+  },
+  {
+   "id": "wcl",
+   "kind": "repository",
+   "location": "evidence/pride_PXD040862.json"
+  },
+  {
+   "id": "protocol",
+   "kind": "publication",
+   "location": "evidence/protocol_PMC11215108.xml"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, assay name, comment[data file], comment[fraction identifier], factor value[sample material], factor value[treatment] rows 1-16",
+   "value": "16 runs",
+   "source_ids": [
+    "files",
+    "map",
+    "summary"
+   ],
+   "evidence": "Names encode HA/FLAG, DMSO/MPZ and date; one file per sample, unfractionated."
+  },
+  {
+   "location": "characteristics[organism] rows 1-16",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Patient-derived human GSCs."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-16",
+   "value": "brain",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organism part brain (glioblastoma)."
+  },
+  {
+   "location": "characteristics[cell type] rows 1-16",
+   "value": "cancer stem cell",
+   "source_ids": [
+    "abstract",
+    "pride"
+   ],
+   "evidence": "Glioblastoma stem-like cells."
+  },
+  {
+   "location": "characteristics[disease] rows 1-16",
+   "value": "glioblastoma",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "Glioblastoma stem-like cells."
+  },
+  {
+   "location": "characteristics[material type] rows 1-16",
+   "value": "cell",
+   "source_ids": [
+    "abstract"
+   ],
+   "evidence": "Patient-derived cells in culture."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-16",
+   "value": "1-4",
+   "source_ids": [
+    "map",
+    "files",
+    "summary"
+   ],
+   "evidence": "Four experiment dates (31/07, 06/08, 20/08, 27/08/2020), each with the four conditions."
+  },
+  {
+   "location": "characteristics[treatment] rows 1-16",
+   "value": "dimethyl sulfoxide / pecazine",
+   "source_ids": [
+    "files",
+    "map",
+    "protocol",
+    "pride"
+   ],
+   "evidence": "File names write MPZ; no cited source writes MPZ as mepazine. The expansion rests on the protocol naming mepazine as the MALT1 inhibitor (mepazine = pecazine); DMSO vehicle. Dose and duration for the proteomics are not sourced."
+  },
+  {
+   "location": "characteristics[enrichment process] rows 1-16",
+   "value": "immunoprecipitation",
+   "source_ids": [
+    "pride",
+    "protocol"
+   ],
+   "evidence": "LysoIP samples."
+  },
+  {
+   "location": "characteristics[sample material] rows 1-16",
+   "value": "lysosome immunoprecipitate (HA) / mock immunoprecipitate (FLAG-tag control)",
+   "source_ids": [
+    "protocol",
+    "files",
+    "map"
+   ],
+   "evidence": "HA-tagged TMEM192 is immunopurified; FLAG-tagged TMEM192 cells serve as internal control of the HA immunoprecipitation."
+  },
+  {
+   "location": "characteristics[genetic modification] rows 1-16",
+   "value": "TMEM192-3xHA / TMEM192-2xFLAG expression",
+   "source_ids": [
+    "protocol",
+    "files"
+   ],
+   "evidence": "pLJC5-Tmem192-3xHA and -2xFLAG lentiviral constructs."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-16",
+   "value": "data-dependent acquisition",
+   "source_ids": [
+    "mqpar",
+    "wcl"
+   ],
+   "evidence": "lcmsRunType TIMS-DDA; DDA PASEF."
+  },
+  {
+   "location": "comment[instrument] rows 1-16",
+   "value": "timsTOF Pro",
+   "source_ids": [
+    "wcl",
+    "pride"
+   ],
+   "evidence": "PRIDE LysoIP protocol: same LC-MS parameters as the WCL analysis, which names TIMS-TOF Pro (companion record PXD040862).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "wcl",
+      "value": "timsTOF Pro"
+     },
+     {
+      "source_id": "pride",
+      "value": "timsTOF"
+     }
+    ],
+    "chosen": "timsTOF Pro",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "timsTOF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The protocol text is more specific than the submitter drop-down; raw headers not read."
+   }
+  },
+  {
+   "location": "comment[dissociation method] rows 1-16",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "wcl"
+   ],
+   "evidence": "PASEF precursors were CID-fragmented."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-16",
+   "value": "time-of-flight",
+   "source_ids": [
+    "wcl"
+   ],
+   "evidence": "TIMS-TOF."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-16",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "summary"
+   ],
+   "evidence": "Trypsin digestion 14 h; MaxQuant searched Trypsin/P.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "Trypsin"
+     },
+     {
+      "source_id": "summary",
+      "value": "Trypsin/P"
+     }
+    ],
+    "chosen": "Trypsin",
+    "rejected": [
+     {
+      "source_id": "summary",
+      "value": "Trypsin/P"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "Column records the digest; search specificity was Trypsin/P."
+   }
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-16",
+   "value": "Tris(2-carboxyethyl)phosphine (TCEP)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "10 mM TCEP."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-16",
+   "value": "Chloroacetamide (ClAA)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "50 mM chloroacetamide."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-16",
+   "value": "Carbamidomethyl fixed; Oxidation M, Acetyl protein N-term variable",
+   "source_ids": [
+    "summary",
+    "mqpar",
+    "pride"
+   ],
+   "evidence": "summary.txt modification columns."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-16",
+   "value": "10 ppm",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "mainSearchTol 10."
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-16",
+   "value": "40 ppm",
+   "source_ids": [
+    "params"
+   ],
+   "evidence": "MS/MS tol. (TOF) 40 ppm."
+  },
+  {
+   "location": "comment[chromatography duration] rows 1-16",
+   "value": "3600 s",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LysoIP protocol: peptide separation run time 60 min."
+  },
+  {
+   "location": "comment[label], technology type, comment[sdrf template], comment[sdrf version], comment[sdrf annotation tool] rows 1-16",
+   "value": "label free sample; SDRF metadata",
+   "source_ids": [
+    "pride",
+    "summary"
+   ],
+   "evidence": "Label-free LFQ."
+  }
+ ],
+ "limitations": [
+  "sdrf-tools reconcile reports disease_on_control_runs for the FLAG and DMSO runs: they are IP and vehicle controls of the same glioblastoma cells, so disease glioblastoma is kept.",
+  "The Cell Reports article is closed and the bioRxiv preprint could not be fetched (rate limit); methods come from the PRIDE record, the companion record and the authors' protocol paper.",
+  "No source states which GSC line(s) the LysoIP proteomics used (the authors' protocol paper names GSC#9 for the method only), so no cell line, individual, age or sex is given and the cell-lines template is not used.",
+  "Mepazine dose and exposure time are not recorded.",
+  "Raw .d.7z archives (6-7.5 GB each) were not opened: instrument model, collision energy and acquisition date are not from headers."
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.cell.com/article/S221112472301642X/pdf",
+   "reason": "captcha",
+   "http_status": 403
+  },
+  {
+   "location": "https://www.biorxiv.org/content/10.1101/2023.02.27.530259v1.full",
+   "reason": "rate-limited",
+   "http_status": 429,
+   "attempts": 4
+  }
+ ],
+ "uncertainties": []
+}

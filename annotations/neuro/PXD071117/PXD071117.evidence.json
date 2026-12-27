@@ -1,0 +1,379 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD071117.sdrf.tsv",
+ "dataset": "PXD071117",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD071117",
+   "sha256": "6b6b8da0a39da36f4ebac74a02bf48d672a73f75644eb36b9ce39f4325837b83"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json (PRIDE file list)",
+   "sha256": "dd2639edd068b52bd7c7b5b293124627ec120e19b3b93bf27222aa4573cb9c43"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC13155378 doi:10.1126/science.adv3301",
+   "sha256": "224bd659810cdeb004203e4868602ceb2fcf66c01fb47d242f3768c8840cc2f9"
+  },
+  {
+   "id": "wtlist",
+   "kind": "data-repository",
+   "location": "PRIDE WT_TDP43_peptide_source.xlsx",
+   "sha256": "62a15cdc37483da7f8e67a1f1fc7dcffcefc40fa20a66ecda8e8cf0bfa5f9fb5"
+  },
+  {
+   "id": "fllist",
+   "kind": "data-repository",
+   "location": "PRIDE 5fl_peptide_source.xlsx",
+   "sha256": "42f6fefe6d2073f6271ca234afd1a3e35f30c8656928f6c8b660ae12627ad6c1"
+  },
+  {
+   "id": "fasta",
+   "kind": "data-repository",
+   "location": "PRIDE TDP-43_5FL.txt",
+   "sha256": "1bfaea0629fb073060f4e4ac3d5372a7b5ebac0125f362101edbfc476ef133d5"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "raw file headers of all 119 files (instrument, method, original path, creation time; work/hdr.json)",
+   "sha256": "f97d147c9102b208500b12bfe1a0dc451a6c3222554b0a5043768570b8532525"
+  },
+  {
+   "id": "ms1",
+   "kind": "raw-file",
+   "location": "MS1 peptide-mass check (work/xicd.py) on 10 of the files of the 25/26-Feb-2025 session (work/mass_check.txt)",
+   "sha256": "b47a8aab049fb23a42de4ce74d718fa11de10b1bcc60e4b5b4701889f52bb378"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name all rows",
+   "value": "variant, ligand, exchange pH and pH 7 equivalent time",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Built from the file names and the HXMS methods; replicates share the source name."
+  },
+  {
+   "id": "c2",
+   "location": "assay name all rows",
+   "value": "raw file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One run per file."
+  },
+  {
+   "id": "c3",
+   "location": "comment[data file] all rows",
+   "value": "119 raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "PRIDE file list."
+  },
+  {
+   "id": "c4",
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "HX-MS."
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Recombinant human TDP-43."
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[organism part] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Purified recombinant protein."
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[cell type] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Purified recombinant protein."
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[disease] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "In vitro protein."
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "One protein preparation per variant is assumed; the paper does not describe separate preparations per HX run."
+  },
+  {
+   "id": "c10",
+   "location": "comment[technical replicate] all rows",
+   "value": "runs numbered in acquisition order within a source name",
+   "source_ids": [
+    "files",
+    "raw"
+   ],
+   "evidence": "Repeat injections and exchange reactions."
+  },
+  {
+   "id": "c11",
+   "location": "characteristics[protein construct] all rows",
+   "value": "TDP-43-MBP-His",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "HXMS methods: 20 uM TDP-43-MBP-His."
+  },
+  {
+   "id": "c12",
+   "location": "characteristics[protein variant] all rows",
+   "value": "F147L;F149L;F194L;F229L;F231L for files of 25/26-Feb-2025, wild type otherwise",
+   "source_ids": [
+    "paper",
+    "raw",
+    "fasta",
+    "fllist",
+    "wtlist",
+    "ms1"
+   ],
+   "evidence": "Mass check of 10 Feb-2025 files: mutated peptides match the 5FL masses, not wild type; the other Feb-2025 files share the session and method. WT msms files TDP43-msms1/2Ex1 are the source of the WT peptide list."
+  },
+  {
+   "id": "c13",
+   "location": "factor value[protein variant] all rows",
+   "value": "same as protein variant",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "WT versus 5FL."
+  },
+  {
+   "id": "c14",
+   "location": "characteristics[expression host] all rows",
+   "value": "Escherichia coli",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Recombinant expression."
+  },
+  {
+   "id": "c15",
+   "location": "characteristics[ligand] all rows",
+   "value": "Clip34 RNA or none",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "File names with Clip34; other files are the free protein (noRNA)."
+  },
+  {
+   "id": "c16",
+   "location": "factor value[ligand] all rows",
+   "value": "same as ligand",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Free versus Clip34-bound."
+  },
+  {
+   "id": "c17",
+   "location": "characteristics[exchange pH] all rows",
+   "value": "6 for files labelled pH6 and the 2 s runs, 7 otherwise",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "All 1, 2, 6 and 18 s timepoints used pH 6.0 buffer; 1 and 3 min partly."
+  },
+  {
+   "id": "c18",
+   "location": "characteristics[exchange time] all rows",
+   "value": "actual exchange time from the file name; 2Sec files 20 s at pH 6; allD 18 h; not applicable for non-deuterated",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Methods: timepoints and full deuteration ~18 h."
+  },
+  {
+   "id": "c19",
+   "location": "characteristics[pH 7 equivalent exchange time] all rows",
+   "value": "actual time divided by 10 for pH 6",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: divide actual exchange time by 10."
+  },
+  {
+   "id": "c20",
+   "location": "factor value[pH 7 equivalent exchange time] all rows",
+   "value": "same",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Time course."
+  },
+  {
+   "id": "c21",
+   "location": "characteristics[hydrogen-deuterium exchange state] all rows",
+   "value": "non-deuterated, partially deuterated or fully deuterated",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "allH, timepoints, allD."
+  },
+  {
+   "id": "c22",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "DDA for msms files, MS1 spectrum for the full MS runs",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Embedded methods: Top5 for msms files, full MS for the others."
+  },
+  {
+   "id": "c23",
+   "location": "comment[instrument] all rows",
+   "value": "Q Exactive or Exactive Plus (EMR) per file",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Raw header."
+  },
+  {
+   "id": "c24",
+   "location": "comment[dissociation method] all rows",
+   "value": "HCD for msms files; not applicable for MS1 runs",
+   "source_ids": [
+    "wtlist",
+    "raw"
+   ],
+   "evidence": "Peptide list activation type HCD."
+  },
+  {
+   "id": "c25",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "PepsinA",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Online pepsin column."
+  },
+  {
+   "id": "c26",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No isotope label other than D exchange."
+  },
+  {
+   "id": "c27",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No fractionation."
+  },
+  {
+   "id": "c28",
+   "location": "comment[modification parameters] all rows",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Search modifications are not reported."
+  },
+  {
+   "id": "c29",
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Not reported."
+  },
+  {
+   "id": "c30",
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Not reported."
+  },
+  {
+   "id": "c31",
+   "location": "comment[acquisition date] all rows",
+   "value": "per file",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Raw header creation time."
+  },
+  {
+   "id": "c32",
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification."
+  },
+  {
+   "id": "c33",
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics 2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Template used; no human sample template because the protein is recombinant."
+  }
+ ],
+ "limitations": [
+  "parse_sdrf fails on the MS1-only rows: PRIDE has no acquisition-method term for full-scan runs, so MS:1000579 MS1 spectrum is used rather than a false DDA value.",
+  "5FL was confirmed by MS1 masses in 10 of the 25/26-Feb-2025 files; the rest of that session is assigned by session.",
+  "No search parameters are deposited.",
+  "The 2 s label of the 2Sec files is read as the pH 7 equivalent time (20 s at pH 6)."
+ ]
+}

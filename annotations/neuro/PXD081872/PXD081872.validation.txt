@@ -1,0 +1,30 @@
+$ parse_sdrf validate-sdrf -s PXD081872.sdrf.tsv -t ms-proteomics -t top-down
+Everything seems to be fine. Well done.
+exit 0
+
+$ sdrf-tools structure PXD081872.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD081872.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD081872.sdrf.tsv --record evidence/pride.json --accession PXD081872
+PXD081872: every annotated value agrees with the deposit record.
+exit 0
+
+$ parse_sdrf convert-openms -s ../../PXD081872.sdrf.tsv -t2
+PROCESSING: ../../PXD081872.sdrf.tsv
+Factor columns: ['factor value[cyanocobalamin molar ratio]', 'factor value[protein variant]', 'factor value[protein]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]']
+Conditions (21): dict_keys(['1:0|wild type|ubiquitin-protein ligase E3A (E6AP)', '1:0|F583S|ubiquitin-protein ligase E3A (E6AP)', '1:10|wild type|ubiquitin-protein ligase E3A (E6AP)', '1:1|wild type|ubiquitin-protein ligase E3A (E6AP)', '1:2.5|wild type|ubiquitin-protein ligase E3A (E6AP)', '1:5|wild type|ubiquitin-protein ligase E3A (E6AP)', '1:20|wild type|ubiquitin-protein ligase E3A (E6AP)', '1:50|wild type|ubiquitin-protein ligase E3A (E6AP)', '1:1|F583S|ubiquitin-protein ligase E3A (E6AP)', '1:2.5|F583S|ubiquitin-protein ligase E3A (E6AP)', '1:5|F583S|ubiquitin-protein ligase E3A (E6AP)', '1:10|F583S|ubiquitin-protein ligase E3A (E6AP)', '1:20|F583S|ubiquitin-protein ligase E3A (E6AP)', '1:50|F583S|ubiquitin-protein ligase E3A (E6AP)', '1:0|not applicable|serum albumin', '1:1|not applicable|serum albumin', '1:2.5|not applicable|serum albumin', '1:5|not applicable|serum albumin', '1:10|not applicable|serum albumin', '1:20|not applicable|serum albumin', '1:50|not applicable|serum albumin'])
+Files per condition: dict_values([1, 1, 6, 3, 1, 6, 4, 1, 1, 1, 6, 5, 4, 2, 1, 1, 1, 1, 1, 1, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 49 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 49 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 48 times.
+SUCCESS (WARNINGS=3): ../../PXD081872.sdrf.tsv
+exit 0
+

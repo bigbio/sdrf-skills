@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD008663.sdrf.tsv",
+  "dataset": "PXD008663",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD008663"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1038/s41589-018-0077-5"
+    },
+    {
+      "id": "dat",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/06/PXD008663/20130111_WIB_At-WT-Rep1_SCX_Frac-02.dat"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/06/PXD008663/20130111_WIB_At-WT-Rep1_SCX_Frac-02.raw"
+    },
+    {
+      "id": "raw2",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/06/PXD008663/20150303_WIB_XIL_ech19-D7_WT_NT_Frac05.raw"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "source name all rows",
+      "value": "sample codes from file names",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "One source per sample code (Rep, Ech, ctrl codes) in the file names"
+    },
+    {
+      "id": "c2",
+      "location": "assay name all rows",
+      "value": "file stem",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "File list"
+    },
+    {
+      "id": "c3",
+      "location": "technology type all rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "MS"
+    },
+    {
+      "id": "c4",
+      "location": "characteristics[organism] all rows",
+      "value": "Arabidopsis thaliana",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Project record"
+    },
+    {
+      "id": "c5",
+      "location": "characteristics[organism part] all rows",
+      "value": "seedling",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Sample processing protocol: Col-0 seedlings",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol",
+            "value": "seedling"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts",
+            "value": "Rosette"
+          }
+        ],
+        "chosen": "seedling",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Rosette"
+          }
+        ],
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "Both from the same PRIDE record; protocol text preferred over dropdown"
+      }
+    },
+    {
+      "id": "c6",
+      "location": "characteristics[developmental stage] all rows",
+      "value": "seedling development stage",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Seedlings"
+    },
+    {
+      "id": "c7",
+      "location": "characteristics[disease] all rows",
+      "value": "normal",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Wild-type plants without disease"
+    },
+    {
+      "id": "c8",
+      "location": "characteristics[ecotype] all rows",
+      "value": "Col-0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Col-0 wild type"
+    },
+    {
+      "id": "c9",
+      "location": "characteristics[treatment] all rows",
+      "value": "drought / untreated / not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "From file names: Drought-Rep4; Ctrl, ABA-ctrl, ctrl and NT samples untreated; WT_Rep samples not stated"
+    },
+    {
+      "id": "c10",
+      "location": "factor value[treatment] all rows",
+      "value": "drought / untreated / not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Same as treatment"
+    },
+    {
+      "id": "c11",
+      "location": "characteristics[enrichment process] all rows",
+      "value": "N-terminal peptide enrichment",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "N-terminus enrichment by SCX after d3-acetylation"
+    },
+    {
+      "id": "c12",
+      "location": "characteristics[biological replicate] all rows",
+      "value": "1..n per treatment group",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Numbered over distinct sample codes"
+    },
+    {
+      "id": "c13",
+      "location": "comment[technical replicate] all rows",
+      "value": "1..n",
+      "source_ids": [
+        "pride",
+        "raw"
+      ],
+      "evidence": "Ch1/Ch2 pool injections (different charge-state settings) and reacquisitions of one sample/fraction"
+    },
+    {
+      "id": "c14",
+      "location": "comment[fraction identifier] all rows",
+      "value": "SCX fraction number; 101-103 for pooled-fraction runs",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "File names: single SCX fraction numbers, and combined fraction ranges numbered 101+ in order"
+    },
+    {
+      "id": "c15",
+      "location": "comment[data file] all rows",
+      "value": "deposited raw",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "File list"
+    },
+    {
+      "id": "c16",
+      "location": "comment[file uri] all rows",
+      "value": "PRIDE FTP",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "File list"
+    },
+    {
+      "id": "c17",
+      "location": "comment[label] all rows",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "dat"
+      ],
+      "evidence": "d3-acetylation labels free amines of all samples; no multiplexing"
+    },
+    {
+      "id": "c18",
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "DDA",
+      "source_ids": [
+        "raw",
+        "raw2"
+      ],
+      "evidence": "Top20 CID methods"
+    },
+    {
+      "id": "c19",
+      "location": "comment[instrument] all rows",
+      "value": "LTQ Orbitrap Velos",
+      "source_ids": [
+        "raw",
+        "raw2",
+        "pride"
+      ],
+      "evidence": "Header: LTQ Orbitrap Velos MS"
+    },
+    {
+      "id": "c20",
+      "location": "comment[cleavage agent details] all rows",
+      "value": "Trypsin/P",
+      "source_ids": [
+        "dat",
+        "pride"
+      ],
+      "evidence": "CLE=Trypsin/P search rule; digestion enzyme described only in the closed article"
+    },
+    {
+      "id": "c21",
+      "location": "comment[modification parameters] all rows",
+      "value": "seven modifications",
+      "source_ids": [
+        "dat",
+        "pride"
+      ],
+      "evidence": "MODS and IT_MODS in Mascot result"
+    },
+    {
+      "id": "c22",
+      "location": "comment[fractionation method] all rows",
+      "value": "SCX",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "SCX fractionation"
+    },
+    {
+      "id": "c23",
+      "location": "comment[dissociation method] all rows",
+      "value": "CID",
+      "source_ids": [
+        "raw",
+        "raw2"
+      ],
+      "evidence": "Activation Type CID"
+    },
+    {
+      "id": "c24",
+      "location": "comment[precursor mass tolerance] all rows",
+      "value": "20 ppm",
+      "source_ids": [
+        "dat",
+        "pride"
+      ],
+      "evidence": "TOL=20 ppm"
+    },
+    {
+      "id": "c25",
+      "location": "comment[fragment mass tolerance] all rows",
+      "value": "0.5 Da",
+      "source_ids": [
+        "dat",
+        "pride"
+      ],
+      "evidence": "ITOL=0.5 Da"
+    },
+    {
+      "id": "c26",
+      "location": "comment[sdrf version] all rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification"
+    },
+    {
+      "id": "c27",
+      "location": "comment[sdrf template] all rows",
+      "value": "ms-proteomics, plants",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Templates"
+    },
+    {
+      "id": "c28",
+      "location": "comment[sdrf annotation tool] all rows",
+      "value": "sdrf-skills v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Tool"
+    }
+  ],
+  "limitations": [
+    "The article (Nature Chemical Biology 2018) is closed access; only the abstract was read, so sample growth and treatments come from the PRIDE record and file names",
+    "Collision energy is not stated in the files read; acquisition date omitted",
+    "Cleavage agent is the search rule; digestion reagents not reported"
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[treatment]",
+      "reason": "Treatment groups are read from file names only; WT_Rep samples have no stated condition",
+      "candidate_sources": [
+        "paper"
+      ]
+    },
+    {
+      "column": "source name",
+      "reason": "Ech19_J-7 and Ech19-D7 may be the same sample acquired twice",
+      "candidate_sources": [
+        "paper"
+      ]
+    },
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "Identifiers 101-103 encode pooled-fraction runs",
+      "candidate_sources": [
+        "pride"
+      ]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "PRIDE protocol says seedlings, PRIDE organismParts says rosette",
+      "candidate_sources": [
+        "paper"
+      ]
+    }
+  ],
+  "unavailable": [
+    {
+      "location": "https://doi.org/10.1038/s41589-018-0077-5",
+      "reason": "paywall",
+      "columns": [
+        "characteristics[treatment]",
+        "comment[cleavage agent details]"
+      ]
+    }
+  ]
+}

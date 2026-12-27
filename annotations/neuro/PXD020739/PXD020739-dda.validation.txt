@@ -1,0 +1,27 @@
+$ parse_sdrf validate-sdrf -s PXD020739-dda.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata
+WARNING: Invalid value 'SN=CC03;SN=CC06;SN=CC11;SN=CC12;SN=CC17;SN=CS11;SN=CS13;SN=CS17;SN=CS18;SN=CS19;SN=PC03;SN=PC04;SN=PC06;SN=PC08;SN=PC09;SN=PS01;SN=PS05;SN=PS14;SN=PS15;SN=PS16' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure PXD020739-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD020739-dda.sdrf.tsv -t2
+PROCESSING: PXD020739-dda.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[cannabis use]']
+Conditions (1): dict_keys(['not available|Homo sapiens|olfactory epithelium|olfactory epithelial cell|pooled|SN=CC03;SN=CC06;SN=CC11;SN=CC12;SN=CC17;SN=CS11;SN=CS13;SN=CS17;SN=CS18;SN=CS19;SN=PC03;SN=PC04;SN=PC06;SN=PC08;SN=PC09;SN=PS01;SN=PS05;SN=PS14;SN=PS15;SN=PS16|not available|cell|not available|not available|adult|pooled|not available'])
+Files per condition: dict_values([24])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 24 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 24 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 24 times.
+SUCCESS (WARNINGS=3): PXD020739-dda.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools rules PXD020739-dda.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+

@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD067890",
+  "artifact": "PXD067890.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T17:29:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g5a320cd",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "6207516205fdded987f77eef98fa03986a9d818df71f99db0895e5bd00188f2b",
+      "evidence_sha256": "8dd2a252232e719788e982466e551413682e6f9f3fff5749f5d253f6a66b8af8"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T18:54:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g60c507f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "6207516205fdded987f77eef98fa03986a9d818df71f99db0895e5bd00188f2b",
+      "sha256_after": "6207516205fdded987f77eef98fa03986a9d818df71f99db0895e5bd00188f2b",
+      "evidence_sha256": "8dd2a252232e719788e982466e551413682e6f9f3fff5749f5d253f6a66b8af8",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "7864fa005ed2e4569cf64eb778f4367f1ae453508524b62825450983a0c5501d",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "sample_assignment",
+            "location": "source name, characteristics[disease], characteristics[individual], characteristics[biological replicate], factor value[disease], rows 1-90",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_conflict",
+            "location": "evidence manifest, comment[label]/factor claims",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest sources raw, check",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

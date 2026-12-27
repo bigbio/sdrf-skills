@@ -1,0 +1,415 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD036199.sdrf.tsv",
+ "dataset": "PXD036199",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "si",
+   "kind": "supplementary",
+   "location": "evidence/supp/si.pdf"
+  },
+  {
+   "id": "listing",
+   "kind": "repository",
+   "location": "work/files.members.json"
+  },
+  {
+   "id": "headers",
+   "kind": "raw-file",
+   "location": "evidence/raw_headers/"
+  },
+  {
+   "id": "wiff",
+   "kind": "raw-file",
+   "location": "work/wiff_log.txt"
+  },
+  {
+   "id": "template",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/sdrf-templates/ms-metabolomics/1.0.0/ms-metabolomics.yaml"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[sample type] all rows",
+   "value": "study sample / quality control sample",
+   "source_ids": [
+    "listing",
+    "si",
+    "ols"
+   ],
+   "evidence": "CON_n and CI_n files are subject samples; files named QC are the pooled QC (SI: 20 uL of each supernatant mixed to prepare QC samples). PRIDE:0001013 study sample; quality control sample from the template list."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organisms: Homo sapiens."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "blood serum",
+   "source_ids": [
+    "pride",
+    "si"
+   ],
+   "evidence": "Serum aliquots extracted; PRIDE organismParts Blood serum (UBERON:0001977)."
+  },
+  {
+   "location": "characteristics[sample matrix] all rows",
+   "value": "blood serum",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "Serum."
+  },
+  {
+   "location": "characteristics[disease] rows of CON_n",
+   "value": "normal",
+   "source_ids": [
+    "listing",
+    "abstract"
+   ],
+   "evidence": "Numbers 1-59 are in the CON archives; 59 healthy subjects in the abstract. PATO:0000461."
+  },
+  {
+   "location": "characteristics[disease] rows of CI_n",
+   "value": "cerebral infarction",
+   "source_ids": [
+    "listing",
+    "abstract"
+   ],
+   "evidence": "Numbers 107-155 (47) are in the CI archives; 47 CI patients in the abstract. MONDO:0002679."
+  },
+  {
+   "location": "characteristics[disease] rows of QC_metabolite_pool and QC_lipid_pool",
+   "value": "not applicable",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "Pooled QC is a mixture of samples."
+  },
+  {
+   "location": "factor value[disease] all rows",
+   "value": "normal / cerebral infarction / not applicable",
+   "source_ids": [
+    "listing",
+    "abstract"
+   ],
+   "evidence": "Mirrors characteristics[disease]; the study compares CI with healthy subjects."
+  },
+  {
+   "location": "characteristics[analyte class] rows of metabolomics, CRB-SWATH and QC_metabolite_pool",
+   "value": "polar metabolites",
+   "source_ids": [
+    "si",
+    "pride"
+   ],
+   "evidence": "Acetonitrile extract used for metabolomics; abstract speaks of polar metabolites."
+  },
+  {
+   "location": "characteristics[analyte class] rows of untargeted lipidomics files",
+   "value": "lipids",
+   "source_ids": [
+    "si",
+    "listing"
+   ],
+   "evidence": "MTBE extract used for lipidomics."
+  },
+  {
+   "location": "characteristics[ancestry category] rows of CI_n",
+   "value": "Han Chinese",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "SI diagnostic criteria for CI: from Chinese Han population. HANCESTRO:0027. Not stated for healthy subjects."
+  },
+  {
+   "location": "characteristics[age] rows of QC_metabolite_pool and QC_lipid_pool",
+   "value": "pooled",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "Pooled QC."
+  },
+  {
+   "location": "characteristics[individual] all rows",
+   "value": "subject number (1-59, 107-155)",
+   "source_ids": [
+    "listing"
+   ],
+   "evidence": "Number in the file name. Metabolomics and lipidomics files with the same number are taken to be the same subject; group counts agree (59 and 47) in every archive. Inferred from naming."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1 (subjects), pooled (QC)",
+   "source_ids": [
+    "listing",
+    "si"
+   ],
+   "evidence": "One serum sample per subject; QC is pooled."
+  },
+  {
+   "location": "characteristics[pooled sample] all rows",
+   "value": "not pooled / pooled",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "Subjects individual; QC mixed from all supernatants. The pool members are not listed."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "metabolite profiling by mass spectrometry",
+   "source_ids": [
+    "si",
+    "template"
+   ],
+   "evidence": "UPLC-Q-TOF/MS metabolomics and lipidomics; template value. Lipidomics has no separate value."
+  },
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "listing"
+   ],
+   "evidence": "Member file names."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "member file names",
+   "source_ids": [
+    "listing"
+   ],
+   "evidence": "RAR5 headers of the deposited archives: CI, CON, QC and lipidomics .raw folders and CRB-SWATH .wiff files inside the .rar files of the same names."
+  },
+  {
+   "location": "comment[instrument] rows of Waters .raw files",
+   "value": "NT=Xevo G2-XS QTof;AC=MS:1003252",
+   "source_ids": [
+    "headers",
+    "si",
+    "pride",
+    "ols"
+   ],
+   "evidence": "_HEADER.TXT Instrument XEVO-G2XSTOF (metabolomics) and XEVO-G2XSQTOF (lipidomics).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "headers",
+      "value": "NT=Xevo G2-XS QTof;AC=MS:1003252"
+     },
+     {
+      "source_id": "pride",
+      "value": "Synapt MS"
+     },
+     {
+      "source_id": "si",
+      "value": "Xevo G2 Q/TOF"
+     }
+    ],
+    "chosen": "NT=Xevo G2-XS QTof;AC=MS:1003252",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Synapt MS"
+     },
+     {
+      "source_id": "si",
+      "value": "Xevo G2 Q/TOF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Raw headers outrank the dropdown and the less specific prose."
+   }
+  },
+  {
+   "location": "comment[instrument] rows of *SWATH*.wiff files",
+   "value": "NT=TripleTOF 5600;AC=MS:1000932",
+   "source_ids": [
+    "wiff",
+    "si",
+    "pride"
+   ],
+   "evidence": "wiff sample log: Mass Spectrometer TripleTOF 5600; SI: AB Sciex 5600."
+  },
+  {
+   "location": "comment[ion source] all rows",
+   "value": "electrospray ionization",
+   "source_ids": [
+    "si"
+   ],
+   "evidence": "SI: electrospray ionization; CRB-SWATH log: DuoSpray (ESI) source."
+  },
+  {
+   "location": "comment[scan polarity] all rows",
+   "value": "positive scan / negative scan",
+   "source_ids": [
+    "listing",
+    "headers"
+   ],
+   "evidence": "Archive and file names; _extern.inf Polarity ES+ / ES- for the Waters runs."
+  },
+  {
+   "location": "comment[acquisition method] rows of Waters .raw files",
+   "value": "NT=MSE;AC=PRIDE:0000451",
+   "source_ids": [
+    "si",
+    "pride",
+    "headers"
+   ],
+   "evidence": "PRIDE experimentTypes MSE; SI describes MSE (metabolomics, DIA) and MSE spectra of lipid biomarkers (Figure S8)."
+  },
+  {
+   "location": "comment[acquisition method] rows of *SWATH*.wiff files",
+   "value": "NT=SWATH MS;AC=PRIDE:0000447",
+   "source_ids": [
+    "si",
+    "wiff"
+   ],
+   "evidence": "CRB-SWATH; wiff log lists SWATH experiments."
+  },
+  {
+   "location": "comment[extraction method] rows of metabolomics, CRB-SWATH and QC_metabolite_pool",
+   "value": "acetonitrile protein precipitation",
+   "source_ids": [
+    "si",
+    "pride"
+   ],
+   "evidence": "200 uL serum plus 800 uL acetonitrile, centrifuged."
+  },
+  {
+   "location": "comment[extraction method] rows of untargeted lipidomics files",
+   "value": "MTBE-methanol liquid-liquid extraction",
+   "source_ids": [
+    "si",
+    "pride"
+   ],
+   "evidence": "Methanol then MTBE, water for phase separation."
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "per file",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "_HEADER.TXT Acquired Date of each Waters run. not available for CRB-SWATH and for lipidomics neg-48 (empty _HEADER.TXT in the archive)."
+  },
+  {
+   "location": "comment[ms1 scan range] rows of metabolomics files",
+   "value": "50m/z-1200m/z",
+   "source_ids": [
+    "headers",
+    "si"
+   ],
+   "evidence": "_extern.inf Survey Start/End Mass 50-1200."
+  },
+  {
+   "location": "comment[ms1 scan range] rows of untargeted lipidomics files",
+   "value": "50m/z-1500m/z",
+   "source_ids": [
+    "headers",
+    "si"
+   ],
+   "evidence": "_extern.inf Survey Start/End Mass 50-1500.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "headers",
+      "value": "50m/z-1500m/z"
+     },
+     {
+      "source_id": "si",
+      "value": "100m/z-1200m/z"
+     }
+    ],
+    "chosen": "50m/z-1500m/z",
+    "rejected": [
+     {
+      "source_id": "si",
+      "value": "100m/z-1200m/z"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Embedded method of the run."
+   }
+  },
+  {
+   "location": "comment[ms1 scan range] rows of *SWATH*.wiff files",
+   "value": "70m/z-1200m/z",
+   "source_ids": [
+    "si",
+    "wiff"
+   ],
+   "evidence": "SI Table S1 TOF scan 70-1200; wiff SWATH windows 70-1200."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "template"
+   ],
+   "evidence": "Annotation metadata."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-metabolomics v1.0.0, human v1.1.0",
+   "source_ids": [
+    "template"
+   ],
+   "evidence": "Annotation metadata."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "template"
+   ],
+   "evidence": "Annotation metadata."
+  }
+ ],
+ "limitations": [
+  "comment[data file] names files inside the deposited .rar archives, not deposited files themselves; the archive is implied by group and mode.",
+  "The three targeted lipidomics .wiff files (194-195 injections each, MRM, QTRAP 6500) are not in the SDRF: sdrf-tools build cannot write one label-free data file shared by many sources. Subjects 61-106, seen only there, are therefore absent, and their group is not stated anywhere read.",
+  "The .wiff.scan companions of the CRB-SWATH files are not listed (the template has no associated data file column).",
+  "Main text of the paper (ACS, closed) not read; age and sex per subject not available.",
+  "Collision energy left out: MSE ramps (metabolomics high energy 6-45 eV) do not fit the column pattern.",
+  "sdrf-tools structure reports repeated (source, replicate, fraction) coordinates: the template asks for one row per polarity and has no fraction column; (source name, assay name) is unique.",
+  "Online OLS validation stalled; validation used the OLS cache."
+ ],
+ "unavailable": [
+  {
+   "location": "https://doi.org/10.1021/acs.jproteome.2c00348",
+   "reason": "paywall",
+   "columns": [
+    "characteristics[age]",
+    "characteristics[sex]"
+   ],
+   "fallback": "si"
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[individual]",
+   "reason": "Same number across methods assumed to be the same subject."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD051839.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD051839.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD051839.sdrf.tsv -t2
+PROCESSING: ../../PXD051839.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['Foxf2fl/fl;Cdh5-CreERT2|Drug Vehicle', 'Foxf2fl/fl;Cdh5-CreERT2|razuprotafib', 'Foxf2fl/fl|Drug Vehicle'])
+Files per condition: dict_values([4, 4, 4])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=2): ../../PXD051839.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD051839.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD051839.sdrf.tsv --record evidence/pride.json --accession PXD051839
+PXD051839: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 4 of 12 run names mark a control arm, but every row asserts 'cerebral small vessel disease'  [WT_1_Slot2-4_1_4011.d]
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin' but the record's digest names Lys-C
+exit 1

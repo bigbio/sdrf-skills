@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD050768.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Term: vehicle (GAG resuspension buffer) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: urinary GAGs from Sanfilippo (MPS III) patients in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: urinary GAGs from healthy children in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code 0
+
+$ sdrf-tools structure PXD050768.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code 0
+
+$ cp PXD050768.sdrf.tsv /home/user/sdrf-skills/annotations/neuro/PXD050768/work/openms/ && cd /home/user/sdrf-skills/annotations/neuro/PXD050768/work/openms && parse_sdrf convert-openms -s PXD050768.sdrf.tsv -t2 >/dev/null && echo converted
+converted
+exit code 0
+
+$ sdrf-tools rules PXD050768.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code 0
+

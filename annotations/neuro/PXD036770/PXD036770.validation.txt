@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD036770.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: 3391B in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: KOLF2 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: MIFF1 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: 103A in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: 242K in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: CFG in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: 306O in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: 316M in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term 'C3' in column 'characteristics[cell line]' is an exact synonym of 'C3H/HeJ' (EFO:0001329); use the label
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD036770.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD036770.sdrf.tsv --record evidence/pride.json --accession PXD036770
+PXD036770: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Mus musculus and never Homo sapiens  [declared 'Homo sapiens']
+exit 1
+$ sdrf-tools rules PXD036770.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD036770.sdrf.tsv -t2
+PROCESSING: ../../PXD036770.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sample material]']
+Conditions (3): dict_keys(['normal', '7q11.23 duplication syndrome', 'Williams syndrome'])
+Files per condition: dict_values([6, 6, 6])
+SUCCESS (WARNINGS=0): ../../PXD036770.sdrf.tsv
+exit 0

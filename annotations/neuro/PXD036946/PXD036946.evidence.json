@@ -1,476 +1,482 @@
 {
-  "artifact_sha256": "74acd8470106c9347de420345dc0958ab2d0588d14f6c676988fb14211247d1d",
-  "schema_version": 1,
-  "artifact": "PXD036946.sdrf.tsv",
-  "dataset": "PXD036946",
-  "sources": [
-    {
-      "id": "pride",
-      "kind": "repository",
-      "location": "evidence/pride.json",
-      "sha256": "e70f7a9ac3c3f7cde050c706741bc7b874778fa195c99fbcc39956d881f38c24"
-    },
-    {
-      "id": "files",
-      "kind": "repository",
-      "location": "evidence/files.json",
-      "sha256": "9629d091e46b17a1670519f54b960de5cbe536f98c4b862743bc29df13626806"
-    },
-    {
-      "id": "preprint",
-      "kind": "publication",
-      "location": "evidence/murtaza_preprint.pdf",
-      "sha256": "5e4446bdf6fd6ba50c6fb7a24533307a21955482c6278cd8cd58c46495eb581a"
-    },
-    {
-      "id": "supp",
-      "kind": "supplementary",
-      "location": "evidence/mmc1.pdf",
-      "sha256": "0ae7eb75539f6d6a9d6972a675367384b2d87b7447d32856417abd49bd652e1a"
-    },
-    {
-      "id": "s1",
-      "kind": "supplementary",
-      "location": "evidence/mmc2.xlsx",
-      "sha256": "482ebf530367e1d2b93cce45dc914d2f35c276c014bc153ec50ed47311d57cd5"
-    },
-    {
-      "id": "runlist",
-      "kind": "repository",
-      "location": "evidence/BioID_Runs_Murtaza_et_al.xlsx",
-      "sha256": "50241c87337ded931fc2bcdaee706f2f1fbc55419b84951faceafa9dc5e178e4"
-    },
-    {
-      "id": "tables",
-      "kind": "search-output",
-      "location": "evidence/ (the *_2UP.xlsx and *_human.xlsx processed tables deposited per run; URLs in evidence/files.json)"
-    },
-    {
-      "id": "msf",
-      "kind": "search-output",
-      "location": "evidence/wf34.xml",
-      "sha256": "dd4005947a6e24b6d302ce7d65c4fb4189540c816784d4fbe3106b2fa2586c64"
-    },
-    {
-      "id": "msfall",
-      "kind": "search-output",
-      "location": "work/msf_params.txt",
-      "sha256": "64d29702565c7738371d0a8b02ca22ebc347e04bd029b850cc44aa35db4ed048"
-    },
-    {
-      "id": "raw",
-      "kind": "raw-file",
-      "location": "evidence/files.json raw URLs (first 3 MB of each: header and embedded method; values in work/hdr.json)"
-    },
-    {
-      "id": "cellosaurus",
-      "kind": "ontology",
-      "location": "https://api.cellosaurus.org/cell-line/CVCL_6911"
-    },
-    {
-      "id": "ols",
-      "kind": "ontology",
-      "location": "https://www.ebi.ac.uk/ols4/"
-    }
-  ],
-  "claims": [
-    {
-      "location": "source name rows 1-300",
-      "value": "one name per sample: run, bait, replicate",
-      "source_ids": [
-        "runlist",
-        "tables",
-        "preprint"
-      ],
-      "evidence": "Names built from the run number and the column labels of the deposited processed tables. Luciferase columns ending in a second suffix (for example LUC_N1_2) are a second labelled aliquot of that replicate and share the source name. Names are per run. The preprint methods say each culture gave one luciferase control for four bait genes, and that the luciferase samples were divided between the two TMT batches of those genes. So luciferase names in two different runs can be the same biological sample. No source read says which two runs form a pair, so no names are shared across runs."
-    },
-    {
-      "location": "characteristics[organism] rows 1-300",
-      "value": "Mus musculus; Homo sapiens for the HEK293FT run (20191220 run 18)",
-      "source_ids": [
-        "preprint",
-        "tables"
-      ],
-      "evidence": "Mouse cortical neurons; the run 18 2019 table is named _human and reports Homo sapiens proteins; the preprint describes BioID2 of PSD95 in HEK293 FT cells."
-    },
-    {
-      "location": "characteristics[organism part] rows 1-300",
-      "value": "cerebral cortex; kidney (HEK293FT)",
-      "source_ids": [
-        "preprint",
-        "cellosaurus"
-      ],
-      "evidence": "Embryonic cortices harvested; HEK293-FT derives from fetal kidney."
-    },
-    {
-      "location": "characteristics[cell type] rows 1-300",
-      "value": "cerebral cortex neuron; HEK-293FT cell (run 18 2019)",
-      "source_ids": [
-        "preprint",
-        "pride",
-        "cellosaurus",
-        "ols"
-      ],
-      "evidence": "Primary cortical neuron cultures. The 2019 run 18 used HEK293 FT cells (Cellosaurus CVCL_6911, BTO:0005029); cell line columns are omitted because the other 291 rows are primary cells and those columns accept no reserved word."
-    },
-    {
-      "location": "characteristics[disease] rows 1-300",
-      "value": "normal",
-      "source_ids": [
-        "preprint"
-      ],
-      "evidence": "Cells are from wild-type CD1 embryos or HEK293FT; the ASD relevance lies in the bait genes, not in a disease state of the sample."
-    },
-    {
-      "location": "characteristics[material type] rows 1-300",
-      "value": "cell; cell line (HEK293FT)",
-      "source_ids": [
-        "preprint"
-      ],
-      "evidence": "Cultured cells."
-    },
-    {
-      "location": "characteristics[sample type] rows 1-300",
-      "value": "study sample; negative control (Luciferase)",
-      "source_ids": [
-        "preprint"
-      ],
-      "evidence": "Luciferase-P2A-BioID2 is the negative control."
-    },
-    {
-      "location": "characteristics[strain or breed] rows 1-300",
-      "value": "CD-1; not applicable (HEK293FT)",
-      "source_ids": [
-        "preprint"
-      ],
-      "evidence": "\"E15-E16 CD1 mice (Charles River)\"."
-    },
-    {
-      "location": "characteristics[developmental stage] rows 1-300",
-      "value": "embryo stage; not applicable (HEK293FT)",
-      "source_ids": [
-        "preprint"
-      ],
-      "evidence": "Cortices from embryos (methods E15-E16, results E16-17)."
-    },
-    {
-      "location": "characteristics[sex] rows 1-300",
-      "value": "not available; female (HEK293FT)",
-      "source_ids": [
-        "preprint",
-        "cellosaurus"
-      ],
-      "evidence": "Pooled embryo sex not stated; Cellosaurus gives female."
-    },
-    {
-      "location": "characteristics[treatment] rows 1-300",
-      "value": "Biotin",
-      "source_ids": [
-        "preprint"
-      ],
-      "evidence": "50 uM biotin for 18 to 20 h (neurons from DIV17; HEK 48 h after transfection)."
-    },
-    {
-      "location": "characteristics[enrichment process] rows 1-300",
-      "value": "streptavidin affinity purification",
-      "source_ids": [
-        "preprint",
-        "pride"
-      ],
-      "evidence": "Lysates incubated with streptavidin Sepharose; on-bead digestion."
-    },
-    {
-      "location": "characteristics[bait] rows 1-300",
-      "value": "bait gene or Luciferase per channel",
-      "source_ids": [
-        "tables",
-        "runlist",
-        "s1",
-        "preprint"
-      ],
-      "evidence": "Channel labels of the deposited tables, matched by value to the Proteome Discoverer abundances of each TMT channel (every protein value agrees); run 22 names the channels in the Proteins sheet itself. Bait per run agrees with the run list. Variant codes 208, 636 and 135 are GRIA1 R208H, GRIA1 A636T and TAOK2beta A135P (the variants the preprint tests). DRP2A column = Dpysl2 (run list)."
-    },
-    {
-      "id": "bait34",
-      "location": "characteristics[bait] run 34 bait channels",
-      "value": "Brsk2",
-      "source_ids": [
-        "tables",
-        "runlist",
-        "s1"
-      ],
-      "evidence": "Run list: Brsk2 in run 34; Table S1 has a BRSK2 network; BRSK2 protein is enriched about 5-fold over luciferase in the three channels the deposited table labels NCKAP1, while NCKAP1 protein is not.",
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "tables",
-            "value": "Nckap1"
-          },
-          {
-            "source_id": "runlist",
-            "value": "Brsk2"
-          },
-          {
-            "source_id": "s1",
-            "value": "Brsk2"
-          }
-        ],
-        "chosen": "Brsk2",
-        "rejected": [
-          {
-            "source_id": "tables",
-            "value": "Nckap1"
-          }
-        ],
-        "rule": "design",
-        "status": "resolved",
-        "note": "The bait self-enrichment in the table itself shows the NCKAP1 column header is wrong. Supplementary Table S6 also lists Nckap1."
-      }
-    },
-    {
-      "location": "characteristics[biological replicate] rows 1-300",
-      "value": "replicate number from the column label",
-      "source_ids": [
-        "tables",
-        "preprint"
-      ],
-      "evidence": "N1..N3 (N4..N6 for luciferase in run 47): three cultures per protein. MAP2C_N21 read as replicate 2. Numbering is within a run for luciferase: rows of paired batches may be the same culture sample and must not be counted as independent (see uncertainties)."
-    },
-    {
-      "location": "assay name rows 1-300",
-      "value": "file stem",
-      "source_ids": [
-        "files"
-      ],
-      "evidence": "One injection per TMT set."
-    },
-    {
-      "location": "technology type rows 1-300",
-      "value": "proteomic profiling by mass spectrometry",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "LC-MS/MS."
-    },
-    {
-      "location": "comment[data file] rows 1-300",
-      "value": "32 deposited raw files",
-      "source_ids": [
-        "files"
-      ],
-      "evidence": "PRIDE file list."
-    },
-    {
-      "location": "comment[technical replicate] rows 1-300",
-      "value": "1",
-      "source_ids": [
-        "files",
-        "preprint"
-      ],
-      "evidence": "One deposited injection per TMT set."
-    },
-    {
-      "location": "comment[fraction identifier] rows 1-300",
-      "value": "1",
-      "source_ids": [
-        "preprint"
-      ],
-      "evidence": "No fractionation."
-    },
-    {
-      "location": "comment[label] rows 1-300",
-      "value": "TMT126-TMT131 per channel",
-      "source_ids": [
-        "tables",
-        "msf"
-      ],
-      "evidence": "TMT10plex; unused channels (near-zero signal, no column label) have no row."
-    },
-    {
-      "location": "comment[proteomics data acquisition method] rows 1-300",
-      "value": "Data-dependent acquisition",
-      "source_ids": [
-        "pride",
-        "raw"
-      ],
-      "evidence": "Top-N DDA method."
-    },
-    {
-      "location": "comment[instrument] rows 1-300",
-      "value": "Q Exactive HF",
-      "source_ids": [
-        "raw",
-        "pride"
-      ],
-      "evidence": "Embedded instrument method."
-    },
-    {
-      "location": "comment[acquisition date] rows 1-300",
-      "value": "per file, 2019-10-21 to 2021-08-01",
-      "source_ids": [
-        "raw"
-      ],
-      "evidence": "Raw header creation time."
-    },
-    {
-      "location": "comment[collision energy] rows 1-300",
-      "value": "32 NCE; 28 NCE for 20210325 run 34",
-      "source_ids": [
-        "raw"
-      ],
-      "evidence": "Embedded method."
-    },
-    {
-      "location": "comment[dissociation method] rows 1-300",
-      "value": "beam-type CID (HCD)",
-      "source_ids": [
-        "pride",
-        "msf"
-      ],
-      "evidence": "HCD."
-    },
-    {
-      "location": "comment[cleavage agent details] rows 1-300",
-      "value": "Trypsin",
-      "source_ids": [
-        "preprint",
-        "msf"
-      ],
-      "evidence": "On-bead trypsin; Sequest enzyme Trypsin (full)."
-    },
-    {
-      "location": "comment[precursor mass tolerance] rows 1-300",
-      "value": "10 ppm",
-      "source_ids": [
-        "pride",
-        "msf"
-      ],
-      "evidence": "Sequest HT."
-    },
-    {
-      "location": "comment[fragment mass tolerance] rows 1-300",
-      "value": "0.02 Da",
-      "source_ids": [
-        "pride",
-        "msf"
-      ],
-      "evidence": "Sequest HT."
-    },
-    {
-      "location": "comment[modification parameters] rows 1-300",
-      "value": "TMT6plex K and N-term fixed; Oxidation M and Acetyl protein N-term variable",
-      "source_ids": [
-        "msf",
-        "msfall",
-        "preprint",
-        "pride"
-      ],
-      "evidence": "Workflow of each of the 30 deposited .msf files (work/msf_params.txt), all identical: Sequest HT, Trypsin full, 2 missed cleavages, these modifications; no carbamidomethylation (no reduction/alkylation in the protocol). The preprint names only +16 on M as dynamic.",
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "msfall",
-            "value": "TMT6plex K and N-term fixed; Oxidation M and Acetyl protein N-term variable"
-          },
-          {
-            "source_id": "preprint",
-            "value": "dynamic modification: +16 on M only",
-            "locator": "Methods, LC-MS/MS: \"Dynamic modification of +16@M was allowed\""
-          }
-        ],
-        "chosen": "TMT6plex K and N-term fixed; Oxidation M and Acetyl protein N-term variable",
-        "rejected": [
-          {
-            "source_id": "preprint",
-            "value": "dynamic modification: +16 on M only"
-          }
-        ],
-        "rule": "search",
-        "status": "resolved",
-        "note": "The deposited search files record what was run."
-      }
-    },
-    {
-      "location": "comment[sdrf version] rows 1-300",
-      "value": "v2.0.0",
-      "source_ids": [
-        "ols"
-      ],
-      "evidence": "Specification version."
-    },
-    {
-      "location": "comment[sdrf annotation tool] rows 1-300",
-      "value": "sdrf-skills v0.3.0",
-      "source_ids": [
-        "ols"
-      ],
-      "evidence": "Annotation tool."
-    },
-    {
-      "location": "comment[sdrf template] rows 1-300",
-      "value": "ms-proteomics 2.0.0, vertebrates 1.1.0",
-      "source_ids": [
-        "ols"
-      ],
-      "evidence": "Template union; the HEK293FT rows are covered by cell type (vertebrates and human templates are mutually exclusive)."
-    },
-    {
-      "location": "factor value[bait] rows 1-300",
-      "value": "bait gene or Luciferase",
-      "source_ids": [
-        "tables",
-        "runlist"
-      ],
-      "evidence": "The compared variable."
-    }
-  ],
-  "limitations": [
-    "The published Cell Reports article (doi 10.1016/j.celrep.2022.111678) main text was not readable; the preprint v2 methods and the published supplement were used.",
-    "The deposited raw of run 34 (20210325, different method) is not the file the processed table and .msf were made from (20210227); the same TMT set is assumed from the file name.",
-    "Search parameters were read from the 30 deposited .msf files (all identical); 10 of the 32 raw files have no .msf of the same name (runs 18 of 2019, 22 and 25 of 2020-11-28, 34 of 2021-03-25, 41-47), and the same settings are assumed for them.",
-    "HEK-293FT cell is a cell line recorded in the cell type column, because cell line columns accept no reserved word for the primary-cell rows.",
-    "Luciferase control samples were divided between pairs of TMT batches (preprint methods), so luciferase rows of different runs are not all independent samples. The pairs are not stated, so each run keeps its own luciferase source names.",
-    "Luciferase second aliquots are read as the replicate their column name carries."
-  ],
-  "uncertainties": [
-    {
-      "column": "source name",
-      "reason": "Luciferase controls of two paired TMT batches are the same biological samples split (preprint methods); which runs are paired is not stated in any source read.",
-      "candidate_sources": [
-        "authors"
-      ]
-    },
-    {
-      "column": "characteristics[biological replicate]",
-      "reason": "For Luciferase, the number of independent samples is lower than the number of per-run source names.",
-      "candidate_sources": [
-        "authors"
-      ]
-    },
-    {
-      "column": "characteristics[bait]",
-      "reason": "Run 34 table header says NCKAP1, run list and Table S1 say BRSK2.",
-      "candidate_sources": [
-        "authors",
-        "runlist",
-        "s1"
-      ]
-    },
-    {
-      "column": "comment[label]",
-      "reason": "Run 34 channel map comes from the 20210227 processed table, applied to the 20210325 raw.",
-      "candidate_sources": [
-        "authors"
-      ]
-    }
-  ],
-  "unavailable": [
-    {
-      "location": "doi:10.1016/j.celrep.2022.111678 (article full text)",
-      "reason": "other",
-      "http_status": 403,
-      "note": "cell.com refused the request; not in PMC.",
-      "fallback": "preprint"
-    }
-  ]
+ "artifact_sha256": "0210d1201cafdfc6fe4aecfdf4a91e8c39389e8d07c9887d71872fec4bc8086c",
+ "schema_version": 1,
+ "artifact": "PXD036946.sdrf.tsv",
+ "dataset": "PXD036946",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD036946"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD036946/files"
+  },
+  {
+   "id": "preprint",
+   "kind": "publication",
+   "location": "https://doi.org/10.1101/2022.01.17.476220",
+   "note": "bioRxiv version posted 2022-10-19, PDF"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "https://ars.els-cdn.com/content/image/1-s2.0-S2211124722015522-mmc1.pdf",
+   "sha256": "0ae7eb75539f6d6a9d6972a675367384b2d87b7447d32856417abd49bd652e1a"
+  },
+  {
+   "id": "s1",
+   "kind": "supplementary",
+   "location": "https://ars.els-cdn.com/content/image/1-s2.0-S2211124722015522-mmc2.xlsx",
+   "sha256": "482ebf530367e1d2b93cce45dc914d2f35c276c014bc153ec50ed47311d57cd5"
+  },
+  {
+   "id": "runlist",
+   "kind": "repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD036946/BioID_Runs_Murtaza_et_al.xlsx",
+   "sha256": "50241c87337ded931fc2bcdaee706f2f1fbc55419b84951faceafa9dc5e178e4"
+  },
+  {
+   "id": "tables",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD036946/",
+   "note": "The deposited *_2UP.xlsx, *_human.xlsx and (runs 41-49) per-run .xlsx processed tables in this folder; Summary sheets (Column Sums or Normalized in runs 8, 9, 10) hold the column labels and the GFP table."
+  },
+  {
+   "id": "msf",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD036946/20210227-Nadeem-ASD_BioID_TMT10-34B-half-4ul_20ul.msf",
+   "note": "Extract: the processing workflow XML read from the Workflows table of this SQLite .msf file."
+  },
+  {
+   "id": "msfall",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD036946/",
+   "note": "Extract: modification, enzyme and FASTA settings read from the Workflows table of each of the 30 deposited .msf files in this folder (HTTP range reads) and tabulated."
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD036946/",
+   "note": "Extract: instrument method, collision energy and creation time read from the first 3 MB of each of the 32 deposited .raw files in this folder."
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_6911"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-300",
+   "value": "one name per sample: run (or run pair for shared luciferase cultures), bait, replicate",
+   "source_ids": [
+    "preprint",
+    "tables",
+    "runlist"
+   ],
+   "evidence": "Names are built from the run number and the column labels of the deposited processed tables. Luciferase columns ending in a second suffix (for example LUC_N1_2) are a second labelled aliquot of that replicate and share the source name. Preprint methods: each cortical neuron culture gave four bait samples and one luciferase control, three cultures per protein; the four genes were divided into two TMT batches and the luciferase control samples were divided between the batches. The preprint does not name the runs. The deposited tables of the two runs of a pair carry the same GFP (flow cytometry) table, with the same values, listing their genes and one luciferase value; runs 5/6, 7/8, 9/10, 11/12, 13/14, 22/23, 24/25, 28/29, 41/42, 45/46 and 48/49 are paired on that basis, and their luciferase channels share a source name per replicate label (replicate N of both batches read as culture N). For 45/46 the table also lists ETFB, MECP2 (run 47, luciferase N4-N6, the other culture set) and PSD95; 45 and 46 are both N1-N3 and hold four genes. Not paired: runs 26, 27 and 30 share one table with five genes, so which two divide the cultures is not fixed; the partner batch of runs 16, 18 (2020), 21, 34, 44 and 47 is not among the raw files; run 18 (2019) is HEK293FT.",
+   "id": "lucpair-source"
+  },
+  {
+   "location": "characteristics[organism] rows 1-300",
+   "value": "Mus musculus; Homo sapiens for the HEK293FT run (20191220 run 18)",
+   "source_ids": [
+    "preprint",
+    "tables"
+   ],
+   "evidence": "Mouse cortical neurons; the run 18 2019 table is named _human and reports Homo sapiens proteins; the preprint describes BioID2 of PSD95 in HEK293 FT cells."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-300",
+   "value": "cerebral cortex; kidney (HEK293FT)",
+   "source_ids": [
+    "preprint",
+    "cellosaurus"
+   ],
+   "evidence": "Embryonic cortices harvested; HEK293-FT derives from fetal kidney."
+  },
+  {
+   "location": "characteristics[cell type] rows 1-300",
+   "value": "cerebral cortex neuron; HEK-293FT cell (run 18 2019)",
+   "source_ids": [
+    "preprint",
+    "pride",
+    "cellosaurus",
+    "ols"
+   ],
+   "evidence": "Primary cortical neuron cultures. The 2019 run 18 used HEK293 FT cells (Cellosaurus CVCL_6911, BTO:0005029); cell line columns are omitted because the other 291 rows are primary cells and those columns accept no reserved word."
+  },
+  {
+   "location": "characteristics[disease] rows 1-300",
+   "value": "normal",
+   "source_ids": [
+    "preprint"
+   ],
+   "evidence": "Cells are from wild-type CD1 embryos or HEK293FT; the ASD relevance lies in the bait genes, not in a disease state of the sample."
+  },
+  {
+   "location": "characteristics[material type] rows 1-300",
+   "value": "cell; cell line (HEK293FT)",
+   "source_ids": [
+    "preprint"
+   ],
+   "evidence": "Cultured cells."
+  },
+  {
+   "location": "characteristics[sample type] rows 1-300",
+   "value": "study sample; negative control (Luciferase)",
+   "source_ids": [
+    "preprint"
+   ],
+   "evidence": "Luciferase-P2A-BioID2 is the negative control."
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-300",
+   "value": "CD-1; not applicable (HEK293FT)",
+   "source_ids": [
+    "preprint"
+   ],
+   "evidence": "\"E15-E16 CD1 mice (Charles River)\"."
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-300",
+   "value": "embryo stage; not applicable (HEK293FT)",
+   "source_ids": [
+    "preprint"
+   ],
+   "evidence": "Cortices from embryos (methods E15-E16, results E16-17)."
+  },
+  {
+   "location": "characteristics[sex] rows 1-300",
+   "value": "not available; female (HEK293FT)",
+   "source_ids": [
+    "preprint",
+    "cellosaurus"
+   ],
+   "evidence": "Pooled embryo sex not stated; Cellosaurus gives female."
+  },
+  {
+   "location": "characteristics[treatment] rows 1-300",
+   "value": "Biotin",
+   "source_ids": [
+    "preprint"
+   ],
+   "evidence": "50 uM biotin for 18 to 20 h (neurons from DIV17; HEK 48 h after transfection)."
+  },
+  {
+   "location": "characteristics[enrichment process] rows 1-300",
+   "value": "streptavidin affinity purification",
+   "source_ids": [
+    "preprint",
+    "pride"
+   ],
+   "evidence": "Lysates incubated with streptavidin Sepharose; on-bead digestion."
+  },
+  {
+   "location": "characteristics[bait] rows 1-300",
+   "value": "bait gene or Luciferase per channel",
+   "source_ids": [
+    "tables",
+    "runlist",
+    "s1",
+    "preprint"
+   ],
+   "evidence": "Channel labels of the deposited tables, matched by value to the Proteome Discoverer abundances of each TMT channel (every protein value agrees); run 22 names the channels in the Proteins sheet itself. Bait per run agrees with the run list. Variant codes 208, 636 and 135 are GRIA1 R208H, GRIA1 A636T and TAOK2beta A135P (the variants the preprint tests). DRP2A column = Dpysl2 (run list)."
+  },
+  {
+   "id": "bait34",
+   "location": "characteristics[bait] run 34 bait channels",
+   "value": "Brsk2",
+   "source_ids": [
+    "tables",
+    "runlist",
+    "s1"
+   ],
+   "evidence": "Run list: Brsk2 in run 34; Table S1 has a BRSK2 network; BRSK2 protein is enriched about 5-fold over luciferase in the three channels the deposited table labels NCKAP1, while NCKAP1 protein is not.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "tables",
+      "value": "Nckap1"
+     },
+     {
+      "source_id": "runlist",
+      "value": "Brsk2"
+     },
+     {
+      "source_id": "s1",
+      "value": "Brsk2"
+     }
+    ],
+    "chosen": "Brsk2",
+    "rejected": [
+     {
+      "source_id": "tables",
+      "value": "Nckap1"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved",
+    "note": "The bait self-enrichment in the table itself shows the NCKAP1 column header is wrong. Supplementary Table S6 also lists Nckap1."
+   }
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-300",
+   "value": "replicate number from the column label",
+   "source_ids": [
+    "tables",
+    "preprint"
+   ],
+   "evidence": "N1..N3 (N4..N6 for luciferase in run 47): three cultures per protein. MAP2C_N21 read as replicate 2. The number is the replicate label within a culture set, not unique across culture sets; luciferase aliquots of one culture in paired runs have the same source name and number."
+  },
+  {
+   "location": "assay name rows 1-300",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One injection per TMT set."
+  },
+  {
+   "location": "technology type rows 1-300",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS."
+  },
+  {
+   "location": "comment[data file] rows 1-300",
+   "value": "32 deposited raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "PRIDE file list."
+  },
+  {
+   "location": "comment[technical replicate] rows 1-300",
+   "value": "1; 2 for the luciferase rows of the second (higher-numbered) run of a pair",
+   "source_ids": [
+    "files",
+    "preprint",
+    "tables"
+   ],
+   "evidence": "One deposited injection per TMT set. Where a culture's luciferase sample was divided between two TMT sets, the aliquot in the higher-numbered run is coded 2 (separately labelled and injected), which keeps row coordinates unique. Bait rows of that run are 1. So 11 data files carry two values, which sdrf-tools structure reports as technical-replicate-varies-within-file.",
+   "id": "lucpair-techrep"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-300",
+   "value": "1",
+   "source_ids": [
+    "preprint"
+   ],
+   "evidence": "No fractionation."
+  },
+  {
+   "location": "comment[label] rows 1-300",
+   "value": "TMT126-TMT131 per channel",
+   "source_ids": [
+    "tables",
+    "msf"
+   ],
+   "evidence": "TMT10plex; unused channels (near-zero signal, no column label) have no row."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-300",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "pride",
+    "raw"
+   ],
+   "evidence": "Top-N DDA method."
+  },
+  {
+   "location": "comment[instrument] rows 1-300",
+   "value": "Q Exactive HF",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Embedded instrument method."
+  },
+  {
+   "location": "comment[acquisition date] rows 1-300",
+   "value": "per file, 2019-10-21 to 2021-08-01",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Raw header creation time."
+  },
+  {
+   "location": "comment[collision energy] rows 1-300",
+   "value": "32 NCE; 28 NCE for 20210325 run 34",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Embedded method."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-300",
+   "value": "beam-type CID (HCD)",
+   "source_ids": [
+    "pride",
+    "msf"
+   ],
+   "evidence": "HCD."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-300",
+   "value": "Trypsin",
+   "source_ids": [
+    "preprint",
+    "msf"
+   ],
+   "evidence": "On-bead trypsin; Sequest enzyme Trypsin (full)."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-300",
+   "value": "10 ppm",
+   "source_ids": [
+    "pride",
+    "msf"
+   ],
+   "evidence": "Sequest HT."
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-300",
+   "value": "0.02 Da",
+   "source_ids": [
+    "pride",
+    "msf"
+   ],
+   "evidence": "Sequest HT."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-300",
+   "value": "TMT6plex K and N-term fixed; Oxidation M and Acetyl protein N-term variable",
+   "source_ids": [
+    "msf",
+    "msfall",
+    "preprint",
+    "pride"
+   ],
+   "evidence": "Workflow of each of the 30 deposited .msf files (work/msf_params.txt), all identical: Sequest HT, Trypsin full, 2 missed cleavages, these modifications; no carbamidomethylation (no reduction/alkylation in the protocol). The preprint names only +16 on M as dynamic.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "msfall",
+      "value": "TMT6plex K and N-term fixed; Oxidation M and Acetyl protein N-term variable"
+     },
+     {
+      "source_id": "preprint",
+      "value": "dynamic modification: +16 on M only",
+      "locator": "Methods, LC-MS/MS: \"Dynamic modification of +16@M was allowed\""
+     }
+    ],
+    "chosen": "TMT6plex K and N-term fixed; Oxidation M and Acetyl protein N-term variable",
+    "rejected": [
+     {
+      "source_id": "preprint",
+      "value": "dynamic modification: +16 on M only"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "The deposited search files record what was run."
+   }
+  },
+  {
+   "location": "comment[sdrf version] rows 1-300",
+   "value": "v2.0.0",
+   "source_ids": [
+    "ols"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-300",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "ols"
+   ],
+   "evidence": "Annotation tool."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-300",
+   "value": "ms-proteomics 2.0.0, vertebrates 1.1.0",
+   "source_ids": [
+    "ols"
+   ],
+   "evidence": "Template union; the HEK293FT rows are covered by cell type (vertebrates and human templates are mutually exclusive)."
+  },
+  {
+   "location": "factor value[bait] rows 1-300",
+   "value": "bait gene or Luciferase",
+   "source_ids": [
+    "tables",
+    "runlist"
+   ],
+   "evidence": "The compared variable."
+  }
+ ],
+ "limitations": [
+  "The published Cell Reports article (doi 10.1016/j.celrep.2022.111678) main text was not readable; the preprint v2 methods and the published supplement were used.",
+  "The deposited raw of run 34 (20210325, different method) is not the file the processed table and .msf were made from (20210227); the same TMT set is assumed from the file name.",
+  "Search parameters were read from the 30 deposited .msf files (all identical); 10 of the 32 raw files have no .msf of the same name (runs 18 of 2019, 22 and 25 of 2020-11-28, 34 of 2021-03-25, 41-47), and the same settings are assumed for them.",
+  "HEK-293FT cell is a cell line recorded in the cell type column, because cell line columns accept no reserved word for the primary-cell rows.",
+  "sdrf-tools structure reports technical-replicate-varies-within-file for the 11 second runs of the pairs: the shared luciferase source names need replicate 2 there while the bait samples of the run are 1. The skill reference validation.md recommends one source name per run for a control measured in several runs; that was not followed, so that aliquots of one culture are not counted as independent samples.",
+  "Luciferase aliquots are shared across runs only for the pairs 5/6, 7/8, 9/10, 11/12, 13/14, 22/23, 24/25, 28/29, 41/42, 45/46 and 48/49. The pairing follows from the preprint design and the GFP table deposited in each pair's processed files; no source names the pairs. Luciferase rows of runs 26, 27 and 30 may include aliquots of the same cultures under different source names.",
+  "Gria1 wild type is in both run 9 and run 10; whether these are aliquots of the same cultures is not stated, so their source names stay per run.",
+  "Luciferase second aliquots are read as the replicate their column name carries."
+ ],
+ "uncertainties": [
+  {
+   "column": "source name",
+   "reason": "Whether runs 26, 27 and 30 hold aliquots of the same luciferase cultures, and which; whether Gria1 wild type in runs 9 and 10 is the same cultures.",
+   "candidate_sources": [
+    "authors"
+   ]
+  },
+  {
+   "column": "characteristics[bait]",
+   "reason": "Run 48 columns say GAB3 (recorded as Gab3) but the GFP table of runs 48 and 49 says GABRB3.",
+   "candidate_sources": [
+    "authors",
+    "tables"
+   ]
+  },
+  {
+   "column": "characteristics[bait]",
+   "reason": "Run 34 table header says NCKAP1, run list and Table S1 say BRSK2.",
+   "candidate_sources": [
+    "authors",
+    "runlist",
+    "s1"
+   ]
+  },
+  {
+   "column": "comment[label]",
+   "reason": "Run 34 channel map comes from the 20210227 processed table, applied to the 20210325 raw.",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "doi:10.1016/j.celrep.2022.111678 (article full text)",
+   "reason": "other",
+   "http_status": 403,
+   "note": "cell.com refused the request; not in PMC.",
+   "fallback": "preprint"
+  }
+ ]
 }

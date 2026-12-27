@@ -1,0 +1,401 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD081872.sdrf.tsv",
+ "dataset": "PXD081872",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "b72c78600fec27d9b81ab8465a18da708afa489734617f99377b3dc2ced9357c"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "10ccd9f050903e1aea7d67cec3814843ab4bf50777a2eb46ec464fbdbff1bb90"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "c97ea78dd91f328a4569844b4980d578b1c6c90dd7418246da9931554e8c9753"
+  },
+  {
+   "id": "map",
+   "kind": "data-repository",
+   "location": "evidence/deposit/sample_to_data.xlsx",
+   "sha256": "9103441d1c589c1977c4b67c6e1f84d4e0974cee613ee0234976eacff3a36b4f"
+  },
+  {
+   "id": "table1",
+   "kind": "data-repository",
+   "location": "evidence/deposit/Table1_Peak_integration_summary.xlsx",
+   "sha256": "84142bae0d95ef16c6ea49022bd6eb07ca154710c1e22fa5756b4be3c4e9eecb"
+  },
+  {
+   "id": "csv",
+   "kind": "data-repository",
+   "location": "evidence/csv_heads.txt",
+   "sha256": "836af7ca9d0e81fc19f09580fdbc172d3af1f166acb51fc3286327e62f56e832"
+  },
+  {
+   "id": "si",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13849341.1/CB-OLF-D6CB00256K-s001.pdf"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name all rows",
+   "value": "variant/batch/ratio samples",
+   "source_ids": [
+    "map",
+    "table1",
+    "csv"
+   ],
+   "evidence": "One source per protein, purification batch and cyanocobalamin ratio."
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens / Bos taurus",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Human E6AP (isoform 1) and bovine serum albumin control."
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism part] rows BSA / E6AP",
+   "value": "blood serum / not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "BSA (bovine serum albumin, Carl Roth T844) is a serum protein; E6AP is recombinant from E. coli and has no anatomical source."
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[material type] E6AP rows",
+   "value": "synthetic",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Recombinant protein; SDRF SAMPLE-GUIDELINES lists recombinant proteins under synthetic."
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[cell type] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Purified proteins."
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[disease] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Purified proteins, not patient material. The Angelman syndrome link is carried by the F583S variant."
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[pooled sample] all rows",
+   "value": "not pooled",
+   "source_ids": [
+    "paper",
+    "map"
+   ],
+   "evidence": "No pooling."
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[protein] all rows",
+   "value": "E6AP / serum albumin",
+   "source_ids": [
+    "paper",
+    "map"
+   ],
+   "evidence": "Protein analysed."
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[protein variant] all rows",
+   "value": "wild type / F583S / not applicable",
+   "source_ids": [
+    "map",
+    "csv",
+    "paper"
+   ],
+   "evidence": "Variant named in the sample map and file names."
+  },
+  {
+   "id": "c10",
+   "location": "characteristics[cyanocobalamin molar ratio] all rows",
+   "value": "1:0 to 1:50",
+   "source_ids": [
+    "map",
+    "csv",
+    "paper"
+   ],
+   "evidence": "Protein-to-cyanocobalamin molar ratio; 1:0 means no cyanocobalamin."
+  },
+  {
+   "id": "c11",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-3 as in sample_to_data.xlsx; 4 (Fig1) and 5 (FigS3) as separate identifiers",
+   "source_ids": [
+    "map",
+    "table1",
+    "csv"
+   ],
+   "evidence": "Numbering follows the deposited sample map (Fig.4 block). The map gives no replicate for Fig.1 and Fig.S3 spectra; the column needs a value, so they carry numbers outside the titration batches 1-3 that do not assert an independent preparation. BSA is a single series (no replicates listed).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "map",
+      "value": "1-3 as in sample_to_data.xlsx; 4 (Fig1) and 5 (FigS3) as separate identifiers"
+     },
+     {
+      "source_id": "table1",
+      "value": "WT replicate 2 and 3 values pair differently with the files for ratios 1:1, 1:5 and 1:20 (by peak values)"
+     },
+     {
+      "source_id": "csv",
+      "value": "Fig4_WT_B12_1_20-2 dated 2025-12-13, 20-3 and 20-4 dated 2026-02-12; the map pairs 20-2 with 20-3"
+     }
+    ],
+    "chosen": "1-3 as in sample_to_data.xlsx; 4 (Fig1) and 5 (FigS3) as separate identifiers",
+    "rule": "design",
+    "status": "unresolved",
+    "note": "Submitter to confirm Fig4_WT_B12_1_20-2/-3/-4 and the WT replicate numbering."
+   }
+  },
+  {
+   "id": "c12",
+   "location": "comment[technical replicate] all rows",
+   "value": "1-2",
+   "source_ids": [
+    "map",
+    "table1",
+    "csv"
+   ],
+   "evidence": "Technical duplicates as marked in sample_to_data.xlsx; Fig1, FigS3 and BSA rows are single runs."
+  },
+  {
+   "id": "c13",
+   "location": "factor value[protein] all rows",
+   "value": "mirrors characteristics",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Specificity control BSA."
+  },
+  {
+   "id": "c14",
+   "location": "factor value[protein variant] all rows",
+   "value": "mirrors characteristics",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Wild type versus F583S."
+  },
+  {
+   "id": "c15",
+   "location": "factor value[cyanocobalamin molar ratio] all rows",
+   "value": "mirrors characteristics",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Titration."
+  },
+  {
+   "id": "c16",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No labelling."
+  },
+  {
+   "id": "c17",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "paper",
+    "csv"
+   ],
+   "evidence": "Closest accepted term: most spectra are MS1-only native spectra, one is an HCD spectrum of an isolated precursor; no MS1-only term exists under PRIDE:0000659."
+  },
+  {
+   "id": "c18",
+   "location": "comment[instrument] all rows",
+   "value": "NT=Q Exactive UHMR;AC=MS:1003245",
+   "source_ids": [
+    "paper",
+    "csv",
+    "pride"
+   ],
+   "evidence": "Q Exactive UHMR (paper).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "NT=Q Exactive UHMR;AC=MS:1003245"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "chosen": "NT=Q Exactive UHMR;AC=MS:1003245",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "PRIDE lists the generic model."
+   }
+  },
+  {
+   "id": "c19",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Intact proteins."
+  },
+  {
+   "id": "c20",
+   "location": "comment[modification parameters] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No modifications set or known for the E. coli proteins."
+  },
+  {
+   "id": "c21",
+   "location": "comment[ms1 resolution] all rows",
+   "value": "12500",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Scan resolution 12,500."
+  },
+  {
+   "id": "c22",
+   "location": "comment[separation method] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Direct nano-ESI, no chromatography."
+  },
+  {
+   "id": "c23",
+   "location": "comment[top-down approach] all rows",
+   "value": "NT=native top-down proteomics;AC=MS:1003352",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Native MS."
+  },
+  {
+   "id": "c24",
+   "location": "comment[acquisition date] all rows",
+   "value": "per file",
+   "source_ids": [
+    "csv"
+   ],
+   "evidence": "Date prefix of the original acquisition file name in the CSV export header."
+  },
+  {
+   "id": "c25",
+   "location": "comment[ms1 scan range] MS1 rows",
+   "value": "per file",
+   "source_ids": [
+    "csv",
+    "paper"
+   ],
+   "evidence": "Scan filter in the CSV header."
+  },
+  {
+   "id": "c26",
+   "location": "comment[ms2 scan range] FigS3 row",
+   "value": "1000m/z-15000m/z",
+   "source_ids": [
+    "csv"
+   ],
+   "evidence": "Scan filter in the CSV header."
+  },
+  {
+   "id": "c27",
+   "location": "comment[dissociation method] FigS3 row",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "csv",
+    "si",
+    "paper"
+   ],
+   "evidence": "ms2 5082.0000@hcd250.00; MS1 rows not available."
+  },
+  {
+   "id": "c28",
+   "location": "comment[collision energy] FigS3 row",
+   "value": "250 eV",
+   "source_ids": [
+    "csv"
+   ],
+   "evidence": "@hcd250.00 in the scan filter (instrument units, taken as eV)."
+  },
+  {
+   "id": "c29",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Unfractionated."
+  },
+  {
+   "id": "c30",
+   "location": "comment[data file] all rows",
+   "value": "49 of 63 raw files",
+   "source_ids": [
+    "files",
+    "csv"
+   ],
+   "evidence": "14 Fig2/Fig3 E6AP files are alternative exports of acquisitions already represented by a Fig4 file (same original acquisition name; one pair byte-identical)."
+  }
+ ],
+ "limitations": [
+  "Deposited raw files are exported averaged spectra (Xcalibur subsets), not the full original acquisitions.",
+  "14 files that re-export an acquisition already listed are omitted from the SDRF: see work/excluded_aliases.json.",
+  "Acquisition method: no MS1-only term exists; Data-dependent acquisition is used.",
+  "F583S files Fig4_F583S_B12_1_5-1 and -2 are named \"1_10x0.6\" at acquisition; the authors assign them 1:5.",
+  "Fig1 and FigS3 (HCD) spectra have no batch in any source: they are separate source names with biological replicate 4 (Fig1) and 5 (FigS3), identifiers only; whether they come from a titration batch or an independent preparation is unknown.",
+  "Unresolved: characteristics[biological replicate] and source name for WT E6AP follow sample_to_data.xlsx, which disagrees with Table 1 peak values for some ratios and pairs Fig4_WT_B12_1_20-2 (2025-12-13) with 20-3 (2026-02-12); submitter should confirm."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "Sample map and Table 1 / acquisition dates disagree for WT replicates 2 and 3.",
+   "candidate_sources": [
+    "map",
+    "table1",
+    "csv"
+   ]
+  }
+ ]
+}

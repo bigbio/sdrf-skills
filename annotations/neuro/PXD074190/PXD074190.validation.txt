@@ -1,0 +1,21 @@
+$ parse_sdrf validate-sdrf -s PXD074190.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: C57BL/6JRj in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD074190.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD074190.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD074190.sdrf.tsv --record evidence/pride.json --accession PXD074190
+PXD074190: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  acquisition_contradicted_by_run_name (comment[proteomics data acquisition method]): 72 of 72 rows say 'diaPASEF' while the run name says 'Data-independent acquisition'  [DIA_01_HWHO_A_24hr_S2-B1_1_65589.d]
+exit 1
+$ parse_sdrf convert-openms -s PXD074190.sdrf.tsv -t2
+Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 72 times.
+SUCCESS (WARNINGS=1): PXD074190.sdrf.tsv

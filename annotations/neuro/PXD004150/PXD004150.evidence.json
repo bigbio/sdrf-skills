@@ -1,0 +1,273 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD004150.sdrf.tsv",
+ "dataset": "PXD004150",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "24812a2aeb0f79ead4271ad7592cfb6f7e2b1a0f5c4e4be6bf818bccd07d8137"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470041/ (read through WebFetch; DOI 10.15252/embj.201695748)"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "7b8e15c6cee34f775f9310ccad6a5fa2fdc2fcb2224477dcfabceb6b52b3e231"
+  },
+  {
+   "id": "mqp",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/04/PXD004150/MaxQuantOutput_ptx.tar.gz",
+   "sha256": "11e26edb1ad83a929f900e83e6597eda1638992e361e7c354c65e6697f0c0745"
+  },
+  {
+   "id": "mqk",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/04/PXD004150/MaxQuantOutput_kinetics.tar.gz",
+   "sha256": "578a3df0550fca71e3ff08b400654e25e11ac5056b8f0b19898f55512884e74e"
+  },
+  {
+   "id": "mqs",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/04/PXD004150/MaxQuantOutput_spikein.tar.gz",
+   "sha256": "9ca374b2f5250bbdc14cc2cb15acf7a9a513578a0fe03eb3efd3e2e38a3f4942"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/04/PXD004150/ (header of all 78 .raw)",
+   "sha256": "7c8a874bc8bb19f731f2a6d361a259f057d550462f1c05d4addc91d66b35f4f4"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/TERMS.tsv"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, comment[data file], assay name, comment[fraction identifier], characteristics[biological replicate], rows 1-223",
+   "value": "PTX: <replicate><C|P>, fraction 01-11; kinetics per time; spike-in Exp1-5",
+   "source_ids": [
+    "files",
+    "mqp",
+    "mqk",
+    "mqs",
+    "pride"
+   ],
+   "evidence": "File names and the MaxQuant experiment column (1C..3P; Exp_24..Exp_144; Exp1..Exp5). 11 gel pieces per lane (PRIDE protocol)."
+  },
+  {
+   "location": "characteristics[treatment], factor value[treatment], rows 1-223",
+   "value": "picrotoxin (P files), none (C files)",
+   "source_ids": [
+    "pride",
+    "paper",
+    "files"
+   ],
+   "evidence": "PTX applied 18 DIV for 48 h; C and P file names mark control and PTX."
+  },
+  {
+   "location": "characteristics[pulse duration], factor value[pulse duration], rows 1-223",
+   "value": "120 hour (PTX experiment); 24-144 hour (kinetics)",
+   "source_ids": [
+    "paper",
+    "pride",
+    "files"
+   ],
+   "evidence": "PTX: Arg6/Lys4 at 15 DIV, harvest 20 DIV. Kinetics: added at 12-17 DIV, harvest at 18 DIV, matching the 24h-144h file names."
+  },
+  {
+   "location": "comment[label], rows 1-223",
+   "value": "SILAC light = pre-existing unlabeled; medium = newly synthesized Arg6/Lys4; heavy = Arg10/Lys8 spike-in",
+   "source_ids": [
+    "paper",
+    "pride",
+    "mqp",
+    "mqk",
+    "mqs"
+   ],
+   "evidence": "Methods: non-labeled pre-existing and Arg6/LysD4 newly synthesized proteins; Arg10/Lys8 labelled neurons used as spike-in mixed 1:1. MaxQuant multiplicity 3 (Arg6;Lys4, Arg10;Lys8), 2 (Arg6;Lys4), 2 (Arg10;Lys8)."
+  },
+  {
+   "location": "characteristics[sample type], rows 1-223",
+   "value": "reference for the spike-in channel, otherwise study sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Spike-in standard."
+  },
+  {
+   "location": "comment[technical replicate], rows 1-223",
+   "value": "2 only for 3C_01_130813013149",
+   "source_ids": [
+    "raw",
+    "mqp"
+   ],
+   "evidence": "3C_01.raw acquired 2013-08-12 09:05 and 3C_01_130813013149.raw 2013-08-13 01:31; MaxQuant used the second."
+  },
+  {
+   "location": "characteristics[organism], characteristics[strain or breed], rows 1-223",
+   "value": "Rattus norvegicus, Sprague Dawley",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Primary cultures from Sprague Dawley rats."
+  },
+  {
+   "location": "characteristics[organism part], characteristics[cell type], characteristics[material type], characteristics[developmental stage], rows 1-223",
+   "value": "hippocampus (brain for the spike-in), neuron, cell, embryo",
+   "source_ids": [
+    "paper",
+    "files",
+    "pride"
+   ],
+   "evidence": "Embryonic hippocampal neuron cultures; the spike-in text says only neuronal cells."
+  },
+  {
+   "location": "characteristics[disease], characteristics[sex], rows 1-223",
+   "value": "normal; not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Untreated primary cultures; sex not stated."
+  },
+  {
+   "location": "technology type, comment[proteomics data acquisition method], rows 1-223",
+   "value": "data-dependent acquisition",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Top10 CID methods on Velos; Q Exactive DDA."
+  },
+  {
+   "location": "comment[instrument], rows 1-223",
+   "value": "LTQ Orbitrap Velos (PTX); Q Exactive (kinetics, spike-in)",
+   "source_ids": [
+    "raw",
+    "pride",
+    "mqp"
+   ],
+   "evidence": "Raw headers name LTQ Orbitrap Velos; the MaxQuant summary says LTQ Orbitrap XL, which the header overrides.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "LTQ Orbitrap Velos (PTX); Q Exactive (kinetics, spike-in)"
+     },
+     {
+      "source_id": "mqp",
+      "value": "LTQ Orbitrap XL (PTX)"
+     }
+    ],
+    "chosen": "LTQ Orbitrap Velos (PTX); Q Exactive (kinetics, spike-in)",
+    "status": "resolved",
+    "rule": "acquisition",
+    "rejected": [
+     {
+      "source_id": "mqp",
+      "value": "LTQ Orbitrap XL (PTX)"
+     }
+    ]
+   }
+  },
+  {
+   "location": "comment[dissociation method], comment[collision energy], rows 1-223",
+   "value": "CID 35 NCE (Velos); HCD 25 NCE (Q Exactive)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Velos method: Activation Type CID, Normalized Coll. Energy 35.0. Method summary of each of the 11 Q Exactive raw files: NCE 25.0.",
+   "id": "ce"
+  },
+  {
+   "id": "ms2",
+   "location": "comment[ms2 mass analyzer], rows 1-223",
+   "value": "ion trap (Velos); orbitrap (Q Exactive)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Velos scan event 2 is ITMS; Q Exactive method summary has MS2 resolution 17,500."
+  },
+  {
+   "location": "comment[acquisition date], rows 1-223",
+   "value": "per file",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Header creation time."
+  },
+  {
+   "location": "comment[fractionation method], rows 1-223",
+   "value": "SDS PAGE (PTX)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "1D SDS-PAGE, 11 pieces per lane."
+  },
+  {
+   "location": "comment[cleavage agent details], rows 1-223",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "mqp"
+   ],
+   "evidence": "In-gel trypsin; MaxQuant searched Trypsin/P."
+  },
+  {
+   "location": "comment[modification parameters], rows 1-223",
+   "value": "per experiment",
+   "source_ids": [
+    "mqp",
+    "mqk",
+    "mqs"
+   ],
+   "evidence": "Variable modifications and labels from the summary files; Carbamidomethyl(C) fixed confirmed by +57.02 per Cys in the evidence masses."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], rows 1-223",
+   "value": "v2.0.0; templates; sdrf-skills 0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Build inputs."
+  }
+ ],
+ "limitations": [
+  "Europe PMC and the appendix were unavailable; the paper was read through a WebFetch rendering of PMC, which covers the main text only.",
+  "The data-processing formula M/L + H/L = 1 in the PRIDE record does not fit the light = pre-existing assignment; the channel map rests on the methods text and MaxQuant labels.",
+  "The identity of the five spike-in experiments (time point or culture) is not published; their biological replicate numbers 1-5 only keep them apart and do not assert separate cultures.",
+  "The same spike-in standard is mixed into every PTX sample; it is written with one source name per sample to keep row coordinates unique.",
+  "Precursor and fragment tolerances, and sex are not available.",
+  "3C_01.raw was not part of the deposited search; it is annotated as technical replicate 1 of 3C fraction 1."
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5470041/fullTextXML",
+   "reason": "server-error",
+   "http_status": 500
+  },
+  {
+   "location": "https://pmc.ncbi.nlm.nih.gov/articles/instance/5470041/bin/EMBJ-36-1770-s001.pdf",
+   "reason": "captcha"
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[label]",
+   "reason": "PRIDE formula inconsistent with methods",
+   "candidate_sources": [
+    "paper appendix",
+    "authors"
+   ]
+  }
+ ]
+}

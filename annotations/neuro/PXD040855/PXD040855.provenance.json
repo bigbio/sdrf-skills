@@ -1,0 +1,593 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD040855",
+  "artifact": "PXD040855.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T20:11:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g4dc94c1",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "511b50f1bdb38746c39acf2d8f4d77050b9a5a3b553b66816b2bf4e79ea3a495",
+      "evidence_sha256": "1431e3f1ea21bbf30fe22d9fd5a6b8c5db487168d6f4ef6c5032e80a1254c2e8"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T21:04:40Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g511c4fc",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "511b50f1bdb38746c39acf2d8f4d77050b9a5a3b553b66816b2bf4e79ea3a495",
+      "sha256_after": "511b50f1bdb38746c39acf2d8f4d77050b9a5a3b553b66816b2bf4e79ea3a495",
+      "evidence_sha256": "1431e3f1ea21bbf30fe22d9fd5a6b8c5db487168d6f4ef6c5032e80a1254c2e8",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "d2d7563ff319439a8c3a4d8bf735b3ee25372de5764558012a72b24cd7064c0e",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "cell_line",
+            "location": "source name, characteristics[cell line], characteristics[individual] rows 1-16",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "demographics",
+            "location": "characteristics[age], characteristics[sex] rows 1-16",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[treatment] MPZ rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "chromatography",
+            "location": "comment[chromatography duration] (absent) rows 1-16",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T21:15:57Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g9a501f4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "511b50f1bdb38746c39acf2d8f4d77050b9a5a3b553b66816b2bf4e79ea3a495",
+      "sha256_after": "64b0856b16027f4112da69b3fbc1f726152804e706ffce28f288136c29674c31",
+      "evidence_sha256": "e58fb7411a887a880f7023b7fcba1aa4d49ce85cc4ea1e4480f5db62b83164a2",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[age]",
+          "characteristics[sex]",
+          "characteristics[individual]",
+          "comment[chromatography duration]",
+          "characteristics[cell line]",
+          "characteristics[cellosaurus accession]",
+          "characteristics[cellosaurus name]",
+          "comment[sdrf template]"
+        ],
+        "cells_changed": 144,
+        "runs": [
+          "JuGA200903_IP_LysoIP_FLAG_DMSO_060820_A37103_RJ7_1_980.d.7z",
+          "JuGA200903_IP_LysoIP_FLAG_DMSO_200820_A37107_RJ11_1_988.d.7z",
+          "JuGA200903_IP_LysoIP_FLAG_DMSO_270820_A37111_RJ15_1_996.d.7z",
+          "JuGA200903_IP_LysoIP_FLAG_DMSO_310720_A37099_RJ3_1_972.d.7z",
+          "JuGA200903_IP_LysoIP_FLAG_MPZ_060820_A37104_RJ8_1_982.d.7z",
+          "JuGA200903_IP_LysoIP_FLAG_MPZ_200820_A37108_RJ12_1_990.d.7z",
+          "JuGA200903_IP_LysoIP_FLAG_MPZ_270820_A37112_RJ16_1_998.d.7z",
+          "JuGA200903_IP_LysoIP_FLAG_MPZ_310720_A37100_RJ4_1_974.d.7z",
+          "JuGA200903_IP_LysoIP_HA_DMSO_060820_A37101_RJ5_1_976.d.7z",
+          "JuGA200903_IP_LysoIP_HA_DMSO_200820_A37105_RJ9_1_984.d.7z",
+          "JuGA200903_IP_LysoIP_HA_DMSO_270820_A37109_RJ13_1_992.d.7z",
+          "JuGA200903_IP_LysoIP_HA_DMSO_310720_A37097_RJ1_1_968.d.7z",
+          "JuGA200903_IP_LysoIP_HA_MPZ_060820_A37102_RJ6_1_978.d.7z",
+          "JuGA200903_IP_LysoIP_HA_MPZ_200820_A37106_RJ10_1_986.d.7z",
+          "JuGA200903_IP_LysoIP_HA_MPZ_270820_A37110_RJ14_1_994.d.7z",
+          "JuGA200903_IP_LysoIP_HA_MPZ_310720_A37098_RJ2_1_970.d.7z"
+        ],
+        "reason": {
+          "finding": {
+            "entry": 1,
+            "finding": 0
+          }
+        },
+        "values": [
+          {
+            "column": "source name",
+            "from": "GSC9_FLAG_DMSO_1",
+            "to": "GSC_FLAG_DMSO_1",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_FLAG_DMSO_310720_A37099_RJ3_1_972.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_FLAG_DMSO_2",
+            "to": "GSC_FLAG_DMSO_2",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_FLAG_DMSO_060820_A37103_RJ7_1_980.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_FLAG_DMSO_3",
+            "to": "GSC_FLAG_DMSO_3",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_FLAG_DMSO_200820_A37107_RJ11_1_988.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_FLAG_DMSO_4",
+            "to": "GSC_FLAG_DMSO_4",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_FLAG_DMSO_270820_A37111_RJ15_1_996.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_FLAG_MPZ_1",
+            "to": "GSC_FLAG_MPZ_1",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_FLAG_MPZ_310720_A37100_RJ4_1_974.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_FLAG_MPZ_2",
+            "to": "GSC_FLAG_MPZ_2",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_FLAG_MPZ_060820_A37104_RJ8_1_982.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_FLAG_MPZ_3",
+            "to": "GSC_FLAG_MPZ_3",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_FLAG_MPZ_200820_A37108_RJ12_1_990.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_FLAG_MPZ_4",
+            "to": "GSC_FLAG_MPZ_4",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_FLAG_MPZ_270820_A37112_RJ16_1_998.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_HA_DMSO_1",
+            "to": "GSC_HA_DMSO_1",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_HA_DMSO_310720_A37097_RJ1_1_968.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_HA_DMSO_2",
+            "to": "GSC_HA_DMSO_2",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_HA_DMSO_060820_A37101_RJ5_1_976.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_HA_DMSO_3",
+            "to": "GSC_HA_DMSO_3",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_HA_DMSO_200820_A37105_RJ9_1_984.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_HA_DMSO_4",
+            "to": "GSC_HA_DMSO_4",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_HA_DMSO_270820_A37109_RJ13_1_992.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_HA_MPZ_1",
+            "to": "GSC_HA_MPZ_1",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_HA_MPZ_310720_A37098_RJ2_1_970.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_HA_MPZ_2",
+            "to": "GSC_HA_MPZ_2",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_HA_MPZ_060820_A37102_RJ6_1_978.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_HA_MPZ_3",
+            "to": "GSC_HA_MPZ_3",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_HA_MPZ_200820_A37106_RJ10_1_986.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "source name",
+            "from": "GSC9_HA_MPZ_4",
+            "to": "GSC_HA_MPZ_4",
+            "cells": 1,
+            "runs": [
+              "JuGA200903_IP_LysoIP_HA_MPZ_270820_A37110_RJ14_1_994.d.7z"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "68Y",
+            "to": "not available",
+            "cells": 16,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[sex]",
+            "from": "female",
+            "to": "not available",
+            "cells": 16,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "GSC9",
+            "to": "not available",
+            "cells": 16,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[chromatography duration]",
+            "header": true,
+            "from": null,
+            "to": "comment[chromatography duration]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              }
+            }
+          },
+          {
+            "column": "comment[chromatography duration]",
+            "from": null,
+            "to": "3600 s",
+            "cells": 16,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              }
+            }
+          },
+          {
+            "column": "characteristics[cell line]",
+            "header": true,
+            "from": "characteristics[cell line]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[cell line]",
+            "from": "GSC9",
+            "to": null,
+            "cells": 16,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "header": true,
+            "from": "characteristics[cellosaurus accession]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "from": "not available",
+            "to": null,
+            "cells": 16,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "header": true,
+            "from": "characteristics[cellosaurus name]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "from": "not available",
+            "to": null,
+            "cells": 16,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 2,
+            "header": true,
+            "from": "comment[sdrf template]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 2,
+            "from": "NT=cell-lines;VV=v1.1.0",
+            "to": null,
+            "cells": 16,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Unsupported GSC#9 line, individual, age and sex removed; cell-lines template dropped (it requires a line). MPZ expansion noted in the manifest; chromatography duration added."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T21:25:23Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gb8a18e0",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "64b0856b16027f4112da69b3fbc1f726152804e706ffce28f288136c29674c31",
+      "sha256_after": "64b0856b16027f4112da69b3fbc1f726152804e706ffce28f288136c29674c31",
+      "evidence_sha256": "e58fb7411a887a880f7023b7fcba1aa4d49ce85cc4ea1e4480f5db62b83164a2",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "99240cb5d1a7c6a41dfbf6d604a6c82ef9ba73f2ddd574d92f50cad1625ea62a",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "cell_line",
+            "location": "source name, characteristics[cell line] (absent), characteristics[individual, age, sex] rows 1-16",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "manifest claim characteristics[treatment] and limitation 'Mepazine dose and exposure time are not recorded'",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

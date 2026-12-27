@@ -1,0 +1,30 @@
+$ parse_sdrf validate-sdrf -s PXD053787.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: co-culture with activated T lymphocytes in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: activated T lymphocyte conditioned medium in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: MDA-MB-231-B2M2 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: MDA-MB-231 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: SK-BR-3 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 7 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD053787.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD053787.sdrf.tsv -t2
+PROCESSING: PXD053787.sdrf.tsv
+Factor columns: ['factor value[cell line]', 'factor value[sample group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]']
+Conditions (15): dict_keys(['MDA-MB-231-B2M2|INF', 'MDA-MB-231-B2M2|control', 'MDA-MB-231-B2M2|activated T lymphocyte co-culture', 'MDA-MB-231-B2M2|activated T lymphocyte conditioned medium', 'MDA-MB-231|INF', 'MDA-MB-231|control', 'MDA-MB-231|activated T lymphocyte co-culture', 'MDA-MB-231|activated T lymphocyte conditioned medium', 'SK-BR-3|INF', 'SK-BR-3|control', 'SK-BR-3|activated T lymphocyte co-culture', 'SK-BR-3|activated T lymphocyte conditioned medium', 'MDA-MB-231-B2M2|T+', 'MDA-MB-231|T+', 'SK-BR-3|T+'])
+Files per condition: dict_values([1, 2, 3, 2, 1, 2, 3, 2, 1, 2, 2, 2, 2, 2, 2])
+SUCCESS (WARNINGS=0): PXD053787.sdrf.tsv
+exit 0
+60
+$ sdrf-tools rules PXD053787.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD053787.sdrf.tsv --record evidence/pride.json --accession PXD053787
+PXD053787: every annotated value agrees with the deposit record.
+exit 0

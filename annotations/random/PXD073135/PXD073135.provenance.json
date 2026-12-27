@@ -1,0 +1,270 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD073135",
+  "artifact": "PXD073135.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T14:13:49Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "d5c4be655bdc334acbd4eb2cd0fe3db6fd098e7ab9ac559e650069adfb989b8f",
+      "evidence_sha256": "c0378d1916992bd69476d7028cba83fdd298ae9b87202445024f06989adf0180",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "d5c4be655bdc334acbd4eb2cd0fe3db6fd098e7ab9ac559e650069adfb989b8f",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7839,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.2602,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.7683,
+          "validation": true,
+          "ontology.valid": 0.9167,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.1108
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "369ec19659794a6b9257118b43682a5af52f2b67faf823da9d09654d7c1a8490",
+        "evidence_sha256": "c0378d1916992bd69476d7028cba83fdd298ae9b87202445024f06989adf0180"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T16:05:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3cf7ca3",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "d5c4be655bdc334acbd4eb2cd0fe3db6fd098e7ab9ac559e650069adfb989b8f",
+      "sha256_after": "d5c4be655bdc334acbd4eb2cd0fe3db6fd098e7ab9ac559e650069adfb989b8f",
+      "evidence_sha256": "c0378d1916992bd69476d7028cba83fdd298ae9b87202445024f06989adf0180",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "308b8f73b2b267d63bdeb5e39ad665ae238499cb9935c132a028d8d9a834d1aa",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[ms1 scan range] FC1LC5_YP_24976_500fmol_mix.raw and mix2.raw",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "conflict_record",
+            "location": "evidence claim c13 (comment[instrument])",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_identity",
+            "location": "source name PARK7_conditioning",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] all rows",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance], comment[fragment mass tolerance], comment[modification parameters]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T16:34:32Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb1f6215",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "d5c4be655bdc334acbd4eb2cd0fe3db6fd098e7ab9ac559e650069adfb989b8f",
+      "sha256_after": "5b4f47b06371b3bfef4884ee8949b7d2ff50a32679e36961fca7c41700d81986",
+      "evidence_sha256": "3eff2b648f46cd5dcda4925c6d4d57c7b67a9ce8b606dc4b546dd1540674a63c",
+      "changes": {
+        "columns": [
+          "comment[ms1 scan range]"
+        ],
+        "cells_changed": 2,
+        "runs": [
+          "FC1LC5_YP_24976_500fmol_mix.raw",
+          "FC1LC5_YP_24976_500fmol_mix2.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[ms1 scan range]",
+            "from": "375m/z-1500m/z",
+            "to": "375m/z-1650m/z",
+            "cells": 2,
+            "runs": [
+              "FC1LC5_YP_24976_500fmol_mix.raw",
+              "FC1LC5_YP_24976_500fmol_mix2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c22"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "deferred"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "5b4f47b06371b3bfef4884ee8949b7d2ff50a32679e36961fca7c41700d81986",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7839,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.2602,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.7683,
+          "validation": true,
+          "ontology.valid": 0.9167,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.1108
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "47f10543c9b1bb61f14768d5746a1e832972098ca266cd5afc9700607ed43b22",
+        "evidence_sha256": "3eff2b648f46cd5dcda4925c6d4d57c7b67a9ce8b606dc4b546dd1540674a63c"
+      },
+      "note": "Repair after review round 1. 1:1: conflict rule id set to acquisition. 1:2, 1:3, 1:4 recorded under limitations or uncertainties for a curator."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:59:40Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g957281a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "5b4f47b06371b3bfef4884ee8949b7d2ff50a32679e36961fca7c41700d81986",
+      "sha256_after": "5b4f47b06371b3bfef4884ee8949b7d2ff50a32679e36961fca7c41700d81986",
+      "evidence_sha256": "3eff2b648f46cd5dcda4925c6d4d57c7b67a9ce8b606dc4b546dd1540674a63c",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "6a9f0c26f807c7e67509a99855e295f233e176720f87145830dd9bd63ef2f375",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "conflict_record",
+            "location": "evidence claim c22 (comment[ms1 scan range] FC1LC5 rows)",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] and characteristics[disease] purified-protein rows",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_identity",
+            "location": "source name PARK7_conditioning",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

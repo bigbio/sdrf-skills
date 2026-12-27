@@ -126,12 +126,15 @@
    "id": "c8"
   },
   {
-   "location": "characteristics[biological replicate] all rows",
-   "value": "1 for names without prefix, 2 for names with prefix 4",
+   "location": "characteristics[biological replicate] (column omitted)",
+   "value": "column omitted",
    "source_ids": [
+    "pride",
+    "abstract",
+    "search",
     "tdf"
    ],
-   "evidence": "Separate samples with distinct names and vial positions; the meaning of the 4 prefix is not documented",
+   "evidence": "No source read documents the replicate structure or the 4 prefix: the PRIDE description and protocols give no sample codes or replicate count; the deposited sdrf.tsv has no replicate column; experiment_annotation.tsv has replicate 1 for every run with the TIM run number as condition; analysis.tdf SampleName repeats the file code. The template says to leave the column out when unknown and does not allow 'not available'",
    "id": "c9"
   },
   {
@@ -423,7 +426,8 @@
  ],
  "limitations": [
   "Paper is closed access; only its abstract was read. The publisher page returned HTTP 503 and no other route was tried",
-  "The meaning of the codes (C, F, L, prefix 4) is not defined in any retrievable source"
+  "The meaning of the codes (C, F, L, prefix 4) is not defined in any retrievable source",
+  "Replicate structure is undocumented in the sources read: characteristics[biological replicate] is omitted. The names with prefix 4 may be a second time point, a second plant or something else; the abstract mentions that enzyme production through ontogeny was investigated, but does not link it to these samples. Without the column, tools treat each source name as a distinct biological sample, which is not established either"
  ],
  "unavailable": [
   {
@@ -448,11 +452,7 @@
   {
    "column": "characteristics[feeding status]",
    "reason": "C = unfed and F = fed are read from the names; HL is left not available because L is not defined"
-  },
-  {
-   "column": "characteristics[biological replicate]",
-   "reason": "names with prefix 4 are numbered 2; the prefix is undocumented and could be a time point rather than a second plant"
   }
  ],
- "artifact_sha256": "21ffb1082bd24dd19eb0d36020be95ecdaf7c059e268085342589888c52e5f3d"
+ "artifact_sha256": "05478ce220b879dbac9ebb13d1924de182760d7509b6af39f06b2761c26be801"
 }

@@ -1,0 +1,27 @@
+$ parse_sdrf validate-sdrf -s PXD066165-dia.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ sdrf-tools structure PXD066165-dia.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD066165-dia.sdrf.tsv -t2
+Conditions (2): dict_keys(['2M', '18M'])
+Files per condition: dict_values([3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 6 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 6 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 6 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+SUCCESS (WARNINGS=4): /home/user/sdrf-skills/annotations/neuro/PXD066165/PXD066165-dia.sdrf.tsv
+exit code: 0
+$ sdrf-tools rules PXD066165-dia.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (record: the PRIDE record states TMT labelling)
+exit code: 1
+$ sdrf-tools reconcile PXD066165-dia.sdrf.tsv --record evidence/pride.json --accession PXD066165-dia
+PXD066165-dia: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+exit code: 1

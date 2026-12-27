@@ -1,0 +1,47 @@
+$ parse_sdrf validate-sdrf -s PXD057057.sdrf.tsv -t ms-proteomics
+ERROR: Term: NT=MS1 only (HDX) in column 'comment[proteomics data acquisition method]', is not found in the given ontology list pride
+There were validation errors.
+exit 1
+$ sdrf-tools structure PXD057057.sdrf.tsv
+1 structural problem(s):
+  technical-replicate-not-contiguous [comment[technical replicate]]: 44 sample(s) number technical replicates with a gap or not from 1 ('S100B 150 min' has [2, 3, 4]; 'S100B 1 min' has [2, 3, 4]; 'S100B 0 min' has [2, 3, 4]; ...); within one sample they run 1..n
+exit 1
+$ sdrf-tools rules PXD057057.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+167 more)): `not applicable` on Homo sapiens, a multicellular organism: give the anatomical part, or `multicellular organism` for whole organisms.
+exit 1
+$ parse_sdrf convert-openms -s ../../PXD057057.sdrf.tsv -t2
+PROCESSING: ../../PXD057057.sdrf.tsv
+Factor columns: ['factor value[deuterium labeling time]', 'factor value[protein state]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[archive file]', 'characteristics[control type]', 'characteristics[metal ion]', 'characteristics[protein components]']
+Conditions (62): dict_keys(['0 min|S100B reference', '10 s|S100B', '150 min|S100B', '1 min|S100B', '30 min|S100B', '5 min|S100B', '0 min|S100B', '24 h|S100B', '0 min|Abeta(1-40) reference', '10 s|S100B + Abeta(1-40) 2_1', '150 min|S100B + Abeta(1-40) 2_1', '1 min|S100B + Abeta(1-40) 2_1', '30 min|S100B + Abeta(1-40) 2_1', '5 min|S100B + Abeta(1-40) 2_1', '0 min|S100B + Abeta(1-40) 2_1', '24 h|S100B + Abeta(1-40) 2_1', '30 min|not available', '5 min|not available', 'not applicable|S100B reference', '10 s|S100B + Abeta(1-40) 1_2', '150 min|S100B + Abeta(1-40) 1_2', '1 min|S100B + Abeta(1-40) 1_2', '30 min|S100B + Abeta(1-40) 1_2', '5 min|S100B + Abeta(1-40) 1_2', '0 min|S100B + Abeta(1-40) 1_2', '24 h|S100B + Abeta(1-40) 1_2', 'not applicable|Abeta(1-40) reference', '10 s|S100B Ca', '150 min|S100B Ca', '1 min|S100B Ca', '30 min|S100B Ca', '5 min|S100B Ca', '0 min|S100B Ca', '24 h|S100B Ca', '10 s|S100B Ca + Abeta(1-40) Cu', '150 min|S100B Ca + Abeta(1-40) Cu', '1 min|S100B Ca + Abeta(1-40) Cu', '30 min|S100B Ca + Abeta(1-40) Cu', '5 min|S100B Ca + Abeta(1-40) Cu', '0 min|S100B Ca + Abeta(1-40) Cu', '24 h|S100B Ca + Abeta(1-40) Cu', '10 s|S100B Ca Zn', '150 min|S100B Ca Zn', '1 min|S100B Ca Zn', '30 min|S100B Ca Zn', '5 min|S100B Ca Zn', '0 min|S100B Ca Zn', '24 h|S100B Ca Zn', '10 s|S100B Ca Zn + Abeta(1-40) Cu', '150 min|S100B Ca Zn + Abeta(1-40) Cu', '1 min|S100B Ca Zn + Abeta(1-40) Cu', '30 min|S100B Ca Zn + Abeta(1-40) Cu', '5 min|S100B Ca Zn + Abeta(1-40) Cu', '0 min|S100B Ca Zn + Abeta(1-40) Cu', '24 h|S100B Ca Zn + Abeta(1-40) Cu', '10 s|Abeta(1-40) Cu', '150 min|Abeta(1-40) Cu', '1 min|Abeta(1-40) Cu', '30 min|Abeta(1-40) Cu', '5 min|Abeta(1-40) Cu', '0 min|Abeta(1-40) Cu', '24 h|Abeta(1-40) Cu'])
+Files per condition: dict_values([2, 3, 3, 3, 3, 3, 3, 3, 1, 3, 3, 3, 2, 2, 3, 3, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 179 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 179 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 176 times.
+SUCCESS (WARNINGS=3): ../../PXD057057.sdrf.tsv
+exit 0
+$ parse_sdrf validate-sdrf -s PXD057057.sdrf.tsv -t ms-proteomics
+ERROR: Term: NT=MS1 only (HDX) in column 'comment[proteomics data acquisition method]', is not found in the given ontology list pride
+There were validation errors.
+exit 1
+$ sdrf-tools structure PXD057057.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD057057.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD057057.sdrf.tsv -t2
+PROCESSING: ../../PXD057057.sdrf.tsv
+Factor columns: ['factor value[deuterium labeling time]', 'factor value[protein state]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[archive file]', 'characteristics[control type]', 'characteristics[metal ion]', 'characteristics[protein components]']
+Conditions (62): dict_keys(['0 min|S100B reference', '10 s|S100B', '150 min|S100B', '1 min|S100B', '30 min|S100B', '5 min|S100B', '0 min|S100B', '24 h|S100B', '0 min|Abeta(1-40) reference', '10 s|S100B + Abeta(1-40) 2_1', '150 min|S100B + Abeta(1-40) 2_1', '1 min|S100B + Abeta(1-40) 2_1', '30 min|S100B + Abeta(1-40) 2_1', '5 min|S100B + Abeta(1-40) 2_1', '0 min|S100B + Abeta(1-40) 2_1', '24 h|S100B + Abeta(1-40) 2_1', '30 min|not available', '5 min|not available', 'not applicable|S100B reference', '10 s|S100B + Abeta(1-40) 1_2', '150 min|S100B + Abeta(1-40) 1_2', '1 min|S100B + Abeta(1-40) 1_2', '30 min|S100B + Abeta(1-40) 1_2', '5 min|S100B + Abeta(1-40) 1_2', '0 min|S100B + Abeta(1-40) 1_2', '24 h|S100B + Abeta(1-40) 1_2', 'not applicable|Abeta(1-40) reference', '10 s|S100B Ca', '150 min|S100B Ca', '1 min|S100B Ca', '30 min|S100B Ca', '5 min|S100B Ca', '0 min|S100B Ca', '24 h|S100B Ca', '10 s|S100B Ca + Abeta(1-40) Cu', '150 min|S100B Ca + Abeta(1-40) Cu', '1 min|S100B Ca + Abeta(1-40) Cu', '30 min|S100B Ca + Abeta(1-40) Cu', '5 min|S100B Ca + Abeta(1-40) Cu', '0 min|S100B Ca + Abeta(1-40) Cu', '24 h|S100B Ca + Abeta(1-40) Cu', '10 s|S100B Ca Zn', '150 min|S100B Ca Zn', '1 min|S100B Ca Zn', '30 min|S100B Ca Zn', '5 min|S100B Ca Zn', '0 min|S100B Ca Zn', '24 h|S100B Ca Zn', '10 s|S100B Ca Zn + Abeta(1-40) Cu', '150 min|S100B Ca Zn + Abeta(1-40) Cu', '1 min|S100B Ca Zn + Abeta(1-40) Cu', '30 min|S100B Ca Zn + Abeta(1-40) Cu', '5 min|S100B Ca Zn + Abeta(1-40) Cu', '0 min|S100B Ca Zn + Abeta(1-40) Cu', '24 h|S100B Ca Zn + Abeta(1-40) Cu', '10 s|Abeta(1-40) Cu', '150 min|Abeta(1-40) Cu', '1 min|Abeta(1-40) Cu', '30 min|Abeta(1-40) Cu', '5 min|Abeta(1-40) Cu', '0 min|Abeta(1-40) Cu', '24 h|Abeta(1-40) Cu'])
+Files per condition: dict_values([2, 3, 3, 3, 3, 3, 3, 3, 1, 3, 3, 3, 2, 2, 3, 3, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 179 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 179 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 176 times.
+SUCCESS (WARNINGS=3): ../../PXD057057.sdrf.tsv
+exit 0

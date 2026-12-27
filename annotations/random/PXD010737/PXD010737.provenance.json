@@ -1,0 +1,354 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD010737",
+  "artifact": "PXD010737.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T13:50:06Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "e38296395bf0d79cbf9a0385f868c807cebc6e44b01070a4ccbbb242a09b92e8",
+      "evidence_sha256": "05ad3cbbd3a8f84061e2c05990d26d35dbb6274012ee62743f1b2d80349b201b"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:21:38Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g8e0700c",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e38296395bf0d79cbf9a0385f868c807cebc6e44b01070a4ccbbb242a09b92e8",
+      "sha256_after": "e38296395bf0d79cbf9a0385f868c807cebc6e44b01070a4ccbbb242a09b92e8",
+      "evidence_sha256": "05ad3cbbd3a8f84061e2c05990d26d35dbb6274012ee62743f1b2d80349b201b",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "43a00a8a15449d23041a80e0ac1699cd066807573bc7dd9a6d725d61be574e20",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_identity",
+            "location": "source name / characteristics[biological replicate], runs OTV3308/3309, OTV3310/3311, OTV3312/3313",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_type",
+            "location": "characteristics[cell type]",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T15:38:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gbd21153",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "e38296395bf0d79cbf9a0385f868c807cebc6e44b01070a4ccbbb242a09b92e8",
+      "sha256_after": "24297a9070086b48823537fad8cba4bd04d4db85e23659cfdbc8cec1e728dd25",
+      "evidence_sha256": "3c4d41c932e56fd9597122098624122db875f48e998b14ac30e8fecfe6902d39",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[cell type]",
+          "comment[technical replicate]"
+        ],
+        "cells_changed": 22,
+        "runs": [
+          "OTV3210_VCA_DOX.raw",
+          "OTV3211_VCA_MLN.raw",
+          "OTV3308_VCA_MLN_tryp_chemo.raw",
+          "OTV3309_VCA_MLN_elastase.raw",
+          "OTV3310_VCA_DOX_tryp_chemo.raw",
+          "OTV3311_VCA_DOX_elastase.raw",
+          "OTV3312_VCA_DOX_MLN_tryp_chemo.raw",
+          "OTV3313_VCA_DOX_MLN_elastase.raw"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "HEK293T_cyclinF-IP_DOX_MLN4924_elastase",
+            "to": "HEK293T_cyclinF-IP_DOX_MLN4924_multiprotease",
+            "cells": 1,
+            "runs": [
+              "OTV3313_VCA_DOX_MLN_elastase.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "source-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "HEK293T_cyclinF-IP_DOX_MLN4924_tryp_chemo",
+            "to": "HEK293T_cyclinF-IP_DOX_MLN4924_multiprotease",
+            "cells": 1,
+            "runs": [
+              "OTV3312_VCA_DOX_MLN_tryp_chemo.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "source-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "HEK293T_cyclinF-IP_DOX_elastase",
+            "to": "HEK293T_cyclinF-IP_DOX_multiprotease",
+            "cells": 1,
+            "runs": [
+              "OTV3311_VCA_DOX_elastase.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "source-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "HEK293T_cyclinF-IP_DOX_tryp_chemo",
+            "to": "HEK293T_cyclinF-IP_DOX_multiprotease",
+            "cells": 1,
+            "runs": [
+              "OTV3310_VCA_DOX_tryp_chemo.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "source-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "HEK293T_cyclinF-IP_MLN4924_elastase",
+            "to": "HEK293T_cyclinF-IP_MLN4924_multiprotease",
+            "cells": 1,
+            "runs": [
+              "OTV3309_VCA_MLN_elastase.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "source-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "HEK293T_cyclinF-IP_MLN4924_tryp_chemo",
+            "to": "HEK293T_cyclinF-IP_MLN4924_multiprotease",
+            "cells": 1,
+            "runs": [
+              "OTV3308_VCA_MLN_tryp_chemo.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "source-1"
+            }
+          },
+          {
+            "column": "characteristics[cell type]",
+            "from": "not available",
+            "to": "epithelial cell",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "celltype-1"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "header": true,
+            "from": null,
+            "to": "comment[technical replicate]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "techrep-1"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 5,
+            "runs": [
+              "OTV3210_VCA_DOX.raw",
+              "OTV3211_VCA_MLN.raw",
+              "OTV3308_VCA_MLN_tryp_chemo.raw",
+              "OTV3310_VCA_DOX_tryp_chemo.raw",
+              "OTV3312_VCA_DOX_MLN_tryp_chemo.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "techrep-1"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "2",
+            "cells": 3,
+            "runs": [
+              "OTV3309_VCA_MLN_elastase.raw",
+              "OTV3311_VCA_DOX_elastase.raw",
+              "OTV3313_VCA_DOX_MLN_elastase.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "techrep-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "24297a9070086b48823537fad8cba4bd04d4db85e23659cfdbc8cec1e728dd25",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8631,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.7,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9286,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8788,
+          "reserved.not_available": 0.0312
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "4b886024928ad8038bce54afb8d1b52b32b0f057d29733199e2249b93f470e9b",
+        "evidence_sha256": "3c4d41c932e56fd9597122098624122db875f48e998b14ac30e8fecfe6902d39"
+      },
+      "note": "Digest pairs given one source name with technical replicates 1/2 (inferred, recorded as uncertainty); cell type from PRIDE."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:53:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ga0cdc5a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "24297a9070086b48823537fad8cba4bd04d4db85e23659cfdbc8cec1e728dd25",
+      "sha256_after": "24297a9070086b48823537fad8cba4bd04d4db85e23659cfdbc8cec1e728dd25",
+      "evidence_sha256": "3c4d41c932e56fd9597122098624122db875f48e998b14ac30e8fecfe6902d39",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "95497e9892ad465f53c3cdfaa71a11b1d88f8684426ed797ddcbc40c58904a1c",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_identity",
+            "location": "source name and comment[technical replicate], runs OTV3308/3309, OTV3310/3311, OTV3312/3313",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate], April 2013 runs (1) against May 2013 runs (2)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cleavage_agent",
+            "location": "comment[cleavage agent details], run OTV3311_VCA_DOX_elastase",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD007042.sdrf.tsv",
+ "dataset": "PXD007042",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD007042"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC6355032"
+  },
+  {
+   "id": "s7",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6355032.1/ppat.1007164.s007.docx"
+  },
+  {
+   "id": "saint",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6355032.1/ppat.1007164.s010.xlsx"
+  },
+  {
+   "id": "pep",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/01/PXD007042/SEL33.interact.ipro.pep.xml"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/01/PXD007042/160405ASLSAM01729_SEL33.raw"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name, assay name, technology type, comment[data file] all rows",
+   "value": "SEL identifiers, one raw per SEL",
+   "source_ids": [
+    "s7",
+    "pride"
+   ],
+   "evidence": "S1 extended methods lists the dataset identifiers SEL31-36, SEL80-86"
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism] all rows",
+   "value": "Plasmodium yoelii yoelii 17XNL",
+   "source_ids": [
+    "s7",
+    "paper"
+   ],
+   "evidence": "P. yoelii 17XNL strain transgenic parasites"
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism part], characteristics[cell type], characteristics[disease] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "s7"
+   ],
+   "evidence": "unicellular parasite IP eluates"
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[developmental stage] all rows",
+   "value": "schizont",
+   "source_ids": [
+    "s7",
+    "pride"
+   ],
+   "evidence": "parasite schizont pellets crosslinked for IP"
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "s7"
+   ],
+   "evidence": "replicate numbers from Dataset Identifiers, within each experiment and genotype"
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[genotype], factor value[genotype] all rows",
+   "value": "WT-GFP, CCR4-1::GFP, CAF1\u0394C::GFP",
+   "source_ids": [
+    "s7",
+    "saint"
+   ],
+   "evidence": "SEL33/34 WT-GFP replicates 2,3; SEL35/36 CCR4-1 experimental replicates 2,3; SEL80/83/84 WT-GFP controls; SEL82/85/86 CAF1\u0394C replicates 1-3. The identifier list writes \"ccr4-1-\" for the experimental samples; S3 Table SAINT bait is PY17X_1237700::GFP, so CCR4-1::GFP"
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[immunoprecipitation experiment], factor value[immunoprecipitation experiment] all rows",
+   "value": "CCR4-1 experiment / CAF1\u0394C experiment",
+   "source_ids": [
+    "s7"
+   ],
+   "evidence": "controls are assigned to their experiment in the identifier list"
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[immunoprecipitation], characteristics[enrichment process] all rows",
+   "value": "anti-GFP immunoprecipitation; sample enrichment",
+   "source_ids": [
+    "s7",
+    "paper"
+   ],
+   "evidence": "biotinylated anti-GFP antibody on streptavidin beads"
+  },
+  {
+   "id": "c9",
+   "location": "comment[label], comment[fraction identifier], comment[fractionation method] all rows",
+   "value": "label free sample, 1, not applicable",
+   "source_ids": [
+    "s7",
+    "pride"
+   ],
+   "evidence": "one raw file per SEL sample; gel slices were not deposited separately"
+  },
+  {
+   "id": "c10",
+   "location": "comment[instrument] all rows",
+   "value": "LTQ Orbitrap Elite",
+   "source_ids": [
+    "raw",
+    "pride",
+    "s7"
+   ],
+   "evidence": "raw headers of all 10 files read \"Orbitrap Elite\"; supplement says LTQ Orbitrap Velos",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "LTQ Orbitrap Elite"
+     },
+     {
+      "source_id": "pride",
+      "value": "LTQ Orbitrap Elite"
+     },
+     {
+      "source_id": "s7",
+      "value": "LTQ Orbitrap Velos"
+     }
+    ],
+    "chosen": "LTQ Orbitrap Elite",
+    "rejected": [
+     {
+      "source_id": "s7",
+      "value": "LTQ Orbitrap Velos"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "c11",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "s7",
+    "pep"
+   ],
+   "evidence": "trypsin gold in-gel digestion"
+  },
+  {
+   "id": "c12",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Oxidation M, protein N-term acetyl, Gln and Glu pyro-Glu variable",
+   "source_ids": [
+    "pep"
+   ],
+   "evidence": "SEL33 pepXML: Comet (CAM, Ox) and X!Tandem (Tandem default N-terminal modifications)"
+  },
+  {
+   "id": "c13",
+   "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] all rows",
+   "value": "20 ppm, 0.4 Da",
+   "source_ids": [
+    "pep"
+   ],
+   "evidence": "both engines 20 ppm; X!Tandem fragment 0.4 Da, Comet fragment bin 1.0005"
+  },
+  {
+   "id": "c14",
+   "location": "comment[proteomics data acquisition method], comment[dissociation method], comment[collision energy], comment[ms2 mass analyzer] all rows",
+   "value": "DDA, CID, 35 NCE, ion trap",
+   "source_ids": [
+    "s7"
+   ],
+   "evidence": "FT MS1 then ten ion-trap CID MS2, NCE 35"
+  },
+  {
+   "id": "c15",
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "v2.0.0; ms-proteomics v2.0.0; sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "tool and specification versions"
+  }
+ ],
+ "limitations": [
+  "Only the 10 deposited vendor .raw files are annotated. SEL1 and SEL2 (total proteomes, 48 fractions) and SEL31, SEL32 are deposited as mzML only and are excluded; CCR4-1 experiment replicate 1 and its control are therefore missing.",
+  "comment[instrument]: the supplement methods name LTQ Orbitrap Velos, PRIDE and the raw headers Orbitrap Elite; header value used.",
+  "Identifier list writes ccr4-1- for SEL32/35/36; encoded as CCR4-1::GFP from the SAINT bait and PRIDE.",
+  "Modifications and tolerances read from the SEL33 pepXML only.",
+  "Acquisition date omitted: not read reliably from headers."
+ ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD014688",
+  "artifact": "PXD014688.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T16:09:32Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7494e48",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "568c10f773ce6f5da7b22ed0263fc015ca6da3514cfb05ec901098d32d6172a1",
+      "evidence_sha256": "986627f63a1c36a23237d6183b762585aab9a69fdfdcd3a994addf39762a8587"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T16:39:27Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g063ba59",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "568c10f773ce6f5da7b22ed0263fc015ca6da3514cfb05ec901098d32d6172a1",
+      "sha256_after": "568c10f773ce6f5da7b22ed0263fc015ca6da3514cfb05ec901098d32d6172a1",
+      "evidence_sha256": "a86995a6feef756fb030ab79e85cee7f897b5ad02bd6c90ad028a24d5f4b609d",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "fdb3b9a7dc299cb1aba6eceab758cdd33cbd09b1a435f33e778de08ee1671fb6",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method], the 480 MALDI rows (files 05042017_* and 07062018_*)",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "downstream_conversion",
+            "location": "whole file",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "evidence.json sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

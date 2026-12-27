@@ -1,0 +1,36 @@
+$ parse_sdrf validate-sdrf -s PXD007716.sdrf.tsv -t ms-proteomics
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD007716.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD007716.sdrf.tsv -t2
+PROCESSING: PXD007716.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sample material]']
+Conditions (1): dict_keys(['Homo sapiens|not applicable|not applicable|1|not applicable|not applicable|recombinant dystrophin R1-3 fragment photocrosslinked to pacFA PC lipid bicelles, excised SDS-PAGE gel region'])
+Files per condition: dict_values([1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 1 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 1 times.
+WARNING: "Modification not found in Unimod; it is left out of the OpenMS parameters: NT=16:0pacFA PC;MT=Variable;MM=713.499556;TA=A,D,E,F,G,H,I,K,L,M,N,P,Q,R,S,T,V,W,Y" occurred 1 times.
+SUCCESS (WARNINGS=3): PXD007716.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD007716.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1): `not applicable` on Homo sapiens, a multicellular organism: give the anatomical part, or `multicellular organism` for whole organisms.
+
+exit code: 1
+
+$ sdrf-tools reconcile PXD007716.sdrf.tsv --record evidence/pride.json --accession PXD007716
+PXD007716: every annotated value agrees with the deposit record.
+
+exit code: 0
+

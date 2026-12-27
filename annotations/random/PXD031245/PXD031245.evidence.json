@@ -25,6 +25,16 @@
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_NUP158_1.raw"
     },
     {
+      "id": "rawf2",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_NUP158_2.raw"
+    },
+    {
+      "id": "rawf3",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_NUP158_3.raw"
+    },
+    {
       "id": "rawv",
       "kind": "raw-file",
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_MEX67_1.raw"
@@ -119,12 +129,49 @@
       "evidence": "Unicellular organism"
     },
     {
-      "location": "characteristics[biological replicate] rows 1-35",
+      "location": "characteristics[biological replicate] rows 1-28, 32",
       "value": "1-3",
       "source_ids": [
         "pride"
       ],
       "evidence": "Numbered triplicates in the sample layout"
+    },
+    {
+      "id": "nup158-pulldown-replicate",
+      "location": "characteristics[biological replicate] rows 29-31, 33-35",
+      "value": "1-3",
+      "source_ids": [
+        "pride",
+        "paper",
+        "rawf",
+        "rawf2",
+        "rawf3",
+        "mqn"
+      ],
+      "evidence": "PRIDE sample protocol: 'subjecting the entire elution to LC-MSMS -analysis and triplicates were used'; the paper says 'subjecting the entire elution to triplicate LC-MS/MS analysis'. Raw headers give the three bait runs and three untagged controls six different autosampler positions. In the deposited MaxQuant proteinGroups the LFQ protein counts are 306, 286, 523 (bait) and 821, 534, 304 (control).",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Experimental procedures, Cryomill affinity capture",
+            "value": "entire elution, triplicate LC-MS/MS analysis (number of pulldowns not stated)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol",
+            "value": "entire elution, 'triplicates were used'; bait and control runs numbered 1-3"
+          },
+          {
+            "source_id": "rawf",
+            "locator": "sequence row of NUP158_1-3 and wtcontrol_NUP158_1-3",
+            "value": "six autosampler positions rc5, rc6, rc7, rc8, rd1, rd2, one per run"
+          }
+        ],
+        "chosen": "1-3",
+        "rule": "design",
+        "status": "unresolved",
+        "note": "Read literally, the paper could mean one elution analysed three times, which would make runs 1-3 technical replicates of one source. No source says an elution was re-injected or split. Separate vials and the spread in protein counts point to separate preparations but do not prove it. The authors' confirmation would settle it."
+      }
     },
     {
       "location": "characteristics[genetic modification] rows 1-35",
@@ -353,6 +400,7 @@
     "MEX67 pulldown: the raw path suggests a Tween-citrate extraction buffer from the earlier study (PMID 26891179); which of buffers 2A/2B is not identified. Its control file is from a different date (2014).",
     "MEX67_2 and MEX67_3 are only deposited as mzXML and are not annotated. PABP pulldown data are in PXD008839.",
     "NUP158 runs use both CID and HCD (intensity decision); the single dissociation column carries the parent CID term.",
-    "Bloodstream strain is not stated. Fragment tolerance for the BioID PCF runs follows the BSF parameters."
+    "Bloodstream strain is not stated. Fragment tolerance for the BioID PCF runs follows the BSF parameters.",
+    "characteristics[biological replicate], NUP158 cryomill capture (bait and untagged control, 6 runs): kept as biological replicates 1-3. The paper's wording 'triplicate LC-MS/MS analysis' of the entire elution can also be read as technical triplicates; the PRIDE protocol ('triplicates were used'), six separate autosampler positions and unequal protein counts favour separate preparations, but no source states it explicitly."
   ]
 }

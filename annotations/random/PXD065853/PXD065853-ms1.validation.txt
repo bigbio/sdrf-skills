@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD065853-ms1.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD065853-ms1.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD065853-ms1.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD065853-ms1.sdrf.tsv --record evidence/pride.json --accession PXD065853
+PXD065853: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD065853-ms1.sdrf.tsv -t2
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 18 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 18 times.
+SUCCESS (WARNINGS=2): PXD065853-ms1.sdrf.tsv
+Conditions (2): dict_keys(['MCF-7', 'HeLa'])
+Files per condition: dict_values([15, 3])
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 18 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 18 times.
+SUCCESS (WARNINGS=2): PXD065853-ms1.sdrf.tsv

@@ -1,0 +1,278 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/neuro/PXD031650/PXD031650.sdrf.tsv",
+ "dataset": "PXD031650",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD031650 (evidence/pride.json)"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD031650/files/all (evidence/files.json)"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "PMID:36280751 doi:10.1038/s41380-022-01830-1 (evidence/manuscript.txt, abstract only)"
+  },
+  {
+   "id": "csv",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/04/PXD031650/Astrocytes_CondMed_SCZ_Proteins.csv (evidence/Astrocytes_CondMed_SCZ_Proteins.csv)"
+  },
+  {
+   "id": "rar",
+   "kind": "raw-file",
+   "location": "evidence/rar_secretome/listing.json: header listing of Astrocytes_SCZ_secretome.rar by HTTP range requests"
+  },
+  {
+   "id": "headers",
+   "kind": "raw-file",
+   "location": "evidence/rar_secretome/*__HEADER.TXT and *__extern.inf: members of the 28 .raw folders extracted from the rar"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[sample type] rows 1-28",
+   "value": "study sample; quality control sample (QCA rows)",
+   "source_ids": [
+    "csv",
+    "headers",
+    "rar"
+   ],
+   "evidence": "CMA runs are the quantified samples of the CSV; the QCA runs carry Sample Description \"QCA\" (one vial, 2:C,1, injected at start, middle and end) and are not in the CSV."
+  },
+  {
+   "location": "characteristics[organism] rows 1-28",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "organisms: Homo sapiens; search against UniProt human."
+  },
+  {
+   "location": "characteristics[cell type] rows 1-25",
+   "value": "astrocyte",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "hiPSC-derived astrocytes; conditioned media of those astrocytes."
+  },
+  {
+   "location": "characteristics[sample material] rows 1-28",
+   "value": "conditioned medium / quality control sample",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "\"Conditioned media were collected and concentrated\"; secretome."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-28",
+   "value": "1..n within disease x treatment group",
+   "source_ids": [
+    "csv",
+    "headers"
+   ],
+   "evidence": "Vial (Bottle Number) and run name: CMA1 and CMA1b share vial 2:C,2; CMA6 R001/R002 share vial 2:C,7."
+  },
+  {
+   "location": "characteristics[disease] rows 1-28",
+   "value": "normal / schizophrenia / not available",
+   "source_ids": [
+    "csv",
+    "abstract"
+   ],
+   "evidence": "CSV group row: CTR = CMA1,1b,2,11-14; SCZ = 3,4,5,15,16; CTR-TNF = 7,17-20; SCZ-TNF = 8,9,10,21,22. CMA6 and QCA are in no group."
+  },
+  {
+   "location": "characteristics[treatment] rows 1-28",
+   "value": "tumor necrosis factor-alpha / not applicable / not available",
+   "source_ids": [
+    "csv",
+    "pride"
+   ],
+   "evidence": "CSV groups with -TNF suffix; record title \"TNF-alpha stimulated secretome\"."
+  },
+  {
+   "location": "factor value[disease] rows 1-28",
+   "value": "copy of characteristics[disease]",
+   "source_ids": [
+    "csv"
+   ],
+   "evidence": "CSV group row."
+  },
+  {
+   "location": "factor value[treatment] rows 1-28",
+   "value": "copy of characteristics[treatment]",
+   "source_ids": [
+    "csv"
+   ],
+   "evidence": "CSV group row."
+  },
+  {
+   "location": "assay name rows 1-28",
+   "value": "run stem",
+   "source_ids": [
+    "rar"
+   ],
+   "evidence": "name of each .raw folder in the rar."
+  },
+  {
+   "location": "technology type rows 1-28",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "shotgun MS."
+  },
+  {
+   "location": "comment[data file] rows 1-28",
+   "value": "28 .raw folders",
+   "source_ids": [
+    "rar",
+    "files"
+   ],
+   "evidence": "PRIDE deposits one archive, Astrocytes_SCZ_secretome.rar; its headers list exactly these 28 .raw folders."
+  },
+  {
+   "location": "comment[technical replicate] rows 1-28",
+   "value": "1, 2 or 3",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "Repeat injections of one vial: CMA1/CMA1b, CMA6 R001/R002, QCA 1-3; all other vials one injection."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-28",
+   "value": "1",
+   "source_ids": [
+    "headers",
+    "rar"
+   ],
+   "evidence": "One run per vial; inlet method 2D_1DSim (one-dimensional)."
+  },
+  {
+   "location": "comment[label] rows 1-28",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "csv"
+   ],
+   "evidence": "Progenesis QI label-free abundances; no labelling step."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-28",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "pride",
+    "headers"
+   ],
+   "evidence": "HDMSE; MS method HDMSE_95min.EXP."
+  },
+  {
+   "location": "comment[instrument] rows 1-28",
+   "value": "SYNAPT G2-Si",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "_HEADER.TXT Instrument: SYNAPTG2-Si#UGA242 (PRIDE field says only \"Synapt MS\")."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-28",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "\"protein digested in-gel with trypsin\"."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-28",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "_extern.inf: transfer-cell collision energy on a Synapt Q-TOF."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-28",
+   "value": "Dithiothreitol (DTT)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "\"reduced by DTT\"."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-28",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "\"alkylated with iodoacetamide\"."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-28",
+   "value": "Carbamidomethyl C fixed; Oxidation M variable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "dataProcessingProtocol."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-28",
+   "value": "time-of-flight",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "Synapt oa-TOF."
+  },
+  {
+   "location": "comment[acquisition date] rows 1-28",
+   "value": "per run 2018-11-06 to 2018-11-10",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "_HEADER.TXT Acquired Date of each run."
+  }
+ ],
+ "limitations": [
+  "Full text of the paper not available (abstract only in Europe PMC, no PMCID; bioRxiv preprint 10.1101/2022.03.07.483024 full text refused with error 1015/429). Individuals, hiPSC lines, donor age and sex, TNF-alpha dose and duration are unknown.",
+  "characteristics[organism part] is not available (the record says only cell culture); this is a sdrf-annotated-datasets rules blocker that needs manual curation.",
+  "CMA6 (two injections) is in no group of the deposited CSV: disease and treatment not available. QCA composition is not documented; its organism is taken from the record.",
+  "The raw files are .raw folders inside one 186 GB rar; comment[data file] names the folder inside the archive. sdrf-tools build was given a file list derived from the rar headers (work/files_raw.json).",
+  "comment[collision energy] not available: _extern.inf shows a high-energy transfer ramp of 19 to 53 eV (low energy trap 4 eV), which the column format cannot express as a ramp.",
+  "Mass tolerances are not reported (Progenesis defaults).",
+  "sdrf-tools curated not used (403); the local clone and annotated.sh showed no existing annotation."
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.biorxiv.org/content/early/2022/03/08/2022.03.07.483024.source.xml",
+   "reason": "rate-limited"
+  },
+  {
+   "location": "doi:10.1038/s41380-022-01830-1",
+   "reason": "paywall"
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[disease]",
+   "reason": "CMA6 group unknown",
+   "candidate_sources": [
+    "paper full text",
+    "submitter"
+   ]
+  },
+  {
+   "column": "characteristics[sample type]",
+   "reason": "QCA read as quality control from its name and injection pattern",
+   "candidate_sources": [
+    "submitter"
+   ]
+  }
+ ]
+}

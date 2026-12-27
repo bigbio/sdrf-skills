@@ -1,0 +1,393 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD067890.sdrf.tsv",
+ "dataset": "PXD067890",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "63ea1c309ff0c57b29d2f285732e9ee0f29f109c23b85935c755d708e01cd5f5"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "6e42e7e25e9a3bf6e399dcbcbacf81c35bb0125184a36ab9a7b637bcbc2cf2cc"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "9d7d340b6674332fc694f18879b001c174388f383cb7b773ea31afb577ca20bb"
+  },
+  {
+   "id": "study",
+   "kind": "search-output",
+   "location": "evidence/deposit/P0791S_.pdStudy",
+   "sha256": "cb77aeab4f8cd95598c489efd1a5704290ccfddafb52c4db8ee151f473150eee"
+  },
+  {
+   "id": "prot",
+   "kind": "search-output",
+   "location": "evidence/deposit/P0791S_proteins.xlsx",
+   "sha256": "77c9ff0c906148536d0046b76a847a62f8bd4a91d839f346b5981c72173fefd7"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "work/method.txt",
+   "sha256": "f061f26e3e3ef83adfce74f8729c0827a5efd4413f9fb28a8bc7db646c69af89"
+  },
+  {
+   "id": "check",
+   "kind": "search-output",
+   "location": "work/check2.py",
+   "sha256": "1384069673857f3197414ae8622b852428b633735e85de3c6e07416df750c623"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name all rows",
+   "value": "PHN_1-3, healthy_1-3",
+   "source_ids": [
+    "paper",
+    "prot",
+    "study"
+   ],
+   "evidence": "Three PHN and three healthy serum samples labelled in one TMT 6-plex."
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper",
+    "study"
+   ],
+   "evidence": "Human serum; searched against the human proteome (UP000005640)."
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism part] all rows",
+   "value": "blood serum",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Serum."
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "n=3 per group; numbering follows channel order."
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[disease] rows PHN_ / healthy_",
+   "value": "postherpetic neuralgia / normal",
+   "source_ids": [
+    "paper",
+    "prot",
+    "study",
+    "check"
+   ],
+   "evidence": "PHN = TMT126-128, healthy = TMT129-131. Inferred: with this split the deposited PD protein abundances give endoglin lower in PHN (paper) and p<0.05, fold change >1.25 counts of 48 up and 78 down (paper: 48 up, 79 down); the reverse orientation gives 78 up and 48 down.",
+   "locators": {
+    "prot": "columns Abundances (Grouped): F1, 126-131",
+    "check": "work/check2.py"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "study",
+      "value": "126 is SampleType Control, 127-131 Sample"
+     },
+     {
+      "source_id": "check",
+      "value": "postherpetic neuralgia / normal"
+     }
+    ],
+    "chosen": "postherpetic neuralgia / normal",
+    "rejected": [
+     {
+      "source_id": "study",
+      "value": "126 is SampleType Control, 127-131 Sample"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved",
+    "note": "PD marks only the first channel as Control and leaves the other five, including the healthy ones, as Sample with no factor values, so the flag does not describe the study groups."
+   }
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[depletion] all rows",
+   "value": "depletion",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Albumin/IgG removal spin column."
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[cell type] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cell-free serum."
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[individual] all rows",
+   "value": "PHN_1-3, healthy_1-3",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Each sample is from a different participant."
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[pooled sample] all rows",
+   "value": "not pooled",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Three biological replicates per group, no pooling described."
+  },
+  {
+   "id": "c10",
+   "location": "factor value[disease] all rows",
+   "value": "mirrors characteristics[disease]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "PHN versus healthy."
+  },
+  {
+   "id": "c11",
+   "location": "comment[label] all rows",
+   "value": "TMT126-TMT131",
+   "source_ids": [
+    "study",
+    "prot"
+   ],
+   "evidence": "TMTe 6plex quantification method in the PD study."
+  },
+  {
+   "id": "c12",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Full MS / dd-MS2 (TopN 10)."
+  },
+  {
+   "id": "c13",
+   "location": "comment[instrument] all rows",
+   "value": "NT=Q Exactive;AC=MS:1001911",
+   "source_ids": [
+    "raw",
+    "pride",
+    "paper"
+   ],
+   "evidence": "Raw method header: Q Exactive - Orbitrap.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "NT=Q Exactive;AC=MS:1001911"
+     },
+     {
+      "source_id": "pride",
+      "value": "NT=Q Exactive;AC=MS:1001911"
+     },
+     {
+      "source_id": "paper",
+      "value": "TripleTOF 5600+"
+     }
+    ],
+    "chosen": "NT=Q Exactive;AC=MS:1001911",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "TripleTOF 5600+"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The PRIDE instrument field and the raw files agree; the paper and PRIDE protocol text describe a TripleTOF with .wiff files."
+   }
+  },
+  {
+   "id": "c14",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "study"
+   ],
+   "evidence": "Trypsin (Full), 2 missed cleavages."
+  },
+  {
+   "id": "c15",
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw",
+    "study"
+   ],
+   "evidence": "HCD, normalized collision energy."
+  },
+  {
+   "id": "c16",
+   "location": "comment[collision energy] all rows",
+   "value": "32 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "(N)CE 32 in the embedded method."
+  },
+  {
+   "id": "c17",
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "MS2 resolution 17500 on Q Exactive."
+  },
+  {
+   "id": "c18",
+   "location": "comment[fractionation method] all rows",
+   "value": "NT=Reversed-phase chromatography (RP);AC=PRIDE:0000563",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Offline RP fractionation before LC-MS."
+  },
+  {
+   "id": "c19",
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "10 ppm",
+   "source_ids": [
+    "study"
+   ],
+   "evidence": "Sequest HT precursor tolerance."
+  },
+  {
+   "id": "c20",
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.02 Da",
+   "source_ids": [
+    "study"
+   ],
+   "evidence": "Sequest HT fragment tolerance."
+  },
+  {
+   "id": "c21",
+   "location": "comment[reduction reagent] all rows",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "10 mM DTT."
+  },
+  {
+   "id": "c22",
+   "location": "comment[alkylation reagent] all rows",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "50 mM IAA."
+  },
+  {
+   "id": "c23",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C, TMT6plex K and N-term fixed; Oxidation M, Acetyl protein N-term variable",
+   "source_ids": [
+    "study"
+   ],
+   "evidence": "Sequest HT node settings."
+  },
+  {
+   "id": "c24",
+   "location": "comment[ms1 scan range] all rows",
+   "value": "300m/z-1600m/z",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Embedded method scan range.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "300m/z-1600m/z"
+     },
+     {
+      "source_id": "paper",
+      "value": "400-1500 m/z"
+     }
+    ],
+    "chosen": "300m/z-1600m/z",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "400-1500 m/z"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "c25",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1-15",
+   "source_ids": [
+    "study"
+   ],
+   "evidence": "FractionNumber in the PD study equals the file suffix."
+  },
+  {
+   "id": "c26",
+   "location": "comment[data file] all rows",
+   "value": "P0791S_1.raw to P0791S_15.raw",
+   "source_ids": [
+    "files",
+    "study"
+   ],
+   "evidence": "Deposited raw files."
+  }
+ ],
+ "limitations": [
+  "Which TMT channels are PHN is inferred by cross-validation against the paper (endoglin direction and up/down counts); no deposited or published channel table exists. The order of replicates within a group is arbitrary.",
+  "The paper and the PRIDE protocol describe a TripleTOF 5600+, ProteinPilot and iTRAQ 8-plex; the deposit holds Q Exactive raw files with a Proteome Discoverer TMT 6-plex search. The deposit is followed for all technical values.",
+  "Per-participant age and sex are not reported (inclusion range 50-80 years, age- and sex-matched).",
+  "sdrf-tools reconcile findings organism_contradicted (rat functional experiments in the same record), instrument_contradicted (protocol text) and disease_with_control_arm_in_record (controls carry normal) are answered by the sources above."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[disease]",
+   "reason": "Channel to group orientation is inferred from result reproduction.",
+   "candidate_sources": [
+    "submitter sample sheet"
+   ]
+  }
+ ]
+}

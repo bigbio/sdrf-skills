@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD006046.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only
+WARNING: Term: immunoprecipitation in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Label 'cid' / accession 'ms:1000133' in column 'comment[dissociation method]': agreement could not be verified (no live ontology lookup)
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 4 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD006046.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD006046.sdrf.tsv -t2
+PROCESSING: PXD006046.sdrf.tsv
+Factor columns: ['factor value[antibody]', 'factor value[detergent]', 'factor value[developmental stage]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]']
+Conditions (17): dict_keys(['IgG control|CHAPS|adult', 'anti-KCC2 C-terminal|CHAPS|adult', 'IgG control|C12E9|adult', 'anti-KCC2 C-terminal|C12E9|adult', 'rabbit IgG control|C12E9|adult', 'anti-KCC2 phospho-Ser940|C12E9|adult', 'chicken IgY control|C12E9|neonate', 'anti-KCC2b N-terminal|C12E9|neonate', 'mouse IgG control|C12E9|neonate', 'anti-KCC2 C-terminal|C12E9|neonate', 'anti-NKCC1|C12E9|neonate', 'anti-GluA|CHAPS|neonate', 'anti-GluK|CHAPS|neonate', 'anti-GluN|CHAPS|neonate', 'IgG control|CHAPS|neonate', 'chicken IgY control|C12E9|adult', 'anti-KCC2b N-terminal|C12E9|adult'])
+Files per condition: dict_values([6, 6, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 30 times.
+SUCCESS (WARNINGS=1): PXD006046.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD006046.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD006046.sdrf.tsv --record evidence/pride.json --accession PXD006046
+PXD006046: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit 0

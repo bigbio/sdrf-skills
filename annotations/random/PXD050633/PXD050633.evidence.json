@@ -1,0 +1,295 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD050633.sdrf.tsv",
+ "dataset": "PXD050633",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD050633"
+  },
+  {
+   "id": "abs",
+   "kind": "publication",
+   "location": "doi:10.1016/j.str.2024.08.007"
+  },
+  {
+   "id": "xl14",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD050633/FAM126A_1-308_SSHDX14_SS.xlsx"
+  },
+  {
+   "id": "xl15",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD050633/SSHDX15_FAM126A_peptide_SS.xlsx"
+  },
+  {
+   "id": "fa",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD050633/Fam126A_dc-FASTA.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD050633/02_28_24_SS14_P_3s-2.d.rar"
+  },
+  {
+   "id": "rawm",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD050633/03_01_24_SS15_F_MSMS.d.rar"
+  },
+  {
+   "id": "fa2",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD050633/FAM126A_nombp_FASTA.txt"
+  },
+  {
+   "id": "uni",
+   "kind": "data-repository",
+   "location": "https://rest.uniprot.org/uniprotkb/Q9BYI3.fasta"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organisms: Homo sapiens (human); PI4KA complex proteins"
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism part], characteristics[cell type], characteristics[disease] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "purified recombinant proteins in vitro; no tissue, cell or disease"
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "purified proteins; no source reports separate protein preparations, so the single-replicate number 1 is used (convention, not a stated count); protocol triplicates are independent exchange reactions"
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[pooled sample] all rows",
+   "value": "not available",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "no source states whether protein preparations were pooled"
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[protein construct], factor value[protein construct] all rows",
+   "value": "PI4KA-TTC7B-FAM126A complex; FAM126A (residues 415-521)",
+   "source_ids": [
+    "pride",
+    "xl14",
+    "xl15",
+    "fa2",
+    "uni"
+   ],
+   "evidence": "SS14 peptide sheets cover PI4KA trimer (states P, PC); SS15 runs carry states F, FC of the FAM126A peptide construct 415-521 (see the conflict claim)"
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[calcineurin], factor value[calcineurin] all rows except 01_26_24_PI4k_CoverageMapping-MSMS.d.rar",
+   "value": "present/absent",
+   "source_ids": [
+    "pride",
+    "xl15"
+   ],
+   "evidence": "HDX compares apo protein with calcineurin-bound; file tokens PC and FC denote the calcineurin states, P and F apo (HD-Examiner State column); run 03_01_24_SS15_F_MSMS carries the F (apo) token"
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[deuterium exchange time], factor value[deuterium exchange time] all rows",
+   "value": "3 s, 10 s, 30 s, non-deuterated, fully deuterated control",
+   "source_ids": [
+    "pride",
+    "xl15"
+   ],
+   "evidence": "protocol: exchange 3 s, 10 s, 30 s at 0 C, plus FD; file name tokens 3s/10s/30s/ND/FD (and 3-1 read as 3s replicate 1); MSMS runs are non-deuterated"
+  },
+  {
+   "id": "c8",
+   "location": "assay name, technology type, comment[data file] all rows",
+   "value": "deposited .d.rar names",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE file list"
+  },
+  {
+   "id": "c9",
+   "location": "comment[technical replicate] all rows",
+   "value": "1-4",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "independent exchange reactions, numbered by the file name suffix; F_MSMS and F_ND numbered 1 and 2 within the apo non-deuterated FAM126A source; the coverage-mapping run has its own source name"
+  },
+  {
+   "id": "c10",
+   "location": "comment[proteomics data acquisition method] MSMS rows (2)",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "rawm",
+    "pride"
+   ],
+   "evidence": "method Mode_ScanMode=4 (auto MS/MS); protocol describes DDA"
+  },
+  {
+   "id": "c11",
+   "location": "comment[proteomics data acquisition method] other rows (44)",
+   "value": "Proteomics data acquisition method",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "method Mode_ScanMode=0 (MS1 full scan only, no MS/MS); no PRIDE child term describes MS1-only acquisition, so the parent term is used"
+  },
+  {
+   "id": "c12",
+   "location": "comment[instrument] all rows",
+   "value": "impact HD",
+   "source_ids": [
+    "raw",
+    "rawm",
+    "pride"
+   ],
+   "evidence": "otofControl method configuration \"impact HD\" in all 46 runs"
+  },
+  {
+   "id": "c13",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "PepsinA",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "immobilized pepsin column (Enzymate Protein Pepsin Column)"
+  },
+  {
+   "id": "c14",
+   "location": "comment[label], comment[fraction identifier], comment[fractionation method] all rows",
+   "value": "label free sample, 1, not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "one LC-MS run per reaction; D2O exchange is the measurement, not a sample label"
+  },
+  {
+   "id": "c15",
+   "location": "comment[precursor mass tolerance] all rows; comment[fragment mass tolerance] all rows",
+   "value": "20 ppm",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MSFragger precursor -20..20 ppm, fragment 20 ppm; the sentence names p110alpha, apparently copied from another study"
+  },
+  {
+   "id": "c16",
+   "location": "comment[dissociation method], comment[ms2 mass analyzer] MSMS rows",
+   "value": "CID, time-of-flight",
+   "source_ids": [
+    "rawm"
+   ],
+   "evidence": "QTOF auto MS/MS method"
+  },
+  {
+   "id": "c17",
+   "location": "comment[acquisition date] rows with a sqlite record",
+   "value": "2024-02-28 to 2024-03-05",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "AcquisitionDateTime in analysis.sqlite of each .d; others not available"
+  },
+  {
+   "id": "c18",
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "v2.0.0; ms-proteomics v2.0.0; sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "specification and tool versions"
+  },
+  {
+   "id": "c19",
+   "location": "characteristics[calcineurin], factor value[calcineurin] run 01_26_24_PI4k_CoverageMapping-MSMS.d.rar",
+   "value": "not available",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "file name has no state token; protocol says only that peptides were identified from non-deuterated samples"
+  },
+  {
+   "id": "c20",
+   "location": "characteristics[protein construct], factor value[protein construct] FAM126A rows",
+   "value": "FAM126A (residues 415-521)",
+   "source_ids": [
+    "pride",
+    "xl15",
+    "fa2",
+    "uni"
+   ],
+   "evidence": "PRIDE title and sample protocol state FAM126A (415-521); FAM126A_nombp_FASTA is 120 aa = 13-aa leader ALKDAQTASSGSG + UniProt Q9BYI3 residues 415-521 (protein length 521)",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "title; sample processing protocol",
+      "value": "FAM126A (residues 415-521)"
+     },
+     {
+      "source_id": "xl15",
+      "locator": "Raw Data sheet, lowest Start and highest End",
+      "value": "FAM126A (residues 402-521)"
+     }
+    ],
+    "chosen": "FAM126A (residues 415-521)",
+    "rejected": [
+     {
+      "source_id": "xl15",
+      "value": "FAM126A (residues 402-521)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The workbook numbers positions of the expressed sequence including its 13-aa leader (FAM126A_nombp_FASTA), so 402-414 are not FAM126A residues."
+   }
+  }
+ ],
+ "limitations": [
+  "Paper full text is not open (Structure 2024); only the abstract was read; supplement not available.",
+  "MS1-only HDX runs carry the parent term PRIDE:0000659, because no child term describes them; a reviewer or curator may decide otherwise.",
+  "Modifications: the deposit and protocol state none for the search; recorded as not available.",
+  "Source of calcineurin construct and expression hosts not read (no full text).",
+  "No source states whether calcineurin was in the sample of the coverage-mapping run (no P/PC/F/FC token; protocol and method name no state): not available.",
+  "sdrf-tools rules blocks organism part not applicable on Homo sapiens; purified recombinant proteins have no anatomical part, so a curator must decide before contribution.",
+  "human template not applied: the samples are purified recombinant proteins without donor attributes."
+ ],
+ "unavailable": [
+  {
+   "location": "doi:10.1016/j.str.2024.08.007",
+   "reason": "paywall",
+   "columns": [
+    "characteristics[organism]",
+    "comment[modification parameters]"
+   ],
+   "fallback": "abstract and PRIDE record"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+$ parse_sdrf validate-sdrf -s PXD072813.sdrf.tsv -t ms-proteomics
+WARNING: Term 'Nostoc sp. PCC 7120' in column 'characteristics[organism]' is an exact synonym of 'Nostoc sp. PCC 7120 = FACHB-418' (NCBITaxon:103690); use the label
+WARNING: Term: affinity purification in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD072813.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD072813.sdrf.tsv -t2
+PROCESSING: PXD072813.sdrf.tsv
+Factor columns: ['factor value[gel band]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[genotype]', 'characteristics[growth condition]', 'characteristics[sample material]', 'characteristics[strain]']
+Conditions (3): dict_keys(['B1', 'B2', 'B4'])
+Files per condition: dict_values([4, 2, 4])
+SUCCESS (WARNINGS=0): PXD072813.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD072813.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD072813.sdrf.tsv --record evidence/pride.json --accession PXD072813
+PXD072813: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD072813.evidence.json
+PXD072813.evidence.json: valid evidence-manifest
+conflicts: 2 (0 unresolved); uncertainties: 0
+
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD072813.sdrf.tsv PXD072813.evidence.json
+Manifest covers every column with a value (23 column(s)).
+
+exit code: 0
+
+$ sdrf-tools provenance append PXD072813.sdrf.tsv --step annotate --actor-kind agent --actor-name sdrf-annotate --role producer --model claude-sonnet-5-6
+PXD072813.provenance.json: entries[0] annotate by sdrf-annotate (producer), sha256 f3ca8f6321b2
+
+exit code: 0
+
+$ sdrf-tools review-gate track PXD072813.sdrf.tsv --cwd /home/user/sdrf-skills
+PXD072813.sdrf.tsv
+
+exit code: 0
+

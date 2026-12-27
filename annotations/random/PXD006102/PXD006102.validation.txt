@@ -1,0 +1,25 @@
+$ parse_sdrf validate-sdrf -s PXD006102.sdrf.tsv -t plants -t ms-proteomics
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: protocorm stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: early germination stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: seedling stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: ungerminated seed in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD006102.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD006102.sdrf.tsv --record evidence/pride.json --accession PXD006102
+PXD006102: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD006102.sdrf.tsv -t2
+WARNING: "No dissociation method provided. Assuming HCD." occurred 96 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 96 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 96 times.
+SUCCESS (WARNINGS=3): ../../PXD006102.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD006102.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

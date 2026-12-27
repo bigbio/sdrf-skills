@@ -77,6 +77,21 @@
    "id": "cellosaurus",
    "kind": "ontology",
    "location": "https://www.cellosaurus.org/"
+  },
+  {
+   "id": "raw2982_180424_2",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD084670/Service_Rafei_2982_180424_2.raw"
+  },
+  {
+   "id": "raw2982_180424_3",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD084670/Service_Rafei_2982_180424_3.raw"
+  },
+  {
+   "id": "preprint",
+   "kind": "publication",
+   "location": "https://doi.org/10.2139/ssrn.7590726"
   }
  ],
  "claims": [
@@ -102,11 +117,15 @@
   {
    "id": "c3",
    "location": "characteristics[cell type] G3.C3 rows",
-   "value": "mesenchymal stem cell",
+   "value": "not available",
    "source_ids": [
-    "pride"
+    "pride",
+    "preprint",
+    "raw2982_180424_1",
+    "raw2982_180424_2",
+    "raw2982_180424_3"
    ],
-   "evidence": "Description: mesenchymal stromal cells; assignment of the 2982 runs to them is by exclusion"
+   "evidence": "Raw file headers: the sample-name field reads G3.C3 in all three runs, but the autosampler positions differ (G:C1, G:C2, G:C3), so three separate vials; neither the header, the PRIDE record nor the preprint abstract says what G3.C3 is. The preprint abstract lists three analysed materials (control MSCs, MSC-E5, C3.43 cervical cancer cells) without mapping any run to them."
   },
   {
    "id": "c4",
@@ -127,26 +146,6 @@
    "evidence": "Cellosaurus sex: B16 male, EO771 and MC38 female; EL4 unspecified"
   },
   {
-   "id": "c6",
-   "location": "characteristics[sample group] all rows",
-   "value": "MSC-E5 / tumor cell line",
-   "source_ids": [
-    "pride",
-    "raw2982_180424_1",
-    "raw3513_DDA_230426_1",
-    "raw3513_DDA_230426_2",
-    "raw3513_DDA_230426_3",
-    "raw3513_DDA_230426_4",
-    "raw3513_DDA_230426_5",
-    "raw3513_PRM_230426_1",
-    "raw3513_PRM_230426_2",
-    "raw3513_PRM_230426_3",
-    "raw3513_PRM_230426_4",
-    "raw3513_PRM_230426_5"
-   ],
-   "evidence": "Raw headers give sample IDs EL4, B16, E0771, MC38, X577 for the 3513 runs; the 2982 runs (ID G3.C3) are the remaining set, taken as the E5-engineered MSCs described by the project"
-  },
-  {
    "id": "c7",
    "location": "characteristics[cell line] all rows",
    "value": "EL4, B16, E0771, MC38, X577, G3.C3",
@@ -161,10 +160,11 @@
     "raw3513_PRM_230426_3",
     "raw3513_PRM_230426_4",
     "raw3513_PRM_230426_5",
-    "pride",
-    "raw2982_180424_1"
+    "raw2982_180424_1",
+    "raw2982_180424_2",
+    "raw2982_180424_3"
    ],
-   "evidence": "Sample ID field of each raw file header (G3.C3 for the 2982 runs); that G3.C3 is the E5-engineered mesenchymal stromal cell is inferred by exclusion and given in sample group"
+   "evidence": "Sample-name field of each raw file header (EL4, B16, E0771, MC38, X577 in the 3513 runs; G3.C3 in all three 2982 runs). For G3.C3 the value is only the submitter's sample label, kept because the cell-lines template requires a cell line value and forbids reserved words; no source says what G3.C3 denotes."
   },
   {
    "id": "c8",
@@ -190,6 +190,8 @@
    "value": "1",
    "source_ids": [
     "raw2982_180424_1",
+    "raw2982_180424_2",
+    "raw2982_180424_3",
     "raw3513_DDA_230426_1",
     "raw3513_DDA_230426_2",
     "raw3513_DDA_230426_3",
@@ -201,7 +203,7 @@
     "raw3513_PRM_230426_4",
     "raw3513_PRM_230426_5"
    ],
-   "evidence": "One sample ID per sample; injections and the two acquisition methods are treated as replicates of one preparation"
+   "evidence": "Spec requires an integer. 1 only marks that no replicate relation is asserted: the three G3.C3 runs are separate sources (vials G:C1-G:C3) whose relation is not stated; each cell line is one sample name in the 3513 headers."
   },
   {
    "id": "c11",
@@ -213,18 +215,9 @@
    "evidence": "Description: MHC I epitopes; immunopeptidome"
   },
   {
-   "id": "c12",
-   "location": "factor value[sample group] all rows",
-   "value": "group",
-   "source_ids": [
-    "pride"
-   ],
-   "evidence": "MSC-E5 against tumor cell lines"
-  },
-  {
    "id": "c13",
    "location": "factor value[cell line] all rows",
-   "value": "line",
+   "value": "line (header sample name)",
    "source_ids": [
     "raw3513_DDA_230426_1",
     "raw3513_DDA_230426_2",
@@ -236,16 +229,20 @@
     "raw3513_PRM_230426_3",
     "raw3513_PRM_230426_4",
     "raw3513_PRM_230426_5",
-    "raw2982_180424_1"
+    "raw2982_180424_1",
+    "raw2982_180424_2",
+    "raw2982_180424_3"
    ],
-   "evidence": "Lines and the G3.C3 sample compared, named by the raw header sample ID"
+   "evidence": "Sample-name field of each raw header, the only variable the sources give; the G3.C3 label is not interpreted."
   },
   {
    "id": "c14",
    "location": "comment[technical replicate] all rows",
-   "value": "1-3 / 1-2",
+   "value": "1 for each G3.C3 vial; 1-2 per cell line",
    "source_ids": [
     "raw2982_180424_1",
+    "raw2982_180424_2",
+    "raw2982_180424_3",
     "raw3513_DDA_230426_1",
     "raw3513_DDA_230426_2",
     "raw3513_DDA_230426_3",
@@ -257,7 +254,7 @@
     "raw3513_PRM_230426_4",
     "raw3513_PRM_230426_5"
    ],
-   "evidence": "Three injections of G3.C3; DDA then targeted run for each line"
+   "evidence": "G3.C3 runs: three separate vials (G:C1, G:C2, G:C3 in the headers), each its own source, no replicate relation stated, so no technical replicate numbering across them. 3513 runs: DDA run and the targeted-method run carry the same sample name (EL4 etc.) but sit in different vials (S1:B1-B5 vs S1:B6-B10); numbered 1 (DDA) and 2 (PRM-named) as repeated measurements under one header sample name; whether they are re-injections of one preparation is not stated."
   },
   {
    "id": "c15",
@@ -457,45 +454,40 @@
   }
  ],
  "limitations": [
-  "No publication is linked. The runs 2982_180424_1-3 carry only the sample ID G3.C3; they are annotated as the HPV16 E5-engineered mesenchymal stromal cells by exclusion, not by a direct statement.",
   "X577 is not in Cellosaurus; its tissue and disease are not available.",
   "MHC isolation method and antibody are not stated, so the immunopeptidomics template is not applied; H-2 typing not stated.",
-  "MSC tissue of origin, strain and donor sex are not stated.",
   "PRIDE instrument field (LTQ Orbitrap) contradicts the raw headers.",
   "The five PRM-named runs (3513_PRM_230426_1-5) are in neither deposited search (the 3513 mzid lists only DDA_230426_1-5, the 2982 mzid only 2982_180424_1-3); the search modifications and tolerances in their rows are carried over from the deposited searches.",
-  "organism part is not available for G3.C3 and X577 because no source states their tissue of origin; sdrf-tools rules reports this as a blocker for sdrf-annotated-datasets."
+  "organism part is not available for G3.C3 and X577 because no source states their tissue of origin; sdrf-tools rules reports this as a blocker for sdrf-annotated-datasets.",
+  "No peer-reviewed paper is linked; the SSRN preprint (doi 10.2139/ssrn.7590726) abstract was read (full text not retrievable). It names three analysed materials (control MSCs, MSC-E5, C3.43 cervical cancer cells) but does not map any run or vial to them.",
+  "The 2982_180424_1-3 runs carry only the sample name G3.C3 and three different vial positions. What they contain (E5-engineered MSCs, control MSCs, C3.43 or other) and whether they replicate one another is not stated; cell type, organism part, disease, sex, strain and replicate relation are therefore not available; characteristics[cell line] and factor value[cell line] hold only the raw sample label G3.C3 because the cell-lines template forbids reserved words there (replicate columns hold the spec-required integer 1 per separate source).",
+  "The DDA and PRM-named runs of each 3513 line share the sample name but sit in different vials; technical replicate 1/2 records two measurements under one sample name, not a stated re-injection of one preparation.",
+  "The columns sample group and factor value[sample group] were removed: the grouping MSC-E5 versus tumor line rested on inference for the G3.C3 runs and on name patterns for X577."
  ],
  "uncertainties": [
   {
-   "column": "characteristics[sample group]",
-   "reason": "assignment of G3.C3 to MSC-E5 is inferred",
+   "column": "characteristics[cell type]",
+   "reason": "identity of the G3.C3 runs not stated",
    "candidate_sources": [
     "submitter",
-    "future publication"
-   ]
-  },
-  {
-   "column": "characteristics[cell type]",
-   "reason": "same inference",
-   "candidate_sources": [
-    "submitter"
+    "preprint full text"
    ]
   },
   {
    "column": "comment[technical replicate]",
-   "reason": "G3.C3 injections may be preparation replicates",
+   "reason": "relation of the three G3.C3 vials and of DDA/PRM vials of one line not stated",
    "candidate_sources": [
     "submitter"
    ]
   },
   {
    "column": "characteristics[cell line]",
-   "reason": "G3.C3 is the sample ID in the raw headers, taken as the clone or line name of the engineered cells",
+   "reason": "G3.C3 is a header sample label with no stated meaning",
    "candidate_sources": [
     "submitter",
-    "future publication"
+    "preprint full text"
    ]
   }
  ],
- "artifact_sha256": "506bc6cfa78edaf4f7bf1ab35d5fc4a549ea9a44298de1e1db2c2aa39e6e34e0"
+ "artifact_sha256": "920de6398210743cd038346b43367eae07fb12839211079556514367cab0ddee"
 }

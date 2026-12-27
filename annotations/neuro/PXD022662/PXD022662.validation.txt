@@ -1,0 +1,74 @@
+$ parse_sdrf validate-sdrf -s PXD022662.sdrf.tsv -t ms-proteomics --use_ols_cache_only
+WARNING: Term: MLi-2 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: DMSO in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: vehicle in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: immunoprecipitation in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Accession 'pride:0000629' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Label 'dithiothreitol (dtt)' / accession 'pride:0000607' in column 'comment[reduction reagent]': agreement could not be verified (no live ontology lookup)
+There were only warnings, but 7 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+
+$ sdrf-tools structure PXD022662.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD022662.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 733, 734, 735, 736): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+- **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (modification: the SDRF lists a SILAC labelling)
+exit 1
+
+$ sdrf-tools reconcile PXD022662.sdrf.tsv --record evidence/pride.json --accession PXD022662
+PXD022662: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  run_names_name_a_cell_line (characteristics[organism part]): 48 of 740 run names name an immortalised cell line, not the annotated tissue  [RN_200428_pRab10_PRM_100A_HeLa_01]
+  BLOCKER  run_names_name_another_organ (characteristics[organism part]): 48 of 740 run names name kidney, but every row says 'lung'  [RN_200310_R1441C_Kidney_MLi2_PRM_01]
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 267 of 740 run names mark a control arm, but every row asserts 'lung carcinoma'  [RN_190509_MQL_CTR_Beads_01]
+exit 1
+
+$ parse_sdrf convert-openms -s PXD022662.sdrf.tsv -t2
+PROCESSING: PXD022662.sdrf.tsv
+Factor columns: ['factor value[antibody]', 'factor value[genotype]', 'factor value[organism part]', 'factor value[treatment concentration]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[synthetic peptide]', 'characteristics[spiked compound]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[antibody amount]', 'characteristics[cell line name]', 'characteristics[developmental stage]', 'characteristics[immunoprecipitation round]', 'characteristics[sex]', 'characteristics[strain or breed]', 'characteristics[treatment duration]']
+Traceback (most recent call last):
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 92, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 138, in openms_convert
+    self._process_tolerances(row, f2c, raw)
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 197, in _process_tolerances
+    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+ValueError: Cannot read precursor mass tolerance: not available
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/sdrf-skills/.venv/bin/parse_sdrf", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 885, in main
+    cli()
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1560, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit 1
+

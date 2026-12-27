@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD075514.sdrf.tsv -t ms-proteomics -t top-down --use_ols_cache_only
+WARNING: Accession 'pride:0000659' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: NT=Tris-GalNAc-PEG5;TA=K;MT=Variable in column 'comment[modification parameters]', is not found in the given ontology list unimod;mod
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+
+$ sdrf-tools structure PXD075514.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/random/PXD075514/PXD075514.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/random/PXD075514/PXD075514.sdrf.tsv
+Factor columns: ['factor value[tgn to protein molar ratio]', 'factor value[protein]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[sample material]']
+Conditions (14): dict_keys(['unconjugated|siltuximab', '1:1|siltuximab', '1:5|siltuximab', '1:10|siltuximab', '1:25|siltuximab', 'unconjugated|tocilizumab', '1:1|tocilizumab', '1:5|tocilizumab', '1:10|tocilizumab', '1:25|tocilizumab', 'unconjugated|anti-IL-6 VHH', '1:1|anti-IL-6 VHH', '1:5|anti-IL-6 VHH', '1:10|anti-IL-6 VHH'])
+Files per condition: dict_values([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 14 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 14 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 14 times.
+WARNING: "Modification not found in Unimod; it is left out of the OpenMS parameters: NT=Tris-GalNAc-PEG5;TA=K;MT=Variable" occurred 11 times.
+SUCCESS (WARNINGS=4): /home/user/sdrf-skills/annotations/random/PXD075514/PXD075514.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools reconcile PXD075514.sdrf.tsv --record evidence/pride.json --accession PXD075514
+PXD075514: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools rules PXD075514.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10): `not applicable` on Homo sapiens, a multicellular organism: give the anatomical part, or `multicellular organism` for whole organisms.
+- **BLOCKER** (organism-part, rows 11, 12, 13, 14): `not applicable` on Camelidae, a multicellular organism: give the anatomical part, or `multicellular organism` for whole organisms.
+exit code: 1
+

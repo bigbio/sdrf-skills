@@ -1,0 +1,319 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD057057.sdrf.tsv",
+ "dataset": "PXD057057",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC11976858 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "zip",
+   "kind": "raw-file",
+   "location": "evidence/dl/idx_<zip>.json (9 files: ZIP central directories of the deposited .raw.zip archives, with _HEADER.TXT, _extern.inf, _INLET.INF of every inner .raw)"
+  },
+  {
+   "id": "dynamx",
+   "kind": "search-output",
+   "location": "evidence/dl/*.csv (DynamX exports deposited in PRIDE: columns State, Exposure, File)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  },
+  {
+   "id": "precedent",
+   "kind": "specification",
+   "location": "bigbio/sdrf-annotated-datasets HDX annotations (PXD056756)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "state and exchange time",
+   "source_ids": [
+    "dynamx",
+    "zip"
+   ],
+   "evidence": "Built from the DynamX State and Exposure of each File and from the run names."
+  },
+  {
+   "location": "assay name all rows",
+   "value": "inner .raw stem",
+   "source_ids": [
+    "zip"
+   ],
+   "evidence": "One row per unique acquisition."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "inner .raw names",
+   "source_ids": [
+    "zip"
+   ],
+   "evidence": "179 unique acquisitions in the 9 archives; copies of the same run in several archives have identical CRCs and are listed once."
+  },
+  {
+   "location": "characteristics[archive file] all rows",
+   "value": "deposited zip",
+   "source_ids": [
+    "zip",
+    "files"
+   ],
+   "evidence": "Archive from which the row's run is listed."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Human S100B and Abeta(1-40)."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Purified proteins in buffer; the record's brain / hippocampal neuron are not sample sources."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "In vitro protein samples."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "synthetic",
+   "source_ids": [
+    "pride",
+    "precedent"
+   ],
+   "evidence": "Protein preparations studied in vitro (stock solutions), not tissue; whether recombinant or synthesised is not stated."
+  },
+  {
+   "location": "characteristics[protein components] all rows",
+   "value": "S100B / Abeta(1-40) / both",
+   "source_ids": [
+    "dynamx",
+    "zip",
+    "pride"
+   ],
+   "evidence": "State names and run names; two runs (240618 30m_5, 5m_3) not available."
+  },
+  {
+   "location": "characteristics[metal ion] all rows",
+   "value": "per state name",
+   "source_ids": [
+    "dynamx",
+    "zip"
+   ],
+   "evidence": "Ca, Zn, Cu from State and archive names; not available for peptide-mapping and fully deuterated reference runs."
+  },
+  {
+   "location": "characteristics[control type] all rows",
+   "value": "peptide mapping / minimum / maximum exchange / fully deuterated / time point",
+   "source_ids": [
+    "paper",
+    "pride",
+    "dynamx",
+    "zip"
+   ],
+   "evidence": "Protocol: Mmin quench before D2O, Mmax 24 h; DynamX exposure 0.1 for IN, 1440 min for OUT, 90000 for FD, 0 for seq."
+  },
+  {
+   "location": "characteristics[deuterium labeling time] all rows",
+   "value": "0 min to 24 h; not applicable",
+   "source_ids": [
+    "dynamx",
+    "pride",
+    "zip"
+   ],
+   "evidence": "Exposure column (min) per File; FD runs have no meaningful time."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "One protein preparation per state; replicates are repeated exchange reactions."
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1..n per source",
+   "source_ids": [
+    "zip",
+    "dynamx"
+   ],
+   "evidence": "Replicate runs of a state and time, numbered in name order."
+  },
+  {
+   "location": "factor value[protein state] all rows",
+   "value": "state",
+   "source_ids": [
+    "dynamx",
+    "zip"
+   ],
+   "evidence": "Compared states; 1_2 and 2_1 are the authors' codes for the S100B:Abeta mixtures."
+  },
+  {
+   "location": "factor value[deuterium labeling time] all rows",
+   "value": "time",
+   "source_ids": [
+    "dynamx"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] peptide mapping rows",
+   "value": "MSE",
+   "source_ids": [
+    "zip"
+   ],
+   "evidence": "MS Method MSe_Std.EXP with low and elevated energy functions."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] exchange rows",
+   "value": "MS1 only (HDX)",
+   "source_ids": [
+    "zip",
+    "precedent"
+   ],
+   "evidence": "HDX_Std.EXP holds one TOF MS function and the lock mass reference; no PRIDE term exists."
+  },
+  {
+   "location": "comment[dissociation method] peptide mapping rows",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "zip"
+   ],
+   "evidence": "MSe trap collision cell; other rows not applicable (no fragmentation)."
+  },
+  {
+   "location": "comment[collision energy] peptide mapping rows",
+   "value": "20 eV;45 eV",
+   "source_ids": [
+    "zip"
+   ],
+   "evidence": "Trap MS Collision Energy Low 20 eV and High 45 eV (Function 2 of MSe_Std)."
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "per run",
+   "source_ids": [
+    "zip"
+   ],
+   "evidence": "Acquired Date in _HEADER.TXT."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Synapt G2 MS",
+   "source_ids": [
+    "zip",
+    "pride"
+   ],
+   "evidence": "Instrument SYNAPT-G2 in headers; PRIDE says Synapt MS; paper protocol SYNAPTG2 HDX-MS."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "PepsinA",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Digestion on immobilized pepsin columns."
+  },
+  {
+   "location": "comment[chromatography duration] all rows",
+   "value": "720 s",
+   "source_ids": [
+    "zip"
+   ],
+   "evidence": "Run Time 12.00 min."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "No isobaric or metabolic label; deuterium exchange is the variable."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "zip"
+   ],
+   "evidence": "Unfractionated."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification/tool value."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification/tool value."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification/tool value."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification/tool value."
+  }
+ ],
+ "limitations": [
+  "Runs LZ_240618_S100b_30m_5 and _5m_3: the deposited names say S100B, while the DynamX exports list files named ..._ab1_40_2_1_30m_5 and _5m_3 that are not in any archive; state left not available.",
+  "Run _240831_ab1_40_Cu_1m_3 is in no DynamX export (1m_3a is); annotated from its name.",
+  "The S100B_Zn_ab1_40_Cu archive holds the same deuterated runs as S100B_Ca_Zn_ab_Cu, and DynamX lists them under both state names; they are listed once as S100B Ca Zn + Abeta(1-40) Cu.",
+  "Protein concentrations, S100B:Abeta ratios behind 1_2/2_1 and the metal content of reference runs are not stated.",
+  "No PRIDE acquisition-method term exists for MS1-only HDX runs; parse_sdrf rejects the value 'NT=MS1 only (HDX)'.",
+  "The protocol states 50 uM CuCl2 in the deuteration buffer for all states, which conflicts with the state names; state names were followed.",
+  "The linked paper (HRaDeX) is a software paper that uses the data; it gives no sample description."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[proteomics data acquisition method]",
+   "reason": "no controlled term for MS1-only acquisition"
+  },
+  {
+   "column": "characteristics[material type]",
+   "reason": "synthetic vs recombinant not stated"
+  }
+ ]
+}

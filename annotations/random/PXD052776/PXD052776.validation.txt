@@ -1,0 +1,114 @@
+$ parse_sdrf validate-sdrf -s PXD052776.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: no enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: fetus in column 'characteristics[developmental stage]', is not found in the given ontology list efo; it is a related, broad or narrow synonym of 'late embryonic stage' (UBERON:0007220), not an exact one: use that label if it is the term you mean
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD052776.sdrf.tsv
+3 structural problem(s):
+  reserved-word-not-allowed [characteristics[cell line]]: 'not applicable' is not an allowed value for this column; omit the column instead
+  reserved-word-not-allowed [characteristics[cellosaurus accession]]: 'not applicable' is not an allowed value for this column; omit the column instead
+  reserved-word-not-allowed [characteristics[cellosaurus name]]: 'not applicable' is not an allowed value for this column; omit the column instead
+
+exit code: 1
+
+$ parse_sdrf convert-openms -s PXD052776.sdrf.tsv -t2
+PROCESSING: PXD052776.sdrf.tsv
+Factor columns: ['factor value[compound]', 'factor value[enrichment process]', 'factor value[protein variant]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sample material]']
+Conditions (7): dict_keys(['1 mM lactyllysine (Klac)|immunoprecipitation|ALDOA-K147 lactylation construct (FLAG)', '1 mM ethyl lactyllysinate (KlacOEt)|immunoprecipitation|ALDOA-K147 lactylation construct (FLAG)', 'control|immunoprecipitation|ALDOA-K147 lactylation construct (FLAG)', '1 mM lactyllysine (Klac)|no enrichment|ALDOA-K147 lactylation construct (FLAG)', '1 mM ethyl lactyllysinate (KlacOEt)|no enrichment|ALDOA-K147 lactylation construct (FLAG)', 'control|no enrichment|ALDOA-K147 lactylation construct (FLAG)', 'not applicable|not applicable|ALDOA-K147 lactylated'])
+Files per condition: dict_values([1, 1, 1, 1, 1, 1, 1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 7 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 7 times.
+SUCCESS (WARNINGS=2): PXD052776.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD052776.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD052776.sdrf.tsv --record evidence/pride.json --accession PXD052776
+PXD052776: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD052776.evidence.json
+PXD052776.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD052776.sdrf.tsv PXD052776.evidence.json
+Manifest covers every column with a value (31 column(s)).
+
+exit code: 0
+
+$ sdrf-tools provenance append PXD052776.sdrf.tsv --step annotate --actor-kind agent --actor-name sdrf-annotate --role producer --model claude-sonnet-5-6
+PXD052776.provenance.json: entries[0] annotate by sdrf-annotate (producer), sha256 974cc8840584
+
+exit code: 0
+
+$ sdrf-tools review-gate track PXD052776.sdrf.tsv --cwd /home/user/sdrf-skills
+PXD052776.sdrf.tsv
+
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD052776.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: no enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: fetus in column 'characteristics[developmental stage]', is not found in the given ontology list efo; it is a related, broad or narrow synonym of 'late embryonic stage' (UBERON:0007220), not an exact one: use that label if it is the term you mean
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD052776.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD052776.sdrf.tsv -t2
+PROCESSING: PXD052776.sdrf.tsv
+Factor columns: ['factor value[compound]', 'factor value[enrichment process]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[protein variant]', 'characteristics[sample material]']
+Conditions (6): dict_keys(['1 mM lactyllysine (Klac)|immunoprecipitation', '1 mM ethyl lactyllysinate (KlacOEt)|immunoprecipitation', 'control|immunoprecipitation', '1 mM lactyllysine (Klac)|no enrichment', '1 mM ethyl lactyllysinate (KlacOEt)|no enrichment', 'control|no enrichment'])
+Files per condition: dict_values([1, 1, 1, 1, 1, 1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 6 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+SUCCESS (WARNINGS=2): PXD052776.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD052776.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD052776.sdrf.tsv --record evidence/pride.json --accession PXD052776
+PXD052776: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD052776.evidence.json
+PXD052776.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD052776.sdrf.tsv PXD052776.evidence.json
+Manifest covers every column with a value (30 column(s)).
+
+exit code: 0
+
+$ sdrf-tools review-gate track PXD052776.sdrf.tsv --cwd /home/user/sdrf-skills
+PXD052776.sdrf.tsv
+
+exit code: 0
+

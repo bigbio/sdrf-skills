@@ -1,0 +1,19 @@
+$ parse_sdrf validate-sdrf -s PXD029443.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: C57BL/6N in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD029443.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD029443.sdrf.tsv -t2
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['Cmtm5fl/fl;CnpCre/Wt', 'Cmtm5fl/fl'])
+Files per condition: dict_values([6, 6])
+SUCCESS (WARNINGS=0): ../PXD029443.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD029443.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

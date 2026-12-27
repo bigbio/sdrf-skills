@@ -55,6 +55,129 @@
           }
         ]
       }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T17:19:22Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gc08b40b",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "f8c99b41a681126312c16155019e2b713536f4defe9fa92ec4f28a808112efaa",
+      "sha256_after": "04ce17cb5e757b8809026713551d198ff9cdd9fa6155f09fb0a0e23ee3f8d493",
+      "evidence_sha256": "f68fa6a53d28f0a9fda3f1d263b36f57c1c3481e5fb0002d905494efa6d21457",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]"
+        ],
+        "cells_changed": 9,
+        "runs": [
+          "1d_SNCA_1.raw",
+          "1d_SNCA_2.raw",
+          "1d_SNCA_3.raw",
+          "20_KO_SNCA_1.raw",
+          "20_KO_SNCA_2.raw",
+          "20_KO_SNCA_3.raw",
+          "25_KO_SNCA_1.raw",
+          "25_KO_SNCA_2.raw",
+          "25_KO_SNCA_3.raw"
+        ],
+        "reason": {
+          "note": "No read source says whether runs _1.._3 are biological or technical replicates; the column is only recommended in ms-proteomics 2.0.0 and is left out when unknown (maintainer request on PR 9717)."
+        },
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "header": true,
+            "from": "characteristics[biological replicate]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "1d_SNCA_1.raw",
+              "20_KO_SNCA_1.raw",
+              "25_KO_SNCA_1.raw"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "1d_SNCA_2.raw",
+              "20_KO_SNCA_2.raw",
+              "25_KO_SNCA_2.raw"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "1d_SNCA_3.raw",
+              "20_KO_SNCA_3.raw",
+              "25_KO_SNCA_3.raw"
+            ]
+          }
+        ]
+      },
+      "note": "Removed characteristics[biological replicate] (maintainer request on PR 9717); question kept in the evidence manifest."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:26:29Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g232100c",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "04ce17cb5e757b8809026713551d198ff9cdd9fa6155f09fb0a0e23ee3f8d493",
+      "sha256_after": "04ce17cb5e757b8809026713551d198ff9cdd9fa6155f09fb0a0e23ee3f8d493",
+      "evidence_sha256": "f68fa6a53d28f0a9fda3f1d263b36f57c1c3481e5fb0002d905494efa6d21457",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "26f24d27a6e816bfc3e40b82ef2d75b747d0f34671d01fb1a5c428f06b0e732c",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage] rows 1-9",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "alkylation_reagent",
+            "location": "comment[alkylation reagent] column absent",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest_wording",
+            "location": "evidence manifest limitations, biological replicate entry",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
     }
   ]
 }

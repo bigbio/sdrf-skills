@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD008663.sdrf.tsv -t ms-proteomics -t plants
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: drought in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: N-terminal peptide enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+Most seems to be fine. There were only warnings.
+exit=0
+
+$ sdrf-tools structure PXD008663.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s ../../PXD008663.sdrf.tsv -t2
+PROCESSING: ../../PXD008663.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[ecotype]']
+Conditions (3): dict_keys(['not available', 'untreated', 'drought'])
+Files per condition: dict_values([67, 193, 17])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 831 times.
+SUCCESS (WARNINGS=1): ../../PXD008663.sdrf.tsv
+exit=0
+
+$ sdrf-tools rules PXD008663.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools reconcile PXD008663.sdrf.tsv --record evidence/pride.json --accession PXD008663
+PXD008663: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin/P as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit=0
+

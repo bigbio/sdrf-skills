@@ -272,6 +272,165 @@
           }
         ]
       }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T20:42:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gc4fcfa4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "f30a6134dbd2b0416a29f38531f4ca6421967129542582b42e971e4e6c7ecebe",
+      "sha256_after": "e8eb18e7a46ee1dbed75d5ea21759d506a323f89b696119619ade8e9feaa68eb",
+      "evidence_sha256": "1678bae515a75aa44d187181b11943e4fe91a519384f3c8ec61d0d6b9969c938",
+      "changes": {
+        "columns": [
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 12,
+        "runs": [
+          "NPC_Ctrl_1.raw",
+          "NPC_Ctrl_2.raw",
+          "NPC_Ctrl_3.raw",
+          "NPC_SZ_1.raw",
+          "NPC_SZ_2.raw",
+          "NPC_SZ_3.raw",
+          "iPSC_Ctrl_1.raw",
+          "iPSC_Ctrl_2.raw",
+          "iPSC_Ctrl_3.raw",
+          "iPSC_SZ_1.raw",
+          "iPSC_SZ_2.raw",
+          "iPSC_SZ_3.raw"
+        ],
+        "reason": {
+          "claim": "mods-1",
+          "note": "monomethyl lysine was searched only as the combined propionyl+methyl state (+70.041865)"
+        },
+        "values": [
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": "NT=Methyl;AC=UNIMOD:34;TA=K;MT=Variable",
+            "to": "NT=Propionyl+Methyl;CF=H(6)C(4)O;TA=K;MT=Variable",
+            "cells": 12
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "e8eb18e7a46ee1dbed75d5ea21759d506a323f89b696119619ade8e9feaa68eb",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.6905,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.25,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8333,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8966,
+          "reserved.not_available": 0.1111
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "30a9452e431fad6a8e382e3420a137e918b4d011d083a1a6d79bbf5455705ae6",
+        "evidence_sha256": "1678bae515a75aa44d187181b11943e4fe91a519384f3c8ec61d0d6b9969c938"
+      },
+      "note": "PR review finding: combined propionyl+methyl lysine written as a user-defined modification"
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T21:22:36Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3f6101e",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e8eb18e7a46ee1dbed75d5ea21759d506a323f89b696119619ade8e9feaa68eb",
+      "sha256_after": "e8eb18e7a46ee1dbed75d5ea21759d506a323f89b696119619ade8e9feaa68eb",
+      "evidence_sha256": "1678bae515a75aa44d187181b11943e4fe91a519384f3c8ec61d0d6b9969c938",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "b6caf39725cb53454e8972c2067767e5d10324e862c841ed305311cf9bee7f37",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows 1-12",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "ancestry",
+            "location": "characteristics[ancestry category] (absent), Ctrl rows 1-3 and 7-9",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "e8eb18e7a46ee1dbed75d5ea21759d506a323f89b696119619ade8e9feaa68eb",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.6905,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.25,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8333,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8966,
+          "reserved.not_available": 0.1111
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "30a9452e431fad6a8e382e3420a137e918b4d011d083a1a6d79bbf5455705ae6",
+        "evidence_sha256": "1678bae515a75aa44d187181b11943e4fe91a519384f3c8ec61d0d6b9969c938"
+      }
     }
   ]
 }

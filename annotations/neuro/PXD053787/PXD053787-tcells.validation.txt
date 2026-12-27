@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD053787-tcells.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only
+WARNING: Term: PHA-L and IL-2 expansion in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD053787-tcells.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD053787-tcells.sdrf.tsv -t2
+PROCESSING: PXD053787-tcells.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[sample group]']
+Conditions (2): dict_keys(['Homo sapiens|blood|T cell|1|normal|cell|PHA-L and IL-2 expansion|not available|not available|activated T lymphocytes', 'Homo sapiens|blood|T cell|2|normal|cell|PHA-L and IL-2 expansion|not available|not available|activated T lymphocytes'])
+Files per condition: dict_values([1, 1])
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 2 times.
+SUCCESS (WARNINGS=1): PXD053787-tcells.sdrf.tsv
+exit 0
+6
+$ sdrf-tools rules PXD053787-tcells.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD053787-tcells.sdrf.tsv --record evidence/pride.json --accession PXD053787-tcells
+PXD053787-tcells: 1 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [cell line]
+exit 0

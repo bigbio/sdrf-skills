@@ -1,0 +1,564 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD005240",
+  "artifact": "PXD005240-bottomup.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T14:30:55Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "e5c5eba54da0593d9d4f4cb66869d306fbf086f7bf290010001e040c6d07a2ab",
+      "evidence_sha256": "a3cb31f6085e11f1433bb16c73bf61ac4f94d8929156a76f5526c5de2fc6d412"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:42:06Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g082186a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e5c5eba54da0593d9d4f4cb66869d306fbf086f7bf290010001e040c6d07a2ab",
+      "sha256_after": "e5c5eba54da0593d9d4f4cb66869d306fbf086f7bf290010001e040c6d07a2ab",
+      "evidence_sha256": "a3cb31f6085e11f1433bb16c73bf61ac4f94d8929156a76f5526c5de2fc6d412",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "9013cd2d0bf7a1a66d60abadacfcc0a6d2b4256822a2f8622bbb5fb93bdc2254",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[dissociation method], rows for Ubiq3ATriggered, Gel3VivoUb, inVivo3_InGel, inVivo3_InGel_narrow, Fasp_SDEA_Rab_8ul, Fasp_SDEA_Rab_8ul_160706120708",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[fragment mass tolerance] (and missing comment[precursor mass tolerance]), the 3 Fasp_SDEA_Rab rows; manifest limitation",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "comment[instrument] and PXD005240 evidence claim",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism",
+            "location": "characteristics[organism], 3 FASP rows",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T16:45:24Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g40141da",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "e5c5eba54da0593d9d4f4cb66869d306fbf086f7bf290010001e040c6d07a2ab",
+      "sha256_after": "ba057670a2dc3d579ebb2949b13fd1dbdb75dc0c04d94425353874c4af56c041",
+      "evidence_sha256": "ad5496c3000b495d6fd65a541c5c18ac81290ff7c8da39c6a762529d2d13c382",
+      "changes": {
+        "columns": [
+          "characteristics[sample material]",
+          "comment[dissociation method]",
+          "comment[precursor mass tolerance]",
+          "comment[fragment mass tolerance]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 48,
+        "runs": [
+          "160704_FS1_TC_FlorianBonn_Ubiq1B_ETD_160705060638.raw",
+          "160630_FS1_TC_FlorianBonn_Ubiq3ATriggered.raw",
+          "160704_FS1_TC_FlorianBonn_Gel3VivoUb_160707151240.raw",
+          "160711_FS1_TC_FB_inVivo3_InGel.raw",
+          "160711_FS1_TC_FB_inVivo3_InGel_narrow.raw",
+          "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul.raw",
+          "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul_160706120708.raw",
+          "1607011_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_TargettedETD.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[sample material]",
+            "from": "SdeA and Rab33b ubiquitination sample, monoubiquitin depleted, FASP digest",
+            "to": "SdeA (Legionella pneumophila) and Rab33b ubiquitination sample, monoubiquitin depleted, FASP digest",
+            "cells": 3,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul_160706120708.raw",
+              "1607011_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_TargettedETD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "material-fasp"
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "occurrence": 0,
+            "from": "NT=electron transfer dissociation;AC=MS:1000598",
+            "to": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+            "cells": 6,
+            "runs": [
+              "160630_FS1_TC_FlorianBonn_Ubiq3ATriggered.raw",
+              "160704_FS1_TC_FlorianBonn_Gel3VivoUb_160707151240.raw",
+              "160711_FS1_TC_FB_inVivo3_InGel.raw",
+              "160711_FS1_TC_FB_inVivo3_InGel_narrow.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul_160706120708.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "dissociation"
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "occurrence": 1,
+            "header": true,
+            "from": null,
+            "to": "comment[dissociation method]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "dissociation"
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "occurrence": 1,
+            "from": null,
+            "to": "NT=electron transfer dissociation;AC=MS:1000598",
+            "cells": 6,
+            "runs": [
+              "160630_FS1_TC_FlorianBonn_Ubiq3ATriggered.raw",
+              "160704_FS1_TC_FlorianBonn_Gel3VivoUb_160707151240.raw",
+              "160711_FS1_TC_FB_inVivo3_InGel.raw",
+              "160711_FS1_TC_FB_inVivo3_InGel_narrow.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul_160706120708.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "dissociation"
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "occurrence": 1,
+            "from": null,
+            "to": "not applicable",
+            "cells": 2,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_Ubiq1B_ETD_160705060638.raw",
+              "1607011_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_TargettedETD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "dissociation"
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "occurrence": 2,
+            "header": true,
+            "from": null,
+            "to": "comment[dissociation method]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "dissociation"
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "occurrence": 2,
+            "from": null,
+            "to": "not applicable",
+            "cells": 7,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_Ubiq1B_ETD_160705060638.raw",
+              "160630_FS1_TC_FlorianBonn_Ubiq3ATriggered.raw",
+              "160704_FS1_TC_FlorianBonn_Gel3VivoUb_160707151240.raw",
+              "160711_FS1_TC_FB_inVivo3_InGel.raw",
+              "160711_FS1_TC_FB_inVivo3_InGel_narrow.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul.raw",
+              "1607011_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_TargettedETD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "dissociation"
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "occurrence": 2,
+            "from": null,
+            "to": "NT=collision-induced dissociation;AC=MS:1000133",
+            "cells": 1,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul_160706120708.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "dissociation"
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "header": true,
+            "from": null,
+            "to": "comment[precursor mass tolerance]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "prectol"
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": null,
+            "to": "not available",
+            "cells": 5,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_Ubiq1B_ETD_160705060638.raw",
+              "160630_FS1_TC_FlorianBonn_Ubiq3ATriggered.raw",
+              "160704_FS1_TC_FlorianBonn_Gel3VivoUb_160707151240.raw",
+              "160711_FS1_TC_FB_inVivo3_InGel.raw",
+              "160711_FS1_TC_FB_inVivo3_InGel_narrow.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "prectol"
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": null,
+            "to": "10 ppm",
+            "cells": 3,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul_160706120708.raw",
+              "1607011_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_TargettedETD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "prectol"
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": "not available",
+            "to": "10 ppm",
+            "cells": 3,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul_160706120708.raw",
+              "1607011_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_TargettedETD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "fragtol"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": "not available",
+            "to": "not applicable",
+            "cells": 3,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul_160706120708.raw",
+              "1607011_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_TargettedETD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": "not available",
+            "to": "not applicable",
+            "cells": 3,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul_160706120708.raw",
+              "1607011_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_TargettedETD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": "not available",
+            "to": "not applicable",
+            "cells": 3,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul_160706120708.raw",
+              "1607011_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_TargettedETD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "mods"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": "not available",
+            "to": "not applicable",
+            "cells": 3,
+            "runs": [
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul.raw",
+              "160704_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_8ul_160706120708.raw",
+              "1607011_FS1_TC_FlorianBonn_Fasp_SDEA_Rab_TargettedETD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "mods"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "ba057670a2dc3d579ebb2949b13fd1dbdb75dc0c04d94425353874c4af56c041",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8113,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.3958,
+          "reanalysis.identification": 0.375,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9091,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.88,
+          "reserved.not_available": 0.0809
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "e4e976a5177fa744b445627fab145a495fc9bc4023aa71d6b22c9ce83110a69e",
+        "evidence_sha256": "ad5496c3000b495d6fd65a541c5c18ac81290ff7c8da39c6a762529d2d13c382"
+      },
+      "note": "Round-1 repairs checked against all raw scan filters and trailers of the files, deposited search settings and identification table. Built with work/build_bottomup.py (dissociation method repeated, one column per method)."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T16:46:08Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb58a8b9",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "ba057670a2dc3d579ebb2949b13fd1dbdb75dc0c04d94425353874c4af56c041",
+      "sha256_after": "ba057670a2dc3d579ebb2949b13fd1dbdb75dc0c04d94425353874c4af56c041",
+      "evidence_sha256": "d8295c3032746131170ccc614d8fd0246a3dc4ab763f78b6477897da75dedb9d",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "ba057670a2dc3d579ebb2949b13fd1dbdb75dc0c04d94425353874c4af56c041",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8113,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.3958,
+          "reanalysis.identification": 0.375,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9091,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.88,
+          "reserved.not_available": 0.0809
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "063af67f138e659332c929aecafc704c146369a2c30f82a0d3174995179bce22",
+        "evidence_sha256": "d8295c3032746131170ccc614d8fd0246a3dc4ab763f78b6477897da75dedb9d"
+      },
+      "note": "Manifest only: two claim value lists brought in line with the revised SDRF."
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:15:01Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g699af79",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "ba057670a2dc3d579ebb2949b13fd1dbdb75dc0c04d94425353874c4af56c041",
+      "sha256_after": "ba057670a2dc3d579ebb2949b13fd1dbdb75dc0c04d94425353874c4af56c041",
+      "evidence_sha256": "d8295c3032746131170ccc614d8fd0246a3dc4ab763f78b6477897da75dedb9d",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "d8a70d683b7472447c966fb2ccd62619d3591b97a9a51f13938526bc22d7fda7",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "dissociation_cardinality",
+            "location": "comment[dissociation method], three repeated columns, rows 1-8",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "modifications",
+            "location": "comment[modification parameters] (4 columns), Fasp_SDEA_Rab rows 6-8",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "PXD005240-bottomup.evidence.json limitations",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

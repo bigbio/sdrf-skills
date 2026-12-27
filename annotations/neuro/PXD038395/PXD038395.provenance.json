@@ -1,0 +1,403 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD038395",
+  "artifact": "PXD038395.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T18:35:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g6bcd028",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "7f37229cbcbcb1cf4be6c3e2f426b0738abc3314241522b7b78daa5b5ac14a7a",
+      "evidence_sha256": "bfacf53b030525020555c074cb6ba7748eafdc6bd5352f6ec978558da546d2e7"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T19:20:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g09cb67a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "7f37229cbcbcb1cf4be6c3e2f426b0738abc3314241522b7b78daa5b5ac14a7a",
+      "sha256_after": "7f37229cbcbcb1cf4be6c3e2f426b0738abc3314241522b7b78daa5b5ac14a7a",
+      "evidence_sha256": "bfacf53b030525020555c074cb6ba7748eafdc6bd5352f6ec978558da546d2e7",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "555b8409dee15ccbfebd1b617f25dc1341ee51d0b1305bcd569b3fcef8ab8abe",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "organism_part",
+            "location": "characteristics[organism part] all rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease] all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate] TUN-05 and TUN+LM-05 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[treatment] rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "dissociation",
+            "location": "comment[dissociation method], comment[collision energy]",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T19:58:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7e29704",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "7f37229cbcbcb1cf4be6c3e2f426b0738abc3314241522b7b78daa5b5ac14a7a",
+      "sha256_after": "b5380d12555028610bbe63851d5a7b825d487e65860bba06fbd27da9747e76a0",
+      "evidence_sha256": "e972cfb83964f3140ad1950e3d3ea7c8fb499cd6293ba71c1e3730d544a91ae5",
+      "changes": {
+        "columns": [
+          "characteristics[organism part]",
+          "characteristics[disease]",
+          "characteristics[treatment]",
+          "comment[collision energy]",
+          "factor value[treatment]"
+        ],
+        "cells_changed": 1230,
+        "runs": [
+          "Lumos_cortical_FP01.raw",
+          "Lumos_cortical_FP02.raw",
+          "Lumos_cortical_FP03.raw",
+          "Lumos_cortical_FP04.raw",
+          "Lumos_cortical_FP05.raw",
+          "Lumos_cortical_FP06.raw",
+          "Lumos_cortical_FP07.raw",
+          "Lumos_cortical_FP08.raw",
+          "Lumos_cortical_FP09.raw",
+          "Lumos_cortical_FP10.raw",
+          "Lumos_cortical_FP11.raw",
+          "Lumos_cortical_FP12.raw",
+          "Lumos_cortical_FP13.raw",
+          "Lumos_cortical_FP14.raw",
+          "Lumos_cortical_FP15.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[organism part]",
+            "from": "cerebral cortex",
+            "to": "arm skin",
+            "cells": 270,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c4"
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "not available",
+            "to": "alpha 1-antitrypsin deficiency",
+            "cells": 270,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c5"
+            }
+          },
+          {
+            "column": "characteristics[treatment]",
+            "from": "tunicamycin",
+            "to": "100 nM tunicamycin for 4 days",
+            "cells": 75,
+            "runs": [
+              "Lumos_cortical_FP01.raw",
+              "Lumos_cortical_FP02.raw",
+              "Lumos_cortical_FP03.raw",
+              "Lumos_cortical_FP04.raw",
+              "Lumos_cortical_FP05.raw",
+              "Lumos_cortical_FP06.raw",
+              "Lumos_cortical_FP07.raw",
+              "Lumos_cortical_FP08.raw",
+              "Lumos_cortical_FP09.raw",
+              "Lumos_cortical_FP10.raw",
+              "Lumos_cortical_FP11.raw",
+              "Lumos_cortical_FP12.raw",
+              "Lumos_cortical_FP13.raw",
+              "Lumos_cortical_FP14.raw",
+              "Lumos_cortical_FP15.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "characteristics[treatment]",
+            "from": "tunicamycin and L-Moses",
+            "to": "12.5 uM L-Moses and 100 nM tunicamycin",
+            "cells": 75,
+            "runs": [
+              "Lumos_cortical_FP01.raw",
+              "Lumos_cortical_FP02.raw",
+              "Lumos_cortical_FP03.raw",
+              "Lumos_cortical_FP04.raw",
+              "Lumos_cortical_FP05.raw",
+              "Lumos_cortical_FP06.raw",
+              "Lumos_cortical_FP07.raw",
+              "Lumos_cortical_FP08.raw",
+              "Lumos_cortical_FP09.raw",
+              "Lumos_cortical_FP10.raw",
+              "Lumos_cortical_FP11.raw",
+              "Lumos_cortical_FP12.raw",
+              "Lumos_cortical_FP13.raw",
+              "Lumos_cortical_FP14.raw",
+              "Lumos_cortical_FP15.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "characteristics[treatment]",
+            "from": "L-Moses",
+            "to": "12.5 uM L-Moses for 6 days",
+            "cells": 60,
+            "runs": [
+              "Lumos_cortical_FP01.raw",
+              "Lumos_cortical_FP02.raw",
+              "Lumos_cortical_FP03.raw",
+              "Lumos_cortical_FP04.raw",
+              "Lumos_cortical_FP05.raw",
+              "Lumos_cortical_FP06.raw",
+              "Lumos_cortical_FP07.raw",
+              "Lumos_cortical_FP08.raw",
+              "Lumos_cortical_FP09.raw",
+              "Lumos_cortical_FP10.raw",
+              "Lumos_cortical_FP11.raw",
+              "Lumos_cortical_FP12.raw",
+              "Lumos_cortical_FP13.raw",
+              "Lumos_cortical_FP14.raw",
+              "Lumos_cortical_FP15.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": "32 NCE",
+            "to": "32 NCE;50 NCE",
+            "cells": 270,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "factor value[treatment]",
+            "from": "tunicamycin",
+            "to": "100 nM tunicamycin for 4 days",
+            "cells": 75,
+            "runs": [
+              "Lumos_cortical_FP01.raw",
+              "Lumos_cortical_FP02.raw",
+              "Lumos_cortical_FP03.raw",
+              "Lumos_cortical_FP04.raw",
+              "Lumos_cortical_FP05.raw",
+              "Lumos_cortical_FP06.raw",
+              "Lumos_cortical_FP07.raw",
+              "Lumos_cortical_FP08.raw",
+              "Lumos_cortical_FP09.raw",
+              "Lumos_cortical_FP10.raw",
+              "Lumos_cortical_FP11.raw",
+              "Lumos_cortical_FP12.raw",
+              "Lumos_cortical_FP13.raw",
+              "Lumos_cortical_FP14.raw",
+              "Lumos_cortical_FP15.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "factor value[treatment]",
+            "from": "tunicamycin and L-Moses",
+            "to": "12.5 uM L-Moses and 100 nM tunicamycin",
+            "cells": 75,
+            "runs": [
+              "Lumos_cortical_FP01.raw",
+              "Lumos_cortical_FP02.raw",
+              "Lumos_cortical_FP03.raw",
+              "Lumos_cortical_FP04.raw",
+              "Lumos_cortical_FP05.raw",
+              "Lumos_cortical_FP06.raw",
+              "Lumos_cortical_FP07.raw",
+              "Lumos_cortical_FP08.raw",
+              "Lumos_cortical_FP09.raw",
+              "Lumos_cortical_FP10.raw",
+              "Lumos_cortical_FP11.raw",
+              "Lumos_cortical_FP12.raw",
+              "Lumos_cortical_FP13.raw",
+              "Lumos_cortical_FP14.raw",
+              "Lumos_cortical_FP15.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "factor value[treatment]",
+            "from": "L-Moses",
+            "to": "12.5 uM L-Moses for 6 days",
+            "cells": 60,
+            "runs": [
+              "Lumos_cortical_FP01.raw",
+              "Lumos_cortical_FP02.raw",
+              "Lumos_cortical_FP03.raw",
+              "Lumos_cortical_FP04.raw",
+              "Lumos_cortical_FP05.raw",
+              "Lumos_cortical_FP06.raw",
+              "Lumos_cortical_FP07.raw",
+              "Lumos_cortical_FP08.raw",
+              "Lumos_cortical_FP09.raw",
+              "Lumos_cortical_FP10.raw",
+              "Lumos_cortical_FP11.raw",
+              "Lumos_cortical_FP12.raw",
+              "Lumos_cortical_FP13.raw",
+              "Lumos_cortical_FP14.raw",
+              "Lumos_cortical_FP15.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "rejected"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Organism part is tissue of origin; disease from Cellosaurus; doses added. Replicate 5 kept: the deposited labelling sheet names it; recorded as an uncertainty."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T20:52:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge2d118f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b5380d12555028610bbe63851d5a7b825d487e65860bba06fbd27da9747e76a0",
+      "sha256_after": "b5380d12555028610bbe63851d5a7b825d487e65860bba06fbd27da9747e76a0",
+      "evidence_sha256": "e972cfb83964f3140ad1950e3d3ea7c8fb499cd6293ba71c1e3730d544a91ae5",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "5a11bcc53e7e91ef7f3e7dbd56793dd106f25d08a7e3a13abf21d3def366f368",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "collision_energy",
+            "location": "comment[collision energy] all rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

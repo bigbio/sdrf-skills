@@ -1,0 +1,435 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD021880.sdrf.tsv",
+ "dataset": "PXD021880",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "mqh",
+   "kind": "search-output",
+   "location": "evidence/search/mqpar-h2o2.xml"
+  },
+  {
+   "id": "mql",
+   "kind": "search-output",
+   "location": "evidence/search/mqpar-let7c.xml"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/ (headers and method blocks of the 19 raw files listed in evidence/files.json)"
+  },
+  {
+   "id": "abs",
+   "kind": "publication",
+   "location": "PMID:33398173 doi:10.1038/s41594-020-00537-7 (abstract only)"
+  },
+  {
+   "id": "cello",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_0470"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/README.adoc"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name all rows",
+   "value": "N2a_<set>_<n>",
+   "source_ids": [
+    "files",
+    "mqh",
+    "mql"
+   ],
+   "evidence": "one source per raw file; MaxQuant experiment names give the group and replicate number. The mqpar files list the runs as ZXX-* (e.g. ZXX-H2O2-1.raw), not by the deposited h2o2-*/let7c-* names; they are matched by the name suffix"
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "cello"
+   ],
+   "evidence": "mouse"
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism part] all rows",
+   "value": "peripheral nervous system",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Neuro-2a derived-from site"
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[cell type] all rows",
+   "value": "neural crest derived neuroblast",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "neuroblastoma line of neural crest origin"
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-n",
+   "source_ids": [
+    "files",
+    "mqh",
+    "mql"
+   ],
+   "evidence": "replicate number in the file name"
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[disease] all rows",
+   "value": "neuroblastoma",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "disease of the line"
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[material type] all rows",
+   "value": "cell line",
+   "source_ids": [
+    "cello",
+    "pride"
+   ],
+   "evidence": "Neuro-2a"
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[treatment] h2o2-*.raw rows",
+   "value": "hydrogen peroxide | not applicable",
+   "source_ids": [
+    "files",
+    "mqh",
+    "pride"
+   ],
+   "evidence": "H2O2 file names (H2O2 rows) and NC as their untreated control; PRIDE keyword 'h2o2'"
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[enrichment process] all rows",
+   "value": "sample enrichment",
+   "source_ids": [
+    "pride",
+    "mqh",
+    "mql"
+   ],
+   "evidence": "PRIDE: enriched proteins in TDP-43 aggregates; let-7c set is a bead pull-down by file name (inferred)"
+  },
+  {
+   "id": "c10",
+   "location": "characteristics[strain or breed] all rows",
+   "value": "A/J",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "strain of origin"
+  },
+  {
+   "id": "c11",
+   "location": "characteristics[sex] all rows",
+   "value": "male",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "sex of the line"
+  },
+  {
+   "id": "c12",
+   "location": "characteristics[cell line] all rows",
+   "value": "Neuro-2a",
+   "source_ids": [
+    "pride",
+    "cello"
+   ],
+   "evidence": "PRIDE keyword 'Mouse n2a'"
+  },
+  {
+   "id": "c13",
+   "location": "characteristics[cellosaurus accession] all rows",
+   "value": "CVCL_0470",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "record"
+  },
+  {
+   "id": "c14",
+   "location": "characteristics[cellosaurus name] all rows",
+   "value": "Neuro-2a",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "record"
+  },
+  {
+   "id": "c15",
+   "location": "characteristics[sample group] all rows",
+   "value": "H2O2-treated | untreated control | let-7c pull-down | negative control | beads-only control",
+   "source_ids": [
+    "files",
+    "mqh",
+    "mql"
+   ],
+   "evidence": "file and experiment names"
+  },
+  {
+   "id": "c16",
+   "location": "characteristics[sample material] all rows",
+   "value": "TDP-43-containing aggregates | bead pull-downs",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "INFERRED from PRIDE data protocol and file names; no full text available"
+  },
+  {
+   "id": "c17",
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one assay per raw file"
+  },
+  {
+   "id": "c18",
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS dataset"
+  },
+  {
+   "id": "c19",
+   "location": "comment[data file] all rows",
+   "value": "19 raw files",
+   "source_ids": [
+    "files",
+    "mqh",
+    "mql"
+   ],
+   "evidence": "the 19 deposited raw files; the two mqpar files list them as ZXX-* (e.g. ZXX-IeF7c-1.raw), matched to the deposited h2o2-*/let7c-* names by suffix"
+  },
+  {
+   "id": "c20",
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "version"
+  },
+  {
+   "id": "c21",
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, vertebrates, cell-lines",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates"
+  },
+  {
+   "id": "c22",
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-annotate v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "version"
+  },
+  {
+   "id": "c23",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "DDA method blocks"
+  },
+  {
+   "id": "c24",
+   "location": "comment[instrument] all rows",
+   "value": "Q Exactive HF",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "raw header and PRIDE: Q Exactive HF (protocol text says Q-Exactive)"
+  },
+  {
+   "id": "c25",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "mqh",
+    "mql"
+   ],
+   "evidence": "MaxQuant enzyme Trypsin/P or Trypsin"
+  },
+  {
+   "id": "c26",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "mqh",
+    "mql"
+   ],
+   "evidence": "LFQ, no isobaric or SILAC labels"
+  },
+  {
+   "id": "c27",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "no fractionation"
+  },
+  {
+   "id": "c28",
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "HCD"
+  },
+  {
+   "id": "c29",
+   "location": "comment[collision energy] all rows",
+   "value": "27 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "method block"
+  },
+  {
+   "id": "c30",
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "mqh",
+    "mql"
+   ],
+   "evidence": "MaxQuant main search peptide tolerance"
+  },
+  {
+   "id": "c31",
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "20 ppm",
+   "source_ids": [
+    "mqh",
+    "mql"
+   ],
+   "evidence": "MaxQuant 1.5.2.8 FTMS MS/MS tolerance"
+  },
+  {
+   "id": "c32",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Oxidation M and Acetyl protein N-term variable",
+   "source_ids": [
+    "mqh",
+    "mql"
+   ],
+   "evidence": "mqpar modifications"
+  },
+  {
+   "id": "c33",
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "orbitrap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "method block"
+  },
+  {
+   "id": "c34",
+   "location": "comment[acquisition date] all rows",
+   "value": "2017-10-02 to 2018-01-04",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "header creation time"
+  },
+  {
+   "id": "c35",
+   "location": "factor value[sample group] all rows",
+   "value": "mirrors characteristics[sample group]",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "study variable"
+  },
+  {
+   "id": "c36",
+   "location": "characteristics[treatment] let7c-*.raw rows",
+   "value": "not available",
+   "source_ids": [
+    "files",
+    "mql",
+    "pride"
+   ],
+   "evidence": "mqpar-let7c, file names and the PRIDE record do not say whether the input cells of the let-7c, negative-control and beads-only pull-downs were H2O2-treated or untreated"
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[treatment]",
+   "reason": "No readable source states the treatment of the cells used for the let-7c, negative-control and beads-only pull-downs.",
+   "candidate_sources": [
+    "full text of doi:10.1038/s41594-020-00537-7"
+   ]
+  },
+  {
+   "column": "characteristics[sample material]",
+   "reason": "Aggregate enrichment (H2O2 set) and bead pull-down (let-7c set) are inferred from file names and PRIDE text; only the abstract of the linked paper was readable.",
+   "candidate_sources": [
+    "full text of doi:10.1038/s41594-020-00537-7"
+   ]
+  },
+  {
+   "column": "characteristics[enrichment process]",
+   "reason": "Same inference.",
+   "candidate_sources": [
+    "full text of doi:10.1038/s41594-020-00537-7"
+   ]
+  }
+ ],
+ "limitations": [
+  "PRIDE links no publication; the paper was matched by title, authors and subject.",
+  "PRIDE quantificationMethods says spectrum counting while the deposited mqpar runs LFQ.",
+  "Replicate numbers come from file names.",
+  "The treatment of the let-7c pull-down input cells is not stated by any readable source.",
+  "Deposited raw names are matched to the ZXX-* names in the mqpar files by suffix."
+ ],
+ "unavailable": [
+  {
+   "location": "doi:10.1038/s41594-020-00537-7 full text",
+   "reason": "paywall",
+   "note": "no PMCID, no preprint found; publisher page returned an error and was not pursued"
+  }
+ ]
+}

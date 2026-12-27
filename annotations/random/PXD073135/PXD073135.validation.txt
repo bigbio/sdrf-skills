@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD073135.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD073135.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD073135.sdrf.tsv -t2
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[synthetic peptide]', 'characteristics[age]', 'characteristics[sex]']
+Conditions (7): dict_keys(['not available', 'purified hemoglobin protein digest', 'purified GAPDH protein digest', 'purified PRDX6 protein digest', 'conditioning run before the PARK7 digest fractions', 'purified PARK7 protein digest', 'synthetic peptide mix, 500 fmol'])
+Files per condition: dict_values([19, 15, 15, 15, 1, 15, 2])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 82 times.
+SUCCESS (WARNINGS=1): ../../PXD073135.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD073135.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+7 more)): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+- **BLOCKER** (organism-part, rows 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 (+49 more)): `not applicable` on Homo sapiens, a multicellular organism: give the anatomical part, or `multicellular organism` for whole organisms.
+exit 1
+$ sdrf-tools reconcile PXD073135.sdrf.tsv --record evidence/pride.json --accession PXD073135
+PXD073135: every annotated value agrees with the deposit record.
+exit 0

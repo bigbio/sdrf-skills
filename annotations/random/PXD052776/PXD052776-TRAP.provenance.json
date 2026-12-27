@@ -1,0 +1,173 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD052776",
+  "artifact": "PXD052776-TRAP.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T18:25:59Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g206610e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "2a405261d8e6ac9d10b473060d2c548f4ede383db3a5f5d4fcbcf5c5d5f3e1a4",
+      "evidence_sha256": "7623624a5361a3f7c4791c6f3f894d7b272c98ff2417599d5e03e695823ff853"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T18:33:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gf244bbc",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "2a405261d8e6ac9d10b473060d2c548f4ede383db3a5f5d4fcbcf5c5d5f3e1a4",
+      "sha256_after": "63721ba621e0029b5deec7f9c1c97fe76807b6525e71b075bf25776f747389c7",
+      "evidence_sha256": "0b5c74aad0a3f4c6057f10775d3929cad332d8e775fd9fbe56ff1fe8d9d4c5ac",
+      "changes": {
+        "columns": [
+          "characteristics[cell line]",
+          "characteristics[cellosaurus accession]",
+          "characteristics[cellosaurus name]",
+          "factor value[compound]",
+          "factor value[enrichment process]"
+        ],
+        "cells_changed": 40,
+        "runs": [
+          "20240307-TRAP-A1.raw",
+          "20240307-TRAP-A2.raw",
+          "20240307-TRAP-A3.raw",
+          "20240307-TRAP-A4.raw",
+          "20240307-TRAP-K-1.raw",
+          "20240307-TRAP-K-2.raw",
+          "20240307-TRAP-K-3.raw",
+          "20240307-TRAP-K-4.raw"
+        ],
+        "reason": {
+          "note": "structure check: purified run moved to its own file, constant or reserved-only factor columns and reserved-word cell line columns removed"
+        },
+        "values": [
+          {
+            "column": "characteristics[cell line]",
+            "header": true,
+            "from": "characteristics[cell line]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "characteristics[cell line]",
+            "from": "not applicable",
+            "to": null,
+            "cells": 8
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "header": true,
+            "from": "characteristics[cellosaurus accession]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "from": "not applicable",
+            "to": null,
+            "cells": 8
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "header": true,
+            "from": "characteristics[cellosaurus name]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "from": "not applicable",
+            "to": null,
+            "cells": 8
+          },
+          {
+            "column": "factor value[compound]",
+            "header": true,
+            "from": "factor value[compound]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "factor value[compound]",
+            "from": "not applicable",
+            "to": null,
+            "cells": 8
+          },
+          {
+            "column": "factor value[enrichment process]",
+            "header": true,
+            "from": "factor value[enrichment process]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "factor value[enrichment process]",
+            "from": "not applicable",
+            "to": null,
+            "cells": 8
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:33:32Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g6f3ac7c",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "63721ba621e0029b5deec7f9c1c97fe76807b6525e71b075bf25776f747389c7",
+      "sha256_after": "63721ba621e0029b5deec7f9c1c97fe76807b6525e71b075bf25776f747389c7",
+      "evidence_sha256": "0b5c74aad0a3f4c6057f10775d3929cad332d8e775fd9fbe56ff1fe8d9d4c5ac",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "4bac580746f920eb8871f8a31a8572b24243bdbc6aaa95ea5ec49a702fb38763",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "replicate",
+            "location": "characteristics[biological replicate] 1-4 and source name, rows 1-8",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "material_type",
+            "location": "characteristics[material type] rows 1-8",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest claim protein variant",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

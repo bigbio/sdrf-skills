@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "4fcf107d88e3bb11e653a935738f98e07934ff967da8c3906c6ea87f53c0781c",
+ "artifact_sha256": "d7bbb9b9d437293d5a4b0f57b5d46a0e0ea8f7a2d9095c5cc9fd35677b3450d0",
  "schema_version": 1,
  "artifact": "PXD085146-dia.sdrf.tsv",
  "dataset": "PXD085146",
@@ -42,7 +42,7 @@
    "source_ids": [
     "xlsx"
    ],
-   "evidence": "Condition column of the file-to-sample sheet; replicate numbers for DIA follow sheet order."
+   "evidence": "Condition column of the file-to-sample sheet. The trailing number follows sheet order and only keeps names distinct; it is not a sourced replicate number."
   },
   {
    "location": "characteristics[organism] all rows",
@@ -177,15 +177,6 @@
     "xlsx"
    ],
    "evidence": "\"24h 1..48h 3\" (supernatant); \"NMG low/phys 24h/72h\" (treated cells). Controls have no time in the sheet."
-  },
-  {
-   "location": "characteristics[biological replicate] all rows",
-   "value": "1..n per condition",
-   "source_ids": [
-    "xlsx",
-    "pride"
-   ],
-   "evidence": "Mastermix number; supernatant replicate 1-3; treated cells numbered in sheet order (6 per condition)."
   },
   {
    "location": "assay name all rows",
@@ -360,7 +351,7 @@
   "Age and sex of the tissue donors of the mastermixes are not stated in this deposit.",
   "Only one of 30 .d.rar files was read (TIM0007004); DIA date is given for that file only. Its DIA windows cover 400-1001 m/z with 1/K0 0.7-1.4, while the PRIDE protocol says 450-1100 and 0.1-1.2; window limits are taken from that run.",
   "DIA modifications rest on an ambiguous sentence about Spectronaut factory settings; Acetyl (Protein N-term) is not listed because the text names oxidation as the variable modification. The .sne file could not be parsed.",
-  "Treated-cell replicate numbers follow sheet order; whether they are independent biological replicates is not stated.",
+  "Open question: whether the 6 runs per treated-cell condition are independent biological replicates. No replicate number is given in the file-to-sample sheet, and the '(n= 3 per each group)' of the PRIDE protocol refers to the TR8TY8 supernatant only; no publication is linked. The deposited Spectronaut .sne (3.4 GB) was only read in part (first 2 MB and last 3 MB) and no condition setup was found there. characteristics[biological replicate] is therefore left out; by the specification rule for an absent column each distinct source name then reads as a distinct biological sample, which is equally unconfirmed. The trailing number of the source names follows sheet order.",
   "Carbamidomethyl is listed for the NMG mastermixes although their preparation (alkylation) is not described in this deposit.",
   "The deposit is split into three SDRFs (tissue mastermixes, TR8TY8 granules, treated SH-SY5Y cells) because it mixes DDA and DIA runs and tissue and cell-line samples."
  ]

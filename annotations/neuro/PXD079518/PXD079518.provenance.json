@@ -1,0 +1,304 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD079518",
+  "artifact": "PXD079518.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T02:56:27Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gd0a059e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "e05c0d7b7512abbaf6258ec6e56095aa3764bae1c799f37e605947d54d9b23f8",
+      "evidence_sha256": "8bd84e0ffceba6f5180ca6061876007c48cdc82dfd956462544efa816c8be81f"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T04:55:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gb86dc9d",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e05c0d7b7512abbaf6258ec6e56095aa3764bae1c799f37e605947d54d9b23f8",
+      "sha256_after": "e05c0d7b7512abbaf6258ec6e56095aa3764bae1c799f37e605947d54d9b23f8",
+      "evidence_sha256": "8bd84e0ffceba6f5180ca6061876007c48cdc82dfd956462544efa816c8be81f",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "343a8a23014b4fb3c3ee577ccb8a7b0561868ae12c0a95cd45415bcad69e1cad",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "sample_assignment",
+            "location": "row pro_24minDIA_13_rep.raw: source name, parent sample, biological replicate (and the replicate number of pro_24minDIA_14.raw)",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_naming",
+            "location": "source name of the six pho_ rows",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T05:01:20Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g8db167b",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "e05c0d7b7512abbaf6258ec6e56095aa3764bae1c799f37e605947d54d9b23f8",
+      "sha256_after": "363b7bd6f5d206c7d13be42e05a341f5e22e7604abf8a8078588670c73af4912",
+      "evidence_sha256": "e131ed9fbebf60b6ff8c57c716fb73f2b6699aecdff81e3a053701cf536b25ca",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[biological replicate]",
+          "characteristics[parent sample]",
+          "comment[technical replicate]"
+        ],
+        "cells_changed": 16,
+        "runs": [
+          "pro_24minDIA_9.raw",
+          "pro_24minDIA_10.raw",
+          "pro_24minDIA_11.raw",
+          "pro_24minDIA_12.raw",
+          "pro_24minDIA_13.raw",
+          "pro_24minDIA_14.raw",
+          "pro_24minDIA_13_rep.raw",
+          "pho_24minDIA_9.raw",
+          "pho_24minDIA_10.raw",
+          "pho_24minDIA_11.raw",
+          "pho_24minDIA_12.raw",
+          "pho_24minDIA_13.raw",
+          "pho_24minDIA_14.raw"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "Syna-7",
+            "to": "Syna-5",
+            "cells": 1,
+            "runs": [
+              "pro_24minDIA_13_rep.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "rep-vial"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "4",
+            "to": "2",
+            "cells": 1,
+            "runs": [
+              "pro_24minDIA_13_rep.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "bio-rep"
+            }
+          },
+          {
+            "column": "characteristics[parent sample]",
+            "from": "Syna-7",
+            "to": "Syna-5",
+            "cells": 1,
+            "runs": [
+              "pro_24minDIA_13_rep.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "rep-vial"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "header": true,
+            "from": null,
+            "to": "comment[technical replicate]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "tech-rep"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 12,
+            "runs": [
+              "pro_24minDIA_9.raw",
+              "pro_24minDIA_10.raw",
+              "pro_24minDIA_11.raw",
+              "pro_24minDIA_12.raw",
+              "pro_24minDIA_13.raw",
+              "pro_24minDIA_14.raw",
+              "pho_24minDIA_9.raw",
+              "pho_24minDIA_10.raw",
+              "pho_24minDIA_11.raw",
+              "pho_24minDIA_12.raw",
+              "pho_24minDIA_13.raw",
+              "pho_24minDIA_14.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "tech-rep"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "2",
+            "cells": 1,
+            "runs": [
+              "pro_24minDIA_13_rep.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "tech-rep"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "deferred"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "363b7bd6f5d206c7d13be42e05a341f5e22e7604abf8a8078588670c73af4912",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8974,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9189,
+          "reserved.not_available": 0.0476
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "937554ed38faa2dda12ca3f3a83badfedbffb0f40faf3f4590ab7423c032e2d0",
+        "evidence_sha256": "e131ed9fbebf60b6ff8c57c716fb73f2b6699aecdff81e3a053701cf536b25ca"
+      },
+      "note": "pro_24minDIA_13_rep reassigned from Syna-7 to technical replicate 2 of Syna-5 (same vial R:B1). Finding 1:1 (-phospho source names) kept as documented limitation."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:05:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g185f302",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "363b7bd6f5d206c7d13be42e05a341f5e22e7604abf8a8078588670c73af4912",
+      "sha256_after": "363b7bd6f5d206c7d13be42e05a341f5e22e7604abf8a8078588670c73af4912",
+      "evidence_sha256": "e131ed9fbebf60b6ff8c57c716fb73f2b6699aecdff81e3a053701cf536b25ca",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "4ba35f3a4545052123e5a62e10b4dd917c7a3ee9153777aa8c45585264e9ca25",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "conflict_record",
+            "location": "evidence manifest, claim rep-vial: conflict.status (source name / parent sample of pro_24minDIA_13_rep.raw)",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_naming",
+            "location": "source name of the six pho_ rows",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "unavailable_source",
+            "location": "evidence manifest: unavailable list",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+$ parse_sdrf validate-sdrf -s PXD052776-purified.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD052776-purified.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD052776-purified.sdrf.tsv -t2
+PROCESSING: PXD052776-purified.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[compound]', 'characteristics[protein variant]', 'characteristics[sample material]']
+Conditions (1): dict_keys(['Homo sapiens|not applicable|not applicable|1|not applicable|synthetic|not applicable|not available|not applicable|not applicable|not applicable|ALDOA-K147 lactylated|purified ALDOA-147Klac protein'])
+Files per condition: dict_values([1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 1 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 1 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1 times.
+SUCCESS (WARNINGS=3): PXD052776-purified.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD052776-purified.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD052776-purified.sdrf.tsv --record evidence/pride.json --accession PXD052776
+PXD052776: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD052776-purified.evidence.json
+PXD052776-purified.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD052776-purified.sdrf.tsv PXD052776-purified.evidence.json
+Manifest covers every column with a value (18 column(s)).
+
+exit code: 0
+
+$ sdrf-tools provenance append PXD052776-purified.sdrf.tsv --step annotate --actor-kind agent --actor-name sdrf-annotate --role producer --model claude-sonnet-5-6
+PXD052776-purified.provenance.json: entries[0] annotate by sdrf-annotate (producer), sha256 39ad242b89ea
+
+exit code: 0
+
+$ sdrf-tools review-gate track PXD052776-purified.sdrf.tsv --cwd /home/user/sdrf-skills
+PXD052776-purified.sdrf.tsv
+
+exit code: 0
+

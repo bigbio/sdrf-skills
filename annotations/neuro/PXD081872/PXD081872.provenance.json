@@ -1,0 +1,320 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD081872",
+  "artifact": "PXD081872.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T18:01:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g5d2371f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "84fd6306d9dbe352bb791055cf458a9c68219d514478e0fd7dcf32e03d39c724",
+      "evidence_sha256": "a0bdf92eb46bc6a8089f3718fb0bf9dc8216118eb5df19acf5cad168c2d498b8"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T18:54:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g60c507f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "84fd6306d9dbe352bb791055cf458a9c68219d514478e0fd7dcf32e03d39c724",
+      "sha256_after": "84fd6306d9dbe352bb791055cf458a9c68219d514478e0fd7dcf32e03d39c724",
+      "evidence_sha256": "a0bdf92eb46bc6a8089f3718fb0bf9dc8216118eb5df19acf5cad168c2d498b8",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "b8de4c2904639248438434809aea413895a79dc7a67ca9fc9653b933efd0c65d",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "Fig4_WT_B12_1_20-2.raw, -3.raw, -4.raw: source name, biological and technical replicate",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "Fig1_WT_noB12.raw, Fig1_F583S_noB12.raw, FigS3_B12_HCD.raw: source name, biological replicate, technical replicate",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest comment[instrument] conflict and sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T19:00:27Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g07fd120",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "84fd6306d9dbe352bb791055cf458a9c68219d514478e0fd7dcf32e03d39c724",
+      "sha256_after": "4cb8b6de5807068b39816ec9e562885bb47296dec7cdd8cbe223f1666dfc85cf",
+      "evidence_sha256": "87e015d498b6be17eaa6e4f332fbdb05563c6734dfa61b0f5048375869b5d811",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[biological replicate]",
+          "comment[technical replicate]"
+        ],
+        "cells_changed": 23,
+        "runs": [
+          "Fig1_WT_noB12.raw",
+          "Fig1_F583S_noB12.raw",
+          "FigS3_B12_HCD.raw",
+          "Fig4_WT_B12_1_1-2.raw",
+          "Fig4_WT_B12_1_1-3.raw",
+          "Fig4_WT_B12_1_5-3.raw",
+          "Fig4_WT_B12_1_5-4.raw",
+          "Fig4_WT_B12_1_5-5.raw",
+          "Fig4_WT_B12_1_5-6.raw",
+          "Fig4_WT_B12_1_20-4.raw",
+          "Fig4_WT_B12_1_20-3.raw"
+        ],
+        "reason": {
+          "finding": {
+            "entry": 1,
+            "finding": 1
+          }
+        },
+        "values": [
+          {
+            "column": "source name",
+            "from": "E6AP_WT_rep2_B12_1to5",
+            "to": "E6AP_WT_rep3_B12_1to5",
+            "cells": 2,
+            "runs": [
+              "Fig4_WT_B12_1_5-5.raw",
+              "Fig4_WT_B12_1_5-6.raw"
+            ]
+          },
+          {
+            "column": "source name",
+            "from": "E6AP_WT_rep3_B12_1to1",
+            "to": "E6AP_WT_rep2_B12_1to1",
+            "cells": 2,
+            "runs": [
+              "Fig4_WT_B12_1_1-2.raw",
+              "Fig4_WT_B12_1_1-3.raw"
+            ]
+          },
+          {
+            "column": "source name",
+            "from": "E6AP_WT_rep3_B12_1to5",
+            "to": "E6AP_WT_rep2_B12_1to5",
+            "cells": 2,
+            "runs": [
+              "Fig4_WT_B12_1_5-3.raw",
+              "Fig4_WT_B12_1_5-4.raw"
+            ]
+          },
+          {
+            "column": "source name",
+            "from": "E6AP_F583S_rep3_B12_1to0",
+            "to": "E6AP_F583S_Fig1_B12_1to0",
+            "cells": 1,
+            "runs": [
+              "Fig1_F583S_noB12.raw"
+            ]
+          },
+          {
+            "column": "source name",
+            "from": "E6AP_WT_rep1_B12_1to0",
+            "to": "E6AP_WT_Fig1_B12_1to0",
+            "cells": 1,
+            "runs": [
+              "Fig1_WT_noB12.raw"
+            ]
+          },
+          {
+            "column": "source name",
+            "from": "E6AP_WT_rep1_B12_1to10",
+            "to": "E6AP_WT_FigS3_B12_1to10",
+            "cells": 1,
+            "runs": [
+              "FigS3_B12_HCD.raw"
+            ]
+          },
+          {
+            "column": "source name",
+            "from": "E6AP_WT_rep2_B12_1to20",
+            "to": "E6AP_WT_rep3_B12_1to20",
+            "cells": 1,
+            "runs": [
+              "Fig4_WT_B12_1_20-3.raw"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": "2",
+            "cells": 4,
+            "runs": [
+              "Fig4_WT_B12_1_1-2.raw",
+              "Fig4_WT_B12_1_1-3.raw",
+              "Fig4_WT_B12_1_5-3.raw",
+              "Fig4_WT_B12_1_5-4.raw"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": "3",
+            "cells": 3,
+            "runs": [
+              "Fig4_WT_B12_1_5-5.raw",
+              "Fig4_WT_B12_1_5-6.raw",
+              "Fig4_WT_B12_1_20-3.raw"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "4",
+            "cells": 1,
+            "runs": [
+              "Fig1_WT_noB12.raw"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "5",
+            "cells": 1,
+            "runs": [
+              "FigS3_B12_HCD.raw"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": "4",
+            "cells": 1,
+            "runs": [
+              "Fig1_F583S_noB12.raw"
+            ]
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": "2",
+            "to": "1",
+            "cells": 2,
+            "runs": [
+              "FigS3_B12_HCD.raw",
+              "Fig4_WT_B12_1_20-4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": "1",
+            "to": "2",
+            "cells": 1,
+            "runs": [
+              "Fig4_WT_B12_1_20-3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T19:20:45Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g09cb67a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "4cb8b6de5807068b39816ec9e562885bb47296dec7cdd8cbe223f1666dfc85cf",
+      "sha256_after": "4cb8b6de5807068b39816ec9e562885bb47296dec7cdd8cbe223f1666dfc85cf",
+      "evidence_sha256": "87e015d498b6be17eaa6e4f332fbdb05563c6734dfa61b0f5048375869b5d811",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "4d0425b262c7ead7d0ade9d99149cee9521552042050e1d3e9815940faa717ba",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "source name, characteristics[biological replicate], comment[technical replicate] rows Fig4_WT_B12_1_1-2/-3, 1_5-3/-4/-5/-6, 1_20-2/-3/-4",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[dissociation method] 48 MS1-only rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest claim c24, claim c30 and limitations",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

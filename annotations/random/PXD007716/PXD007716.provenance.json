@@ -1,0 +1,165 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD007716",
+  "artifact": "PXD007716.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T18:21:28Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g206610e",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "0ac4f923e77a19bb7a6a1abcc05b5eeb14c9b06183216ac5c2c167e17243695f",
+      "evidence_sha256": "6cb9ea2b795b546b9962b97529bac7a5a6b965c1054d436e3d335dd4ee37ede8"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:28:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ga38f233",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0ac4f923e77a19bb7a6a1abcc05b5eeb14c9b06183216ac5c2c167e17243695f",
+      "sha256_after": "0ac4f923e77a19bb7a6a1abcc05b5eeb14c9b06183216ac5c2c167e17243695f",
+      "evidence_sha256": "6cb9ea2b795b546b9962b97529bac7a5a6b965c1054d436e3d335dd4ee37ede8",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "a06b257b2eb98c804a93755230b35f52751c6913a32cb6dd0228ad8e36361c17",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "material_type",
+            "location": "characteristics[material type] row 1",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_material",
+            "location": "characteristics[sample material]; limitations",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[collision energy] row 1",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "claim c6-1",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T20:43:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga8804fd",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "0ac4f923e77a19bb7a6a1abcc05b5eeb14c9b06183216ac5c2c167e17243695f",
+      "sha256_after": "079036fbedc8f9d442993913ef4dacb7913127b58049f3a347251bec3b1587ec",
+      "evidence_sha256": "feda048b89af599a6ecd6cc9db7b340533d67a684e118acd5e5935bf1d327e57",
+      "changes": {
+        "columns": [
+          "characteristics[material type]",
+          "comment[collision energy]"
+        ],
+        "cells_changed": 2,
+        "runs": [
+          "264_R13P5.RAW"
+        ],
+        "values": [
+          {
+            "column": "characteristics[material type]",
+            "from": "synthetic",
+            "to": "not applicable",
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c12-1"
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "header": true,
+            "from": null,
+            "to": "comment[collision energy]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c7-2"
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": null,
+            "to": "35% NCE",
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c7-2"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Round-1 review repair. BLOCKED: without the unsupported material type synthetic the organism-part curation rule fails on a recombinant protein preparation."
+    }
+  ]
+}

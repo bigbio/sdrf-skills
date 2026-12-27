@@ -1,0 +1,405 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/neuro/PXD079518/PXD079518.sdrf.tsv",
+ "dataset": "PXD079518",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD079518"
+  },
+  {
+   "id": "design",
+   "kind": "search-output",
+   "location": "evidence/Pro_Experimental_Design.csv and evidence/Pho_Experimental_Design.csv (https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD079518/)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD079518/<data file> (header range read: first 1.5 MB of all 13 files for sequence-row vial position, method file name and creation time; embedded instrument method settings of pro_24minDIA_9, pro_24minDIA_13_rep, pho_24minDIA_9)"
+  },
+  {
+   "id": "prmat",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD079518/pro_pr_matrix.xlsx and pho_pr_matrix.tsv"
+  },
+  {
+   "id": "pgmat",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD079518/pro_pg_matrix.xlsx"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics (SDRF-Proteomics 2.0.0 templates)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Macaca fascicularis",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "organisms and sample protocol: cynomolgus macaque (NCBITaxon:9541)"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "cerebral cortex",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Sample protocol: fresh cynomolgus macaque cortical tissue; description: cerebral cortex"
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "organism part",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Cortical tissue fraction"
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "synaptosome-enriched fraction",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Sample protocol: synaptosome-enriched pellet, 15,000 x g, Synaptic Protein Extraction Reagent Kit"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "normal",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Description: normal brain aging in primates; no disease reported (PATO:0000461)"
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Animals are 7-11 and 21-27 years old, both adult age ranges (inferred from the ages)"
+  },
+  {
+   "location": "characteristics[age] and factor value[age] rows of Syna-1..Syna-3",
+   "value": "7Y-11Y",
+   "source_ids": [
+    "pride",
+    "design"
+   ],
+   "evidence": "Description: young (7-11 years); design Label SynaYoung for Syna-1..3. Group range, not individual ages"
+  },
+  {
+   "location": "characteristics[age] and factor value[age] rows of Syna-4..Syna-6",
+   "value": "21Y-27Y",
+   "source_ids": [
+    "pride",
+    "design"
+   ],
+   "evidence": "Description: aged (21-27 years); design Label SynaOld for Syna-4..6 (and for DIA_13_rep). Group range, not individual ages",
+   "id": "age-old"
+  },
+  {
+   "location": "source name and characteristics[parent sample] all rows except pro_24minDIA_13_rep.raw",
+   "value": "Syna-1..Syna-6",
+   "source_ids": [
+    "design"
+   ],
+   "evidence": "Design Sample.Name per File.Name (DIA_9..DIA_14), applied to pro_/pho_24minDIA_<n>.raw. Phosphopeptide-enriched preparations carry the suffix -phospho as their own source name",
+   "id": "sample-map"
+  },
+  {
+   "location": "source name and characteristics[parent sample] row pro_24minDIA_13_rep.raw",
+   "value": "Syna-5",
+   "source_ids": [
+    "design",
+    "raw",
+    "pgmat"
+   ],
+   "evidence": "Raw header sequence row: pro_24minDIA_13_rep was injected from vial R:B1, the vial of pro_24minDIA_13 (Syna-5); the other proteome runs each have their own position (R:A9-A12, B1, B2), and it was acquired last (23:58, after pro_24minDIA_14 at 23:31). Corroboration only: DIA_13 and DIA_13_rep are the closest pair of the seven protein-group profiles (r=0.990, median absolute deviation of centred log2 ratios 0.13, next pair 0.25). The design sheet says Syna-7, a name that occurs nowhere else",
+   "id": "rep-vial",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "design",
+      "value": "Syna-7",
+      "locator": "Pro_Experimental_Design.csv, line DIA_13_rep"
+     },
+     {
+      "source_id": "raw",
+      "value": "Syna-5",
+      "locator": "sequence-row vial position R:B1 in pro_24minDIA_13_rep.raw and pro_24minDIA_13.raw"
+     },
+     {
+      "source_id": "pgmat",
+      "value": "Syna-5",
+      "locator": "pro_pg_matrix.xlsx columns DIA_13 and DIA_13_rep"
+     }
+    ],
+    "chosen": "Syna-5",
+    "rejected": [
+     {
+      "source_id": "design",
+      "value": "Syna-7"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved",
+    "note": "A fact about this dataset speaks against the design sheet: the run labelled _rep was injected from the same vial as DIA_13. The phospho design sheet lists only Syna-1 to Syna-6. The submitter can confirm."
+   }
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1 and 2",
+   "source_ids": [
+    "raw",
+    "design"
+   ],
+   "evidence": "pro_24minDIA_13_rep.raw is the second injection (2) of the vial of pro_24minDIA_13.raw (1); every other run is the single injection of its preparation (1)",
+   "id": "tech-rep"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "design",
+    "raw"
+   ],
+   "evidence": "Numbering within the age group of the samples; both injections of Syna-5 keep number 2",
+   "id": "bio-rep"
+  },
+  {
+   "location": "characteristics[enrichment process] pho_ rows",
+   "value": "enrichment of phosphorylated protein",
+   "source_ids": [
+    "pride",
+    "design"
+   ],
+   "evidence": "Phosphoproteomics runs (pho_ files, Pho design; phospho search in data protocol); EFO:0010806"
+  },
+  {
+   "location": "assay name and comment[data file] all rows",
+   "value": "file names",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "13 raw files of the PRIDE file list"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "NT=Orbitrap Astral;AC=MS:1003378",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Method block: Orbitrap Astral Method Summary; PRIDE instruments agree"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "prmat"
+   ],
+   "evidence": "Protocol says only \"enzymatic digestion\". 98% or more of precursor sequences in both precursor matrices end in K or R, about half each, the tryptic rule of the search"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "299 x 2 m/z DIA windows in the method; data protocol: DIA mode"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Method: HCD Collision Energies (%) = 25"
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "25% NCE",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Method: Collision Energy Type Normalized, 25"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "NT=asymmetric track lossless time-of-flight analyzer;AC=MS:1003379",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "DIA scan Detector Type = Astral"
+  },
+  {
+   "location": "comment[scan window lower limit] all rows",
+   "value": "380",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Precursor MassRange (m/z) = 380-980"
+  },
+  {
+   "location": "comment[scan window upper limit] all rows",
+   "value": "980",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Precursor MassRange (m/z) = 380-980"
+  },
+  {
+   "location": "comment[isolation window width] all rows",
+   "value": "2",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "Isolation Window (m/z) = 2, no overlap"
+  },
+  {
+   "location": "comment[ms1 scan range] all rows",
+   "value": "380m/z-980m/z",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "MS1 Scan Range (m/z) = 380-980"
+  },
+  {
+   "location": "comment[ms2 scan range] all rows",
+   "value": "150m/z-2000m/z",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "DIA Scan Range (m/z) = 150-2000"
+  },
+  {
+   "location": "comment[modification parameters] all rows: Carbamidomethyl, Oxidation",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed and NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "pride",
+    "prmat"
+   ],
+   "evidence": "Data protocol for both searches; UniMod:4 and UniMod:35 in both precursor matrices"
+  },
+  {
+   "location": "comment[modification parameters] pro_ rows: Acetyl",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "pride",
+    "prmat"
+   ],
+   "evidence": "Data protocol: variable N terminal acetylation; UniMod:1 in pro_pr_matrix"
+  },
+  {
+   "location": "comment[modification parameters] pho_ rows: Acetyl",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "prmat",
+    "pride"
+   ],
+   "evidence": "377 precursors of pho_pr_matrix carry UniMod:1; the data protocol does not list it for the phospho search"
+  },
+  {
+   "location": "comment[modification parameters] pho_ rows: Phospho",
+   "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+   "source_ids": [
+    "pride",
+    "prmat"
+   ],
+   "evidence": "Phospho search: Phospho (79.966331, STY); UniMod:21 in pho_pr_matrix"
+  },
+  {
+   "location": "comment[acquisition date] pro_ rows",
+   "value": "2025-11-26",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Raw header creation time 2025-11-26 (instrument clock/UTC) for all seven pro_ files"
+  },
+  {
+   "location": "comment[acquisition date] pho_ rows",
+   "value": "2025-11-27",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Raw header creation time 2025-11-27 for all six pho_ files"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF-Proteomics 2.0.0"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, vertebrates, dia-acquisition",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Template selection"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool used"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "No labelling in protocol; one sample per run"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "No fractionation reported; the second injection of Syna-5 is a technical replicate, not a fraction"
+  }
+ ],
+ "limitations": [
+  "No publication is linked in PRIDE and none was found by Europe PMC title search; sex, strain and individual ages are not reported.",
+  "The enzyme is not named in the record; Trypsin is taken from the peptide C-termini of the search result. A Lys-C plus trypsin digest cannot be excluded.",
+  "Proteome and phosphoproteome preparations of one sample have distinct source names (suffix -phospho), because the row coordinate cannot hold both under one name; characteristics[parent sample] links them. Whether both came from the same protein digest is not stated beyond the shared Sample.Name.",
+  "Precursor and fragment mass tolerances of the DIA-NN 1.8.1 searches are not reported; the two tolerance columns are left out (convert-openms rejects a reserved word there).",
+  "The result matrices also contain columns DIA_1 to DIA_8, for which no raw file is deposited.",
+  "Acquisition settings were read from three raw headers (two pro_, one pho_); the other ten are assumed to share them, as all 13 headers name the same method file within their set. The pro_ method uses FAIMS CV -42, the pho_ method has no FAIMS, although the data protocol states FAIMS -42 V.",
+  "Lookup sdrf-tools curated was not used (403); the local clone of sdrf-annotated-datasets and the campaign check showed no existing annotation."
+ ],
+ "uncertainties": [
+  {
+   "column": "source name",
+   "reason": "pro_24minDIA_13_rep.raw is annotated as a second injection of Syna-5 (same vial), although Pro_Experimental_Design.csv names it Syna-7. The submitter should confirm.",
+   "candidate_sources": [
+    "submitter"
+   ]
+  }
+ ],
+ "artifact_sha256": "363b7bd6f5d206c7d13be42e05a341f5e22e7604abf8a8078588670c73af4912"
+}

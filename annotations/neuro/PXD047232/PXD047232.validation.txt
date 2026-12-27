@@ -1,0 +1,37 @@
+$ parse_sdrf validate-sdrf -s PXD047232.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only
+WARNING: Term: SARS-CoV-2 NSP3 mutant control peptide in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: SARS-CoV-2 NSP3 wild-type peptide in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD047232.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD047232.sdrf.tsv -t2
+PROCESSING: ../../PXD047232.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]']
+Conditions (8): dict_keys(['YFP control|not applicable', 'YFP-NSP3 cytosolic fragment|not applicable', 'YFP-FXR1|SARS-CoV-2 NSP3 mutant control peptide', 'YFP-FXR1|SARS-CoV-2 NSP3 wild-type peptide', 'UBAP2L-Venus|SARS-CoV-2 NSP3 mutant control peptide', 'UBAP2L-Venus|SARS-CoV-2 NSP3 wild-type peptide', 'YFP-FXR1|not applicable', 'YFP-FXR1 I304N|not applicable'])
+Files per condition: dict_values([8, 4, 4, 4, 4, 4, 4, 2])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 34 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 34 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 34 times.
+SUCCESS (WARNINGS=3): ../../PXD047232.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD047232.sdrf.tsv --record evidence/pride.json --files work/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 (+14 more)): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+exit 1
+$ sdrf-tools reconcile PXD047232.sdrf.tsv --record evidence/pride.json --accession PXD047232
+PXD047232: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 20 of 34 run names mark a control arm, but every row asserts 'cervical adenocarcinoma'  [20210414_TIMS3_nLC14_JKD_FaCO_60min_50ng_CoronaIP_AF42J_ctr_1_B1_1_2624]
+exit 1
+$ sdrf-tools schema-check --schema evidence-manifest PXD047232.evidence.json
+PXD047232.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD047232.sdrf.tsv PXD047232.evidence.json
+Manifest covers every column with a value (28 column(s)).
+exit 0

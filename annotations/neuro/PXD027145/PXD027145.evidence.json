@@ -1,0 +1,422 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD027145.sdrf.tsv",
+ "dataset": "PXD027145",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "be81218104161adecbdc4940ac25032e451d23144566aeac962907096e3364be"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "7f77d953098c44054334e5f779b8e23945ec07e1ea8fae9dca29752e2577f694"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "dc1fb32836ef52ba9672eb0da9901c7b5453c3d129cd8e360e253b96a5921cd6"
+  },
+  {
+   "id": "supp3",
+   "kind": "supplementary",
+   "location": "evidence/supp/mmc3.xlsx",
+   "sha256": "90f6228a31ee8a25b3c12137daf4c56270027edeedcd0882458b1ce4ba77060e"
+  },
+  {
+   "id": "mqpar",
+   "kind": "search-output",
+   "location": "evidence/deposit/txt/mqpar.xml",
+   "sha256": "0448b05203dc3cf6fab4023ee77a5045b841636e1cb64213c31aae47664644d2"
+  },
+  {
+   "id": "mqpar_ph",
+   "kind": "search-output",
+   "location": "evidence/deposit/search__mqpar.xml",
+   "sha256": "371ac0b324a3ba782ecd2be308cfacf5168b24503cca8ce82fdd69b1c3ec391b"
+  },
+  {
+   "id": "pep",
+   "kind": "search-output",
+   "location": "evidence/deposit/txt/peptides.txt",
+   "sha256": "5f083ed59ebfc21e292f6411db16266fe4dc485d74d719a71f9773187d7cf3cb"
+  },
+  {
+   "id": "check",
+   "kind": "search-output",
+   "location": "work/channel_check.py",
+   "sha256": "49399cbb45d101139a2c51ae0eaae4afc08b6c0eb38140d2f09a0a1a32093cbe"
+  },
+  {
+   "id": "rawTQ",
+   "kind": "raw-file",
+   "location": "work/method_TQ.txt",
+   "sha256": "e6d9538d8bb0a000549e6110a7c19b587b2223d0978e4aa2e7dd59bf72e044d4"
+  },
+  {
+   "id": "rawTP",
+   "kind": "raw-file",
+   "location": "work/method_TPST.txt",
+   "sha256": "732ae67d77a4de673f01dff77d92f5f97431f9f28687e37ffb785cf8cbc1eb42"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name all rows",
+   "value": "sham_/MCAO_ x total/phospho",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Three biological replicates each of sham and MCAO; 5% of the labelled pool for proteome (TQ runs), 95% for phosphoproteome (TPST runs). Total and phospho aliquots get separate source names."
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Organism of the record; C57BL/6J mice."
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism part] all rows",
+   "value": "hippocampus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Title and methods: hippocampus."
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Three biological replicate pools per group. The numbering follows channel order and is arbitrary."
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[pooled sample] all rows",
+   "value": "pooled",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "3-4 hippocampi pooled per replicate."
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[disease] rows with sham_ / MCAO_",
+   "value": "brain ischemia / normal",
+   "source_ids": [
+    "paper",
+    "supp3",
+    "pep",
+    "check"
+   ],
+   "evidence": "MCAO 2 h (brain ischemia, MONDO:0005299) versus sham. Which channels are which: recomputing the protein ratios from the deposited TMT reporter intensities (peptides.txt, paper formula) over all 20 three-versus-three splits reproduces Supplemental Table S2 M2h/Sham ratios only with reporter indices 3,4,5 (TMT129-131) as MCAO (r=0.97, median |log2 error| 0.002; next best r=0.42).",
+   "locators": {
+    "supp3": "mmc3.xlsx, sheet M2h vs Sham_Qall_protein_list",
+    "check": "work/channel_check.py"
+   }
+  },
+  {
+   "id": "c7",
+   "location": "comment[label] all rows",
+   "value": "TMT126-TMT131",
+   "source_ids": [
+    "mqpar",
+    "mqpar_ph",
+    "check"
+   ],
+   "evidence": "TMT6plex isobaric labels in both MaxQuant configurations."
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Frozen hippocampus ground to powder."
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Adult P56 mice were used for the proteomics; P14 mice served as immature controls in functional experiments only."
+  },
+  {
+   "id": "c10",
+   "location": "characteristics[strain or breed] all rows",
+   "value": "C57BL/6J",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "C57BL/6J mice."
+  },
+  {
+   "id": "c11",
+   "location": "characteristics[sex] all rows",
+   "value": "male",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "C57BL/6J male mice."
+  },
+  {
+   "id": "c12",
+   "location": "characteristics[age] all rows",
+   "value": "53D-59D",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Postnatal day 56 +/- 3."
+  },
+  {
+   "id": "c13",
+   "location": "characteristics[enrichment process] rows with _total / _phospho",
+   "value": "not applicable / enrichment of phosphorylated protein",
+   "source_ids": [
+    "paper",
+    "pride",
+    "mqpar_ph",
+    "files"
+   ],
+   "evidence": "TPST runs are the phosphopeptide-enriched fraction (IMAC in the paper; searched with Phospho(STY)); TQ runs are the unenriched proteome. The PRIDE protocol describes antibody beads instead of IMAC; either way phosphopeptides were enriched."
+  },
+  {
+   "id": "c14",
+   "location": "factor value[disease] all rows",
+   "value": "mirrors characteristics[disease]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Sham versus MCAO comparison."
+  },
+  {
+   "id": "c15",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "paper",
+    "rawTQ",
+    "rawTP"
+   ],
+   "evidence": "Data-dependent method."
+  },
+  {
+   "id": "c16",
+   "location": "comment[instrument] all rows",
+   "value": "NT=Orbitrap Fusion;AC=MS:1002416",
+   "source_ids": [
+    "rawTQ",
+    "rawTP",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Raw headers name Orbitrap Fusion.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "Q Exactive Plus",
+      "locator": "Methods, LC-MS/MS"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive",
+      "locator": "instruments"
+     },
+     {
+      "source_id": "rawTQ",
+      "value": "NT=Orbitrap Fusion;AC=MS:1002416",
+      "locator": "embedded method header of Z8051TQ_1.raw"
+     },
+     {
+      "source_id": "rawTP",
+      "value": "NT=Orbitrap Fusion;AC=MS:1002416",
+      "locator": "embedded method header of Z8051TPST_1.raw"
+     }
+    ],
+    "chosen": "NT=Orbitrap Fusion;AC=MS:1002416",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw-file header is the direct record of the acquisition."
+   }
+  },
+  {
+   "id": "c17",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "pride",
+    "mqpar"
+   ],
+   "evidence": "Trypsin digestion; the MaxQuant search used the Trypsin/P specificity."
+  },
+  {
+   "id": "c18",
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "rawTQ",
+    "rawTP"
+   ],
+   "evidence": "ActivationType = HCD."
+  },
+  {
+   "id": "c19",
+   "location": "comment[collision energy] all rows",
+   "value": "35 NCE",
+   "source_ids": [
+    "rawTQ",
+    "rawTP",
+    "paper"
+   ],
+   "evidence": "Raw method: Collision Energy (%) = 35; the paper states NCE 28.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "rawTQ",
+      "value": "35 NCE"
+     },
+     {
+      "source_id": "paper",
+      "value": "28 NCE"
+     }
+    ],
+    "chosen": "35 NCE",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "28 NCE"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "c20",
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "mqpar",
+    "mqpar_ph",
+    "paper"
+   ],
+   "evidence": "mainSearchTol 4.5 ppm (first search 20); paper rounds to 5 ppm.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mqpar",
+      "value": "4.5 ppm"
+     },
+     {
+      "source_id": "paper",
+      "value": "5 ppm"
+     }
+    ],
+    "chosen": "4.5 ppm",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "5 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "c21",
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.02 Da",
+   "source_ids": [
+    "paper",
+    "mqpar"
+   ],
+   "evidence": "FTMS MS/MS tolerance 0.02 Da."
+  },
+  {
+   "id": "c22",
+   "location": "comment[reduction reagent] all rows",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "5 mM DTT."
+  },
+  {
+   "id": "c23",
+   "location": "comment[alkylation reagent] all rows",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "11 mM iodoacetamide."
+  },
+  {
+   "id": "c24",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl, TMT6plex K and N-term, Oxidation, Acetyl; Phospho on TPST rows; not applicable placeholder on TQ rows",
+   "source_ids": [
+    "mqpar",
+    "mqpar_ph"
+   ],
+   "evidence": "Deposited MaxQuant configurations."
+  },
+  {
+   "id": "c25",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1-18 (TQ), 1-8 (TPST)",
+   "source_ids": [
+    "mqpar",
+    "files"
+   ],
+   "evidence": "Fraction numbers as configured in MaxQuant."
+  },
+  {
+   "id": "c26",
+   "location": "comment[data file] all rows",
+   "value": "26 raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Deposited raw files."
+  }
+ ],
+ "limitations": [
+  "Sham/MCAO channel assignment is inferred by reproducing the supplementary protein ratios from the deposited reporter intensities; no deposited or published channel table exists. The order of replicates within a group is arbitrary.",
+  "The channel map is verified on the proteome runs; the phosphoproteome is assumed to use the same labelled pool (5%/95% split, paper).",
+  "Instrument and collision energy from the raw headers contradict the paper (Q Exactive Plus, NCE 28).",
+  "Paper states up to four missed cleavages; the deposited mqpar.xml files state 2.",
+  "Fractionation method of the 18 proteome and 8 phospho fractions is not stated."
+ ]
+}

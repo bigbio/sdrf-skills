@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD020739.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure PXD020739.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD020739.sdrf.tsv -t2
+PROCESSING: PXD020739.sdrf.tsv
+Factor columns: ['factor value[cannabis use]', 'factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (4): dict_keys(['cannabis user|normal', 'cannabis non-user|normal', 'cannabis user|schizophrenia', 'cannabis non-user|schizophrenia'])
+Files per condition: dict_values([5, 5, 5, 5])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 20 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 20 times.
+SUCCESS (WARNINGS=2): PXD020739.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools rules PXD020739.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+$ sdrf-tools reconcile PXD020739.sdrf.tsv --record evidence/pride.json --accession PXD020739
+PXD020739: every annotated value agrees with the deposit record.
+exit code: 0
+

@@ -1,0 +1,371 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD073417",
+  "artifact": "PXD073417-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T02:59:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7a2f48f",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "a6fdeee98aae5a03e9891c61d6c5ba2897072a5d6c9b70e63e562a915dfbb56f",
+      "evidence_sha256": "debd9d31721149f36581fb7877ea9887ca0aac45cf83391d95a5fdca3d8cc191"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T03:16:40Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7a2f48f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "a6fdeee98aae5a03e9891c61d6c5ba2897072a5d6c9b70e63e562a915dfbb56f",
+      "sha256_after": "a6fdeee98aae5a03e9891c61d6c5ba2897072a5d6c9b70e63e562a915dfbb56f",
+      "evidence_sha256": "debd9d31721149f36581fb7877ea9887ca0aac45cf83391d95a5fdca3d8cc191",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "3788da02a588c64f2302c0e5ded7bced2d825c86dad0f6139b2cfa77ee9c72df",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "genotype",
+            "location": "characteristics[genotype], [strain or breed], [disease], [sample group], factor value, source name; rows 7-1..9-3 (files 7-1.raw..9-3.raw)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sex",
+            "location": "characteristics[sex] rows 7-1..9-3",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T03:21:08Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g304b257",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "a6fdeee98aae5a03e9891c61d6c5ba2897072a5d6c9b70e63e562a915dfbb56f",
+      "sha256_after": "bd668b537349967306bdcde8b19385cbecc97a36be7ba428c0ef1503b5853f56",
+      "evidence_sha256": "50c93e396171cca61144d6bcef5d1b6d7807777e5f2a3c2021d6a9ae2a3c4eb8",
+      "changes": {
+        "columns": [
+          "characteristics[disease]",
+          "characteristics[strain or breed]",
+          "characteristics[genotype]",
+          "characteristics[sex]",
+          "factor value[genotype]",
+          "factor value[sample group]"
+        ],
+        "cells_changed": 32,
+        "runs": [
+          "7-1.raw",
+          "7-2.raw",
+          "7-3.raw",
+          "9-1.raw",
+          "9-2.raw",
+          "9-3.raw",
+          "X_DDA_S2-B4_1_229.d.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[disease]",
+            "from": "not available",
+            "to": "normal",
+            "cells": 3,
+            "runs": [
+              "9-1.raw",
+              "9-2.raw",
+              "9-3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "dis-1"
+            }
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "from": "not available",
+            "to": "w1118",
+            "cells": 3,
+            "runs": [
+              "9-1.raw",
+              "9-2.raw",
+              "9-3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "strain-1"
+            }
+          },
+          {
+            "column": "characteristics[genotype]",
+            "from": "not available",
+            "to": "Appl[d]",
+            "cells": 3,
+            "runs": [
+              "7-1.raw",
+              "7-2.raw",
+              "7-3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "geno-1"
+            }
+          },
+          {
+            "column": "characteristics[genotype]",
+            "from": "not available",
+            "to": "w1118",
+            "cells": 3,
+            "runs": [
+              "9-1.raw",
+              "9-2.raw",
+              "9-3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "geno-2"
+            }
+          },
+          {
+            "column": "characteristics[sex]",
+            "from": "not applicable",
+            "to": "pooled",
+            "cells": 6,
+            "runs": [
+              "7-1.raw",
+              "7-2.raw",
+              "7-3.raw",
+              "9-1.raw",
+              "9-2.raw",
+              "9-3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "sex-1"
+            }
+          },
+          {
+            "column": "factor value[genotype]",
+            "header": true,
+            "from": null,
+            "to": "factor value[genotype]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "fv-1"
+            }
+          },
+          {
+            "column": "factor value[genotype]",
+            "from": null,
+            "to": "Appl[d]",
+            "cells": 3,
+            "runs": [
+              "7-1.raw",
+              "7-2.raw",
+              "7-3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "fv-1"
+            }
+          },
+          {
+            "column": "factor value[genotype]",
+            "from": null,
+            "to": "w1118",
+            "cells": 3,
+            "runs": [
+              "9-1.raw",
+              "9-2.raw",
+              "9-3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "fv-1"
+            }
+          },
+          {
+            "column": "factor value[genotype]",
+            "from": null,
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "X_DDA_S2-B4_1_229.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "fv-1"
+            }
+          },
+          {
+            "column": "factor value[sample group]",
+            "header": true,
+            "from": "factor value[sample group]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "genotype replaces the internal study group label as compared factor"
+            }
+          },
+          {
+            "column": "factor value[sample group]",
+            "from": "Orbitrap study group Fly=7",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "7-1.raw",
+              "7-2.raw",
+              "7-3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "genotype replaces the internal study group label as compared factor"
+            }
+          },
+          {
+            "column": "factor value[sample group]",
+            "from": "Orbitrap study group Fly=9",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "9-1.raw",
+              "9-2.raw",
+              "9-3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "genotype replaces the internal study group label as compared factor"
+            }
+          },
+          {
+            "column": "factor value[sample group]",
+            "from": "DDA master mix for library",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "X_DDA_S2-B4_1_229.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "genotype replaces the internal study group label as compared factor"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0
+        },
+        {
+          "entry": 1,
+          "finding": 1
+        }
+      ],
+      "note": "Groups 7/9 annotated Appl[d]/w1118, derived from the authors' 7/9 comparison label and Appl protein absence in group 7."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T03:25:53Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g304b257",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "bd668b537349967306bdcde8b19385cbecc97a36be7ba428c0ef1503b5853f56",
+      "sha256_after": "bd668b537349967306bdcde8b19385cbecc97a36be7ba428c0ef1503b5853f56",
+      "evidence_sha256": "50c93e396171cca61144d6bcef5d1b6d7807777e5f2a3c2021d6a9ae2a3c4eb8",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "feff235a782f6f8ed4638f78cdc1407a984dadf760da6d65652c8bd595f9e347",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "genotype",
+            "location": "characteristics[genotype], [strain or breed], [disease], factor value[genotype]; rows 7-1..9-3 (files 7-1.raw..9-3.raw)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sources",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

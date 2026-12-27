@@ -1,0 +1,501 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD037684.sdrf.tsv",
+ "artifact_sha256": "73c9c5190902d415097553ae963e2a8a3f97d6edaa7781123db10b86e8194642",
+ "dataset": "PXD037684",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC9792365 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "s1fig",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9792365.1/mmc8.pdf (Supplemental Figure S1)"
+  },
+  {
+   "id": "s1tab",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9792365.1/mmc9.docx (Supplemental Table S1)"
+  },
+  {
+   "id": "dataS1",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9792365.1/mmc1.xlsx (abundance headers F1-F3 <channel>_HC/PD/MP; PeptideTable Modifications)"
+  },
+  {
+   "id": "dataS2",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9792365.1/mmc2.xlsx (z-score headers <channel>(Set n)_HC/PD)"
+  },
+  {
+   "id": "dataS4",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9792365.1/mmc4.xlsx (replication abundance headers, PeptideTable Modifications)"
+  },
+  {
+   "id": "dataS5",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9792365.1/mmc5.xlsx (replication z-score headers; Set2 has no 126)"
+  },
+  {
+   "id": "msfD",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/12/PXD037684/PD_SN_Discovery_Set1to3.msf (first 30 MB: StudyDefinition)"
+  },
+  {
+   "id": "msfV",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/12/PXD037684/PD_SN_Validation_Set1to2.msf (first 30 MB: StudyDefinition)"
+  },
+  {
+   "id": "rawD",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/12/PXD037684/PD_SN_Discovery_Set1_F01.raw (first 5 MB, embedded method)"
+  },
+  {
+   "id": "rawV",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/12/PXD037684/PD_SN_Validation_Set1_F01..F24.raw (first 5 MB each, embedded method)"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/12/PXD037684/(FileHeader of all 120 raw files; work/dates.json)"
+  },
+  {
+   "id": "rawV2",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/12/PXD037684/PD_SN_Validation_Set2_F01..F24.raw (first 5 MB each, embedded method)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-1272",
+   "value": "<cohort>_<HC|PD>_set<n>_TMT<channel>; discovery_master_pool_set<n>; replication_HC_reference_set<n>",
+   "source_ids": [
+    "dataS1",
+    "dataS2",
+    "dataS4",
+    "msfD",
+    "msfV"
+   ],
+   "evidence": "One source per TMT channel and set. Individual identities behind the channels are not published. The replication reference HC is one donor sample measured in both sets: it has one source name per run (replication_HC_reference_set1/_set2) because all rows of one data file must share one technical replicate, and is linked by characteristics[individual] = replication_HC_reference and biological replicate 1. The same applies to the discovery master pool (individual = pooled). So the replication has 10 HC source names for 9 HC donors."
+  },
+  {
+   "location": "characteristics[sample type] rows 1-1272",
+   "value": "study sample; reference sample (discovery TMT131C master pool; replication set2 TMT126)",
+   "source_ids": [
+    "paper",
+    "dataS1",
+    "msfV"
+   ],
+   "evidence": "Master pool channel; replication reference HC."
+  },
+  {
+   "location": "characteristics[organism] rows 1-1272",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Human autopsy SN."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-1272",
+   "value": "substantia nigra",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "SN tissue."
+  },
+  {
+   "location": "characteristics[material type] rows 1-1272",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Tissue lysate."
+  },
+  {
+   "location": "characteristics[disease] rows 1-1272",
+   "value": "Parkinson disease; normal; not applicable (master pool)",
+   "source_ids": [
+    "paper",
+    "dataS1",
+    "dataS2",
+    "dataS4",
+    "dataS5",
+    "msfD",
+    "s1fig"
+   ],
+   "evidence": "Discovery: TMT126-128C = HC, 129N-131N = PD, 131C = MP (Data S1/S2 headers, all three sets); replication 126-128C = HC, 129N-131 = PD (Data S4/S5 headers). PD group includes PD with dementia, LBD and mixed AD/PD cases (Table 1, Table S1)."
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-1272",
+   "value": "adult",
+   "source_ids": [
+    "paper",
+    "s1tab"
+   ],
+   "evidence": "All donors 25 years or older."
+  },
+  {
+   "location": "characteristics[age] rows 1-1272",
+   "value": "pooled (master pool rows); not available otherwise",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Per-donor ages are tabulated but not mapped to channels."
+  },
+  {
+   "location": "characteristics[individual] rows 1-1272",
+   "value": "per source; pooled; replication_HC_reference",
+   "source_ids": [
+    "dataS1",
+    "dataS4",
+    "paper",
+    "dataS5"
+   ],
+   "evidence": "Identifier of the channel source, not a donor ID. One HC sample was added to both replication sets as reference. The replication reference HC is one donor sample measured in both sets: it has one source name per run (replication_HC_reference_set1/_set2) because all rows of one data file must share one technical replicate, and is linked by characteristics[individual] = replication_HC_reference and biological replicate 1. The same applies to the discovery master pool (individual = pooled). So the replication has 10 HC source names for 9 HC donors."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-1272",
+   "value": "1-15 per discovery group; 1-10 replication PD; 1-9 replication HC; 1 for pool/reference",
+   "source_ids": [
+    "paper",
+    "dataS1",
+    "dataS4"
+   ],
+   "evidence": "Sequential within cohort and group."
+  },
+  {
+   "location": "characteristics[pooled sample] rows 1-1272",
+   "value": "not pooled; pooled (master pool)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "MP: equal protein amounts from all 30 discovery samples."
+  },
+  {
+   "location": "characteristics[cohort] rows 1-1272",
+   "value": "discovery; replication",
+   "source_ids": [
+    "paper",
+    "msfV"
+   ],
+   "evidence": "Validation_* raw files are the replication experiment (original names PD_SN_set3_F and SN_TMT_set4_F; matched by file size)."
+  },
+  {
+   "location": "factor value[disease] rows 1-1272",
+   "value": "same as characteristics[disease]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "PD versus HC comparison."
+  },
+  {
+   "location": "assay name rows 1-1272",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One assay per raw file."
+  },
+  {
+   "location": "technology type rows 1-1272",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "LC-MS/MS."
+  },
+  {
+   "location": "comment[technical replicate] rows 1-1272",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "One injection per fraction."
+  },
+  {
+   "location": "comment[data file] rows 1-1272",
+   "value": "120 raw files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "All RAW files of PRIDE."
+  },
+  {
+   "location": "comment[label] rows 1-1272",
+   "value": "TMT126..TMT131C (discovery 11-plex); TMT126..TMT131 (replication 10-plex)",
+   "source_ids": [
+    "paper",
+    "dataS1",
+    "dataS4",
+    "msfV"
+   ],
+   "evidence": "11-plex and 10-plex TMT."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-1272",
+   "value": "1-24",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "24 concatenated high-pH RP fractions per set; F01-F24."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-1272",
+   "value": "Data-Dependent Acquisition",
+   "source_ids": [
+    "paper",
+    "rawD",
+    "rawV"
+   ],
+   "evidence": "Top speed / top 8 DDA."
+  },
+  {
+   "location": "comment[instrument] rows 1-1272",
+   "value": "Orbitrap Fusion Lumos (discovery); Orbitrap Elite (replication)",
+   "source_ids": [
+    "paper",
+    "rawD",
+    "rawV"
+   ],
+   "evidence": "Raw method headers: Orbitrap Fusion Lumos, LTQ Orbitrap."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-1272",
+   "value": "Trypsin; Lys-C",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Lys-C then trypsin."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-1272",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "paper",
+    "rawD",
+    "rawV"
+   ],
+   "evidence": "HCD."
+  },
+  {
+   "location": "comment[collision energy] rows 1-1272",
+   "value": "35% NCE",
+   "source_ids": [
+    "rawD",
+    "rawV",
+    "paper"
+   ],
+   "evidence": "Embedded methods: HCD collision energy 35 (both instruments)."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-1272",
+   "value": "orbitrap",
+   "source_ids": [
+    "paper",
+    "rawD"
+   ],
+   "evidence": "MS2 in Orbitrap (50K Lumos, 30K Elite)."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-1272",
+   "value": "10 ppm",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Sequest HT search."
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-1272",
+   "value": "0.02 Da",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Sequest HT search."
+  },
+  {
+   "location": "comment[fractionation method] rows 1-1272",
+   "value": "High-pH reversed-phase chromatography (hpHRP)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Basic pH RPLC, 96 fractions concatenated into 24."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-1272",
+   "value": "Tris(2-carboxyethyl)phosphine (TCEP)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "10 mM TCEP."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-1272",
+   "value": "Chloroacetamide (ClAA)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "40 mM chloroacetamide."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-1272",
+   "value": "Carbamidomethyl C, TMT6plex K and N-term fixed; Oxidation M variable",
+   "source_ids": [
+    "paper",
+    "dataS1",
+    "dataS4",
+    "msfV"
+   ],
+   "evidence": "Methods; the only modifications in both deposited peptide tables are TMT6plex, Carbamidomethyl and Oxidation."
+  },
+  {
+   "location": "comment[ms1 scan range] rows of discovery files (1-792)",
+   "value": "350m/z-1600m/z",
+   "source_ids": [
+    "rawD",
+    "paper"
+   ],
+   "evidence": "Embedded method of one discovery file; differs from the Methods (300-1800).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "rawD",
+      "value": "350m/z-1600m/z"
+     },
+     {
+      "source_id": "paper",
+      "value": "300m/z-1800m/z"
+     }
+    ],
+    "chosen": "350m/z-1600m/z",
+    "status": "resolved",
+    "rule": "acquisition",
+    "note": "Discovery only; the embedded method is what ran.",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "300m/z-1800m/z"
+     }
+    ]
+   }
+  },
+  {
+   "location": "comment[acquisition date] rows 1-1272",
+   "value": "2018-12-07 to 2018-12-14 (discovery); 2015-01-06 to 2015-06-21 (replication)",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "Raw FileHeader creation time of each file."
+  },
+  {
+   "location": "comment[sample preparation batch] rows 1-1272",
+   "value": "<cohort> TMT set n",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "TMT sets."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-1272",
+   "value": "v2.0.0",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-1272",
+   "value": "NT=sdrf-skills;VV=v0.1.0",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Tool used."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-1272",
+   "value": "ms-proteomics v2.0.0; human v1.1.0",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Human MS study."
+  },
+  {
+   "id": "ms1-rep-set1",
+   "location": "comment[ms1 scan range] rows of replication set 1 files (793-1032)",
+   "value": "300m/z-1700m/z",
+   "source_ids": [
+    "rawV",
+    "paper"
+   ],
+   "evidence": "Embedded method of all 24 set 1 files: FTMS + p norm o(300.0-1700.0); Methods give 300-1700."
+  },
+  {
+   "id": "ms1-rep-set2",
+   "location": "comment[ms1 scan range] rows of replication set 2 files (1033-1272)",
+   "value": "350m/z-1700m/z",
+   "source_ids": [
+    "rawV2",
+    "paper"
+   ],
+   "evidence": "Embedded method of all 24 set 2 files: FTMS + p norm o(350.0-1700.0).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "rawV2",
+      "value": "350m/z-1700m/z"
+     },
+     {
+      "source_id": "paper",
+      "value": "300m/z-1700m/z"
+     }
+    ],
+    "chosen": "350m/z-1700m/z",
+    "status": "resolved",
+    "rule": "acquisition",
+    "note": "Replication set 2 only; the embedded method is what ran.",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "300m/z-1700m/z"
+     }
+    ]
+   }
+  }
+ ],
+ "limitations": [
+  "Donor-to-channel assignment is not published: age, sex, ancestry and PMD are not available per channel although Table 1 and Table S1 give them per donor.",
+  "The set1 channel holding the replication reference HC (also in set2 TMT126) is taken to be set1 TMT126: both sets mark TMT126 as Control in the msf StudyDefinition and Data S5 drops set2 126 while keeping set1 126. No source states it.",
+  "Collision energy and discovery scan range values come from one raw file; replication scan ranges were read from all 48 replication files.",
+  "A sample shared between TMT sets (replication reference HC, discovery master pool) has one source name per set; count replication donors by characteristics[individual], not by source name."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[individual]",
+   "reason": "Identity of replication set1 TMT126 with the set2 reference sample is inferred from the msf study definition and Data S5 headers.",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD012432.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: scramble shRNA control in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: MSI1 knockdown by shMSI1-2 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: MSI1 knockdown by shMSI1-1 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: MB002 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD012432.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD012432.sdrf.tsv --record evidence/pride.json --accession PXD012432
+PXD012432: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD012432.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **WARNING** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+216 more)): `cerebellum` differs from the tissue of origin of cell line MB002, brain (Cellosaurus); keep it only if the paper gives a more precise site of the primary tissue. A metastatic site goes to characteristics[sampling site]. Suggested: `brain`.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD012432.sdrf.tsv -t2
+PROCESSING: ../../PXD012432.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (3): dict_keys(['scramble shRNA control', 'MSI1 knockdown by shMSI1-2', 'MSI1 knockdown by shMSI1-1'])
+Files per condition: dict_values([76, 76, 76])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 228 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 456 times.
+SUCCESS (WARNINGS=2): ../../PXD012432.sdrf.tsv
+exit 0

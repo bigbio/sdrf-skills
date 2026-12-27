@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD011209.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: C5065 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: DFT2.SN in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: TD344 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD011209.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD011209.sdrf.tsv -t2
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (3): dict_keys(['devil facial tumor disease 1', 'devil facial tumor disease 2', 'normal'])
+Files per condition: dict_values([3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 9 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 9 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 9 times.
+SUCCESS (WARNINGS=3): PXD011209.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD011209.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 7, 8, 9): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+exit 1
+$ sdrf-tools reconcile PXD011209.sdrf.tsv --record evidence/pride.json --accession PXD011209
+PXD011209: every annotated value agrees with the deposit record.
+exit 0

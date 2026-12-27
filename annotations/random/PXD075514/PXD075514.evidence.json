@@ -1,0 +1,286 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/random/PXD075514/PXD075514.sdrf.tsv",
+ "dataset": "PXD075514",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD075514"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1038/s42003-026-10001-9"
+  },
+  {
+   "id": "key",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/03/PXD075514/MS_Samples.xlsx"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/03/PXD075514/sample_1_1_01_3766.d.rar"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-14",
+   "value": "14 distinct values, per row",
+   "source_ids": [
+    "key",
+    "raw"
+   ],
+   "evidence": "Sample number in the file name, decoded with MS_Samples.xlsx."
+  },
+  {
+   "location": "characteristics[organism] rows 1-14",
+   "value": "Homo sapiens; Camelidae",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organism Homo sapiens for the antibodies; the VHH is derived from a camelid heavy-chain antibody."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-14",
+   "value": "1",
+   "source_ids": [
+    "key"
+   ],
+   "evidence": "One preparation per protein and ratio."
+  },
+  {
+   "location": "characteristics[TGN to protein molar ratio] rows 1-14",
+   "value": "unconjugated; 1:1; 1:5; 1:10; 1:25",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "Sample names give the TGN ratio; names without TGN are the unmodified binder."
+  },
+  {
+   "location": "characteristics[protein] rows 1-14",
+   "value": "siltuximab; tocilizumab; anti-IL-6 VHH",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "MS_Samples.xlsx sample names; VHH is the anti-IL-6 VHH PMP6B629."
+  },
+  {
+   "location": "characteristics[sample material] rows 1-14",
+   "value": "purified recombinant protein; purified recombinant protein conjugated with Tris-GalNAc (TGN)",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Purified recombinant binders, reacted with Tris-GalNAc-PEG5-sulfo-NHS and buffer exchanged."
+  },
+  {
+   "location": "technology type rows 1-14",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Mass spectrometry."
+  },
+  {
+   "location": "comment[technical replicate] rows 1-14",
+   "value": "1",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "One acquisition per sample."
+  },
+  {
+   "location": "comment[data file] rows 1-14",
+   "value": "14 distinct values, per row",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Deposited .d.rar archives."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-14",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF 2.0.0."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-14",
+   "value": "NT=ms-proteomics;VV=v2.0.0; NT=top-down;VV=v1.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "ms-proteomics, top-down."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-14",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "sdrf-skills 0.3.0."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-14",
+   "value": "NT=Proteomics data acquisition method;AC=PRIDE:0000659",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "MS1-only full-scan intact mass measurement (m/z 500-4000); no MS1-only term exists, so the parent term is used."
+  },
+  {
+   "location": "comment[instrument] rows 1-14",
+   "value": "NT=maXis 4G;AC=MS:1002279",
+   "source_ids": [
+    "pride",
+    "raw",
+    "paper"
+   ],
+   "evidence": "PRIDE names maXis 4G (MS:1002279); the raw metadata and the paper say only maXis.",
+   "id": "instrument-1",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "instruments (MS:1002279, maXis 4G)",
+      "value": "NT=maXis 4G;AC=MS:1002279"
+     },
+     {
+      "source_id": "raw",
+      "locator": "analysis.sqlite InstrumentName",
+      "value": "maXis"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods, ESI-MS",
+      "value": "Maxis"
+     }
+    ],
+    "chosen": "NT=maXis 4G;AC=MS:1002279",
+    "rejected": [
+     {
+      "source_id": "raw",
+      "value": "maXis"
+     },
+     {
+      "source_id": "paper",
+      "value": "Maxis"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved",
+    "note": "maXis is the family name the software writes; the submitter record names the model. Not a contradiction of the finer term."
+   }
+  },
+  {
+   "location": "comment[label] rows 1-14",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "No isotopic label."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-14",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No fractionation."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-14",
+   "value": "not available; NT=Tris-GalNAc-PEG5;TA=K;MT=Variable",
+   "source_ids": [
+    "pride",
+    "paper",
+    "spec"
+   ],
+   "evidence": "Conjugated rows: binders were reacted with Tris-GalNAc-PEG5-sulfo-NHS ester, ratios chosen by available lysines (expected modification of the sample, not a search setting). No Unimod or PSI-MOD term, so the name is free text without accession, mass or formula. Unconjugated rows: the sources name no modification.",
+   "id": "mods-1"
+  },
+  {
+   "location": "comment[acquisition date] rows 1-14",
+   "value": "2025-10-22; 2025-10-23; 2025-10-21; 2025-10-20",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "AcquisitionDateTime in analysis.sqlite (samples 1-6, 8, 16-19) or CreationDateTime in SampleInfo.xml (7, 9, 10) inside each archive."
+  },
+  {
+   "location": "comment[ms1 scan range] rows 1-14",
+   "value": "500m/z-4000m/z",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Full-scan acquisition over m/z 500-4000.",
+   "id": "ms1range-1"
+  },
+  {
+   "location": "comment[top-down approach] rows 1-14",
+   "value": "top-down proteomics",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Intact proteins after reversed-phase desalting with organic solvent and formic acid."
+  },
+  {
+   "location": "comment[separation method] rows 1-14",
+   "value": "NT=reversed-phase chromatography;AC=CHMO:0002302",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "HPLC desalting on a reversed-phase trapping column (Poros R1) with solvent elution into the mass spectrometer.",
+   "id": "separation-1"
+  },
+  {
+   "location": "factor value[TGN to protein molar ratio] rows 1-14",
+   "value": "unconjugated; 1:1; 1:5; 1:10; 1:25",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "Sample names give the TGN ratio; names without TGN are the unmodified binder."
+  },
+  {
+   "location": "factor value[protein] rows 1-14",
+   "value": "siltuximab; tocilizumab; anti-IL-6 VHH",
+   "source_ids": [
+    "key",
+    "paper"
+   ],
+   "evidence": "MS_Samples.xlsx sample names; VHH is the anti-IL-6 VHH PMP6B629."
+  },
+  {
+   "location": "source name rows 1-14",
+   "value": "per row",
+   "source_ids": [
+    "key",
+    "raw"
+   ],
+   "evidence": "Sample number in the file name, decoded with MS_Samples.xlsx."
+  }
+ ],
+ "limitations": [
+  "The runs are MS1-only intact-mass measurements; PRIDE has no MS1-only acquisition term, so the parent term is used and dissociation method is not available.",
+  "Organism is that of the protein sequence origin (human for the PRIDE annotation; siltuximab is a human-murine chimera; the VHH is camelid, species not stated); expression hosts (HEK293T, E. coli) are not encoded.",
+  "Organism part is not applicable for purified recombinant proteins; sdrf-tools rules reports this as a blocker on Homo sapiens rows.",
+  "Samples 11-15 of the numbering (decoy receptor) are not deposited in this dataset.",
+  "No search settings (tolerances, search modifications): spectra were deconvoluted with MaxEnt, not database searched. comment[modification parameters] describes the expected TGN conjugation on lysine; other modifications of the proteins (for example antibody glycosylation) are not specified by the sources and are not listed."
+ ]
+}

@@ -1,0 +1,464 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD050633",
+  "artifact": "PXD050633.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T17:40:43Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gae0cb62",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "d7e6ba11ae3e65c8ff6b0dc8483671e37f0ddd00282b6afc70143ff081110c59",
+      "evidence_sha256": "71bd2ba58137305cbab0b4ac6c409f9045550699d58e8032806c2e2eaaf6a58a"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:03:43Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gf2ebe2e",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "d7e6ba11ae3e65c8ff6b0dc8483671e37f0ddd00282b6afc70143ff081110c59",
+      "sha256_after": "d7e6ba11ae3e65c8ff6b0dc8483671e37f0ddd00282b6afc70143ff081110c59",
+      "evidence_sha256": "71bd2ba58137305cbab0b4ac6c409f9045550699d58e8032806c2e2eaaf6a58a",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "c0a71945ec3fd76c03ae54e60a39b972f594931e59ff820f145db0d9b27f45f4",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_identity",
+            "location": "characteristics[protein construct], factor value[protein construct], source name: all 23 FAM126A_402-519 rows",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "experimental_condition",
+            "location": "characteristics[calcineurin] and factor value[calcineurin], run 01_26_24_PI4k_CoverageMapping-MSMS.d.rar (row 1); source name PI4KA_trimer_apo_ND",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "curation_rules",
+            "location": "characteristics[organism part] all rows",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method], 44 MS1-only rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate] all rows; claim c3",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T20:11:35Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g4fda2cb",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "d7e6ba11ae3e65c8ff6b0dc8483671e37f0ddd00282b6afc70143ff081110c59",
+      "sha256_after": "b2794d35637b72d9867bc14793d56c31d15cc8893431dc681802d4ad18ca5bcc",
+      "evidence_sha256": "076346bfd52bf1a21db25ebae93e0d81c596d6fe3ebfad7b4381ec522c6db62d",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[pooled sample]",
+          "characteristics[calcineurin]",
+          "characteristics[protein construct]",
+          "comment[technical replicate]",
+          "factor value[calcineurin]",
+          "factor value[protein construct]"
+        ],
+        "cells_changed": 119,
+        "runs": [
+          "01_26_24_PI4k_CoverageMapping-MSMS.d.rar",
+          "02_28_24_SS14_P-ND.d.rar",
+          "02_28_24_SS14_PC_10s-1.d.rar",
+          "02_29_24_SS14_PC_10s-2.d.rar",
+          "02_29_24_SS14_PC_10s-3.d.rar",
+          "03_01_24_SS14_PC_10s-4.d.rar",
+          "02_28_24_SS14_PC_30s-1.d.rar",
+          "02_29_24_SS14_PC_30s-2.d.rar",
+          "03_01_24_SS14_PC_30s-3.d.rar",
+          "02_28_24_SS14_PC_3s-1.d.rar",
+          "02_29_24_SS14_PC_3s-2.d.rar",
+          "02_29_24_SS14_PC_3s-3.d.rar",
+          "02_28_24_SS14_P_10s-1.d.rar",
+          "02_29_24_SS14_P_10s-2.d.rar",
+          "02_29_24_SS14_P_10s-3.d.rar",
+          "03_01_24_SS14_P_10s-4.d.rar",
+          "02_28_24_SS14_P_3-1.d.rar",
+          "02_28_24_SS14_P_3s-2.d.rar",
+          "02_29_24_SS14_P_3s-3.d.rar",
+          "02_28_24_SS14_P_30s-1.d.rar",
+          "02_29_24_SS14_P_30s-2.d.rar",
+          "03_01_24_SS14_P_30s-3.d.rar",
+          "03_01_24_SS14_P_FD.d.rar",
+          "03_01_24_SS15_F_MSMS.d.rar",
+          "03_04_24_SS15_F_ND.d.rar",
+          "03_04_24_SS15_FC_10s-1.d.rar",
+          "03_05_24_SS15_FC_10s-2.d.rar",
+          "03_05_24_SS15_FC_10s-3.d.rar",
+          "03_04_24_SS15_FC_30s-1.d.rar",
+          "03_05_24_SS15_FC_30s-2.d.rar",
+          "03_05_24_SS15_FC_30s-3.d.rar",
+          "03_04_24_SS15_FC_3s-1.d.rar",
+          "03_04_24_SS15_FC_3s-2.d.rar",
+          "03_05_24_SS15_FC_3s-3.d.rar",
+          "03_06_24_SS15_FC_3s-4.d.rar",
+          "03_04_24_SS15_F_10s-1.d.rar",
+          "03_04_24_SS15_F_10s-2.d.rar",
+          "03_05_24_SS15_F_10s-3.d.rar",
+          "03_04_24_SS15_F_30s-1.d.rar",
+          "03_05_24_SS15_F_30s-2.d.rar",
+          "03_05_24_SS15_F_30s-3.d.rar",
+          "03_04_24_SS15_F_3s-1.d.rar",
+          "03_04_24_SS15_F_3s-2.d.rar",
+          "03_05_24_SS15_F_3s-3.d.rar",
+          "03_05_24_SS15_F_3s-4.d.rar",
+          "03_06_24_SS15_F-FD.d.rar"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "FAM126A_402-519_apo_3s",
+            "to": "FAM126A_415-521_apo_3s",
+            "cells": 4,
+            "runs": [
+              "03_04_24_SS15_F_3s-1.d.rar",
+              "03_04_24_SS15_F_3s-2.d.rar",
+              "03_05_24_SS15_F_3s-3.d.rar",
+              "03_05_24_SS15_F_3s-4.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "FAM126A_402-519_calcineurin_3s",
+            "to": "FAM126A_415-521_calcineurin_3s",
+            "cells": 4,
+            "runs": [
+              "03_04_24_SS15_FC_3s-1.d.rar",
+              "03_04_24_SS15_FC_3s-2.d.rar",
+              "03_05_24_SS15_FC_3s-3.d.rar",
+              "03_06_24_SS15_FC_3s-4.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "FAM126A_402-519_apo_10s",
+            "to": "FAM126A_415-521_apo_10s",
+            "cells": 3,
+            "runs": [
+              "03_04_24_SS15_F_10s-1.d.rar",
+              "03_04_24_SS15_F_10s-2.d.rar",
+              "03_05_24_SS15_F_10s-3.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "FAM126A_402-519_apo_30s",
+            "to": "FAM126A_415-521_apo_30s",
+            "cells": 3,
+            "runs": [
+              "03_04_24_SS15_F_30s-1.d.rar",
+              "03_05_24_SS15_F_30s-2.d.rar",
+              "03_05_24_SS15_F_30s-3.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "FAM126A_402-519_calcineurin_10s",
+            "to": "FAM126A_415-521_calcineurin_10s",
+            "cells": 3,
+            "runs": [
+              "03_04_24_SS15_FC_10s-1.d.rar",
+              "03_05_24_SS15_FC_10s-2.d.rar",
+              "03_05_24_SS15_FC_10s-3.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "FAM126A_402-519_calcineurin_30s",
+            "to": "FAM126A_415-521_calcineurin_30s",
+            "cells": 3,
+            "runs": [
+              "03_04_24_SS15_FC_30s-1.d.rar",
+              "03_05_24_SS15_FC_30s-2.d.rar",
+              "03_05_24_SS15_FC_30s-3.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "FAM126A_402-519_apo_ND",
+            "to": "FAM126A_415-521_apo_ND",
+            "cells": 2,
+            "runs": [
+              "03_01_24_SS15_F_MSMS.d.rar",
+              "03_04_24_SS15_F_ND.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "FAM126A_402-519_apo_FD",
+            "to": "FAM126A_415-521_apo_FD",
+            "cells": 1,
+            "runs": [
+              "03_06_24_SS15_F-FD.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "PI4KA_trimer_apo_ND",
+            "to": "PI4KA_trimer_calcineurin_not_recorded_ND",
+            "cells": 1,
+            "runs": [
+              "01_26_24_PI4k_CoverageMapping-MSMS.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "characteristics[pooled sample]",
+            "from": "not pooled",
+            "to": "not available",
+            "cells": 46,
+            "reason": {
+              "claim": "c4",
+              "note": "no source states pooling status, so not pooled was an assumption"
+            }
+          },
+          {
+            "column": "characteristics[calcineurin]",
+            "from": "absent",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "01_26_24_PI4k_CoverageMapping-MSMS.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "characteristics[protein construct]",
+            "from": "FAM126A (residues 402-519)",
+            "to": "FAM126A (residues 415-521)",
+            "cells": 23,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": "2",
+            "to": "1",
+            "cells": 1,
+            "runs": [
+              "02_28_24_SS14_P-ND.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c19",
+              "note": "P-ND is now the only run of its source"
+            }
+          },
+          {
+            "column": "factor value[calcineurin]",
+            "from": "absent",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "01_26_24_PI4k_CoverageMapping-MSMS.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "factor value[protein construct]",
+            "from": "FAM126A (residues 402-519)",
+            "to": "FAM126A (residues 415-521)",
+            "cells": 23,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c20"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T22:30:41Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3b78ce5",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b2794d35637b72d9867bc14793d56c31d15cc8893431dc681802d4ad18ca5bcc",
+      "sha256_after": "b2794d35637b72d9867bc14793d56c31d15cc8893431dc681802d4ad18ca5bcc",
+      "evidence_sha256": "076346bfd52bf1a21db25ebae93e0d81c596d6fe3ebfad7b4381ec522c6db62d",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "c8b11ac8b593f2bb2452916590a861c5300691ef1c1fe584492053646bfdedfb",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "curation_rules",
+            "location": "characteristics[organism part] all 46 rows",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method], 44 MS1-only rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] all rows",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

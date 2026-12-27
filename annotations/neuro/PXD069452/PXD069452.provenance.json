@@ -1,0 +1,177 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD069452",
+  "artifact": "PXD069452.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T20:12:37Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g4dc94c1",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "7ad88864cd8a17fa40169c9bd67230cd6b679e92e6d37b2101b8280601fbfa2b",
+      "evidence_sha256": "d99a5d144b00daea7992e3deb28503bd981355cf8caad895f303b2a3e28e6e91"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T21:04:22Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g511c4fc",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "7ad88864cd8a17fa40169c9bd67230cd6b679e92e6d37b2101b8280601fbfa2b",
+      "sha256_after": "7ad88864cd8a17fa40169c9bd67230cd6b679e92e6d37b2101b8280601fbfa2b",
+      "evidence_sha256": "d99a5d144b00daea7992e3deb28503bd981355cf8caad895f303b2a3e28e6e91",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "df01bc3f512bb64c2f6f2f9fad0275a58c776c22c5710f8d6ae14770801073a7",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "braak_stage",
+            "location": "characteristics[Braak stage], row source name Braak_I-II_6 (AD_1-2_06_500ng_female.raw)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "manifest claims source name / Braak stage / disease staging and limitations[1]; all per-donor columns",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease], Control_2, Control_4, Control_6",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[fragment mass tolerance] all rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T21:08:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gee498a8",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "7ad88864cd8a17fa40169c9bd67230cd6b679e92e6d37b2101b8280601fbfa2b",
+      "sha256_after": "6dc2ab5501d20117bcd7659e63c2e5c48af8ecc1fda06d2fd18e966f3a66dc36",
+      "evidence_sha256": "5d734de7aa64b61748480971a14fcaaf94398d4c5929e2dae12a0d56f391df1d",
+      "changes": {
+        "columns": [
+          "characteristics[Braak stage]"
+        ],
+        "cells_changed": 1,
+        "runs": [
+          "AD_1-2_06_500ng_female.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[Braak stage]",
+            "from": "not applicable",
+            "to": "Braak stage II",
+            "cells": 1,
+            "runs": [
+              "AD_1-2_06_500ng_female.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "Supplemental Table 1 gives ALZHEIMER DISEASE II/A, i.e. Braak stage II"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Braak stage filled for Braak_I-II_6; manifest now rests the file-to-donor link on the Supplemental Table 2 to proteinGroups.txt intensity correspondence; control disease conflict and fragment tolerance uncertainty recorded."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T21:16:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g9a501f4",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "6dc2ab5501d20117bcd7659e63c2e5c48af8ecc1fda06d2fd18e966f3a66dc36",
+      "sha256_after": "6dc2ab5501d20117bcd7659e63c2e5c48af8ecc1fda06d2fd18e966f3a66dc36",
+      "evidence_sha256": "5d734de7aa64b61748480971a14fcaaf94398d4c5929e2dae12a0d56f391df1d",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "30f75d087af2a5b91fd6dcead05ab1ed8fc3fab87ed6e59f5a8c6b258a235663",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "disease",
+            "location": "evidence.json claim 'characteristics[disease] rows Control_2, Control_4, Control_6', conflict.rule / conflict.status",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "evidence.json claim 'comment[data file] all rows', value",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

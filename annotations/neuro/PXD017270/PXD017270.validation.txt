@@ -1,0 +1,27 @@
+$ parse_sdrf validate-sdrf -s PXD017270.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD017270.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD017270.sdrf.tsv -t2
+PROCESSING: ../../PXD017270.sdrf.tsv
+Factor columns: ['factor value[depalmitoylation reagent]', 'factor value[genotype]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]']
+Conditions (14): dict_keys(['hydroxylamine|Ppt1 knockout|not available', 'hydroxylamine|wild type genotype|not available', 'not applicable|Ppt1 knockout|not available', 'not applicable|wild type genotype|not available', 'not applicable|wild type genotype|synaptosome', 'hydroxylamine|Ppt1 knockout|synaptosome acyl-RAC eluate', 'hydroxylamine|wild type genotype|synaptosome acyl-RAC eluate', 'not applicable|Ppt1 knockout|synaptosome', 'hydroxylamine|Ppt1 knockout|whole brain acyl-RAC eluate', 'hydroxylamine|wild type genotype|whole brain acyl-RAC eluate', 'not applicable|Ppt1 knockout|whole brain lysate', 'not applicable|wild type genotype|whole brain lysate', 'recombinant PPT1 conditioned medium|wild type genotype|synaptosome acyl-RAC eluate', 'not available|wild type genotype|synaptosome acyl-RAC eluate'])
+Files per condition: dict_values([3, 3, 3, 3, 6, 6, 6, 6, 9, 9, 9, 9, 9, 9])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 60 times.
+SUCCESS (WARNINGS=1): ../../PXD017270.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD017270.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD017270.sdrf.tsv --record evidence/pride.json --accession PXD017270
+PXD017270: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 27 of 90 run names mark a control arm, but every row asserts 'neuronal ceroid lipofuscinosis 1'  [QEp17-1460_Chandra_WT_total_PPT1_169-170_082216]
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin, Lys-C as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit 1

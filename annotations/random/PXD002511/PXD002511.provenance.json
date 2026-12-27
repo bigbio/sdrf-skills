@@ -1,0 +1,98 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD002511",
+  "artifact": "PXD002511.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T17:55:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g957281a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "8a833148cdb1665ed284d0bb0e173ced98a4f4d3b2b16b3b32184b09a45b2a97",
+      "evidence_sha256": "bbf207be5c263df114484f0714c62b99bde92ccc9064fd49669c0f1018f9182b"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T18:58:32Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gc9a8f4a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "8a833148cdb1665ed284d0bb0e173ced98a4f4d3b2b16b3b32184b09a45b2a97",
+      "sha256_after": "8a833148cdb1665ed284d0bb0e173ced98a4f4d3b2b16b3b32184b09a45b2a97",
+      "evidence_sha256": "bbf207be5c263df114484f0714c62b99bde92ccc9064fd49669c0f1018f9182b",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "bcd34cbb9e4c15a60f2c82b851b11646540f2aa68429bdce9dd50bce4e1a2a8c",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "characteristics[treatment] and factor value[treatment] rows 1-18",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age] rows 1-18",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_type",
+            "location": "characteristics[cell type] rows 1-18",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "unavailable",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T19:32:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g6f3ac7c",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "8a833148cdb1665ed284d0bb0e173ced98a4f4d3b2b16b3b32184b09a45b2a97",
+      "sha256_after": "8a833148cdb1665ed284d0bb0e173ced98a4f4d3b2b16b3b32184b09a45b2a97",
+      "evidence_sha256": "4241e62bb6e5630aa13cf97671ae02a0a1c3fef8825775c22fd6ffcd9e75d56e",
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "deferred"
+        }
+      ],
+      "note": "BLOCKED after failed review: no source maps file prefixes A/E to AIRE or empty vector; SDRF unchanged and not approved. Manifest records uncertainties and unavailable sources."
+    }
+  ]
+}

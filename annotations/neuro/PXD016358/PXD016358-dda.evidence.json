@@ -1,0 +1,470 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD016358-dda.sdrf.tsv",
+ "dataset": "PXD016358",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC7645255 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "report",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD016358/181105_JMK_EKS_Pisa_16samples_against_DpD_Report.xls"
+  },
+  {
+   "id": "pep",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD016358/181105_JMK_EKS_Pisa_16samples_against_DpD_peptide_quant_Report.xls (first 3 MB)"
+  },
+  {
+   "id": "rawdia",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD016358/181023_EKS_Pisa_2_scr_D_2.raw (also 12_LNA_D_2, 1_scr_D_1_181101050915)"
+  },
+  {
+   "id": "rawdda",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/11/PXD016358/181023_EKS_Pisa_10_scr_S_5_DDA.raw (also 14_LNA_D_4_DDA)"
+  },
+  {
+   "id": "sister",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016430/files/all"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics (ms-proteomics 2.0.0, vertebrates 1.1.0)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[animal treatment group] rows 1-4",
+   "value": "scrambled LNA oligonucleotide / amiR-29a LNA antagomir",
+   "source_ids": [
+    "report",
+    "files",
+    "paper"
+   ],
+   "evidence": "R.Condition ScrD/ScrS/LNAD/LNAS per file for 16 DIA files; scr/LNA tokens in names of the other 8; paper: adult mice injected with amiR-29a LNA or scrambled control. The value is the group of the animal, not of the hemisphere"
+  },
+  {
+   "location": "factor value[animal treatment group] rows 1-4",
+   "value": "scrambled LNA oligonucleotide / amiR-29a LNA antagomir",
+   "source_ids": [
+    "report",
+    "files",
+    "paper"
+   ],
+   "evidence": "R.Condition ScrD/ScrS/LNAD/LNAS per file for 16 DIA files; scr/LNA tokens in names of the other 8; paper: adult mice injected with amiR-29a LNA or scrambled control. The value is the group of the animal, not of the hemisphere"
+  },
+  {
+   "location": "characteristics[treatment] rows 1-4",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Paper: LNA injected into one visual cortex, contralateral untreated; which hemisphere (D or S) was injected in this cohort is not stated"
+  },
+  {
+   "location": "characteristics[hemisphere sample code] rows 1-4",
+   "value": "D / S",
+   "source_ids": [
+    "files",
+    "report",
+    "sister",
+    "paper"
+   ],
+   "evidence": "Code in file names and R.Condition; two cortices per animal processed separately; sister deposit uses DX/SX (likely right/left), not asserted"
+  },
+  {
+   "location": "factor value[hemisphere sample code] rows 1-4",
+   "value": "D / S",
+   "source_ids": [
+    "files",
+    "report",
+    "sister",
+    "paper"
+   ],
+   "evidence": "Code in file names and R.Condition; two cortices per animal processed separately; sister deposit uses DX/SX (likely right/left), not asserted"
+  },
+  {
+   "location": "source name rows 1-4",
+   "value": "group_code_number",
+   "source_ids": [
+    "files",
+    "paper",
+    "pride",
+    "rawdia",
+    "rawdda"
+   ],
+   "evidence": "File names name single samples; DDA vial positions equal those of the like-named DIA files (2:A,1; 2:B,2; 2:B,6; 2:C,2; reported by the round 1 reviewer from raw headers)",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "group_code_number"
+     },
+     {
+      "source_id": "pride",
+      "value": "pools of samples of the different conditions"
+     }
+    ],
+    "chosen": "group_code_number",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "pools of samples of the different conditions"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved",
+    "note": "Paper: a subset of samples acquired in DDA; file names and vial positions indicate single samples"
+   }
+  },
+  {
+   "location": "assay name rows 1-4",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited file names"
+  },
+  {
+   "location": "comment[data file] rows 1-4",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "deposited file names"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-4",
+   "value": "animal number 1-5 within group",
+   "source_ids": [
+    "report",
+    "files"
+   ],
+   "evidence": "R.Replicate equals the number in the file name"
+  },
+  {
+   "location": "characteristics[organism] rows 1-4",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "mouse"
+  },
+  {
+   "location": "characteristics[organism part] rows 1-4",
+   "value": "visual cortex",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Binocular visual cortices collected for proteome analysis"
+  },
+  {
+   "location": "characteristics[material type] rows 1-4",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "snap-frozen cortices"
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-4",
+   "value": "adult",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "adult animals treated with amiR-29a"
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-4",
+   "value": "C57BL/6J",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods, Animals"
+  },
+  {
+   "location": "characteristics[sex] rows 1-4",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "not stated"
+  },
+  {
+   "location": "characteristics[disease] rows 1-4",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "wild-type mice, no disease model"
+  },
+  {
+   "location": "technology type rows 1-4",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS/MS"
+  },
+  {
+   "location": "comment[instrument] rows 1-4",
+   "value": "Q Exactive HF-X",
+   "source_ids": [
+    "rawdia",
+    "rawdda",
+    "paper",
+    "pride"
+   ],
+   "evidence": "raw headers: Q Exactive HF-X",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "rawdia",
+      "value": "Q Exactive HF-X"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "chosen": "Q Exactive HF-X",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "raw header, paper and PRIDE protocol text agree on HF-X; only the PRIDE dropdown says Q Exactive"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-4",
+   "value": "Lys-C and Trypsin",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "LysC 4 h then trypsin overnight"
+  },
+  {
+   "location": "comment[label] rows 1-4",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "label-free DIA"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-4",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "unfractionated"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-4",
+   "value": "DIA for names without _DDA, DDA for _DDA",
+   "source_ids": [
+    "rawdia",
+    "rawdda",
+    "files",
+    "paper"
+   ],
+   "evidence": "method blocks in raw headers"
+  },
+  {
+   "location": "comment[dissociation method] rows 1-4",
+   "value": "HCD",
+   "source_ids": [
+    "rawdia",
+    "rawdda"
+   ],
+   "evidence": "HCD in instrument methods"
+  },
+  {
+   "location": "comment[collision energy] rows 1-4",
+   "value": "DDA 27 NCE",
+   "source_ids": [
+    "rawdda",
+    "paper"
+   ],
+   "evidence": "DDA method text in raw headers",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "rawdda",
+      "value": "27"
+     },
+     {
+      "source_id": "paper",
+      "value": "30"
+     }
+    ],
+    "chosen": "DDA 27 NCE",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "30"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "raw-file header outranks Methods"
+   }
+  },
+  {
+   "location": "comment[ms2 scan range] rows 1-4",
+   "value": "200m/z-2000m/z",
+   "source_ids": [
+    "rawdda"
+   ],
+   "evidence": "DDA method block: dd-MS2 scan range 200 to 2000 m/z"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-4",
+   "value": "orbitrap",
+   "source_ids": [
+    "rawdia",
+    "rawdda",
+    "paper"
+   ],
+   "evidence": "MS2 measured in the Orbitrap"
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-4",
+   "value": "DTT",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "100 mM DTT in lysis buffer"
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-4",
+   "value": "IAA",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "20 mM iodoacetamide"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-4",
+   "value": "Carbamidomethyl C fixed; Oxidation M and protein N-term Acetyl variable",
+   "source_ids": [
+    "pep",
+    "pride",
+    "paper"
+   ],
+   "evidence": "Modifications observed in EG.ModifiedSequence of the Spectronaut peptide report; PRIDE: Spectronaut default settings. Paper Methods state carbamidomethyl (C) fixed, oxidation (M) and protein N-term acetyl variable, in the MaxQuant analysis paragraph (not the Spectronaut DIA search)"
+  },
+  {
+   "location": "comment[ms1 scan range] rows 1-4",
+   "value": "350m/z-1650m/z",
+   "source_ids": [
+    "rawdia",
+    "rawdda",
+    "paper"
+   ],
+   "evidence": "Scan range 350 to 1650 m/z"
+  },
+  {
+   "location": "comment[acquisition date] rows 1-4",
+   "value": "per file",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Creation time in each Thermo raw header (first 200 bytes of all 24 files)"
+  },
+  {
+   "location": "comment[sdrf version] rows 1-4",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "spec version"
+  },
+  {
+   "location": "comment[sdrf template] rows 1-4",
+   "value": "ms-proteomics, vertebrates (plus dia-acquisition for the DIA file)",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "template selection"
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-4",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "tool"
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "https://pmc.ncbi.nlm.nih.gov/articles/instance/7645255/bin/ (Appendix, EV figures, Datasets EV1-EV8)",
+   "reason": "captcha",
+   "note": "PMC served an HTML interstitial instead of the file"
+  },
+  {
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7645255/supplementaryFiles",
+   "reason": "not-found",
+   "note": "returned a short XML error; article is not open access"
+  }
+ ],
+ "limitations": [
+  "Supplementary files of the paper (Appendix, EV figures, Datasets EV1-EV8) were not read; Dataset EV2 may state which hemisphere pair was compared.",
+  "Which hemisphere (code D or S) received the LNA injection is not stated; characteristics[treatment] is not available and the factor is the animal's treatment group.",
+  "DIA method read from 3 DIA headers and DDA method from 2 DDA headers; other files assumed to share them.",
+  "Age and sex not stated.",
+  "Search tolerances and isolation widths (variable DIA windows, 34) not annotated."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "That D_n and S_n are the two cortices of one animal n is inferred from the file names (and paired numbers per treatment in the report); no source states it for this cohort",
+   "candidate_sources": [
+    "authors",
+    "paper supplement"
+   ]
+  },
+  {
+   "column": "characteristics[hemisphere sample code]",
+   "reason": "meaning of D/S (likely destra/sinistra) and which side was injected",
+   "candidate_sources": [
+    "authors"
+   ]
+  },
+  {
+   "column": "source name",
+   "reason": "DDA runs are in a separate SDRF; PRIDE says they are pools while names and paper indicate single samples",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ]
+}

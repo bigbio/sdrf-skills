@@ -1,0 +1,59 @@
+--- revision (114 rows)
+$ parse_sdrf validate-sdrf -s PXD031923.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: ACEA in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: AM251 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: AM630 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: HU308 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: MK-801 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: MK-801 and ACEA in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: MK-801 and AM251 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: MK-801 and AM630 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: MK-801 and HU308 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: MK-801 and WIN55,212-2 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: vehicle in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: WIN55,212-2 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 13 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD031923.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../../PXD031923.sdrf.tsv -t2
+PROCESSING: ../../../PXD031923.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[experiment set]']
+Conditions (12): dict_keys(['ACEA', 'AM251', 'AM630', 'HU308', 'MK-801', 'MK-801 and ACEA', 'MK-801 and AM251', 'MK-801 and AM630', 'MK-801 and HU308', 'MK-801 and WIN55,212-2', 'vehicle', 'WIN55,212-2'])
+Files per condition: dict_values([2, 4, 9, 9, 18, 9, 9, 9, 9, 9, 18, 9])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 114 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 114 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 114 times.
+SUCCESS (WARNINGS=3): ../../../PXD031923.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD031923.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD031923.sdrf.tsv --record evidence/pride.json --accession PXD031923
+PXD031923: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit 0
+$ sdrf-tools check PXD031923.sdrf.tsv
+Hallucination Report: PXD031923.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit 0
+$ sdrf-tools schema-check PXD031923.evidence.json
+PXD031923.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 1
+unavailable: 2 source(s); 0 transient, 1 permanent, 1 unknown
+exit 0

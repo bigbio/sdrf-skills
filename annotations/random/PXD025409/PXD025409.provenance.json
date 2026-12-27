@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD025409",
+  "artifact": "PXD025409.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T17:44:06Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gae0cb62",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "b6b1412c8f5ae3872045c239a2b4814059dafd46d85b46c5ed1d4a94c14fb713",
+      "evidence_sha256": "335964d70eca8d5034a05ab784d7575ee3b5fd7c3b1cd30af932e4df48032391"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:10:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g546af82",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b6b1412c8f5ae3872045c239a2b4814059dafd46d85b46c5ed1d4a94c14fb713",
+      "sha256_after": "b6b1412c8f5ae3872045c239a2b4814059dafd46d85b46c5ed1d4a94c14fb713",
+      "evidence_sha256": "335964d70eca8d5034a05ab784d7575ee3b5fd7c3b1cd30af932e4df48032391",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "93b3cf6f69f13871d658b5f42597b01aaac0d972a2cdc304e6998c9da84b4bc1",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "fraction_identifier",
+            "location": "comment[fraction identifier] all 24 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_attributes",
+            "location": "characteristics[developmental stage] and characteristics[pooled sample], CG6980_1..4 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "evidence.json sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

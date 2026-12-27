@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD011667.sdrf.tsv",
+  "dataset": "PXD011667",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD011667"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD011667/files/all"
+    },
+    {
+      "id": "abstract",
+      "kind": "publication",
+      "location": "doi:10.1016/j.jprot.2018.11.021 (PMID 30521977, abstract only)"
+    },
+    {
+      "id": "protsum",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD011667/Service_YXY_8P_1_ProteinSummary.txt"
+    },
+    {
+      "id": "pepsum",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD011667/Service_YXY_8P_1_PeptideSummary.txt"
+    },
+    {
+      "id": "wiff",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD011667/Service_YXY_8P_1.wiff"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[organism] rows 1-60",
+      "value": "Streptococcus pneumoniae D39",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE sample protocol: WT S. pneumoniae strain; organism field: serotype 2 strain D39/NCTC 7466; search against D39."
+    },
+    {
+      "location": "characteristics[strain] rows 1-60",
+      "value": "D39",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE organism and data processing protocol (S. pneumoniae D39)."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-60",
+      "value": "not applicable",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Whole-cell bacterial culture; no tissue."
+    },
+    {
+      "location": "characteristics[cell type] rows 1-60",
+      "value": "not applicable",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Bacterial culture."
+    },
+    {
+      "location": "characteristics[disease] rows 1-60",
+      "value": "not applicable",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Bacterial culture, no host disease."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-60",
+      "value": "1-3 in each group",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Control group of three independent biological experiments labelled 114, 115, 116; treated group 117, 118, 119 respectively (PRIDE sample protocol). Numbered 1-3 within each group; treated n corresponds to control n by the 'respectively'."
+    },
+    {
+      "location": "characteristics[treatment] rows 1-60",
+      "value": "Dimethyl Sulfoxide (control), Rh2Ac4 12.5 uM 2 h",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Grown to OD600 0.3 then treated with DMSO (control) or Rh2Ac4 (12.5 uM) for 2 h."
+    },
+    {
+      "location": "factor value[treatment] rows 1-60",
+      "value": "Dimethyl Sulfoxide, Rh2Ac4 12.5 uM 2 h",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Compared variable: DMSO control vs Rh2Ac4 treatment."
+    },
+    {
+      "location": "comment[label] rows 1-60",
+      "value": "iTRAQ114-iTRAQ119",
+      "source_ids": [
+        "pride",
+        "protsum"
+      ],
+      "evidence": "iTRAQ 8plex; 114-116 control, 117-119 treated. 113 and 121 are quantified (ratios x:113 in the protein summary) but the deposit does not say which sample they carry, so no rows exist for them."
+    },
+    {
+      "location": "comment[data file] rows 1-60",
+      "value": "Service_YXY_8P_1..10.wiff",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Ten .wiff files = ten fractions of the single multiplexed run (the .wiff.scan companions are not listed)."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-60",
+      "value": "1-10",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "File number 1..10 of the 8P run; the fractionation method and the order of fractions are not documented, number taken from the file name."
+    },
+    {
+      "location": "comment[instrument] rows 1-60",
+      "value": "NT=TripleTOF 6600;AC=MS:1002533",
+      "source_ids": [
+        "wiff",
+        "pride"
+      ],
+      "evidence": "Wiff acquisition header: 'Mass Spectrometer: TripleTOF 6600' and computer 6600-PC; ProteinPilot parameters list TripleTOF 6600. PRIDE structured field says TripleTOF 5600.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "TripleTOF 5600"
+          },
+          {
+            "source_id": "wiff",
+            "value": "TripleTOF 6600"
+          }
+        ],
+        "chosen": "NT=TripleTOF 6600;AC=MS:1002533",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "TripleTOF 5600"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Raw header outranks the archive field."
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-60",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Trypsin digestion by FASP (sample protocol) and search (data protocol)."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-60",
+      "value": "iTRAQ8plex (K, any N-term) and Carbamidomethyl (C) fixed",
+      "source_ids": [
+        "pride",
+        "pepsum"
+      ],
+      "evidence": "Sample protocol: iTRAQ 8plex labelling; data protocol: ProteinPilot sample type iTRAQ 8plex, Cys alkylation iodoacetamide. The peptide summary lists iTRAQ8plex@N-term, iTRAQ8plex(K) and Carbamidomethyl(C) on peptides. Variable modifications (ProteinPilot biological modification set, e.g. Oxidation, Deamidated) are not specified and not written."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-60",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "wiff"
+      ],
+      "evidence": "Acquisition method file name 75min_VA_TOP40_200cps (information-dependent, top 40 precursors); SWATH is not used."
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-60",
+      "value": "not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Sample protocol names 'Cysteine-Blocking Reagent' (iTRAQ kit), the ProteinPilot search names iodoacetamide; the reagent is not reconciled, so not available."
+    },
+    {
+      "location": "comment[sdrf version] rows 1-60",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification version for new SDRF."
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-60",
+      "value": "NT=sdrf-annotate;VV=v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The annotation workflow used."
+    },
+    {
+      "location": "comment[sdrf template] rows 1-60",
+      "value": "ms-proteomics v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Template passed to build."
+    },
+    {
+      "location": "technology type rows 1-60",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Filled by build."
+    },
+    {
+      "location": "assay name rows 1-60",
+      "value": "file stems",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Derived by build from comment[data file]."
+    },
+    {
+      "location": "source name rows 1-60",
+      "value": "control_1-3, treated_1-3",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "One source per biological sample (channel)."
+    }
+  ],
+  "limitations": [
+    "The paper is closed access (Europe PMC abstract only); everything rests on the PRIDE protocols, the ProteinPilot result tables and the wiff header.",
+    "iTRAQ channels 113 and 121 are quantified in the ProteinPilot output (ratios to 113) but the deposit does not state what they contain; no rows are written for them, so the SDRF is incomplete for the multiplexed run.",
+    "Precursor and fragment mass tolerances are not stated in the deposit; the columns are left out (convert-openms cannot read 'not available').",
+    "Variable modifications searched are not documented (ProteinPilot built-in biological modification set); only the fixed modifications are written.",
+    "Fractionation method and the order of the ten fractions are not documented; the number is the file number.",
+    "The pairing of treated replicate n with control replicate n follows the protocol's 'respectively', not an explicit pairing statement.",
+    "The treatment value 'Rh2Ac4 12.5 uM 2 h' has no ontology term (parse_sdrf warning).",
+    "Dissociation method and collision energy are not stated in the deposit (not available / not recorded)."
+  ],
+  "unavailable": [
+    {
+      "location": "https://doi.org/10.1016/j.jprot.2018.11.021",
+      "reason": "paywall",
+      "fallback": "abstract",
+      "columns": [
+        "comment[modification parameters]",
+        "comment[precursor mass tolerance]",
+        "comment[fragment mass tolerance]"
+      ]
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[label]",
+      "reason": "Channels 113 and 121 have no documented sample.",
+      "candidate_sources": [
+        "the paper's Methods and Figure legends",
+        "authors"
+      ]
+    }
+  ]
+}

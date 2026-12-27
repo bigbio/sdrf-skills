@@ -1,0 +1,196 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD015894",
+  "artifact": "PXD015894.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T20:27:01Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga38f233",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "54a746619c325ec8fae681ffd432c1844ee627d4a328b38814861e7ccb7a5c96",
+      "evidence_sha256": "9b1ac8ca1a4a4dc39220be32170f53ca7a029a059674effc382562290da60fba"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:39:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g356dc98",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "54a746619c325ec8fae681ffd432c1844ee627d4a328b38814861e7ccb7a5c96",
+      "sha256_after": "54a746619c325ec8fae681ffd432c1844ee627d4a328b38814861e7ccb7a5c96",
+      "evidence_sha256": "9b1ac8ca1a4a4dc39220be32170f53ca7a029a059674effc382562290da60fba",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "ad72759e70a8b3da4e58ebc04c8286330dd3166c9abc8abd78684a380779ebef",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "characteristics[biological replicate], rows with source names GFP_ingel_GSP (35s_GSP_2_01_1465.mzML), AtNHR2B-GFP_ingel_GSP (2B_GSP_lane_1_1_01_1467.mzML), AtNHR2A-GFP_ingel_GSP (2A_GSP_L3_4_01_1471.mzML)",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T20:43:38Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga8804fd",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "54a746619c325ec8fae681ffd432c1844ee627d4a328b38814861e7ccb7a5c96",
+      "sha256_after": "f7bc9d9b61155a197952a83acf8d1114bd3ce1b0f1d8a7b3dd761d0edf49cd48",
+      "evidence_sha256": "d5379a86fc53449a468824db7a82cf3ca611ba8229c76f7fac8ac3f41cb6504c",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]"
+        ],
+        "cells_changed": 3,
+        "runs": [
+          "35s_GSP_2_01_1465.mzML",
+          "2B_GSP_lane_1_1_01_1467.mzML",
+          "2A_GSP_L3_4_01_1471.mzML"
+        ],
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": "3",
+            "cells": 2,
+            "runs": [
+              "2B_GSP_lane_1_1_01_1467.mzML",
+              "2A_GSP_L3_4_01_1471.mzML"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "biorep-gsp"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": "4",
+            "cells": 1,
+            "runs": [
+              "35s_GSP_2_01_1465.mzML"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "biorep-gsp"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "f7bc9d9b61155a197952a83acf8d1114bd3ce1b0f1d8a7b3dd761d0edf49cd48",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "plants",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8881,
+          "completeness.acquisition": 0.9123,
+          "completeness.phenotype": 0.4444,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9474,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.1053
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "13d4c8a1805444d598375bbc0a7ec9eb1205e7f6e0883f349962839a5002fc94",
+        "evidence_sha256": "d5379a86fc53449a468824db7a82cf3ca611ba8229c76f7fac8ac3f41cb6504c"
+      },
+      "note": "GSP rows given their own biological replicate numbers (2A, 2B: 3; GFP: 4). Their relation to the other co-IPs is unresolved (search folders 'uark experiment 1' vs 'uark experiment 2'); neither independence nor identity is asserted. Biorep claim and limitation reworded."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:49:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g6211886",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f7bc9d9b61155a197952a83acf8d1114bd3ce1b0f1d8a7b3dd761d0edf49cd48",
+      "sha256_after": "f7bc9d9b61155a197952a83acf8d1114bd3ce1b0f1d8a7b3dd761d0edf49cd48",
+      "evidence_sha256": "d5379a86fc53449a468824db7a82cf3ca611ba8229c76f7fac8ac3f41cb6504c",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "07904b396fbe7fff264f4dafe7511147ad6519120f53cdf861bbba8e0e04756b",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "evidence claim biorep-gsp and limitations; characteristics[biological replicate] of 35s_GSP_2_01_1465.mzML, 2B_GSP_lane_1_1_01_1467.mzML, 2A_GSP_L3_4_01_1471.mzML",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "evidence claims tol-am, ftol-am, mods-am; source F013187",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

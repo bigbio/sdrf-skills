@@ -1,0 +1,162 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD019638.sdrf.tsv",
+ "dataset": "PXD019638",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD019638"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1002/ctm2.517"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD019638/"
+  },
+  {
+   "id": "res",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD019638/search.zip"
+  },
+  {
+   "id": "cvcl",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_B260"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-metadata-standard"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name (all rows); assay name (all rows); comment[data file] (all rows); comment[technical replicate] (all rows); characteristics[biological replicate] (all rows); characteristics[pooled sample] (all rows)",
+   "value": "23 dishes, one injection each",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "23 deposited .qgd files; paper: 5-6 replicate dishes per group"
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[metastatic subpopulation] (all rows); factor value[metastatic subpopulation] (all rows)",
+   "value": "parental, BrM1, BrM2, BrM3",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "File codes Br0-Br3 matched to PC9 and PC9-BrM1/2/3 (Br0 = parental by naming)"
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism] (all rows); characteristics[cell line] (all rows); characteristics[cellosaurus accession] (all rows); characteristics[cellosaurus name] (all rows); characteristics[material type] (all rows)",
+   "value": "PC-9",
+   "source_ids": [
+    "paper",
+    "cvcl"
+   ],
+   "evidence": "PC9 lung adenocarcinoma and its derivatives (derivatives have no Cellosaurus entry)"
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[disease] (all rows); characteristics[organism part] (all rows); characteristics[age] (all rows); characteristics[sex] (all rows)",
+   "value": "lung adenocarcinoma, lung, 45Y, male",
+   "source_ids": [
+    "cvcl",
+    "paper"
+   ],
+   "evidence": "Cellosaurus entry for the parental line"
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[culture medium] (all rows)",
+   "value": "RPMI 1640",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "RPMI1640 with 10% FBS"
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[analyte class] (all rows); comment[extraction method] (all rows); comment[extraction solvent] (all rows)",
+   "value": "polar metabolites; methanol/water 4:1",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Methanol/water (4:1) harvest"
+  },
+  {
+   "id": "c7",
+   "location": "comment[derivatization] (all rows); comment[derivatization agent] (all rows)",
+   "value": "methoximation then MSTFA",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Methoxamine in pyridine, then MSTFA"
+  },
+  {
+   "id": "c8",
+   "location": "comment[gc column] (all rows); comment[carrier gas] (all rows); comment[oven program] (all rows); comment[ion source] (all rows); comment[ms1 scan range] (all rows); comment[acquisition method] (all rows)",
+   "value": "DB-5 MS; helium; 70-300 C; EI 70 eV; 50-600 m/z full scan",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "GC-MS methods"
+  },
+  {
+   "id": "c9",
+   "location": "comment[scan polarity] (all rows)",
+   "value": "positive scan",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Electron ionization produces positive ions (inferred; not stated)"
+  },
+  {
+   "id": "c10",
+   "location": "comment[instrument] (all rows)",
+   "value": "GCMS-QP2010 Plus",
+   "source_ids": [
+    "paper",
+    "pride",
+    "raw"
+   ],
+   "evidence": "Cells run on GCMS-QP2010 plus; raw header path 'QP2010 plus'"
+  },
+  {
+   "id": "c11",
+   "location": "comment[metabolite assignment file] (all rows)",
+   "value": "search.zip",
+   "source_ids": [
+    "res"
+   ],
+   "evidence": "Per-run quantitative result tables"
+  },
+  {
+   "id": "c12",
+   "location": "technology type (all rows); comment[sdrf version] (all rows); comment[sdrf template] (all rows); comment[sdrf annotation tool] (all rows)",
+   "value": "metabolomics templates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Set from templates"
+  }
+ ],
+ "limitations": [
+  "GC-MS metabolomics, not proteomics; the TMT proteomics of the paper is PXD019571",
+  "Br0 = parental PC9 is read from the file naming",
+  "Scan polarity inferred from electron ionization",
+  "No PRIDE term for full scan acquisition"
+ ]
+}

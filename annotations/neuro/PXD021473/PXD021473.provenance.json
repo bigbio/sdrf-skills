@@ -1,0 +1,74 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD021473",
+  "artifact": "PXD021473.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T17:37:47Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gce990b4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "c7452041318739d2e16ef514c779eadd97bd4934d0efcbc433ba6c41883669ee",
+      "evidence_sha256": "753c0dd31b907ba45bd227e3bbcabcb9f5e27c1a8af89876919b533891a8dfa9"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T18:04:12Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g5d2371f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "c7452041318739d2e16ef514c779eadd97bd4934d0efcbc433ba6c41883669ee",
+      "sha256_after": "c7452041318739d2e16ef514c779eadd97bd4934d0efcbc433ba6c41883669ee",
+      "evidence_sha256": "753c0dd31b907ba45bd227e3bbcabcb9f5e27c1a8af89876919b533891a8dfa9",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "93a8bf5dc7e051d0f817753e104d542e431b8ab0296443bfb9743f98f73ce3ff",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "comment[label] x source name, all 264 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance] (absent) and comment[fragment mass tolerance] all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[treatment] and factor value[treatment]",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicates",
+            "location": "comment[technical replicate]",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

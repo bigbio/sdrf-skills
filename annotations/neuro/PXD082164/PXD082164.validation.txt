@@ -1,0 +1,26 @@
+$ parse_sdrf validate-sdrf -s PXD082164.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD082164.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD082164.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+39 more)): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+- **WARNING** (organism-part, rows 52, 53, 54): `not applicable` could not be verified: the organism `not applicable` could not be classified as unicellular or multicellular.
+exit 1
+$ sdrf-tools reconcile PXD082164.sdrf.tsv --record evidence/pride.json --accession PXD082164
+PXD082164: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD082164.sdrf.tsv -t2
+PROCESSING: ../../PXD082164.sdrf.tsv
+Factor columns: ['factor value[mycn status]', 'factor value[sample group]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[disease staging]', 'characteristics[sample material]']
+Conditions (5): dict_keys(['MYCN amplified|neuroblastoma tumoroid', 'MYCN not amplified|neuroblastoma tumoroid', 'not available|not available', 'not applicable|non-malignant reference', 'not applicable|medium blank'])
+Files per condition: dict_values([36, 9, 9, 6, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 63 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 63 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 63 times.
+SUCCESS (WARNINGS=3): ../../PXD082164.sdrf.tsv
+exit 0

@@ -1,0 +1,193 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD018824",
+  "artifact": "PXD018824.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T21:38:29Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga553f75",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "7442e06d721b7e28c8d7df0d145d7598ad2924ccabbd6d496d70f60ed70536ef",
+      "evidence_sha256": "4ce72bc434988d993b8f0a52410ac8f044d145a7e865d4d47c4d534b57d3d9f3"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T23:58:50Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g556299e",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "7442e06d721b7e28c8d7df0d145d7598ad2924ccabbd6d496d70f60ed70536ef",
+      "sha256_after": "7442e06d721b7e28c8d7df0d145d7598ad2924ccabbd6d496d70f60ed70536ef",
+      "evidence_sha256": "4ce72bc434988d993b8f0a52410ac8f044d145a7e865d4d47c4d534b57d3d9f3",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "fe3a257e88efa8fddd705ac89045ec6061de1208ec7d0ca6ef5c020b7037b52f",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters] NT=Dimethyl:2H(4);AC=UNIMOD:199;PP=Protein N-term, rows 1-6",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "ms2_analyzer",
+            "location": "comment[ms2 mass analyzer] rows 1-6",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T02:12:01Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g64241d4",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "7442e06d721b7e28c8d7df0d145d7598ad2924ccabbd6d496d70f60ed70536ef",
+      "sha256_after": "d7d275b9185c43966f061f3fe33b6e43fa73d4e2e788a53a99e6ec5b89d4cb73",
+      "evidence_sha256": "4d0356d865f7879016a2ed3a510a94f1924cf2a0f1c945355dddb3838056a6d9",
+      "changes": {
+        "columns": [
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 6,
+        "runs": [
+          "Wholeproteome_GAivsni_R1.raw",
+          "Wholeproteome_GAivsni_R2.raw",
+          "Wholeproteome_GAivsni_R3.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 6,
+            "from": "NT=Dimethyl:2H(4);AC=UNIMOD:199;PP=Protein N-term;MT=Variable",
+            "to": "NT=Dimethyl:2H(4);AC=UNIMOD:199;PP=Any N-term;MT=Variable",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mod-2h4-nterm"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "d7d275b9185c43966f061f3fe33b6e43fa73d4e2e788a53a99e6ec5b89d4cb73",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8603,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.7222,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 1.0,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.7436,
+          "reserved.not_available": 0.0238
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "548f93528711327beab968f6f5aefc7ab1906596d90d3da1dcffedcfc1001021",
+        "evidence_sha256": "4d0356d865f7879016a2ed3a510a94f1924cf2a0f1c945355dddb3838056a6d9"
+      },
+      "note": "1:0: Dimethyl:2H(4) protein N-term to any N-term, conflict between deposited search outputs recorded. 1:1: no cell change; MS2 analyzer conflict recorded in the manifest (claim ms2-analyzer)."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T04:46:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g0344b1a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "d7d275b9185c43966f061f3fe33b6e43fa73d4e2e788a53a99e6ec5b89d4cb73",
+      "sha256_after": "d7d275b9185c43966f061f3fe33b6e43fa73d4e2e788a53a99e6ec5b89d4cb73",
+      "evidence_sha256": "4d0356d865f7879016a2ed3a510a94f1924cf2a0f1c945355dddb3838056a6d9",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "ed5890793794be170ea0936825d5897ccd7f25fa84cc4663371c8cf0318009af",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "evidence manifest claim mod-2h4-nterm (comment[modification parameters] NT=Dimethyl:2H(4);AC=UNIMOD:199;PP=Any N-term, rows 1-6), conflict.status",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "culture_details",
+            "location": "characteristics[culture medium] and characteristics[sample storage temperature] (columns absent), rows 1-6",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

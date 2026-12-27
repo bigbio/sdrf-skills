@@ -1,0 +1,381 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD037238.sdrf.tsv",
+ "dataset": "PXD037238",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "727e232575d78abf63cc600920ecb0f24d06e24f7427b2f0b6cb6ddc16dddea1"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "9559d40f8c7630db8e931b3c7aaca921261fcfd90bcd5d0a06de394819af00e0"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt",
+   "sha256": "658f4964da57ae1ec5341c9c9f5ecd8af04bb8ed9ecd50d3d8225b73042fd800"
+  },
+  {
+   "id": "tables",
+   "kind": "supplementary",
+   "location": "evidence/supp/MOESM3.xlsx",
+   "sha256": "8afe5ab7cf65fd507343f3b0b7d9f9a52a85f344672c032be38a1e91fc5bbf8a"
+  },
+  {
+   "id": "params",
+   "kind": "search-output",
+   "location": "evidence/pdresult_parameters.txt",
+   "sha256": "47b664244b6d387962db14ec4140736a1946c633669b62c15b12f97ad3992da2"
+  },
+  {
+   "id": "species",
+   "kind": "search-output",
+   "location": "evidence/pdresult_species_counts.txt",
+   "sha256": "0c458b68e124c92e5fd6a95c4c0a24fb85fb32d6626b26ea9ccbe7f513cf798d"
+  },
+  {
+   "id": "hdr",
+   "kind": "raw-file",
+   "location": "evidence/raw_headers.json",
+   "sha256": "4bb800d78d841eee41d1175226945bbbf7f77305542086ad377cb7893a109ac5"
+  },
+  {
+   "id": "method",
+   "kind": "raw-file",
+   "location": "evidence/method_onbead_30per_H9-IgG-IP1_control_1.txt",
+   "sha256": "a84ce74e06824aa1bd4daf569d1b92f07d10760e60128f4832e94a581d659747"
+  },
+  {
+   "id": "tc1",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_M350"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "id": "orgm",
+   "location": "characteristics[organism] rows 1-24",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper",
+    "species"
+   ],
+   "evidence": "Mouse ESCs and derived NPCs; mouse database."
+  },
+  {
+   "id": "part",
+   "location": "characteristics[organism part] rows 1-24",
+   "value": "blastocyst",
+   "source_ids": [
+    "tc1",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Embryonic stem cells (TC1 is blastocyst-derived; ES cells by definition) and NPCs differentiated from them."
+  },
+  {
+   "id": "ct1",
+   "location": "characteristics[cell type] all rows except the NPC rows",
+   "value": "embryonic stem cell",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "ESC IPs (Avi-ZFP462, Avi-GLP, TetR in CiA ESCs)."
+  },
+  {
+   "id": "ct2",
+   "location": "characteristics[cell type] NPC rows",
+   "value": "neural progenitor cell",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "NPC- runs; paper describes RA-induced NPC differentiation of mouse ESCs."
+  },
+  {
+   "id": "dis",
+   "location": "characteristics[disease] rows 1-24",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cell lines in culture, no disease model."
+  },
+  {
+   "id": "mat",
+   "location": "characteristics[material type] rows 1-24",
+   "value": "cell",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Cultured cells."
+  },
+  {
+   "id": "enr",
+   "location": "characteristics[enrichment process] rows 1-24",
+   "value": "immunoprecipitation",
+   "source_ids": [
+    "pride",
+    "paper",
+    "files"
+   ],
+   "evidence": "Co-IP on tag-specific or antibody beads, on-bead digest."
+  },
+  {
+   "id": "bait",
+   "location": "characteristics[bait] rows 1-24",
+   "value": "Avi-GFP-3xFLAG-ZFP462, Avi-3xFLAG-GLP, TetR-3xFLAG-CT-ZFP462 and their controls",
+   "source_ids": [
+    "files",
+    "tables",
+    "pride"
+   ],
+   "evidence": "Run names (462Tag, EHMT1, CT_sample, noTag, TetR_control) joined with Supplementary Tables 2-4; the NPC comparison is only named in run names.",
+   "locators": {
+    "tables": "Supplementary Table 2, 3, 4 column headers"
+   }
+  },
+  {
+   "id": "fv1",
+   "location": "factor value[bait] rows 1-24",
+   "value": "mirrors bait",
+   "source_ids": [
+    "tables",
+    "files"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "id": "fv2",
+   "location": "factor value[cell type] rows 1-24",
+   "value": "mirrors cell type",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Compared contexts."
+  },
+  {
+   "id": "biorep",
+   "location": "characteristics[biological replicate] rows 1-24",
+   "value": "1-3",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "IP replicate numbers; PRIDE: at least 3 biological replicates. 462Tag IP4-6 numbered 1-3."
+  },
+  {
+   "id": "acq",
+   "location": "comment[proteomics data acquisition method] rows 1-24",
+   "value": "DDA",
+   "source_ids": [
+    "method",
+    "pride"
+   ],
+   "evidence": "Top10 DDA method."
+  },
+  {
+   "id": "inst",
+   "location": "comment[instrument] rows 1-24",
+   "value": "Q Exactive HF-X",
+   "source_ids": [
+    "hdr",
+    "method"
+   ],
+   "evidence": "All 30 raw headers; PRIDE lists Q Exactive HF."
+  },
+  {
+   "id": "enz",
+   "location": "comment[cleavage agent details] rows 1-24",
+   "value": "Trypsin",
+   "source_ids": [
+    "params",
+    "files"
+   ],
+   "evidence": "Run names say try_dig / dig; the search rule in every pdResult is Trypsin/P, a rule variant that is not written into the column."
+  },
+  {
+   "id": "lab",
+   "location": "comment[label] rows 1-24",
+   "value": "label free sample",
+   "source_ids": [
+    "params"
+   ],
+   "evidence": "No labels."
+  },
+  {
+   "id": "frac",
+   "location": "comment[fraction identifier] rows 1-24",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One run per IP."
+  },
+  {
+   "id": "diss",
+   "location": "comment[dissociation method] rows 1-24",
+   "value": "HCD",
+   "source_ids": [
+    "method"
+   ],
+   "evidence": "HCD."
+  },
+  {
+   "id": "ce",
+   "location": "comment[collision energy] rows 1-24",
+   "value": "28 NCE",
+   "source_ids": [
+    "method"
+   ],
+   "evidence": "nce 28."
+  },
+  {
+   "id": "ms2",
+   "location": "comment[ms2 mass analyzer] rows 1-24",
+   "value": "orbitrap",
+   "source_ids": [
+    "method"
+   ],
+   "evidence": "Orbitrap MS2 at 30000."
+  },
+  {
+   "id": "ms1",
+   "location": "comment[ms1 scan range] rows 1-24",
+   "value": "380m/z-1500m/z",
+   "source_ids": [
+    "method"
+   ],
+   "evidence": "Full MS range."
+  },
+  {
+   "id": "frag",
+   "location": "comment[fragment mass tolerance] rows 1-24",
+   "value": "15 ppm (8 ppm for the CT/TetR runs)",
+   "source_ids": [
+    "params"
+   ],
+   "evidence": "MS2Tolerance in each pdResult processing workflow: 15 ppm, 8 ppm for the CT/TetR set."
+  },
+  {
+   "id": "mods",
+   "location": "comment[modification parameters] rows 1-24",
+   "value": "Methylthio C fixed; variable set per run set",
+   "source_ids": [
+    "params"
+   ],
+   "evidence": "Static and dynamic modifications in each pdResult WorkflowXML. CT/TetR set: Acetyl (K) and Ubiquitin (K) as in the others, no Biotin, plus Dioxidation, Cation:Na, Dehydrated, Ammonia-loss, Glu->pyro-Glu and protein N-terminal Acetyl. Ubiquitin/GG (K) is written as GG."
+  },
+  {
+   "id": "date",
+   "location": "comment[acquisition date] rows 1-24",
+   "value": "per run",
+   "source_ids": [
+    "hdr"
+   ],
+   "evidence": "Raw header creation time."
+  },
+  {
+   "id": "ver",
+   "location": "comment[sdrf version] rows 1-24",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification."
+  },
+  {
+   "id": "tool",
+   "location": "comment[sdrf annotation tool] rows 1-24",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool."
+  },
+  {
+   "id": "tmpl",
+   "location": "comment[sdrf template] rows 1-24",
+   "value": "ms-proteomics 2.0.0, vertebrates 1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Mouse-only rows."
+  },
+  {
+   "id": "tt",
+   "location": "technology type rows 1-24",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS."
+  },
+  {
+   "id": "df",
+   "location": "comment[data file] rows 1-24",
+   "value": "24 raw",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Deposited names; the 6 H9 raw files are held for manual curation."
+  },
+  {
+   "id": "an",
+   "location": "assay name rows 1-24",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Default."
+  },
+  {
+   "id": "sn",
+   "location": "source name rows 1-24",
+   "value": "per IP",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Built from run names."
+  },
+  {
+   "id": "prec",
+   "location": "comment[precursor mass tolerance] rows 1-24",
+   "value": "5 ppm",
+   "source_ids": [
+    "params"
+   ],
+   "evidence": "MS1Tolerance 5 ppm in the processing workflow of every deposited pdResult."
+  },
+  {
+   "id": "devst",
+   "location": "characteristics[developmental stage] rows 1-24",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cultured cell lines; no developmental stage is stated."
+  }
+ ],
+ "limitations": [
+  "The 6 H9-462ab / H9-IgG raw files have no row: the paper does not mention them and no source says which cell line H9 is (a human embryonic stem cell line and a lymphoma line share the name), so no organism part can be given. Their search database is human (ZN462_HUMAN present) although PRIDE lists only Mus musculus. They need manual curation; a draft is in work/H9_held.sdrf.tsv.",
+  "The NPC runs have no description in the paper; bait assignment rests on run names.",
+  "Cell line column omitted: the paper names TC1 (CVCL_M350), Rosa26:BirA-V5 ESCs and the CiA:Oct4-derived reporter, but not which line every run set (NPC, GLP) used, and the column allows no reserved word.",
+  "Digest and alkylation reagents are not described (methylthio suggests MMTS); reagent columns omitted.",
+  "PRIDE lists Q Exactive HF; raw headers say HF-X."
+ ]
+}

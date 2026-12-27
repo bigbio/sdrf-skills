@@ -1,0 +1,24 @@
+$ parse_sdrf validate-sdrf -s PXD065853-dia.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD065853-dia.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD065853-dia.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD065853-dia.sdrf.tsv --record evidence/pride.json --accession PXD065853
+PXD065853: every annotated value agrees with the deposit record.
+exit 0
+$ parse_sdrf convert-openms -s PXD065853-dia.sdrf.tsv -t2
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 2 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 2 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 2 times.
+SUCCESS (WARNINGS=3): PXD065853-dia.sdrf.tsv
+Files per condition: dict_values([2])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 2 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 2 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 2 times.
+SUCCESS (WARNINGS=3): PXD065853-dia.sdrf.tsv

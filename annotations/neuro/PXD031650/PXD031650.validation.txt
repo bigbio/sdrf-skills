@@ -1,0 +1,26 @@
+$ parse_sdrf validate-sdrf -s PXD031650.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD031650.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD031650.sdrf.tsv -t2
+PROCESSING: ../../PXD031650.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[sample material]']
+Conditions (5): dict_keys(['normal|not applicable', 'schizophrenia|not applicable', 'not available|not available', 'normal|tumor necrosis factor-alpha', 'schizophrenia|tumor necrosis factor-alpha'])
+Files per condition: dict_values([7, 5, 6, 5, 5])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 28 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 28 times.
+SUCCESS (WARNINGS=2): ../../PXD031650.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD031650.sdrf.tsv --record evidence/pride.json --files work/files_raw.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+16 more)): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+exit 1
+$ sdrf-tools reconcile PXD031650.sdrf.tsv --record evidence/pride.json --accession PXD031650
+PXD031650: every annotated value agrees with the deposit record.
+exit 0

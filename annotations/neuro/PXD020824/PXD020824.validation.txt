@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD020824.sdrf.tsv -t ms-imaging -t vertebrates   (round 1)
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+ERROR: Term: not available in column 'comment[scan pattern]', is not found in the given ontology list pride
+ERROR: Column 'comment[scan pattern]' contains 'not available' values but requires actual values
+WARNING: Invalid value 'indium tin oxide coated glass slide' - must be one of the allowed values
+WARNING: Invalid value '70% ethanol, 100% ethanol, Carnoy fluid, 100% ethanol, water, 100% ethanol' - must be one of the allowed values
+WARNING: Invalid value 'MALDI mass spectrometry imaging' - must be one of the allowed values
+WARNING: Term: C57BL/6J@RJ in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were validation errors.
+EXIT 1
+
+$ parse_sdrf validate-sdrf -s PXD020824.sdrf.tsv -t ms-imaging -t vertebrates   (round 2)
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+ERROR: Term: not available in column 'comment[scan pattern]', is not found in the given ontology list pride
+ERROR: Column 'comment[scan pattern]' contains 'not available' values but requires actual values
+WARNING: Invalid value 'MALDI mass spectrometry imaging' - must be one of the allowed values
+WARNING: Term: C57BL/6J@RJ in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were validation errors.
+EXIT 1
+$ sdrf-tools structure PXD020824.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+EXIT 0
+$ sdrf-tools rules PXD020824.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+EXIT 0
+parse_sdrf convert-openms not run: quantms conversion does not apply to an imaging experiment.

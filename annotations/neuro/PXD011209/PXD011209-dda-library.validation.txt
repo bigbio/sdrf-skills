@@ -1,0 +1,19 @@
+$ parse_sdrf validate-sdrf -s PXD011209-dda-library.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: C5065 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: DFT2.SN in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: TD344 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD011209-dda-library.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD011209-dda-library.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 (+1 more)): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+exit 1
+$ sdrf-tools reconcile PXD011209-dda-library.sdrf.tsv --record evidence/pride.json --accession PXD011209
+PXD011209: every annotated value agrees with the deposit record.
+exit 0
+parse_sdrf convert-openms: NOT RUN (waited over 3 h for the shared parse_sdrf slot, then stopped)

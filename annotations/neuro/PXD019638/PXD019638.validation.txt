@@ -1,0 +1,79 @@
+$ parse_sdrf validate-sdrf -s PXD019638.sdrf.tsv -t ms-metabolomics -t gc-ms-metabolomics -t human -t cell-lines --use_ols_cache_only
+ERROR: Empty value found Row: 1, Column: technology type, Source: PC9_rep1
+ERROR: Empty value found Row: 2, Column: technology type, Source: PC9_rep2
+ERROR: Empty value found Row: 3, Column: technology type, Source: PC9_rep3
+ERROR: Empty value found Row: 4, Column: technology type, Source: PC9_rep5
+ERROR: Empty value found Row: 5, Column: technology type, Source: PC9_rep6
+ERROR: Empty value found Row: 6, Column: technology type, Source: PC9_BrM1_rep1
+ERROR: Empty value found Row: 7, Column: technology type, Source: PC9_BrM1_rep2
+ERROR: Empty value found Row: 8, Column: technology type, Source: PC9_BrM1_rep3
+ERROR: Empty value found Row: 9, Column: technology type, Source: PC9_BrM1_rep4
+ERROR: Empty value found Row: 10, Column: technology type, Source: PC9_BrM1_rep5
+ERROR: Empty value found Row: 11, Column: technology type, Source: PC9_BrM1_rep6
+ERROR: Empty value found Row: 12, Column: technology type, Source: PC9_BrM2_rep1
+ERROR: Empty value found Row: 13, Column: technology type, Source: PC9_BrM2_rep2
+ERROR: Empty value found Row: 14, Column: technology type, Source: PC9_BrM2_rep3
+ERROR: Empty value found Row: 15, Column: technology type, Source: PC9_BrM2_rep4
+ERROR: Empty value found Row: 16, Column: technology type, Source: PC9_BrM2_rep5
+ERROR: Empty value found Row: 17, Column: technology type, Source: PC9_BrM2_rep6
+ERROR: Empty value found Row: 18, Column: technology type, Source: PC9_BrM3_rep1
+ERROR: Empty value found Row: 19, Column: technology type, Source: PC9_BrM3_rep2
+ERROR: Empty value found Row: 20, Column: technology type, Source: PC9_BrM3_rep3
+ERROR: Empty value found Row: 21, Column: technology type, Source: PC9_BrM3_rep4
+ERROR: Empty value found Row: 22, Column: technology type, Source: PC9_BrM3_rep5
+ERROR: Empty value found Row: 23, Column: technology type, Source: PC9_BrM3_rep6
+WARNING: Term: RPMI 1640 in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: full scan in column 'comment[acquisition method]', is not found in the given ontology list pride
+There were validation errors.
+exit 1
+$ sdrf-tools structure PXD019638.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD019638.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+--- round 2
+$ parse_sdrf validate-sdrf -s PXD019638.sdrf.tsv -t ms-metabolomics -t gc-ms-metabolomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Invalid value 'GC-MS-based metabolomics' - must be one of the allowed values
+WARNING: Term: full scan in column 'comment[acquisition method]', is not found in the given ontology list pride
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD019638.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD019638.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+--- round 3 (technology type)
+$ parse_sdrf validate-sdrf -s PXD019638.sdrf.tsv -t ms-metabolomics -t gc-ms-metabolomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Invalid value 'metabolite profiling by mass spectrometry' - must be one of the allowed values
+ERROR: Invalid value 'metabolite profiling by mass spectrometry' - must be one of the allowed values
+WARNING: Term: full scan in column 'comment[acquisition method]', is not found in the given ontology list pride
+There were validation errors.
+exit 1
+$ sdrf-tools structure PXD019638.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD019638.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+--- round 4 (final)
+$ parse_sdrf validate-sdrf -s PXD019638.sdrf.tsv -t ms-metabolomics -t gc-ms-metabolomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Invalid value 'GC-MS-based metabolomics' - must be one of the allowed values
+WARNING: Term: full scan in column 'comment[acquisition method]', is not found in the given ontology list pride
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD019638.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD019638.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0

@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD072813",
+  "artifact": "PXD072813.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T18:39:48Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gaecbac6",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "f3ca8f6321b2050a68927c6ba114932b5b4a30008e6d49c922e9d1470af25374",
+      "evidence_sha256": "008229e372899614b0e514fdef29b03eb0f2cf01a78fde68a5401bd8b9dff758"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:33:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g6f3ac7c",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f3ca8f6321b2050a68927c6ba114932b5b4a30008e6d49c922e9d1470af25374",
+      "sha256_after": "f3ca8f6321b2050a68927c6ba114932b5b4a30008e6d49c922e9d1470af25374",
+      "evidence_sha256": "008229e372899614b0e514fdef29b03eb0f2cf01a78fde68a5401bd8b9dff758",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "8454ab44dc5aeacc0d3161fadee28715384fe2a961bd995929a11adf84d17664",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "replicate",
+            "location": "source name, characteristics[biological replicate], comment[technical replicate] on the B1 and B4 rows (8 runs)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "factor_value",
+            "location": "factor value[gel band]",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_material",
+            "location": "characteristics[sample material] B4 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

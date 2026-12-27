@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD076278.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD076278.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2
+PROCESSING: PXD076278.sdrf.tsv
+Factor columns: ['factor value[centrifugation]', 'factor value[disease]', 'factor value[extraction temperature]', 'factor value[protein input]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[comorbidity]']
+Conditions (14): dict_keys(['post-centrifugation|normal|55 °C|50 ug|gray matter lysate', 'pre-centrifugation|normal|55 °C|50 ug|gray matter lysate', 'post-centrifugation|Alzheimer disease|55 °C|50 ug|gray matter lysate', 'pre-centrifugation|Alzheimer disease|55 °C|50 ug|gray matter lysate', 'post-centrifugation|normal|95 °C|50 ug|gray matter lysate', 'pre-centrifugation|normal|95 °C|50 ug|gray matter lysate', 'post-centrifugation|Alzheimer disease|95 °C|50 ug|gray matter lysate', 'pre-centrifugation|Alzheimer disease|95 °C|50 ug|gray matter lysate', 'not available|not available|not available|50 ug|gray matter lysate', 'not available|not available|not available|5 ug|gray matter lysate', 'not available|not available|not available|12.5 ug|gray matter lysate', 'not available|not available|not available|25 ug|gray matter lysate', 'post-centrifugation|normal|95 °C|10 ug|gray matter lysate', 'post-centrifugation|normal|95 °C|10 ug|synaptosome fraction'])
+Files per condition: dict_values([8, 8, 8, 8, 8, 8, 8, 8, 3, 3, 3, 3, 8, 8])
+SUCCESS (WARNINGS=0): PXD076278.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD076278.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD076278.sdrf.tsv --record evidence/pride.json --accession PXD076278
+PXD076278: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD076278.evidence.json
+PXD076278.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD076278.sdrf.tsv PXD076278.evidence.json
+Manifest covers every column with a value (35 column(s)).
+exit 0

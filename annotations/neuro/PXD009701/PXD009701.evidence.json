@@ -1,0 +1,283 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD009701.sdrf.tsv",
+ "dataset": "PXD009701",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD009701"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/07/PXD009701/ *.raw.rar (six Thermo RAW files per archive; headers and embedded method)"
+  },
+  {
+   "id": "mascot",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/07/PXD009701/ZB6.dat, ZB7.dat, ZB8.dat (parameters and query titles)"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Bombyx mori",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "silkworm tissues"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "brain | molting gland | subesophageal ganglion",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "title names brain, prothoracic glands, subesophageal ganglion; one archive each"
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "brain | prothoracic gland | subesophageal ganglion",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "archive names"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one sample per tissue in the deposit; pooling not stated"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "normal",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "tissue proteome of domestic silkworm, no disease model"
+  },
+  {
+   "location": "factor value[organism part] all rows",
+   "value": "mirrors organism part",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "compared tissues"
+  },
+  {
+   "location": "assay name all rows",
+   "value": "tissue",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one deposited archive per tissue"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "three .raw.rar archives",
+   "source_ids": [
+    "files",
+    "raw"
+   ],
+   "evidence": "each holds six RAW files: brain N11-N16, prothoracic gland Q11-Q16, subesophageal ganglion Y11-Y16"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "one row per archive; the six slices inside are not separately addressable"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "mascot"
+   ],
+   "evidence": "no label for the tissue samples; iTRAQ was used for other samples not in this deposit"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Dep MS/MS scan events"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "LTQ",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "LTQ tune and method; all scan events ITMS"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "pride",
+    "mascot"
+   ],
+   "evidence": "CLE=Trypsin"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "CID",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "activation Q and time, normalized collision energy"
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "35 NCE",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Normalized Coll. Energy: 35.0"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "radial ejection linear ion trap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "ITMS dependent scans"
+  },
+  {
+   "location": "comment[fractionation method] all rows",
+   "value": "SDS PAGE",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "separated by SDS-PAGE, in-gel digestion"
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "20 ppm",
+   "source_ids": [
+    "mascot",
+    "pride"
+   ],
+   "evidence": "TOL=20 ppm"
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.1 Da",
+   "source_ids": [
+    "mascot",
+    "pride"
+   ],
+   "evidence": "ITOL=0.1 Da in the three deposited searches",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mascot",
+      "value": "0.1 Da"
+     },
+     {
+      "source_id": "pride",
+      "value": "0.6 Da"
+     }
+    ],
+    "chosen": "0.1 Da",
+    "status": "resolved",
+    "rule": "acquisition",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "0.6 Da"
+     }
+    ],
+    "note": "deposited search of these runs outranks the protocol text"
+   }
+  },
+  {
+   "location": "comment[ms1 scan range] all rows",
+   "value": "400-1800 m/z",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "ITMS o(400.0-1800.0)"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl protein N-term, Gln->pyro-Glu N-term Q, Deamidated NQ variable",
+   "source_ids": [
+    "mascot",
+    "pride"
+   ],
+   "evidence": "MODS and IT_MODS in the .dat files; acetylation from the data processing protocol"
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2007-07-30, 2007-07-31, 2007-08-02",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "RAW header creation time of the first run in each archive"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "specification"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "templates",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "tool"
+  }
+ ],
+ "limitations": [
+  "Each comment[data file] is a RAR archive with six Thermo RAW files (gel slices); they are one row each because the individual files are not deposited separately",
+  "Sex, developmental stage, strain, number of animals and pooling are not stated",
+  "The linked paper (PMID 31250652) is abstract only and cites PXD009672, not PXD009701",
+  "The protocol lists acetylation, which the deposited .dat searches do not; both sets are recorded"
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "20 ppm is implausibly narrow for ion-trap MS1 data; value as searched by the authors"
+  }
+ ]
+}

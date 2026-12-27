@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD064749.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Term: H4SV in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD064749.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD064749.sdrf.tsv --record evidence/pride.json --accession PXD064749
+PXD064749: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD064749.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+20 more)): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+exit 1
+$ parse_sdrf convert-openms -s PXD064749.sdrf.tsv -t2 (in work/)
+SUCCESS, exit 0
+$ parse_sdrf validate-sdrf -s PXD064749.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Term: H4SV in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD064749.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools reconcile PXD064749.sdrf.tsv --record evidence/pride.json --accession PXD064749
+PXD064749: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools rules PXD064749.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+20 more)): `not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement, or send the SDRF to manual curation.
+exit 1
+$ parse_sdrf convert-openms -s PXD064749.sdrf.tsv -t2 (in work/)
+exit 0

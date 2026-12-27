@@ -1,0 +1,60 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD005781",
+  "artifact": "PXD005781.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T17:47:41Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gae0cb62",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "71d5bde9814571375db7b51c15a6fdad466d285c0b7c61ca9d7bf2ea570b5be6",
+      "evidence_sha256": "3fb5033290440da5577cf39fa69a49a1797cd7a9603ef899e6794e7b503a131f"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:02:20Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g123f9f1",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "71d5bde9814571375db7b51c15a6fdad466d285c0b7c61ca9d7bf2ea570b5be6",
+      "sha256_after": "71d5bde9814571375db7b51c15a6fdad466d285c0b7c61ca9d7bf2ea570b5be6",
+      "evidence_sha256": "3fb5033290440da5577cf39fa69a49a1797cd7a9603ef899e6794e7b503a131f",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "3f23a115d1cdcc9a342c5fcadf9798a533e43a3ded7077f3418f4fd5d0aa45de",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "rows for Islam_12.raw and Islam_24.raw: source name, characteristics[biological replicate]",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "fraction",
+            "location": "comment[fraction identifier], all 144 rows, in particular Islam_12-Islam_24",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

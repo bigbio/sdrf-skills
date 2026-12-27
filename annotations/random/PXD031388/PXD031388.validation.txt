@@ -1,0 +1,111 @@
+$ parse_sdrf validate-sdrf -s PXD031388.sdrf.tsv -t ms-proteomics -t plants
+WARNING: Term: 5 uM bortezomib for 2 days in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: 4 uM estradiol for 2 days in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: no enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: NT=Chloroacetamide;AC=PRIDE:0000614 in column 'comment[alkylation reagent]', is not found in the given ontology list pride;ms
+WARNING: Term: seedling in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD031388.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD031388.sdrf.tsv -t2
+PROCESSING: PXD031388.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[sample material]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[age]', 'characteristics[cellular component]', 'characteristics[ecotype]', 'characteristics[individual]']
+Conditions (7): dict_keys(['6xMyc-ubiquitin transgenic (35S)|isolated chloroplasts, anti-c-Myc immunoprecipitate (beads fraction)|5 uM bortezomib for 2 days', '6xMyc-ubiquitin transgenic (35S)|isolated chloroplasts, anti-c-Myc immunoprecipitate (c-Myc peptide eluate)|5 uM bortezomib for 2 days', 'wild type|isolated chloroplasts, K-epsilon-GG peptide immunoprecipitate|none', 'wild type|isolated chloroplast digest (di-Gly enrichment input)|none', 'wild type|isolated chloroplasts, di-Gly enrichment flow-through|none', 'CDC48-DN-FLAG (estradiol inducible)|isolated chloroplasts|4 uM estradiol for 2 days', 'CDC48-WT-FLAG (estradiol inducible)|isolated chloroplasts|4 uM estradiol for 2 days'])
+Files per condition: dict_values([1, 1, 1, 2, 1, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=2): PXD031388.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD031388.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD031388.sdrf.tsv --record evidence/pride.json --accession PXD031388
+PXD031388: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD031388.evidence.json
+warning: claims[2].conflict.rule 'publication' is not one of: sample, acquisition, search, preparation, design, specification, correction
+PXD031388.evidence.json: 1 problem(s) against the evidence-manifest schema:
+  - claims[2].conflict.observations[0].source_id 'pride' is not in this claim's source_ids
+
+exit code: 1
+
+$ sdrf-tools manifest-coverage PXD031388.sdrf.tsv PXD031388.evidence.json
+Manifest covers every column with a value (28 column(s)).
+warning: the manifest has 1 problem(s) against the evidence-manifest schema; run `sdrf-tools schema-check` on it.
+
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD031388.sdrf.tsv -t ms-proteomics -t plants
+WARNING: Term: 5 uM bortezomib for 2 days in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: 4 uM estradiol for 2 days in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: no enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: seedling in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD031388.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD031388.sdrf.tsv -t2
+PROCESSING: PXD031388.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[sample material]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[age]', 'characteristics[cellular component]', 'characteristics[ecotype]', 'characteristics[individual]']
+Conditions (7): dict_keys(['6xMyc-ubiquitin transgenic (35S)|isolated chloroplasts, anti-c-Myc immunoprecipitate (beads fraction)|5 uM bortezomib for 2 days', '6xMyc-ubiquitin transgenic (35S)|isolated chloroplasts, anti-c-Myc immunoprecipitate (c-Myc peptide eluate)|5 uM bortezomib for 2 days', 'wild type|isolated chloroplasts, K-epsilon-GG peptide immunoprecipitate|none', 'wild type|isolated chloroplast digest (di-Gly enrichment input)|none', 'wild type|isolated chloroplasts, di-Gly enrichment flow-through|none', 'CDC48-DN-FLAG (estradiol inducible)|isolated chloroplasts|4 uM estradiol for 2 days', 'CDC48-WT-FLAG (estradiol inducible)|isolated chloroplasts|4 uM estradiol for 2 days'])
+Files per condition: dict_values([1, 1, 1, 2, 1, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=2): PXD031388.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD031388.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD031388.sdrf.tsv --record evidence/pride.json --accession PXD031388
+PXD031388: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD031388.evidence.json
+PXD031388.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 0
+
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD031388.sdrf.tsv PXD031388.evidence.json
+Manifest covers every column with a value (28 column(s)).
+
+exit code: 0
+
+$ sdrf-tools provenance append PXD031388.sdrf.tsv --step annotate --actor-kind agent --actor-name sdrf-annotate --role producer --model claude-sonnet-5-6
+PXD031388.provenance.json: entries[0] annotate by sdrf-annotate (producer), sha256 54aa7c5d5e99
+
+exit code: 0
+
+$ sdrf-tools review-gate track PXD031388.sdrf.tsv --cwd /home/user/sdrf-skills
+PXD031388.sdrf.tsv
+
+exit code: 0
+

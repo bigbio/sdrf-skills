@@ -1,0 +1,295 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD020629",
+  "artifact": "PXD020629.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-25T17:20:47Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g5311f54",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "1f29f688a4e50a7909d2690d868a2926da076baacaae031adbdb25bcacf80ef3",
+      "evidence_sha256": "1bc019ab3b3faa87ba913f707d68edbc98232f719b44813dcc2c156043ee9824"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T17:48:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gce990b4",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "1f29f688a4e50a7909d2690d868a2926da076baacaae031adbdb25bcacf80ef3",
+      "sha256_after": "1f29f688a4e50a7909d2690d868a2926da076baacaae031adbdb25bcacf80ef3",
+      "evidence_sha256": "1bc019ab3b3faa87ba913f707d68edbc98232f719b44813dcc2c156043ee9824",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "1355c82023ab1afdea745a4accb31278276176e561db3122785315c2870e5410",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters], all 23 rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "fraction_assignment",
+            "location": "comment[fraction identifier], all rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "collision_energy",
+            "location": "comment[collision energy] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate], all rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "unavailable_sources",
+            "location": "evidence manifest sources / unavailable",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-25T17:54:58Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g213f287",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "1f29f688a4e50a7909d2690d868a2926da076baacaae031adbdb25bcacf80ef3",
+      "sha256_after": "0da7df7b71773db95fad26f17cb8b4d039017421a61fab5039619ae99224e208",
+      "evidence_sha256": "6063a0fa614ff2016f79af11e5d4ae47f1c96b40e5a467897782808d68efc014",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]",
+          "comment[collision energy]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 92,
+        "runs": [
+          "NB1_A.raw",
+          "NB1_B.raw",
+          "NB1_C.raw",
+          "NB1_D.raw",
+          "NB2_A.raw",
+          "NB2_B.raw",
+          "NB2_C.raw",
+          "NB2_D.raw",
+          "NB3_A.raw",
+          "NB3_B.raw",
+          "NB3_C.raw",
+          "NB3_D.raw",
+          "UC1_A.raw",
+          "UC1_B.raw",
+          "UC1_C.raw",
+          "UC1_D.raw",
+          "UC2_A.raw",
+          "UC2_B.raw",
+          "UC2_C.raw",
+          "UC2_D.raw",
+          "UC3_B.raw",
+          "UC3_C.raw",
+          "UC3_D.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "pooled",
+            "cells": 23,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c9"
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "header": true,
+            "from": null,
+            "to": "comment[collision energy]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c23"
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": null,
+            "to": "20 NCE;30 NCE;40 NCE",
+            "cells": 23,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c23"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "header": true,
+            "from": null,
+            "to": "comment[modification parameters]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c22"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": null,
+            "to": "NT=GG;AC=UNIMOD:121;TA=K;MT=Variable",
+            "cells": 23,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c22"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "header": true,
+            "from": null,
+            "to": "comment[modification parameters]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c22"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": null,
+            "to": "NT=QQTGG;AC=UNIMOD:2082;TA=K;MT=Variable",
+            "cells": 23,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c22"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Added GG(K), QQTGG(K), stepped NCE, pooled replicate; supplement obtained and cited; N-term acetyl and fraction order recorded as uncertainties."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-25T18:06:11Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g5d2371f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0da7df7b71773db95fad26f17cb8b4d039017421a61fab5039619ae99224e208",
+      "sha256_after": "0da7df7b71773db95fad26f17cb8b4d039017421a61fab5039619ae99224e208",
+      "evidence_sha256": "6063a0fa614ff2016f79af11e5d4ae47f1c96b40e5a467897782808d68efc014",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "320986e1ca261e0eb093ecb349cef5a4548c885e3a1fe1d99ee94cefeb1bea7a",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_material",
+            "location": "all 23 rows; no column records the sample material (only characteristics[organism part]=blood plasma and characteristics[isolation method])",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "fraction_assignment",
+            "location": "comment[fraction identifier], all rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

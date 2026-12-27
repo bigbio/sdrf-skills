@@ -1,0 +1,39 @@
+# Round 2 (after revise: pro_24minDIA_13_rep is a technical replicate of Syna-5). Cache-only ontology checks.
+$ parse_sdrf validate-sdrf -s PXD079518.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition --use_ols_cache_only
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code 0
+
+$ sdrf-tools structure PXD079518.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code 0
+
+$ parse_sdrf convert-openms -s ../../PXD079518.sdrf.tsv -t2
+PROCESSING: ../../PXD079518.sdrf.tsv
+Factor columns: ['factor value[age]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[parent sample]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['7Y-11Y', '21Y-27Y'])
+Files per condition: dict_values([6, 7])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 13 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 13 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 13 times.
+SUCCESS (WARNINGS=3): ../../PXD079518.sdrf.tsv
+exit code 0
+
+$ sdrf-tools rules PXD079518.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code 0
+
+$ sdrf-tools reconcile PXD079518.sdrf.tsv --record evidence/pride.json --accession PXD079518
+PXD079518: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code 0
+
+$ sdrf-tools schema-check PXD079518.evidence.json
+PXD079518.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 1
+exit code 0
+

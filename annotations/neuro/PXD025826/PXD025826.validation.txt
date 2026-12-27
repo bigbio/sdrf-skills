@@ -1,0 +1,93 @@
+$ parse_sdrf validate-sdrf -s PXD025826.sdrf.tsv -t ms-imaging -t vertebrates --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: meandering in column 'comment[scan pattern]', is not found in the given ontology list pride
+WARNING: Term: continuous in column 'comment[ibd binary type]', is not found in the given ontology list pride
+WARNING: Term: top down in column 'comment[linescan sequence]', is not found in the given ontology list pride
+WARNING: Term: horizontal line scan in column 'comment[line scan orientation]', is not found in the given ontology list pride
+WARNING: Term: linescan right left in column 'comment[line scan direction]', is not found in the given ontology list pride
+WARNING: Term: sublimation MALDI matrix preparation in column 'comment[matrix application method]', is not found in the given ontology list ms
+WARNING: Invalid value 'MALDI mass spectrometry imaging' - must be one of the allowed values
+WARNING: Term: Boxer in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+WARNING: Term: Border Collie in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+WARNING: Term: English bulldog in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+WARNING: Term: French bulldog in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 10 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+
+$ sdrf-tools structure PXD025826.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ parse_sdrf convert-openms -s PXD025826.sdrf.tsv -t2
+andas/_libs/index.pyx", line 201, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7726, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7734, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'comment[label]'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 92, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 94, in openms_convert
+    sdrf["comment[label]"] = sdrf["comment[label]"].map(parse_openms_label)
+                             ~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/pandas/core/frame.py", line 4330, in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3823, in get_loc
+    raise KeyError(key) from err
+KeyError: 'comment[label]'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/sdrf-skills/.venv/bin/parse_sdrf", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 885, in main
+    cli()
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1560, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: 'comment[label]'
+exit 1
+
+$ sdrf-tools rules PXD025826.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD025826.sdrf.tsv --record evidence/pride.json --accession PXD025826
+PXD025826: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'LTQ Orbitrap XL', the annotation says 'rapifleX'  [LTQ orbitrap XL]
+exit 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD025826.evidence.json
+PXD025826.evidence.json: valid evidence-manifest
+conflicts: 2 (0 unresolved); uncertainties: 1
+exit 0
+
+$ sdrf-tools manifest-coverage PXD025826.sdrf.tsv PXD025826.evidence.json
+Manifest covers every column with a value (33 column(s)).
+exit 0
+

@@ -1,0 +1,223 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD037684",
+  "artifact": "PXD037684.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T21:06:06Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g6a955e5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "c70d55d7449bd70b7e8ce4fb8bb90bb8f96df854ceedeb30434e618c740828e6",
+      "evidence_sha256": "bcb877187ef0cecfa90eb4fde4b3fb8af4eff64ba306a3009d5477bc566da60c"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T21:50:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gcb04a1c",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "c70d55d7449bd70b7e8ce4fb8bb90bb8f96df854ceedeb30434e618c740828e6",
+      "sha256_after": "c70d55d7449bd70b7e8ce4fb8bb90bb8f96df854ceedeb30434e618c740828e6",
+      "evidence_sha256": "bcb877187ef0cecfa90eb4fde4b3fb8af4eff64ba306a3009d5477bc566da60c",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "ce6976752a2eefc7dc65620afb3a2ad8c4c64b42b05577cdd71a27f8c47c3f01",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "ms1_scan_range",
+            "location": "comment[ms1 scan range], rows of PD_SN_Validation_Set2_F01..F24.raw (240 rows)",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_identity",
+            "location": "source name: replication_HC_reference_set1 (TMT126, set1) and replication_HC_reference_set2 (TMT126, set2)",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-26T22:02:44Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g122ace8",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "c70d55d7449bd70b7e8ce4fb8bb90bb8f96df854ceedeb30434e618c740828e6",
+      "sha256_after": "73c9c5190902d415097553ae963e2a8a3f97d6edaa7781123db10b86e8194642",
+      "evidence_sha256": "e1d79db686972c208ac1509876306785d7359cdcf6ca753bd8e0687b22381964",
+      "changes": {
+        "columns": [
+          "comment[ms1 scan range]"
+        ],
+        "cells_changed": 240,
+        "runs": [
+          "PD_SN_Validation_Set2_F01.raw",
+          "PD_SN_Validation_Set2_F02.raw",
+          "PD_SN_Validation_Set2_F03.raw",
+          "PD_SN_Validation_Set2_F04.raw",
+          "PD_SN_Validation_Set2_F05.raw",
+          "PD_SN_Validation_Set2_F06.raw",
+          "PD_SN_Validation_Set2_F07.raw",
+          "PD_SN_Validation_Set2_F08.raw",
+          "PD_SN_Validation_Set2_F09.raw",
+          "PD_SN_Validation_Set2_F10.raw",
+          "PD_SN_Validation_Set2_F11.raw",
+          "PD_SN_Validation_Set2_F12.raw",
+          "PD_SN_Validation_Set2_F13.raw",
+          "PD_SN_Validation_Set2_F14.raw",
+          "PD_SN_Validation_Set2_F15.raw",
+          "PD_SN_Validation_Set2_F16.raw",
+          "PD_SN_Validation_Set2_F17.raw",
+          "PD_SN_Validation_Set2_F18.raw",
+          "PD_SN_Validation_Set2_F19.raw",
+          "PD_SN_Validation_Set2_F20.raw",
+          "PD_SN_Validation_Set2_F21.raw",
+          "PD_SN_Validation_Set2_F22.raw",
+          "PD_SN_Validation_Set2_F23.raw",
+          "PD_SN_Validation_Set2_F24.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[ms1 scan range]",
+            "from": "300m/z-1700m/z",
+            "to": "350m/z-1700m/z",
+            "cells": 240,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "ms1-rep-set2"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "rejected"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "73c9c5190902d415097553ae963e2a8a3f97d6edaa7781123db10b86e8194642",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8408,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.5094,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.5385,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0669
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "761ee20cc5ced4c641104053c0a5207e457a8f364e79519e6ad1f700ef10ed5c",
+        "evidence_sha256": "e1d79db686972c208ac1509876306785d7359cdcf6ca753bd8e0687b22381964"
+      },
+      "note": "Round 1 repair. 1:0 fixed: set 2 MS1 range 350-1700 from the embedded method of all 24 files. 1:1 rejected: the proposed shared source name with technical replicate 2 for set 2 gives rows of one data file different technical replicates, which sdrf-tools structure reports as technical-replicate-varies-within-file and references/validation.md forbids (one source name per run for a shared reference); the donor stays linked by characteristics[individual] and biological replicate."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-26T22:47:29Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g248377e",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "73c9c5190902d415097553ae963e2a8a3f97d6edaa7781123db10b86e8194642",
+      "sha256_after": "73c9c5190902d415097553ae963e2a8a3f97d6edaa7781123db10b86e8194642",
+      "evidence_sha256": "e1d79db686972c208ac1509876306785d7359cdcf6ca753bd8e0687b22381964",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "c2819b30f774c03a177eb42afe155083ae6f902d806164cd7329aab188882974",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters], all 1272 rows (both cohorts)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_type",
+            "location": "characteristics[sample type]: 96 rows (discovery TMT131C master pool, 72; replication set2 TMT126, 24)",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "ancestry",
+            "location": "characteristics[ancestry category], rows of discovery PD and replication PD channels",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "pooled_sample",
+            "location": "characteristics[pooled sample] and characteristics[sex], discovery master pool rows",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

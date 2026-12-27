@@ -1,0 +1,30 @@
+$ parse_sdrf validate-sdrf -s PXD035986.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit 0
+
+$ sdrf-tools structure PXD035986.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD035986.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ sdrf-tools reconcile PXD035986.sdrf.tsv --record evidence/pride.json --accession PXD035986
+PXD035986: every annotated value agrees with the deposit record.
+exit 0
+
+$ parse_sdrf convert-openms -s PXD035986.sdrf.tsv -t2
+PROCESSING: PXD035986.sdrf.tsv
+Factor columns: ['factor value[growth medium]', 'factor value[growth substrate]', 'factor value[sampling time]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]']
+Conditions (18): dict_keys(['Min|7M|1 day', 'Min|7M|3 day', 'Min|7M|7 day', 'Min|7M+15Mg|1 day', 'Min|7M+15Mg|3 day', 'Min|7M+15Mg|7 day', 'NoMin|tissue culture polystyrene well (B)|1 day', 'NoMin|tissue culture polystyrene well (B)|3 day', 'NoMin|tissue culture polystyrene well (B)|7 day', 'NoMin|sandblasted acid-etched titanium disc|1 day', 'NoMin|sandblasted acid-etched titanium disc|3 day', 'NoMin|sandblasted acid-etched titanium disc|7 day', 'Min|tissue culture polystyrene well (B)|1 day', 'Min|tissue culture polystyrene well (B)|3 day', 'Min|tissue culture polystyrene well (B)|7 day', 'Min|sandblasted acid-etched titanium disc|1 day', 'Min|sandblasted acid-etched titanium disc|3 day', 'Min|sandblasted acid-etched titanium disc|7 day'])
+Files per condition: dict_values([4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 72 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 72 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 72 times.
+SUCCESS (WARNINGS=3): PXD035986.sdrf.tsv
+exit 0

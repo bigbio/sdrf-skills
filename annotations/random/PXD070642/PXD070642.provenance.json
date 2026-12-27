@@ -1,0 +1,111 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD070642",
+  "artifact": "PXD070642.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T18:32:43Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gf244bbc",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "bb37032190a8fb20127c3e265998872529a6d2a294fdc29aa448d50831559d2e",
+      "evidence_sha256": "fbc7b7dc6e54f31c6e1fd61c08d304248bfbadf5387e6e1e51f920242cf8090c"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T18:34:22Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g9f4b419",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "bb37032190a8fb20127c3e265998872529a6d2a294fdc29aa448d50831559d2e",
+      "sha256_after": "7c11fb6d3357ea6c4e982a83154e61938a0a7cf31eeb10a5ef2c013fc77de015",
+      "evidence_sha256": "d782a188dae0e2f5f6ac2bf4f962c4002435376fe37c6d4b2dc4c73062e8450f",
+      "changes": {
+        "columns": [
+          "characteristics[organism part]"
+        ],
+        "cells_changed": 9,
+        "runs": [
+          "20231201_EX3_UM1_7838799_SA_EXT02_r1_open_E2_wo_2ul_85min_gr.raw",
+          "20231129_EX3_UM1_7838799_SA_EXT02_r2_open_E2_2ul_85min_gr.raw",
+          "20231129_EX3_UM1_7838799_SA_EXT02_r3_open_E2_2ul_85min_gr.raw",
+          "20231129_EX3_UM1_7838799_SA_EXT00_r1_open_E4_2ul.raw",
+          "20231129_EX3_UM1_7838799_SA_EXT02_r2_open_E4_2ul_85min_gr.raw",
+          "20231129_EX3_UM1_7838799_SA_EXT02_r3_open_E4_2ul_85min_gr.raw",
+          "20231129_EX3_UM1_7838799_SA_EXT02_r1_open_E7_2ul_85min_gr.raw",
+          "20231129_EX3_UM1_7838799_SA_EXT02_r2_open_E7_2ul_85min_gr.raw",
+          "20231129_EX3_UM1_7838799_SA_EXT02_r3_open_E7_2ul_85min_gr.raw"
+        ],
+        "reason": {
+          "claim": "c2"
+        },
+        "values": [
+          {
+            "column": "characteristics[organism part]",
+            "from": "not available",
+            "to": "whole organism",
+            "cells": 9
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:02:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g123f9f1",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "7c11fb6d3357ea6c4e982a83154e61938a0a7cf31eeb10a5ef2c013fc77de015",
+      "sha256_after": "7c11fb6d3357ea6c4e982a83154e61938a0a7cf31eeb10a5ef2c013fc77de015",
+      "evidence_sha256": "d782a188dae0e2f5f6ac2bf4f962c4002435376fe37c6d4b2dc4c73062e8450f",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "d01e5f291cd4480fb12cfcf69fadb269d10ccc03f34e48c052e0407848cb2872",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "replicate",
+            "location": "characteristics[biological replicate] 1-3 and source name rep1-rep3, all 9 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "factor",
+            "location": "characteristics[spore inoculum size] and factor value, all 9 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters] Acetyl",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

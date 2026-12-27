@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "29b7226b600600c5ac11a15ab80f89c9448c83c3b31fefa788c575926b5d42b7",
+  "artifact_sha256": "142e8ed3057fc3d4b7e2dfe661276058bb38346deb79983b6edd22801d8fc0e0",
   "schema_version": 1,
   "artifact": "PXD076870.sdrf.tsv",
   "dataset": "PXD076870",
@@ -38,6 +38,31 @@
       "id": "ols",
       "kind": "ontology",
       "location": "https://www.ebi.ac.uk/ols4/"
+    },
+    {
+      "id": "ppset-ra",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD076870/ProteinPilot_P_C_RA__FDR.xlsx"
+    },
+    {
+      "id": "ppset-rat",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD076870/ProteinPilot_P_C_RAT__FDR.xlsx"
+    },
+    {
+      "id": "paragon",
+      "kind": "publication",
+      "location": "https://doi.org/10.1074/mcp.T600050-MCP200"
+    },
+    {
+      "id": "ppgroup-ra",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD076870/ProteinPilot_P_C_RA.group"
+    },
+    {
+      "id": "ppgroup-rat",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD076870/ProteinPilot_P_C_RAT.group"
     }
   ],
   "claims": [
@@ -193,21 +218,23 @@
     },
     {
       "id": "c17",
-      "location": "comment[precursor mass tolerance] all rows",
-      "value": "not available",
+      "location": "comment[precursor mass tolerance], rows GD6, GD7 and GD8; GD5 row not available",
+      "value": "0.05 Da (GD6, GD7, GD8); not available (GD5)",
       "source_ids": [
-        "pp"
+        "ppset-ra",
+        "ppset-rat"
       ],
-      "evidence": "Not stated."
+      "evidence": "Metadata sheets of both deposited ProteinPilot FDR reports: 'MS1 initial mass error tolerance value' 0.05, type dalton. This is Paragon's initial tolerance, from which the search starts before recalibration, not a tolerance fitted to these runs. The GD5 run is in neither search, so its value is not available."
     },
     {
       "id": "c18",
-      "location": "comment[fragment mass tolerance] all rows",
-      "value": "not available",
+      "location": "comment[fragment mass tolerance], rows GD6, GD7 and GD8; GD5 row not available",
+      "value": "0.1 Da (GD6, GD7, GD8); not available (GD5)",
       "source_ids": [
-        "pp"
+        "ppset-ra",
+        "ppset-rat"
       ],
-      "evidence": "Not stated."
+      "evidence": "Metadata sheets of both deposited ProteinPilot FDR reports: 'MS2 initial mass error tolerance value' 0.1, type dalton. This is Paragon's initial tolerance, from which the search starts before recalibration, not a tolerance fitted to these runs. The GD5 run is in neither search, so its value is not available."
     },
     {
       "id": "c19",
@@ -221,14 +248,30 @@
     },
     {
       "id": "c20",
-      "location": "comment[modification parameters] all rows",
-      "value": "Carbamidomethyl (alkylated preparations), Oxidation, Amidated, pyro-Glu, Deamidated; variable",
+      "location": "comment[modification parameters], rows GD6, GD7 and GD8 (reduced and alkylated preparations)",
+      "value": "Oxidation (M), Amidated (Any C-term), Gln->pyro-Glu, Glu->pyro-Glu, Deamidated (N,Q), Carbamidomethyl (C); MT=Variable",
       "source_ids": [
+        "ppset-ra",
+        "ppset-rat",
+        "paragon",
         "pp",
         "pp2",
+        "ppgroup-ra",
+        "ppgroup-rat"
+      ],
+      "evidence": "Metadata sheets of the deposited ProteinPilot 5.0.1 FDR reports, user settings: Cysteine Alkylation 'Iodoacetamide w other Cys mods possible', ID Focus 'Biological modifications; Amino acid substitutions', Search Effort 'Thorough', no Special Factors; inputs of the RA search include the GD6 run (Digestion None), inputs of the RAT search the GD7 and GD8 runs (Trypsin). Paragon (Shilov et al. 2007, abstract) models modifications with feature probabilities rather than user-set choices to consider them or not, so there is no fixed modification setting; MT=Variable is the SDRF rendering. Both peptide summaries also contain unmodified cysteines. The listed modifications are a selection of those the search considers. In both .group files, 'Iodoacetamide w other Cys mods possible' maps to MOD_FEATURE_SET:33, named 'Non-Standard Iodoacetamide - CAM-Cys set artificially low to force it to be variable allowing other mods on Cys to be found'; it gives Carbamidomethyl on Cys a probability of 0.49."
+    },
+    {
+      "id": "c20-native",
+      "location": "comment[modification parameters], row venom_peptidome_native (GD5 run)",
+      "value": "not available",
+      "source_ids": [
+        "ppset-ra",
+        "ppset-rat",
+        "legend",
         "pride"
       ],
-      "evidence": "Modifications reported in ProteinPilot peptide summaries; amidation also in PRIDE PTM list."
+      "evidence": "The GD5 run is an input of neither deposited ProteinPilot search (RA: GD6 and QTOF GA4; RAT: GD7, GD8, QTOF GA8 and GA6), and no other search output is deposited, so the modifications searched for it are not documented."
     },
     {
       "id": "files",
@@ -242,7 +285,8 @@
   ],
   "limitations": [
     "Only the four timsTOF .d.zip runs are annotated. The four Impact II (QTOF1) acquisitions are deposited only as .xml and .mgf exports, with no vendor raw data.",
-    "ProteinPilot search settings are not readable; the modification list is a selection of common modifications observed in the peptide summaries, which report many more (substitutions, formyl, carbamyl, dehydration and others). MT values are assigned by the annotator.",
+    "ProteinPilot (Paragon) has no fixed/variable modification settings and, with ID Focus 'Biological modifications', considers many more modifications than the six listed (substitutions, formyl, carbamyl, dehydration and others). The list is the annotator's selection of common ones; MT=Variable describes the probabilistic search.",
+    "The native peptidome run (GD5) is in neither deposited ProteinPilot search; its modification parameters are not available.",
     "No comment[collision energy]: PASEF ramps it with mobility (about 20-59 eV).",
     "The paper (10.1242/jeb.252848) was not available beyond its metadata."
   ],

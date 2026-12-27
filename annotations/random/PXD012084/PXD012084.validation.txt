@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD012084.sdrf.tsv -t ms-proteomics -t top-down --use_ols_cache_only
+WARNING: Accession 'pride:0000629' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Accession 'pride:0000659' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+
+$ sdrf-tools structure PXD012084.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/random/PXD012084/PXD012084.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/random/PXD012084/PXD012084.sdrf.tsv
+Factor columns: ['factor value[mixing ratio]', 'factor value[protein]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[synthetic peptide]', 'characteristics[in vitro kinase treatment]']
+Conditions (22): dict_keys(['not applicable|Bora N-terminal domain (BoraNT)', 'MA123 1:1:1|ubiquitin', 'MA123 1:1:2|ubiquitin', 'MA123 1:2:1|ubiquitin', 'MA123 1:4:8|ubiquitin', 'MA123 2:1:1|ubiquitin', 'MA123 4:1:8|ubiquitin', 'MA123 8:1:4|ubiquitin', 'MA1to3 16:1|ubiquitin', 'MA1to3 1:16|ubiquitin', 'MA1to3 1:1|ubiquitin', 'MA1to3 1:2|ubiquitin', 'MA1to3 1:32|ubiquitin', 'MA1to3 1:4|ubiquitin', 'MA1to3 1:64|ubiquitin', 'MA1to3 1:8|ubiquitin', 'MA1to3 2:1|ubiquitin', 'MA1to3 32:1|ubiquitin', 'MA1to3 4:1|ubiquitin', 'MA1to3 64:1|ubiquitin', 'MA1to3 8:1|ubiquitin', 'not applicable|Ataxin(562-815)'])
+Files per condition: dict_values([15, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 15])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 130 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 130 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 40 times.
+SUCCESS (WARNINGS=3): /home/user/sdrf-skills/annotations/random/PXD012084/PXD012084.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools reconcile PXD012084.sdrf.tsv --record evidence/pride.json --accession PXD012084
+PXD012084: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools rules PXD012084.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (+18 more)): `not applicable` on Homo sapiens, a multicellular organism: give the anatomical part, or `multicellular organism` for whole organisms.
+- **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (modification: the SDRF lists a SILAC labelling)
+exit code: 1
+
