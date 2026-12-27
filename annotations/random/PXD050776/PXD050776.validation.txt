@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD050776.sdrf.tsv -t ms-proteomics -t dia-acquisition --use_ols_cache_only
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD050776.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ rm -rf work/openms && mkdir -p work/openms && cd work/openms && parse_sdrf convert-openms -s ../../PXD050776.sdrf.tsv -t2
+PROCESSING: ../../PXD050776.sdrf.tsv
+Factor columns: ['factor value[genotype]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[strain or breed]']
+Conditions (4): dict_keys(['wild type|total protein lysate', 'hupS deletion|total protein lysate', 'wild type|anti-FLAG pull-down, SDS-PAGE gel band', 'hupS deletion complemented with hupS-flag|anti-FLAG pull-down, SDS-PAGE gel band'])
+Files per condition: dict_values([2, 2, 3, 3])
+SUCCESS (WARNINGS=0): ../../PXD050776.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD050776.sdrf.tsv --record evidence/pride.json --accession PXD050776
+PXD050776: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools rules PXD050776.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
