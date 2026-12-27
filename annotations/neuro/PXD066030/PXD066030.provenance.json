@@ -1,0 +1,350 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD066030",
+  "artifact": "PXD066030.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T10:52:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g68ea2f1",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "9a6f489216aa6e082e12ab2c821196308d4d80d31ce71d997ba0c9695a671f80",
+      "evidence_sha256": "d7be432308b92d8eb43e903e131e3ccf92e002851b1049dd4c0b73a034a124b6"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T12:31:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3d4d41e",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "9a6f489216aa6e082e12ab2c821196308d4d80d31ce71d997ba0c9695a671f80",
+      "sha256_after": "9a6f489216aa6e082e12ab2c821196308d4d80d31ce71d997ba0c9695a671f80",
+      "evidence_sha256": "d7be432308b92d8eb43e903e131e3ccf92e002851b1049dd4c0b73a034a124b6",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "4bbc0401d2f4099ac66d23bedaa2c4cd522f56a7725f70eb86c819e4efb5acd7",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "strain",
+            "location": "characteristics[strain or breed] row 1; limitations",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "factor_value",
+            "location": "factor value[age] row 1",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "reduction_reagent",
+            "location": "comment[reduction reagent] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cleavage_agent",
+            "location": "comment[cleavage agent details]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method]",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method]",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "comment[data file] row 1",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T12:53:17Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g0b193f3",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "9a6f489216aa6e082e12ab2c821196308d4d80d31ce71d997ba0c9695a671f80",
+      "sha256_after": "78ce9fbc1c010fde6bcb8b54c9af870ac8a135eb4d4916825d6b6dffa791eb91",
+      "evidence_sha256": "797fe295ae8753caa90b6de920d41cd509cf4466dee7bd9d9f755b83fda0d00a",
+      "changes": {
+        "columns": [
+          "characteristics[strain or breed]",
+          "comment[proteomics data acquisition method]",
+          "comment[cleavage agent details]",
+          "comment[reduction reagent]",
+          "factor value[age]"
+        ],
+        "cells_changed": 5,
+        "runs": [
+          "MG10_10p_Slot2-17_1_2962.d"
+        ],
+        "values": [
+          {
+            "column": "characteristics[strain or breed]",
+            "from": "not available",
+            "to": "C57BL/6J",
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "characteristics-strain-or-breed-1"
+            }
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": "Data-independent acquisition",
+            "to": "NT=diaPASEF;AC=PRIDE:0000650",
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "comment-proteomics-data-acquisition-method-1",
+              "note": "also written as NT=;AC= (finding 1:5)"
+            }
+          },
+          {
+            "column": "comment[cleavage agent details]",
+            "occurrence": 1,
+            "header": true,
+            "from": null,
+            "to": "comment[cleavage agent details]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "comment-cleavage-agent-details-1"
+            }
+          },
+          {
+            "column": "comment[cleavage agent details]",
+            "occurrence": 1,
+            "from": null,
+            "to": "NT=Lys-C;AC=MS:1001309",
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "comment-cleavage-agent-details-1"
+            }
+          },
+          {
+            "column": "comment[reduction reagent]",
+            "header": true,
+            "from": null,
+            "to": "comment[reduction reagent]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "comment-reduction-reagent-1"
+            }
+          },
+          {
+            "column": "comment[reduction reagent]",
+            "from": null,
+            "to": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "comment-reduction-reagent-1"
+            }
+          },
+          {
+            "column": "factor value[age]",
+            "header": true,
+            "from": "factor value[age]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "rule": "format-rules-factor-value"
+            }
+          },
+          {
+            "column": "factor value[age]",
+            "from": "3M-5M",
+            "to": null,
+            "cells": 1,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "rule": "format-rules-factor-value"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 5,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 6,
+          "resolution": "deferred"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "78ce9fbc1c010fde6bcb8b54c9af870ac8a135eb4d4916825d6b6dffa791eb91",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9231,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 1.0,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9167,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "14ad54701c998086a0ab219a891bd461695a747097f9290d89dc993c27788d61",
+        "evidence_sha256": "797fe295ae8753caa90b6de920d41cd509cf4466dee7bd9d9f755b83fda0d00a"
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T13:06:57Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g0b193f3",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "78ce9fbc1c010fde6bcb8b54c9af870ac8a135eb4d4916825d6b6dffa791eb91",
+      "sha256_after": "78ce9fbc1c010fde6bcb8b54c9af870ac8a135eb4d4916825d6b6dffa791eb91",
+      "evidence_sha256": "797fe295ae8753caa90b6de920d41cd509cf4466dee7bd9d9f755b83fda0d00a",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "ec84e186ff938759439db675d58860bd4dbe20fcb46c38b5ad3c82468cef71f6",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "manifest_limitation",
+            "location": "evidence.json limitations[0]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest_sources",
+            "location": "evidence.json sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
