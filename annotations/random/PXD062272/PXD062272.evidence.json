@@ -1,0 +1,172 @@
+{
+  "artifact_sha256": "5f6f0671c350570a9b37ad46a11e42aade330cbe43f6e2132cd7e4a1ac3c3966",
+  "schema_version": 1,
+  "artifact": "PXD062272.sdrf.tsv",
+  "dataset": "PXD062272",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD062272"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD062272/files"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1038/s42003-025-08007-w"
+    },
+    {
+      "id": "mzid",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/03/PXD062272/Acclimation_E2_Rep1_Irr.mzid"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/03/PXD062272/Acclimation_CTRL_Rep1_Irr.d.zip"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "characteristics[organism], characteristics[strain or breed], characteristics[organism part], characteristics[disease], characteristics[cell type] all rows",
+      "value": "Halobacterium salinarum NRC-1",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Single-celled archaeon; no organ, disease or cell type."
+    },
+    {
+      "id": "c2",
+      "location": "characteristics[subcellular fraction] all rows",
+      "value": "cell envelope",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Cell envelope membrane proteins purified by sucrose gradient."
+    },
+    {
+      "id": "c3",
+      "location": "characteristics[growth condition], factor value[growth condition] all rows",
+      "value": "acclimated to brine E1",
+      "source_ids": [
+        "paper",
+        "raw"
+      ],
+      "evidence": "Paper: acclimation succeeded only in E1 and E1-acclimated envelopes were compared with CM+ controls; deposit file names say E2.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "acclimated to brine E1"
+          },
+          {
+            "source_id": "raw",
+            "value": "E2 (file name label)"
+          }
+        ],
+        "chosen": "acclimated to brine E1",
+        "status": "resolved",
+        "rule": "sample",
+        "note": "E2 is the brine of the incubation; the paper states only E1 acclimation was successful.",
+        "rejected": [
+          {
+            "source_id": "raw",
+            "value": "E2 (file name label)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4",
+      "location": "characteristics[incubation medium] all rows",
+      "value": "Early Earth brine E2",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Control and acclimated envelopes were incubated in brine E2 for the UV experiment."
+    },
+    {
+      "id": "c5",
+      "location": "characteristics[treatment], factor value[treatment] all rows",
+      "value": "UV irradiation / not irradiated",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "_Irr / _Non_Irr in the file names; 28.2 kJ/m2 (200-400 nm)."
+    },
+    {
+      "id": "c6",
+      "location": "characteristics[biological replicate], comment[label] all rows",
+      "value": "1-4; label free",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "Rep number in file names; four cultures per condition; SampleInfo IDs C1-C4 and E2_1, E2_3, E2_4, E2_5."
+    },
+    {
+      "id": "c7",
+      "location": "comment[instrument], comment[proteomics data acquisition method], comment[dissociation method], comment[ms1 scan range] all rows",
+      "value": "maXis II; DDA; CID; 150-1800",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "analysis.sqlite InstrumentName 'maxis II ETD', method 20220711_MSMS_PEPTIDES_2_6_Hz.m; paper: auto-MS/MS CID, 150-1800 m/z."
+    },
+    {
+      "id": "c8",
+      "location": "comment[cleavage agent details], comment[modification parameters], comment[precursor mass tolerance], comment[fragment mass tolerance] all rows",
+      "value": "Trypsin; CAM fixed, Ox M and Deamidated N,Q variable; 10 ppm; 0.05 Da",
+      "source_ids": [
+        "mzid",
+        "paper"
+      ],
+      "evidence": "Deposited PEAKS mzIdentML."
+    },
+    {
+      "id": "c9",
+      "location": "comment[fractionation method] all rows",
+      "value": "not applicable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "No peptide fractionation."
+    },
+    {
+      "id": "meta",
+      "location": "source name, assay name, technology type, comment[data file], comment[file uri], comment[fraction identifier], comment[technical replicate], comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+      "value": "structural",
+      "source_ids": [
+        "files",
+        "spec"
+      ],
+      "evidence": "File names from the PRIDE file list; source and assay names derive from them; version, template and tool stamps follow the specification."
+    }
+  ],
+  "limitations": [
+    "Acclimation_E2_Rep3_Non_Irr.d.zip is left out: its analysis.baf has the same size and CRC as Acclimation_E2_Rep2_Irr.d.zip and its SampleInfo names E2_3_I, so the raw data of the E2_4 non-irradiated run (mgf E2_4_RB6_1_34254, used by its mzid) is not deposited.",
+    "Acclimated group: the paper says brine E1, the file names say E2.",
+    "Acclimation_E2 irradiated replicates 3 and 4 are not deposited (pellets not recovered, per the paper).",
+    "Raw data are zipped Bruker .d folders; comment[data file] is the zip."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[growth condition]",
+      "reason": "paper E1 versus file name E2"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD062272.sdrf.tsv -t ms-proteomics --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: UV irradiation in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: not irradiated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD062272.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD062272.sdrf.tsv -t2
+PROCESSING: ../../PXD062272.sdrf.tsv
+Factor columns: ['factor value[growth condition]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[incubation medium]', 'characteristics[strain or breed]', 'characteristics[subcellular fraction]']
+Conditions (4): dict_keys(['CM+ growth medium (not acclimated)|UV irradiation', 'CM+ growth medium (not acclimated)|not irradiated', 'acclimated to brine E1|UV irradiation', 'acclimated to brine E1|not irradiated'])
+Files per condition: dict_values([4, 4, 2, 3])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 13 times.
+SUCCESS (WARNINGS=1): ../../PXD062272.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD062272.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD062272.sdrf.tsv --record evidence/pride.json --accession PXD062272
+PXD062272: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD062272.evidence.json
+PXD062272.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 1
+exit 0
+$ sdrf-tools manifest-coverage PXD062272.sdrf.tsv PXD062272.evidence.json
+Manifest covers every column with a value (20 column(s)).
+exit 0
