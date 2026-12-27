@@ -1,0 +1,1212 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD016473",
+  "artifact": "PXD016473.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T19:43:27Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7bd02f5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "0bdf3c6732de09e47c98a6edbdcc4c7f8eff206173884f147eb39d35f8b203ec",
+      "evidence_sha256": "77a8c60765f503499acf6b049f07dc7aa1f187436d8eace3916eaaa0f4cba897"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:28:02Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ga38f233",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "0bdf3c6732de09e47c98a6edbdcc4c7f8eff206173884f147eb39d35f8b203ec",
+      "sha256_after": "0bdf3c6732de09e47c98a6edbdcc4c7f8eff206173884f147eb39d35f8b203ec",
+      "evidence_sha256": "77a8c60765f503499acf6b049f07dc7aa1f187436d8eace3916eaaa0f4cba897",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "f958b24f049fc8dee0b2b5b137fbba10ca522f3a30d2a9f79a80130f5862dacd",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "organism",
+            "location": "characteristics[strain or breed], characteristics[developmental stage]: 15 runs (100ul_PPT_A1-C1, 100ul_SEC_A1-A3, 50ul_SEC_B1-B3, 50ul_SEC_ACN_1-3, 50ul_SEC_PNGase_1-3)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_assignment",
+            "location": "source name, characteristics[biological replicate], characteristics[pooled sample]: the same 15 runs",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_preparation",
+            "location": "characteristics[digestion] and factor value[digestion]: Serum_2D, Serum_8D, Serum_8C, Plasma_1-3",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "disease",
+            "location": "characteristics[disease] and factor value[disease]: Serum_2D, Serum_8D, Serum_8C, Plasma_1-3",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicate_structure",
+            "location": "characteristics[individual] and [biological replicate]: serum_2D/8D/8C vs plasma_1-3; manifest limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sampling_time",
+            "location": "characteristics[sampling time]: GBM baseline rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "reagents",
+            "location": "comment[reduction reagent], comment[alkylation reagent] rows 1-34",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "PXD016473.evidence.json sources and limitations",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T20:38:46Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g356dc98",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "0bdf3c6732de09e47c98a6edbdcc4c7f8eff206173884f147eb39d35f8b203ec",
+      "sha256_after": "70b0292c43b32239ec42b5fdadd6ec114404f5c459f2fe3a3dcc2fbd4b391244",
+      "evidence_sha256": "9053acb6410f768cf9ab615e77e450789224752d9254b87dabde29addaafde44",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[biological replicate]",
+          "characteristics[pooled sample]",
+          "characteristics[disease]",
+          "characteristics[sampling time]",
+          "characteristics[treatment]",
+          "characteristics[developmental stage]",
+          "characteristics[strain or breed]",
+          "characteristics[digestion]",
+          "characteristics[sample material]",
+          "comment[technical replicate]",
+          "comment[reduction reagent]",
+          "comment[alkylation reagent]",
+          "factor value[digestion]",
+          "factor value[disease]",
+          "factor value[sample material]",
+          "factor value[sampling time]"
+        ],
+        "cells_changed": 235,
+        "runs": [
+          "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_A1.raw",
+          "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_B1.raw",
+          "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_C1.raw",
+          "OR1_20180827_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A1.raw",
+          "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw",
+          "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw",
+          "OR1_20180829_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B1.raw",
+          "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B2.raw",
+          "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B3.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_1.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_2.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_3.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_1.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_2.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_3.raw",
+          "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+          "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_3B.raw",
+          "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_3C.raw",
+          "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_Naive_5A.raw",
+          "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_Naive_7A.raw",
+          "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+          "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1C.raw",
+          "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1D.raw",
+          "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2D.raw",
+          "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1A.raw",
+          "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2A.raw",
+          "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2B.raw",
+          "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2C.raw",
+          "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_Naive_6C.raw",
+          "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_3A.raw",
+          "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+          "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+          "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+          "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": "pooled_serum_ACN",
+            "to": "commercial_serum_50ul_SEC_ACN",
+            "cells": 3,
+            "runs": [
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "pooled_serum_PNGase",
+            "to": "commercial_serum_50ul_SEC_PNGase",
+            "cells": 3,
+            "runs": [
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "serum_100ul_PPT_A1",
+            "to": "commercial_serum_100ul_PPT",
+            "cells": 1,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_A1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "serum_100ul_PPT_B1",
+            "to": "commercial_serum_100ul_PPT",
+            "cells": 1,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_B1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "serum_100ul_PPT_C1",
+            "to": "commercial_serum_100ul_PPT",
+            "cells": 1,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_C1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "serum_100ul_SEC_A1",
+            "to": "commercial_serum_100ul_SEC",
+            "cells": 1,
+            "runs": [
+              "OR1_20180827_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "serum_100ul_SEC_A2",
+            "to": "commercial_serum_100ul_SEC",
+            "cells": 1,
+            "runs": [
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "serum_100ul_SEC_A3",
+            "to": "commercial_serum_100ul_SEC",
+            "cells": 1,
+            "runs": [
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "serum_50ul_SEC_B1",
+            "to": "commercial_serum_50ul_SEC",
+            "cells": 1,
+            "runs": [
+              "OR1_20180829_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "serum_50ul_SEC_B2",
+            "to": "commercial_serum_50ul_SEC",
+            "cells": 1,
+            "runs": [
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "serum_50ul_SEC_B3",
+            "to": "commercial_serum_50ul_SEC",
+            "cells": 1,
+            "runs": [
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": "1",
+            "cells": 2,
+            "runs": [
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-4"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": "1",
+            "cells": 2,
+            "runs": [
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-4"
+            }
+          },
+          {
+            "column": "characteristics[pooled sample]",
+            "from": "not pooled",
+            "to": "not available",
+            "cells": 9,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_A1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_B1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_C1.raw",
+              "OR1_20180827_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A1.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw",
+              "OR1_20180829_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B1.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B2.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c6-1"
+            }
+          },
+          {
+            "column": "characteristics[pooled sample]",
+            "from": "pooled",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_3.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c6-1"
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "normal",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+              "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c5-6"
+            }
+          },
+          {
+            "column": "characteristics[sampling time]",
+            "from": "not applicable",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+              "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c5-6"
+            }
+          },
+          {
+            "column": "characteristics[sampling time]",
+            "from": "not applicable",
+            "to": "-15 day",
+            "cells": 3,
+            "runs": [
+              "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1C.raw",
+              "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1D.raw",
+              "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1A.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c5-4"
+            }
+          },
+          {
+            "column": "characteristics[treatment]",
+            "from": "not applicable",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+              "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c5-6"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": "adult",
+            "to": "not available",
+            "cells": 15,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_A1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_B1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_C1.raw",
+              "OR1_20180827_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A1.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw",
+              "OR1_20180829_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B1.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B2.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B3.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_3.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c2-3b"
+            }
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "from": "C57BL/6J",
+            "to": "not available",
+            "cells": 15,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_A1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_B1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_C1.raw",
+              "OR1_20180827_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A1.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw",
+              "OR1_20180829_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B1.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B2.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B3.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_3.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c2-2b"
+            }
+          },
+          {
+            "column": "characteristics[digestion]",
+            "from": "Trypsin/Lys-C, one step",
+            "to": "Trypsin/Lys-C with supplemental Trypsin/Lys-C in 60% acetonitrile",
+            "cells": 6,
+            "runs": [
+              "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+              "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c8-2"
+            }
+          },
+          {
+            "column": "characteristics[sample material]",
+            "from": "serum or plasma small extracellular vesicles",
+            "to": "commercial normal mouse serum small extracellular vesicles",
+            "cells": 15,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_A1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_B1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_C1.raw",
+              "OR1_20180827_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A1.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw",
+              "OR1_20180829_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B1.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B2.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B3.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_3.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c7-1"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": "1",
+            "to": "2",
+            "cells": 3,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_B1.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-5"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": "1",
+            "to": "3",
+            "cells": 3,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_C1.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-5"
+            }
+          },
+          {
+            "column": "comment[reduction reagent]",
+            "from": "NT=DTT;AC=PRIDE:0000608",
+            "to": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+            "cells": 34,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 6
+              },
+              "claim": "c11-2"
+            }
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": "NT=IAA;AC=PRIDE:0000599",
+            "to": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+            "cells": 34,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 6
+              },
+              "claim": "c11-3"
+            }
+          },
+          {
+            "column": "factor value[digestion]",
+            "from": "Trypsin/Lys-C, one step",
+            "to": "Trypsin/Lys-C with supplemental Trypsin/Lys-C in 60% acetonitrile",
+            "cells": 6,
+            "runs": [
+              "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+              "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c8-2"
+            }
+          },
+          {
+            "column": "factor value[disease]",
+            "from": "normal",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+              "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c5-6"
+            }
+          },
+          {
+            "column": "factor value[sample material]",
+            "header": true,
+            "from": null,
+            "to": "factor value[sample material]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c7-1"
+            }
+          },
+          {
+            "column": "factor value[sample material]",
+            "from": null,
+            "to": "serum or plasma small extracellular vesicles",
+            "cells": 19,
+            "runs": [
+              "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_3B.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_3C.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_Naive_5A.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_Naive_7A.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+              "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1C.raw",
+              "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1D.raw",
+              "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2D.raw",
+              "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1A.raw",
+              "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2A.raw",
+              "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2B.raw",
+              "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2C.raw",
+              "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_Naive_6C.raw",
+              "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_3A.raw",
+              "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c7-1"
+            }
+          },
+          {
+            "column": "factor value[sample material]",
+            "from": null,
+            "to": "commercial normal mouse serum small extracellular vesicles",
+            "cells": 15,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_A1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_B1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_C1.raw",
+              "OR1_20180827_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A1.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw",
+              "OR1_20180829_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B1.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B2.raw",
+              "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B3.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_3.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_1.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_2.raw",
+              "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c7-1"
+            }
+          },
+          {
+            "column": "factor value[sampling time]",
+            "from": "not applicable",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+              "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c5-6"
+            }
+          },
+          {
+            "column": "factor value[sampling time]",
+            "from": "not applicable",
+            "to": "-15 day",
+            "cells": 3,
+            "runs": [
+              "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1C.raw",
+              "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1D.raw",
+              "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1A.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c5-4"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 5,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 6,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 7,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Round-1 review repair; supplementary information obtained from the PMC open-access bucket."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:58:02Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g8e6fc55",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "70b0292c43b32239ec42b5fdadd6ec114404f5c459f2fe3a3dcc2fbd4b391244",
+      "sha256_after": "70b0292c43b32239ec42b5fdadd6ec114404f5c459f2fe3a3dcc2fbd4b391244",
+      "evidence_sha256": "9053acb6410f768cf9ab615e77e450789224752d9254b87dabde29addaafde44",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "644847792b59c5bc0b2ee491bb21542b50a3ad637568a12d6fda506e93c51d00",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_preparation",
+            "location": "characteristics[digestion] and factor value[digestion]: serum_2D, serum_8D, serum_8C, plasma_1-3",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "factor_value",
+            "location": "characteristics and factor value columns: commercial_serum_100ul_SEC (3 runs) against commercial_serum_50ul_SEC (3 runs)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sampling_time",
+            "location": "characteristics[sampling time] and factor value[sampling time]: GBM baseline rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "source name: commercial serum rows",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T21:02:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g8e6fc55",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "70b0292c43b32239ec42b5fdadd6ec114404f5c459f2fe3a3dcc2fbd4b391244",
+      "sha256_after": "e2b16a2262671a0fef4499f0e50e20f182f2630df6ea090fd94c4d1c23ab2631",
+      "evidence_sha256": "a27f3291cf84e064aa83d1f614ff9cf0862a2a691049bd300731394293d38e18",
+      "changes": {
+        "columns": [
+          "characteristics[digestion]",
+          "characteristics[sample volume]",
+          "factor value[digestion]",
+          "factor value[sample volume]"
+        ],
+        "cells_changed": 80,
+        "runs": [
+          "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_A1.raw",
+          "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_B1.raw",
+          "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_C1.raw",
+          "OR1_20180827_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A1.raw",
+          "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw",
+          "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw",
+          "OR1_20180829_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B1.raw",
+          "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B2.raw",
+          "OR1_20180830_ES803_10423051_35C_FA_Serum_sEV_50ul_SEC_B3.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_1.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_2.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_ACN_3.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_1.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_2.raw",
+          "OR1_20181111_ES803_10433508_35C_FA_Serum_sEV_50ul_SEC_PNGase_3.raw",
+          "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+          "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_3B.raw",
+          "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_3C.raw",
+          "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_Naive_5A.raw",
+          "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_Naive_7A.raw",
+          "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+          "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1C.raw",
+          "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1D.raw",
+          "OR1_20181224_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2D.raw",
+          "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_1A.raw",
+          "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2A.raw",
+          "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2B.raw",
+          "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_2C.raw",
+          "OR1_20181228_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_Naive_6C.raw",
+          "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_SEC_GBM_Longitudinal_3A.raw",
+          "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+          "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+          "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+          "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[digestion]",
+            "from": "Trypsin/Lys-C with supplemental Trypsin/Lys-C in 60% acetonitrile",
+            "to": "two-step digestion",
+            "cells": 6,
+            "runs": [
+              "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+              "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "c8-2"
+            }
+          },
+          {
+            "column": "characteristics[sample volume]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[sample volume]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              },
+              "claim": "c17-1"
+            }
+          },
+          {
+            "column": "characteristics[sample volume]",
+            "from": null,
+            "to": "50 uL",
+            "cells": 28,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              },
+              "claim": "c17-1"
+            }
+          },
+          {
+            "column": "characteristics[sample volume]",
+            "from": null,
+            "to": "100 uL",
+            "cells": 6,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_A1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_B1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_C1.raw",
+              "OR1_20180827_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A1.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              },
+              "claim": "c17-1"
+            }
+          },
+          {
+            "column": "factor value[digestion]",
+            "from": "Trypsin/Lys-C with supplemental Trypsin/Lys-C in 60% acetonitrile",
+            "to": "two-step digestion",
+            "cells": 6,
+            "runs": [
+              "OR1_20181221_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_2D.raw",
+              "OR1_20181222_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8D.raw",
+              "OR1_20181229_ES803_10709007_35C_FA_Serum_sEV_50ul_Serum_8C.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_1.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_2.raw",
+              "OR1_20190513_ES803_10704888_35C_FA_Serum_sEV_50ul_Plasma_3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "c8-2"
+            }
+          },
+          {
+            "column": "factor value[sample volume]",
+            "header": true,
+            "from": null,
+            "to": "factor value[sample volume]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              },
+              "claim": "c17-1"
+            }
+          },
+          {
+            "column": "factor value[sample volume]",
+            "from": null,
+            "to": "50 uL",
+            "cells": 28,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              },
+              "claim": "c17-1"
+            }
+          },
+          {
+            "column": "factor value[sample volume]",
+            "from": null,
+            "to": "100 uL",
+            "cells": 6,
+            "runs": [
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_A1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_B1.raw",
+              "OR1_20180323_ES803_10449103_35C_FA_Serum_sEV_100ul_PPT_C1.raw",
+              "OR1_20180827_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A1.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A2.raw",
+              "OR1_20180828_ES803_10423051_35C_FA_Serum_sEV_100ul_SEC_A3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              },
+              "claim": "c17-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 3,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 2,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 3,
+          "finding": 3,
+          "resolution": "rejected"
+        }
+      ],
+      "note": "Round-2 review repair. 3:2: -15 day is what the paper states (15 days before injection), so it is kept and the parse_sdrf pattern warning accepted (manifest limitation). 3:3: related preparations of one sample keep separate source names by the campaign brief, so convert-openms does not merge them; not changed."
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T21:28:41Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gc3c6b80",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e2b16a2262671a0fef4499f0e50e20f182f2630df6ea090fd94c4d1c23ab2631",
+      "sha256_after": "e2b16a2262671a0fef4499f0e50e20f182f2630df6ea090fd94c4d1c23ab2631",
+      "evidence_sha256": "a27f3291cf84e064aa83d1f614ff9cf0862a2a691049bd300731394293d38e18",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "7578b7b0b5f07e6a6b86c8423b78c78f7c5d55237ba19f783b4270af0b5dc5b7",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "sampling_time",
+            "location": "characteristics[sampling time] and factor value[sampling time]: GBM baseline rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "source name: commercial serum rows",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "claim c8-3",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
