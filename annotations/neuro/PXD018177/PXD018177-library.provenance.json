@@ -1,0 +1,315 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD018177",
+  "artifact": "PXD018177-library.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T09:15:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gaeff592",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "40160fad265e75b3f8eb88bb6cc9aeda2ae5cfe97c3454b208647d94352de8c8",
+      "evidence_sha256": "46f19b0e3cd5020a2f889b4cc1c312ad954bf94ab4dc72e34d53ff4cee27dbd1"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T09:53:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g4064673",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "40160fad265e75b3f8eb88bb6cc9aeda2ae5cfe97c3454b208647d94352de8c8",
+      "sha256_after": "40160fad265e75b3f8eb88bb6cc9aeda2ae5cfe97c3454b208647d94352de8c8",
+      "evidence_sha256": "46f19b0e3cd5020a2f889b4cc1c312ad954bf94ab4dc72e34d53ff4cee27dbd1",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "209adf06ab89eef53fee1083370d2ac5149927d65a074a7a57a038ba800c2f26",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "modifications",
+            "location": "comment[modification parameters] Carbamyl, all rows",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "age",
+            "location": "characteristics[age], all rows",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "characteristics[disease], all rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sampling_site",
+            "location": "characteristics[sampling site] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "40160fad265e75b3f8eb88bb6cc9aeda2ae5cfe97c3454b208647d94352de8c8",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8571,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.6667,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8889,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8333,
+          "reserved.not_available": 0.1463
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "156ec63e5297d738b475c34b8a1a0109be15e8a7166de4254d74127707e63f60",
+        "evidence_sha256": "46f19b0e3cd5020a2f889b4cc1c312ad954bf94ab4dc72e34d53ff4cee27dbd1"
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T10:03:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gdbd43fc",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "40160fad265e75b3f8eb88bb6cc9aeda2ae5cfe97c3454b208647d94352de8c8",
+      "sha256_after": "c8466ce34d50c73c5900893e542cd61067ab3ae9e203c5bfd1b9c563f60e130d",
+      "evidence_sha256": "8193654a6b64c089f3115130d02606198989dd161648f9d95f7a354b0237652d",
+      "changes": {
+        "columns": [
+          "characteristics[disease]",
+          "characteristics[age]",
+          "characteristics[sampling site]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 20,
+        "runs": [
+          "20181017_Nong1.raw",
+          "20181018_Nong2.raw",
+          "20181018_Nong3.raw",
+          "20181018_Nong4.raw",
+          "20181018_Nong5.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[disease]",
+            "from": "Ewing sarcoma",
+            "to": "Askin tumor",
+            "cells": 5,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c4"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "14Y",
+            "to": "12Y",
+            "cells": 5,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c6"
+            }
+          },
+          {
+            "column": "characteristics[sampling site]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[sampling site]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c7"
+            }
+          },
+          {
+            "column": "characteristics[sampling site]",
+            "from": null,
+            "to": "orbital region",
+            "cells": 5,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c7"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": "NT=Carbamyl;AC=UNIMOD:5;PP=Protein N-term;MT=Variable",
+            "to": "NT=Carbamyl;AC=UNIMOD:5;PP=Any N-term;MT=Variable",
+            "cells": 5,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c12"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "c8466ce34d50c73c5900893e542cd61067ab3ae9e203c5bfd1b9c563f60e130d",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8571,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.6667,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8889,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.75,
+          "reserved.not_available": 0.1429
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "622c23b839772619bb4421030dcd4b76c73665e7d36246218e70447e58ce9a8a",
+        "evidence_sha256": "8193654a6b64c089f3115130d02606198989dd161648f9d95f7a354b0237652d"
+      },
+      "note": "Repair after review round 1"
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T10:09:07Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g88a28b8",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "c8466ce34d50c73c5900893e542cd61067ab3ae9e203c5bfd1b9c563f60e130d",
+      "sha256_after": "c8466ce34d50c73c5900893e542cd61067ab3ae9e203c5bfd1b9c563f60e130d",
+      "evidence_sha256": "8193654a6b64c089f3115130d02606198989dd161648f9d95f7a354b0237652d",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "7493029296c0fabc4d3f704d6aae91acb4bb00b21c9e728ee6eea9f822d5ab5d",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part], all rows",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[treatment], all rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+$ parse_sdrf validate-sdrf -s PXD018177.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition --use_ols_cache_only
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: N-acetylcysteine pretreatment followed by hydrogen peroxide in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD018177.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ sdrf-tools rules PXD018177.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ parse_sdrf convert-openms -s PXD018177.sdrf.tsv -t2
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 27 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 27 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 27 times.
+SUCCESS (WARNINGS=3): PXD018177.sdrf.tsv
+exit 0

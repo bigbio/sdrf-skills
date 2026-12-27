@@ -1,0 +1,229 @@
+{
+  "artifact_sha256": "9b917ebfa1ce0f0fe1244a4f27c2d40aa065c20b80947fda550d0911f0059713",
+  "schema_version": 1,
+  "artifact": "PXD018177.sdrf.tsv",
+  "dataset": "PXD018177",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD018177"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/10/PXD018177/"
+    },
+    {
+      "id": "pep",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/10/PXD018177/interact-20181018_nong5.pep.xml"
+    },
+    {
+      "id": "cvcl",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0530"
+    },
+    {
+      "id": "cldb",
+      "kind": "data-repository",
+      "location": "https://github.com/bigbio/sdrf-skills/blob/main/data/cl-annotations-db.tsv"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-metadata-standard"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "source name (all rows); assay name (all rows); comment[data file] (all rows); comment[technical replicate] (all rows); comment[fraction identifier] (all rows)",
+      "value": "27 runs: 9 cultures x 3 injections",
+      "source_ids": [
+        "raw",
+        "pride"
+      ],
+      "evidence": "Deposited file names (20181017/18_Nong1-5 library; 20180927_NJ_DIA_<group><culture>_<injection>)"
+    },
+    {
+      "id": "c2",
+      "location": "characteristics[treatment] (all rows); characteristics[biological replicate] (all rows); factor value[treatment] (all rows)",
+      "value": "untreated / hydrogen peroxide / NAC pretreatment then hydrogen peroxide, 3 each",
+      "source_ids": [
+        "pride",
+        "raw"
+      ],
+      "evidence": "Record names the three groups; file codes C, H, N and culture numbers (inferred mapping of code letters)"
+    },
+    {
+      "id": "c3",
+      "location": "characteristics[pooled sample] (all rows)",
+      "value": "not pooled",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "One culture per file name"
+    },
+    {
+      "id": "c4",
+      "location": "characteristics[organism] (all rows); characteristics[cell line] (all rows); characteristics[cellosaurus accession] (all rows); characteristics[cellosaurus name] (all rows); characteristics[material type] (all rows)",
+      "value": "SK-N-MC human cell line",
+      "source_ids": [
+        "pride",
+        "cvcl"
+      ],
+      "evidence": "Record: SK-N-MC cells; Cellosaurus CVCL_0530"
+    },
+    {
+      "id": "c5",
+      "location": "characteristics[disease] (all rows)",
+      "value": "Askin tumor",
+      "source_ids": [
+        "cvcl"
+      ],
+      "evidence": "Cellosaurus CVCL_0530 v48: 'DI NCIt; C7542; Askin tumor' (MONDO:0006094); SK-N-MC was originally described as neuroblastoma (misclassified, ICLAC-00267)"
+    },
+    {
+      "id": "c6",
+      "location": "characteristics[sex] (all rows)",
+      "value": "female",
+      "source_ids": [
+        "cvcl"
+      ],
+      "evidence": "Cellosaurus: 'SX Female'"
+    },
+    {
+      "id": "c7",
+      "location": "characteristics[age] (all rows)",
+      "value": "12Y",
+      "source_ids": [
+        "cvcl",
+        "cldb"
+      ],
+      "evidence": "Cellosaurus: 'AG 12Y'",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cvcl",
+            "locator": "AG line, version 48",
+            "value": "12Y"
+          },
+          {
+            "source_id": "cldb",
+            "locator": "row SK-N-MC, age column",
+            "value": "14Y"
+          }
+        ],
+        "chosen": "12Y",
+        "rule": "sample",
+        "rejected": [
+          {
+            "source_id": "cldb",
+            "value": "14Y"
+          }
+        ],
+        "status": "resolved",
+        "note": "The current Cellosaurus entry is taken over the bundled cell-line table"
+      }
+    },
+    {
+      "id": "c8",
+      "location": "characteristics[sampling site] (all rows)",
+      "value": "orbital region",
+      "source_ids": [
+        "cvcl"
+      ],
+      "evidence": "Cellosaurus: 'Derived from site: Metastatic; Orbital region; UBERON=UBERON_0004088'"
+    },
+    {
+      "id": "c9",
+      "location": "characteristics[organism part] (all rows)",
+      "value": "bone element",
+      "source_ids": [
+        "cldb"
+      ],
+      "evidence": "Bundled cell-line table row SK-N-MC: tissue 'Bone' (tissue of origin; the Cellosaurus orbital region is a metastatic sampling site)"
+    },
+    {
+      "id": "c10",
+      "location": "comment[instrument] (all rows)",
+      "value": "Q Exactive",
+      "source_ids": [
+        "raw",
+        "pride"
+      ],
+      "evidence": "Instrument method in raw headers"
+    },
+    {
+      "id": "c11",
+      "location": "comment[proteomics data acquisition method] (all rows)",
+      "value": "DIA",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Method: Full MS SIM plus DIA"
+    },
+    {
+      "id": "c12",
+      "location": "comment[cleavage agent details] (all rows)",
+      "value": "Trypsin",
+      "source_ids": [
+        "pep"
+      ],
+      "evidence": "Comet sample_enzyme trypsin, 2 missed cleavages"
+    },
+    {
+      "id": "c13",
+      "location": "comment[modification parameters] (all rows)",
+      "value": "Carbamidomethyl C fixed; Oxidation M and peptide N-terminal (Any N-term) Carbamyl variable",
+      "source_ids": [
+        "pep"
+      ],
+      "evidence": "Comet variable_mod02 '43.005814 n 0 3 -1 0 0' (no distance constraint: any peptide N-terminus); nong5 results have N-terminal +43 on internal peptides"
+    },
+    {
+      "id": "c14",
+      "location": "comment[dissociation method] (all rows); comment[collision energy] (all rows); comment[ms2 mass analyzer] (all rows)",
+      "value": "HCD, 26 NCE, orbitrap",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Embedded method (N)CE and MS2 resolution 17,500"
+    },
+    {
+      "id": "c15",
+      "location": "comment[ms1 scan range] (all rows); comment[isolation window width] (all rows)",
+      "value": "495-905 m/z; 20 m/z",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "DIA method: scan range 495 to 905 m/z, isolation window 20.0 m/z"
+    },
+    {
+      "id": "c16",
+      "location": "comment[label] (all rows)",
+      "value": "label free sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "No labelling in protocol"
+    },
+    {
+      "id": "c17",
+      "location": "comment[sdrf version] (all rows); comment[sdrf template] (all rows); comment[sdrf annotation tool] (all rows); technology type (all rows)",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Set by build"
+    }
+  ],
+  "limitations": [
+    "No publication found (PRIDE, Europe PMC, PubMed searched)",
+    "Meaning of the file codes C, H, N is inferred from the record's three groups",
+    "Doses and exposure times, sex of culture, passage, medium, reduction and alkylation reagents are not stated",
+    "The DDA library is in PXD018177-library.sdrf.tsv: one SDRF holds one acquisition method",
+    "Modifications and tolerances come from the Comet search of the library; DIA runs were processed with Skyline against that library"
+  ]
+}
