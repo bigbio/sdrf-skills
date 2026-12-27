@@ -1,0 +1,66 @@
+$ parse_sdrf validate-sdrf -s PXD036692.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+
+$ sdrf-tools structure PXD036692.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD036692.sdrf.tsv --record evidence/pride.json --files work/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ parse_sdrf convert-openms -s ../../PXD036692.sdrf.tsv -t2
+PROCESSING: ../../PXD036692.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (3): dict_keys(['Alzheimer disease|PBS-soluble brain extract, low molecular weight size-exclusion fraction', 'normal|PBS-soluble brain extract, high molecular weight size-exclusion fraction', 'normal|PBS-soluble brain extract, low molecular weight size-exclusion fraction'])
+Files per condition: dict_values([7, 3, 3])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 13 times.
+SUCCESS (WARNINGS=1): ../../PXD036692.sdrf.tsv
+exit 0
+
+$ sdrf-tools reconcile PXD036692.sdrf.tsv --record evidence/pride.json --accession PXD036692
+PXD036692: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 6 of 13 run names mark a control arm, but every row asserts 'Alzheimer disease'  [20220513_MK_Simon_HMW_CTRL-1837_Slot1-17_1_7200]
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin/P' but the record's digest names Trypsin
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin digest but only Trypsin/P is declared  [missing: Trypsin]
+exit 1
+
+$ parse_sdrf validate-sdrf -s PXD036692.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+
+$ sdrf-tools structure PXD036692.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+$ sdrf-tools rules PXD036692.sdrf.tsv --record evidence/pride.json --files work/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+$ parse_sdrf convert-openms -s ../../PXD036692.sdrf.tsv -t2
+PROCESSING: ../../PXD036692.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (3): dict_keys(['Alzheimer disease|PBS-soluble brain extract, low molecular weight size-exclusion fraction', 'normal|PBS-soluble brain extract, high molecular weight size-exclusion fraction', 'normal|PBS-soluble brain extract, low molecular weight size-exclusion fraction'])
+Files per condition: dict_values([7, 3, 3])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 13 times.
+SUCCESS (WARNINGS=1): ../../PXD036692.sdrf.tsv
+exit 0
+
+$ sdrf-tools reconcile PXD036692.sdrf.tsv --record evidence/pride.json --accession PXD036692
+PXD036692: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 6 of 13 run names mark a control arm, but every row asserts 'Alzheimer disease'  [20220513_MK_Simon_HMW_CTRL-1837_Slot1-17_1_7200]
+exit 1
+
