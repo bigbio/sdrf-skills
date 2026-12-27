@@ -3,17 +3,21 @@ WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisitio
 WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
 There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
 exit=0
+
 $ sdrf-tools structure PXD034476-dia.sdrf.tsv
 Structure OK: acquisition, template declaration and column order are consistent.
 exit=0
+
 $ sdrf-tools rules PXD034476-dia.sdrf.tsv --record evidence/pride.json --files evidence/files.json
 ## Curation rules (sdrf-tools rules)
 
 No finding: organism part and label follow the curation rules.
 exit=0
+
 $ sdrf-tools reconcile PXD034476-dia.sdrf.tsv --record evidence/pride.json --accession PXD034476
 PXD034476: every annotated value agrees with the deposit record.
 exit=0
+
 $ parse_sdrf convert-openms -s PXD034476-dia.sdrf.tsv -t2
 PROCESSING: PXD034476-dia.sdrf.tsv
 Factor columns: ['factor value[age]', 'factor value[organism part]', 'factor value[sex]']
@@ -23,3 +27,9 @@ Files per condition: dict_values([8, 8, 8, 8, 8, 8, 8, 8])
 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 64 times.
 SUCCESS (WARNINGS=1): PXD034476-dia.sdrf.tsv
 exit=0
+
+$ sdrf-tools provenance check PXD034476-dia.sdrf.tsv --require-reasons
+PXD034476-dia.provenance.json: 3 entries for PXD034476-dia.sdrf.tsv: OK
+  note: values of 1 entry not verified (entries 2): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
+exit=0
+
