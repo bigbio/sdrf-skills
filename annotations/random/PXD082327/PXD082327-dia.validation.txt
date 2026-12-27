@@ -1,0 +1,33 @@
+$ parse_sdrf validate-sdrf -s PXD082327-dia.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition --use_ols_cache_only
+WARNING: Term: bortezomib (2 uM) co-treatment, then 30 min biotin labeling in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: PLX6188 pretreatment 0.5 h before PLX6114 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: 786-O in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: JVM-3 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: MV4-11 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+There were only warnings, but 5 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+$ sdrf-tools structure PXD082327-dia.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s PXD082327-dia.sdrf.tsv -t2
+    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+ValueError: Cannot read precursor mass tolerance: not available
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit=1
+
+$ sdrf-tools rules PXD082327-dia.sdrf.tsv --record evidence/pride.json --files work/files_dia.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools reconcile PXD082327-dia.sdrf.tsv --record evidence/pride.json --accession PXD082327
+PXD082327: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Eclipse', the annotation says 'timsTOF HT'  [Orbitrap Eclipse]
+exit=0
+

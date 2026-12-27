@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD082327-dda.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Term: MG132 (15 uM) pretreatment 1 h, 100 uM biotin in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: K-562 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+$ sdrf-tools structure PXD082327-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s PXD082327-dda.sdrf.tsv -t2
+    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+ValueError: Cannot read precursor mass tolerance: not available
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit=1
+
+$ sdrf-tools rules PXD082327-dda.sdrf.tsv --record evidence/pride.json --files work/files_dda.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools reconcile PXD082327-dda.sdrf.tsv --record evidence/pride.json --accession PXD082327
+PXD082327: every annotated value agrees with the deposit record.
+exit=0
+
