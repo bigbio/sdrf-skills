@@ -71,3 +71,31 @@ $ sdrf-tools provenance check PXD026381.sdrf.tsv --require-reasons --diff-from b
 PXD026381.provenance.json: 3 entries for PXD026381.sdrf.tsv: OK
   note: changed values match the diff for entries 2
 exit 0
+## disease term revision
+$ parse_sdrf validate-sdrf -s PXD026381.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD026381.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD026381.sdrf.tsv -t2
+PROCESSING: PXD026381.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['normal', 'psychotic disorder'])
+Files per condition: dict_values([39, 24])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 63 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 63 times.
+SUCCESS (WARNINGS=2): PXD026381.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD026381.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools provenance check PXD026381.sdrf.tsv --require-reasons --diff-from before.sdrf.tsv
+PXD026381.provenance.json: 5 entries for PXD026381.sdrf.tsv: OK
+  note: values of 1 entry not verified (entries 2): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
+  note: changed values match the diff for entries 4
+exit 0

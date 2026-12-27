@@ -421,6 +421,142 @@
           }
         ]
       }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T08:11:45Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gf25dd32",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "07581c53004db4d043a0cb35ca19076faa51fca60eff183baed86b2ef12bc99b",
+      "sha256_after": "ff545776ce7392bf85a097822cf492dc00f1cb277f53f98d72afa8a0937cf739",
+      "evidence_sha256": "f30527cfc27ff14539b4616a5e0668ebb14bb1693cda1298ee638f93ee8d9b5e",
+      "changes": {
+        "columns": [
+          "characteristics[disease]",
+          "factor value[disease]"
+        ],
+        "cells_changed": 48,
+        "runs": [
+          "20170723_JMN_MB81_R001_F001.raw",
+          "20170723_JMN_MB81_R001_F002.raw",
+          "20170723_JMN_MB81_R001_F003.raw",
+          "20170723_JMN_MB81_R002_F001.raw",
+          "20170723_JMN_MB81_R002_F002.raw",
+          "20170723_JMN_MB81_R002_F003.raw",
+          "20170723_JMN_MB85_R001_F001.raw",
+          "20170723_JMN_MB85_R001_F002.raw",
+          "20170723_JMN_MB85_R001_F003.raw",
+          "20170723_JMN_MB85_R002_F001.raw",
+          "20170723_JMN_MB85_R002_F002.raw",
+          "20170723_JMN_MB85_R002_F003.raw",
+          "20170723_JMN_MB89_R001_F001.raw",
+          "20170723_JMN_MB89_R001_F002.raw",
+          "20170723_JMN_MB89_R001_F003.raw",
+          "20170723_JMN_MB89_R002_F001.raw",
+          "20170723_JMN_MB89_R002_F002.raw",
+          "20170723_JMN_MB89_R002_F003.raw",
+          "20170723_JMN_MB90_R001_F001.raw",
+          "20170723_JMN_MB90_R001_F002.raw",
+          "20170723_JMN_MB90_R001_F003.raw",
+          "20170723_JMN_MB90_R002_F001.raw",
+          "20170723_JMN_MB90_R002_F002.raw",
+          "20170723_JMN_MB90_R002_F003.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[disease]",
+            "from": "schizophrenia",
+            "to": "psychotic disorder",
+            "cells": 24,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "disease-scz"
+            }
+          },
+          {
+            "column": "factor value[disease]",
+            "from": "schizophrenia",
+            "to": "psychotic disorder",
+            "cells": 24,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "fv-disease-scz"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Patient rows: schizophrenia -> psychotic disorder, true for every patient line (GM23761 is schizoaffective disorder, SCZ label unknown)"
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T08:14:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g87f8ecc",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "ff545776ce7392bf85a097822cf492dc00f1cb277f53f98d72afa8a0937cf739",
+      "sha256_after": "ff545776ce7392bf85a097822cf492dc00f1cb277f53f98d72afa8a0937cf739",
+      "evidence_sha256": "f30527cfc27ff14539b4616a5e0668ebb14bb1693cda1298ee638f93ee8d9b5e",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "7529422c4c0ac42bc034e46b4d59ca1cdd89b67a1c8bf932d62e20914b53e9cc",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "disease",
+            "location": "evidence manifest claims disease-scz and fv-disease-scz, conflict.observations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_coverage",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_material",
+            "location": "characteristics[sample material] rows 40-63",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_type",
+            "location": "characteristics[cell type] rows 1-63",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          }
+        ]
+      }
     }
   ]
 }
