@@ -1,0 +1,54 @@
+$ parse_sdrf validate-sdrf -s PXD074441-dda.sdrf.tsv -t ms-proteomics --use_ols_cache_only
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+
+$ sdrf-tools structure PXD074441-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD074441-dda.sdrf.tsv -t2
+PROCESSING: ../../PXD074441-dda.sdrf.tsv
+Factor columns: ['factor value[compound concentration]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[disease]', 'characteristics[strain or breed]']
+Conditions (6): dict_keys(['0.125 µg/mL|amphotericin B', '0.25 µg/mL|amphotericin B', '0.5 µg/mL|amphotericin B', 'not applicable|dimethyl sulfoxide', 'not applicable|untreated', 'not applicable|control'])
+Files per condition: dict_values([1, 1, 1, 1, 1, 2])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 7 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 7 times.
+SUCCESS (WARNINGS=2): ../../PXD074441-dda.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools reconcile PXD074441-dda.sdrf.tsv --record evidence/pride.json --accession PXD074441
+PXD074441: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools rules PXD074441-dda.sdrf.tsv --record evidence/pride.json --files work/files-dda.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+$ sdrf-tools check PXD074441-dda.sdrf.tsv
+Hallucination Report: PXD074441-dda.sdrf.tsv
+  Terms checked:     8
+  Verified:          8
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD074441-dda.evidence.json
+PXD074441-dda.evidence.json: valid evidence-manifest
+conflicts: 2 (0 unresolved); uncertainties: 2
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD074441-dda.sdrf.tsv PXD074441-dda.evidence.json
+Manifest covers every column with a value (20 column(s)).
+exit code: 0
+

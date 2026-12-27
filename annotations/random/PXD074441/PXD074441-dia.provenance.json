@@ -1,0 +1,547 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD074441",
+  "artifact": "PXD074441-dia.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T14:58:44Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g78d18c7",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "24a8b98c6c27cf62ddd8f1d054cc0062903664ea9c9b486dee6eec463343629f",
+      "evidence_sha256": "fe0c88266e0a341ddbf1ab876031f3c1ec33efc8d1e56211471497f23f382279"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:36:35Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gbd21153",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "24a8b98c6c27cf62ddd8f1d054cc0062903664ea9c9b486dee6eec463343629f",
+      "sha256_after": "24a8b98c6c27cf62ddd8f1d054cc0062903664ea9c9b486dee6eec463343629f",
+      "evidence_sha256": "fe0c88266e0a341ddbf1ab876031f3c1ec33efc8d1e56211471497f23f382279",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "1bd94e77ef2152f1b5b253fd1dae74ff035957aed9d116c29fd768babe0ad696",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "treatment",
+            "location": "characteristics[treatment], characteristics[compound concentration] and their factor values, rows for CA1_1..3, CA2_1..3",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "manifest (treatment claim c8)",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "manifest sources[2].kind",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition_window",
+            "location": "comment[scan window lower limit], comment[scan window upper limit], rows 1-21",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition_method",
+            "location": "comment[proteomics data acquisition method], rows 1-21",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T16:01:44Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gccdc1cd",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "24a8b98c6c27cf62ddd8f1d054cc0062903664ea9c9b486dee6eec463343629f",
+      "sha256_after": "60bb5dfbc748bf3d1c9ebe4590617cafd9fe7bee039b65653dd10c97c11d6166",
+      "evidence_sha256": "fdf39fc12513f9dbf5f8aa399c0a9876bdbf32c97861b7d2880b2fc5a82d2579",
+      "changes": {
+        "columns": [
+          "characteristics[treatment]",
+          "characteristics[compound concentration]",
+          "comment[proteomics data acquisition method]",
+          "comment[scan window lower limit]",
+          "comment[scan window upper limit]",
+          "factor value[compound concentration]",
+          "factor value[treatment]"
+        ],
+        "cells_changed": 87,
+        "runs": [
+          "AmB_0.125_1.wiff",
+          "AmB_0.125_2.wiff",
+          "AmB_0.125_3.wiff",
+          "AmB_0.25_1.wiff",
+          "AmB_0.25_2.wiff",
+          "AmB_0.25_3.wiff",
+          "AmB_0.5_1.wiff",
+          "AmB_0.5_2.wiff",
+          "AmB_0.5_3.wiff",
+          "AmB_DMSO_1.wiff",
+          "AmB_DMSO_2.wiff",
+          "AmB_DMSO_3.wiff",
+          "AmB_K_1.wiff",
+          "AmB_K_2.wiff",
+          "AmB_K_3.wiff",
+          "CA1_1.wiff",
+          "CA1_2.wiff",
+          "CA1_3.wiff",
+          "CA2_1.wiff",
+          "CA2_2.wiff",
+          "CA2_3.wiff"
+        ],
+        "values": [
+          {
+            "column": "characteristics[treatment]",
+            "from": "not available",
+            "to": "control",
+            "cells": 6,
+            "runs": [
+              "CA1_1.wiff",
+              "CA1_2.wiff",
+              "CA1_3.wiff",
+              "CA2_1.wiff",
+              "CA2_2.wiff",
+              "CA2_3.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c8"
+            }
+          },
+          {
+            "column": "characteristics[compound concentration]",
+            "from": "not available",
+            "to": "not applicable",
+            "cells": 6,
+            "runs": [
+              "CA1_1.wiff",
+              "CA1_2.wiff",
+              "CA1_3.wiff",
+              "CA2_1.wiff",
+              "CA2_2.wiff",
+              "CA2_3.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c9"
+            }
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": "Data-independent acquisition",
+            "to": "NT=SWATH MS;AC=PRIDE:0000447",
+            "cells": 21,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "from": "not available",
+            "to": "299.5",
+            "cells": 21,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c30"
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "from": "not available",
+            "to": "1563.5",
+            "cells": 21,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c31"
+            }
+          },
+          {
+            "column": "factor value[compound concentration]",
+            "from": "not available",
+            "to": "not applicable",
+            "cells": 6,
+            "runs": [
+              "CA1_1.wiff",
+              "CA1_2.wiff",
+              "CA1_3.wiff",
+              "CA2_1.wiff",
+              "CA2_2.wiff",
+              "CA2_3.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c9"
+            }
+          },
+          {
+            "column": "factor value[treatment]",
+            "from": "not available",
+            "to": "control",
+            "cells": 6,
+            "runs": [
+              "CA1_1.wiff",
+              "CA1_2.wiff",
+              "CA1_3.wiff",
+              "CA2_1.wiff",
+              "CA2_2.wiff",
+              "CA2_3.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c8"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "60bb5dfbc748bf3d1c9ebe4590617cafd9fe7bee039b65653dd10c97c11d6166",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9167,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 1.0,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.875,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0312
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "d4c56279fac4356d7ea1aa9b7c9ff2978b7e35145d88759f8ea9ea20573d40f3",
+        "evidence_sha256": "fdf39fc12513f9dbf5f8aa399c0a9876bdbf32c97861b7d2880b2fc5a82d2579"
+      },
+      "note": "CA1/CA2 control from the submitter spreadsheet; PRIDE protocol disagreement recorded (c40); source kind fixed; SWATH windows read from all 21 methods; SWATH MS term."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:14:53Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g699af79",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "60bb5dfbc748bf3d1c9ebe4590617cafd9fe7bee039b65653dd10c97c11d6166",
+      "sha256_after": "60bb5dfbc748bf3d1c9ebe4590617cafd9fe7bee039b65653dd10c97c11d6166",
+      "evidence_sha256": "fdf39fc12513f9dbf5f8aa399c0a9876bdbf32c97861b7d2880b2fc5a82d2579",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "d6369b7d9b0717880fc2ce9ad8e01b0d3778659261a0edb5cfac48959e85c4c4",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate], rows CA1*, CA2*",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T17:40:29Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gae0cb62",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "60bb5dfbc748bf3d1c9ebe4590617cafd9fe7bee039b65653dd10c97c11d6166",
+      "sha256_after": "8d861022caf2116753f8ef0506bd4c242f4a9d7b808cb3f8d4f444a7c0d9911c",
+      "evidence_sha256": "48b58612cd1cefb9894447ad37d811891a7ef885f9ba6510baaddeb3d1f8248c",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]"
+        ],
+        "cells_changed": 21,
+        "runs": [
+          "AmB_0.125_1.wiff",
+          "AmB_0.125_2.wiff",
+          "AmB_0.125_3.wiff",
+          "AmB_0.25_1.wiff",
+          "AmB_0.25_2.wiff",
+          "AmB_0.25_3.wiff",
+          "AmB_0.5_1.wiff",
+          "AmB_0.5_2.wiff",
+          "AmB_0.5_3.wiff",
+          "AmB_DMSO_1.wiff",
+          "AmB_DMSO_2.wiff",
+          "AmB_DMSO_3.wiff",
+          "AmB_K_1.wiff",
+          "AmB_K_2.wiff",
+          "AmB_K_3.wiff",
+          "CA1_1.wiff",
+          "CA1_2.wiff",
+          "CA1_3.wiff",
+          "CA2_1.wiff",
+          "CA2_2.wiff",
+          "CA2_3.wiff"
+        ],
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "header": true,
+            "from": "characteristics[biological replicate]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "c7",
+              "note": "column omitted; no source establishes the CA1/CA2 replicate relation"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": null,
+            "cells": 18,
+            "runs": [
+              "AmB_0.125_1.wiff",
+              "AmB_0.125_2.wiff",
+              "AmB_0.125_3.wiff",
+              "AmB_0.25_1.wiff",
+              "AmB_0.25_2.wiff",
+              "AmB_0.25_3.wiff",
+              "AmB_0.5_1.wiff",
+              "AmB_0.5_2.wiff",
+              "AmB_0.5_3.wiff",
+              "AmB_DMSO_1.wiff",
+              "AmB_DMSO_2.wiff",
+              "AmB_DMSO_3.wiff",
+              "AmB_K_1.wiff",
+              "AmB_K_2.wiff",
+              "AmB_K_3.wiff",
+              "CA1_1.wiff",
+              "CA1_2.wiff",
+              "CA1_3.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "c7",
+              "note": "column omitted as a whole because CA rows cannot be numbered; a column cannot be blank in some rows"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "CA2_1.wiff",
+              "CA2_2.wiff",
+              "CA2_3.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "c7",
+              "note": "column omitted; no source establishes the CA1/CA2 replicate relation"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 3,
+          "finding": 0,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "8d861022caf2116753f8ef0506bd4c242f4a9d7b808cb3f8d4f444a7c0d9911c",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8889,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 1.0,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.875,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0323
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "67c82ded6e7d6cf216764dab0617dbaea305502cb5db0c8a206ae0a6f25865f6",
+        "evidence_sha256": "48b58612cd1cefb9894447ad37d811891a7ef885f9ba6510baaddeb3d1f8248c"
+      },
+      "note": "Round-2 review finding: assumed replicate assignments are no longer asserted (rebuilt with sdrf-tools build)."
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:46:43Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gae0cb62",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "8d861022caf2116753f8ef0506bd4c242f4a9d7b808cb3f8d4f444a7c0d9911c",
+      "sha256_after": "8d861022caf2116753f8ef0506bd4c242f4a9d7b808cb3f8d4f444a7c0d9911c",
+      "evidence_sha256": "48b58612cd1cefb9894447ad37d811891a7ef885f9ba6510baaddeb3d1f8248c",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "6dc4e313b2eb6dd01ebb0dd63366b66046d513725a5f701282515b6babc53c36",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[treatment] and factor value[treatment], rows AmB_K*",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "evidence manifest claim c18",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

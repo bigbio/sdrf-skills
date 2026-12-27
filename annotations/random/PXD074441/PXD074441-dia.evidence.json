@@ -1,0 +1,430 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD074441-dia.sdrf.tsv",
+ "dataset": "PXD074441",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD074441"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1038/s41598-026-52961-2"
+  },
+  {
+   "id": "docx",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD074441/Data.docx"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD074441/AmB_DMSO_1.wiff"
+  },
+  {
+   "id": "lib",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD074441/lib_AmB_final__FDR.xlsx"
+  },
+  {
+   "id": "sheet",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD074441/Candida_SWATH_ZenoTOF7600.sdrf.xlsx"
+  },
+  {
+   "id": "stats",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD074441/Analysis_results.xlsx"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "file stem without replicate suffix",
+   "source_ids": [
+    "raw",
+    "docx"
+   ],
+   "evidence": "Sample names embedded in the wiff files",
+   "id": "c1"
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Candida albicans",
+   "source_ids": [
+    "pride",
+    "paper",
+    "docx"
+   ],
+   "evidence": "C. albicans",
+   "id": "c2"
+  },
+  {
+   "location": "characteristics[strain or breed] all rows",
+   "value": "clinical isolate",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Wild-type clinical isolate from oral mucosa",
+   "id": "c3"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Yeast culture",
+   "id": "c4"
+  },
+  {
+   "location": "characteristics[cell type] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Yeast culture",
+   "id": "c5"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Yeast culture",
+   "id": "c6"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "column omitted",
+   "source_ids": [
+    "paper",
+    "sheet"
+   ],
+   "evidence": "No source establishes whether CA1 and CA2 are independent cultures, replicate preparations or the same material: the paper's proteomics design names one control sample and three AmB samples and does not name CA1/CA2; the submitter spreadsheet lists CA1_1..CA2_3 as 'control' with no replicate column. The biological replicate column is therefore omitted.",
+   "id": "c7"
+  },
+  {
+   "location": "characteristics[treatment] all rows",
+   "value": "amphotericin B / dimethyl sulfoxide / untreated / control (CA1, CA2)",
+   "source_ids": [
+    "docx",
+    "paper",
+    "sheet",
+    "stats"
+   ],
+   "evidence": "Data.docx defines AmB_0.125/0.25/0.5 as amphotericin B and AmB_DMSO, AmB_K as controls; paper: controls with sterile water or with DMSO. CA1 and CA2: the submitter's SDRF-form spreadsheet lists CA1_1..CA2_3 with treatment 'control' and concentration 'control', and Analysis_results.xlsx compares a group 'CA' with AmB_DMSO. The kind of control (water, untreated) is not stated, so the value is 'control'.",
+   "id": "c8"
+  },
+  {
+   "location": "characteristics[compound concentration] all rows",
+   "value": "0.125, 0.25, 0.5 µg/mL",
+   "source_ids": [
+    "paper",
+    "docx",
+    "sheet"
+   ],
+   "evidence": "Amphotericin B final concentrations; controls not applicable, including CA1/CA2 (spreadsheet concentration 'control')",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "0.125, 0.25, 0.5 µg/mL"
+     },
+     {
+      "source_id": "docx",
+      "value": "0.125, 0.25, 0.5 mg/ml"
+     }
+    ],
+    "chosen": "0.125, 0.25, 0.5 µg/mL",
+    "rejected": [
+     {
+      "source_id": "docx",
+      "value": "0.125, 0.25, 0.5 mg/ml"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "paper methods repeat µg/mL; mg/ml would be 1000-fold higher than the stated antifungal range"
+   },
+   "id": "c9"
+  },
+  {
+   "location": "factor value[treatment] all rows",
+   "value": "as characteristics[treatment]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Compared variable",
+   "id": "c10"
+  },
+  {
+   "location": "factor value[compound concentration] all rows",
+   "value": "as characteristics[compound concentration]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Compared variable",
+   "id": "c11"
+  },
+  {
+   "location": "assay name all rows",
+   "value": "one per run",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Generated",
+   "id": "c12"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "LC-MS/MS",
+   "id": "c13"
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1-3 (SWATH), 1 (IDA)",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "Three technical replicates per sample; _1.._3 suffixes",
+   "id": "c14"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No fractionation",
+   "id": "c15"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "SWATH label-free quantification",
+   "id": "c16"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "PRIDE wiff files",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "File list",
+   "id": "c17"
+  },
+  {
+   "location": "comment[file uri] all rows",
+   "value": "PRIDE URLs",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "File list",
+   "id": "c18"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=SWATH MS;AC=PRIDE:0000447",
+   "source_ids": [
+    "raw",
+    "docx",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Embedded method SWATH_AmB_Venetin; paper: SWATH-MS approach",
+   "id": "c19"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "NT=ZenoTOF 7600;AC=MS:1003293",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "ZenoTOF 7600",
+   "id": "c20"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "lib"
+   ],
+   "evidence": "Trypsin",
+   "id": "c21"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed",
+   "source_ids": [
+    "lib"
+   ],
+   "evidence": "ProteinPilot: Cysteine Alkylation = Iodoacetamide. Search used ID Focus Biological modifications, an open set of variable modifications that cannot be listed",
+   "id": "c22"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "QTOF collision induced dissociation",
+   "id": "c23"
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Lysis buffer DTT",
+   "id": "c24"
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "lib"
+   ],
+   "evidence": "ProteinPilot cysteine alkylation setting; the paper does not describe alkylation",
+   "id": "c25"
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2026-02-07 / 2026-02-08",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Checksum time in each wiff header",
+   "id": "c26"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "templates applied",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Templates",
+   "id": "c27"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Format",
+   "id": "c28"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Tool",
+   "id": "c29"
+  },
+  {
+   "location": "comment[scan window lower limit] all rows",
+   "value": "299.5",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "SWATHMethod stream (MethodSubtree/Method1/DeviceMethod0) of all 21 SWATH .wiff files, byte-identical: 25 variable windows from 299.5 to 1563.5 m/z",
+   "id": "c30"
+  },
+  {
+   "location": "comment[scan window upper limit] all rows",
+   "value": "1563.5",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "SWATHMethod stream (MethodSubtree/Method1/DeviceMethod0) of all 21 SWATH .wiff files, byte-identical: 25 variable windows from 299.5 to 1563.5 m/z",
+   "id": "c31"
+  },
+  {
+   "location": "comment[isolation window width] all rows",
+   "value": "not available",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "SWATH windows are of variable width (25 windows), so one width is not defined",
+   "id": "c32"
+  },
+  {
+   "id": "c40",
+   "location": "characteristics[treatment] rows AmB_0.125, AmB_0.25, AmB_0.5",
+   "value": "amphotericin B",
+   "source_ids": [
+    "docx",
+    "paper",
+    "pride"
+   ],
+   "evidence": "The PRIDE sample processing protocol describes only one control and Venetin-1 treatments (0.25, 0.150, 0.250 mM), not amphotericin B. The file names, Data.docx and the paper's proteomics design name amphotericin B.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "docx",
+      "value": "amphotericin B"
+     },
+     {
+      "source_id": "paper",
+      "value": "amphotericin B"
+     },
+     {
+      "source_id": "pride",
+      "value": "Venetin-1"
+     }
+    ],
+    "chosen": "amphotericin B",
+    "status": "resolved",
+    "rule": "design",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Venetin-1"
+     }
+    ],
+    "note": "The deposited files are named AmB_* and Data.docx in the same deposit defines them as amphotericin B; the PRIDE protocol text does not match the deposited files."
+   }
+  }
+ ],
+ "limitations": [
+  "Variable modifications of the ProteinPilot search are not enumerable; search mass tolerances are algorithm-internal and omitted",
+  "CA1/CA2 as 'control' rests on the submitter's spreadsheet (and the group name in Analysis_results.xlsx); neither the paper nor the PRIDE text names CA1/CA2, the kind of control is not stated, and the SWATH method is named 'SWATH_AmB_Venetin'.",
+  "Only the CA1/CA2 treatment and concentration were taken from the submitter spreadsheet.",
+  "The PRIDE sample processing protocol names Venetin-1 instead of amphotericin B; it was not followed.",
+  "CA1/CA2 replicate relation is unknown, so characteristics[biological replicate] is omitted from the SDRF. They keep distinct source names because their files are named separately; by the specification's default for an absent column this reads as two biological samples, which no source confirms or refutes."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[treatment]",
+   "reason": "CA1/CA2 control rests on a submitter spreadsheet only",
+   "candidate_sources": [
+    "submitter"
+   ]
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "Whether CA1 and CA2 are independent biological samples or one control prepared or measured twice is not stated in any source",
+   "candidate_sources": [
+    "submitter"
+   ]
+  }
+ ],
+ "artifact_sha256": "8d861022caf2116753f8ef0506bd4c242f4a9d7b808cb3f8d4f444a7c0d9911c"
+}
