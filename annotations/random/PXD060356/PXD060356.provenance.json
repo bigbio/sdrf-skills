@@ -1,0 +1,356 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD060356",
+  "artifact": "PXD060356.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T17:55:09Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g957281a",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "c2b5571374a9e5b24032a16dac14842ccd3cc9c9d1ec23409dfe369b75e8501a",
+      "evidence_sha256": "8b2654b315932352da654d8fb6b7f6515342b2e1fa29eb9286d0a6768fc21f8d"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T18:58:32Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gc9a8f4a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "c2b5571374a9e5b24032a16dac14842ccd3cc9c9d1ec23409dfe369b75e8501a",
+      "sha256_after": "c2b5571374a9e5b24032a16dac14842ccd3cc9c9d1ec23409dfe369b75e8501a",
+      "evidence_sha256": "8b2654b315932352da654d8fb6b7f6515342b2e1fa29eb9286d0a6768fc21f8d",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "0d5d602d0b5645593168413c73cef938e657564e81fd84836fb87eebf26b29cb",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[ms1 scan range] rows 1-6",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "missing comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition_date",
+            "location": "missing comment[acquisition date]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_line",
+            "location": "characteristics[cell line] rows 1-6; manifest uncertainties",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition_method",
+            "location": "comment[proteomics data acquisition method] rows 1-6",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sampling_site",
+            "location": "characteristics[sampling site] rows 1-6",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T19:38:29Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gabfa3b1",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "c2b5571374a9e5b24032a16dac14842ccd3cc9c9d1ec23409dfe369b75e8501a",
+      "sha256_after": "21d4f16d5cab8dcece91551847c4a92c35b2ab869460dc487b194072991bf2ae",
+      "evidence_sha256": "884b6f5332bf7dc90b7417c5a9828d606cc5b27684379508cb9833201271a267",
+      "changes": {
+        "columns": [
+          "characteristics[sampling site]",
+          "comment[proteomics data acquisition method]",
+          "comment[acquisition date]",
+          "comment[ms1 scan range]",
+          "comment[scan window lower limit]",
+          "comment[scan window upper limit]",
+          "comment[isolation window width]"
+        ],
+        "cells_changed": 42,
+        "runs": [
+          "20231005_TimsHT_Adriaenssens_Martens_MPL_UniWien_MPLID23183_sCtrl1_6c3p_BE1_1_3166.d.tar",
+          "20231005_TimsHT_Adriaenssens_Martens_MPL_UniWien_MPLID23183_sCtrl2_6c5p_BE4_1_3173.d.tar",
+          "20231005_TimsHT_Adriaenssens_Martens_MPL_UniWien_MPLID23183_sCtrl3_6p_BE5_1_3176.d.tar",
+          "20231005_TimsHT_Adriaenssens_Martens_MPL_UniWien_MPLID23183_sDFP1_6c7p_BE2_1_3168.d.tar",
+          "20231005_TimsHT_Adriaenssens_Martens_MPL_UniWien_MPLID23183_sDFP2_5c7p_BE3_1_3171.d.tar",
+          "20231005_TimsHT_Adriaenssens_Martens_MPL_UniWien_MPLID23183_sDFP3_7p_BE6_1_3178.d.tar"
+        ],
+        "values": [
+          {
+            "column": "characteristics[sampling site]",
+            "from": "uterus",
+            "to": "uterine cervix",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "site"
+            }
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+            "to": "NT=diaPASEF;AC=PRIDE:0000650",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "method"
+            }
+          },
+          {
+            "column": "comment[acquisition date]",
+            "header": true,
+            "from": null,
+            "to": "comment[acquisition date]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "date"
+            }
+          },
+          {
+            "column": "comment[acquisition date]",
+            "from": null,
+            "to": "2023-10-05",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "date"
+            }
+          },
+          {
+            "column": "comment[ms1 scan range]",
+            "from": "300m/z-1200m/z",
+            "to": "100m/z-1700m/z",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "ms1"
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window lower limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "swl"
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "from": null,
+            "to": "400",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "swl"
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window upper limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "swu"
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "from": null,
+            "to": "1000",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "swu"
+            }
+          },
+          {
+            "column": "comment[isolation window width]",
+            "header": true,
+            "from": null,
+            "to": "comment[isolation window width]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "iso"
+            }
+          },
+          {
+            "column": "comment[isolation window width]",
+            "from": null,
+            "to": "25",
+            "cells": 6,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "iso"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 5,
+          "resolution": "fixed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:48:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g16f535a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "21d4f16d5cab8dcece91551847c4a92c35b2ab869460dc487b194072991bf2ae",
+      "sha256_after": "21d4f16d5cab8dcece91551847c4a92c35b2ab869460dc487b194072991bf2ae",
+      "evidence_sha256": "884b6f5332bf7dc90b7417c5a9828d606cc5b27684379508cb9833201271a267",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "b4990f7d6480c744690fbff74b10e1473d94c806159e2aace79d62525a1b4a6e",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "ancestry",
+            "location": "missing characteristics[ancestry category]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "annotation_tool",
+            "location": "comment[sdrf annotation tool] rows 1-6",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "manifest",
+            "location": "manifest sources; limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "limitations",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
