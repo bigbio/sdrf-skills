@@ -1,0 +1,104 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD053349",
+  "artifact": "PXD053349-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T17:08:23Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+geb12624",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "f7b9f0f55921bb3523dd44f9479acdea6de076bc57d3e55f406e95e8947a063f",
+      "evidence_sha256": "0dd1695b8d74b43884ecfacf938e7de7ccc75871fc0b2ff3c026da47f3b35cd5"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T17:11:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+geb12624",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "f7b9f0f55921bb3523dd44f9479acdea6de076bc57d3e55f406e95e8947a063f",
+      "sha256_after": "cf39006ccb04ec00faa112ad18ea0681a3280cdfd2611e8ce5ebe3bd63065c71",
+      "evidence_sha256": "6d6acb22193e3b9a6ffa8d6a2f2e045fadd2bd92646e7f44350e05ec6225e5ad",
+      "changes": {
+        "columns": [
+          "comment[reduction reagent]",
+          "comment[alkylation reagent]"
+        ],
+        "cells_changed": 4,
+        "runs": [
+          "FGR2_Ip_Hela_NT_2_20092021_LIB2.wiff",
+          "FGR2_Ip_Hela_NT_2_20092021_LIB3.wiff"
+        ],
+        "reason": {
+          "note": "reagent labels changed to the PRIDE term labels after validator warnings"
+        },
+        "values": [
+          {
+            "column": "comment[reduction reagent]",
+            "from": "NT=Dithiothreitol;AC=PRIDE:0000608",
+            "to": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+            "cells": 2
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": "NT=Iodoacetamide;AC=PRIDE:0000599",
+            "to": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+            "cells": 2
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T18:58:31Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gc9a8f4a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "cf39006ccb04ec00faa112ad18ea0681a3280cdfd2611e8ce5ebe3bd63065c71",
+      "sha256_after": "cf39006ccb04ec00faa112ad18ea0681a3280cdfd2611e8ce5ebe3bd63065c71",
+      "evidence_sha256": "6d6acb22193e3b9a6ffa8d6a2f2e045fadd2bd92646e7f44350e05ec6225e5ad",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "87c3ad825bba0f282f841532ce34980145714d5f9c3a66a456c1e8198a5a50fe",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "replicates",
+            "location": "comment[technical replicate] rows 1-2; manifest uncertainties",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[treatment] rows 1-2",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+$ parse_sdrf validate-sdrf -s PXD053349-dia.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD053349-dia.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2 (in scratch directory)
+PROCESSING: ../../PXD053349-dia.sdrf.tsv
+Factor columns: ['factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]']
+Conditions (1): dict_keys(['total cell lysate'])
+Files per condition: dict_values([1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 1 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 1 times.
+SUCCESS (WARNINGS=2): ../../PXD053349-dia.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD053349-dia.sdrf.tsv --record evidence/pride.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD053349-dia.sdrf.tsv --record evidence/pride.json --accession PXD053349
+PXD053349: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin/P' but the record's digest names Trypsin
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin digest but only Trypsin/P is declared  [missing: Trypsin]
+exit 1
+$ sdrf-tools schema-check --schema evidence-manifest PXD053349-dia.evidence.json
+PXD053349-dia.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD053349-dia.sdrf.tsv PXD053349-dia.evidence.json
+3 column(s) with values but no claim in the manifest:
+  comment[technical replicate]: 1 row(s) with a value, no claim (e.g. '1')
+  comment[data file]: 1 row(s) with a value, no claim (e.g. 'HeLaDoxoRipa_1_conc_30102023_Lib1.raw')
+  comment[fraction identifier]: 1 row(s) with a value, no claim (e.g. '1')
+Add a claim that cites the source of each value and names the column in `location`. Use a reserved word only when no source supports the value.
+exit 1

@@ -1,0 +1,30 @@
+$ parse_sdrf validate-sdrf -s PXD053349-dda.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit 0
+$ sdrf-tools structure PXD053349-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2 (in scratch directory)
+PROCESSING: ../../PXD053349-dda.sdrf.tsv
+Factor columns: ['factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]']
+Conditions (1): dict_keys(['FRG2A/B RNA pull-down (ChIRP) eluate'])
+Files per condition: dict_values([2])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 2 times.
+SUCCESS (WARNINGS=1): ../../PXD053349-dda.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD053349-dda.sdrf.tsv --record evidence/pride.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD053349-dda.sdrf.tsv --record evidence/pride.json --accession PXD053349
+PXD053349: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD053349-dda.evidence.json
+PXD053349-dda.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+exit 0
+$ sdrf-tools manifest-coverage PXD053349-dda.sdrf.tsv PXD053349-dda.evidence.json
+Manifest covers every column with a value (28 column(s)).
+exit 0
