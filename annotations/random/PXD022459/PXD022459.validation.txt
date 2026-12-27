@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD022459.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: uninfested control in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: Myzus persicae infestation in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+$ sdrf-tools structure PXD022459.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD022459.sdrf.tsv -t2
+PROCESSING: PXD022459.sdrf.tsv
+Factor columns: ['factor value[experiment]', 'factor value[sampling time]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]', 'characteristics[age]']
+Conditions (10): dict_keys(['clip cage, 20 aphids per leaf|3 hour|uninfested control', 'clip cage, 20 aphids per leaf|3 hour|Myzus persicae infestation', 'clip cage, 20 aphids per leaf|2 day|uninfested control', 'clip cage, 20 aphids per leaf|2 day|Myzus persicae infestation', 'clip cage, 20 aphids per leaf|4 day|uninfested control', 'clip cage, 20 aphids per leaf|4 day|Myzus persicae infestation', 'whole plant, 200 aphids|2 day|Myzus persicae infestation', 'whole plant, 200 aphids|4 day|Myzus persicae infestation', 'whole plant, 200 aphids|not available|uninfested control', 'whole plant, 200 aphids|7 day|Myzus persicae infestation'])
+Files per condition: dict_values([4, 4, 4, 4, 4, 4, 4, 4, 4, 4])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 40 times.
+SUCCESS (WARNINGS=1): PXD022459.sdrf.tsv
+exit code: 0
+$ sdrf-tools rules PXD022459.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+$ sdrf-tools reconcile PXD022459.sdrf.tsv --record evidence/pride.json --accession PXD022459
+PXD022459: every annotated value agrees with the deposit record.
+exit code: 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD022459.evidence.json
+PXD022459.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 2
+exit code: 0
+$ sdrf-tools manifest-coverage PXD022459.sdrf.tsv PXD022459.evidence.json
+Manifest covers every column with a value (27 column(s)).
+exit code: 0
