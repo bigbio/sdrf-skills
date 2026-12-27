@@ -1,0 +1,107 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD079191",
+  "artifact": "PXD079191-cells-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T13:49:45Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "90f68542f056674667725417c300b5a727488ff604423d698bac2bd363cca44d",
+      "evidence_sha256": "ed555c1356f19a61ca3e6a964657a585d3b77845b0778c2e5f0c670c8b716480",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "90f68542f056674667725417c300b5a727488ff604423d698bac2bd363cca44d",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8365,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.7222,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8519,
+          "reserved.not_available": 0.0278
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "f2d8c727359791a7e595bb214399d529097ac07b5523182a3d3d2a73ca1b338c",
+        "evidence_sha256": "ed555c1356f19a61ca3e6a964657a585d3b77845b0778c2e5f0c670c8b716480"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:19:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gdd7ced0",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "90f68542f056674667725417c300b5a727488ff604423d698bac2bd363cca44d",
+      "sha256_after": "90f68542f056674667725417c300b5a727488ff604423d698bac2bd363cca44d",
+      "evidence_sha256": "ed555c1356f19a61ca3e6a964657a585d3b77845b0778c2e5f0c670c8b716480",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "1d8611f64050151c5a292e037c5e7c500d070ec70772a6e40df9d80f278fdd34",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "strain",
+            "location": "missing characteristics[strain or breed], all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "all rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "missing comment[technical replicate]",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
