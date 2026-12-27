@@ -1,0 +1,177 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD063245.sdrf.tsv",
+ "artifact_sha256": "ac014d20b0113ff6f68192d120d2795fce28a23bc15bb5ad3adbd406bb83407e",
+ "dataset": "PXD063245",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD063245"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD063245/files"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1007/s10815-025-03616-0"
+  },
+  {
+   "id": "sheet",
+   "kind": "data-repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD063245/raw_files_description_untargeted.xlsx"
+  },
+  {
+   "id": "dia",
+   "kind": "data-repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD063245/diaParameters.txt"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD063245/6074_BRIMS1_DIA_RSLC_2col-138min_TFA_01_1_GA1_1_17028.d.zip"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "characteristics[organism], characteristics[organism part], characteristics[disease], characteristics[age], characteristics[sex] all rows",
+   "value": "Homo sapiens or not applicable; embryo (spent), else not applicable; not applicable; not available",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Culture media, not tissue: spent medium is assigned to the embryo; media without an embryo are no anatomical specimen; no donor age is given, and the age column takes no not applicable. Organism Homo sapiens for media with serum-derived human albumin and spent media; processing blanks, recombinant-HSA and HSA-free media have no organism."
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[sample material], characteristics[sample type], factor value[sample material] all rows",
+   "value": "spent, incubated control, unused medium, processing blank",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "Sample Type column of the deposited sheet; CONTROL is medium from a spare well without embryo."
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[developmental stage], factor value[developmental stage] all rows",
+   "value": "blastocyst stage / cleavage stage",
+   "source_ids": [
+    "sheet",
+    "paper"
+   ],
+   "evidence": "SPENT (+) embryos reached blastocyst; SPENT (-) arrested at cleavage stage."
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[individual], characteristics[biological replicate] all rows",
+   "value": "IVF cycle; 1..n per group",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "Cycle number column of experiment 1; experiment 2 rows are numbered within their group."
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[culture medium], characteristics[medium supplement], factor value[culture medium], factor value[medium supplement] all rows",
+   "value": "product and lot; HSA (batch not reported), recHSA, HSA-batch 1-3 or none",
+   "source_ids": [
+    "sheet",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Experiment 2 descriptions for the supplementation samples. HSA (5 mg/mL) is the only protein declared on the commercial IVF media (paper Discussion, PRIDE description), so spent, control and unused media carry it; brand and lot of each cycle in experiment 1 are not given."
+  },
+  {
+   "id": "c6",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Label-free DIA."
+  },
+  {
+   "id": "c7",
+   "location": "comment[instrument], comment[ms1 scan range], comment[proteomics data acquisition method], comment[dissociation method] all rows",
+   "value": "timsTOF Pro 2; 100-1700; DIA; CID",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "analysis.tdf of the first and last run: timsTOF Pro 2, DIA PASEF method, m/z 100-1700."
+  },
+  {
+   "id": "c8",
+   "location": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width] all rows",
+   "value": "400; 1000; 21",
+   "source_ids": [
+    "raw",
+    "dia",
+    "paper"
+   ],
+   "evidence": "DiaFrameMsMsWindows of two runs 400-1001, width 21; diaParameters.txt."
+  },
+  {
+   "id": "c9",
+   "location": "comment[cleavage agent details], comment[modification parameters] all rows",
+   "value": "Trypsin; Carbamidomethyl C fixed",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "DIA-NN search: trypsin/P, carbamidomethyl fixed."
+  },
+  {
+   "id": "c10",
+   "location": "comment[fractionation method] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Single-shot runs."
+  },
+  {
+   "id": "c11",
+   "location": "comment[technical replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "sheet"
+   ],
+   "evidence": "The deposited sheet lists one raw file per prepared sample; the three processing blanks are separate samples."
+  },
+  {
+   "id": "meta",
+   "location": "source name, assay name, technology type, comment[data file], comment[file uri], comment[fraction identifier], comment[technical replicate], comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "structural",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "File names from the PRIDE file list; source and assay names derive from them; version, template and tool stamps follow the specification."
+  }
+ ],
+ "limitations": [
+  "Organism part is not applicable on the media without an embryo: they are not an anatomical specimen. sdrf-tools rules reports this as a blocker on Homo sapiens rows (25 rows), so a curator has to accept it or choose another value before a datasets pull request.",
+  "Age is not available on rows without a donor: the age column does not accept not applicable.",
+  "Which of the two media brands each IVF cycle used, and which brand is product A or B, is not given.",
+  "Rows are zipped Bruker .d folders; comment[data file] is the zip.",
+  "Precursor and fragment tolerances were optimised by DIA-NN and are not recorded.",
+  "The sheet's cycle numbers 1-12 are the pilot subset of the 22 cycles in the paper."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[organism part]",
+   "reason": "culture media have no anatomical source; embryo names the source of the secreted proteins in spent medium"
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD063245",
+  "artifact": "PXD063245.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T14:37:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "41cd451e2ae19ad0086c0a166174748885566922046566b3ebfd679c7746a16b",
+      "evidence_sha256": "d839d20b70387724b95cbea20af6e5fb350633710308ecadb63f797182624a1d"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:05:41Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gd04c30a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "41cd451e2ae19ad0086c0a166174748885566922046566b3ebfd679c7746a16b",
+      "sha256_after": "41cd451e2ae19ad0086c0a166174748885566922046566b3ebfd679c7746a16b",
+      "evidence_sha256": "d839d20b70387724b95cbea20af6e5fb350633710308ecadb63f797182624a1d",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "929f38869a10c95a4c7601860d367e4b0941dd70a1c7d057c632f5c9ca6c3891",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "medium_supplement",
+            "location": "characteristics[medium supplement] and factor value[medium supplement], 40 rows: 18 spent, 12 control, 10 unused product A/B media",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "organism_part",
+            "location": "characteristics[organism part] = blood serum, 25 rows (12 incubated controls, 10 unused media, 3 HSA-supplemented media)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age], 30 rows without an embryo",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "comment[technical replicate] (column absent)",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T15:14:27Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+geece122",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "41cd451e2ae19ad0086c0a166174748885566922046566b3ebfd679c7746a16b",
+      "sha256_after": "ac014d20b0113ff6f68192d120d2795fce28a23bc15bb5ad3adbd406bb83407e",
+      "evidence_sha256": "a614571d6ad70a56ae6c1a224f1911f175b5e6978b83fe6da04b69482d0630f5",
+      "changes": {
+        "columns": [
+          "characteristics[organism part]",
+          "characteristics[medium supplement]",
+          "comment[technical replicate]",
+          "factor value[medium supplement]"
+        ],
+        "cells_changed": 153,
+        "runs": [
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_01_1_GA1_1_17028.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_02_1_GA2_1_17019.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_03_1_GA3_1_17010.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_04_1_GA4_1_16938.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_05_1_GA5_1_16947.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_06_1_GA6_1_17085.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_07_1_GA7_1_17094.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_08_1_GA8_1_17103.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_09_1_GB1_1_16929.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_10_1_GB2_1_16920.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_11_1_GB3_1_16911.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_12_1_GB4_1_17037.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_13_1_GB5_1_17046.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_14_1_GB6_1_16983.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_15_1_GB7_1_16974.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_16_1_GB8_1_16965.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_17_1_GC1_1_17139.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_18_1_GC2_1_17130.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_19_1_GC3_1_17073.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_20_1_GC4_1_17064.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_21_1_GC5_1_17055.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_22_1_GC6_1_16884.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_23_1_GC7_1_16893.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_24_1_GC8_1_16902.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_25_1_GD1_1_17148.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_26_1_GD2_1_17157.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_27_1_GD3_1_16992.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_28_1_GD4_1_17001.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_29_1_GD5_1_17112.d.zip",
+          "6074_BRIMS1_DIA_RSLC_2col-138min_TFA_30_1_GD6_1_17121.d.zip",
+          "6217_BRIMS2_DIA_RSLC_2col-138min_TFA_01_1_RD7_1_26711.d.zip",
+          "6217_BRIMS2_DIA_RSLC_2col-138min_TFA_02_1_RD8_1_26691.d.zip",
+          "6217_BRIMS2_DIA_RSLC_2col-138min_TFA_03_1_RE1_1_26681.d.zip",
+          "6217_BRIMS2_DIA_RSLC_2col-138min_TFA_04_1_RE2_1_26671.d.zip",
+          "6217_BRIMS2_DIA_RSLC_2col-138min_TFA_05_1_RE3_1_26741.d.zip",
+          "6217_BRIMS2_DIA_RSLC_2col-138min_TFA_06_1_RE4_1_26701.d.zip",
+          "6217_BRIMS2_DIA_RSLC_2col-138min_TFA_07_1_RE5_1_26721.d.zip",
+          "6217_BRIMS2_DIA_RSLC_2col-138min_TFA_08_2_RE6_1_26751.d.zip",
+          "6217_BRIMS2_DIA_RSLC_2col-138min_TFA_09_1_RE7_1_26731.d.zip",
+          "6217_BRIMS2_DIA_RSLC_2col-138min_TFA_10_1_RE8_1_26661.d.zip",
+          "6263_BRIMS2_DIA_RSLC_2col-138min_TFA_blank1_BE6_1_26532.d.zip",
+          "6263_BRIMS2_DIA_RSLC_2col-138min_TFA_blank2_BE7_1_26537.d.zip",
+          "6263_BRIMS2_DIA_RSLC_2col-138min_TFA_blank3_BE8_1_26542.d.zip",
+          "6263_BRIMS2_DIA_RSLC_2col-138min_TFA_X01_BE1_1_26548.d.zip",
+          "6263_BRIMS2_DIA_RSLC_2col-138min_TFA_X02_BE2_1_26554.d.zip",
+          "6263_BRIMS2_DIA_RSLC_2col-138min_TFA_X03_BE3_1_26562.d.zip",
+          "6263_BRIMS2_DIA_RSLC_2col-138min_TFA_X04_BE4_1_26570.d.zip",
+          "6263_BRIMS2_DIA_RSLC_2col-138min_TFA_X05_BE5_1_26578.d.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[organism part]",
+            "from": "blood serum",
+            "to": "not applicable",
+            "cells": 25,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1"
+            }
+          },
+          {
+            "column": "characteristics[medium supplement]",
+            "from": "not applicable",
+            "to": "HSA (batch not reported)",
+            "cells": 40,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c5"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "header": true,
+            "from": null,
+            "to": "comment[technical replicate]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 48,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c11"
+            }
+          },
+          {
+            "column": "factor value[medium supplement]",
+            "from": "not applicable",
+            "to": "HSA (batch not reported)",
+            "cells": 40,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c5"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "rejected"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "ac014d20b0113ff6f68192d120d2795fce28a23bc15bb5ad3adbd406bb83407e",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.832,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.6042,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.3542,
+          "validation": true,
+          "ontology.valid": 0.8333,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0691
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "376139bcbe3b5d5dd74909454c4a50aff7e704d464c2f6cd6d0b067d56789b24",
+        "evidence_sha256": "a614571d6ad70a56ae6c1a224f1911f175b5e6978b83fe6da04b69482d0630f5"
+      },
+      "note": "1:2 not possible: characteristics[age] does not accept not applicable (validator and structure check refuse it), so it stays not available. 1:1: sdrf-tools rules now reports not applicable organism part on Homo sapiens media rows as a blocker; kept because the media are no anatomical specimen (manifest limitation, curator decision)."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:33:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7d2a6e5",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "ac014d20b0113ff6f68192d120d2795fce28a23bc15bb5ad3adbd406bb83407e",
+      "sha256_after": "ac014d20b0113ff6f68192d120d2795fce28a23bc15bb5ad3adbd406bb83407e",
+      "evidence_sha256": "a614571d6ad70a56ae6c1a224f1911f175b5e6978b83fe6da04b69482d0630f5",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "8945cb2858c75c286338ada616e3d12bf800d7526e05085337cd15c9a2147e82",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage] and factor value, 10 spent blastocyst rows",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] = not applicable, Homo sapiens media rows",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "ac014d20b0113ff6f68192d120d2795fce28a23bc15bb5ad3adbd406bb83407e",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.832,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.6042,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.3542,
+          "validation": true,
+          "ontology.valid": 0.8333,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0691
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "376139bcbe3b5d5dd74909454c4a50aff7e704d464c2f6cd6d0b067d56789b24",
+        "evidence_sha256": "a614571d6ad70a56ae6c1a224f1911f175b5e6978b83fe6da04b69482d0630f5"
+      }
+    }
+  ]
+}

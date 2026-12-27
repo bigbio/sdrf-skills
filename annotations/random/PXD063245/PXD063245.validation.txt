@@ -1,0 +1,37 @@
+$ parse_sdrf validate-sdrf -s PXD063245.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Term: negative control sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: blank sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: blastocyst stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+There were only warnings, but 5 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD063245.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD063245.sdrf.tsv -t2
+PROCESSING: ../../PXD063245.sdrf.tsv
+Factor columns: ['factor value[culture medium]', 'factor value[developmental stage]', 'factor value[medium supplement]', 'factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (19): dict_keys(['not available|not applicable|HSA (batch not reported)|incubated culture medium without embryo', 'not available|blastocyst stage|HSA (batch not reported)|spent embryo culture medium', 'not available|cleavage stage|HSA (batch not reported)|spent embryo culture medium', 'IVF medium product A lot 1|not applicable|HSA (batch not reported)|unused culture medium', 'IVF medium product A lot 2|not applicable|HSA (batch not reported)|unused culture medium', 'IVF medium product A lot 3|not applicable|HSA (batch not reported)|unused culture medium', 'IVF medium product A lot 4|not applicable|HSA (batch not reported)|unused culture medium', 'IVF medium product B lot 5|not applicable|HSA (batch not reported)|unused culture medium', 'IVF medium product B lot 6|not applicable|HSA (batch not reported)|unused culture medium', 'IVF medium product B lot 7|not applicable|HSA (batch not reported)|unused culture medium', 'IVF medium product B lot 8|not applicable|HSA (batch not reported)|unused culture medium', 'IVF medium product B lot 9|not applicable|HSA (batch not reported)|unused culture medium', 'IVF medium product B lot 10|not applicable|HSA (batch not reported)|unused culture medium', 'not applicable|not applicable|not applicable|sample processing blank', 'CSCM HSA-free medium|not applicable|none|unused culture medium', 'CSCM HSA-free medium|not applicable|recHSA|unused culture medium', 'CSCM HSA-free medium|not applicable|HSA-batch 1|unused culture medium', 'CSCM HSA-free medium|not applicable|HSA-batch 2|unused culture medium', 'CSCM HSA-free medium|not applicable|HSA-batch 3|unused culture medium'])
+Files per condition: dict_values([12, 10, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 48 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 48 times.
+SUCCESS (WARNINGS=2): ../../PXD063245.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD063245.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (organism-part, rows 1, 4, 6, 9, 12, 14, 17, 19, 22, 25, 27, 29 (+13 more)): `not applicable` on Homo sapiens, a multicellular organism: give the anatomical part, or `multicellular organism` for whole organisms.
+- **WARNING** (organism-part, rows 41, 42, 43, 44, 45): `not applicable` could not be verified: the organism `not applicable` could not be classified as unicellular or multicellular.
+exit 1
+$ sdrf-tools reconcile PXD063245.sdrf.tsv --record evidence/pride.json --accession PXD063245
+PXD063245: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD063245.evidence.json
+PXD063245.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 1
+exit 0
+$ sdrf-tools manifest-coverage PXD063245.sdrf.tsv PXD063245.evidence.json
+Manifest covers every column with a value (26 column(s)).
+exit 0
