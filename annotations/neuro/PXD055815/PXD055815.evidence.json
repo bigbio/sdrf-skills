@@ -1,0 +1,380 @@
+{
+  "artifact_sha256": "88390e3c0668f6d18a2b8a26e8129f3db899d003add197261791ab27d37863e4",
+  "schema_version": 1,
+  "artifact": "PXD055815.sdrf.tsv",
+  "dataset": "PXD055815",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD055815"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC12131856"
+    },
+    {
+      "id": "supp",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12131856.1/spectrum.02465-24-s0002.docx"
+    },
+    {
+      "id": "xlsx",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/04/PXD055815/Booth1-13_Jan2024.xlsx (sheets Sample Summary and Protein Groups)"
+    },
+    {
+      "id": "tdf",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/04/PXD055815/Booth*.d-*.zip, member analysis.tdf of each of the 13 files (byte range)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-13",
+      "value": "Booth1-Booth13",
+      "source_ids": [
+        "xlsx",
+        "tdf"
+      ],
+      "evidence": "Experiment names in Sample Summary and SampleName in each analysis.tdf"
+    },
+    {
+      "location": "characteristics[organism] rows 1-13",
+      "value": "Drosophila melanogaster",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE organism; Methods"
+    },
+    {
+      "location": "characteristics[organism part] rows 1-13",
+      "value": "head",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Results: proteins excised from 2D gels of head lysates; spots identified in heads. No source states per Booth that the gel was a head gel. PRIDE organism part is Brain (BTO:0000142)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "head"
+          },
+          {
+            "source_id": "pride",
+            "value": "brain"
+          }
+        ],
+        "chosen": "head",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "brain"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The gel lysates were prepared from whole heads (paper Methods; the PRIDE sample processing protocol says the same), not from dissected brains"
+      },
+      "id": "part-1"
+    },
+    {
+      "location": "characteristics[sample material] rows 1-13",
+      "value": "2D-DIGE protein spot",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Methods: proteins selected were excised from 2D gels; gel pieces of the same protein from multiple gels were pooled"
+    },
+    {
+      "location": "characteristics[pooled sample] rows 1-13",
+      "value": "pooled",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: lysates of 70 heads each; gel pieces from multiple gels pooled into single tubes"
+    },
+    {
+      "location": "characteristics[infect] rows 1-13",
+      "value": "Wolbachia pipientis wMel-infected and uninfected (co-run, pooled gel spots)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: Wol+ and Wol- lysates labelled Cy3/Cy5 and co-separated (with dye swap); excised spots therefore carry protein of both. Inferred from the DIGE design"
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-13",
+      "value": "adult",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Flies collected at eclosion and matured 4-5 days"
+    },
+    {
+      "location": "characteristics[strain or breed] rows 1-13",
+      "value": "w1118",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Fly stocks and husbandry: w1118"
+    },
+    {
+      "location": "comment[data file] rows 1-13",
+      "value": "one per row",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE file list"
+    },
+    {
+      "location": "comment[label] rows 1-13",
+      "value": "label free sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "CyDye DIGE labels are used for gel quantification only; no MS isotopic label"
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-13",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "paper",
+        "tdf"
+      ],
+      "evidence": "DDA-PASEF; analysis.tdf MsMsType 8 (PASEF DDA), method XP_DDA_Standard_PaSER"
+    },
+    {
+      "location": "comment[instrument] rows 1-13",
+      "value": "timsTOF Pro 2",
+      "source_ids": [
+        "tdf",
+        "paper",
+        "pride"
+      ],
+      "evidence": "InstrumentName in every analysis.tdf"
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-13",
+      "value": "Trypsin",
+      "source_ids": [
+        "paper",
+        "xlsx"
+      ],
+      "evidence": "Methods: in-gel digestion with trypsin; search enzyme Trypsin/P"
+    },
+    {
+      "location": "comment[modification parameters] rows 1-13",
+      "value": "Carbamidomethyl fixed; Oxidation M and Acetyl protein N-term variable",
+      "source_ids": [
+        "xlsx",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Sample Summary lists fixed and variable modifications per raw file for all 13 runs; paper and PRIDE describe a PaSER search with different settings",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "xlsx",
+            "value": "Carbamidomethyl fixed; Oxidation M and Acetyl protein N-term variable"
+          },
+          {
+            "source_id": "paper",
+            "value": "Oxidation M, Phospho STY, Carbamidomethyl C variable"
+          },
+          {
+            "source_id": "pride",
+            "value": "Oxidation M, Phospho STY, Carbamidomethyl C variable"
+          }
+        ],
+        "chosen": "Carbamidomethyl fixed; Oxidation M and Acetyl protein N-term variable",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Oxidation M, Phospho STY, Carbamidomethyl C variable"
+          },
+          {
+            "source_id": "pride",
+            "value": "Oxidation M, Phospho STY, Carbamidomethyl C variable"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Deposited search output outranks Methods; the deposit appears to be a MaxQuant-style run, the Methods a PaSER run"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-13",
+      "value": "10 ppm",
+      "source_ids": [
+        "xlsx",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Deposited search output: 'Mass tolerance | 10 ppm'. Methods and PRIDE give 20 ppm for the PaSER search",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "xlsx",
+            "value": "10 ppm",
+            "locator": "Sample Summary, Parameter table, 'Mass tolerance'"
+          },
+          {
+            "source_id": "paper",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "pride",
+            "value": "20 ppm"
+          }
+        ],
+        "chosen": "10 ppm",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "pride",
+            "value": "20 ppm"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited search output outranks the Methods of a different workflow. The workbook label is 'Mass tolerance' and does not say precursor or fragment; it is read as the precursor (peptide) tolerance"
+      },
+      "id": "tol-pre"
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-13",
+      "value": "not available",
+      "source_ids": [
+        "xlsx",
+        "paper",
+        "pride"
+      ],
+      "evidence": "The deposited search output states no fragment tolerance. The 20 ppm in the Methods and PRIDE belongs to the PaSER search, whose modifications and precursor tolerance differ from the deposit",
+      "id": "tol-frag"
+    },
+    {
+      "location": "comment[dissociation method] rows 1-13",
+      "value": "collision-induced dissociation",
+      "source_ids": [
+        "paper",
+        "tdf"
+      ],
+      "evidence": "PASEF collision with nitrogen; CollisionEnergy 20.6-58.2 eV in analysis.tdf"
+    },
+    {
+      "location": "comment[ms2 mass analyzer] rows 1-13",
+      "value": "time-of-flight",
+      "source_ids": [
+        "paper",
+        "tdf"
+      ],
+      "evidence": "timsTOF Pro 2 TOF analyzer"
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-13",
+      "value": "Dithiothreitol (DTT)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "In-gel digestion: reduction with DTT",
+      "id": "red-1"
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-13",
+      "value": "iodoacetamide",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "alkylation with iodoacetamide"
+    },
+    {
+      "location": "comment[acquisition date] rows 1-13",
+      "value": "2024-01-22 (Booth1-2), 2024-01-23 (Booth3-13)",
+      "source_ids": [
+        "tdf"
+      ],
+      "evidence": "AcquisitionDateTime of every analysis.tdf"
+    },
+    {
+      "location": "comment[sdrf version] rows 1-13",
+      "value": "v2.0.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Specification version used for annotation"
+    },
+    {
+      "location": "characteristics[gel spot] rows 1-13",
+      "value": "per run: spot and left/right form (Booth1-2, 4-11); not available (Booth3, 12, 13)",
+      "source_ids": [
+        "xlsx",
+        "paper"
+      ],
+      "evidence": "Reconstructed from result tables: peptide count and sequence coverage of the listed protein (workbook Protein Groups) equal the Left or Right row of paper Table 1: Booth1 28/51.6% = spot D left, Booth2 18/32.5% = spot D right, Booth4 7/22.5% = spot E left, Booth5 8/24.1% = spot E right, Booth6 19/39.5% = spot C left, Booth7 27/54% = spot C right, Booth8 7/11.4% = spot A left, Booth9 5/7.3% = spot A right, Booth10 23/72.7% = spot F left, Booth11 25/78% = spot F right. Booth3 (Gad1 24/49.6%), Booth12 and Booth13 match no row; spot B (IRP1B) is not in these runs",
+      "id": "spot-1"
+    },
+    {
+      "location": "factor value[gel spot] rows 1-13",
+      "value": "per run: spot and left/right form (Booth1-2, 4-11); not available (Booth3, 12, 13)",
+      "source_ids": [
+        "xlsx",
+        "paper"
+      ],
+      "evidence": "Reconstructed from result tables: peptide count and sequence coverage of the listed protein (workbook Protein Groups) equal the Left or Right row of paper Table 1: Booth1 28/51.6% = spot D left, Booth2 18/32.5% = spot D right, Booth4 7/22.5% = spot E left, Booth5 8/24.1% = spot E right, Booth6 19/39.5% = spot C left, Booth7 27/54% = spot C right, Booth8 7/11.4% = spot A left, Booth9 5/7.3% = spot A right, Booth10 23/72.7% = spot F left, Booth11 25/78% = spot F right. Booth3 (Gad1 24/49.6%), Booth12 and Booth13 match no row; spot B (IRP1B) is not in these runs",
+      "id": "spot-2"
+    },
+    {
+      "location": "comment[fraction identifier] all rows",
+      "value": "1",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "One 11.5 min run per gel spot; no LC fractionation"
+    }
+  ],
+  "limitations": [
+    "No file states which gel spot each Booth run holds. The map for Booth1-2 and 4-11 is reconstructed by matching peptide counts and coverage to paper Table 1; Booth3, 12 and 13 match no row and are not available.",
+    "Head origin and co-run Wol+/Wol- composition are read from the paper's description of the DIGE experiment, not stated per file.",
+    "Sex of the flies on the picked gels is not stated (equal numbers apart from sex-specific gels).",
+    "The deposited workbook and the Methods/PRIDE protocol describe different searches. Precursor tolerance (10 ppm) is the workbook's unqualified Mass tolerance; it states no fragment tolerance, which is not available.",
+    "Collision energy is a 1/K0-dependent ramp (20-59 eV) and is not given as a single value."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[gel spot]",
+      "reason": "run-to-spot map reconstructed from result tables (workbook against paper Table 1), not stated by the authors; factor value[gel spot] rests on the same map",
+      "candidate_sources": [
+        "authors' spot picking list"
+      ]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "not stated per Booth file",
+      "candidate_sources": [
+        "authors' spot list"
+      ]
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "the workbook gives an unqualified Mass tolerance of 10 ppm; the Methods give 20 ppm for another search",
+      "candidate_sources": [
+        "mqpar.xml or equivalent parameter file, not deposited"
+      ]
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "not stated for the deposited search",
+      "candidate_sources": [
+        "mqpar.xml or equivalent parameter file, not deposited"
+      ]
+    }
+  ]
+}
