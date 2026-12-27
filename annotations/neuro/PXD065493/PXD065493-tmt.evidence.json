@@ -1,0 +1,428 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD065493-tmt.sdrf.tsv",
+ "dataset": "PXD065493",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD065493"
+  },
+  {
+   "id": "design",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD065493/experimental_design.xlsx"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "https://doi.org/10.1016/j.ajhg.2025.09.015"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD065493/"
+  },
+  {
+   "id": "peaks",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD065493/OUTPUT_TMT_PEAKS_Totalproteome.7z"
+  },
+  {
+   "id": "peaks-phospho",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD065493/OUTPUT_TMT_PEAKS_Phosphoproteome.7z"
+  },
+  {
+   "id": "diann",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD065493/OUTPUT_DIANN_Totalproteome.7z"
+  },
+  {
+   "id": "diann-phospho",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD065493/OUTPUT_DIANN_Phosphoproteome.7z"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD065493/files"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "patient and control PBMCs"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "blood",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "PBMC lysates"
+  },
+  {
+   "location": "characteristics[cell type] all rows",
+   "value": "peripheral blood mononuclear cell",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "10 ug of PBMC lysates digested; not asserted for Pat7_cell"
+  },
+  {
+   "location": "characteristics[individual] all rows",
+   "value": "subject code from the sample name",
+   "source_ids": [
+    "design",
+    "files"
+   ],
+   "evidence": "Inferred from the sample names in the design sheet and run names (Pat1A/B, Pat7A/B/_cell, Pat11, CTL88/91/92/96/98/81/106/107); the sheet gives no subject column.",
+   "id": "individual-1"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "individuals numbered 1..n within each disease group (controls 1-5, patients Pat1 = 1, Pat7 = 2)",
+   "source_ids": [
+    "design",
+    "spec"
+   ],
+   "evidence": "Numbering restarts per condition (specification). One number per individual as inferred from the sample names; all samples and both preparations of one individual keep it.",
+   "id": "biorep-1"
+  },
+  {
+   "location": "characteristics[pooled sample] all rows",
+   "value": "not pooled",
+   "source_ids": [
+    "design"
+   ],
+   "evidence": "one subject per sample/channel"
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "neurodevelopmental disorder | normal",
+   "source_ids": [
+    "design",
+    "abstract"
+   ],
+   "evidence": "design sheet Experimental condition Patient/Control; patients carry biallelic RPS6KC1 variants with a neurodevelopmental disorder"
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "PBMC lysate",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "sample processing protocol"
+  },
+  {
+   "location": "characteristics[genotype] all rows",
+   "value": "RPS6KC1 biallelic variant",
+   "source_ids": [
+    "abstract"
+   ],
+   "evidence": "patients carry biallelic variants; per-patient variants not available"
+  },
+  {
+   "location": "characteristics[enrichment process] all rows",
+   "value": "enrichment of phosphorylated protein | not applicable",
+   "source_ids": [
+    "design",
+    "raw",
+    "files",
+    "peaks",
+    "peaks-phospho"
+   ],
+   "evidence": "design sheet lists Total proteome and Phospho proteome runs; phospho run names"
+  },
+  {
+   "location": "factor value[disease] all rows",
+   "value": "mirrors disease",
+   "source_ids": [
+    "design"
+   ],
+   "evidence": "compared variable"
+  },
+  {
+   "location": "factor value[enrichment process] all rows",
+   "value": "mirrors enrichment process",
+   "source_ids": [
+    "design"
+   ],
+   "evidence": "total versus phospho"
+  },
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "run name"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "deposited RAW files",
+   "source_ids": [
+    "files",
+    "design"
+   ],
+   "evidence": "RAW files sheet"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Lys-C and Trypsin",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Lys-C overnight then trypsin"
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "DTT",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "reduced with DTT"
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "chloroacetamide",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "alkylated with CAA"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "specification"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "templates applied",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "tool"
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Eclipse",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "RAW header model",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Orbitrap Eclipse"
+     },
+     {
+      "source_id": "pride",
+      "value": "Orbitrap Fusion Lumos"
+     }
+    ],
+    "chosen": "Orbitrap Eclipse",
+    "status": "resolved",
+    "rule": "acquisition",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Orbitrap Fusion Lumos"
+     }
+    ],
+    "note": "raw header outranks protocol text"
+   }
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "TMT16plex channels",
+   "source_ids": [
+    "design",
+    "peaks",
+    "peaks-phospho"
+   ],
+   "evidence": "design sheet TMT reagent per sample; PEAKS Label Q groups use the same 10 channels; unused channels give no rows"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1-12 (total), 1-9 (phospho)",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "F numbers in the run names: TP_F1-F12 (total), F_F1-F9 (phospho).",
+   "id": "fraction-1"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "data dependent method"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "CID (total), HCD (phospho)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Identification stage of each method: total CID MS2 in the ion trap (the MS3 HCD stage is reporter quantification); phospho HCD MS2 in the Orbitrap (the preceding CID MS2 triggers it). The column takes one value, so the other stage is listed under limitations.",
+   "id": "dm-1"
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "30 NCE (total), 35 NCE (phospho)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Embedded methods, identification stage only. Total (TP_F1, TP_F12): CID MS2 at 30 (ion trap, searched by the real-time search), followed by SPS-MS3 HCD at 50 for reporter quantification. Phospho (F_F1): CID MS2 at 35 (ion trap, real-time-search trigger), then HCD MS2 at 35 (Orbitrap), which carries the reporter ions and fragments used for identification.",
+   "id": "ce-1"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "linear ion trap (total), orbitrap (phospho)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "MS2 detector types in the method"
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "7 ppm",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "data processing protocol"
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.5 Da",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "data processing protocol"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "TMTpro K and N-term, Carbamidomethyl fixed; Oxidation, Acetyl N-term, Deamidation NQ (and Phospho STY in phospho) variable",
+   "source_ids": [
+    "raw",
+    "peaks",
+    "peaks-phospho",
+    "pride"
+   ],
+   "evidence": "real-time-search static and variable tables, PEAKS PTM column, data processing protocol"
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2022-06-25",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "RAW header"
+  },
+  {
+   "location": "source name all rows",
+   "id": "source-1",
+   "value": "total-proteome rows carry the sample name; phospho-enriched rows carry the sample name with the suffix _phospho",
+   "source_ids": [
+    "design",
+    "files"
+   ],
+   "evidence": "Design sheet and run names use one sample name for the Total and Phospho proteome experiments, which are listed separately. The two preparations get separate source names (suffix added by the annotator) so that they are not read as fractions of one sample; a shared characteristics[individual] links them."
+  }
+ ],
+ "limitations": [
+  "The paper and its supplement could not be read (abstract only): age, sex, variants per patient, sample handling and the phosphopeptide enrichment chemistry are unknown",
+  "DIA and TMT runs are in two SDRF files because one SDRF cannot mix DDA and DIA",
+  "sdrf-tools rules/reconcile flag label free against the PRIDE TMT statement in the DIA file: the design sheet lists these runs as DIANN (label free) and the TMT runs are in PXD065493-tmt.sdrf.tsv",
+  "PRIDE protocol names an Orbitrap Fusion Lumos; RAW headers give Orbitrap Eclipse (TMT) and Exploris 480 (DIA)",
+  "The role of the phospho E1/E2 runs is not documented: annotated as fractions 1 and 2 (precursor overlap between E1 and E2 of one donor, Jaccard 0.47-0.61, is lower than between donors, 0.71)",
+  "DIA tolerance columns omitted: the total-proteome DIA-NN run optimised them automatically; the phospho run used 20 ppm MS1 and 10 ppm MS2",
+  "Total-proteome TMT rows carry not applicable in the seventh modification column (phospho was not searched)",
+  "Pat7_cell: the material is not described; cell type left not available",
+  "comment[dissociation method] and comment[collision energy] record the identification stage only (one value per column): the SPS-MS3 HCD 50 NCE of the total-proteome method and the CID 35 NCE MS2 of the phospho method are not recorded"
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[fraction identifier]",
+   "reason": "E1/E2 of phospho DIA runs could be elutions or repeat injections"
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "Pat7_cell may be a cell culture from blood cells"
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "TMT fixed/variable roles come from the instrument real-time-search method and PEAKS output; no PEAKS parameter file is deposited"
+  },
+  {
+   "column": "characteristics[individual]",
+   "reason": "That Pat1A/1B and Pat7A/7B/Pat7_cell are samples of one patient each is an inference from the sample names; no source states it"
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "Numbering within Pat1 and Pat7 depends on the same name-based inference"
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12808975/fullTextXML",
+   "reason": "server-error",
+   "http_status": 500,
+   "fallback": "abstract",
+   "columns": [
+    "characteristics[age]",
+    "characteristics[sex]",
+    "characteristics[cell type]",
+    "characteristics[enrichment process]"
+   ]
+  },
+  {
+   "location": "https://www.cell.com/ajhg/fulltext/S0002-9297(25)00391-X",
+   "reason": "captcha",
+   "http_status": 403,
+   "fallback": "abstract"
+  },
+  {
+   "location": "PMC open-access bucket PMC12808975 / PMC13277678 and Europe PMC supplementaryFiles",
+   "reason": "not-found",
+   "fallback": "design"
+  }
+ ],
+ "artifact_sha256": "e78d254148d83a8b7ad354e4310afa863f0683c742c9d34b5c97fe51bcf97564"
+}

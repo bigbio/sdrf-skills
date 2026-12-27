@@ -1,0 +1,44 @@
+$ parse_sdrf validate-sdrf -s PXD065493-tmt.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD065493-tmt.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD065493-tmt.sdrf.tsv -t2   (on a copy)
+PROCESSING: PXD065493-tmt.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[enrichment process]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[genotype]', 'characteristics[sample material]']
+Conditions (4): dict_keys(['neurodevelopmental disorder|not applicable', 'normal|not applicable', 'neurodevelopmental disorder|enrichment of phosphorylated protein', 'normal|enrichment of phosphorylated protein'])
+Files per condition: dict_values([60, 60, 45, 45])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 210 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 420 times.
+SUCCESS (WARNINGS=2): PXD065493-tmt.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD065493-tmt.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools check PXD065493-tmt.sdrf.tsv
+Hallucination Report: PXD065493-tmt.sdrf.tsv
+  Terms checked:     22
+  Verified:          22
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit 0
+$ sdrf-tools provenance check PXD065493-tmt.sdrf.tsv
+PXD065493-tmt.provenance.json: 5 entries for PXD065493-tmt.sdrf.tsv: OK
+  note: values of 2 entries not verified (entries 2, 4): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
+exit 0
+$ sdrf-tools provenance check PXD065493-tmt.sdrf.tsv --diff-from work/before/PXD065493-tmt.sdrf.tsv
+PXD065493-tmt.provenance.json: 5 entries for PXD065493-tmt.sdrf.tsv: OK
+  note: values of 1 entry not verified (entries 2): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
+  note: changed values match the diff for entries 4
+exit 0
