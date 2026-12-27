@@ -3,11 +3,11 @@
   "title": "SDRF evidence manifest",
   "description": "Provenance the producer of an SDRF hands to the independent reviewer: the sources it used and which value each source supports. It is provenance, not proof. Explanation: skills/sdrf-adversarial-review/references/review-contract.md.",
   "type": "object",
-  "required": ["schema_version", "artifact", "dataset", "sources", "claims"],
+  "required": ["schema_version", "dataset", "sources", "claims"],
   "properties": {
     "schema_version": {"const": 1},
     "artifact": {
-      "description": "Path of the SDRF this manifest describes.",
+      "description": "Path of the SDRF this manifest describes. Required unless the manifest has blockers and no claims.",
       "type": "string",
       "pattern": "\\S"
     },
@@ -64,8 +64,8 @@
       }
     },
     "claims": {
+      "description": "What each source supports. At least one, unless the manifest has blockers.",
       "type": "array",
-      "minItems": 1,
       "items": {
         "type": "object",
         "required": ["location", "value", "source_ids", "evidence"],
@@ -235,6 +235,30 @@
         }
       }
     },
+    "blockers": {
+      "description": "Why the dataset, or the SDRF this manifest describes, is not ready for publication, one entry per reason, main cause first. A manifest with blockers may leave out `artifact` and have no claims, because a blocked dataset often has no SDRF. Remove the list when nothing blocks the dataset any more: `sdrf-tools provenance check --require-review` rejects a manifest that still has one. `sdrf-tools blockers` counts them over a corpus.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["reason", "detail"],
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "description": "no-sample-map: runs or files cannot be assigned to samples. no-channel-map: label channels (TMT, iTRAQ, SILAC) cannot be assigned to samples. replicates-unknown: biological or technical replicates cannot be established. metadata-missing: a required value has no source (enzyme, organism part, ...). contradicting-evidence: sources disagree, or the data contradict the description, and it is not settled. source-inaccessible: a source exists but could not be read; list it under unavailable too. files-missing: the deposit lacks data files the SDRF needs. not-ms-proteomics: not a mass spectrometry proteomics study. duplicate: the same runs or study are already annotated. spec-limitation: the specification, a template or a curation rule cannot express the design. validation-error: a validator or corpus rule rejects the file for a reason that can be fixed. failed-review: the independent review did not pass. review-pending: a draft exists and only waits for review. other: none of the above; say what in detail.",
+            "enum": ["no-sample-map", "no-channel-map", "replicates-unknown", "metadata-missing", "contradicting-evidence", "source-inaccessible", "files-missing", "not-ms-proteomics", "duplicate", "spec-limitation", "validation-error", "failed-review", "review-pending", "other"]
+          },
+          "detail": {"description": "What exactly is missing or wrong, in one or two sentences.", "type": "string", "pattern": "\\S"},
+          "unblock": {"description": "What would resolve it.", "type": "string", "pattern": "\\S"},
+          "unblock_by": {
+            "description": "Who can resolve it. submitter: the authors or submitters must supply something. curator: a person or agent can, from public information (review and specification work included). retry: the same source, tried again or with access. nobody: it stays blocked.",
+            "enum": ["submitter", "curator", "retry", "nobody"]
+          },
+          "source_ids": {"description": "Ids from sources[] that were checked for this reason.", "type": "array", "items": {"type": "string", "pattern": "\\S"}},
+          "files": {"description": "Data files the reason concerns, when it is not all of them.", "type": "array", "items": {"type": "string", "pattern": "\\S"}}
+        }
+      }
+    },
     "limitations": {
       "description": "Evidence that was unavailable or weaker than the values need.",
       "type": "array",
@@ -296,5 +320,15 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {"required": ["blockers"], "properties": {"blockers": {"type": "array", "minItems": 1}}},
+      "else": {"required": ["artifact"], "properties": {"claims": {"type": "array", "minItems": 1}}}
+    },
+    {
+      "if": {"required": ["blockers", "claims"], "properties": {"claims": {"type": "array", "minItems": 1}}},
+      "then": {"required": ["artifact"]}
+    }
+  ]
 }

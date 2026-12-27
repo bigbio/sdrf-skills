@@ -173,7 +173,8 @@ conversation) to the correct path (note the top-level `datasets/`):
 datasets/{PXD}/{PXD}.sdrf.tsv
 ```
 If the SDRF still has unverifiable sample->file/channel maps or demographics, put it under
-`sandbox/{PXD}/` instead (CI-exempt) with a `BLOCKED:` note — never PR unresolved data to `datasets/`.
+`sandbox/{PXD}/` instead (CI-exempt) with the reasons under `blockers` in `{PXD}.evidence.json`
+([Blocked datasets](../sdrf-annotate/references/gather-context.md#blocked-datasets)) — never PR unresolved data to `datasets/`.
 
 Check that the file (a failure goes back to `sdrf-annotate`, as in Step 2 item 5):
 - Uses tab delimiters (not spaces or commas)

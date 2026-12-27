@@ -21,6 +21,7 @@ Usage:
   python -m tools schema-check <file.json>          # evidence manifest / review report vs. its JSON Schema
   python -m tools manifest-coverage <sdrf> <manifest> # columns with values but no evidence claim
   python -m tools unavailable <manifest|dir ...>    # sources a manifest could not read; re-run candidates
+  python -m tools blockers <manifest|dir ...>       # why datasets are blocked, counted by reason
   python -m tools manifest-scope <sdrf> <manifest>  # cells each scoped claim resolves to, and value mismatches
   python -m tools digest <file.sdrf.tsv>            # content SHA-256 (CRLF and lone CR folded to LF)
   python -m tools provenance append|check|summary|errors   # the SDRF's provenance record (<stem>.provenance.json)
@@ -358,12 +359,13 @@ def cmd_schema_check(args: argparse.Namespace) -> int:
         print(f"{args.file}: valid {schema}")
         if schema == "evidence-manifest":
             from tools.json_schema import (
+                blocker_summary,
                 conflict_summary,
                 observation_summary,
                 unavailable_summary,
             )
             print(conflict_summary(document))
-            for line in (observation_summary(document), unavailable_summary(document)):
+            for line in (observation_summary(document), unavailable_summary(document), blocker_summary(document)):
                 if line:
                     print(line)
         return 0
@@ -457,6 +459,11 @@ def cmd_manifest_coverage(args: argparse.Namespace) -> int:
         return 2
     print(json.dumps(report.to_dict(), indent=2) if args.json else report.render())
     return 0 if report.is_covered else 1
+
+
+def cmd_blockers(args: argparse.Namespace) -> int:
+    from tools.blockers import main as blockers_main
+    return blockers_main(args.paths, reasons=args.reason, as_json=args.json)
 
 
 def cmd_unavailable(args: argparse.Namespace) -> int:
@@ -1043,6 +1050,7 @@ def main() -> None:
         help="Check an evidence manifest or a review report against its JSON Schema (tools/schemas/)",
     )
     p.add_argument("file", nargs="?", help="JSON file to check")
+    from tools.blockers import BLOCKER_REASONS
     schema_names = ["evidence-manifest", "provenance-record", "qc-report", "review-report", "survival-report",
                     "template-completeness", "unavailable-report"]
     p.add_argument("--schema", choices=schema_names, default=None,
@@ -1071,6 +1079,17 @@ def main() -> None:
     )
     p.add_argument("paths", nargs="+", help="Evidence manifests, or directories searched for *.evidence.json")
     p.add_argument("--json", action="store_true", help="Machine-readable output (unavailable/1)")
+
+    # blockers
+    p = subparsers.add_parser(
+        "blockers",
+        help="List why datasets are blocked (`blockers` in evidence manifests), counted by reason and by who can "
+             "resolve it (exit 1: an invalid manifest or a directory with none; 2: an unreadable file)",
+    )
+    p.add_argument("paths", nargs="+", help="Evidence manifests, or directories searched for *.evidence.json")
+    p.add_argument("--reason", action="append", choices=BLOCKER_REASONS, default=None,
+                   help="Only manifests with this reason (repeatable)")
+    p.add_argument("--json", action="store_true", help="Machine-readable output")
 
     # manifest-scope
     p = subparsers.add_parser(
@@ -1353,6 +1372,7 @@ def main() -> None:
         "manifest-coverage": cmd_manifest_coverage,
         "manifest-scope": cmd_manifest_scope,
         "unavailable": cmd_unavailable,
+        "blockers": cmd_blockers,
         "digest": cmd_digest,
         "provenance": cmd_provenance,
         "audit-existing": cmd_audit_existing,

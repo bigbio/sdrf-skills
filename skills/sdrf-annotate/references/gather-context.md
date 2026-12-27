@@ -50,6 +50,7 @@ counted across datasets (`sdrf-tools schema-check` names any other value):
 | `ontology` | an ontology or reference database lookup (OLS, Cellosaurus, UniProt) |
 | `specification` | the SDRF specification or a template default |
 | `correction` | a person's correction, for example in a pull request |
+| `curation-note` | an earlier curator's note in the datasets repository, such as `BLOCKED.md`; not evidence for an SDRF value |
 
 ### Sources you could not read
 
@@ -81,6 +82,48 @@ In this example the paper was read as abstract only, so `sources` lists it under
   ]
 }
 ```
+
+### Blocked datasets
+
+A dataset that cannot be finished gets an evidence manifest too, `<PXD>.evidence.json` with a `blockers`
+list: one entry per reason, main cause first, with `reason`, `detail` (what exactly is missing or wrong),
+`unblock` (what would resolve it), `unblock_by` (`submitter`, `curator`, `retry` or `nobody`) and, where they
+apply, `source_ids` and `files`. Such a manifest needs no `artifact`, and `claims` may be `[]`. When only one
+of several SDRFs is blocked, put the list in that SDRF's manifest.
+
+| reason | for |
+|---|---|
+| `no-sample-map` | runs or files cannot be assigned to samples |
+| `no-channel-map` | label channels (TMT, iTRAQ, SILAC) cannot be assigned to samples |
+| `replicates-unknown` | biological or technical replicates cannot be established |
+| `metadata-missing` | a required value has no source (enzyme, organism part, ...) |
+| `contradicting-evidence` | sources disagree, or the data contradict the description, and it is not settled |
+| `source-inaccessible` | a source exists but could not be read; list it under unavailable too |
+| `files-missing` | the deposit lacks data files the SDRF needs |
+| `not-ms-proteomics` | not a mass spectrometry proteomics study |
+| `duplicate` | the same runs or study are already annotated |
+| `spec-limitation` | the specification, a template or a curation rule cannot express the design |
+| `validation-error` | a validator or corpus rule rejects the file for a reason that can be fixed |
+| `failed-review` | the independent review did not pass |
+| `review-pending` | a draft exists and only waits for review |
+| `other` | none of the above; say what in detail |
+
+```json
+{
+  "schema_version": 1,
+  "dataset": "PXD000001",
+  "sources": [{"id": "pride", "kind": "repository", "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD000001"}],
+  "claims": [],
+  "blockers": [
+    {"reason": "no-channel-map", "detail": "No source assigns the iTRAQ 8-plex reporters to the eight pools.",
+     "unblock": "The reporter of each pool.", "unblock_by": "submitter", "source_ids": ["pride"]}
+  ]
+}
+```
+
+Remove `blockers` once nothing blocks the dataset: `sdrf-tools provenance check --require-review`, which the
+datasets repository runs on `datasets/`, rejects a manifest that still has the list.
+`sdrf-tools blockers <dir>` counts the reasons over many datasets.
 
 ## Step 1: Gather Project Context
 
