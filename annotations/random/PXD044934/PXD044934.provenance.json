@@ -1,0 +1,925 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD044934",
+  "artifact": "PXD044934.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T18:53:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gae056db",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "cfe283692d37c788a837e7c357b38e3fe32dc00d9e73195215f5287ff4750804",
+      "evidence_sha256": "89fedd0567fea559185d13a757490155c5a84a9aaa461ff26cfede20d91fe228"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:53:11Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g8e6fc55",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "cfe283692d37c788a837e7c357b38e3fe32dc00d9e73195215f5287ff4750804",
+      "sha256_after": "cfe283692d37c788a837e7c357b38e3fe32dc00d9e73195215f5287ff4750804",
+      "evidence_sha256": "89fedd0567fea559185d13a757490155c5a84a9aaa461ff26cfede20d91fe228",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "dd50fa2022a06d047a7011a285e8dbef8cccdc30ef7e0bdfeafc6ebe20e6863d",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters] (Met-loss, UNIMOD:765), 12 HeLa_degradome_Ctrl/GluC rows (DDA and PRM)",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "replicates",
+            "location": "characteristics[biological replicate], nanobody_AB1..AB13 rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "dissociation",
+            "location": "comment[dissociation method], 6 trastuzumab (Peng2021_Herceptin_*) rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance] / comment[fragment mass tolerance] (columns absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[collision energy], DDA degradome rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_line",
+            "location": "source name / characteristics[sample material], HeLa and UWB1.289 rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T21:15:30Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g42eedb9",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "cfe283692d37c788a837e7c357b38e3fe32dc00d9e73195215f5287ff4750804",
+      "sha256_after": "4aee88cde045554a18268c851dae6c257a9b83df01720d0ccff878fe5b010399",
+      "evidence_sha256": "718fd890abd79f49a2c15f6bf5b6a8e6ecdd9e7e828a806710c8b892d566c0f4",
+      "changes": {
+        "columns": [
+          "comment[dissociation method]",
+          "comment[precursor mass tolerance]",
+          "comment[fragment mass tolerance]",
+          "comment[modification parameters]",
+          "characteristics[biological replicate]"
+        ],
+        "cells_changed": 219,
+        "runs": [
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_1_R2.raw",
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_2_R2.raw",
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_4_R2.raw",
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_2_R2.raw",
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_3_R2.raw",
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_4_R2.raw",
+          "20190905_KMJ_JUT_Louise_HYC.raw",
+          "20190905_KMJ_JUT_Louise_MEC.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_10Nni.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_11Nnv.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_12Np.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_13Ns.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_14Nu.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_15Bar.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_16Eo.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_1Hh.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_2Na.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_3Nan.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_4Nas.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_5Nh.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_6Nka.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_7Nm.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_8Nmo.raw",
+          "20220113_KMJ_MWN_15cm_70min_100ng_Carol_Batch2_9Nn.raw",
+          "20220218_KMJ_MWN_15cm_70min_100ng_Carol_Batch3_Bg.raw",
+          "20220218_KMJ_MWN_15cm_70min_100ng_Carol_Batch3_Bn.raw",
+          "20220218_KMJ_MWN_15cm_70min_100ng_Carol_Batch3_Br.raw",
+          "20220218_KMJ_MWN_15cm_70min_100ng_Carol_Batch3_Cc.raw",
+          "20220218_KMJ_MWN_15cm_70min_100ng_Carol_Batch3_Da.raw",
+          "20220218_KMJ_MWN_15cm_70min_100ng_Carol_Batch3_Dj.raw",
+          "20220218_KMJ_MWN_15cm_70min_100ng_Carol_Batch3_Dp.raw",
+          "20220218_KMJ_MWN_15cm_70min_100ng_Carol_Batch3_Dv.raw",
+          "20220218_KMJ_MWN_15cm_70min_100ng_Carol_Batch3_El.raw",
+          "20220218_KMJ_MWN_15cm_70min_100ng_Carol_Batch3_Ep.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB1.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB10.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB11.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB12.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB13.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB2.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB3.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB4.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB5.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB6.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB7.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB8.raw",
+          "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB9.raw",
+          "20230606_MK_E1200_MVL_FAIMS_2CV_15cm_70min_0000_DDA_200ng_QC1_Hela_QC.raw",
+          "20230608_EV_EVO_KK_FAIMS_2CV_Endurance_30SPD_1475_Sbrodae.raw",
+          "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_Ctrl1.raw",
+          "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_Ctrl2.raw",
+          "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_Ctrl3.raw",
+          "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_GluC1.raw",
+          "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_GluC2.raw",
+          "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_GluC3.raw",
+          "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_Ctrl1.raw",
+          "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_Ctrl2.raw",
+          "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_Ctrl3.raw",
+          "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_GluC1.raw",
+          "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_GluC2.raw",
+          "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_GluC3.raw",
+          "Peng2021_Herceptin_elastase.raw",
+          "Peng2021_Herceptin_gluC.raw",
+          "Peng2021_Herceptin_lysC.raw",
+          "Peng2021_Herceptin_lysN.raw",
+          "Peng2021_Herceptin_thermolysin.raw",
+          "Peng2021_Herceptin_tryp.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[dissociation method]",
+            "from": "not available",
+            "to": "NT=electron-transfer/higher-energy collision dissociation;AC=MS:1002631",
+            "cells": 6,
+            "runs": [
+              "Peng2021_Herceptin_elastase.raw",
+              "Peng2021_Herceptin_gluC.raw",
+              "Peng2021_Herceptin_lysC.raw",
+              "Peng2021_Herceptin_lysN.raw",
+              "Peng2021_Herceptin_thermolysin.raw",
+              "Peng2021_Herceptin_tryp.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c12-1"
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "header": true,
+            "from": null,
+            "to": "comment[precursor mass tolerance]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c15-1"
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": null,
+            "to": "10 ppm",
+            "cells": 61,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c15-1"
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": null,
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_1_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_2_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_4_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_2_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_3_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_4_R2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c15-1"
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "header": true,
+            "from": null,
+            "to": "comment[fragment mass tolerance]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c15-2"
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": null,
+            "to": "0.02 Da",
+            "cells": 60,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c15-2"
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": null,
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_1_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_2_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_4_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_2_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_3_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_4_R2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c15-2"
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": null,
+            "to": "0.6 Da",
+            "cells": 1,
+            "runs": [
+              "20230608_EV_EVO_KK_FAIMS_2CV_Endurance_30SPD_1475_Sbrodae.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c15-2"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": "NT=Met-loss;AC=UNIMOD:765;TA=M;PP=Protein N-term;MT=Variable",
+            "to": "not applicable",
+            "cells": 12,
+            "runs": [
+              "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_Ctrl1.raw",
+              "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_Ctrl2.raw",
+              "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_Ctrl3.raw",
+              "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_GluC1.raw",
+              "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_GluC2.raw",
+              "20230802_EV_KK_Evo_Whisper100_20SPD_FAIMS_2CV_1475_GluC3.raw",
+              "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_Ctrl1.raw",
+              "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_Ctrl2.raw",
+              "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_Ctrl3.raw",
+              "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_GluC1.raw",
+              "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_GluC2.raw",
+              "20230815_EV_KK_Evo_Whisper100_20SPD_PRM_2CV_60k_15k_1475_GluC3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c14-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "header": true,
+            "from": "characteristics[biological replicate]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": null,
+            "cells": 50,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": null,
+            "cells": 4,
+            "runs": [
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_2_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_3_R2.raw",
+              "20190905_KMJ_JUT_Louise_MEC.raw",
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB10.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_4_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_4_R2.raw",
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB11.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "10",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB6.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "11",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB7.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "12",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB8.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "13",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB9.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "4",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB12.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "5",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB13.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "6",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "7",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "8",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "9",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "20221124_MK_EVO_KK_FAIMS_2CV_Whisper100_40SPD_1475_denovo_AB5.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c1-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 5,
+          "resolution": "deferred"
+        }
+      ],
+      "note": "removed Met-loss on degradome rows; omitted biological replicate column; Herceptin EThcD; added tolerances from pdResult (HLA not available, convert-openms stops on it); recorded collision energy conflict; cell line limitation"
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T21:58:48Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ga56d46c",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "4aee88cde045554a18268c851dae6c257a9b83df01720d0ccff878fe5b010399",
+      "sha256_after": "4aee88cde045554a18268c851dae6c257a9b83df01720d0ccff878fe5b010399",
+      "evidence_sha256": "718fd890abd79f49a2c15f6bf5b6a8e6ecdd9e7e828a806710c8b892d566c0f4",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "18803d981a33e0ff1e07cf72e366f63c33a2a4f350c06054ec6dfc6c4bb90eec",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters] (Acetyl), PP=Any N-term, the 6 UWB1289 HLA rows",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "evidence manifest limitations and claim c12-2; comment[collision energy], 6 trastuzumab rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "evidence manifest claim c14-1, HLA part",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T22:08:16Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g3b78ce5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "4aee88cde045554a18268c851dae6c257a9b83df01720d0ccff878fe5b010399",
+      "sha256_after": "a44e2cf504002bf71b61ea9f1b83049844fb6b0fcdbdff8ffbe06e1049ff6ef2",
+      "evidence_sha256": "8ceff2d6a6f08fff356b76946d83d79b904452ee4808e2f24433f372c4ad121e",
+      "changes": {
+        "columns": [
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 6,
+        "runs": [
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_1_R2.raw",
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_2_R2.raw",
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_4_R2.raw",
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_2_R2.raw",
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_3_R2.raw",
+          "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_4_R2.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": "NT=Acetyl;AC=UNIMOD:1;PP=Any N-term;MT=Variable",
+            "to": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+            "cells": 6,
+            "runs": [
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_1_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_2_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_IFNg_4_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_2_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_3_R2.raw",
+              "20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_4_R2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "c14-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 3,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Round-2 review fixes: HLA Acetyl PP=Protein N-term; manifest states stepped HCD 25,35,50 % for Peng2021 and that HLA Carbamidomethyl MT=Fixed is inferred, with msms.txt recorded as a different search"
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T22:46:20Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3b78ce5",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "a44e2cf504002bf71b61ea9f1b83049844fb6b0fcdbdff8ffbe06e1049ff6ef2",
+      "sha256_after": "a44e2cf504002bf71b61ea9f1b83049844fb6b0fcdbdff8ffbe06e1049ff6ef2",
+      "evidence_sha256": "8ceff2d6a6f08fff356b76946d83d79b904452ee4808e2f24433f372c4ad121e",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "ab60d499bf8fed0e7c2efb6e2b9401b6499017ca4af45e264a067d9255731ca2",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters] (UNIMOD:4 Carbamidomethyl, MT=Fixed), 6 rows Peng2021_Herceptin_*.raw",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cleavage_agent",
+            "location": "comment[cleavage agent details], S_brodae_enrichment_culture row",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[collision energy], 6 PRM degradome rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cleavage_agent",
+            "location": "comment[cleavage agent details], trastuzumab_elastase row",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[collision energy] and comment[dissociation method], 6 trastuzumab rows",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T22:55:56Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g3b78ce5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "a44e2cf504002bf71b61ea9f1b83049844fb6b0fcdbdff8ffbe06e1049ff6ef2",
+      "sha256_after": "1ebe9d55db080f182a493a2ef1173e63c735b832dfcd63fbc031d4f27a6a5066",
+      "evidence_sha256": "ebf86393985503480e7d7b8f8f0d2baf3eac6a3de57e42cf72e03c9aa77c7627",
+      "changes": {
+        "columns": [
+          "comment[collision energy]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 12,
+        "runs": [
+          "Peng2021_Herceptin_elastase.raw",
+          "Peng2021_Herceptin_gluC.raw",
+          "Peng2021_Herceptin_lysC.raw",
+          "Peng2021_Herceptin_lysN.raw",
+          "Peng2021_Herceptin_thermolysin.raw",
+          "Peng2021_Herceptin_tryp.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[collision energy]",
+            "from": "not available",
+            "to": "27% NCE",
+            "cells": 6,
+            "runs": [
+              "Peng2021_Herceptin_elastase.raw",
+              "Peng2021_Herceptin_gluC.raw",
+              "Peng2021_Herceptin_lysC.raw",
+              "Peng2021_Herceptin_lysN.raw",
+              "Peng2021_Herceptin_thermolysin.raw",
+              "Peng2021_Herceptin_tryp.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 5,
+                "finding": 4
+              },
+              "claim": "ce-herceptin"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+            "to": "NT=Carboxymethyl;AC=UNIMOD:6;TA=C;MT=Fixed",
+            "cells": 6,
+            "runs": [
+              "Peng2021_Herceptin_elastase.raw",
+              "Peng2021_Herceptin_gluC.raw",
+              "Peng2021_Herceptin_lysC.raw",
+              "Peng2021_Herceptin_lysN.raw",
+              "Peng2021_Herceptin_thermolysin.raw",
+              "Peng2021_Herceptin_tryp.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 5,
+                "finding": 0
+              },
+              "claim": "mod-herceptin"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 5,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 5,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 5,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 5,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 5,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Round-3 review fixes: trastuzumab Cys Carboxymethyl (iodoacetic acid) and 27% NCE; PRM NCE disagreement recorded as a conflict; S. brodae LysC ambiguity and elastase wording recorded"
+    },
+    {
+      "index": 7,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T23:37:47Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g3b78ce5",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "1ebe9d55db080f182a493a2ef1173e63c735b832dfcd63fbc031d4f27a6a5066",
+      "sha256_after": "1ebe9d55db080f182a493a2ef1173e63c735b832dfcd63fbc031d4f27a6a5066",
+      "evidence_sha256": "4c862c1f3a7100295cb8eb3e4e377f0d674d31ecdc67e6a6324d73a66f953bc3",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "e98609c5b73b55697478bf268d81dffe035364ea3909a6a9ef843c2a45b80746",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "evidence_citation",
+            "location": "manifest claims c3-1 and c5-1 (UWB1.289 organism part ovary, disease ovarian serous adenocarcinoma)",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "dissociation",
+            "location": "comment[dissociation method] and comment[collision energy], 6 Peng2021_Herceptin_* rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sources",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

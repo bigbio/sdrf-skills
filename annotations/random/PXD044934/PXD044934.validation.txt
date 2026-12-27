@@ -1,0 +1,43 @@
+$ parse_sdrf validate-sdrf -s PXD044934.sdrf.tsv -t ms-proteomics
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: GluC protease digestion in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD044934.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD044934.sdrf.tsv
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+
+exit code: 1
+
+$ sdrf-tools rules PXD044934.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD044934.sdrf.tsv --record evidence/pride.json --accession PXD044934
+PXD044934: 7 value(s) disagree with the deposit record:
+
+  BLOCKER  run_names_name_a_cell_line (characteristics[organism part]): 1 of 67 run names name an immortalised cell line, not the annotated tissue  [20230606_MK_E1200_MVL_FAIMS_2CV_15cm_70min_0000_DDA_200ng_QC1_Hela_QC]
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 9 of 67 run names mark a control arm, but every row asserts 'ovarian serous adenocarcinoma'  [20170608_QEh1_LC1_ChCh_FAMA_SA_HLAIp_UWB1289_ctrl_2_R2]
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Thermolysin' but the record's digest names Trypsin, Lys-C
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Lys-N' but the record's digest names Trypsin, Lys-C
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'leukocyte elastase' but the record's digest names Trypsin, Lys-C
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'glutamyl endopeptidase' but the record's digest names Trypsin, Lys-C
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Q Exactive HF'  [Orbitrap Exploris 480]
+
+exit code: 1
+
