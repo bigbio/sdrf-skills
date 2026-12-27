@@ -214,6 +214,14 @@ Translation steps:
    - For a line that is no tumour (fibroblasts or iPSC of a patient) the donor's condition is the value.
    - Record the others in `comment[disease history]` only if the template extends that column.
 
+6. The wording of the dataset's paper or repository record does not change the value: HepG2 is
+   `hepatoblastoma` also where the authors write hepatocellular carcinoma. Record the disagreement as a
+   `conflict` with the rule `sample` ([gather-context.md](gather-context.md), Weighing the sources). A more
+   specific term for the same disease is not a disagreement and stays.
+7. What was done to the line is not its disease. A549 infected with influenza virus stays
+   `lung adenocarcinoma`, HepG2 loaded with fatty acids stays `hepatoblastoma`, and the mock-infected control is
+   not `normal`. The infection or treatment goes into `characteristics[treatment]` and the factor value.
+
 ### 4.4 Organism part and sampling site
 
 Cellosaurus gives the site the cells were taken from in `CC   Derived from site: <type>; <site>; UBERON=<id>.`
@@ -298,11 +306,16 @@ When the input is a `.sdrf.tsv` file:
 2. Build the unique set of cell-line values (skip reserved words).
 3. Run Steps 1–4 *once per unique value* — do not re-query for duplicates.
 4. For each row, fill empty / `not available` Cellosaurus-derivable columns.
-   **Do not overwrite** existing values that disagree with Cellosaurus —
-   instead, surface them as conflicts and ask the user, exactly the way
-   `/sdrf-skills:sdrf-annotate <file.sdrf.tsv> (review mode)` does. In
+   **Do not overwrite** an existing name or accession that disagrees with
+   Cellosaurus — instead, surface it as a conflict and ask the user, exactly
+   the way `/sdrf-skills:sdrf-annotate <file.sdrf.tsv> (review mode)` does. In
    unattended mode (SKILL.md Step 0), keep the existing value and record the
    conflict under `limitations`.
+   The columns on the origin of the line (disease, organism part, sampling
+   site, age, sex, ancestry) are different: once the accession is confirmed as
+   the line the authors used, correct a value that disagrees with Cellosaurus
+   and record a `conflict` with the rule `sample` (4.3, item 6). While the
+   accession is in doubt, change neither.
 5. If the SDRF lacks a needed column entirely (e.g.
    `characteristics[cellosaurus accession]`), insert it adjacent to
    `characteristics[cell line]` and re-emit the full TSV.
