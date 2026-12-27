@@ -1,0 +1,100 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD058256",
+  "artifact": "PXD058256.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T22:40:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g2fe8720",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "23a02165abd2a3fd1607e82a01096b35442a7414550612b74a60ce58dc036287",
+      "evidence_sha256": "b1f284b25ffab867dd09a6614a0849712ce5fe9eb5df77076678cce33275ebec",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "23a02165abd2a3fd1607e82a01096b35442a7414550612b74a60ce58dc036287",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8333,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.6667,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.4545,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8333,
+          "reserved.not_available": 0.0566
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "3e466846ad20af9b4311e3920e27e67018ae6e4b7be7a6c75b96cfa9fec88523",
+        "evidence_sha256": "b1f284b25ffab867dd09a6614a0849712ce5fe9eb5df77076678cce33275ebec"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T02:53:25Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g64241d4",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "23a02165abd2a3fd1607e82a01096b35442a7414550612b74a60ce58dc036287",
+      "sha256_after": "23a02165abd2a3fd1607e82a01096b35442a7414550612b74a60ce58dc036287",
+      "evidence_sha256": "b1f284b25ffab867dd09a6614a0849712ce5fe9eb5df77076678cce33275ebec",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "17ea0604d3165ee36bee358b3ae0ed1de3f9eee005a0e99150c2979f94ff8ce1",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "comment[technical replicate] column absent",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_naming",
+            "location": "source name *_phospho rows",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
