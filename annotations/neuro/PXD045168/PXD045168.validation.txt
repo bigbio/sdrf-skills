@@ -1,0 +1,22 @@
+$ parse_sdrf validate-sdrf -s PXD045168.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: Sprague Dawley in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code 0
+$ sdrf-tools structure PXD045168.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code 0
+$ parse_sdrf convert-openms -t2: exit 0
+WARNING: "No dissociation method provided. Assuming HCD." occurred 24 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 24 times.
+SUCCESS (WARNINGS=2): PXD045168.sdrf.tsv
+$ sdrf-tools rules PXD045168.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code 0
+$ sdrf-tools reconcile PXD045168.sdrf.tsv --record evidence/pride.json --accession PXD045168
+PXD045168: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_part_contradicted (characteristics[organism part]): the title names carotid artery, but the annotation says 'cerebral hemisphere'  [carotid permanent artery]
+exit code 1
