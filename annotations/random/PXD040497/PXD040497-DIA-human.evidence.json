@@ -1,0 +1,276 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD040497-DIA-human.sdrf.tsv",
+ "artifact_sha256": "362eac155f90989d232ba55c2185b8d6e1f1310d280e81a0713eb7ba203d990e",
+ "dataset": "PXD040497",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD040497"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD040497/files"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1101/2023.02.15.528699"
+  },
+  {
+   "id": "metadata",
+   "kind": "data-repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/lcproteomics_M005_sample_metadata.csv"
+  },
+  {
+   "id": "table1",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/SupplementaryTable1.xlsx"
+  },
+  {
+   "id": "table2",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/SupplementaryTable2.xlsx"
+  },
+  {
+   "id": "describe",
+   "kind": "data-repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/lcproteomics_M005_data_description_Final_July_21_2023.pdf"
+  },
+  {
+   "id": "zips",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/Mouse-Liver-CS-291.zip"
+  },
+  {
+   "id": "tdf",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/HeLa-VIP-HESI.zip"
+  },
+  {
+   "id": "cellosaurus_hela",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0058"
+  },
+  {
+   "id": "cellosaurus_k562",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0004"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "characteristics[organism], characteristics[cell line], characteristics[cellosaurus accession], factor value[cell line] all rows",
+   "value": "Homo sapiens; HeLa S3 CVCL_0058; K-562 CVCL_0004",
+   "source_ids": [
+    "paper",
+    "cellosaurus_hela",
+    "cellosaurus_k562"
+   ],
+   "evidence": "Methods: ATCC CCL-2.2 and CCL-243."
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[organism part] HeLa S3 rows",
+   "value": "uterine cervix",
+   "source_ids": [
+    "cellosaurus_hela"
+   ],
+   "evidence": "Cellosaurus: derived from uterine cervix."
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[organism part] K-562 rows",
+   "value": "bone marrow",
+   "source_ids": [
+    "paper",
+    "cellosaurus_k562"
+   ],
+   "evidence": "Methods call K562 a human bone marrow myeloid leukemia lymphoblast line; Cellosaurus gives pleural effusion as the sampling site.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "bone marrow"
+     },
+     {
+      "source_id": "cellosaurus_k562",
+      "value": "pleural effusion"
+     }
+    ],
+    "chosen": "bone marrow",
+    "status": "resolved",
+    "rule": "sample",
+    "note": "Organism part is the tissue of origin; the pleural effusion is the metastatic site the cells were taken from.",
+    "rejected": [
+     {
+      "source_id": "cellosaurus_k562",
+      "value": "pleural effusion"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[cell type] K-562 rows",
+   "value": "lymphoblast",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: myeloid leukemia lymphoblast cell line."
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[cell type] HeLa S3 rows",
+   "value": "epithelial cell",
+   "source_ids": [
+    "paper",
+    "cellosaurus_hela"
+   ],
+   "evidence": "Methods: human epithelial cells."
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[disease], characteristics[age], characteristics[sex], characteristics[developmental stage] all rows",
+   "value": "HeLa S3: cervical adenocarcinoma, 30Y6M, female, adult; K-562: chronic myelogenous leukemia, BCR-ABL1 positive, 53Y, female, adult",
+   "source_ids": [
+    "cellosaurus_hela",
+    "cellosaurus_k562"
+   ],
+   "evidence": "Cellosaurus donor age, sex and disease."
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "One culture and digest per cell line is described; no independent biological replicates."
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[injection amount], characteristics[ion source], factor value[injection amount] all rows",
+   "value": "from Table 2 and .d names",
+   "source_ids": [
+    "table2",
+    "paper",
+    "zips"
+   ],
+   "evidence": "Amounts in file names or Table 2; captive spray for the 200 ng library runs, VIP-HESI for the dilution series and K562."
+  },
+  {
+   "id": "c9",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-independent acquisition",
+   "source_ids": [
+    "table2",
+    "paper"
+   ],
+   "evidence": "All runs are DIA (dia-PASEF or Slice-PASEF); the dia-acquisition template takes one acquisition term per file."
+  },
+  {
+   "id": "c10",
+   "location": "characteristics[acquisition scheme], factor value[acquisition scheme] all rows",
+   "value": "dia-PASEF; Slice-PASEF for 9 runs",
+   "source_ids": [
+    "table2",
+    "paper",
+    "zips"
+   ],
+   "evidence": "Preprint Fig. 4 compares 1F Slice-PASEF with dia-PASEF at 10, 100 and 1000 ng in triplicate; the run names say which is which. Table 2 gives dia-PASEF for K562 and the 200 ng runs."
+  },
+  {
+   "id": "c11",
+   "location": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width] all rows",
+   "value": "400-1200/26; 400-1000/25; not available",
+   "source_ids": [
+    "paper",
+    "tdf"
+   ],
+   "evidence": "tdf DiaFrameMsMsWindows: liver, kidney, plasma, PepCalMix 400-1200 width 26 (25 Da plus 1 Da overlap), HeLa VIP-HESI 400-1000; paper gives 400-1000 for Slice-PASEF and py8. Not asserted for K562 and the HeLa 200 ng LC variants."
+  },
+  {
+   "id": "c12",
+   "location": "comment[fraction identifier], comment[fractionation method] all rows",
+   "value": "1; not applicable",
+   "source_ids": [
+    "paper",
+    "zips"
+   ],
+   "evidence": "Unfractionated."
+  },
+  {
+   "id": "c13",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Label-free."
+  },
+  {
+   "id": "c14",
+   "location": "comment[instrument], comment[ms1 scan range], comment[dissociation method] all rows",
+   "value": "timsTOF Pro; 100-1700; CID",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata of eight runs across the zips: timsTOF Pro, m/z 100-1700."
+  },
+  {
+   "id": "c15",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "describe"
+   ],
+   "evidence": "All digests; not applicable to the synthetic peptide mix."
+  },
+  {
+   "id": "c16",
+   "location": "comment[modification parameters] all rows",
+   "value": "CAM C fixed; Ox M, Acetyl protein N-term variable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Spectronaut library settings."
+  },
+  {
+   "id": "meta",
+   "location": "source name, assay name, technology type, comment[data file], comment[file uri], comment[fraction identifier], comment[technical replicate], comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "structural",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "File names from the PRIDE file list; source and assay names derive from them; version, template and tool stamps follow the specification."
+  }
+ ],
+ "limitations": [
+  "The .d folders are inside nine zip files; comment[file uri] is left out. Zip listings were read by HTTP range.",
+  "The deposit is split into PXD040497.sdrf.tsv (mouse and peptide-mix DIA), PXD040497-DIA-human.sdrf.tsv (HeLa, K562 DIA) and PXD040497-DDA.sdrf.tsv (HeLa library fractions).",
+  "The preprint cites dataset PXD040116; this deposit is PXD040497.",
+  "Cellosaurus gives the finer disease Human papillomavirus-related cervical adenocarcinoma (NCIT:C27677); OLS showed no MONDO, EFO or DOID term for it, so cervical adenocarcinoma (MONDO:0005153) is used.",
+  "LC system, column and gradient of the HeLa 200 ng runs are only in the .d names and are not columns here; these runs are numbered as technical replicates of one source.",
+  "HeLa source names are per injected load; the preprint does not say whether one digest was used for all HeLa runs.",
+  "DIA-NN mass accuracies of 15 ppm (MS1 and MS2) for the 18 HeLa VIP-HESI runs are not written: the other runs would need not available, which the OpenMS converter cannot read.",
+  "In the HeLa dilution series technical replicates 1-3 are Slice-PASEF and 4-6 dia-PASEF: the numbers stay unique within a source; characteristics[acquisition scheme] separates the two."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[organism part]",
+   "reason": "K-562: paper says bone marrow, Cellosaurus sampling site is pleural effusion"
+  }
+ ]
+}

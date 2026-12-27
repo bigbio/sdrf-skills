@@ -1,0 +1,35 @@
+$ parse_sdrf validate-sdrf -s PXD040497-DIA-human.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition --use_ols_cache_only
+WARNING: Term: HeLa S3 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: K-562 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD040497-DIA-human.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD040497-DIA-human.sdrf.tsv -t2
+PROCESSING: ../../PXD040497-DIA-human.sdrf.tsv
+Factor columns: ['factor value[acquisition scheme]', 'factor value[cell line]', 'factor value[injection amount]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cellosaurus accession]', 'characteristics[ion source]']
+Conditions (8): dict_keys(['dia-PASEF|HeLa S3|200 ng', 'Slice-PASEF|HeLa S3|1000 ng', 'Slice-PASEF|HeLa S3|100 ng', 'Slice-PASEF|HeLa S3|10 ng', 'dia-PASEF|HeLa S3|1000 ng', 'dia-PASEF|HeLa S3|100 ng', 'dia-PASEF|HeLa S3|10 ng', 'dia-PASEF|K-562|2 ug'])
+Files per condition: dict_values([70, 3, 3, 3, 3, 3, 3, 9])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 97 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 97 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 97 times.
+SUCCESS (WARNINGS=3): ../../PXD040497-DIA-human.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD040497-DIA-human.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **WARNING** (organism-part, rows 89, 90, 91, 92, 93, 94, 95, 96, 97): `bone marrow` differs from the tissue of origin of cell line K-562, hemolymphoid system (Cellosaurus); keep it only if the paper gives a more precise site of the primary tissue. A metastatic site goes to characteristics[sampling site]. Suggested: `hemolymphoid system`.
+exit 0
+$ sdrf-tools reconcile PXD040497-DIA-human.sdrf.tsv --record evidence/pride.json --accession PXD040497-DIA-human
+PXD040497-DIA-human: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools schema-check --schema evidence-manifest PXD040497-DIA-human.evidence.json
+PXD040497-DIA-human.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 1
+exit 0
+$ sdrf-tools manifest-coverage PXD040497-DIA-human.sdrf.tsv PXD040497-DIA-human.evidence.json
+Manifest covers every column with a value (29 column(s)).
+exit 0

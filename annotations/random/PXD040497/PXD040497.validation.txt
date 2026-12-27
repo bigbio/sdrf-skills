@@ -1,0 +1,46 @@
+$ parse_sdrf validate-sdrf -s PXD040497.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition --use_ols_cache_only
+WARNING: Term: 17a-estradiol in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: rapamycin in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: young in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: calorie restriction in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: SnellDW in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: GHRWT in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: SnellWT in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: GHRKO in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000650' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: UM-HET3 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+WARNING: Term: DWxC3H in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 12 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD040497.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD040497.sdrf.tsv -t2
+PROCESSING: ../../PXD040497.sdrf.tsv
+Factor columns: ['factor value[injection amount]', 'factor value[ion source]', 'factor value[organism part]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[individual]']
+Conditions (58): dict_keys(['200 ng|captive spray|liver|acarbose', '200 ng|captive spray|liver|control', '200 ng|captive spray|liver|canagliflozin', '200 ng|captive spray|liver|17a-estradiol', '200 ng|captive spray|liver|rapamycin', '200 ng|captive spray|liver|young', '200 ng|captive spray|liver|calorie restriction', '200 ng|captive spray|liver|SnellDW', '200 ng|captive spray|liver|GHRWT', '200 ng|captive spray|liver|SnellWT', '200 ng|captive spray|liver|GHRKO', '200 ng|captive spray|kidney|control', '200 ng|captive spray|kidney|canagliflozin', '200 ng|captive spray|kidney|17a-estradiol', '200 ng|captive spray|kidney|rapamycin', '200 ng|captive spray|kidney|young', '200 ng|captive spray|kidney|acarbose', '200 ng|captive spray|kidney|calorie restriction', '200 ng|captive spray|kidney|SnellDW', '200 ng|captive spray|kidney|GHRWT', '200 ng|captive spray|kidney|SnellWT', '200 ng|captive spray|kidney|GHRKO', '200 ng|captive spray|gastrocnemius|acarbose', '200 ng|captive spray|gastrocnemius|control', '200 ng|captive spray|gastrocnemius|canagliflozin', '200 ng|captive spray|gastrocnemius|17a-estradiol', '200 ng|captive spray|gastrocnemius|rapamycin', '200 ng|captive spray|gastrocnemius|young', '200 ng|captive spray|gastrocnemius|calorie restriction', '200 ng|captive spray|gastrocnemius|SnellDW', '200 ng|captive spray|gastrocnemius|GHRWT', '200 ng|captive spray|gastrocnemius|SnellWT', '200 ng|captive spray|gastrocnemius|GHRKO', '20 ug|VIP-HESI|blood plasma|acarbose', '20 ug|VIP-HESI|blood plasma|control', '20 ug|VIP-HESI|blood plasma|canagliflozin', '20 ug|VIP-HESI|blood plasma|calorie restriction', '20 ug|VIP-HESI|blood plasma|17a-estradiol', '20 ug|VIP-HESI|blood plasma|rapamycin', '20 ug|VIP-HESI|blood plasma|young', '20 ug|VIP-HESI|blood plasma|SnellDW', '20 ug|VIP-HESI|blood plasma|GHRWT', '20 ug|VIP-HESI|blood plasma|GHRKO', '20 ug|VIP-HESI|blood plasma|SnellWT', '400 ng|captive spray|blood plasma|control', '10 ug|VIP-HESI|blood plasma|control', '2 ug|VIP-HESI|blood plasma|control', '40 ug|VIP-HESI|blood plasma|control', '4 ug|VIP-HESI|blood plasma|control', '25 fmol|captive spray|not applicable|not applicable', '25 fmol|ESI|not applicable|not applicable', '100 fmol|VIP-HESI|not applicable|not applicable', '12.5 fmol|VIP-HESI|not applicable|not applicable', '200 fmol|VIP-HESI|not applicable|not applicable', '25 fmol|VIP-HESI|not applicable|not applicable', '400 fmol|VIP-HESI|not applicable|not applicable', '50 fmol|VIP-HESI|not applicable|not applicable', '800 fmol|VIP-HESI|not applicable|not applicable'])
+Files per condition: dict_values([27, 52, 27, 27, 27, 27, 26, 19, 20, 21, 18, 52, 27, 27, 26, 27, 27, 26, 19, 20, 21, 18, 27, 51, 27, 27, 27, 27, 26, 19, 20, 21, 18, 27, 54, 27, 26, 27, 26, 27, 16, 19, 16, 21, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 1194 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 1194 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1194 times.
+SUCCESS (WARNINGS=3): ../../PXD040497.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD040497.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **WARNING** (organism-part, rows 1168, 1169, 1170, 1171, 1172, 1173, 1174, 1175, 1176, 1177, 1178, 1179 (+15 more)): `not applicable` could not be verified: the organism `synthetic construct` could not be classified as unicellular or multicellular.
+exit 0
+$ sdrf-tools reconcile PXD040497.sdrf.tsv --record evidence/pride.json --accession PXD040497
+PXD040497: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  run_names_name_another_organ (characteristics[organism part]): 290 of 1194 run names name kidney, but every row says 'liver'  [20210723_ID1496_A001_LCC12_0316_Kidney_S2-B1_1_1546]
+exit 1
+$ sdrf-tools schema-check --schema evidence-manifest PXD040497.evidence.json
+PXD040497.evidence.json: valid evidence-manifest
+conflicts: 3 (0 unresolved); uncertainties: 1
+exit 0
+$ sdrf-tools manifest-coverage PXD040497.sdrf.tsv PXD040497.evidence.json
+Manifest covers every column with a value (29 column(s)).
+exit 0

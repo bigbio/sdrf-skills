@@ -1,0 +1,324 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD040497.sdrf.tsv",
+ "artifact_sha256": "f52eef5aabb715666088260ce15534c6e4db9573ca6a825859b35a00d25e6bb3",
+ "dataset": "PXD040497",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD040497"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD040497/files"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1101/2023.02.15.528699"
+  },
+  {
+   "id": "metadata",
+   "kind": "data-repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/lcproteomics_M005_sample_metadata.csv"
+  },
+  {
+   "id": "table1",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/SupplementaryTable1.xlsx"
+  },
+  {
+   "id": "table2",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/SupplementaryTable2.xlsx"
+  },
+  {
+   "id": "describe",
+   "kind": "data-repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/lcproteomics_M005_data_description_Final_July_21_2023.pdf"
+  },
+  {
+   "id": "zips",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/Mouse-Liver-CS-291.zip"
+  },
+  {
+   "id": "tdf",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/05/PXD040497/HeLa-VIP-HESI.zip"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "characteristics[organism], characteristics[organism part], factor value[organism part] all rows",
+   "value": "Mus musculus, synthetic construct",
+   "source_ids": [
+    "paper",
+    "table2",
+    "zips"
+   ],
+   "evidence": "Zip folder of each run gives the sample class; liver, kidney, gastrocnemius, plasma, PepCalMix peptides."
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[disease], characteristics[cell type] all rows",
+   "value": "normal; not applicable; cell type not available",
+   "source_ids": [
+    "paper",
+    "describe"
+   ],
+   "evidence": "Aging-study mice with no disease; synthetic peptides; bulk tissue and plasma."
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[individual], characteristics[sex], characteristics[strain or breed], characteristics[treatment], factor value[treatment] all rows",
+   "value": "per mouse",
+   "source_ids": [
+    "metadata",
+    "table1",
+    "zips"
+   ],
+   "evidence": "Mouse ID in each .d name joined to the sample metadata CSV (sex, background, intervention), else to Supplementary Table 1."
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[strain or breed] rows of LCAca_0008, LCRapa_0001, LCAca_0015",
+   "value": "UM-HET3",
+   "source_ids": [
+    "metadata",
+    "table1",
+    "describe"
+   ],
+   "evidence": "Metadata CSV (and study design) against Supplementary Table 1 for these mice.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "metadata",
+      "value": "UM-HET3"
+     },
+     {
+      "source_id": "table1",
+      "value": "C57BL/6"
+     },
+     {
+      "source_id": "table1",
+      "value": "DWxC3H"
+     }
+    ],
+    "chosen": "UM-HET3",
+    "status": "resolved",
+    "rule": "design",
+    "note": "The data description gives C57BL/6 for GHRKO and their wild types and DWxC3H for Snell dwarf and their wild types, as the metadata CSV does; Supplementary Table 1 does not follow the design.",
+    "rejected": [
+     {
+      "source_id": "table1",
+      "value": "C57BL/6"
+     },
+     {
+      "source_id": "table1",
+      "value": "DWxC3H"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c5",
+   "location": "characteristics[strain or breed] rows of LCGK_0001, LCGK_0015",
+   "value": "C57BL/6",
+   "source_ids": [
+    "metadata",
+    "table1",
+    "describe"
+   ],
+   "evidence": "Metadata CSV (and study design) against Supplementary Table 1 for these mice.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "metadata",
+      "value": "C57BL/6"
+     },
+     {
+      "source_id": "table1",
+      "value": "UM-HET3"
+     }
+    ],
+    "chosen": "C57BL/6",
+    "status": "resolved",
+    "rule": "design",
+    "note": "The data description gives C57BL/6 for GHRKO and their wild types and DWxC3H for Snell dwarf and their wild types, as the metadata CSV does; Supplementary Table 1 does not follow the design.",
+    "rejected": [
+     {
+      "source_id": "table1",
+      "value": "UM-HET3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[strain or breed] rows of LCSn_0001",
+   "value": "DWxC3H",
+   "source_ids": [
+    "metadata",
+    "table1",
+    "describe"
+   ],
+   "evidence": "Metadata CSV (and study design) against Supplementary Table 1 for these mice.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "metadata",
+      "value": "DWxC3H"
+     },
+     {
+      "source_id": "table1",
+      "value": "UM-HET3"
+     }
+    ],
+    "chosen": "DWxC3H",
+    "status": "resolved",
+    "rule": "design",
+    "note": "The data description gives C57BL/6 for GHRKO and their wild types and DWxC3H for Snell dwarf and their wild types, as the metadata CSV does; Supplementary Table 1 does not follow the design.",
+    "rejected": [
+     {
+      "source_id": "table1",
+      "value": "UM-HET3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c7",
+   "location": "characteristics[age], characteristics[developmental stage] all rows",
+   "value": "days per mouse",
+   "source_ids": [
+    "table1",
+    "describe",
+    "paper"
+   ],
+   "evidence": "Age in days from Supplementary Table 1; euthanized at 12 months, young mice at 4 months."
+  },
+  {
+   "id": "c8",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "one number per mouse within its treatment group",
+   "source_ids": [
+    "metadata",
+    "paper"
+   ],
+   "evidence": "A mouse keeps its number in every tissue, so a tissue group can have gaps. The titration plasma samples 7A and 7B take numbers no cohort control uses; no source links them to a cohort mouse."
+  },
+  {
+   "id": "c9",
+   "location": "characteristics[injection amount], characteristics[ion source], factor value[injection amount], factor value[ion source] all rows",
+   "value": "from Table 2 and .d names",
+   "source_ids": [
+    "table2",
+    "paper",
+    "zips"
+   ],
+   "evidence": "Amounts in file names or Table 2; CS, ESI or VIP-HESI from names and methods (400 ng plasma on captive spray). Preprint figures 1 and 2 compare amounts and ion sources."
+  },
+  {
+   "id": "c10",
+   "location": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width], comment[fractionation method] all rows",
+   "value": "400-1200/26; not applicable",
+   "source_ids": [
+    "paper",
+    "tdf"
+   ],
+   "evidence": "tdf DiaFrameMsMsWindows: 400-1200, width 26 (25 Da plus 1 Da overlap); paper gives the same scheme. Unfractionated."
+  },
+  {
+   "id": "c11",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "zips"
+   ],
+   "evidence": "Unfractionated."
+  },
+  {
+   "id": "c12",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "diaPASEF",
+   "source_ids": [
+    "paper",
+    "table2"
+   ],
+   "evidence": "Methods: PepCalMix, mouse tissue and plasma injections were acquired with Bruker dia-PASEF."
+  },
+  {
+   "id": "c13",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Label-free."
+  },
+  {
+   "id": "c14",
+   "location": "comment[instrument], comment[ms1 scan range], comment[dissociation method] all rows",
+   "value": "timsTOF Pro; 100-1700; CID",
+   "source_ids": [
+    "tdf",
+    "paper"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata of eight runs across the zips: timsTOF Pro, m/z 100-1700."
+  },
+  {
+   "id": "c15",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "describe"
+   ],
+   "evidence": "All digests; not applicable to the synthetic peptide mix."
+  },
+  {
+   "id": "c16",
+   "location": "comment[modification parameters] all rows",
+   "value": "CAM C fixed; Ox M, Acetyl protein N-term variable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Spectronaut library settings."
+  },
+  {
+   "id": "meta",
+   "location": "source name, assay name, technology type, comment[data file], comment[file uri], comment[fraction identifier], comment[technical replicate], comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "structural",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "File names from the PRIDE file list; source and assay names derive from them; version, template and tool stamps follow the specification."
+  }
+ ],
+ "limitations": [
+  "The .d folders are inside nine zip files; comment[file uri] is left out. Zip listings were read by HTTP range.",
+  "The deposit is split into PXD040497.sdrf.tsv (mouse and peptide-mix DIA), PXD040497-DIA-human.sdrf.tsv (HeLa, K562 DIA) and PXD040497-DDA.sdrf.tsv (HeLa library fractions).",
+  "The preprint cites dataset PXD040116; this deposit is PXD040497.",
+  "Sex and age of the titration plasma samples 7A/7B are not available; whether they are cohort mice is not stated.",
+  "Supplementary Table 1 background disagrees with the metadata CSV for six mice; the CSV is used.",
+  "Genotype and age groups (SnellDW, SnellWT, GHRKO, GHRWT, young) are kept under treatment, the deposit's intervention column.",
+  "Supplementary Tables 3 to 8 (library quality, linearity, plasma, K562 and Slice-PASEF result tables, per their captions) were not read."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[ion source]",
+   "reason": "CS versus VIP-HESI for plasma titration and Table 2 for unlabeled runs"
+  }
+ ]
+}
