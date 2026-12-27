@@ -150,7 +150,7 @@ def schema_errors(schema: dict[str, Any] | bool, instance: Any, path: str = "") 
 
 SOURCE_KINDS = (
     "repository", "publication", "supplementary", "code-repository", "data-repository", "search-output",
-    "raw-file", "biosample", "ontology", "specification", "correction",
+    "raw-file", "biosample", "ontology", "specification", "correction", "curation-note",
 )
 """The fixed `sources[].kind` values (skills/sdrf-annotate/references/gather-context.md). Another value is a
 warning, not an error, so that manifests written before the list existed stay valid."""
@@ -161,7 +161,7 @@ def manifest_warnings(manifest: Any) -> list[str]:
     then claim observations, then conflict entries, then unavailable sources. Keep this the single entry point and add new advisories as private helpers: a
     second definition would silently replace this one (tests/test_json_schema.py checks there is one)."""
     return (_kind_warnings(manifest) + _observation_warnings(manifest) + _conflict_warnings(manifest)
-            + _unavailable_warnings(manifest))
+            + _unavailable_warnings(manifest) + _blocker_warnings(manifest))
 
 
 def _kind_warnings(manifest: Any) -> list[str]:
@@ -181,7 +181,8 @@ def _kind_warnings(manifest: Any) -> list[str]:
 def manifest_errors(manifest: Any) -> list[str]:
     """Schema errors of an evidence manifest, plus the rules a JSON Schema cannot state: claims that
     cite a source id the manifest does not define, locator keys and observation source ids that are not
-    cited sources, the cross-references of `conflict` entries, the scope rules of `sdrf-tools manifest-scope` (which apply only to claims that have `scope`), and the dates of `unavailable` entries."""
+    cited sources, the cross-references of `conflict` entries, the scope rules of `sdrf-tools manifest-scope` (which apply only to claims that have `scope`), the dates of `unavailable` entries, and
+    `blockers` entries that cite a source id the manifest does not define."""
     errors = schema_errors(load_schema("evidence-manifest"), manifest)
     if errors or not isinstance(manifest, dict):
         return errors
@@ -200,6 +201,10 @@ def manifest_errors(manifest: Any) -> list[str]:
     for index, entry in enumerate(manifest.get("unavailable", [])):
         if "tried_at" in entry and parse_iso_time(entry["tried_at"]) is None:
             errors.append(f"unavailable[{index}].tried_at {entry['tried_at']!a} is not a valid date and time")
+    for index, entry in enumerate(manifest.get("blockers", [])):
+        for source_id in entry.get("source_ids", []):
+            if source_id not in known:
+                errors.append(f"blockers[{index}].source_ids cites {source_id!a}, which is not in sources[].id")
     return errors + _conflict_errors(manifest) + _scope_errors(manifest)
 
 
@@ -496,6 +501,31 @@ def unavailable_summary(manifest: Any) -> str | None:
     kinds = [transience(entry["reason"]) for entry in entries]
     return (f"unavailable: {len(entries)} source(s); {kinds.count('transient')} transient, "
             f"{kinds.count('permanent')} permanent, {kinds.count('unknown')} unknown")
+
+
+def _blocker_warnings(manifest: Any) -> list[str]:
+    """A `source-inaccessible` blocker with nothing under `unavailable`, so no later run knows what to retry, and an
+    entry that repeats an earlier one. Returns nothing for a manifest with schema errors."""
+    if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
+        return []
+    warnings: list[str] = []
+    seen: dict[tuple[str, str], int] = {}
+    for index, entry in enumerate(manifest.get("blockers", [])):
+        if entry["reason"] == "source-inaccessible" and not manifest.get("unavailable"):
+            warnings.append(f"blockers[{index}] is source-inaccessible, but unavailable lists no source")
+        key = (entry["reason"], _fold(entry["detail"]))
+        if key in seen:
+            warnings.append(f"blockers[{index}] repeats blockers[{seen[key]}]")
+        seen.setdefault(key, index)
+    return warnings
+
+
+def blocker_summary(manifest: Any) -> str | None:
+    """One line naming the manifest's `blockers` reasons; None when it has none or has schema errors."""
+    if not isinstance(manifest, dict) or schema_errors(load_schema("evidence-manifest"), manifest):
+        return None
+    reasons = [entry["reason"] for entry in manifest.get("blockers", [])]
+    return f"blockers: {len(reasons)} ({', '.join(reasons)})" if reasons else None
 
 
 def _unavailable_warnings(manifest: Any) -> list[str]:

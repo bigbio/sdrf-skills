@@ -653,12 +653,18 @@ def _claim_problems(report: CheckReport, entries: list[dict[str, Any]], evidence
                 report.remarks.append(f"claim {claim} cited by entries[{i}] is no longer in {evidence.name}")
 
 
-def _evidence_problems(evidence: Path, accepted: set[str], sdrf: Path, digest: str) -> list[str]:
-    """`accepted`: the final digest, plus the digests a trailing run of stamps passed through."""
+def _evidence_problems(evidence: Path, accepted: set[str], sdrf: Path, digest: str,
+                       require_review: bool = False) -> list[str]:
+    """`accepted`: the final digest, plus the digests a trailing run of stamps passed through. With
+    `require_review`, the gate for publication, `blockers` left in the manifest are a problem too."""
     if not evidence.is_file():
         return [f"evidence manifest not found: {evidence}"]
     manifest = load_json(evidence, "evidence manifest")
     problems = [f"{evidence.name}: {error}" for error in manifest_errors(manifest)]
+    if require_review and not problems and manifest.get("blockers"):
+        reasons = ", ".join(entry["reason"] for entry in manifest["blockers"])
+        problems.append(f"{evidence.name}: the manifest still lists blockers ({reasons}): resolve them and remove "
+                        "the list, or keep the dataset in sandbox/")
     if isinstance(manifest, dict) and "artifact_sha256" in manifest and manifest["artifact_sha256"] not in accepted:
         stamps = " (or the digest before the trailing stamp entries)" if len(accepted) > 1 else ""
         problems.append(f"{evidence.name}: artifact_sha256 is not the SDRF's current digest: set it to "
@@ -768,7 +774,7 @@ def check(
     evidence_file = Path(evidence) if evidence else evidence_path_for(sdrf)
     if evidence or (require_review and evidence_file.exists()):
         report.problems.extend(_evidence_problems(evidence_file, {report.digest} | stamp_tail_digests(record),
-                                                  sdrf, report.digest))
+                                                  sdrf, report.digest, require_review))
         _claim_problems(report, entries, evidence_file)
     return report
 
