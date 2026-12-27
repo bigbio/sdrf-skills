@@ -1,0 +1,2478 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD007863",
+  "artifact": "PXD007863-ecoli-dda.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T14:21:44Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "b23dd17829e7edd18853efed87d5542994bfbfa20f90d5f9cd32ca10b8c21577",
+      "evidence_sha256": "131845251babe6f50c7d46a8d0f0578dba57bb14523176374c079edbb03b9684"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:32:26Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g7d2a6e5",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b23dd17829e7edd18853efed87d5542994bfbfa20f90d5f9cd32ca10b8c21577",
+      "sha256_after": "b23dd17829e7edd18853efed87d5542994bfbfa20f90d5f9cd32ca10b8c21577",
+      "evidence_sha256": "2e0cf0c9d95016ccd838f671b978e8be300a0cb91f98fe4f3a8656fb3b8fcd19",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "6911d8215bea91ad42dbe049d083464a28ae585df12937d02add6490e2be79c7",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "sample_assignment",
+            "location": "characteristics[organism], characteristics[organism part], characteristics[material type], source name, strain/developmental stage columns, comment[sdrf template] rows 1-2",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "design_structure",
+            "location": "factor value[sample preparation]; the split into celegans-dda and ecoli-dda SDRFs",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "evidence manifest: limitations, organism part claim, msf sources, conflicts",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "culture_medium",
+            "location": "characteristics[culture medium] rows 1-2",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T16:17:05Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb1f6215",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "b23dd17829e7edd18853efed87d5542994bfbfa20f90d5f9cd32ca10b8c21577",
+      "sha256_after": "d50af64bc67924b0564e4a5340dded39081dfd525de5ca64e4d034d275f8159a",
+      "evidence_sha256": "ea472b75241355087175ba612877f809f158bb6704663078c70742990856f4f7",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[organism]",
+          "characteristics[organism part]",
+          "characteristics[biological replicate]",
+          "characteristics[disease]",
+          "characteristics[spiked compound]",
+          "characteristics[cell line]",
+          "characteristics[cellosaurus accession]",
+          "characteristics[cellosaurus name]",
+          "characteristics[sample mixture]",
+          "characteristics[sample preparation]",
+          "assay name",
+          "technology type",
+          "comment[technical replicate]",
+          "comment[data file]",
+          "comment[sdrf version]",
+          "comment[sdrf template]",
+          "comment[sdrf annotation tool]",
+          "comment[proteomics data acquisition method]",
+          "comment[instrument]",
+          "comment[cleavage agent details]",
+          "comment[label]",
+          "comment[fraction identifier]",
+          "comment[dissociation method]",
+          "comment[collision energy]",
+          "comment[precursor mass tolerance]",
+          "comment[fragment mass tolerance]",
+          "comment[reduction reagent]",
+          "comment[alkylation reagent]",
+          "comment[modification parameters]",
+          "comment[ms2 mass analyzer]",
+          "comment[ms1 scan range]",
+          "factor value[sample mixture]",
+          "factor value[sample preparation]",
+          "characteristics[material type]",
+          "characteristics[culture medium]",
+          "characteristics[strain]"
+        ],
+        "cells_changed": 106,
+        "runs": [
+          "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+          "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+          "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+          "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+        ],
+        "reason": {
+          "finding": {
+            "entry": 1,
+            "finding": 0
+          },
+          "claim": "mixture"
+        },
+        "values": [
+          {
+            "column": "source name",
+            "from": null,
+            "to": "sample_B_mixture_ENCHANT",
+            "cells": 1,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ]
+          },
+          {
+            "column": "source name",
+            "from": null,
+            "to": "sample_B_mixture_shotgun",
+            "cells": 1,
+            "runs": [
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "source name",
+            "from": "ecoli_ENCHANT",
+            "to": "sample_A_mixture_ENCHANT",
+            "cells": 1,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw"
+            ]
+          },
+          {
+            "column": "source name",
+            "from": "ecoli_shotgun",
+            "to": "sample_A_mixture_shotgun",
+            "cells": 1,
+            "runs": [
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "characteristics[organism]",
+            "from": null,
+            "to": "Homo sapiens",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "organism"
+            }
+          },
+          {
+            "column": "characteristics[organism]",
+            "from": "Escherichia coli",
+            "to": "Homo sapiens",
+            "cells": 2,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "organism"
+            }
+          },
+          {
+            "column": "characteristics[organism part]",
+            "from": null,
+            "to": "uterine cervix",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "organism-part"
+            }
+          },
+          {
+            "column": "characteristics[organism part]",
+            "from": "not applicable",
+            "to": "uterine cervix",
+            "cells": 2,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "organism-part"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": null,
+            "to": "cervical adenocarcinoma",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "disease"
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": "not applicable",
+            "to": "cervical adenocarcinoma",
+            "cells": 2,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "disease"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 0,
+            "header": true,
+            "from": null,
+            "to": "characteristics[spiked compound]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "spiked"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 0,
+            "from": null,
+            "to": "CT=mixture;SP=Caenorhabditis elegans;CN=C. elegans protein lysate",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "spiked"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 1,
+            "header": true,
+            "from": null,
+            "to": "characteristics[spiked compound]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "spiked"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 1,
+            "from": null,
+            "to": "CT=mixture;SP=Escherichia coli;CN=E. coli DH5alpha protein lysate",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "spiked"
+            }
+          },
+          {
+            "column": "characteristics[cell line]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[cell line]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "cell-line"
+            }
+          },
+          {
+            "column": "characteristics[cell line]",
+            "from": null,
+            "to": "HeLa",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "cell-line"
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[cellosaurus accession]",
+            "cells": 0
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "from": null,
+            "to": "CVCL_0030",
+            "cells": 4
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[cellosaurus name]",
+            "cells": 0
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "from": null,
+            "to": "HeLa",
+            "cells": 4
+          },
+          {
+            "column": "characteristics[sample mixture]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[sample mixture]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "mixture"
+            }
+          },
+          {
+            "column": "characteristics[sample mixture]",
+            "from": null,
+            "to": "sample A",
+            "cells": 2,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "mixture"
+            }
+          },
+          {
+            "column": "characteristics[sample mixture]",
+            "from": null,
+            "to": "sample B",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "mixture"
+            }
+          },
+          {
+            "column": "characteristics[sample preparation]",
+            "from": null,
+            "to": "ENCHANT N-terminal blocked peptide enrichment",
+            "cells": 1,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ]
+          },
+          {
+            "column": "characteristics[sample preparation]",
+            "from": null,
+            "to": "conventional shotgun",
+            "cells": 1,
+            "runs": [
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "Orbi05347_XM_HJN_CE_enrich_SCII",
+            "cells": 1,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ]
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "Orbi05375_XM_HJN_CE_shotgun_DDA",
+            "cells": 1,
+            "runs": [
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "technology type",
+            "from": null,
+            "to": "proteomic profiling by mass spectrometry",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+            "cells": 1,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ]
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "Orbi05375_XM_HJN_CE_shotgun_DDA.raw",
+            "cells": 1,
+            "runs": [
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[sdrf version]",
+            "from": null,
+            "to": "v2.0.0",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[sdrf template]",
+            "from": null,
+            "to": "NT=ms-proteomics;VV=v2.0.0",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[sdrf annotation tool]",
+            "from": null,
+            "to": "NT=sdrf-skills;VV=v0.3.0",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": null,
+            "to": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[instrument]",
+            "from": null,
+            "to": "NT=Orbitrap Elite;AC=MS:1001910",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[cleavage agent details]",
+            "from": null,
+            "to": "NT=Trypsin;AC=MS:1001251",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[label]",
+            "from": null,
+            "to": "label free sample",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": null,
+            "to": "1",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[dissociation method]",
+            "from": null,
+            "to": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": null,
+            "to": "35% NCE",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": null,
+            "to": "10 ppm",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": null,
+            "to": "0.05 Da",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[reduction reagent]",
+            "from": null,
+            "to": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": null,
+            "to": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": null,
+            "to": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": null,
+            "to": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": null,
+            "to": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": null,
+            "to": "NT=Gln->pyro-Glu;AC=UNIMOD:28;PP=Any N-term;TA=Q;MT=Variable",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 4,
+            "from": null,
+            "to": "NT=Ammonia-loss;AC=UNIMOD:385;PP=Any N-term;TA=C;MT=Variable",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[ms2 mass analyzer]",
+            "from": null,
+            "to": "NT=orbitrap;AC=MS:1000484",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "comment[ms1 scan range]",
+            "from": null,
+            "to": "400m/z-1600m/z",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "factor value[sample mixture]",
+            "header": true,
+            "from": null,
+            "to": "factor value[sample mixture]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "fv-mixture"
+            }
+          },
+          {
+            "column": "factor value[sample mixture]",
+            "from": null,
+            "to": "sample A",
+            "cells": 2,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "fv-mixture"
+            }
+          },
+          {
+            "column": "factor value[sample mixture]",
+            "from": null,
+            "to": "sample B",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "fv-mixture"
+            }
+          },
+          {
+            "column": "factor value[sample preparation]",
+            "from": null,
+            "to": "ENCHANT N-terminal blocked peptide enrichment",
+            "cells": 1,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ]
+          },
+          {
+            "column": "factor value[sample preparation]",
+            "from": null,
+            "to": "conventional shotgun",
+            "cells": 1,
+            "runs": [
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ]
+          },
+          {
+            "column": "characteristics[material type]",
+            "header": true,
+            "from": "characteristics[material type]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "a component-only attribute"
+            }
+          },
+          {
+            "column": "characteristics[material type]",
+            "from": "cell",
+            "to": null,
+            "cells": 2,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "a component-only attribute"
+            }
+          },
+          {
+            "column": "characteristics[culture medium]",
+            "header": true,
+            "from": "characteristics[culture medium]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "note": "component-only attribute, deferred (manifest limitations)"
+            }
+          },
+          {
+            "column": "characteristics[culture medium]",
+            "from": "not available",
+            "to": null,
+            "cells": 2,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "note": "component-only attribute, deferred (manifest limitations)"
+            }
+          },
+          {
+            "column": "characteristics[strain]",
+            "header": true,
+            "from": "characteristics[strain]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "a component-only attribute, now in the spiked compound name"
+            }
+          },
+          {
+            "column": "characteristics[strain]",
+            "from": "DH5alpha",
+            "to": null,
+            "cells": 2,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "a component-only attribute, now in the spiked compound name"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "deferred"
+        }
+      ],
+      "note": "Round 1 repair: the EC runs (sample A) and CE runs (sample B) are three-species mixtures (SI Tables S4, S5; database Human_EC_CE). Merges the former ecoli-dda and celegans-dda SDRFs; this record continues the ecoli-dda record (its artifact field keeps the old name). The celegans-dda review (same findings 0-2) is in work/superseded. Finding 3 (culture medium) deferred: no column kept for a component-only value."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T16:59:48Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gba01ffe",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "d50af64bc67924b0564e4a5340dded39081dfd525de5ca64e4d034d275f8159a",
+      "sha256_after": "d50af64bc67924b0564e4a5340dded39081dfd525de5ca64e4d034d275f8159a",
+      "evidence_sha256": "ea472b75241355087175ba612877f809f158bb6704663078c70742990856f4f7",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "9f0394e3177b7d3ef28af04a98ce9d0f94afc0b0be32e58ddbcee8bdc1674695",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_mixture_encoding",
+            "location": "characteristics[organism], [organism part], [disease], [cell line], [spiked compound] x2, rows 1-4",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "evidence manifest: limitations (one row per run)",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T17:08:44Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+geb12624",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "d50af64bc67924b0564e4a5340dded39081dfd525de5ca64e4d034d275f8159a",
+      "sha256_after": "64111d7288dd72620966a655bd47f9cc54c9d4636f306ba1075174e95d651a56",
+      "evidence_sha256": "484228d1ac12011bb71360ededaf0a13883ef7aff9e37eaf4bac422f97375d42",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[organism]",
+          "characteristics[organism part]",
+          "characteristics[strain or breed]",
+          "characteristics[developmental stage]",
+          "characteristics[biological replicate]",
+          "characteristics[disease]",
+          "characteristics[mass]",
+          "characteristics[sample mixture]",
+          "characteristics[sample preparation]",
+          "assay name",
+          "technology type",
+          "comment[technical replicate]",
+          "comment[data file]",
+          "comment[sdrf version]",
+          "comment[sdrf template]",
+          "comment[sdrf annotation tool]",
+          "comment[proteomics data acquisition method]",
+          "comment[instrument]",
+          "comment[cleavage agent details]",
+          "comment[label]",
+          "comment[fraction identifier]",
+          "comment[dissociation method]",
+          "comment[collision energy]",
+          "comment[precursor mass tolerance]",
+          "comment[fragment mass tolerance]",
+          "comment[reduction reagent]",
+          "comment[alkylation reagent]",
+          "comment[modification parameters]",
+          "comment[ms2 mass analyzer]",
+          "comment[ms1 scan range]",
+          "factor value[sample mixture]",
+          "factor value[sample preparation]",
+          "characteristics[spiked compound]",
+          "characteristics[cell line]",
+          "characteristics[cellosaurus accession]",
+          "characteristics[cellosaurus name]"
+        ],
+        "cells_changed": 332,
+        "runs": [
+          "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+          "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+          "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+          "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+        ],
+        "values": [
+          {
+            "column": "source name",
+            "from": null,
+            "to": "sample_A_mixture_ENCHANT_Celegans",
+            "cells": 1,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "source name",
+            "from": null,
+            "to": "sample_A_mixture_ENCHANT_Ecoli",
+            "cells": 1,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "source name",
+            "from": null,
+            "to": "sample_A_mixture_shotgun_Celegans",
+            "cells": 1,
+            "runs": [
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "source name",
+            "from": null,
+            "to": "sample_A_mixture_shotgun_Ecoli",
+            "cells": 1,
+            "runs": [
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "source name",
+            "from": null,
+            "to": "sample_B_mixture_ENCHANT_Celegans",
+            "cells": 1,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "source name",
+            "from": null,
+            "to": "sample_B_mixture_ENCHANT_Ecoli",
+            "cells": 1,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "source name",
+            "from": null,
+            "to": "sample_B_mixture_shotgun_Celegans",
+            "cells": 1,
+            "runs": [
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "source name",
+            "from": null,
+            "to": "sample_B_mixture_shotgun_Ecoli",
+            "cells": 1,
+            "runs": [
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "sample_A_mixture_ENCHANT",
+            "to": "sample_A_mixture_ENCHANT_HeLa",
+            "cells": 1,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "sample_A_mixture_shotgun",
+            "to": "sample_A_mixture_shotgun_HeLa",
+            "cells": 1,
+            "runs": [
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "sample_B_mixture_ENCHANT",
+            "to": "sample_B_mixture_ENCHANT_HeLa",
+            "cells": 1,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "source name",
+            "from": "sample_B_mixture_shotgun",
+            "to": "sample_B_mixture_shotgun_HeLa",
+            "cells": 1,
+            "runs": [
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components"
+            }
+          },
+          {
+            "column": "characteristics[organism]",
+            "from": null,
+            "to": "Caenorhabditis elegans",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "organism"
+            }
+          },
+          {
+            "column": "characteristics[organism]",
+            "from": null,
+            "to": "Escherichia coli",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "organism"
+            }
+          },
+          {
+            "column": "characteristics[organism part]",
+            "from": null,
+            "to": "multicellular organism",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "organism-part-nonhuman"
+            }
+          },
+          {
+            "column": "characteristics[organism part]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "organism-part-nonhuman"
+            }
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[strain or breed]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "strain"
+            }
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "from": null,
+            "to": "DH5alpha",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "strain"
+            }
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "strain"
+            }
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "from": null,
+            "to": "not available",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "strain"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[developmental stage]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "stage"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "stage"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": null,
+            "to": "adult",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "stage"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "biorep"
+            }
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "disease"
+            }
+          },
+          {
+            "column": "characteristics[mass]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[mass]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mass"
+            }
+          },
+          {
+            "column": "characteristics[mass]",
+            "from": null,
+            "to": "not available",
+            "cells": 12,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mass"
+            }
+          },
+          {
+            "column": "characteristics[sample mixture]",
+            "from": null,
+            "to": "sample A",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture"
+            }
+          },
+          {
+            "column": "characteristics[sample mixture]",
+            "from": null,
+            "to": "sample B",
+            "cells": 4,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture"
+            }
+          },
+          {
+            "column": "characteristics[sample preparation]",
+            "from": null,
+            "to": "ENCHANT N-terminal blocked peptide enrichment",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "sample-prep"
+            }
+          },
+          {
+            "column": "characteristics[sample preparation]",
+            "from": null,
+            "to": "conventional shotgun",
+            "cells": 4,
+            "runs": [
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "sample-prep"
+            }
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "Orbi05346_XM_HJN_EC_enrich_SCII",
+            "cells": 2,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "Orbi05347_XM_HJN_CE_enrich_SCII",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "Orbi05371_XM_HJN_EC_shotgun_DDA",
+            "cells": 2,
+            "runs": [
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "Orbi05375_XM_HJN_CE_shotgun_DDA",
+            "cells": 2,
+            "runs": [
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "technology type",
+            "from": null,
+            "to": "proteomic profiling by mass spectrometry",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "technical-replicate",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+            "cells": 2,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "data-file",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+            "cells": 2,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "data-file",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+            "cells": 2,
+            "runs": [
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "data-file",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "Orbi05375_XM_HJN_CE_shotgun_DDA.raw",
+            "cells": 2,
+            "runs": [
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "data-file",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[sdrf version]",
+            "from": null,
+            "to": "v2.0.0",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "from": null,
+            "to": "NT=ms-proteomics;VV=v2.0.0",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[sdrf annotation tool]",
+            "from": null,
+            "to": "NT=sdrf-skills;VV=v0.3.0",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": null,
+            "to": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "proteomics-data-acquisition-method",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[instrument]",
+            "from": null,
+            "to": "NT=Orbitrap Elite;AC=MS:1001910",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "instrument",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[cleavage agent details]",
+            "from": null,
+            "to": "NT=Trypsin;AC=MS:1001251",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "cleavage-agent-details",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[label]",
+            "from": null,
+            "to": "label free sample",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "label",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": null,
+            "to": "1",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "fraction-identifier",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[dissociation method]",
+            "from": null,
+            "to": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "dissociation-method",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[collision energy]",
+            "from": null,
+            "to": "35% NCE",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "collision-energy",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": null,
+            "to": "10 ppm",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "prec",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": null,
+            "to": "0.05 Da",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "frag",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[reduction reagent]",
+            "from": null,
+            "to": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "reduction-reagent",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": null,
+            "to": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "alkylation-reagent",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": null,
+            "to": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mods",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": null,
+            "to": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mods",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": null,
+            "to": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mods",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": null,
+            "to": "NT=Gln->pyro-Glu;AC=UNIMOD:28;PP=Any N-term;TA=Q;MT=Variable",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mods",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 4,
+            "from": null,
+            "to": "NT=Ammonia-loss;AC=UNIMOD:385;PP=Any N-term;TA=C;MT=Variable",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mods",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[ms2 mass analyzer]",
+            "from": null,
+            "to": "NT=orbitrap;AC=MS:1000484",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "ms2-mass-analyzer",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "comment[ms1 scan range]",
+            "from": null,
+            "to": "400m/z-1600m/z",
+            "cells": 8,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "ms1-scan-range",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "factor value[sample mixture]",
+            "from": null,
+            "to": "sample A",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "fv-mixture",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "factor value[sample mixture]",
+            "from": null,
+            "to": "sample B",
+            "cells": 4,
+            "runs": [
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "fv-mixture",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "factor value[sample preparation]",
+            "from": null,
+            "to": "ENCHANT N-terminal blocked peptide enrichment",
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "fv-sample-prep",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "factor value[sample preparation]",
+            "from": null,
+            "to": "conventional shotgun",
+            "cells": 4,
+            "runs": [
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "fv-sample-prep",
+              "note": "one row per biological component per data file; value set on the new component rows and unchanged from the run's former single row"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 0,
+            "header": true,
+            "from": "characteristics[spiked compound]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components",
+              "note": "E. coli and C. elegans are measured biological samples, now rows of their own, not spiked compounds"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 0,
+            "from": "CT=mixture;SP=Caenorhabditis elegans;CN=C. elegans protein lysate",
+            "to": null,
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components",
+              "note": "E. coli and C. elegans are measured biological samples, now rows of their own, not spiked compounds"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 1,
+            "header": true,
+            "from": "characteristics[spiked compound]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components",
+              "note": "E. coli and C. elegans are measured biological samples, now rows of their own, not spiked compounds"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "occurrence": 1,
+            "from": "CT=mixture;SP=Escherichia coli;CN=E. coli DH5alpha protein lysate",
+            "to": null,
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components",
+              "note": "E. coli and C. elegans are measured biological samples, now rows of their own, not spiked compounds"
+            }
+          },
+          {
+            "column": "characteristics[cell line]",
+            "header": true,
+            "from": "characteristics[cell line]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components",
+              "note": "column omitted because non-human rows cannot carry it; HeLa is identified by the _HeLa source names"
+            }
+          },
+          {
+            "column": "characteristics[cell line]",
+            "from": "HeLa",
+            "to": null,
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components",
+              "note": "column omitted because non-human rows cannot carry it; HeLa is identified by the _HeLa source names"
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "header": true,
+            "from": "characteristics[cellosaurus accession]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components",
+              "note": "column omitted because non-human rows cannot carry it; HeLa is identified by the _HeLa source names"
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "from": "CVCL_0030",
+            "to": null,
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components",
+              "note": "column omitted because non-human rows cannot carry it; HeLa is identified by the _HeLa source names"
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "header": true,
+            "from": "characteristics[cellosaurus name]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components",
+              "note": "column omitted because non-human rows cannot carry it; HeLa is identified by the _HeLa source names"
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "from": "HeLa",
+            "to": null,
+            "cells": 4,
+            "runs": [
+              "Orbi05346_XM_HJN_EC_enrich_SCII.raw",
+              "Orbi05347_XM_HJN_CE_enrich_SCII.raw",
+              "Orbi05371_XM_HJN_EC_shotgun_DDA.raw",
+              "Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "mixture-components",
+              "note": "column omitted because non-human rows cannot carry it; HeLa is identified by the _HeLa source names"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 3,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Round-2 review repair: each three-species mixture run now has one row per component (HeLa, E. coli DH5alpha, C. elegans) instead of a human row with spiked compounds; characteristics[mass] not available; cell line columns omitted."
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:17:40Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g699af79",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "64111d7288dd72620966a655bd47f9cc54c9d4636f306ba1075174e95d651a56",
+      "sha256_after": "64111d7288dd72620966a655bd47f9cc54c9d4636f306ba1075174e95d651a56",
+      "evidence_sha256": "484228d1ac12011bb71360ededaf0a13883ef7aff9e37eaf4bac422f97375d42",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "46295fd5da7bae6a4a4d5deb921f64adee30690fccd52af5b47d94997eca6b0f",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "material_type",
+            "location": "missing columns characteristics[material type] and [cell type], rows 1-12",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "culture_medium",
+            "location": "evidence manifest: limitations (culture media)",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "64111d7288dd72620966a655bd47f9cc54c9d4636f306ba1075174e95d651a56",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.963,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.8333,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9231,
+          "design.checks": false,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.036
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "69727af57edaa6e9d1fca60dbe1231dddc1cc6464626a939b651e0f5c4bfb25e",
+        "evidence_sha256": "484228d1ac12011bb71360ededaf0a13883ef7aff9e37eaf4bac422f97375d42"
+      }
+    }
+  ]
+}

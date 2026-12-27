@@ -1,0 +1,438 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD007863-mixture-dda.sdrf.tsv",
+ "artifact_sha256": "64111d7288dd72620966a655bd47f9cc54c9d4636f306ba1075174e95d651a56",
+ "dataset": "PXD007863",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD007863"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1021/acs.jproteome.7b00521"
+  },
+  {
+   "id": "si",
+   "kind": "supplementary",
+   "location": "https://api.figshare.com/v2/articles/5679205"
+  },
+  {
+   "id": "st4",
+   "kind": "supplementary",
+   "location": "https://api.figshare.com/v2/articles/5679208"
+  },
+  {
+   "id": "sipdf",
+   "kind": "supplementary",
+   "location": "https://api.figshare.com/v2/articles/5679220"
+  },
+  {
+   "id": "cello",
+   "kind": "data-repository",
+   "location": "https://www.cellosaurus.org/CVCL_0030"
+  },
+  {
+   "id": "msf1",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/11/PXD007863/Orbi05371_XM_HJN_EC_shotgun_DDA.msf"
+  },
+  {
+   "id": "msf2",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/11/PXD007863/Orbi05375_XM_HJN_CE_shotgun_DDA.msf"
+  },
+  {
+   "id": "msf3",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/11/PXD007863/Orbi05346_XM_HJN_EC_enrich_SCII.msf"
+  },
+  {
+   "id": "msf4",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/11/PXD007863/Orbi05347_XM_HJN_CE_enrich_SCII.msf"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/11/PXD007863/Orbi05375_XM_HJN_CE_shotgun_DDA.raw"
+  },
+  {
+   "id": "rawd",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/11/PXD007863/Orbi05372_XM_HJN_EC_shotgun_DIA_1.raw"
+  },
+  {
+   "id": "rawb",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/11/PXD007863/Orbi05376_XM_HJN_CE_shotgun_DIA_1.raw"
+  }
+ ],
+ "claims": [
+  {
+   "id": "mixture-components",
+   "location": "source name rows 1-12",
+   "value": "suffix _HeLa (rows 1,4,7,10) | _Ecoli (rows 2,5,8,11) | _Celegans (rows 3,6,9,12)",
+   "source_ids": [
+    "pride",
+    "sipdf",
+    "st4",
+    "si",
+    "msf1",
+    "msf2",
+    "msf3",
+    "msf4"
+   ],
+   "evidence": "PRIDE sample protocol: HeLa cells (ATCC), E. coli DH5alpha and C. elegans were each lysed; Tables S4 and S5 report human, E. coli and C. elegans proteins in samples A and B and the search database was Human_EC_CE. Each biological component has its own row per data file (SAMPLE-GUIDELINES, Spiked-in Samples), sharing assay name and data file; the human component is HeLa (Cellosaurus CVCL_0030)."
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-12",
+   "value": "Homo sapiens | Escherichia coli | Caenorhabditis elegans",
+   "source_ids": [
+    "pride",
+    "msf1",
+    "st4"
+   ],
+   "evidence": "Rows 1,4,7,10 Homo sapiens (HeLa), rows 2,5,8,11 Escherichia coli, rows 3,6,9,12 Caenorhabditis elegans. PRIDE sample protocol: the three organisms; Table S4 and the Human_EC_CE search confirm their proteins in the runs.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "Homo sapiens is the only organism of the record's organism field"
+     },
+     {
+      "source_id": "st4",
+      "value": "Homo sapiens | Escherichia coli | Caenorhabditis elegans"
+     }
+    ],
+    "chosen": "Homo sapiens | Escherichia coli | Caenorhabditis elegans",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Homo sapiens is the only organism of the record's organism field"
+     }
+    ],
+    "status": "resolved",
+    "rule": "sample"
+   }
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] rows 1,4,7,10",
+   "value": "uterine cervix",
+   "source_ids": [
+    "cello",
+    "pride"
+   ],
+   "evidence": "Rows 1,4,7,10: HeLa derives from the uterine cervix (Cellosaurus CVCL_0030).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "Blood platelet"
+     },
+     {
+      "source_id": "cello",
+      "value": "uterine cervix"
+     }
+    ],
+    "chosen": "uterine cervix",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Blood platelet"
+     }
+    ],
+    "status": "resolved",
+    "rule": "sample"
+   }
+  },
+  {
+   "id": "organism-part-nonhuman",
+   "location": "characteristics[organism part] rows 2,5,8,11,3,6,9,12",
+   "value": "not applicable | multicellular organism",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Rows 2,5,8,11: unicellular culture, not applicable. Rows 3,6,9,12: PRIDE sample protocol: adult animals were washed off the plate and lysed whole."
+  },
+  {
+   "id": "strain",
+   "location": "characteristics[strain or breed] rows 1-12",
+   "value": "not applicable | DH5alpha | not available",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE sample protocol: 'E. coli strain DH5α' (rows 2,5,8,11). The C. elegans strain is not named (rows 3,6,9,12: not available; OP50 is the E. coli food strain, not the worm strain)."
+  },
+  {
+   "id": "stage",
+   "location": "characteristics[developmental stage] rows 1-12",
+   "value": "not applicable | adult",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE sample protocol: 'The adult animals were washed off the plate' (rows 3,6,9,12)."
+  },
+  {
+   "id": "biorep",
+   "location": "characteristics[biological replicate] rows 1-12",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "one preparation of each mixture assumed; replicate injections are technical replicates"
+  },
+  {
+   "id": "disease",
+   "location": "characteristics[disease] rows 1-12",
+   "value": "cervical adenocarcinoma | not applicable",
+   "source_ids": [
+    "cello"
+   ],
+   "evidence": "Rows 1,4,7,10: HeLa is a cervical adenocarcinoma line (Cellosaurus CVCL_0030). Rows 2,5,8,11 and 3,6,9,12: bacterial culture and worms, not applicable."
+  },
+  {
+   "id": "mass",
+   "location": "characteristics[mass] rows 1-12",
+   "value": "not available",
+   "source_ids": [
+    "sipdf",
+    "pride"
+   ],
+   "evidence": "No source gives the amount of each lysate in the mixtures. The SI gives only the total per analysis (shotgun 1 ug; enriched fraction from 20 ug), which is not a component mass."
+  },
+  {
+   "id": "mixture",
+   "location": "characteristics[sample mixture] rows 1-12",
+   "value": "sample A | sample B",
+   "source_ids": [
+    "si",
+    "st4"
+   ],
+   "evidence": "Supplementary Table S5 names the DIA runs Orbi05372-4 A_shotgun and 05379-81 A_enrich (file token EC), Orbi05376-8 B_shotgun and 05382-4 B_enrich (token CE); Table S4 is the DDA identification of samples A and B. DDA runs are assigned A/B by the same EC/CE token."
+  },
+  {
+   "id": "sample-prep",
+   "location": "characteristics[sample preparation] rows 1-12",
+   "value": "ENCHANT N-terminal blocked peptide enrichment | conventional shotgun",
+   "source_ids": [
+    "pride",
+    "si",
+    "st4"
+   ],
+   "evidence": "shotgun = conventional shotgun, enrich = ENCHANT enrichment (file name tokens; Tables S4 and S5 sheets)"
+  },
+  {
+   "location": "comment[technical replicate] rows 1-12",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "sipdf"
+   ],
+   "evidence": "_1/_2/_3 suffixes; \"All experiments were carried out in triplicate\"",
+   "id": "technical-replicate"
+  },
+  {
+   "location": "comment[data file] rows 1-12",
+   "value": "Orbi05346_XM_HJN_EC_enrich_SCII.raw | Orbi05347_XM_HJN_CE_enrich_SCII.raw | Orbi05371_XM_HJN_EC_shotgun_DDA.raw | Orbi05375_XM_HJN_CE_shotgun_DDA.raw",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "deposited RAW files",
+   "id": "data-file"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-12",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "raw",
+    "rawd",
+    "paper",
+    "rawb"
+   ],
+   "evidence": "DDA data-dependent scan events vs 24 fixed DIA windows in the embedded method",
+   "id": "proteomics-data-acquisition-method"
+  },
+  {
+   "location": "comment[instrument] rows 1-12",
+   "value": "NT=Orbitrap Elite;AC=MS:1001910",
+   "source_ids": [
+    "raw",
+    "pride"
+   ],
+   "evidence": "embedded method \"Orbitrap Elite MS\"; PRIDE lists LTQ Orbitrap Elite",
+   "id": "instrument"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-12",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride",
+    "sipdf"
+   ],
+   "evidence": "trypsin 1:50 overnight; the Mascot search used Trypsin/P",
+   "id": "cleavage-agent-details"
+  },
+  {
+   "location": "comment[label] rows 1-12",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "sipdf"
+   ],
+   "evidence": "label-free quantification, no isobaric or metabolic labels",
+   "id": "label"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-12",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "sipdf"
+   ],
+   "evidence": "no offline fractionation",
+   "id": "fraction-identifier"
+  },
+  {
+   "location": "comment[dissociation method] rows 1-12",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw",
+    "rawd",
+    "rawb"
+   ],
+   "evidence": "Activation Type HCD",
+   "id": "dissociation-method"
+  },
+  {
+   "location": "comment[collision energy] rows 1-12",
+   "value": "35% NCE",
+   "source_ids": [
+    "raw",
+    "rawd",
+    "rawb"
+   ],
+   "evidence": "Normalized Coll. Energy 35.0 (DDA); HCD CE 35.0% (DIA)",
+   "id": "collision-energy"
+  },
+  {
+   "id": "prec",
+   "location": "comment[precursor mass tolerance] rows 1-12",
+   "value": "10 ppm",
+   "source_ids": [
+    "msf1",
+    "msf2",
+    "msf3",
+    "msf4",
+    "pride"
+   ],
+   "evidence": "PeptideTolerance 10 ppm"
+  },
+  {
+   "id": "frag",
+   "location": "comment[fragment mass tolerance] rows 1-12",
+   "value": "0.05 Da",
+   "source_ids": [
+    "msf1",
+    "msf2",
+    "msf3",
+    "msf4",
+    "pride"
+   ],
+   "evidence": "FragmentTolerance 0.05 Da"
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-12",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "pride",
+    "sipdf"
+   ],
+   "evidence": "10 mM DTT",
+   "id": "reduction-reagent"
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-12",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "pride",
+    "sipdf"
+   ],
+   "evidence": "30 mM IAM (shotgun, ENCHANT); 100 mM acrylamide (Nalpha-acetylome)",
+   "id": "alkylation-reagent"
+  },
+  {
+   "id": "mods",
+   "location": "comment[modification parameters] rows 1-12",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Gln->pyro-Glu;AC=UNIMOD:28;PP=Any N-term;TA=Q;MT=Variable | NT=Ammonia-loss;AC=UNIMOD:385;PP=Any N-term;TA=C;MT=Variable",
+   "source_ids": [
+    "msf1",
+    "msf2",
+    "msf3",
+    "msf4",
+    "pride"
+   ],
+   "evidence": "ProcessingNodeParameters of the four DDA searches of these mixtures: Carbamidomethyl (C) fixed; Acetyl (protein N-term), Oxidation (M), Gln->pyro-Glu, Ammonia-loss (N-term C) variable."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-12",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "raw",
+    "rawd",
+    "rawb"
+   ],
+   "evidence": "FTMS MS2 scans, resolution 15000",
+   "id": "ms2-mass-analyzer"
+  },
+  {
+   "location": "comment[ms1 scan range] rows 1-12",
+   "value": "400m/z-1600m/z",
+   "source_ids": [
+    "raw",
+    "rawd",
+    "rawb"
+   ],
+   "evidence": "o(400.0-1600.0) DDA; o(395.0-1605.0) DIA",
+   "id": "ms1-scan-range"
+  },
+  {
+   "id": "fv-mixture",
+   "location": "factor value[sample mixture] rows 1-12",
+   "value": "sample A | sample B",
+   "source_ids": [
+    "si",
+    "st4"
+   ],
+   "evidence": "Supplementary Table S5 names the DIA runs Orbi05372-4 A_shotgun and 05379-81 A_enrich (file token EC), Orbi05376-8 B_shotgun and 05382-4 B_enrich (token CE); Table S4 is the DDA identification of samples A and B. DDA runs are assigned A/B by the same EC/CE token. The benchmark compares sample A with sample B (A/B columns of Table S5)."
+  },
+  {
+   "id": "fv-sample-prep",
+   "location": "factor value[sample preparation] rows 1-12",
+   "value": "ENCHANT N-terminal blocked peptide enrichment | conventional shotgun",
+   "source_ids": [
+    "pride",
+    "si",
+    "st4"
+   ],
+   "evidence": "same as characteristics[sample preparation]"
+  }
+ ],
+ "limitations": [
+  "Paper full text is not openly available; abstract, PRIDE protocol, the SI PDF and SI Tables S4 and S5 were used.",
+  "Embedded methods were read from 5 of 64 raw files, among them one mixture DDA run and one DIA run of each mixture.",
+  "Mixing amounts of the three lysates are not reported: characteristics[mass] is not available on every row, and the measured A/B ratios are not encoded as quantities. Samples A and B therefore differ only in characteristics[sample mixture].",
+  "cell line and Cellosaurus columns are omitted because the non-human rows cannot carry them (no permitted reserved value); HeLa (CVCL_0030) is identified by the _HeLa source names and this manifest.",
+  "sdrf-tools build allows one organism per label-free file, so the component rows were written by expanding the built one-row-per-run table; the file cannot be regenerated by build alone.",
+  "LB medium and NGM plates are not recorded."
+ ],
+ "uncertainties": [
+  "Technical vs biological nature of the triplicates is not stated; encoded as technical replicates of one preparation.",
+  "Search used Trypsin/P; the SDRF names the wet-lab enzyme Trypsin, matching the PRIDE record."
+ ]
+}

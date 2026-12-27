@@ -1,0 +1,35 @@
+### round 2
+$ parse_sdrf validate-sdrf -s PXD007863-hela.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+
+exit code: 0
+
+$ sdrf-tools structure PXD007863-hela.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ cd work/conv_PXD007863-hela && parse_sdrf convert-openms -s ../../PXD007863-hela.sdrf.tsv -t2
+PROCESSING: ../../PXD007863-hela.sdrf.tsv
+Factor columns: ['factor value[sample preparation]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]']
+Conditions (22): dict_keys(['unenriched digest condition test IAM_TEAB_8h', 'unenriched digest condition test IAM_TEAB_12h', 'unenriched digest condition test IAM_TEAB_16h', 'unenriched digest condition test IAM_TEAB_20h', 'unenriched digest condition test IAM_ABC_8h', 'unenriched digest condition test IAM_ABC_12h', 'unenriched digest condition test IAM_ABC_16h', 'unenriched digest condition test IAM_ABC_20h', 'unenriched digest condition test IAM_promega_phos_8h', 'unenriched digest condition test IAM_promega_phos_12h', 'unenriched digest condition test IAM_promega_phos_16h', 'unenriched digest condition test IAM_promega_phos_20h', 'unenriched digest condition test IAM_promega_phos_24h', 'unenriched digest condition test IAM_ABC_24h', 'unenriched digest condition test IAM_TEAB_24h', 'unenriched digest condition test IAM_37', 'unenriched digest condition test phos_300mU_1h', 'unenriched digest condition test phos_300mU_2h', 'ENCHANT N-terminal blocked peptide enrichment', 'ENCHANT N-terminal blocked peptide enrichment, without single-charge ion inclusion', 'Nalpha-acetylome N-terminal peptide enrichment', 'conventional shotgun'])
+Files per condition: dict_values([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 48 times.
+SUCCESS (WARNINGS=1): ../../PXD007863-hela.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD007863-hela.sdrf.tsv --record evidence/pride.json --accession PXD007863
+PXD007863: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools rules PXD007863-hela.sdrf.tsv --record evidence/pride.json --files work/files_PXD007863-hela.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
