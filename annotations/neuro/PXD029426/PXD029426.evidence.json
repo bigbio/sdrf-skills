@@ -1,0 +1,555 @@
+{
+  "artifact_sha256": "b0a9f61b30f79289f7920eac8d9d241ad4ce1b84d8a53b4d0685dbd4326a808f",
+  "schema_version": 1,
+  "artifact": "PXD029426.sdrf.tsv",
+  "dataset": "PXD029426",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD029426"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD029426/files/all"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/09/PXD029426/RAW_Hamister.rar"
+    },
+    {
+      "id": "mzid",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/09/PXD029426/Hamster_Hipocamp.mzid.gz"
+    },
+    {
+      "id": "mzid_cortex",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/09/PXD029426/Hamster_cortex.mzid.gz"
+    },
+    {
+      "id": "abstract",
+      "kind": "publication",
+      "location": "https://doi.org/10.1111/jnc.15679"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "source name rows 1-29",
+      "value": "<COV|CTRL>-H<n>-<CORT|HPP>",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "from the .raw folder names inside RAW_Hamister.rar"
+    },
+    {
+      "id": "c2",
+      "location": "assay name rows 1-29",
+      "value": "raw folder stem",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "one acquisition per .raw folder"
+    },
+    {
+      "id": "c3",
+      "location": "comment[data file] rows 1-29",
+      "value": "Waters .raw folder names",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "29 folders listed by walking the RAR headers; the files are members of RAW_Hamister.rar"
+    },
+    {
+      "id": "c4",
+      "location": "technology type rows 1-29",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "LC-MS"
+    },
+    {
+      "id": "c5",
+      "location": "comment[technical replicate] rows 1-29",
+      "value": "1, 2 (_2 suffix)",
+      "source_ids": [
+        "raw",
+        "pride"
+      ],
+      "evidence": "_HEADER.TXT: each X and X_2 pair was injected from the same vial position; the _2 series was run after the first series. PRIDE mentions technical replicates. COV-H4-CORT has only the _2 run and is numbered 1"
+    },
+    {
+      "id": "c6",
+      "location": "characteristics[organism] rows 1-29",
+      "value": "Mesocricetus auratus",
+      "source_ids": [
+        "pride",
+        "abstract"
+      ],
+      "evidence": "Syrian hamster"
+    },
+    {
+      "id": "c7",
+      "location": "characteristics[organism part] rows 1-29",
+      "value": "cerebral cortex / hippocampal formation",
+      "source_ids": [
+        "raw",
+        "abstract",
+        "files",
+        "pride"
+      ],
+      "evidence": "CORT = cerebral cortex, HPP = hippocampal formation, from folder names; abstract: hippocampus and cortex of infected hamsters; peak lists are named Hipocamp and cortex",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol",
+            "value": "primary mixed glial cells"
+          },
+          {
+            "source_id": "raw",
+            "value": "CORT / HPP samples"
+          }
+        ],
+        "chosen": "cerebral cortex / hippocampal formation",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "primary mixed glial cells"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "the glial cell text appears to describe the in vitro arm; the deposited names are brain regions"
+      }
+    },
+    {
+      "id": "c8",
+      "location": "characteristics[material type] rows 1-29",
+      "value": "tissue",
+      "source_ids": [
+        "abstract",
+        "raw"
+      ],
+      "evidence": "dissected brain areas"
+    },
+    {
+      "id": "c9",
+      "location": "characteristics[disease] rows 1-29",
+      "value": "COVID-19 (COV), normal (CTRL)",
+      "source_ids": [
+        "raw",
+        "abstract"
+      ],
+      "evidence": "COV/CTRL in folder names; abstract: SARS-CoV-2 infected Syrian hamsters (MONDO:0100096; PATO:0000461)"
+    },
+    {
+      "id": "c10",
+      "location": "characteristics[treatment] rows 1-29",
+      "value": "SARS-CoV-2 intranasal infection (COV)",
+      "source_ids": [
+        "abstract",
+        "raw"
+      ],
+      "evidence": "intranasally infected animals; control handling not described, left not available"
+    },
+    {
+      "id": "c11",
+      "location": "characteristics[biological replicate] rows 1-29",
+      "value": "H number within group",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "H1-H3 CTRL, H1-H5 COV"
+    },
+    {
+      "id": "c12",
+      "location": "characteristics[individual] rows 1-29",
+      "value": "<group>-H<n>",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "same H number and group across CORT and HPP taken as one animal; inferred from naming"
+    },
+    {
+      "id": "c13",
+      "location": "factor value[disease] rows 1-29",
+      "value": "mirrors disease",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "comparison COV vs CTRL"
+    },
+    {
+      "id": "c14",
+      "location": "factor value[organism part] rows 1-29",
+      "value": "mirrors organism part",
+      "source_ids": [
+        "raw",
+        "files"
+      ],
+      "evidence": "regions searched separately"
+    },
+    {
+      "id": "c15",
+      "location": "comment[label] rows 1-29",
+      "value": "label free sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Progenesis label-free quantification"
+    },
+    {
+      "id": "c16",
+      "location": "comment[fraction identifier] rows 1-29",
+      "value": "1",
+      "source_ids": [
+        "raw",
+        "pride"
+      ],
+      "evidence": "no fractionation"
+    },
+    {
+      "id": "c17",
+      "location": "comment[instrument] rows 1-29",
+      "value": "NT=SYNAPT G2-Si;AC=MS:1002726",
+      "source_ids": [
+        "raw",
+        "pride"
+      ],
+      "evidence": "_HEADER.TXT Instrument SYNAPTG2-Si#UGA242 (all 29 runs)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw",
+            "locator": "_HEADER.TXT Instrument, 29 runs",
+            "value": "NT=SYNAPT G2-Si;AC=MS:1002726"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "Synapt MS"
+          }
+        ],
+        "chosen": "NT=SYNAPT G2-Si;AC=MS:1002726",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Synapt MS"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "run headers name the instrument that acquired each file; the PRIDE sample protocol also says Synapt G2-Si"
+      }
+    },
+    {
+      "id": "c18",
+      "location": "comment[proteomics data acquisition method] rows 1-29",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "pride",
+        "raw"
+      ],
+      "evidence": "MSe (Expression Mode); the child term MSE PRIDE:0000451 is rejected by the template allowed values, so the parent is used"
+    },
+    {
+      "id": "c19",
+      "location": "comment[dissociation method] rows 1-29",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "collision-cell fragmentation on a Q-TOF"
+    },
+    {
+      "id": "c20",
+      "location": "comment[collision energy] rows 1-29",
+      "value": "25 eV;60 eV",
+      "source_ids": [
+        "raw",
+        "pride"
+      ],
+      "evidence": "_extern.inf function 2: transfer collision energy ramp low 25, high 60 eV (function 1 low energy trap 4 eV)"
+    },
+    {
+      "id": "c21",
+      "location": "comment[ms2 mass analyzer] rows 1-29",
+      "value": "NT=time-of-flight;AC=MS:1000084",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "TOF analyser"
+    },
+    {
+      "id": "c22",
+      "location": "comment[ms1 scan range] rows 1-29",
+      "value": "50m/z-2000m/z",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "acquisition mass range 50-2000"
+    },
+    {
+      "id": "c23",
+      "location": "comment[ms2 scan range] rows 1-29",
+      "value": "50m/z-2000m/z",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "MSMS start 50, end 2000"
+    },
+    {
+      "id": "c24",
+      "location": "comment[scan window lower limit] rows 1-29",
+      "value": "50",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "MSe fragments all precursors in the acquired range"
+    },
+    {
+      "id": "c25",
+      "location": "comment[scan window upper limit] rows 1-29",
+      "value": "2000",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "as above"
+    },
+    {
+      "id": "c26",
+      "location": "comment[isolation window width] rows 1-29",
+      "value": "not applicable",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "precursor selection: everything"
+    },
+    {
+      "id": "c27",
+      "location": "comment[acquisition date] rows 1-29",
+      "value": "2021-05-29 to 2021-06-01",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "_HEADER.TXT Acquired Date per run"
+    },
+    {
+      "id": "c28",
+      "location": "comment[cleavage agent details] rows 1-29",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "trypsin FASP digestion"
+    },
+    {
+      "id": "c29",
+      "location": "comment[precursor mass tolerance] rows 3,4,7,8,11,12,14,15,20,21,24,25,28,29",
+      "value": "0.105 Da",
+      "source_ids": [
+        "mzid",
+        "pride"
+      ],
+      "evidence": "Hamster_Hipocamp.mzid.gz (hippocampus search): ParentTolerance 0.105 dalton",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mzid",
+            "value": "0.105 Da"
+          },
+          {
+            "source_id": "pride",
+            "value": "automatic tolerance"
+          }
+        ],
+        "chosen": "0.105 Da",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "automatic tolerance"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Progenesis export of an automatic setting; may not be the tolerance actually applied"
+      }
+    },
+    {
+      "id": "c35",
+      "location": "comment[precursor mass tolerance] rows 1,2,5,6,9,10,13,16,17,18,19,22,23,26,27",
+      "value": "0.0913 Da",
+      "source_ids": [
+        "mzid_cortex",
+        "pride"
+      ],
+      "evidence": "Hamster_cortex.mzid.gz (cortex search): ParentTolerance 0.0913 dalton",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mzid_cortex",
+            "value": "0.0913 Da"
+          },
+          {
+            "source_id": "pride",
+            "value": "automatic tolerance"
+          }
+        ],
+        "chosen": "0.0913 Da",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "automatic tolerance"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Progenesis export of an automatic setting; may not be the tolerance actually applied"
+      }
+    },
+    {
+      "id": "c30",
+      "location": "comment[fragment mass tolerance] rows 3,4,7,8,11,12,14,15,20,21,24,25,28,29",
+      "value": "0.105 Da",
+      "source_ids": [
+        "mzid",
+        "pride"
+      ],
+      "evidence": "Hamster_Hipocamp.mzid.gz (hippocampus search): FragmentTolerance 0.10498046875 dalton",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mzid",
+            "value": "0.105 Da"
+          },
+          {
+            "source_id": "pride",
+            "value": "automatic tolerance"
+          }
+        ],
+        "chosen": "0.105 Da",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "automatic tolerance"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Progenesis export of an automatic setting; may not be the tolerance actually applied"
+      }
+    },
+    {
+      "id": "c36",
+      "location": "comment[fragment mass tolerance] rows 1,2,5,6,9,10,13,16,17,18,19,22,23,26,27",
+      "value": "0.0872 Da",
+      "source_ids": [
+        "mzid_cortex",
+        "pride"
+      ],
+      "evidence": "Hamster_cortex.mzid.gz (cortex search): FragmentTolerance 0.087158203125 dalton",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mzid_cortex",
+            "value": "0.0872 Da"
+          },
+          {
+            "source_id": "pride",
+            "value": "automatic tolerance"
+          }
+        ],
+        "chosen": "0.0872 Da",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "automatic tolerance"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Progenesis export of an automatic setting; may not be the tolerance actually applied"
+      }
+    },
+    {
+      "id": "c31",
+      "location": "comment[modification parameters] rows 1-29",
+      "value": "Carbamidomethyl C fixed; Oxidation M, Ammonia-loss (Any N-term), Dehydrated (Any C-term) variable",
+      "source_ids": [
+        "mzid",
+        "mzid_cortex",
+        "pride"
+      ],
+      "evidence": "SearchModification list of both mzIdentML files (UNIMOD 4, 35, 385, 23). The last two are declared with residues \".\" and no position; the position is taken from the PSMs of both files, where every Ammonia-loss is at location 0 (peptide N-terminus) and every Dehydrated at the peptide C-terminus. PRIDE lists only Carbamidomethyl and Oxidation"
+    },
+    {
+      "id": "c32",
+      "location": "comment[sdrf version] rows 1-29",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "specification version"
+    },
+    {
+      "id": "c33",
+      "location": "comment[sdrf template] rows 1-29",
+      "value": "ms-proteomics, vertebrates, dia-acquisition",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates applied"
+    },
+    {
+      "id": "c34",
+      "location": "comment[sdrf annotation tool] rows 1-29",
+      "value": "NT=sdrf-skills;VV=v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "plugin version"
+    }
+  ],
+  "limitations": [
+    "The article and preprint full text could not be retrieved (Europe PMC 500, bioRxiv 429); only abstracts and the PRIDE record were read, so sex, age, strain and days post-infection are not available.",
+    "Animal identity across regions is inferred from the H number in the file names.",
+    "Raw data are members of one 217 GB RAR; comment[file uri] is omitted. Archive: https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/09/PXD029426/RAW_Hamister.rar",
+    "The deposit has no H4_COV_CORT first injection and no H5_COV_HPP runs.",
+    "Search settings come from the two mzIdentML files, one per region (hippocampus and cortex); tolerances are exports of an automatic setting.",
+    "The cortex search (Hamster_cortex.mzid.gz spectrum titles) includes a run H4_COV_CORT, a first injection that is not among the .raw folders of RAW_Hamister.rar; only H4_COV_CORT_2 is annotated.",
+    "sdrf-tools reconcile reports disease_on_control_runs because it reads only the first disease value; CTRL rows are normal."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[individual]",
+      "reason": "inferred from file names",
+      "candidate_sources": [
+        "article Methods"
+      ]
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "automatic tolerance export",
+      "candidate_sources": [
+        "Progenesis project"
+      ]
+    },
+    {
+      "column": "characteristics[developmental stage]",
+      "reason": "full text unavailable",
+      "candidate_sources": [
+        "article Methods"
+      ]
+    }
+  ]
+}

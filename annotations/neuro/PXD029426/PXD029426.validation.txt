@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD029426.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition --use_ols_cache_only
+WARNING: Term: SARS-CoV-2 intranasal infection in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD029426.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD029426.sdrf.tsv -t2
+PROCESSING: PXD029426.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[organism part]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (4): dict_keys(['COVID-19|cerebral cortex', 'COVID-19|hippocampal formation', 'normal|cerebral cortex', 'normal|hippocampal formation'])
+Files per condition: dict_values([9, 8, 6, 6])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 58 times.
+SUCCESS (WARNINGS=1): PXD029426.sdrf.tsv
+exit 0
+46
+$ sdrf-tools rules PXD029426.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD029426.sdrf.tsv --record evidence/pride.json --accession PXD029426
+PXD029426: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 12 of 29 run names mark a control arm, but every row asserts 'COVID-19'  [H1_CTRL_CORT]
+exit 1
