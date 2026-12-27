@@ -1,0 +1,72 @@
+# A full-ontology run of parse_sdrf made no progress for over 30 minutes (network lookup) and was stopped; cache-only ontology checks below.
+$ parse_sdrf validate-sdrf -s PXD028737.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: HMC3 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: Eagle's minimum essential medium in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: fetal in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 4 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code 0
+
+$ sdrf-tools structure PXD028737.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code 0
+
+$ parse_sdrf convert-openms -s ../../PXD028737.sdrf.tsv -t2
+PROCESSING: ../../PXD028737.sdrf.tsv
+Factor columns: ['factor value[oxygen condition]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['normoxia', 'hypoxia'])
+Files per condition: dict_values([2, 2])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 4 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 4 times.
+SUCCESS (WARNINGS=2): ../../PXD028737.sdrf.tsv
+exit code 0
+
+$ sdrf-tools rules PXD028737.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code 0
+
+$ sdrf-tools reconcile PXD028737.sdrf.tsv --record evidence/pride.json --accession PXD028737
+PXD028737: every annotated value agrees with the deposit record.
+exit code 0
+
+# Final round
+$ parse_sdrf validate-sdrf -s PXD028737.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+(command above interrupted by a container restart; repeated below)
+$ parse_sdrf validate-sdrf -s PXD028737.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: HMC3 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: Eagle's minimum essential medium in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code 0
+
+$ sdrf-tools structure PXD028737.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code 0
+
+$ parse_sdrf convert-openms -s ../../PXD028737.sdrf.tsv -t2
+PROCESSING: ../../PXD028737.sdrf.tsv
+Factor columns: ['factor value[oxygen condition]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['normoxia', 'hypoxia'])
+Files per condition: dict_values([2, 2])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 4 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 4 times.
+SUCCESS (WARNINGS=2): ../../PXD028737.sdrf.tsv
+exit code 0
+
+$ sdrf-tools rules PXD028737.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code 0
+
+$ sdrf-tools reconcile PXD028737.sdrf.tsv --record evidence/pride.json --accession PXD028737
+PXD028737: every annotated value agrees with the deposit record.
+exit code 0
+
+FINISHED_FINAL
