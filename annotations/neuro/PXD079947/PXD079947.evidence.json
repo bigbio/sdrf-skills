@@ -1,0 +1,224 @@
+{
+  "artifact_sha256": "a0a05a510ad922c2c5fd7a5d54f187c9a399c774c3ad74a1558fe3e656d04815",
+  "schema_version": 1,
+  "artifact": "PXD079947.sdrf.tsv",
+  "dataset": "PXD079947",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD079947"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1155/omcl/9948225"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD079947/files/all"
+    },
+    {
+      "id": "rawdf",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD079947/raw_df.tsv"
+    },
+    {
+      "id": "supp",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13463428.1/OMCL-2026-9948225-s001.xlsx"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/09/PXD079947/B1-02-HMC3-DMSO-1500-Z40-IO-Elite-A_S1-A4_1_1812.d.gz.zip"
+    },
+    {
+      "id": "cvcl",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_II76"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "id": "design",
+      "location": "source name; comment[technical replicate]; characteristics[biological replicate]; comment[sample preparation batch]; comment[data file]; assay name",
+      "value": "18 samples (6 treatments x 3 batches B1,B3,B4) x triplicates A,B,C",
+      "source_ids": [
+        "files",
+        "paper",
+        "rawdf",
+        "pride"
+      ],
+      "evidence": "File names <batch>-02-HMC3-<condition>-...-<A|B|C>. Paper: proteomics triplicates are handled by 'setting sample ID, which was common to each triplicate, as the blocking factor'; three different batches / three biological replicates. raw_df.tsv columns list these 54 runs."
+    },
+    {
+      "id": "org",
+      "location": "characteristics[organism]",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "paper",
+        "pride",
+        "cvcl"
+      ],
+      "evidence": "HMC3 is a human microglial line."
+    },
+    {
+      "id": "part",
+      "location": "characteristics[organism part]",
+      "value": "brain",
+      "source_ids": [
+        "paper",
+        "cvcl"
+      ],
+      "evidence": "Established from a brain-derived primary microglia culture (fetal brain)."
+    },
+    {
+      "id": "ctype",
+      "location": "characteristics[cell type]",
+      "value": "microglial cell",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Human microglial line."
+    },
+    {
+      "id": "dis",
+      "location": "characteristics[disease]",
+      "value": "normal",
+      "source_ids": [
+        "paper",
+        "cvcl"
+      ],
+      "evidence": "SV40-immortalised microglia from fetal brain; no disease of origin. Ferroptosis is an induced treatment, given under treatment."
+    },
+    {
+      "id": "line",
+      "location": "characteristics[cell line]; characteristics[cellosaurus accession]; characteristics[cellosaurus name]; characteristics[material type]",
+      "value": "HMC3, CVCL_II76",
+      "source_ids": [
+        "paper",
+        "cvcl"
+      ],
+      "evidence": "Paper: 'The HMC3 (RRID: CVCL_II76) cell line' (ATCC CRL-3304)."
+    },
+    {
+      "id": "dev",
+      "location": "characteristics[developmental stage]",
+      "value": "fetal",
+      "source_ids": [
+        "paper",
+        "cvcl"
+      ],
+      "evidence": "Derived from a human foetus; Cellosaurus age 8-10 foetal weeks."
+    },
+    {
+      "id": "trt",
+      "location": "characteristics[treatment]; factor value[treatment]",
+      "value": "untreated, DMSO, FAC+DMSO, RSL3, FAC+RSL3, FAC+RSL3+ferrostatin-1",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Paper: 50 uM FAC pretreatment 24 h followed by 200 nM RSL3 2 h; Fer-1 10 uM; DMSO control. Condition per run from the file name (NoTreatment, DMSO, IronDMSO, RSL3, IronRSL3, IronRSL3Fer)."
+    },
+    {
+      "id": "tmpl",
+      "location": "technology type; comment[sdrf template]; comment[sdrf version]; comment[sdrf annotation tool]",
+      "value": "mass spectrometry; SDRF v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Templates and specification version."
+    },
+    {
+      "id": "acq",
+      "location": "comment[proteomics data acquisition method]; comment[dissociation method]",
+      "value": "DIA (dia-PASEF), beam-type CID",
+      "source_ids": [
+        "paper",
+        "pride",
+        "raw"
+      ],
+      "evidence": "dia-PASEF; analysis.tdf has DIA frame windows (MsMsType 9)."
+    },
+    {
+      "id": "inst",
+      "location": "comment[instrument]",
+      "value": "timsTOF fleX MALDI-2",
+      "source_ids": [
+        "raw",
+        "paper",
+        "pride"
+      ],
+      "evidence": "analysis.tdf GlobalMetadata InstrumentName 'timsTOF fleX MALDI 2', acquisition 2025-05-16."
+    },
+    {
+      "id": "win",
+      "location": "comment[ms1 scan range]; comment[scan window lower limit]; comment[scan window upper limit]; comment[isolation window width]; comment[ms min im]; comment[ms max im]",
+      "value": "100-1700 m/z; 400-1200; 26; 0.6-1.6",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "analysis.tdf: MzAcqRange 100-1700, DiaFrameMsMsWindows 26 Th spanning 400-1201, OneOverK0 0.60-1.60; Methods agree (26.0 Da windows, 400-1200, 1 Da overlap)."
+    },
+    {
+      "id": "enz",
+      "location": "comment[cleavage agent details]",
+      "value": "Trypsin and Lys-C",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "iST kit trypsin/LysC digest mixture (search specified Trypsin/P)."
+    },
+    {
+      "id": "label",
+      "location": "comment[label]; comment[fraction identifier]",
+      "value": "label free sample, unfractionated",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Label-free DIA, one injection per run."
+    },
+    {
+      "id": "mods",
+      "location": "comment[modification parameters]",
+      "value": "Carbamidomethyl fixed; Acetyl protein N-term and Oxidation M variable",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Spectronaut search settings in Methods."
+    }
+  ],
+  "limitations": [
+    "Triplicates A/B/C are read as technical replicates of one batch sample (paper: common sample ID as blocking factor); whether they are repeated digests or repeated injections is not stated.",
+    "Batches B1, B3, B4 are mapped to biological replicates 1-3; the deposit has no B2 runs and the paper does not say why.",
+    "The NoTreatment arm and its naming come from file names; the paper lists five conditions for the RNA-seq and reports three proteomics comparisons.",
+    "Fer-1 and DMSO timing in the omics samples follow the assay description; not restated for the omics harvest.",
+    "Collision energy is ramped with ion mobility (25.7 to 49.3 eV across the 32 windows in the checked analysis.tdf); the column format cannot express a ramp and is left out.",
+    "Only one raw file (B1 DMSO A) had its analysis.tdf read.",
+    "Precursor and fragment tolerances are dynamic in Spectronaut: not available; parse_sdrf convert-openms therefore stops on this file.",
+    "Sex is unspecified and age is given only in foetal weeks: age not available.",
+    "Treatment strings and HMC3 are not ontology labels (validator warnings)."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[technical replicate]",
+      "reason": "nature of the A/B/C triplicates not spelled out",
+      "candidate_sources": [
+        "paper"
+      ]
+    }
+  ]
+}
