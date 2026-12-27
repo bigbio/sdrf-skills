@@ -1,0 +1,27 @@
+$ parse_sdrf validate-sdrf -s PXD056951.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: HeLa Flp-In T-REx in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD056951.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD056951.sdrf.tsv -t2
+PROCESSING: ../../PXD056951.sdrf.tsv
+Factor columns: ['factor value[compound]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[dose]', 'characteristics[exposure duration]', 'characteristics[genotype]']
+Conditions (4): dict_keys(['DMSO', 'CCW16', 'PROTAC 198 (CCW16-derived, 1a or 2c)', 'PROTAC 225 (CCW16-derived, 1a or 2c)'])
+Files per condition: dict_values([96, 96, 96, 96])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 384 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 768 times.
+SUCCESS (WARNINGS=2): ../../PXD056951.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD056951.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD056951.sdrf.tsv --record evidence/pride.json --accession PXD056951
+PXD056951: every annotated value agrees with the deposit record.
+exit 0
