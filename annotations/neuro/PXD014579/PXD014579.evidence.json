@@ -1,0 +1,420 @@
+{
+  "artifact_sha256": "ac74d662f834c59111a48761f3ea3bb79c38e86de948050304db49e2b4159791",
+  "schema_version": 1,
+  "artifact": "PXD014579.sdrf.tsv",
+  "dataset": "PXD014579",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD014579"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1038/s42003-019-0560-x"
+    },
+    {
+      "id": "supp10",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6700082.1/42003_2019_560_MOESM10_ESM.xlsx"
+    },
+    {
+      "id": "pg",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/08/PXD014579/LN18_proteingroups.rar"
+    },
+    {
+      "id": "rar",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/08/PXD014579/LN18_RAW.rar"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/08/PXD014579/LN18_RAW.rar"
+    },
+    {
+      "id": "cvcl",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0392"
+    },
+    {
+      "id": "cvcl2",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/search/cell-line?q=G166"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    },
+    {
+      "id": "cvcl_u118",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0633"
+    },
+    {
+      "id": "cvcl_u87",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0022"
+    },
+    {
+      "id": "cvcl_g166",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_DG66"
+    },
+    {
+      "id": "cltable",
+      "kind": "code-repository",
+      "location": "https://github.com/bigbio/sdrf-skills/blob/main/data/cl-annotations-db.tsv"
+    }
+  ],
+  "claims": [
+    {
+      "id": "design",
+      "location": "source name rows 1-95; characteristics[biological replicate]; comment[fraction identifier]; comment[data file]",
+      "value": "19 gel lanes (independent experiments) x 5 slices",
+      "source_ids": [
+        "paper",
+        "rar",
+        "supp10",
+        "pride"
+      ],
+      "evidence": "Paper Methods: '5 slices/lane were then cut out' and 'MS analysis was repeated at least three times for each GBM cell lines/stem lines, using independent samples'. RAR headers of the five *_RAW.rar list 95 members named <line>_<experiment 1..n>_<slice 1..5>.raw; MOESM10 has one protein-group sheet per <line>_<experiment> (LN18 1-3, U87 1-3, U118 1-4, G166 1-5, GS090 1-4)."
+    },
+    {
+      "id": "org",
+      "location": "characteristics[organism] rows 1-95",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Human GBM cell lines and patient-derived stem cells; search against human SwissProt UP000005640."
+    },
+    {
+      "id": "part",
+      "location": "characteristics[organism part] rows 1-95",
+      "value": "brain",
+      "source_ids": [
+        "paper",
+        "cvcl"
+      ],
+      "evidence": "All lines derive from glioblastoma, a brain tumour; Cellosaurus gives brain as site of origin."
+    },
+    {
+      "id": "dis",
+      "location": "characteristics[disease] rows 1-95",
+      "value": "glioblastoma",
+      "source_ids": [
+        "paper",
+        "pride",
+        "cvcl",
+        "cvcl_u118"
+      ],
+      "evidence": "Paper and PRIDE describe all five lines as glioblastoma lines / GBM patient-derived stem cells. Cellosaurus lists U-118MG as astrocytoma.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, Cells and reagents",
+            "value": "glioblastoma"
+          },
+          {
+            "source_id": "cvcl_u118",
+            "locator": "CVCL_0633 disease (U-118MG rows only)",
+            "value": "astrocytoma"
+          }
+        ],
+        "chosen": "glioblastoma",
+        "rejected": [
+          {
+            "source_id": "cvcl_u118",
+            "value": "astrocytoma"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "ctype",
+      "location": "characteristics[cell type] rows 1-95",
+      "value": "glioblastoma cell (LN-18, U-87 MG, U-118 MG); glioma stem cell (G166, GS090)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Paper calls LN18, U87, U118 GBM cell lines and G166, GS090 'GBM patient-derived stem cells' grown as neurospheres."
+    },
+    {
+      "id": "line",
+      "location": "characteristics[cell line] rows 1-95; factor value[cell line]",
+      "value": "LN-18, U-87 MG, U-118 MG, G166, GS090",
+      "source_ids": [
+        "paper",
+        "rar"
+      ],
+      "evidence": "Line named per RAR member and supplement sheet."
+    },
+    {
+      "id": "cvclacc",
+      "location": "characteristics[cellosaurus accession]; characteristics[cellosaurus name]",
+      "value": "CVCL_0392 LN-18; CVCL_0022 U-87MG ATCC; CVCL_0633 U-118MG; CVCL_DG66 G166",
+      "source_ids": [
+        "cvcl",
+        "cvcl_u87",
+        "cvcl_u118",
+        "cvcl_g166",
+        "cvcl2",
+        "paper"
+      ],
+      "evidence": "Cellosaurus lookup by name; paper says U87 and U118 from ATCC. GS090 has no Cellosaurus entry."
+    },
+    {
+      "id": "demo",
+      "location": "characteristics[sex]; characteristics[developmental stage]; characteristics[age] (U-87 MG, G166, GS090 rows)",
+      "value": "LN-18, U-87 MG, U-118 MG male; G166 female 74Y; U-87 MG and GS090 age not available",
+      "source_ids": [
+        "cvcl",
+        "cvcl_u87",
+        "cvcl_u118",
+        "cvcl_g166"
+      ],
+      "evidence": "Cellosaurus donor records (SX, AG); adult stage only where Cellosaurus gives an adult donor age. CVCL_0022 AG is Age unspecified."
+    },
+    {
+      "id": "age-ln18",
+      "location": "characteristics[age] rows 1-15 (LN-18)",
+      "value": "61Y",
+      "source_ids": [
+        "cvcl",
+        "cltable"
+      ],
+      "evidence": "Cellosaurus AG field: 61Y. The bundled cell-line table gives 65Y; Cellosaurus, the reference for cell-line columns, is used. The paper states no donor age.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cvcl",
+            "locator": "AG field",
+            "value": "61Y"
+          },
+          {
+            "source_id": "cltable",
+            "locator": "age column of the line",
+            "value": "65Y"
+          }
+        ],
+        "chosen": "61Y",
+        "rejected": [
+          {
+            "source_id": "cltable",
+            "value": "65Y"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "age-u118",
+      "location": "characteristics[age] U-118 MG rows",
+      "value": "47Y",
+      "source_ids": [
+        "cvcl_u118",
+        "cltable"
+      ],
+      "evidence": "Cellosaurus AG field: 47Y. The bundled cell-line table gives 50Y; Cellosaurus, the reference for cell-line columns, is used. The paper states no donor age.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cvcl_u118",
+            "locator": "AG field",
+            "value": "47Y"
+          },
+          {
+            "source_id": "cltable",
+            "locator": "age column of the line",
+            "value": "50Y"
+          }
+        ],
+        "chosen": "47Y",
+        "rejected": [
+          {
+            "source_id": "cltable",
+            "value": "50Y"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "mat",
+      "location": "characteristics[material type] rows 1-95",
+      "value": "cell line",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Source material is cultured cell lines/stem lines."
+    },
+    {
+      "id": "sm",
+      "location": "characteristics[sample material] rows 1-95",
+      "value": "small extracellular vesicles",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "sEVs pelleted by ultracentrifugation (100,000 x g) from serum-free conditioned medium; only the sEV fraction was analysed."
+    },
+    {
+      "id": "tmpl",
+      "location": "technology type; comment[proteomics data acquisition method]; comment[sdrf template]; comment[sdrf version]; comment[sdrf annotation tool]",
+      "value": "mass spectrometry DDA; SDRF v2.0.0",
+      "source_ids": [
+        "raw",
+        "spec"
+      ],
+      "evidence": "Embedded method: top-10 data-dependent MS2."
+    },
+    {
+      "id": "assay",
+      "location": "assay name",
+      "value": "raw file stem",
+      "source_ids": [
+        "rar"
+      ],
+      "evidence": "Assay name is the deposited file stem."
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-95",
+      "value": "label free sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "No isotopic or isobaric labelling described."
+    },
+    {
+      "id": "inst",
+      "location": "comment[instrument] rows 1-95",
+      "value": "NT=Q Exactive;AC=MS:1001911",
+      "source_ids": [
+        "raw",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Embedded instrument method of raw files from all five archives (GS090_2_3, U87_2_2, G166_4_3, U118_1_1, LN18_3_2; acquisitions 2018-11 to 2019-03) reads 'Method of Q Exactive', instrument QE_Nano. Paper and PRIDE say LTQ-Orbitrap.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw",
+            "locator": "embedded instrument method",
+            "value": "Q Exactive"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Mass spectrometry",
+            "value": "LTQ-Orbitrap"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "LTQ Orbitrap"
+          }
+        ],
+        "chosen": "NT=Q Exactive;AC=MS:1001911",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "LTQ-Orbitrap"
+          },
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "ms",
+      "location": "comment[dissociation method]; comment[collision energy]; comment[ms2 mass analyzer]; comment[ms1 scan range]",
+      "value": "HCD, stepped NCE 20/25/30, Orbitrap MS2 (17,500), MS1 300-1650 m/z",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Embedded method '(N)CE / stepped (N)CE nce: 20, 25, 30', dd-MS2 resolution 17,500, full MS scan range 300 to 1650 m/z; Q Exactive fragments by HCD in an Orbitrap."
+    },
+    {
+      "id": "enz",
+      "location": "comment[cleavage agent details]",
+      "value": "Trypsin",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "In-gel trypsin digestion."
+    },
+    {
+      "id": "frac",
+      "location": "comment[fractionation method]",
+      "value": "SDS PAGE",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "SDS-PAGE, five gel slices per lane."
+    },
+    {
+      "id": "redalk",
+      "location": "comment[reduction reagent]; comment[alkylation reagent]",
+      "value": "DTT; chloroacetamide",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "10 mM DTT; 50 mM chloracetamide."
+    },
+    {
+      "id": "mods",
+      "location": "comment[modification parameters]",
+      "value": "Carbamidomethyl (C) fixed; Oxidation (M), Acetyl (protein N-term) variable",
+      "source_ids": [
+        "paper",
+        "pride",
+        "supp10"
+      ],
+      "evidence": "Methods MaxQuant settings; protein-group tables carry Oxidation (M) site columns."
+    }
+  ],
+  "limitations": [
+    "Precursor and fragment tolerances are not recorded in the paper, PRIDE or the deposited protein-group tables (no mqpar.xml deposited): not available. parse_sdrf convert-openms therefore stops on this file.",
+    "Paper and PRIDE name an LTQ-Orbitrap; the raw files state Q Exactive. Only five of the 95 raw files (one per cell-line archive) had their header/method read.",
+    "The meaning of the two numbers in <line>_<a>_<b>.raw (experiment, gel slice) rests on the Methods design and the supplement sheet names, not on an explicit legend.",
+    "No technical replicates are reported; comment[technical replicate] is left out.",
+    "comment[data file] names are members of the five <line>_RAW.rar archives (https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/08/PXD014579/), so comment[file uri] is omitted.",
+    "U-118 MG shares a donor with U-138 MG (ICLAC, noted by the authors); Cellosaurus flags CVCL_0633 as contaminated (shown to be a U-138MG derivative) and lists it as astrocytoma.",
+    "Cellosaurus flags U-87MG ATCC (CVCL_0022) as misidentified: it is not the original Uppsala U-87MG line; it is most probably a glioblastoma line of unknown origin (ICLAC-00535). The sex recorded is that of the Cellosaurus record.",
+    "Donor ages of LN-18 (61Y) and U-118 MG (47Y) follow Cellosaurus; the bundled cell-line table gives 65Y and 50Y.",
+    "GS090 has no Cellosaurus record: accession, sex, age not available.",
+    "characteristics[cell line] labels U-118 MG, G166, GS090 are not found in CLO/BTO/EFO (validator warnings).",
+    "oncology-metadata columns (grade, stage) are not reported per sample and were left out."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[cellosaurus accession]",
+      "reason": "G166 matched to CVCL_DG66 by name only",
+      "candidate_sources": [
+        "paper"
+      ]
+    }
+  ]
+}
