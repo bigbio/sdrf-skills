@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD056156-dda-library.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t clinical-metadata --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Invalid value 'SN=CRBN_DMSO_1;SN=CRBN_DMSO_2;SN=CRBN_DMSO_3;SN=CRBN_DMSO_4' - must be one of the allowed values
+WARNING: Invalid value 'SN=CRBN_QL7_1;SN=CRBN_QL7_2;SN=CRBN_QL7_3;SN=CRBN_QL7_4' - must be one of the allowed values
+WARNING: Term: 0.01% dimethyl sulfoxide with 10 uM MG132, 50 uM biotin and 1.3 ug/mL doxycycline in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: 1 uM QL-BPTF-7 with 10 uM MG132, 50 uM biotin and 1.3 ug/mL doxycycline in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: Flp-In T-REx 293 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: QL-BPTF-7 in column 'characteristics[compound]', is not found in the given ontology list chebi;ncit;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 5 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD056156-dda-library.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD056156-dda-library.sdrf.tsv -t2
+PROCESSING: PXD056156-dda-library.sdrf.tsv
+Factor columns: ['factor value[compound]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[treatment]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]', 'characteristics[dose]', 'characteristics[exposure duration]', 'characteristics[genotype]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['dimethyl sulfoxide', 'QL-BPTF-7'])
+Files per condition: dict_values([1, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 2 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 2 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 2 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 2 times.
+SUCCESS (WARNINGS=4): PXD056156-dda-library.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD056156-dda-library.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD056156-dda-library.sdrf.tsv --record evidence/pride.json --accession PXD056156
+PXD056156: every annotated value agrees with the deposit record.
+exit 0

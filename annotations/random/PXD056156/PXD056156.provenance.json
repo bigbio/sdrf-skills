@@ -1,0 +1,636 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD056156",
+  "artifact": "PXD056156.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T13:49:42Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "4baa371b559cb0e31740baa27d348b1e85822d987cd4d171d0eed9a714a7009b",
+      "evidence_sha256": "651f9de2aed105e07d0a62b3037ba14c23046ef12a272e63b20fc150565b9efe",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "4baa371b559cb0e31740baa27d348b1e85822d987cd4d171d0eed9a714a7009b",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.723,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.5333,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8571,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9333,
+          "reserved.not_available": 0.0244
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "1b8e6724dc87679acf0bbfe5bd54714ff5f4874e0847275211d158cfcf5b6c6f",
+        "evidence_sha256": "651f9de2aed105e07d0a62b3037ba14c23046ef12a272e63b20fc150565b9efe"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T14:31:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "4baa371b559cb0e31740baa27d348b1e85822d987cd4d171d0eed9a714a7009b",
+      "sha256_after": "4baa371b559cb0e31740baa27d348b1e85822d987cd4d171d0eed9a714a7009b",
+      "evidence_sha256": "651f9de2aed105e07d0a62b3037ba14c23046ef12a272e63b20fc150565b9efe",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "24298637ad26419666970838ff5027e8318a80a112af3d8d834fbf018fa11c4f",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "disease",
+            "location": "characteristics[disease] rows 1-8",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "sample_identity",
+            "location": "all columns, rows 1-8 (no column records the bait)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "metadata_completeness",
+            "location": "missing columns, rows 1-8",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] rows 1-8",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[scan window lower/upper limit], comment[isolation window width] (missing) rows 1-8",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest claim c8",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T14:51:23Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb5a5826",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "4baa371b559cb0e31740baa27d348b1e85822d987cd4d171d0eed9a714a7009b",
+      "sha256_after": "93423c050e3a707d6a0d970d7b7e258cd39b3e1b4fdb8cd99c36b30b2b7e1073",
+      "evidence_sha256": "a008d2236edc177574446441af0dfed5b58e87d51c04bd11cf92296d41b9e345",
+      "changes": {
+        "columns": [
+          "characteristics[disease]",
+          "characteristics[treatment]",
+          "characteristics[developmental stage]",
+          "characteristics[culture medium]",
+          "characteristics[dose]",
+          "characteristics[exposure duration]",
+          "characteristics[genotype]",
+          "comment[sdrf template]",
+          "comment[proteomics data acquisition method]",
+          "comment[scan window lower limit]",
+          "comment[scan window upper limit]"
+        ],
+        "cells_changed": 96,
+        "runs": [
+          "230720_EX1_sabkeller_CRBN_DMSO_1.raw",
+          "230720_EX1_sabkeller_CRBN_DMSO_2.raw",
+          "230720_EX1_sabkeller_CRBN_DMSO_3.raw",
+          "230720_EX1_sabkeller_CRBN_DMSO_4.raw",
+          "230720_EX1_sabkeller_CRBN_QL7_1.raw",
+          "230720_EX1_sabkeller_CRBN_QL7_2.raw",
+          "230720_EX1_sabkeller_CRBN_QL7_3.raw",
+          "230720_EX1_sabkeller_CRBN_QL7_4.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[disease]",
+            "from": "not applicable",
+            "to": "normal",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c16"
+            }
+          },
+          {
+            "column": "characteristics[treatment]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[treatment]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "characteristics[treatment]",
+            "from": null,
+            "to": "0.01% dimethyl sulfoxide with 10 uM MG132, 50 uM biotin and 1.3 ug/mL doxycycline",
+            "cells": 4,
+            "runs": [
+              "230720_EX1_sabkeller_CRBN_DMSO_1.raw",
+              "230720_EX1_sabkeller_CRBN_DMSO_2.raw",
+              "230720_EX1_sabkeller_CRBN_DMSO_3.raw",
+              "230720_EX1_sabkeller_CRBN_DMSO_4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "characteristics[treatment]",
+            "from": null,
+            "to": "1 uM QL-BPTF-7 with 10 uM MG132, 50 uM biotin and 1.3 ug/mL doxycycline",
+            "cells": 4,
+            "runs": [
+              "230720_EX1_sabkeller_CRBN_QL7_1.raw",
+              "230720_EX1_sabkeller_CRBN_QL7_2.raw",
+              "230720_EX1_sabkeller_CRBN_QL7_3.raw",
+              "230720_EX1_sabkeller_CRBN_QL7_4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[developmental stage]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c3"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": null,
+            "to": "late embryonic stage",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c3"
+            }
+          },
+          {
+            "column": "characteristics[culture medium]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[culture medium]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c18"
+            }
+          },
+          {
+            "column": "characteristics[culture medium]",
+            "from": null,
+            "to": "Dulbecco's Modified Eagle Medium",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c18"
+            }
+          },
+          {
+            "column": "characteristics[dose]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[dose]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "characteristics[dose]",
+            "from": null,
+            "to": "1 uM",
+            "cells": 4,
+            "runs": [
+              "230720_EX1_sabkeller_CRBN_QL7_1.raw",
+              "230720_EX1_sabkeller_CRBN_QL7_2.raw",
+              "230720_EX1_sabkeller_CRBN_QL7_3.raw",
+              "230720_EX1_sabkeller_CRBN_QL7_4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "characteristics[dose]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 4,
+            "runs": [
+              "230720_EX1_sabkeller_CRBN_DMSO_1.raw",
+              "230720_EX1_sabkeller_CRBN_DMSO_2.raw",
+              "230720_EX1_sabkeller_CRBN_DMSO_3.raw",
+              "230720_EX1_sabkeller_CRBN_DMSO_4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "characteristics[exposure duration]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[exposure duration]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "characteristics[exposure duration]",
+            "from": null,
+            "to": "4 hour",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "c19"
+            }
+          },
+          {
+            "column": "characteristics[genotype]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[genotype]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c17"
+            }
+          },
+          {
+            "column": "characteristics[genotype]",
+            "from": null,
+            "to": "Flp-In miniTurbo-CRBN insert",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c17"
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 3,
+            "from": "NT=dia-acquisition;VV=v1.1.0",
+            "to": "NT=clinical-metadata;VV=v1.0.0",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "note": "clinical-metadata 1.0.0 declared to license the genotype, dose and exposure duration columns"
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 4,
+            "header": true,
+            "from": null,
+            "to": "comment[sdrf template]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "note": "clinical-metadata 1.0.0 declared to license the genotype, dose and exposure duration columns"
+            }
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 4,
+            "from": null,
+            "to": "NT=dia-acquisition;VV=v1.1.0",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "note": "clinical-metadata 1.0.0 declared to license the genotype, dose and exposure duration columns"
+            }
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": "Data-independent acquisition",
+            "to": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "c8"
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window lower limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "comment[scan window lower limit]",
+            "from": null,
+            "to": "350",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "header": true,
+            "from": null,
+            "to": "comment[scan window upper limit]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "comment[scan window upper limit]",
+            "from": null,
+            "to": "1150",
+            "cells": 8,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "c20"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 5,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "93423c050e3a707d6a0d970d7b7e258cd39b3e1b4fdb8cd99c36b30b2b7e1073",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          },
+          {
+            "name": "clinical-metadata",
+            "version": "1.0.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7819,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.6167,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.9286,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.95,
+          "reserved.not_available": 0.02
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "8ca6ef775b40a7dee8cb4d8238d6b069f81b79b0dc3b5d8f292412a08467d3a2",
+        "evidence_sha256": "a008d2236edc177574446441af0dfed5b58e87d51c04bd11cf92296d41b9e345"
+      },
+      "note": "isolation window width omitted: variable windows (16-78 m/z), recorded in the manifest limitations; claim c8 corrected"
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T14:55:24Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g452b986",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "93423c050e3a707d6a0d970d7b7e258cd39b3e1b4fdb8cd99c36b30b2b7e1073",
+      "sha256_after": "93423c050e3a707d6a0d970d7b7e258cd39b3e1b4fdb8cd99c36b30b2b7e1073",
+      "evidence_sha256": "a008d2236edc177574446441af0dfed5b58e87d51c04bd11cf92296d41b9e345",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "2717db325da50588d22f148d1fe58c641c5c9ed208a17ac2fe4f889930c75944",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "dose",
+            "location": "characteristics[dose] rows 1-4",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicates",
+            "location": "missing column comment[technical replicate], rows 1-8",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_record",
+            "location": "evidence manifest claim c11",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
