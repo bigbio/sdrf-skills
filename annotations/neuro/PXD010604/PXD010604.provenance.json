@@ -1,0 +1,1327 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD010604",
+  "artifact": "PXD010604.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T23:34:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gf966fe2",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "d5ea3916e84590b0a93e4c62744c5d066ea3246ae6c4f657f34279f43068036c",
+      "evidence_sha256": "4a6c38c23951570336e06e00b13501106ff63404dd712b30a8f8c62579516e4a",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "d5ea3916e84590b0a93e4c62744c5d066ea3246ae6c4f657f34279f43068036c",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8889,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.6667,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": null,
+          "ontology.valid": 0.8421,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9118,
+          "reserved.not_available": 0.0379
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "error"
+          }
+        },
+        "report_sha256": "c748ea649060495242d765eeed1021e5de354339c22dc7379a52c713d20d130a",
+        "evidence_sha256": "4a6c38c23951570336e06e00b13501106ff63404dd712b30a8f8c62579516e4a"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:12:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge65500a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "d5ea3916e84590b0a93e4c62744c5d066ea3246ae6c4f657f34279f43068036c",
+      "sha256_after": "d5ea3916e84590b0a93e4c62744c5d066ea3246ae6c4f657f34279f43068036c",
+      "evidence_sha256": "4a6c38c23951570336e06e00b13501106ff63404dd712b30a8f8c62579516e4a",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "476dec9af66b0d7f891a96ddeb24ab33d4d825ab1f32ef160da99c41c5e48c23",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "sample_assignment",
+            "location": "comment[label] TMT128, TMT129, TMT130 for all 8 data files (24 rows missing)",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "treatment",
+            "location": "characteristics[treatment] rows with factor value wild type and 3xTg-AD (16 rows)",
+            "error_class": "source-misread",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "comment[technical replicate] (column absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters]; manifest claim",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T05:44:54Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g2a81eb2",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "d5ea3916e84590b0a93e4c62744c5d066ea3246ae6c4f657f34279f43068036c",
+      "sha256_after": "badaf7605c0d1889345b78a3cecce535f2da2190555ed797304bdfadc6d947a3",
+      "evidence_sha256": "98bcd6b361c9cca213b9ed330cab600ba740b8762bbcb63f5ab52c550a8aa85a",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[sample type]",
+          "characteristics[organism]",
+          "characteristics[organism part]",
+          "characteristics[biological replicate]",
+          "characteristics[pooled sample]",
+          "characteristics[disease]",
+          "characteristics[material type]",
+          "characteristics[treatment]",
+          "characteristics[developmental stage]",
+          "characteristics[strain or breed]",
+          "characteristics[sex]",
+          "characteristics[age]",
+          "characteristics[genotype]",
+          "characteristics[study group]",
+          "assay name",
+          "technology type",
+          "comment[technical replicate]",
+          "comment[data file]",
+          "comment[sdrf version]",
+          "comment[sdrf template]",
+          "comment[sdrf annotation tool]",
+          "comment[proteomics data acquisition method]",
+          "comment[instrument]",
+          "comment[cleavage agent details]",
+          "comment[label]",
+          "comment[fraction identifier]",
+          "comment[dissociation method]",
+          "comment[fractionation method]",
+          "comment[precursor mass tolerance]",
+          "comment[fragment mass tolerance]",
+          "comment[reduction reagent]",
+          "comment[alkylation reagent]",
+          "comment[modification parameters]",
+          "comment[acquisition date]",
+          "factor value[study group]"
+        ],
+        "cells_changed": 1120,
+        "runs": [
+          "CDCTMTH1-120180124.wiff",
+          "CDCTMTH1-220180124.wiff",
+          "CDCTMTH1-320180124.wiff",
+          "CDCTMTH1-420180124.wiff",
+          "CDCTMTH1-520180124.wiff",
+          "CDCTMTH1-620180124.wiff",
+          "CDCTMTH1-720180124.wiff",
+          "CDCTMTH1-820180124.wiff"
+        ],
+        "reason": {
+          "finding": {
+            "entry": 1,
+            "finding": 0
+          },
+          "note": "rows added for loaded channels 128-130, sample identity not stated by any source"
+        },
+        "values": [
+          {
+            "column": "source name",
+            "from": null,
+            "to": "unidentified_TMT128",
+            "cells": 8,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "source name",
+            "from": null,
+            "to": "unidentified_TMT129",
+            "cells": 8,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "source name",
+            "from": null,
+            "to": "unidentified_TMT130",
+            "cells": 8,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[sample type]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[organism]",
+            "from": null,
+            "to": "Mus musculus",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[organism part]",
+            "from": null,
+            "to": "hippocampus",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 8,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": null,
+            "to": "2",
+            "cells": 8,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": null,
+            "to": "3",
+            "cells": 8,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[pooled sample]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[disease]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[material type]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[treatment]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[treatment]",
+            "from": "not applicable",
+            "to": "saline",
+            "cells": 16,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "note": "SI Figure S-1: WT + Saline and AD + Saline groups"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[strain or breed]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[sex]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[age]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[genotype]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "characteristics[study group]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "CDCTMTH1-120180124",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-120180124.wiff"
+            ]
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "CDCTMTH1-220180124",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-220180124.wiff"
+            ]
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "CDCTMTH1-320180124",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-320180124.wiff"
+            ]
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "CDCTMTH1-420180124",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-420180124.wiff"
+            ]
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "CDCTMTH1-520180124",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-520180124.wiff"
+            ]
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "CDCTMTH1-620180124",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-620180124.wiff"
+            ]
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "CDCTMTH1-720180124",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-720180124.wiff"
+            ]
+          },
+          {
+            "column": "assay name",
+            "from": null,
+            "to": "CDCTMTH1-820180124",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "technology type",
+            "from": null,
+            "to": "proteomic profiling by mass spectrometry",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[technical replicate]",
+            "header": true,
+            "from": null,
+            "to": "comment[technical replicate]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "note": "one deposited injection per fraction"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 48,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "note": "one deposited injection per fraction"
+            }
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "CDCTMTH1-120180124.wiff",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-120180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "CDCTMTH1-220180124.wiff",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-220180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "CDCTMTH1-320180124.wiff",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-320180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "CDCTMTH1-420180124.wiff",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-420180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "CDCTMTH1-520180124.wiff",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-520180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "CDCTMTH1-620180124.wiff",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-620180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "CDCTMTH1-720180124.wiff",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-720180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[data file]",
+            "from": null,
+            "to": "CDCTMTH1-820180124.wiff",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[sdrf version]",
+            "from": null,
+            "to": "v2.0.0",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 0,
+            "from": null,
+            "to": "NT=ms-proteomics;VV=v2.0.0",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[sdrf template]",
+            "occurrence": 1,
+            "from": null,
+            "to": "NT=vertebrates;VV=v1.1.0",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[sdrf annotation tool]",
+            "from": null,
+            "to": "NT=sdrf-skills;VV=v0.3.0",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": null,
+            "to": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[instrument]",
+            "from": null,
+            "to": "NT=TripleTOF 5600+;AC=MS:1002584",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[cleavage agent details]",
+            "occurrence": 0,
+            "from": null,
+            "to": "NT=Trypsin;AC=MS:1001251",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[cleavage agent details]",
+            "occurrence": 1,
+            "from": null,
+            "to": "NT=Lys-C;AC=MS:1001309",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[label]",
+            "from": null,
+            "to": "TMT128",
+            "cells": 8,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[label]",
+            "from": null,
+            "to": "TMT129",
+            "cells": 8,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[label]",
+            "from": null,
+            "to": "TMT130",
+            "cells": 8,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": null,
+            "to": "1",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-120180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": null,
+            "to": "2",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-220180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": null,
+            "to": "3",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-320180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": null,
+            "to": "4",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-420180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": null,
+            "to": "5",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-520180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": null,
+            "to": "6",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-620180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": null,
+            "to": "7",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-720180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[fraction identifier]",
+            "from": null,
+            "to": "8",
+            "cells": 3,
+            "runs": [
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[dissociation method]",
+            "from": null,
+            "to": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[fractionation method]",
+            "from": null,
+            "to": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": null,
+            "to": "30 ppm",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": null,
+            "to": "0.1 Da",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[reduction reagent]",
+            "from": null,
+            "to": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": null,
+            "to": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": null,
+            "to": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": null,
+            "to": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 2,
+            "from": null,
+            "to": "NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": null,
+            "to": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 4,
+            "from": null,
+            "to": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 5,
+            "from": null,
+            "to": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 6,
+            "from": null,
+            "to": "NT=Glu->pyro-Glu;AC=UNIMOD:27;TA=E;PP=Any N-term;MT=Variable",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 7,
+            "from": null,
+            "to": "NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[acquisition date]",
+            "from": null,
+            "to": "2018-01-31",
+            "cells": 15,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff"
+            ]
+          },
+          {
+            "column": "comment[acquisition date]",
+            "from": null,
+            "to": "2018-02-01",
+            "cells": 9,
+            "runs": [
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          },
+          {
+            "column": "factor value[study group]",
+            "from": null,
+            "to": "not available",
+            "cells": 24,
+            "runs": [
+              "CDCTMTH1-120180124.wiff",
+              "CDCTMTH1-220180124.wiff",
+              "CDCTMTH1-320180124.wiff",
+              "CDCTMTH1-420180124.wiff",
+              "CDCTMTH1-520180124.wiff",
+              "CDCTMTH1-620180124.wiff",
+              "CDCTMTH1-720180124.wiff",
+              "CDCTMTH1-820180124.wiff"
+            ]
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "badaf7605c0d1889345b78a3cecce535f2da2190555ed797304bdfadc6d947a3",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8598,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.4444,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.5,
+          "validation": true,
+          "ontology.valid": 0.7273,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9143,
+          "reserved.not_available": 0.1519
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "5a82cdec27782f0ba26ea1c0e2ed300d26251df4428673eabefd049729343a86",
+        "evidence_sha256": "98bcd6b361c9cca213b9ed330cab600ba740b8762bbcb63f5ab52c550a8aa85a"
+      },
+      "note": "Round-1 repair: added TMT128-130 rows, saline vehicle, technical replicate; recorded the modification conflict in the manifest."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T06:07:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gbbaf110",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "badaf7605c0d1889345b78a3cecce535f2da2190555ed797304bdfadc6d947a3",
+      "sha256_after": "badaf7605c0d1889345b78a3cecce535f2da2190555ed797304bdfadc6d947a3",
+      "evidence_sha256": "98bcd6b361c9cca213b9ed330cab600ba740b8762bbcb63f5ab52c550a8aa85a",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "8d97faae79c4127a4795f77843a0ee0d4c0ab8c08df068151c9009e576c7d034",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part], 24 rows of TMT128-130",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate], TMT128-130 rows",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_location",
+            "location": "evidence manifest source 'mgf'",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

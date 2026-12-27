@@ -1,0 +1,428 @@
+{
+  "artifact_sha256": "3cd667c4aac9393c009a37446945535ddac0139a919e6e8b704ec8066b35cc01",
+  "schema_version": 1,
+  "artifact": "PXD028321.sdrf.tsv",
+  "dataset": "PXD028321",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json",
+      "sha256": "8331ac974755d80407cda8854922346bee04a30b0d11a82a99f710b666baff93"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json",
+      "sha256": "7f611a4b07039feba89d817b3a54af6f221aef04095bd0fc43116ea5c0c21f1f"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/filippini2023.txt",
+      "sha256": "6012eb6ac04a536759804877a4c49c81a3299813363ef09f11b7cd820fd7c926"
+    },
+    {
+      "id": "params_s",
+      "kind": "search-output",
+      "location": "evidence/txt_S/parameters.txt",
+      "sha256": "e8df77e5cde030198915b0cff31a6b198087f415efcc570ac5b9946d1c50219c"
+    },
+    {
+      "id": "summ_s",
+      "kind": "search-output",
+      "location": "evidence/txt_S/summary.txt",
+      "sha256": "be3f8f697f0211c9eb0fa7ffb06bd0cc7aaf15b35f035855e195ede46cffb3e6"
+    },
+    {
+      "id": "params_lc",
+      "kind": "search-output",
+      "location": "evidence/txt_LC/parameters.txt",
+      "sha256": "6bb546c625f765ba8bad716307794f76c9989d11c345550c220234079c7784ba"
+    },
+    {
+      "id": "summ_lc",
+      "kind": "search-output",
+      "location": "evidence/txt_LC/summary.txt",
+      "sha256": "d85736ce684ccf9c01b942dd9c56f90c4106b48da6d4d033eb7a634198de4ee9"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "SampleInfo.xml and acquisition method inside the deposited .d.zip archives (evidence/hdr/, range-read from the URLs in evidence/files.json)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "evidence/cellosaurus_CVCL_F659.txt",
+      "sha256": "27df8a0d4d1b9d3302ffa3d58023d42a33c30a6bbb1d07e840ffebc47a07f504"
+    },
+    {
+      "id": "s1",
+      "kind": "supplementary",
+      "location": "evidence/filippini2023_mmc2.xlsx",
+      "sha256": "092ac1e33b95aa46f83c75d06b27b5d2cd36cded1c2f98526b79e8ca32763389"
+    },
+    {
+      "id": "supp",
+      "kind": "supplementary",
+      "location": "evidence/filippini2023_mmc1.txt",
+      "sha256": "21f51464853b96509136a3d7e68c53a5d7ee45f32cf1897088d2602b723825b4"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-18",
+      "value": "PC12_<genotype>_<fraction>_<replicate>",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "Names chosen by the annotator from the file names (WT/V4/V7, S/LC, 1-3)."
+    },
+    {
+      "location": "characteristics[organism] rows 1-18",
+      "value": "Rattus norvegicus",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PC12 cells; search against rat UniProt."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-18",
+      "value": "adrenal gland",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "PC-12 is derived from rat adrenal gland pheochromocytoma."
+    },
+    {
+      "location": "characteristics[disease] rows 1-18",
+      "value": "pheochromocytoma",
+      "source_ids": [
+        "cellosaurus",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Disease of the cell line. The paper uses PC12 as a model for Parkinson disease mechanisms (PRIDE lists Parkinson disease), but the samples are not from a PD model or patient.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus",
+            "value": "pheochromocytoma",
+            "locator": "DI line: Rat adrenal gland pheochromocytoma"
+          },
+          {
+            "source_id": "pride",
+            "value": "Parkinson's disease",
+            "locator": "diseases: DOID:14330"
+          }
+        ],
+        "chosen": "pheochromocytoma",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Parkinson's disease"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The PRIDE field names the research topic; the material is a pheochromocytoma cell line, not a Parkinson disease patient or model."
+      }
+    },
+    {
+      "location": "characteristics[material type] rows 1-18",
+      "value": "cell line",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "PC12 cell line."
+    },
+    {
+      "location": "characteristics[sample type] rows 1-18",
+      "value": "study sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Study samples."
+    },
+    {
+      "location": "characteristics[sample material] rows 1-18",
+      "value": "secretome (conditioned culture medium) / whole cell lysate",
+      "source_ids": [
+        "paper",
+        "files",
+        "s1"
+      ],
+      "evidence": "Methods, Proteomic analysis: secretome samples were TCA precipitated, total lysates digested; \"_S_\" and \"_LC_\" file names and separate txt_S / txt_LC searches. S = secretome, LC = lysate is supported by the two MaxQuant outputs and the paper naming \"cell lysates and corresponding culture media\". Table S1 (mmc2.xlsx) confirms it: the Proteome_Cell_Lysate sheet holds the _LC_ runs and the Secretome sheet the _S_ runs."
+    },
+    {
+      "location": "characteristics[genotype] rows 1-18",
+      "value": "wild-type / VAMP4 knockout / VAMP7 knockout",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "CRISPR/Cas9 knockout PC12 lines; V4 and V7 in file names."
+    },
+    {
+      "location": "characteristics[treatment] rows 1-18",
+      "value": "Beta-Nerve Growth Factor",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Secretion assay: NGF-differentiated for one week, then 16 h in serum-free RPMI 1640; secretome and lysates of the differentiated cells."
+    },
+    {
+      "location": "characteristics[cell line] rows 1-18",
+      "value": "PC-12 Adh",
+      "source_ids": [
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "Key resources: PC12 ATCC CRL-1721.1, which Cellosaurus lists as PC-12 Adh (CVCL_F659)."
+    },
+    {
+      "location": "characteristics[cellosaurus accession] rows 1-18",
+      "value": "CVCL_F659",
+      "source_ids": [
+        "cellosaurus",
+        "paper"
+      ],
+      "evidence": "ATCC CRL-1721.1."
+    },
+    {
+      "location": "characteristics[cellosaurus name] rows 1-18",
+      "value": "PC-12 Adh",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus ID."
+    },
+    {
+      "location": "characteristics[sex] rows 1-18",
+      "value": "male",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus sex of cell: male."
+    },
+    {
+      "location": "characteristics[culture medium] rows 1-18",
+      "value": "Roswell Park Memorial Institute 1640 Medium",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: RPMI 1640."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-18",
+      "value": "1-3",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "\"Three independent biological and technical experiments\"; replicate number in file names. Pairing of secretome and lysate replicates is not asserted."
+    },
+    {
+      "location": "assay name rows 1-18",
+      "value": "file stem",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One run per file."
+    },
+    {
+      "location": "technology type rows 1-18",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "LC-MS/MS."
+    },
+    {
+      "location": "comment[data file] rows 1-18",
+      "value": "18 .d.zip archives",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "PRIDE file list."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-18",
+      "value": "1",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Single-shot, no fractionation."
+    },
+    {
+      "location": "comment[label] rows 1-18",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "params_s",
+        "params_lc"
+      ],
+      "evidence": "Label-free LFQ, Multiplicity 1."
+    },
+    {
+      "location": "comment[instrument] rows 1-18",
+      "value": "timsTOF Pro",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "Method path in SampleInfo.xml and paper."
+    },
+    {
+      "location": "comment[acquisition date] rows 1-18",
+      "value": "per file",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "AnalysisHeader CreationDateTime in SampleInfo.xml (2021-03-13/14, 2021-05-28/29, 2021-06-03)."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-18",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "DDA PASEF method."
+    },
+    {
+      "location": "comment[dissociation method] rows 1-18",
+      "value": "beam-type CID",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Q-TOF collision cell with mobility-dependent collision energy ramp."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-18",
+      "value": "Trypsin",
+      "source_ids": [
+        "paper",
+        "pride",
+        "summ_s",
+        "summ_lc"
+      ],
+      "evidence": "Proteins were digested with trypsin. The MaxQuant database search used the Trypsin/P specificity rule, which is a search setting, not a second enzyme."
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-18",
+      "value": "10 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Methods: 10 ppm and 40 ppm."
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-18",
+      "value": "40 ppm",
+      "source_ids": [
+        "params_s",
+        "params_lc",
+        "paper"
+      ],
+      "evidence": "MS/MS tol. (TOF) 40 ppm."
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-18",
+      "value": "TCEP",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "20 mM TCEP."
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-18",
+      "value": "chloroacetamide",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "50 mM CAA."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-18",
+      "value": "Carbamidomethyl C fixed; Oxidation M and Acetyl protein N-term variable",
+      "source_ids": [
+        "summ_s",
+        "summ_lc"
+      ],
+      "evidence": "MaxQuant summary.txt, all raw files."
+    },
+    {
+      "location": "comment[sdrf version] rows 1-18",
+      "value": "v2.0.0",
+      "source_ids": [
+        "ols"
+      ],
+      "evidence": "Specification version."
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-18",
+      "value": "sdrf-skills v0.3.0",
+      "source_ids": [
+        "ols"
+      ],
+      "evidence": "Annotation tool."
+    },
+    {
+      "location": "comment[sdrf template] rows 1-18",
+      "value": "ms-proteomics 2.0.0, vertebrates 1.1.0, cell-lines 1.1.0",
+      "source_ids": [
+        "ols"
+      ],
+      "evidence": "Template union."
+    },
+    {
+      "location": "factor value[genotype] rows 1-18",
+      "value": "wild-type / VAMP4 knockout / VAMP7 knockout",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Compared groups."
+    },
+    {
+      "location": "factor value[sample material] rows 1-18",
+      "value": "secretome / whole cell lysate",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Two analysed compartments."
+    },
+    {
+      "location": "characteristics[strain or breed] rows 1-18",
+      "value": "NEDH",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_F659: \"Breed/subspecies: NEDH; RS=RS_0000603\"."
+    },
+    {
+      "location": "comment[technical replicate] rows 1-18",
+      "value": "1",
+      "source_ids": [
+        "raw",
+        "files"
+      ],
+      "evidence": "SampleInfo.xml Injections=\"1\"; one deposited file per sample."
+    }
+  ],
+  "limitations": [
+    "Publication read from the HAL open-access copy (hal-04090504); Europe PMC has no full text. Table S1 and the supplemental figures were read from the Elsevier CDN.",
+    "Developmental stage is not stated for the cell line.",
+    "Collision energy is a mobility-dependent ramp and is not recorded.",
+    "V7 lysate replicate 3 was acquired on 2021-06-03, later than the other lysates (2021-05-28/29)."
+  ]
+}
