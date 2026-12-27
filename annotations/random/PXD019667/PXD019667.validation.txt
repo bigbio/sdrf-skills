@@ -1,0 +1,37 @@
+$ parse_sdrf validate-sdrf -s PXD019667.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+
+exit code: 0
+
+$ sdrf-tools structure PXD019667.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD019667.sdrf.tsv -t2
+PROCESSING: PXD019667.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[enrichment process]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[disease staging]', 'characteristics[genotype]']
+Conditions (4): dict_keys(['normal|enrichment of phosphorylated protein', 'normal|not applicable', 'ankylosing spondylitis|enrichment of phosphorylated protein', 'ankylosing spondylitis|not applicable'])
+Files per condition: dict_values([1, 1, 1, 1])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 4 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 4 times.
+SUCCESS (WARNINGS=2): PXD019667.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD019667.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD019667.sdrf.tsv --record evidence/pride.json --accession PXD019667
+PXD019667: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the protocol describes isotope or isobaric labelling  [iTRAQ]
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive Plus', the annotation says 'timsTOF Pro'  [Q Exactive Plus]
+
+exit code: 1
+

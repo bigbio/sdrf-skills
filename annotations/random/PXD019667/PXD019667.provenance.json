@@ -1,0 +1,555 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD019667",
+  "artifact": "PXD019667.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T19:49:53Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g2fe9170",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "cfa4946e917635d9178e069fd55266421e96657ffc41cc970d5981d6f2adc872",
+      "evidence_sha256": "9b361eb955ec713328df66d4509ea488b26def5dfe7a192ae11e6ea099a37e3a"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:28:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ga38f233",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "cfa4946e917635d9178e069fd55266421e96657ffc41cc970d5981d6f2adc872",
+      "sha256_after": "cfa4946e917635d9178e069fd55266421e96657ffc41cc970d5981d6f2adc872",
+      "evidence_sha256": "9b361eb955ec713328df66d4509ea488b26def5dfe7a192ae11e6ea099a37e3a",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "9eb11386898ba6412499e76a79b59bcb22afa43036419428fad901452fecb2dd",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "citation",
+            "location": "PXD019667.evidence.json sources[id=paper].location",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "source name rows 1-4",
+            "error_class": "sample-mapping",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "comment[data file] C9058LPST_N1_Slot1-42_01_6535.d.zip",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "claims c2-3, c8-1, c9-1",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage] rows 1-4",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "omitted_metadata",
+            "location": "characteristics rows 3-4; comment columns",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "reagents",
+            "location": "comment[reduction reagent], comment[alkylation reagent] rows 1-4",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T20:42:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga8804fd",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "cfa4946e917635d9178e069fd55266421e96657ffc41cc970d5981d6f2adc872",
+      "sha256_after": "1af662baa45eed937f187e66f58360649de65c415ebf7f65ddaf799b5bb199af",
+      "evidence_sha256": "76016795075b6d8a602ee7214bc01312739560b206808689b34134c55dc2ef05",
+      "changes": {
+        "columns": [
+          "characteristics[disease staging]",
+          "characteristics[genotype]",
+          "comment[reduction reagent]",
+          "comment[alkylation reagent]",
+          "comment[acquisition date]"
+        ],
+        "cells_changed": 20,
+        "runs": [
+          "C9058LPST_N1_Slot1-42_01_6535.d.zip",
+          "C9058LQ_N1_Slot1-30_01_6511.d.zip",
+          "C9059LPST_AS_Slot1-44_01_6543.d.zip",
+          "C9059LQ_AS_Slot1-32_01_6515.d.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[disease staging]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[disease staging]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c15-1"
+            }
+          },
+          {
+            "column": "characteristics[disease staging]",
+            "from": null,
+            "to": "new onset",
+            "cells": 2,
+            "runs": [
+              "C9059LPST_AS_Slot1-44_01_6543.d.zip",
+              "C9059LQ_AS_Slot1-32_01_6515.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c15-1"
+            }
+          },
+          {
+            "column": "characteristics[disease staging]",
+            "from": null,
+            "to": "not applicable",
+            "cells": 2,
+            "runs": [
+              "C9058LPST_N1_Slot1-42_01_6535.d.zip",
+              "C9058LQ_N1_Slot1-30_01_6511.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c15-1"
+            }
+          },
+          {
+            "column": "characteristics[genotype]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[genotype]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c15-2"
+            }
+          },
+          {
+            "column": "characteristics[genotype]",
+            "from": null,
+            "to": "HLA-B27 positive",
+            "cells": 2,
+            "runs": [
+              "C9059LPST_AS_Slot1-44_01_6543.d.zip",
+              "C9059LQ_AS_Slot1-32_01_6515.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c15-2"
+            }
+          },
+          {
+            "column": "characteristics[genotype]",
+            "from": null,
+            "to": "not available",
+            "cells": 2,
+            "runs": [
+              "C9058LPST_N1_Slot1-42_01_6535.d.zip",
+              "C9058LQ_N1_Slot1-30_01_6511.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c15-2"
+            }
+          },
+          {
+            "column": "comment[reduction reagent]",
+            "from": "NT=DTT;AC=PRIDE:0000608",
+            "to": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 6
+              },
+              "claim": "c11-2"
+            }
+          },
+          {
+            "column": "comment[alkylation reagent]",
+            "from": "NT=IAA;AC=PRIDE:0000599",
+            "to": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 6
+              },
+              "claim": "c11-3"
+            }
+          },
+          {
+            "column": "comment[acquisition date]",
+            "header": true,
+            "from": null,
+            "to": "comment[acquisition date]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c16-1"
+            }
+          },
+          {
+            "column": "comment[acquisition date]",
+            "from": null,
+            "to": "2019-11-06",
+            "cells": 2,
+            "runs": [
+              "C9058LQ_N1_Slot1-30_01_6511.d.zip",
+              "C9059LQ_AS_Slot1-32_01_6515.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c16-1"
+            }
+          },
+          {
+            "column": "comment[acquisition date]",
+            "from": null,
+            "to": "2019-11-07",
+            "cells": 2,
+            "runs": [
+              "C9058LPST_N1_Slot1-42_01_6535.d.zip",
+              "C9059LPST_AS_Slot1-44_01_6543.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 5
+              },
+              "claim": "c16-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 5,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 6,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Round-1 review repair: paper DOI, limitations and claims corrected."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:58:03Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g8e6fc55",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "1af662baa45eed937f187e66f58360649de65c415ebf7f65ddaf799b5bb199af",
+      "sha256_after": "1af662baa45eed937f187e66f58360649de65c415ebf7f65ddaf799b5bb199af",
+      "evidence_sha256": "76016795075b6d8a602ee7214bc01312739560b206808689b34134c55dc2ef05",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "8c49e9740baf1339f90846b44b699b3b0f80fec3f40a568437065ea15da6466a",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "developmental_stage",
+            "location": "characteristics[developmental stage] rows 1-4",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition_date",
+            "location": "claim c16-1; comment[acquisition date]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicate_structure",
+            "location": "comment[technical replicate]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "source name rows 1-4",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "claims c11-2, c11-3",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T21:03:54Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g8e6fc55",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "1af662baa45eed937f187e66f58360649de65c415ebf7f65ddaf799b5bb199af",
+      "sha256_after": "078e2911a43dc7639c81c910941ec9ae66fab53116c5cc93b724136f42c91b0c",
+      "evidence_sha256": "9262c6035631b62c23f99facb36d5cb4cf5a224420c1858f1e4c5790a1487ed0",
+      "changes": {
+        "columns": [
+          "characteristics[developmental stage]",
+          "comment[technical replicate]",
+          "comment[acquisition date]"
+        ],
+        "cells_changed": 9,
+        "runs": [
+          "C9058LPST_N1_Slot1-42_01_6535.d.zip",
+          "C9058LQ_N1_Slot1-30_01_6511.d.zip",
+          "C9059LPST_AS_Slot1-44_01_6543.d.zip",
+          "C9059LQ_AS_Slot1-32_01_6515.d.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[developmental stage]",
+            "from": "adult",
+            "to": "not available",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "c5-3"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "header": true,
+            "from": null,
+            "to": "comment[technical replicate]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 2
+              },
+              "claim": "c1-4"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 2
+              },
+              "claim": "c1-4"
+            }
+          },
+          {
+            "column": "comment[acquisition date]",
+            "from": "2019-11-06",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "C9058LQ_N1_Slot1-30_01_6511.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 1
+              },
+              "claim": "c16-2"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 3,
+          "finding": 0,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 3,
+          "finding": 1,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 3,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 3,
+          "resolution": "rejected"
+        },
+        {
+          "entry": 3,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Round-2 review repair. 3:1: the 6511 acquisition date rested on a zip entry time only and is now not available; the 403 URL was not retried. 3:3: proteome and phosphopeptide preparations keep separate source names by the campaign brief, so they are not merged as fractions or replicates; not changed."
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T21:28:41Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gc3c6b80",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "078e2911a43dc7639c81c910941ec9ae66fab53116c5cc93b724136f42c91b0c",
+      "sha256_after": "078e2911a43dc7639c81c910941ec9ae66fab53116c5cc93b724136f42c91b0c",
+      "evidence_sha256": "9262c6035631b62c23f99facb36d5cb4cf5a224420c1858f1e4c5790a1487ed0",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "7fdd3d9d2d6d99ed8c883f1c0136fade56f4e580c125fcd35a50d8f83df4c3e6",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "evidence_manifest",
+            "location": "claims c9-1, c10-1",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "dissociation_method",
+            "location": "comment[dissociation method] rows 1-4",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_assignment",
+            "location": "source name rows 1-4",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
