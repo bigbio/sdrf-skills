@@ -1,0 +1,452 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD023174-dia.sdrf.tsv",
+ "artifact_sha256": "99985d8c2b773121388670a33646590f69ba516b5ce803ea2fb1221de15f862b",
+ "dataset": "PXD023174",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "7f3b277432b0ececb82d289ae77505ab5fcf20ab3198833d02b13d370a80a49f"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "2614e6d4cab664a5bfe5a13812d06f946b1ec9fac9bf1c6aee2d8205bb9a36c4"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC8043743 (eLife 2021, e64159); evidence/manuscript.txt",
+   "sha256": "efca6d07190b85aeb9232213da2574431127884cb7a9d7247337b20c634fe397"
+  },
+  {
+   "id": "supp2",
+   "kind": "supplementary",
+   "location": "evidence/supp/elife-64159-supp2.xlsx",
+   "sha256": "ce88eec03495b3932f9266f05419f43e2e2b5a8a643f8345c2097027d804e528"
+  },
+  {
+   "id": "supp3",
+   "kind": "supplementary",
+   "location": "evidence/supp/elife-64159-supp3.xlsx",
+   "sha256": "e171663ad94316766cb4fff5f300661aa7ef36aabccbcf67e5ed96549774865d"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "first 200 KB of each of the 316 raw files (https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD023174/): sequence sample-name field, instrument method and timestamps; extracted values in work/runs_hdr.tsv and work/meth.json"
+  },
+  {
+   "id": "quant",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD023174/q01_noDECOY.csv (DIA output); used only to cross-check the header identities"
+  },
+  {
+   "id": "ontology",
+   "kind": "ontology",
+   "location": "sdrf-tools ols (EBI OLS4)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics/sdrf-templates"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source-name",
+   "location": "source name rows 1-147",
+   "value": "per row (147 distinct values)",
+   "source_ids": [
+    "raw",
+    "files"
+   ],
+   "evidence": "CSF_patient_NNN[_A..] from the patient number (and serial-sample letter) in the sample-name field of each raw header; the unlettered run of a serially sampled patient is A [inferred]"
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-147",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Human CSF"
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] rows 1-147",
+   "value": "cerebrospinal fluid",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ontology"
+   ],
+   "evidence": "Cerebrospinal fluid, UBERON:0001359"
+  },
+  {
+   "id": "biological-replicate",
+   "location": "characteristics[biological replicate] rows 1-147",
+   "value": "1",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Each source is one CSF sample [inferred]"
+  },
+  {
+   "id": "disease",
+   "location": "characteristics[disease] rows 1-147",
+   "value": "Lyme disease; bacterial meningitis; normal; subarachnoid hemorrhage; tick-borne encephalitis; viral meningitis",
+   "source_ids": [
+    "raw",
+    "supp2",
+    "supp3",
+    "paper",
+    "ontology"
+   ],
+   "evidence": "Clinical group per patient from the raw header sample name (group code or text) and the supplement column headers; MONDO terms verified in OLS; normal (PATO:0000461) for headache/control patients; not available where the group is only suspected, inflammation without infection or unclassified. Tick-borne encephalitis and viral encephalitis where the header/supplement names it."
+  },
+  {
+   "id": "individual",
+   "location": "characteristics[individual] rows 1-147",
+   "value": "per row (116 distinct values)",
+   "source_ids": [
+    "raw",
+    "supp2",
+    "supp3"
+   ],
+   "evidence": "Patient number in the header sample name and supplement headers"
+  },
+  {
+   "id": "clinical-group",
+   "location": "characteristics[clinical group] rows 1-147",
+   "value": "acute bacterial meningitis; control; neuroborreliosis; subarachnoid hemorrhage; viral meningitis",
+   "source_ids": [
+    "raw",
+    "supp2",
+    "supp3",
+    "paper"
+   ],
+   "evidence": "Group code in the header sample name: (0) meningitis, (1) acute bacterial meningitis, (2) viral meningitis, (3) Borrelia, (4) suspected viral, (5) inflammation without infection, (6) headache/control; supplement headers name the group for the patients they list. Paper group names."
+  },
+  {
+   "id": "longitudinal-sample",
+   "location": "characteristics[longitudinal sample] rows 1-147",
+   "value": "per row (8 distinct values)",
+   "source_ids": [
+    "raw",
+    "supp3"
+   ],
+   "evidence": "Serial-sample letter in the header sample name; not applicable for single samples"
+  },
+  {
+   "id": "pathogen",
+   "location": "characteristics[pathogen] rows 1-147",
+   "value": "per row (20 distinct values)",
+   "source_ids": [
+    "raw",
+    "supp2",
+    "supp3"
+   ],
+   "evidence": "Organism named in the header sample name or supplement column header"
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-147",
+   "value": "per row (147 distinct values)",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Raw file stem"
+  },
+  {
+   "id": "technology-type",
+   "location": "technology type rows 1-147",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Fixed value for MS proteomics"
+  },
+  {
+   "id": "technical-replicate",
+   "location": "comment[technical replicate] rows 1-147",
+   "value": "1",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Runs of one sample within one acquisition type numbered in acquisition order [inferred]"
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-147",
+   "value": "per row (147 distinct values)",
+   "source_ids": [
+    "files",
+    "raw"
+   ],
+   "evidence": "PRIDE raw files whose method is DIA"
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-147",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF specification version"
+  },
+  {
+   "id": "sdrf-template",
+   "location": "comment[sdrf template] rows 1-147",
+   "value": "NT=clinical-metadata;VV=v1.0.0; NT=dia-acquisition;VV=v1.1.0; NT=human;VV=v1.1.0; NT=ms-proteomics;VV=v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates used"
+  },
+  {
+   "id": "sdrf-annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-147",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Annotation tool"
+  },
+  {
+   "id": "proteomics-data-acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-147",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "raw",
+    "paper",
+    "ontology"
+   ],
+   "evidence": "DIA: embedded method of each run and Methods section"
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-147",
+   "value": "NT=Q Exactive Plus;AC=MS:1002634",
+   "source_ids": [
+    "raw",
+    "paper",
+    "pride",
+    "ontology"
+   ],
+   "evidence": "Raw headers and the paper: Q Exactive Plus (MS:1002634); the PRIDE record says Q Exactive",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634"
+     },
+     {
+      "source_id": "paper",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634"
+     },
+     {
+      "source_id": "pride",
+      "value": "NT=Q Exactive;AC=MS:1001911"
+     }
+    ],
+    "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "NT=Q Exactive;AC=MS:1001911"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw headers name the instrument that acquired each file."
+   }
+  },
+  {
+   "id": "cleavage-agent-details",
+   "location": "comment[cleavage agent details] rows 1-147",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ontology"
+   ],
+   "evidence": "Trypsin (Methods)"
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-147",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "No labelling; label free quantification"
+  },
+  {
+   "id": "fraction-identifier",
+   "location": "comment[fraction identifier] rows 1-147",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No fractionation described [inferred]"
+  },
+  {
+   "id": "dissociation-method",
+   "location": "comment[dissociation method] rows 1-147",
+   "value": "NT=HCD;AC=PRIDE:0000590",
+   "source_ids": [
+    "paper",
+    "ontology"
+   ],
+   "evidence": "Higher-energy collisional dissociation (Methods)"
+  },
+  {
+   "id": "collision-energy",
+   "location": "comment[collision energy] rows 1-147",
+   "value": "30 NCE",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Normalized collision energy 30 in all raw headers and Methods"
+  },
+  {
+   "id": "fragment-mass-tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-147",
+   "value": "20 ppm",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "DIANA analysis: 20 ppm extraction window"
+  },
+  {
+   "id": "reduction-reagent",
+   "location": "comment[reduction reagent] rows 1-147",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "paper",
+    "ontology"
+   ],
+   "evidence": "TCEP, PRIDE:0000609"
+  },
+  {
+   "id": "alkylation-reagent",
+   "location": "comment[alkylation reagent] rows 1-147",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "paper",
+    "ontology"
+   ],
+   "evidence": "2-iodoacetamide, PRIDE:0000599"
+  },
+  {
+   "id": "modification-parameters",
+   "location": "comment[modification parameters] rows 1-147",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Any N-term;MT=Variable; NT=Ammonia-loss;AC=UNIMOD:385;TA=C;PP=Any N-term;MT=Variable; NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed; NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable; NT=Glu->pyro-Glu;AC=UNIMOD:27;TA=E;PP=Any N-term;MT=Variable; NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ontology"
+   ],
+   "evidence": "X!Tandem: Cys carbamidomethyl fixed; Met oxidation, N-terminal acetylation, N-terminal carbamoylmethyl-Cys cyclisation (ammonia loss), pyro-Glu from Glu and Gln variable [inferred]"
+  },
+  {
+   "id": "ms2-mass-analyzer",
+   "location": "comment[ms2 mass analyzer] rows 1-147",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Orbitrap MS2 (Methods: resolution given for MS/MS scans)"
+  },
+  {
+   "id": "acquisition-date",
+   "location": "comment[acquisition date] rows 1-147",
+   "value": "per row (28 distinct values)",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Creation timestamp in the raw header"
+  },
+  {
+   "id": "ms1-scan-range",
+   "location": "comment[ms1 scan range] rows 1-147",
+   "value": "390m/z-1210m/z",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Embedded method scan range"
+  },
+  {
+   "id": "scan-window-lower-limit",
+   "location": "comment[scan window lower limit] rows 1-147",
+   "value": "400",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "DIA precursor range lower bound 400 m/z"
+  },
+  {
+   "id": "scan-window-upper-limit",
+   "location": "comment[scan window upper limit] rows 1-147",
+   "value": "1200",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "DIA precursor range upper bound 1200 m/z"
+  },
+  {
+   "id": "isolation-window-width",
+   "location": "comment[isolation window width] rows 1-147",
+   "value": "26.0",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "26 m/z windows (32 per cycle, 0.5 m/z overlap)"
+  },
+  {
+   "id": "fv-disease",
+   "location": "factor value[disease] rows 1-147",
+   "value": "Lyme disease; bacterial meningitis; normal; subarachnoid hemorrhage; tick-borne encephalitis; viral meningitis",
+   "source_ids": [
+    "paper",
+    "raw"
+   ],
+   "evidence": "Disease groups are the variable the study compares"
+  }
+ ],
+ "limitations": [
+  "Age, sex and developmental stage per patient are not published.",
+  "Sample identity rests on the free-text sample-name field of the raw headers, corroborated by the supplement headers and an intensity cross-check.",
+  "Raw-file headers were read by range request; no run was processed.",
+  "Counts per group differ from the paper (VM 23 vs 21, suspected VM 14 vs 16; suspected ABM not identified; SAH)."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[clinical group]",
+   "reason": "Patients absent from the supplements are grouped from the acquisition-label code only; group counts differ slightly from the paper",
+   "candidate_sources": [
+    "submitter sample table"
+   ]
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "The X!Tandem list is the DDA search; DIA used library-based extraction",
+   "candidate_sources": [
+    "paper"
+   ]
+  }
+ ]
+}

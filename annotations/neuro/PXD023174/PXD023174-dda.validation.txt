@@ -1,0 +1,21 @@
+$ parse_sdrf validate-sdrf -s PXD023174-dda.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+$ sdrf-tools structure PXD023174-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ sdrf-tools rules PXD023174-dda.sdrf.tsv --record evidence/pride.json --files work/files-dda.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ parse_sdrf convert-openms -s PXD023174-dda.sdrf.tsv -t2
+PROCESSING: ../../PXD023174-dda.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[clinical group]', 'characteristics[longitudinal sample]', 'characteristics[pathogen]']
+Conditions (9): dict_keys(['bacterial meningitis', 'Lyme disease', 'normal', 'not available', 'meningitis', 'viral meningitis', 'tick-borne encephalitis', 'viral encephalitis', 'subarachnoid hemorrhage'])
+Files per condition: dict_values([49, 7, 49, 17, 3, 17, 5, 1, 21])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 169 times.
+SUCCESS (WARNINGS=1): ../../PXD023174-dda.sdrf.tsv
+exit=0
