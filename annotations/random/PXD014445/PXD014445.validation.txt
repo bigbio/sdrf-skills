@@ -1,0 +1,53 @@
+$ parse_sdrf validate-sdrf -s PXD014445.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD014445.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD014445.sdrf.tsv -t2
+PROCESSING: PXD014445.sdrf.tsv
+Factor columns: ['factor value[in vitro treatment]', 'factor value[incubation temperature]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]', 'characteristics[sample material]']
+Conditions (40): dict_keys(['500 uM ATP|37 degree Celsius', '500 uM ATP|41 degree Celsius', '500 uM ATP|44 degree Celsius', '500 uM ATP|47 degree Celsius', '500 uM ATP|50 degree Celsius', '500 uM ATP|53 degree Celsius', '500 uM ATP|56 degree Celsius', '500 uM ATP|59 degree Celsius', '500 uM ATP|63 degree Celsius', '500 uM ATP|67 degree Celsius', '500 nM AKT1 and 500 uM ATP|37 degree Celsius', '500 nM AKT1 and 500 uM ATP|41 degree Celsius', '500 nM AKT1 and 500 uM ATP|44 degree Celsius', '500 nM AKT1 and 500 uM ATP|47 degree Celsius', '500 nM AKT1 and 500 uM ATP|50 degree Celsius', '500 nM AKT1 and 500 uM ATP|53 degree Celsius', '500 nM AKT1 and 500 uM ATP|56 degree Celsius', '500 nM AKT1 and 500 uM ATP|59 degree Celsius', '500 nM AKT1 and 500 uM ATP|63 degree Celsius', '500 nM AKT1 and 500 uM ATP|67 degree Celsius', 'vehicle (AKT1 buffer)|37 degree Celsius', 'vehicle (AKT1 buffer)|41 degree Celsius', 'vehicle (AKT1 buffer)|44 degree Celsius', 'vehicle (AKT1 buffer)|47 degree Celsius', 'vehicle (AKT1 buffer)|50 degree Celsius', 'vehicle (AKT1 buffer)|53 degree Celsius', 'vehicle (AKT1 buffer)|56 degree Celsius', 'vehicle (AKT1 buffer)|59 degree Celsius', 'vehicle (AKT1 buffer)|63 degree Celsius', 'vehicle (AKT1 buffer)|67 degree Celsius', '500 nM AKT1|37 degree Celsius', '500 nM AKT1|41 degree Celsius', '500 nM AKT1|44 degree Celsius', '500 nM AKT1|47 degree Celsius', '500 nM AKT1|50 degree Celsius', '500 nM AKT1|53 degree Celsius', '500 nM AKT1|56 degree Celsius', '500 nM AKT1|59 degree Celsius', '500 nM AKT1|63 degree Celsius', '500 nM AKT1|67 degree Celsius'])
+Files per condition: dict_values([48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 1920 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 1920 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 1920 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1920 times.
+SUCCESS (WARNINGS=4): PXD014445.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD014445.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD014445.sdrf.tsv --record evidence/pride.json --accession PXD014445
+PXD014445: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD014445.evidence.json
+PXD014445.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD014445.sdrf.tsv PXD014445.evidence.json
+Manifest covers every column with a value (29 column(s)).
+
+exit code: 0
+
+$ sdrf-tools review-gate track PXD014445.sdrf.tsv --cwd /home/user/sdrf-skills
+PXD014445.sdrf.tsv
+
+exit code: 0
+
