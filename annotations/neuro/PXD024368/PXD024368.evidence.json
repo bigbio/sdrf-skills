@@ -1,0 +1,423 @@
+{
+  "artifact_sha256": "fba1dbbf536090a56cdf2cc9bbbfc786491d9a1cc64e84117da1fb55ea1c01a8",
+  "schema_version": 1,
+  "artifact": "PXD024368.sdrf.tsv",
+  "dataset": "PXD024368",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD024368"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD024368/files"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1371/journal.pbio.3001166"
+    },
+    {
+      "id": "msf",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/03/PXD024368/PJL_NM_Exosomes_F.msf (AnalysisDefinition, Workflows, WorkflowInputFiles tables, range reads)"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/03/PXD024368/ method blocks of PJL_NM_Exosomes_F1.raw, F12, F23; file headers of all 23 raw files"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-metadata-standard/blob/master/sdrf-proteomics/README.adoc"
+    },
+    {
+      "id": "unimod",
+      "kind": "ontology",
+      "location": "https://www.unimod.org/obo/unimod.obo (records UNIMOD:2086 and UNIMOD:1043)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "source name all rows",
+      "value": "NSC_1-3, EV_1-3, Exosome_1-3",
+      "source_ids": [
+        "msf",
+        "paper"
+      ],
+      "evidence": "Three groups in biological triplicate; numbering within group follows channel order"
+    },
+    {
+      "id": "c2",
+      "location": "characteristics[organism] all rows",
+      "value": "Mus musculus",
+      "source_ids": [
+        "paper",
+        "msf",
+        "pride"
+      ],
+      "evidence": "NSCs from C57BL/6 mice; search against mouse UniProt; PRIDE lists Homo sapiens",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, NSC derivation",
+            "value": "Mus musculus"
+          },
+          {
+            "source_id": "msf",
+            "locator": "search FASTA",
+            "value": "Mus musculus"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organisms",
+            "value": "Homo sapiens"
+          }
+        ],
+        "chosen": "Mus musculus",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Homo sapiens"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c3",
+      "location": "characteristics[organism part] all rows",
+      "value": "postnatal subventricular zone",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "somatic NSCs obtained from the SVZ of 7- to 12-week-old mice"
+    },
+    {
+      "id": "c4",
+      "location": "characteristics[cell type] all rows",
+      "value": "neural stem cell",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "NSC cultures; EVs and exosomes purified from NSC culture supernatant"
+    },
+    {
+      "id": "c5",
+      "location": "characteristics[biological replicate] all rows",
+      "value": "1-3",
+      "source_ids": [
+        "paper",
+        "msf"
+      ],
+      "evidence": "all samples prepared in triplicate (biological replicates)"
+    },
+    {
+      "id": "c6",
+      "location": "characteristics[disease] all rows",
+      "value": "normal",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "wild-type C57BL/6 donor mice, no disease model for the NSCs"
+    },
+    {
+      "id": "c7",
+      "location": "characteristics[developmental stage] all rows",
+      "value": "adult",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "7- to 12-week-old mice"
+    },
+    {
+      "id": "c8",
+      "location": "characteristics[strain or breed] all rows",
+      "value": "C57BL/6",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "C57BL/6 mice (Charles River)"
+    },
+    {
+      "id": "c9",
+      "location": "characteristics[enrichment process] all rows",
+      "value": "not applicable | ultracentrifugation | density gradient centrifugation",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "EVs: ultracentrifugation 100,000 x g; exosomes: continuous sucrose density gradient"
+    },
+    {
+      "id": "c10",
+      "location": "characteristics[sample material] all rows",
+      "value": "whole-cell lysate | total EVs | exosomes",
+      "source_ids": [
+        "paper",
+        "msf"
+      ],
+      "evidence": "msf factor 'Fraction' with options Whole Cell, Vesicular, Exosome"
+    },
+    {
+      "id": "c11",
+      "location": "assay name all rows",
+      "value": "file stem",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "one assay per raw file"
+    },
+    {
+      "id": "c12",
+      "location": "technology type all rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "MS dataset"
+    },
+    {
+      "id": "c13",
+      "location": "comment[data file] all rows",
+      "value": "23 raw files",
+      "source_ids": [
+        "files",
+        "msf"
+      ],
+      "evidence": "all 23 deposited raw files are the input files of the one msf"
+    },
+    {
+      "id": "c14",
+      "location": "comment[sdrf version] all rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "specification version"
+    },
+    {
+      "id": "c15",
+      "location": "comment[sdrf template] all rows",
+      "value": "ms-proteomics, vertebrates",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates for mouse MS data"
+    },
+    {
+      "id": "c16",
+      "location": "comment[sdrf annotation tool] all rows",
+      "value": "sdrf-annotate v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "skill version"
+    },
+    {
+      "id": "c17",
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "data-dependent SPS MS3 method"
+    },
+    {
+      "id": "c18",
+      "location": "comment[instrument] all rows",
+      "value": "Orbitrap Fusion",
+      "source_ids": [
+        "raw",
+        "paper",
+        "pride"
+      ],
+      "evidence": "raw header: Orbitrap Fusion"
+    },
+    {
+      "id": "c19",
+      "location": "comment[cleavage agent details] all rows",
+      "value": "Trypsin",
+      "source_ids": [
+        "paper",
+        "msf"
+      ],
+      "evidence": "tryptic digests (PreOmics iST-NHS kit); search enzyme Trypsin"
+    },
+    {
+      "id": "c20",
+      "location": "comment[label] all rows",
+      "value": "TMT126-TMT131 channels",
+      "source_ids": [
+        "msf"
+      ],
+      "evidence": "Sample/QuanChannel definitions: 126,127N,127C Whole Cell; 128N,128C,129N Vesicular; 129C,130N,130C Exosome; 131 unused (no row)"
+    },
+    {
+      "id": "c21",
+      "location": "comment[fraction identifier] all rows",
+      "value": "1-21, 23, 24",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "pool number in the file name (24 concatenated high-pH fractions; pool 22 not deposited)"
+    },
+    {
+      "id": "c22",
+      "location": "comment[dissociation method] all rows",
+      "value": "collision-induced dissociation",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "MS2 ActivationType CID; MS3 HCD"
+    },
+    {
+      "id": "c23",
+      "location": "comment[ms2 mass analyzer] all rows",
+      "value": "ion trap",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "MS2 Detector Type IonTrap"
+    },
+    {
+      "id": "c24",
+      "location": "comment[fractionation method] all rows",
+      "value": "High-pH reversed-phase chromatography",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "HpRP fractionation"
+    },
+    {
+      "id": "c25",
+      "location": "comment[collision energy] all rows",
+      "value": "35 NCE;65 NCE",
+      "source_ids": [
+        "raw",
+        "paper"
+      ],
+      "evidence": "method block of F1, F12, F23: CID 35, HCD 65; the paper states CID NCE 30, HCD 65",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw",
+            "locator": "F1, F12, F23 method block",
+            "value": "35 NCE;65 NCE"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, mass spectrometry, MS2/MS3",
+            "value": "30 NCE;65 NCE"
+          }
+        ],
+        "chosen": "35 NCE;65 NCE",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "30 NCE;65 NCE"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c26",
+      "location": "comment[precursor mass tolerance] all rows",
+      "value": "10 ppm",
+      "source_ids": [
+        "msf",
+        "paper"
+      ],
+      "evidence": "search setting"
+    },
+    {
+      "id": "c27",
+      "location": "comment[fragment mass tolerance] all rows",
+      "value": "0.6 Da",
+      "source_ids": [
+        "msf",
+        "paper",
+        "pride"
+      ],
+      "evidence": "deposited search uses 0.6 Da; the paper and PRIDE also mention 0.05 Da for HCD-OT experiments, which these CID ion-trap MS2 runs are not"
+    },
+    {
+      "id": "c28",
+      "location": "comment[modification parameters] all rows",
+      "value": "C +113.084064 (UNIMOD:2086) fixed; Oxidation M var; TMT6plex K and N-term fixed",
+      "source_ids": [
+        "msf",
+        "paper",
+        "pride",
+        "unimod"
+      ],
+      "evidence": "Search nodes have a static C modification 'iST-Alkylation (C)' of +113.08406 Da (H(11)C(6)NO). The Proteome Discoverer modification table labels it UnimodAccession 1043, but UNIMOD:1043 is Acetylhypusine (+129.078979 Da, H(11)C(6)NO(2), site K); the Unimod record with this mass, composition and site C is UNIMOD:2086, iST-NHS specific cysteine modification. Paper and PRIDE say carbamidomethyl",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "msf",
+            "locator": "StaticModification C",
+            "value": "C +113.084064 (UNIMOD:2086) fixed; Oxidation M var; TMT6plex K and N-term fixed"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Data analysis",
+            "value": "Carbamidomethyl (C)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "dataProcessingProtocol",
+            "value": "Carbamidomethyl (C)"
+          }
+        ],
+        "chosen": "C +113.084064 (UNIMOD:2086) fixed; Oxidation M var; TMT6plex K and N-term fixed",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Carbamidomethyl (C)"
+          },
+          {
+            "source_id": "pride",
+            "value": "Carbamidomethyl (C)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c29",
+      "location": "factor value[sample material] all rows",
+      "value": "mirrors characteristics[sample material]",
+      "source_ids": [
+        "msf"
+      ],
+      "evidence": "msf study factor"
+    },
+    {
+      "id": "c30",
+      "location": "comment[acquisition date] all rows",
+      "value": "2018-05-01 to 2018-06-01, per run",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "file header creation time of each of the 23 raw files"
+    }
+  ],
+  "limitations": [
+    "Replicate numbers within a group follow channel order.",
+    "The deposited search labels the +113.084 Da cysteine modification with UnimodAccession 1043 (Acetylhypusine, a different mass and site); the SDRF uses UNIMOD:2086, which matches the applied mass. UNIMOD:2086 is in unimod.obo but may not resolve in OLS.",
+    "Sex of the donor mice not stated.",
+    "PRIDE organism (Homo sapiens) contradicts the paper and search database.",
+    "S1 Data and other PLOS supplements were not opened; the channel map comes from the deposited msf."
+  ]
+}
