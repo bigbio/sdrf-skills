@@ -1,0 +1,52 @@
+$ parse_sdrf validate-sdrf -s PXD037497.sdrf.tsv -t ms-proteomics -t invertebrates
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: N2 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD037497.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD037497.sdrf.tsv -t2
+PROCESSING: PXD037497.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]']
+Conditions (5): dict_keys(['hecd-1 mutant', 'ubr-5(mj638)', 'wild type', 'snfc-5(mj633); swsn-1(ku355)', 'ubr-5(mj638); snfc-5(mj633); swsn-1(ku355)'])
+Files per condition: dict_values([4, 4, 8, 4, 4])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 24 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=2): PXD037497.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD037497.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD037497.sdrf.tsv --record evidence/pride.json --accession PXD037497
+PXD037497: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD037497.evidence.json
+PXD037497.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 0
+
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD037497.sdrf.tsv PXD037497.evidence.json
+Manifest covers every column with a value (22 column(s)).
+
+exit code: 0
+
+$ sdrf-tools review-gate track PXD037497.sdrf.tsv --cwd /home/user/sdrf-skills
+PXD037497.sdrf.tsv
+
+exit code: 0
+
