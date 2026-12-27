@@ -1,0 +1,34 @@
+$ parse_sdrf validate-sdrf -s PXD029475-cdifficile.sdrf.tsv -t ms-proteomics --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+
+exit code: 0
+
+$ sdrf-tools structure PXD029475-cdifficile.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ rm -rf work/openms && mkdir -p work/openms && cd work/openms && parse_sdrf convert-openms -s ../../PXD029475-cdifficile.sdrf.tsv -t2
+PROCESSING: ../../PXD029475-cdifficile.sdrf.tsv
+Factor columns: ['factor value[growth phase]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[strain or breed]']
+Conditions (3): dict_keys(['mid-exponential phase', 'early stationary phase', 'late stationary phase'])
+Files per condition: dict_values([6, 6, 6])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 18 times.
+SUCCESS (WARNINGS=1): ../../PXD029475-cdifficile.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD029475-cdifficile.sdrf.tsv --record evidence/pride.json --accession PXD029475
+PXD029475: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools rules PXD029475-cdifficile.sdrf.tsv --record evidence/pride.json --files work/files-cdifficile.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+

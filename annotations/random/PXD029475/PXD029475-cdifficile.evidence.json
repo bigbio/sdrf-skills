@@ -1,0 +1,405 @@
+{
+  "artifact_sha256": "3827e0157b29eef5e3f63ba7450f2d47926692f8921e2d591c8696f3f016a9b9",
+  "schema_version": 1,
+  "artifact": "PXD029475-cdifficile.sdrf.tsv",
+  "dataset": "PXD029475",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD029475"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1128/msphere.00911-21"
+    },
+    {
+      "id": "header",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD029475/L20192000804d.raw"
+    },
+    {
+      "id": "figS1",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8730811.1/msphere.00911-21-sf001.pdf"
+    },
+    {
+      "id": "tableS1",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8730811.1/msphere.00911-21-st001.xlsx"
+    },
+    {
+      "id": "sites",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD029475/Phospho__STY_Sites.txt"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name all rows",
+      "value": "Cdiff_X.Y (X culture, Y time point)",
+      "source_ids": [
+        "header",
+        "tableS1"
+      ],
+      "evidence": "Naming of the deposited search and Table S1",
+      "id": "c1"
+    },
+    {
+      "location": "characteristics[organism] all rows",
+      "value": "Clostridioides difficile 630",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "C. difficile 630 derivative",
+      "id": "c2"
+    },
+    {
+      "location": "characteristics[strain or breed] all rows",
+      "value": "630Δerm",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods, cell culture",
+      "id": "c3"
+    },
+    {
+      "location": "characteristics[organism part] all rows",
+      "value": "not applicable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Bacterial culture",
+      "id": "c4"
+    },
+    {
+      "location": "characteristics[cell type] all rows",
+      "value": "not applicable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Bacterium",
+      "id": "c5"
+    },
+    {
+      "location": "characteristics[disease] all rows",
+      "value": "not applicable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Bacterial culture",
+      "id": "c6"
+    },
+    {
+      "location": "characteristics[biological replicate] all rows",
+      "value": "culture 1-3",
+      "source_ids": [
+        "header",
+        "tableS1",
+        "sites"
+      ],
+      "evidence": "X of Culture X.Y is the biological replicate (Table S1 legend)",
+      "id": "c7"
+    },
+    {
+      "location": "characteristics[growth phase] all rows",
+      "value": "mid-exponential / early stationary / late stationary phase (Y=1/2/3)",
+      "source_ids": [
+        "header",
+        "sites",
+        "tableS1",
+        "figS1",
+        "paper"
+      ],
+      "evidence": "Sample number in the RAW header gives X.Y for 750-803; 804 is resolved from the deposited search table; Table S1 legend defines Y",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "header",
+            "value": "L20192000804d/e: Cdiff 3.1 A 12.1 mg"
+          },
+          {
+            "source_id": "sites",
+            "value": "L20192000804d/e belong to experiment Culture 3.3"
+          }
+        ],
+        "chosen": "mid-exponential / early stationary / late stationary phase (Y=1/2/3)",
+        "rejected": [
+          {
+            "source_id": "header",
+            "value": "L20192000804d/e: Cdiff 3.1 A 12.1 mg"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "Nine samples need one 3.3; headers give 802 and 804 both as 3.1. In Phospho (STY)Sites.txt every site whose Best score raw file is 804d/e has its Score equal to Score Culture 3.3; 802d/e match 3.1"
+      },
+      "id": "c8"
+    },
+    {
+      "location": "characteristics[sampling time] all rows",
+      "value": "3.25 / 5.25 / 24 hour",
+      "source_ids": [
+        "paper",
+        "figS1"
+      ],
+      "evidence": "Hours post inoculation per time point",
+      "id": "c9"
+    },
+    {
+      "location": "factor value[growth phase] all rows",
+      "value": "as characteristics[growth phase]",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Compared variable",
+      "id": "c10"
+    },
+    {
+      "location": "characteristics[enrichment process] all rows",
+      "value": "enrichment of phosphorylated protein",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "IMAC phosphopeptide enrichment of every sample",
+      "id": "c11"
+    },
+    {
+      "location": "assay name all rows",
+      "value": "one per run",
+      "source_ids": [
+        "header"
+      ],
+      "evidence": "Generated",
+      "id": "c12"
+    },
+    {
+      "location": "technology type all rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "LC-MS/MS",
+      "id": "c13"
+    },
+    {
+      "location": "comment[technical replicate] all rows",
+      "value": "1-2 by file letter order (a/b, d/e, f/g)",
+      "source_ids": [
+        "header",
+        "paper"
+      ],
+      "evidence": "Each sample injected in duplicate; identical header description",
+      "id": "c14"
+    },
+    {
+      "location": "comment[fraction identifier] all rows",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The single IMAC peak fraction per sample; no fractionation",
+      "id": "c15"
+    },
+    {
+      "location": "comment[label] all rows",
+      "value": "label free sample",
+      "source_ids": [
+        "paper",
+        "sites"
+      ],
+      "evidence": "Label-free",
+      "id": "c16"
+    },
+    {
+      "location": "comment[data file] all rows",
+      "value": "PRIDE raw files",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "File list",
+      "id": "c17"
+    },
+    {
+      "location": "comment[sdrf template] all rows",
+      "value": "templates applied",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Annotation",
+      "id": "c18"
+    },
+    {
+      "location": "comment[sdrf version] all rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Format version",
+      "id": "c19"
+    },
+    {
+      "location": "comment[sdrf annotation tool] all rows",
+      "value": "NT=sdrf-skills;VV=v0.3.0",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Tool",
+      "id": "c20"
+    },
+    {
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "paper",
+        "header"
+      ],
+      "evidence": "Data-dependent MS/MS with 3 s cycle",
+      "id": "c21"
+    },
+    {
+      "location": "comment[instrument] all rows",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "paper",
+        "header"
+      ],
+      "evidence": "Lumos",
+      "id": "c22"
+    },
+    {
+      "location": "comment[cleavage agent details] all rows",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Trypsin, two missed cleavages",
+      "id": "c23"
+    },
+    {
+      "location": "comment[modification parameters] all rows",
+      "value": "Carbamidomethyl C fixed; Phospho STY, Oxidation M, Acetyl protein N-term variable",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "MaxQuant settings",
+      "id": "c24"
+    },
+    {
+      "location": "comment[precursor mass tolerance] all rows",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "MS1 tolerance",
+      "id": "c25"
+    },
+    {
+      "location": "comment[fragment mass tolerance] all rows",
+      "value": "20 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "MS2 tolerance",
+      "id": "c26"
+    },
+    {
+      "location": "comment[dissociation method] all rows",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "paper",
+        "header"
+      ],
+      "evidence": "HCD",
+      "id": "c27"
+    },
+    {
+      "location": "comment[collision energy] all rows",
+      "value": "32% NCE",
+      "source_ids": [
+        "header",
+        "paper"
+      ],
+      "evidence": "Embedded method Collision Energy (%) = 32",
+      "id": "c28"
+    },
+    {
+      "location": "comment[ms2 mass analyzer] all rows",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "paper",
+        "header"
+      ],
+      "evidence": "MS2 recorded in the Orbitrap",
+      "id": "c29"
+    },
+    {
+      "location": "comment[ms1 scan range] all rows",
+      "value": "400m/z-1500m/z",
+      "source_ids": [
+        "header",
+        "paper"
+      ],
+      "evidence": "Embedded method scan range",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "header",
+            "value": "400-1500"
+          },
+          {
+            "source_id": "paper",
+            "value": "300-1500"
+          }
+        ],
+        "chosen": "400m/z-1500m/z",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "300-1500"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "embedded method of the run"
+      },
+      "id": "c30"
+    },
+    {
+      "location": "comment[reduction reagent] all rows",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Lysis buffer TCEP",
+      "id": "c31"
+    },
+    {
+      "location": "comment[alkylation reagent] all rows",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Lysis buffer CAA",
+      "id": "c32"
+    },
+    {
+      "location": "comment[acquisition date] all rows",
+      "value": "per file",
+      "source_ids": [
+        "header"
+      ],
+      "evidence": "Creation time in each RAW header",
+      "id": "c33"
+    }
+  ],
+  "limitations": [
+    "Header protein amounts for culture 3 (12.1, 13.3, 12.1 mg) do not match Supplemental Figure 1 (10.8, 12.1, 10.2 mg)",
+    "Assignment of 804d/e to culture 3 time point 3 relies on the deposited search table, against the header label"
+  ]
+}
