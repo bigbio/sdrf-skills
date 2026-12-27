@@ -1,0 +1,330 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD019257.sdrf.tsv",
+ "dataset": "PXD019257",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD019257"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "https://doi.org/10.1016/j.foodchem.2020.128917"
+  },
+  {
+   "id": "stab",
+   "kind": "publication",
+   "location": "https://europepmc.org/articles/PMC8227015"
+  },
+  {
+   "id": "wiff",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD019257/Chickpea_Albumin_1.wiff"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  },
+  {
+   "id": "wiff-soy",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD019257/Soybean_Glycinin_1.wiff"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Cicer arietinum, Glycine max, Triticum aestivum",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Organisms; file names give the plant of each run"
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "seed",
+   "source_ids": [
+    "pride",
+    "stab"
+   ],
+   "evidence": "Storage proteins extracted from dried crop plant powder; chickpea legumin, gliadins and glycinins are seed storage proteins (inference from the protein classes)"
+  },
+  {
+   "location": "characteristics[protein fraction] all rows",
+   "value": "albumin, globulin, beta-conglycinin, glycinin, gliadin",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "File names of each run"
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "One plant protein preparation per fraction; see uncertainties"
+  },
+  {
+   "location": "source name all rows",
+   "value": "plant_fraction",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "File name stem without replicate number"
+  },
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "File list"
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS"
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Run number suffix _1.._3; see uncertainties"
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "18 .wiff files",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "File list"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "pride",
+    "wiff"
+   ],
+   "evidence": "Protocol: information-dependent acquisition; Analyst IDA method embedded in wiff. PRIDE experiment type says SWATH MS",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "wiff",
+      "locator": "embedded method name",
+      "value": "IDA"
+     },
+     {
+      "source_id": "pride",
+      "locator": "experimentTypes",
+      "value": "SWATH MS"
+     }
+    ],
+    "chosen": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "SWATH MS"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "NT=TripleTOF 6600;AC=MS:1002533",
+   "source_ids": [
+    "wiff",
+    "pride"
+   ],
+   "evidence": "wiff header: TripleTOF 6600"
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Chymotrypsin;AC=MS:1001306",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "Chymotryptic digestion"
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "QTOF with rolling collision energy"
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "stab"
+   ],
+   "evidence": "Standard protocol of the authors (cited to the Food Chemistry paper) uses urea, DTT and IAA for comprehensive profiling of chickpea hydrolysates; applied here to all fractions"
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "stab",
+    "pride"
+   ],
+   "evidence": "Same standard protocol; ProteinPilot search parameter cysteine alkylation"
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "pride",
+    "stab"
+   ],
+   "evidence": "ProteinPilot cysteine alkylation with iodoacetamide"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "No labeling"
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "One run per sample replicate"
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Spec version"
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics, plants",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Plant MS"
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool"
+  },
+  {
+   "location": "factor value[organism] all rows",
+   "value": "mirrors organism",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Compared crops"
+  },
+  {
+   "location": "factor value[protein fraction] all rows",
+   "value": "mirrors protein fraction",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Compared fractions"
+  },
+  {
+   "id": "ms1-long",
+   "location": "comment[ms1 scan range] rows Soybean_Betaconglycinin_1-3, Soybean_Glycinin_1-3, Wheat_Gliadin_1-3",
+   "value": "300m/z-1800m/z",
+   "source_ids": [
+    "wiff-soy",
+    "pride"
+   ],
+   "evidence": "ExperimentHeaderEx stream of each of these 9 wiff files records 300-1800 (acquisition method 2017-07-25_IDA.dam); the PRIDE protocol states 230-1600 for the whole deposit.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "wiff-soy",
+      "locator": "MethodSubtree/.../Experiment0/ExperimentHeaderEx, each of the 9 files",
+      "value": "300m/z-1800m/z"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sample processing protocol",
+      "value": "230m/z-1600m/z"
+     }
+    ],
+    "chosen": "300m/z-1800m/z",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "230m/z-1600m/z"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The method stored in each run outranks the deposit-wide protocol."
+   }
+  },
+  {
+   "id": "ms1-short",
+   "location": "comment[ms1 scan range] rows Chickpea_Albumin_1-3, Chickpea_Globulin_1-3, Wheat_Globulin_1-3",
+   "value": "230m/z-1600m/z",
+   "source_ids": [
+    "wiff",
+    "pride"
+   ],
+   "evidence": "ExperimentHeaderEx stream of each of these 9 wiff files records 230-1600 (method 2017-06-30_IDA_Mb-230-1600); PRIDE protocol states 230-1600."
+  }
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[technical replicate]",
+   "reason": "No source says whether the three runs per fraction are repeated digestions or repeated injections; they are recorded as replicates of one preparation",
+   "candidate_sources": [
+    "abstract",
+    "pride"
+   ]
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "Seed is inferred from the storage protein classes; sources say dried crop plant powder",
+   "candidate_sources": [
+    "abstract"
+   ]
+  }
+ ],
+ "limitations": [
+  "The primary publication (Food Chemistry 2021) is closed; only its abstract and a later open paper by the same authors were read.",
+  "Reduction and alkylation reagents come from the later paper's description of the standard protocol.",
+  "ProteinPilot 'biological modifications' cannot be listed; only the alkylation is given as a modification parameter.",
+  "Search tolerances are not reported (ProteinPilot); convert-openms cannot read 'not available' tolerances.",
+  "Each .wiff has a companion .wiff.scan (named .scan for the beta-conglycinin runs) that is not recorded in comment[associated data file] because build rejects the column.",
+  "The 200-500 MB .group and .xlsx search outputs were not opened.",
+  "Cultivar, growth condition and developmental stage are not reported."
+ ],
+ "unavailable": [
+  {
+   "location": "https://doi.org/10.1016/j.foodchem.2020.128917",
+   "reason": "paywall",
+   "fallback": "stab"
+  }
+ ],
+ "artifact_sha256": "a3ce5b7a168e306e6eaf43cfd4d6e02ee493d41ecea1b2e3601a82f0d95fd832"
+}
