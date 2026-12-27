@@ -1,0 +1,52 @@
+$ parse_sdrf validate-sdrf -s PXD029738-dda.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+
+$ sdrf-tools structure PXD029738-dda.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD029738-dda.sdrf.tsv -t2
+PROCESSING: ../../PXD029738-dda.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[mass]']
+Conditions (1): dict_keys(['Homo sapiens|kidney|not available|1|normal|not available|female|not applicable|HEK293T|CVCL_0063|HEK293T|not available'])
+Files per condition: dict_values([10])
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 10 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 10 times.
+SUCCESS (WARNINGS=2): ../../PXD029738-dda.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools reconcile PXD029738-dda.sdrf.tsv --record evidence/pride.json --accession PXD029738
+PXD029738: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools rules PXD029738-dda.sdrf.tsv --record evidence/pride.json --files work/files-dda.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+$ sdrf-tools check PXD029738-dda.sdrf.tsv
+Hallucination Report: PXD029738-dda.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD029738-dda.evidence.json
+PXD029738-dda.evidence.json: valid evidence-manifest
+conflicts: 1 (1 unresolved: 'characteristics[mass]'); uncertainties: 0
+unavailable: 1 source(s); 0 transient, 1 permanent, 0 unknown
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD029738-dda.sdrf.tsv PXD029738-dda.evidence.json
+Manifest covers every column with a value (24 column(s)).
+exit code: 0
