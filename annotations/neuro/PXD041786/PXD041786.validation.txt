@@ -1,0 +1,29 @@
+$ parse_sdrf validate-sdrf -s PXD041786.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: Fc control in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: ephrin-B2-Fc in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: immunoprecipitation in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: HeLa Flp-In T-REx in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: DMEM in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 7 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+$ sdrf-tools structure PXD041786.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ sdrf-tools reconcile PXD041786.sdrf.tsv --record evidence/pride.json --accession PXD041786
+PXD041786: every annotated value agrees with the deposit record.
+exit=0
+$ sdrf-tools rules PXD041786.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ parse_sdrf convert-openms -s PXD041786.sdrf.tsv -t2
+PROCESSING: PXD041786.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[culture medium]', 'characteristics[genotype]']
+Conditions (2): dict_keys(['Fc control', 'ephrin-B2-Fc'])
+Files per condition: dict_values([2, 2])
+SUCCESS (WARNINGS=0): PXD041786.sdrf.tsv
+exit=0

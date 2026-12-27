@@ -1,0 +1,306 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD041786",
+  "artifact": "PXD041786.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T04:55:11Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb86dc9d",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "1d8b06af6c5473c8384dc3e4b7227dc3864c557b354483ab77675b822a3e1557",
+      "evidence_sha256": "9b9e770e69ff6adb5d5734124d32343df41fb3a374663e86bca5457643e3e2fb"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:32:49Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gce429d6",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "1d8b06af6c5473c8384dc3e4b7227dc3864c557b354483ab77675b822a3e1557",
+      "sha256_after": "1d8b06af6c5473c8384dc3e4b7227dc3864c557b354483ab77675b822a3e1557",
+      "evidence_sha256": "9b9e770e69ff6adb5d5734124d32343df41fb3a374663e86bca5457643e3e2fb",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "745b4a1caf836523fb26eed3040dda664fbf850699092cf72e9cf96e283d50bd",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sampling_time",
+            "location": "characteristics[sampling time] rows 1-4",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "ancestry",
+            "location": "characteristics[ancestry category] rows 1-4",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "cell_line",
+            "location": "characteristics[cell line], [cellosaurus accession], [cellosaurus name] rows 1-4",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "enrichment",
+            "location": "characteristics[enrichment process] rows 1-4",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicate",
+            "location": "comment[technical replicate] (absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T05:39:08Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g2a81eb2",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "1d8b06af6c5473c8384dc3e4b7227dc3864c557b354483ab77675b822a3e1557",
+      "sha256_after": "ac117c4c07f6bf7a7fa1d5a2e734d1421b2c11b7cf3c79671dd94079196c076d",
+      "evidence_sha256": "52f4446ded54d5bf11f08adabd5cedd5d4f5bddebca90f27b2a82e4ba5ff2a0d",
+      "changes": {
+        "columns": [
+          "characteristics[sampling time]",
+          "characteristics[ancestry category]",
+          "characteristics[cell line]",
+          "characteristics[cellosaurus accession]",
+          "characteristics[cellosaurus name]",
+          "comment[technical replicate]"
+        ],
+        "cells_changed": 24,
+        "runs": [
+          "OF_20171218_KAN_05.raw",
+          "OF_20171218_KAN_06.raw",
+          "OF_20171218_KAN_07.raw",
+          "OF_20171218_KAN_08.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[sampling time]",
+            "from": "15 min",
+            "to": "15 minute",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "sampling-time"
+            }
+          },
+          {
+            "column": "characteristics[ancestry category]",
+            "from": "not available",
+            "to": "African American",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "ancestry"
+            }
+          },
+          {
+            "column": "characteristics[cell line]",
+            "from": "HeLa",
+            "to": "HeLa Flp-In T-REx",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "cell-line"
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus accession]",
+            "from": "CVCL_0030",
+            "to": "CVCL_C4ET",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "cvcl"
+            }
+          },
+          {
+            "column": "characteristics[cellosaurus name]",
+            "from": "HeLa",
+            "to": "HeLa Flp-In T-REx",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "cvcl-name"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "header": true,
+            "from": null,
+            "to": "comment[technical replicate]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "tech-rep"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 4
+              },
+              "claim": "tech-rep"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "rejected"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "ac117c4c07f6bf7a7fa1d5a2e734d1421b2c11b7cf3c79671dd94079196c076d",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9286,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.9167,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.7333,
+          "reserved.not_available": 0.0
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "2e88087af3bd06e56223a3ce4d194e1cce3044ea70382614815d1878b546ee91",
+        "evidence_sha256": "52f4446ded54d5bf11f08adabd5cedd5d4f5bddebca90f27b2a82e4ba5ff2a0d"
+      },
+      "note": "Round-1 repair. 1:3 rejected: immunoprecipitation kept knowingly; the paper uses anti-FLAG immunoprecipitation and the only listed alternative (sample enrichment) is less specific."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:55:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gaa87944",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "ac117c4c07f6bf7a7fa1d5a2e734d1421b2c11b7cf3c79671dd94079196c076d",
+      "sha256_after": "ac117c4c07f6bf7a7fa1d5a2e734d1421b2c11b7cf3c79671dd94079196c076d",
+      "evidence_sha256": "52f4446ded54d5bf11f08adabd5cedd5d4f5bddebca90f27b2a82e4ba5ff2a0d",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "6e0a3f0a4807b81c7cd4d783e4950118bc7772eafc8fdfd0fd5f13e8f44ce8b9",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "manifest_source",
+            "location": "evidence claim characteristics[cell type] all rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
