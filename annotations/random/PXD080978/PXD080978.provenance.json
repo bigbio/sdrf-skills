@@ -1,0 +1,337 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD080978",
+  "artifact": "PXD080978.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T17:41:45Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gae0cb62",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "74893d5cb9611843376e1dfebeda01fd767dfcc4e80f157ad9a102790dc8ea57",
+      "evidence_sha256": "e54b8c034273322975b176e0d227590607cc01ff76c52af7a2053bb44bc1419b"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:22:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g75a6b34",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "74893d5cb9611843376e1dfebeda01fd767dfcc4e80f157ad9a102790dc8ea57",
+      "sha256_after": "74893d5cb9611843376e1dfebeda01fd767dfcc4e80f157ad9a102790dc8ea57",
+      "evidence_sha256": "e54b8c034273322975b176e0d227590607cc01ff76c52af7a2053bb44bc1419b",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "82d08b2115eb61cbe7418620c384464e23b0bd33c8d8b523a4ce6627108c0573",
+        "findings": [
+          {
+            "severity": "blocker",
+            "category": "sample_assignment",
+            "location": "characteristics[individual] rows 1-24",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] rows 1-24",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_material",
+            "location": "characteristics[sample material] \"whole cell extract\"; claim-6",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T19:42:24Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7bd02f5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "74893d5cb9611843376e1dfebeda01fd767dfcc4e80f157ad9a102790dc8ea57",
+      "sha256_after": "63324f81cccfbd81cd408ff7ed4bd3e00ab262232392066bf9881c9ab04195a3",
+      "evidence_sha256": "6ee055869dae3ad1665c99a9f8519245955080eac57273c6bb6cb7f269aba239",
+      "changes": {
+        "columns": [
+          "comment[proteomics data acquisition method]",
+          "characteristics[individual]"
+        ],
+        "cells_changed": 48,
+        "runs": [
+          "b023_p004_e001_Nuc_WT_exp1.raw",
+          "b023_p004_e001_Nuc_WT_exp3.raw",
+          "b023_p004_e001_Nuc_WT_stat1.raw",
+          "b023_p004_e001_Nuc_WT_stat3.raw",
+          "b023_p004_e001_Nuc_delta9_exp1.raw",
+          "b023_p004_e001_Nuc_delta9_exp3.raw",
+          "b023_p004_e001_Nuc_delta9_stat1.raw",
+          "b023_p004_e001_Nuc_delta9_stat3.raw",
+          "b023_p004_e001_Top_WT_exp1.raw",
+          "b023_p004_e001_Top_WT_exp3.raw",
+          "b023_p004_e001_Top_WT_stat1.raw",
+          "b023_p004_e001_Top_WT_stat3.raw",
+          "b023_p004_e001_Top_delta9_exp1.raw",
+          "b023_p004_e001_Top_delta9_exp3.raw",
+          "b023_p004_e001_Top_delta9_stat1.raw",
+          "b023_p004_e001_Top_delta9_stat3.raw",
+          "b023_p004_e001_WCE_WT_exp1.raw",
+          "b023_p004_e001_WCE_WT_exp3.raw",
+          "b023_p004_e001_WCE_WT_stat1.raw",
+          "b023_p004_e001_WCE_WT_stat3.raw",
+          "b023_p004_e001_WCE_delta9_exp1.raw",
+          "b023_p004_e001_WCE_delta9_exp3.raw",
+          "b023_p004_e001_WCE_delta9_stat1.raw",
+          "b023_p004_e001_WCE_delta9_stat3.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": "Data-independent acquisition",
+            "to": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+            "cells": 24,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "claim-16"
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "header": true,
+            "from": "characteristics[individual]",
+            "to": null,
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "pairing of runs by file-name number is an assumption; column removed"
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "WT_exp_culture1",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "b023_p004_e001_Nuc_WT_exp1.raw",
+              "b023_p004_e001_Top_WT_exp1.raw",
+              "b023_p004_e001_WCE_WT_exp1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "pairing of runs by file-name number is an assumption; column removed"
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "WT_exp_culture3",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "b023_p004_e001_Nuc_WT_exp3.raw",
+              "b023_p004_e001_Top_WT_exp3.raw",
+              "b023_p004_e001_WCE_WT_exp3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "pairing of runs by file-name number is an assumption; column removed"
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "WT_stat_culture1",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "b023_p004_e001_Nuc_WT_stat1.raw",
+              "b023_p004_e001_Top_WT_stat1.raw",
+              "b023_p004_e001_WCE_WT_stat1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "pairing of runs by file-name number is an assumption; column removed"
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "WT_stat_culture3",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "b023_p004_e001_Nuc_WT_stat3.raw",
+              "b023_p004_e001_Top_WT_stat3.raw",
+              "b023_p004_e001_WCE_WT_stat3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "pairing of runs by file-name number is an assumption; column removed"
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "dNAP9_exp_culture1",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "b023_p004_e001_Nuc_delta9_exp1.raw",
+              "b023_p004_e001_Top_delta9_exp1.raw",
+              "b023_p004_e001_WCE_delta9_exp1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "pairing of runs by file-name number is an assumption; column removed"
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "dNAP9_exp_culture3",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "b023_p004_e001_Nuc_delta9_exp3.raw",
+              "b023_p004_e001_Top_delta9_exp3.raw",
+              "b023_p004_e001_WCE_delta9_exp3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "pairing of runs by file-name number is an assumption; column removed"
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "dNAP9_stat_culture1",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "b023_p004_e001_Nuc_delta9_stat1.raw",
+              "b023_p004_e001_Top_delta9_stat1.raw",
+              "b023_p004_e001_WCE_delta9_stat1.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "pairing of runs by file-name number is an assumption; column removed"
+            }
+          },
+          {
+            "column": "characteristics[individual]",
+            "from": "dNAP9_stat_culture3",
+            "to": null,
+            "cells": 3,
+            "runs": [
+              "b023_p004_e001_Nuc_delta9_stat3.raw",
+              "b023_p004_e001_Top_delta9_stat3.raw",
+              "b023_p004_e001_WCE_delta9_stat3.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "note": "pairing of runs by file-name number is an assumption; column removed"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Removed characteristics[individual]; added the acquisition accession; WCE value now cites the file names, with a limitation."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:09:17Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g1df622d",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "63324f81cccfbd81cd408ff7ed4bd3e00ab262232392066bf9881c9ab04195a3",
+      "sha256_after": "63324f81cccfbd81cd408ff7ed4bd3e00ab262232392066bf9881c9ab04195a3",
+      "evidence_sha256": "6ee055869dae3ad1665c99a9f8519245955080eac57273c6bb6cb7f269aba239",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "55952d8bf640779d0d920b5d8b350b22f32a2efe0f76e248dfdc7eece8f90643",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "cleavage_agent",
+            "location": "comment[cleavage agent details]",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
