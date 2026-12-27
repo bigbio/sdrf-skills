@@ -1,0 +1,391 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD035249-dia.sdrf.tsv",
+ "dataset": "PXD035249",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD035249 (evidence/pride.json, evidence/files.json)"
+  },
+  {
+   "id": "abstract",
+   "kind": "publication",
+   "location": "evidence/europepmc_abstract.json (PMID 36752121, doi:10.1002/pmic.202200507; abstract only)"
+  },
+  {
+   "id": "samples",
+   "kind": "raw-file",
+   "location": "evidence/sampleinfo/*.xml (SampleInfo.xml inside each .d.zip, range read)"
+  },
+  {
+   "id": "tdf",
+   "kind": "raw-file",
+   "location": "analysis.tdf inside AD_A6 DIA, AD_A6 PRM and FN01 .d.zip (read by range; the large tdf copies were deleted after reading)"
+  },
+  {
+   "id": "prmatrix",
+   "kind": "search-output",
+   "location": "evidence/prmatrix/DIANN_AD_Control_MBR.pr_matrix.tsv (PRIDE file DIANN_AD_Control_MBR.pr_matrix.tsv)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "source name all rows",
+   "value": "AD_<id> / Control_<id>",
+   "source_ids": [
+    "pride",
+    "samples"
+   ],
+   "evidence": "Sample labels of the run names and SampleInfo SampleID: 15 AD and 19 controls, matching the PRIDE description"
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[individual] all rows",
+   "value": "the source name",
+   "source_ids": [
+    "pride",
+    "samples"
+   ],
+   "evidence": "One CSF sample per person label"
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[disease] rows of AD_* sources",
+   "value": "Alzheimer disease",
+   "source_ids": [
+    "pride",
+    "samples"
+   ],
+   "evidence": "Runs labelled AD; PRIDE: 15 AD patients; MONDO:0004975"
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[disease] rows of Control_* sources",
+   "value": "normal",
+   "source_ids": [
+    "pride",
+    "samples"
+   ],
+   "evidence": "Runs labelled Control; PRIDE: 19 controls; PATO:0000461"
+  },
+  {
+   "id": "c5",
+   "location": "factor value[disease] all rows",
+   "value": "mirrors characteristics[disease]",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "AD versus control is the study comparison"
+  },
+  {
+   "id": "c6",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-15 within Alzheimer disease, 1-19 within normal",
+   "source_ids": [
+    "pride",
+    "samples"
+   ],
+   "evidence": "Each AD_<id>/Control_<id> label is a different person (PRIDE: 15 AD patients, 19 controls); numbered in label order within each disease group, identically in the dia and prm files"
+  },
+  {
+   "id": "c7",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Unfractionated individual samples"
+  },
+  {
+   "id": "c8",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl(C) fixed; Oxidation(M), Acetyl(protein N-term) variable",
+   "source_ids": [
+    "pride",
+    "prmatrix"
+   ],
+   "evidence": "PRIDE data processing protocol (library search); DIA-NN precursor matrix Modified.Sequence holds only UniMod:4 (C), UniMod:35 (M) and UniMod:1 (N-terminal)"
+  },
+  {
+   "id": "c9",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=diaPASEF;AC=PRIDE:0000650",
+   "source_ids": [
+    "pride",
+    "samples",
+    "tdf"
+   ],
+   "evidence": "diaPASEF; method Standard_Pasef_DIA_150ms_450_1090Th.m"
+  },
+  {
+   "id": "c10",
+   "location": "comment[scan window lower limit] all rows",
+   "value": "450",
+   "source_ids": [
+    "tdf",
+    "samples",
+    "pride"
+   ],
+   "evidence": "DIA windows 20 m/z wide centred 460-1080; method name 450_1090Th",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "tdf",
+      "locator": "DiaFrameMsMsWindows",
+      "value": "450"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sampleProcessingProtocol",
+      "value": "400"
+     }
+    ],
+    "chosen": "450",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "400"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "c11",
+   "location": "comment[scan window upper limit] all rows",
+   "value": "1090",
+   "source_ids": [
+    "tdf",
+    "samples",
+    "pride"
+   ],
+   "evidence": "As above",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "tdf",
+      "locator": "DiaFrameMsMsWindows",
+      "value": "1090"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sampleProcessingProtocol",
+      "value": "1200"
+     }
+    ],
+    "chosen": "1090",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "1200"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "c12",
+   "location": "comment[isolation window width] all rows",
+   "value": "20",
+   "source_ids": [
+    "tdf",
+    "pride"
+   ],
+   "evidence": "DiaFrameMsMsWindows IsolationWidth 20.0 (AD_A6 DIA run)"
+  },
+  {
+   "id": "c13",
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organisms"
+  },
+  {
+   "id": "c14",
+   "location": "characteristics[organism part] all rows",
+   "value": "cerebrospinal fluid",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "UBERON:0001359"
+  },
+  {
+   "id": "c15",
+   "location": "characteristics[cell type] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Cell-free body fluid"
+  },
+  {
+   "id": "c16",
+   "location": "characteristics[age] all rows",
+   "value": "not available",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "Not reported in the record or abstract; full text not accessible"
+  },
+  {
+   "id": "c17",
+   "location": "characteristics[sex] all rows",
+   "value": "not available",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "Not reported in the record or abstract; full text not accessible"
+  },
+  {
+   "id": "c18",
+   "location": "characteristics[developmental stage] all rows",
+   "value": "not available",
+   "source_ids": [
+    "pride",
+    "abstract"
+   ],
+   "evidence": "Not reported in the record or abstract; full text not accessible"
+  },
+  {
+   "id": "c19",
+   "location": "assay name all rows",
+   "value": "run file stem",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Run file names"
+  },
+  {
+   "id": "c20",
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS proteomics"
+  },
+  {
+   "id": "c21",
+   "location": "comment[technical replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "samples"
+   ],
+   "evidence": "One injection per sample and method"
+  },
+  {
+   "id": "c22",
+   "location": "comment[data file] all rows",
+   "value": "deposited .d.zip names",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE file list"
+  },
+  {
+   "id": "c23",
+   "location": "comment[instrument] all rows",
+   "value": "NT=timsTOF Pro;AC=MS:1003005",
+   "source_ids": [
+    "pride",
+    "tdf"
+   ],
+   "evidence": "PRIDE instrument; analysis.tdf InstrumentName timsTof Pro"
+  },
+  {
+   "id": "c24",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Sample processing protocol"
+  },
+  {
+   "id": "c25",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "No labelling step"
+  },
+  {
+   "id": "c26",
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "tdf",
+    "pride"
+   ],
+   "evidence": "PASEF on a timsTOF fragments by CID in the collision cell"
+  },
+  {
+   "id": "c27",
+   "location": "comment[reduction reagent] all rows",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Sample processing protocol"
+  },
+  {
+   "id": "c28",
+   "location": "comment[alkylation reagent] all rows",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Sample processing protocol"
+  },
+  {
+   "id": "c29",
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "NT=time-of-flight;AC=MS:1000084",
+   "source_ids": [
+    "tdf",
+    "pride"
+   ],
+   "evidence": "timsTOF Pro"
+  },
+  {
+   "id": "c30",
+   "location": "comment[acquisition date] all rows",
+   "value": "per run",
+   "source_ids": [
+    "samples"
+   ],
+   "evidence": "AnalysisHeader CreationDateTime of each SampleInfo.xml"
+  }
+ ],
+ "limitations": [
+  "The paper (doi:10.1002/pmic.202200507) is closed access; age, sex and library donor details may be in it or its supplement",
+  "No precursor or fragment tolerance is reported; no tolerance columns",
+  "Collision energy is ramped with ion mobility; column left out",
+  "analysis.tdf was read for one DIA, one PRM and one library run; method names come from SampleInfo.xml of every run",
+  "parse_sdrf was run with --use_ols_cache_only",
+  "DDA library, diaPASEF and prm-PASEF runs are in separate SDRFs; source names are shared between the dia and prm files"
+ ],
+ "uncertainties": [],
+ "unavailable": [
+  {
+   "location": "doi:10.1002/pmic.202200507",
+   "reason": "paywall",
+   "columns": [
+    "characteristics[age]",
+    "characteristics[sex]"
+   ],
+   "fallback": "abstract"
+  }
+ ],
+ "artifact_sha256": "ed7741cd5a624a5f34e24b45aad8ba9de14dc80bce9b3588f5015c65937bcc05"
+}

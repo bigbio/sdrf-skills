@@ -1,0 +1,393 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD068681.sdrf.tsv",
+ "dataset": "PXD068681",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD068681 (evidence/pride.json, evidence/files.json)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/paper_PMC12946155.txt (PMC12946155, doi:10.1093/braincomms/fcag040); evidence/paper.xml Table 1"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "evidence/supplementary_data.pdf (fcag040_supplementary_data.pdf), evidence/supplementary_data.txt"
+  },
+  {
+   "id": "headers",
+   "kind": "raw-file",
+   "location": "evidence/raw_headers/*_HEADER.TXT (_HEADER.TXT inside each .raw.zip, range read)"
+  },
+  {
+   "id": "extern",
+   "kind": "raw-file",
+   "location": "evidence/raw_headers/*_extern.inf and *_INLET.INF (Waters method files inside each .raw.zip)"
+  },
+  {
+   "id": "ids",
+   "kind": "search-output",
+   "location": "evidence/Discovery_MSE_Identifications.txt"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4 (sdrf-tools ols)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "src",
+   "location": "source name all rows",
+   "value": "CSF_<sample ID>_<IP|neat>",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "Sample Description of each _HEADER.TXT reads \"IP #nn | <ID>\" or \"Neat #nn | <ID>\"; one source per preparation of each CSF sample; \"#1148c\" written as 1148c"
+  },
+  {
+   "id": "ind",
+   "location": "characteristics[individual] all rows",
+   "value": "CSF sample ID",
+   "source_ids": [
+    "headers",
+    "paper"
+   ],
+   "evidence": "Sample ID from _HEADER.TXT Sample Description; the same 16 IDs occur in the IP and neat runs"
+  },
+  {
+   "id": "org",
+   "location": "characteristics[organism] all rows",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organisms; human CSF"
+  },
+  {
+   "id": "part",
+   "location": "characteristics[organism part] all rows",
+   "value": "cerebrospinal fluid",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "CSF samples from the St. Göran bipolar project; UBERON:0001359"
+  },
+  {
+   "id": "ct",
+   "location": "characteristics[cell type] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Cell-free fluid and immunoprecipitate from it"
+  },
+  {
+   "id": "mat_ip",
+   "location": "characteristics[sample material] rows with assay name *_IP_*",
+   "value": "apolipoprotein E immunoprecipitate",
+   "source_ids": [
+    "paper",
+    "headers"
+   ],
+   "evidence": "Methods: apoE immunoprecipitated with anti-pan-apoE Dynabeads, bead-bound proteins digested; headers label the runs IP"
+  },
+  {
+   "id": "mat_neat",
+   "location": "characteristics[sample material] rows with assay name *_Neat_*",
+   "value": "neat cerebrospinal fluid",
+   "source_ids": [
+    "paper",
+    "headers"
+   ],
+   "evidence": "Results: untargeted proteomics compared neat CSF with paired IP CSF; headers label the runs Neat"
+  },
+  {
+   "id": "fv",
+   "location": "factor value[sample material] all rows",
+   "value": "mirrors characteristics[sample material]",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "IP versus neat CSF is the comparison of the untargeted proteomics. APOE genotype, the study variable, has no per-sample map"
+  },
+  {
+   "id": "dev",
+   "location": "characteristics[developmental stage] rows of the 15 numeric sample IDs",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: the source study enrols adult patients and healthy controls; Table 1 mean ages 37-41 years"
+  },
+  {
+   "id": "brep",
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1-16 within each sample material group; the same number for the IP and neat preparation of one CSF sample",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "16 distinct sample IDs per arm in the _HEADER.TXT Sample Description; numbered in run order"
+  },
+  {
+   "id": "file",
+   "location": "comment[data file] all rows",
+   "value": "the deposited .raw.zip names",
+   "source_ids": [
+    "pride",
+    "headers"
+   ],
+   "evidence": "32 files of the PRIDE list; Acquired Name in each readable header matches the file name"
+  },
+  {
+   "id": "acq",
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "paper",
+    "extern",
+    "pride"
+   ],
+   "evidence": "Supplement and Methods: positive MSE mode, a data-independent method; written as the parent term in the NT/AC form that dia-acquisition 1.1.0 lists"
+  },
+  {
+   "id": "inst",
+   "location": "comment[instrument] all rows",
+   "value": "NT=SYNAPT G2-Si;AC=MS:1002726",
+   "source_ids": [
+    "headers",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Header Instrument SYNAPTG2-Si#UGA382; paper Synapt-G2-Si; PRIDE says Synapt MS",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "headers",
+      "locator": "_HEADER.TXT Instrument",
+      "value": "SYNAPT G2-Si"
+     },
+     {
+      "source_id": "pride",
+      "locator": "instruments",
+      "value": "Synapt MS"
+     }
+    ],
+    "chosen": "NT=SYNAPT G2-Si;AC=MS:1002726",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Synapt MS"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "id": "enz",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "supp",
+    "pride"
+   ],
+   "evidence": "Supplement: 1 ug LCMS grade trypsin (Promega), 16 h"
+  },
+  {
+   "id": "alk",
+   "location": "comment[alkylation reagent] all rows",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "Supplement: 108 ug iodoacetamide; reduction used dithioerythritol, for which no PRIDE/MS term was found, so the reduction reagent column is left out"
+  },
+  {
+   "id": "lab",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No isotopic or isobaric labeling in the protocol"
+  },
+  {
+   "id": "frac",
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "headers"
+   ],
+   "evidence": "No fractionation; one run per preparation"
+  },
+  {
+   "id": "diss",
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "paper",
+    "extern"
+   ],
+   "evidence": "MSE high-energy function with collision energy ramp 15-40 V in the collision cell of a Q-TOF"
+  },
+  {
+   "id": "mods",
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl(C) fixed; Deamidated(N,Q), Oxidation(W), Gln->pyro-Glu (N-term) variable",
+   "source_ids": [
+    "paper",
+    "supp",
+    "pride"
+   ],
+   "evidence": "Methods and PRIDE data protocol list the Progenesis QI settings; \"pyrrolidone carboxylic acid on the N-terminus\" written as UNIMOD:28 (Gln)"
+  },
+  {
+   "id": "ms2",
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "NT=time-of-flight;AC=MS:1000084",
+   "source_ids": [
+    "extern",
+    "paper"
+   ],
+   "evidence": "extern.inf: TOF functions; Synapt G2-Si"
+  },
+  {
+   "id": "date",
+   "location": "comment[acquisition date] all rows except Neat_07",
+   "value": "per run, 2022-03-10 to 2022-03-12",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "Acquired Date of each readable _HEADER.TXT"
+  },
+  {
+   "id": "date7",
+   "location": "comment[acquisition date] row Neat_07",
+   "value": "not available",
+   "source_ids": [
+    "headers"
+   ],
+   "evidence": "Neat_07 zip is unreadable"
+  },
+  {
+   "id": "lo",
+   "location": "comment[scan window lower limit] all rows",
+   "value": "50",
+   "source_ids": [
+    "extern",
+    "paper"
+   ],
+   "evidence": "Acquisition start mass 50.000; m/z range 50-2000"
+  },
+  {
+   "id": "hi",
+   "location": "comment[scan window upper limit] all rows",
+   "value": "2000",
+   "source_ids": [
+    "extern",
+    "paper"
+   ],
+   "evidence": "Acquisition end mass 2000.000"
+  },
+  {
+   "id": "iso",
+   "location": "comment[isolation window width] all rows",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "MSE applies no precursor isolation"
+  },
+  {
+   "id": "ttype",
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "LC-MS bottom-up proteomics"
+  },
+  {
+   "id": "assay",
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Run file names"
+  },
+  {
+   "id": "spike_ip",
+   "location": "characteristics[spiked compound] rows with assay name *_IP_*",
+   "value": "CT=protein;QY=75 ng;CN=yeast enolase 1 (ENO1);AC=P00924",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "Supplement, Digestion: 20 ul digest buffer containing 3.75 ng/ul whole protein ENO1 (yeast enolase) added to the beads (75 ng). P00924 is the yeast enolase 1 accession used in the sdrf-skills fix patterns; the supplement gives no accession"
+  },
+  {
+   "id": "spike_neat",
+   "location": "characteristics[spiked compound] rows with assay name *_Neat_*",
+   "value": "not available",
+   "source_ids": [
+    "supp"
+   ],
+   "evidence": "The supplement describes digestion of the immunoprecipitate only; whether neat CSF was spiked is not stated"
+  },
+  {
+   "id": "trep",
+   "location": "comment[technical replicate] all rows",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "headers"
+   ],
+   "evidence": "One deposited run per preparation"
+  }
+ ],
+ "limitations": [
+  "APOE genotype (E3E3 n=5, E3E4 n=4, E4E4 n=5), bipolar/control diagnostic group, age and sex are reported only per group (paper Table 1); no per-sample map was found, so disease, age and sex are not available and genotype has no column",
+  "The paper analyses 14 of 15 selected samples (one genotype-discordant sample excluded); which of the 15 numeric IDs was excluded is not stated, and all are retained",
+  "The 16th sample, #1148c, is not described in the paper or PRIDE; its role (control, pool or development sample) is unknown, so no developmental stage is given",
+  "JH_20220310_APOE_Screening_Neat_07.raw.zip could not be read: sampled byte ranges (start, end, three interior) are all zero bytes. Its sample ID (1013840) is taken from the run number, which matches the header ID for the other 15 IP/neat pairs",
+  "No precursor or fragment tolerance is reported (Progenesis QI Ion Accounting); no tolerance columns",
+  "Collision energy (low 4 V, high ramp 15-40 V) is in volts, which the column pattern (NCE or eV) does not take; column left out",
+  "parse_sdrf was run with --use_ols_cache_only",
+  "Methods and supplement describe digestion only for the bead-bound immunoprecipitate; digestion (trypsin), alkylation (iodoacetamide) and search settings on the neat CSF rows are assumed to be the same, and are not stated for them",
+  "The paper links https://panoramaweb.org/APOE_IP_CSF.url and https://github.com/jchallqvist/mrmIntegrate; neither was opened (sources were restricted to PRIDE and publications), so they might hold per-sample APOE genotype or diagnosis"
+ ],
+ "uncertainties": [
+  {
+   "column": "source name",
+   "reason": "Neat_07 sample ID inferred from the run number (file unreadable)",
+   "candidate_sources": [
+    "authors"
+   ]
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "\"Pyrrolidone carboxylic acid on the N-terminus\" could also include pyro-Glu from Glu (UNIMOD:27)",
+   "candidate_sources": [
+    "authors",
+    "Progenesis QI settings"
+   ]
+  },
+  {
+   "column": "characteristics[spiked compound]",
+   "reason": "Spike is reported for the IP digestion only; neat rows are not available; UniProt accession P00924 is not given in the supplement",
+   "candidate_sources": [
+    "authors"
+   ]
+  }
+ ],
+ "artifact_sha256": "5b72f60f457d3812dd840b2eefd779f0c1950f4a6823bfb9d0dcacf2f68ea9f6"
+}

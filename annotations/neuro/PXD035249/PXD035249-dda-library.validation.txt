@@ -1,0 +1,28 @@
+--- round 2026-12-27T01:38:42Z
+$ parse_sdrf validate-sdrf -s PXD035249-dda-library.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD035249-dda-library.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD035249-dda-library.sdrf.tsv -t2
+PROCESSING: ../../PXD035249-dda-library.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (1): dict_keys(['Homo sapiens|cerebrospinal fluid|not applicable|1|not available|not available|not available|not available|not available'])
+Files per condition: dict_values([24])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 24 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 24 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 24 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+SUCCESS (WARNINGS=4): ../../PXD035249-dda-library.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD035249-dda-library.sdrf.tsv --record evidence/pride.json --files work/files_dda.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD035249-dda-library.sdrf.tsv --record evidence/pride.json --accession PXD035249
+PXD035249: every annotated value agrees with the deposit record.
+exit 0

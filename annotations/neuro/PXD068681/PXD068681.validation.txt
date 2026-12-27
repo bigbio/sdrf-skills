@@ -1,0 +1,54 @@
+--- round 2026-12-26T23:13:58Z
+$ parse_sdrf validate-sdrf -s PXD068681.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+Most seems to be fine. There were only warnings.
+exit 0
+$ sdrf-tools structure PXD068681.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2
+PROCESSING: ../../PXD068681.sdrf.tsv
+Factor columns: ['factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (2): dict_keys(['apolipoprotein E immunoprecipitate', 'neat cerebrospinal fluid'])
+Files per condition: dict_values([16, 16])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 32 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 32 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 32 times.
+SUCCESS (WARNINGS=3): ../../PXD068681.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD068681.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD068681.sdrf.tsv --record evidence/pride.json --accession PXD068681
+PXD068681: every annotated value agrees with the deposit record.
+exit 0
+--- round 2026-12-27T04:48:29Z
+$ parse_sdrf validate-sdrf -s PXD068681.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD068681.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -t2
+PROCESSING: ../../PXD068681.sdrf.tsv
+Factor columns: ['factor value[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[spiked compound]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (2): dict_keys(['apolipoprotein E immunoprecipitate', 'neat cerebrospinal fluid'])
+Files per condition: dict_values([16, 16])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 32 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 32 times.
+SUCCESS (WARNINGS=2): ../../PXD068681.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD068681.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD068681.sdrf.tsv --record evidence/pride.json --accession PXD068681
+PXD068681: every annotated value agrees with the deposit record.
+exit 0

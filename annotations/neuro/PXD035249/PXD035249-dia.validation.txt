@@ -1,0 +1,51 @@
+--- round 2026-12-27T01:38:42Z
+$ parse_sdrf validate-sdrf -s PXD035249-dia.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Accession 'pride:0000650' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD035249-dia.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+NOTE: parse_sdrf convert-openms was NOT run: it was still queued behind the shared 2-job limit when stopped.
+$ sdrf-tools rules PXD035249-dia.sdrf.tsv --record evidence/pride.json --files work/files_dia.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD035249-dia.sdrf.tsv --record evidence/pride.json --accession PXD035249
+PXD035249: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 19 of 34 run names mark a control arm, but every row asserts 'Alzheimer disease'  [Control_A1_CSF_DIA_Slot1-10_1_1638.d]
+  BLOCKER  acquisition_contradicted_by_run_name (comment[proteomics data acquisition method]): 34 of 34 rows say 'diaPASEF' while the run name says 'Data-independent acquisition'  [AD_A6_CSF_DIA_Slot1-21_1_1656.d]
+exit 1
+--- round 2026-12-27T04:37:26Z
+$ parse_sdrf validate-sdrf -s PXD035249-dia.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Accession 'pride:0000650' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD035249-dia.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD035249-dia.sdrf.tsv -t2
+PROCESSING: ../../PXD035249-dia.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (2): dict_keys(['Alzheimer disease', 'normal'])
+Files per condition: dict_values([15, 19])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 34 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 34 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 34 times.
+SUCCESS (WARNINGS=3): ../../PXD035249-dia.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD035249-dia.sdrf.tsv --record evidence/pride.json --files work/files_dia.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD035249-dia.sdrf.tsv --record evidence/pride.json --accession PXD035249
+PXD035249: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 19 of 34 run names mark a control arm, but every row asserts 'Alzheimer disease'  [Control_A1_CSF_DIA_Slot1-10_1_1638.d]
+  BLOCKER  acquisition_contradicted_by_run_name (comment[proteomics data acquisition method]): 34 of 34 rows say 'diaPASEF' while the run name says 'Data-independent acquisition'  [AD_A6_CSF_DIA_Slot1-21_1_1656.d]
+exit 1
+COMMENT: both reconcile BLOCKER lines are false positives. disease_on_control_runs: the 15 AD_* rows say Alzheimer disease and the 19 Control_* rows say normal (checked row by row against the run names). acquisition_contradicted_by_run_name: diaPASEF is a data-independent method, so it agrees with "DIA" in the run name.

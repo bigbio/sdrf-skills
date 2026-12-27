@@ -1,0 +1,682 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD068681",
+  "artifact": "PXD068681.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T23:28:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gf966fe2",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "f0cbd76562637b017c1c04be15d5f3d5406020083f55aa2a7ac6c18f235e034d",
+      "evidence_sha256": "54d73b949e25d4391e9f8d9810eaa98c16f5ae5fa052093b9df15d079d25693d",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "f0cbd76562637b017c1c04be15d5f3d5406020083f55aa2a7ac6c18f235e034d",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7546,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.4115,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8182,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0859
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "not run"
+          }
+        },
+        "report_sha256": "1c447f06d965c8153b8184468cd0797b6a0acb4b25468b6b6954c803216e3b1a",
+        "evidence_sha256": "54d73b949e25d4391e9f8d9810eaa98c16f5ae5fa052093b9df15d079d25693d"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T04:25:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gc99002f",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f0cbd76562637b017c1c04be15d5f3d5406020083f55aa2a7ac6c18f235e034d",
+      "sha256_after": "f0cbd76562637b017c1c04be15d5f3d5406020083f55aa2a7ac6c18f235e034d",
+      "evidence_sha256": "54d73b949e25d4391e9f8d9810eaa98c16f5ae5fa052093b9df15d079d25693d",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "a8676cfd2f797e861c0a68bd05a8a5e717e606cd591884f2f322de0248b1cda3",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "design_replicate",
+            "location": "characteristics[biological replicate] rows 1-32",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] rows 1-32; manifest claim acq",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "spiked_compound",
+            "location": "characteristics[spiked compound], IP rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "technical_replicate",
+            "location": "comment[technical replicate]",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "neat_preparation",
+            "location": "evidence manifest limitations",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "linked_repositories",
+            "location": "evidence manifest sources",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_integrity",
+            "location": "comment[data file] row CSF_1013840_neat",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T05:02:38Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g8db167b",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "f0cbd76562637b017c1c04be15d5f3d5406020083f55aa2a7ac6c18f235e034d",
+      "sha256_after": "5b72f60f457d3812dd840b2eefd779f0c1950f4a6823bfb9d0dcacf2f68ea9f6",
+      "evidence_sha256": "0be4465b5a34380eeaf079c2f4ea5fc74f67364992356a9838049a1008e127af",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]",
+          "characteristics[spiked compound]",
+          "comment[technical replicate]",
+          "comment[proteomics data acquisition method]"
+        ],
+        "cells_changed": 126,
+        "runs": [
+          "JH_20220310_APOE_Screening_IP_01.raw.zip",
+          "JH_20220310_APOE_Screening_IP_02.raw.zip",
+          "JH_20220310_APOE_Screening_IP_03.raw.zip",
+          "JH_20220310_APOE_Screening_IP_04.raw.zip",
+          "JH_20220310_APOE_Screening_IP_05.raw.zip",
+          "JH_20220310_APOE_Screening_IP_06.raw.zip",
+          "JH_20220310_APOE_Screening_IP_07.raw.zip",
+          "JH_20220310_APOE_Screening_IP_08.raw.zip",
+          "JH_20220310_APOE_Screening_IP_09.raw.zip",
+          "JH_20220310_APOE_Screening_IP_10.raw.zip",
+          "JH_20220310_APOE_Screening_IP_11.raw.zip",
+          "JH_20220310_APOE_Screening_IP_12.raw.zip",
+          "JH_20220310_APOE_Screening_IP_13.raw.zip",
+          "JH_20220310_APOE_Screening_IP_14.raw.zip",
+          "JH_20220310_APOE_Screening_IP_15.raw.zip",
+          "JH_20220310_APOE_Screening_IP_16.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_01.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_02.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_03.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_04.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_05.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_06.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_07.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_08.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_09.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_10.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_11.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_12.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_13.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_14.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_15.raw.zip",
+          "JH_20220310_APOE_Screening_Neat_16.raw.zip"
+        ],
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "10",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_10.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_10.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "11",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_11.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_11.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "12",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_12.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_12.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "13",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_13.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_13.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "14",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_14.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_14.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "15",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_15.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_15.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "16",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_16.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_16.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "2",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_02.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_02.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "3",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_03.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_03.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "4",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_04.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_04.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "5",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_05.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_05.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "6",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_06.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_06.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "7",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_07.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_07.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "8",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_08.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_08.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "9",
+            "cells": 2,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_09.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_09.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "brep"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[spiked compound]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "spike_ip"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "from": null,
+            "to": "CT=protein;QY=75 ng;CN=yeast enolase 1 (ENO1);AC=P00924",
+            "cells": 16,
+            "runs": [
+              "JH_20220310_APOE_Screening_IP_01.raw.zip",
+              "JH_20220310_APOE_Screening_IP_02.raw.zip",
+              "JH_20220310_APOE_Screening_IP_03.raw.zip",
+              "JH_20220310_APOE_Screening_IP_04.raw.zip",
+              "JH_20220310_APOE_Screening_IP_05.raw.zip",
+              "JH_20220310_APOE_Screening_IP_06.raw.zip",
+              "JH_20220310_APOE_Screening_IP_07.raw.zip",
+              "JH_20220310_APOE_Screening_IP_08.raw.zip",
+              "JH_20220310_APOE_Screening_IP_09.raw.zip",
+              "JH_20220310_APOE_Screening_IP_10.raw.zip",
+              "JH_20220310_APOE_Screening_IP_11.raw.zip",
+              "JH_20220310_APOE_Screening_IP_12.raw.zip",
+              "JH_20220310_APOE_Screening_IP_13.raw.zip",
+              "JH_20220310_APOE_Screening_IP_14.raw.zip",
+              "JH_20220310_APOE_Screening_IP_15.raw.zip",
+              "JH_20220310_APOE_Screening_IP_16.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "spike_ip"
+            }
+          },
+          {
+            "column": "characteristics[spiked compound]",
+            "from": null,
+            "to": "not available",
+            "cells": 16,
+            "runs": [
+              "JH_20220310_APOE_Screening_Neat_01.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_02.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_03.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_04.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_05.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_06.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_07.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_08.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_09.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_10.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_11.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_12.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_13.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_14.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_15.raw.zip",
+              "JH_20220310_APOE_Screening_Neat_16.raw.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "spike_neat"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "header": true,
+            "from": null,
+            "to": "comment[technical replicate]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "trep"
+            }
+          },
+          {
+            "column": "comment[technical replicate]",
+            "from": null,
+            "to": "1",
+            "cells": 32,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 3
+              },
+              "claim": "trep"
+            }
+          },
+          {
+            "column": "comment[proteomics data acquisition method]",
+            "from": "Data-independent acquisition",
+            "to": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+            "cells": 32,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "acq"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 5,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 6,
+          "resolution": "deferred"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "5b72f60f457d3812dd840b2eefd779f0c1950f4a6823bfb9d0dcacf2f68ea9f6",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "dia-acquisition",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7802,
+          "completeness.acquisition": 0.8889,
+          "completeness.phenotype": 0.4115,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9091,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 1.0,
+          "reserved.not_available": 0.0946
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "not run"
+          }
+        },
+        "report_sha256": "07d460e94a4ee135881311f8cc5946aa0597f33efdb4dc5d5c11e6bae5ce0e48",
+        "evidence_sha256": "0be4465b5a34380eeaf079c2f4ea5fc74f67364992356a9838049a1008e127af"
+      },
+      "note": "Repair of external review round 1. Neat preparation, linked repositories and unreadable Neat_07 are listed under limitations."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T05:10:28Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ge65500a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "5b72f60f457d3812dd840b2eefd779f0c1950f4a6823bfb9d0dcacf2f68ea9f6",
+      "sha256_after": "5b72f60f457d3812dd840b2eefd779f0c1950f4a6823bfb9d0dcacf2f68ea9f6",
+      "evidence_sha256": "0be4465b5a34380eeaf079c2f4ea5fc74f67364992356a9838049a1008e127af",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "44ddc4db136622837a165cd884e0f5c0a228c5275ee446beb2277e3d8de79fbf",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "spiked_compound",
+            "location": "evidence manifest claim spike_ip and uncertainties (characteristics[spiked compound])",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_integrity",
+            "location": "comment[data file] row CSF_1013840_neat",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
