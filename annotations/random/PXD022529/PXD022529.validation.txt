@@ -1,0 +1,53 @@
+$ parse_sdrf validate-sdrf -s PXD022529.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: child in column 'characteristics[developmental stage]', is not found in the given ontology list efo; it is a related, broad or narrow synonym of 'interstitial lung disease specific to childhood' (MONDO:0017014), not an exact one: use that label if it is the term you mean
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD022529.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD022529.sdrf.tsv -t2
+PROCESSING: PXD022529.sdrf.tsv
+Factor columns: ['factor value[age group]', 'factor value[cataract type]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+Conditions (8): dict_keys(['pediatric|congenital', 'not available|not available', 'adult|cortical', 'pediatric|not available', 'pediatric|posterior polar', 'pediatric|traumatic', 'adult|nuclear sclerosis', 'adult|posterior subcapsular'])
+Files per condition: dict_values([1, 2, 2, 1, 2, 2, 6, 1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 17 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 34 times.
+SUCCESS (WARNINGS=2): PXD022529.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD022529.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD022529.sdrf.tsv --record evidence/pride.json --accession PXD022529
+PXD022529: every annotated value agrees with the deposit record.
+
+exit code: 0
+
+$ sdrf-tools schema-check --schema evidence-manifest PXD022529.evidence.json
+PXD022529.evidence.json: valid evidence-manifest
+conflicts: 20 (18 unresolved: 'characteristics[age group]', 'characteristics[age]', 'characteristics[cataract type]', 'characteristics[developmental stage]', 'characteristics[sex]', 'factor value[age group]', 'factor value[cataract type]'); uncertainties: 0
+unavailable: 1 source(s); 0 transient, 0 permanent, 1 unknown
+
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD022529.sdrf.tsv PXD022529.evidence.json
+Manifest covers every column with a value (25 column(s)).
+
+exit code: 0
+
+$ sdrf-tools review-gate track PXD022529.sdrf.tsv --cwd /home/user/sdrf-skills
+PXD022529.sdrf.tsv
+
+exit code: 0
+

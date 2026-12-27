@@ -1,0 +1,182 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD022529",
+  "artifact": "PXD022529.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T18:06:59Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gc4b8845",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "eafda2e7d164a784e3398a746ac48b171ebd49d500be9bc2c732ce9689b3d459",
+      "evidence_sha256": "44b4255e35e090439e3a71bdfa7ff5de1d7e65a28f1d5a6f41b4af46e8711645"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:22:34Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g75a6b34",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "eafda2e7d164a784e3398a746ac48b171ebd49d500be9bc2c732ce9689b3d459",
+      "sha256_after": "eafda2e7d164a784e3398a746ac48b171ebd49d500be9bc2c732ce9689b3d459",
+      "evidence_sha256": "44b4255e35e090439e3a71bdfa7ff5de1d7e65a28f1d5a6f41b4af46e8711645",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "81c2d8c8cce5530b2289d1aeed6d87b37b2f9bc8a69619246592d0895ecadf05",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_metadata",
+            "location": "evidence claims for age, sex, age group, developmental stage, cataract type: AqH2, AqH4, AqH5",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[modification parameters]; claim-27",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicate",
+            "location": "characteristics[biological replicate] AqH2=1, AqH4=2",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T19:42:25Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g7bd02f5",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "eafda2e7d164a784e3398a746ac48b171ebd49d500be9bc2c732ce9689b3d459",
+      "sha256_after": "10e14eaa362cc039e1efce9c61e87f6b51e00b98b0c051967feb343469c050a7",
+      "evidence_sha256": "f2f3083ac78829a60b8e3eee4887a10174968641b3289535442b88be5e11a1d6",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]"
+        ],
+        "cells_changed": 2,
+        "runs": [
+          "qe3_2018sep17_25_180829sh2-1aqh2.raw",
+          "qe3_2018sep17_29_180829sh2-3aqh4.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": "2",
+            "cells": 1,
+            "runs": [
+              "qe3_2018sep17_25_180829sh2-1aqh2.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "claim-12"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": "4",
+            "cells": 1,
+            "runs": [
+              "qe3_2018sep17_29_180829sh2-3aqh4.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 2
+              },
+              "claim": "claim-12"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Added per-patient conflict entries for AqH2/4/5 and the variable-modification conflict; AqH2 and AqH4 no longer numbered as replicates of one group."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:09:17Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g1df622d",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "10e14eaa362cc039e1efce9c61e87f6b51e00b98b0c051967feb343469c050a7",
+      "sha256_after": "10e14eaa362cc039e1efce9c61e87f6b51e00b98b0c051967feb343469c050a7",
+      "evidence_sha256": "f2f3083ac78829a60b8e3eee4887a10174968641b3289535442b88be5e11a1d6",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "9187d3bd54d5b65e2a5081da7d338919b531234529d41adbdb4e5ad7886738b2",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "comment[instrument]; characteristics[organism part]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "replicate",
+            "location": "characteristics[biological replicate] AqH2=2, AqH4=4",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
