@@ -5,14 +5,16 @@ replicates, channel rows, repeated columns and column order are decided here, th
 way every time. Anything the tool would have to guess - above all a channel-to-sample
 map - it refuses, names the row, and writes nothing.
 
-Multiple-cardinality values in technical.tsv are separated by '|' (not ';', which is
-part of the NT=;AC= value syntax)."""
+Multiple-cardinality values in the input tables are separated by '|' (not ';', which is
+part of the NT=;AC= value syntax). The tables name each column once: the repeated columns of
+the SDRF are written by this tool, and a repeated name in an input is refused."""
 
 from __future__ import annotations
 
 import csv
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -56,6 +58,12 @@ def read_table(path: str | Path) -> tuple[list[str], list[dict[str, str]]]:
     with open(path, newline="", encoding="utf-8-sig") as fh:
         reader = csv.DictReader(fh, delimiter="\t")
         header = [h.strip() for h in (reader.fieldnames or [])]
+        # DictReader keeps only the last of identically named columns, without saying so
+        repeated = sorted(h for h, n in Counter(header).items() if h and n > 1)
+        if repeated:
+            raise BuildError(f"{Path(path).name}: column name(s) given more than once: {', '.join(repeated)}; "
+                             f"write each column once and separate its values with '{MULTI_SEP}' "
+                             f"(build writes the repeated SDRF columns)")
         rows = [{(k or "").strip(): (v or "").strip() for k, v in r.items()} for r in reader]
     return header, rows
 
@@ -93,6 +101,9 @@ def parse_technical(rows: list[dict[str, str]]) -> dict[str, list[str]]:
         col, val = r.get("column", ""), r.get("value", "")
         if not col:
             raise BuildError(f"technical.tsv row {n}: 'column' is empty")
+        if col in out:
+            raise BuildError(f"technical.tsv row {n}: '{col}' is listed twice; write one row and separate "
+                             f"its values with '{MULTI_SEP}'")
         out[col] = [v.strip() for v in val.split(MULTI_SEP) if v.strip()] or [""]
     return out
 

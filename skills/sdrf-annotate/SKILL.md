@@ -308,7 +308,8 @@ acquisition method, a second digest only on some runs), write it per run instead
 the built SDRF. Use a `data file` column naming the file as in `files`, plus the `comment[...]`
 columns that vary. A non-empty cell replaces the `samples.tsv` and `technical.tsv` value for that
 file only, and for every channel of a multiplexed run. An empty cell keeps the inherited value.
-Repeated columns take `|` here too. `build` refuses a file no `samples.tsv` row lists, a column
+Repeated columns take `|` here too: in all three tables name each column (in `technical.tsv`,
+each row) once, or `build` refuses it. `build` also refuses a file no `samples.tsv` row lists, a column
 outside the templates, sample properties (`characteristics[...]`, `factor value[...]`) and the
 structural columns: fractions go in `samples.tsv`'s `fraction identifier`.
 

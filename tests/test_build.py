@@ -11,6 +11,7 @@ from tools.build import (BuildError, Sample, build, check_channels, check_coordi
                          check_runs, expand, is_channel, parse_runs, parse_samples, parse_technical,
                          read_table, write_sdrf)
 from tools.contract import ColumnSpec, Contract, template_contract
+from tools.sdrf_parser import parse_sdrf
 
 FIX = Path(__file__).parent / "fixtures" / "references"
 
@@ -44,6 +45,23 @@ def test_parse_technical_splits_multiple_on_pipe(tmp_path):
     assert t["comment[instrument]"] == ["NT=Q Exactive;AC=MS:1001911"]
     assert len(t["comment[modification parameters]"]) == 2
     assert t["comment[modification parameters]"][1].startswith("NT=Oxidation")
+
+
+@pytest.mark.parametrize("name, first", [("samples.tsv", "source name"), ("runs.tsv", "data file")])
+def test_read_table_refuses_a_repeated_column_name(tmp_path, name, first):
+    """csv.DictReader would keep only the last of the repeated columns."""
+    mod = "comment[modification parameters]"
+    p = _tsv(tmp_path / name, [first, mod, mod + " "], [["x", "NT=Oxidation", "NT=Acetyl"]])
+    with pytest.raises(BuildError) as e:
+        read_table(p)
+    assert name in str(e.value) and mod in str(e.value) and "'|'" in str(e.value)
+
+
+def test_parse_technical_refuses_a_repeated_row():
+    mod = "comment[modification parameters]"
+    with pytest.raises(BuildError) as e:
+        parse_technical([{"column": mod, "value": "NT=Oxidation"}, {"column": mod, "value": "NT=Acetyl"}])
+    assert "row 3" in str(e.value) and mod in str(e.value)
 
 
 def test_is_channel():
@@ -559,7 +577,8 @@ def test_cli_build_with_runs(tmp_path, capsys):
         assert e.value.code == 0
     finally:
         sys.argv = argv
-    _, rows = read_table(out)
+    # the built SDRF repeats column names, which read_table (input tables only) refuses
+    rows = parse_sdrf(out).rows
     assert [r[CE] for r in rows if r["comment[data file]"] == first] == ["42 NCE"] * sum(
         1 for r in rows if r["comment[data file]"] == first)
     assert any(r[CE] != "42 NCE" for r in rows)
