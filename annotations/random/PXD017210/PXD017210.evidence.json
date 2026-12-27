@@ -1,0 +1,342 @@
+{
+  "artifact_sha256": "ada2c1c5304345006636f81f035eba0095ded8da60f0f327b701d55d853d3c77",
+  "schema_version": 1,
+  "artifact": "PXD017210.sdrf.tsv",
+  "dataset": "PXD017210",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD017210"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.15252/emmm.202012871"
+    },
+    {
+      "id": "ev11",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8033531.1/EMMM-13-e12871-s008.xlsx"
+    },
+    {
+      "id": "report",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/09/PXD017210/20181018_155328_Herbert_Report_complete_protein.xls"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/09/PXD017210/20190403_Qx1_Evo_PhGe_SA_Herbert_Plate1_1.raw"
+    },
+    {
+      "id": "rawipf",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/09/PXD017210/20181005_QX1_PhGe_SA_Easy12_14_DMSO_Herbert_IPF10.raw"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[organism] all rows",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Human plasma cohorts"
+    },
+    {
+      "location": "characteristics[organism part] all rows",
+      "value": "blood plasma",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE organism part Blood plasma; Methods: plasma samples prepared with Plasma Proteome Profiling Pipeline"
+    },
+    {
+      "location": "characteristics[disease] rows Munich_IPF* and Hannover rows with IPF",
+      "value": "idiopathic pulmonary fibrosis",
+      "source_ids": [
+        "ev11",
+        "report"
+      ],
+      "evidence": "EV11 Hannover headers give per-run diagnosis (Plate1_N); Grosshadern columns IPFn. Munich IPF columns match the Spectronaut report columns of runs IPFn (>85% of protein log2 values identical to 1e-3, other runs about 1%)"
+    },
+    {
+      "location": "characteristics[disease] rows with diagnosis CTD-ILD or other ILD",
+      "value": "interstitial lung disease",
+      "source_ids": [
+        "ev11",
+        "report",
+        "paper"
+      ],
+      "evidence": "EV11 labels CTD-ILD and other ILD; no ontology term for connective tissue disease-associated ILD was found, so the parent term is used and characteristics[diagnosis] keeps the label. Munich columns CTDn match report runs LTDn value for value"
+    },
+    {
+      "location": "characteristics[disease] rows with diagnosis EAA",
+      "value": "hypersensitivity pneumonitis",
+      "source_ids": [
+        "ev11"
+      ],
+      "evidence": "EV11 Hannover label EAA (extrinsic allergic alveolitis)"
+    },
+    {
+      "location": "characteristics[diagnosis] Munich and Hannover rows",
+      "value": "IPF / CTD-ILD / EAA / other ILD",
+      "source_ids": [
+        "ev11",
+        "report"
+      ],
+      "evidence": "EV11 column headers (Hannover) and column names IPFn/CTDn (Munich), linked to runs as above"
+    },
+    {
+      "location": "characteristics[cohort] Munich and Hannover rows",
+      "value": "Munich / Hannover",
+      "source_ids": [
+        "ev11",
+        "paper"
+      ],
+      "evidence": "EV11 sheets Plasma_proteome_Grosshadern (Munich, 30 ILD) and plasma_proteome_Hannover (81 ILD, Plate1_1..81)"
+    },
+    {
+      "location": "characteristics[biological replicate] all rows",
+      "value": "1..n within disease group",
+      "source_ids": [
+        "paper",
+        "ev11"
+      ],
+      "evidence": "One plasma sample per patient/run; numbered within each disease value (the not available rows form one group)"
+    },
+    {
+      "location": "characteristics[individual] Munich and Hannover rows",
+      "value": "patient sample identifiers",
+      "source_ids": [
+        "ev11"
+      ],
+      "evidence": "Identifier is the cohort and EV11 sample column name; each column is one patient sample"
+    },
+    {
+      "location": "source name all rows",
+      "value": "cohort_sample",
+      "source_ids": [
+        "ev11",
+        "pride"
+      ],
+      "evidence": "Munich_/Hannover_ plus EV11 column name; Plasma_ plus run token for runs no source annotates"
+    },
+    {
+      "location": "assay name all rows",
+      "value": "run file stem",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE file list"
+    },
+    {
+      "location": "technology type all rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "MS dataset"
+    },
+    {
+      "location": "comment[data file] all rows",
+      "value": "169 .raw files",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE file list"
+    },
+    {
+      "location": "comment[fraction identifier] all rows",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Single-run plasma workflow without fractionation"
+    },
+    {
+      "location": "comment[label] all rows",
+      "value": "label free sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Label-free DIA"
+    },
+    {
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "Data-independent acquisition",
+      "source_ids": [
+        "paper",
+        "raw"
+      ],
+      "evidence": "Methods and raw method: DIA windows"
+    },
+    {
+      "location": "comment[instrument] all rows",
+      "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+      "source_ids": [
+        "raw",
+        "rawipf",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Raw headers of sampled JoMu, IPF, LTD, Plate1 and Plate2 runs name Q Exactive HF-X; paper and PRIDE say Q Exactive HF",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw",
+            "locator": "instrument method header, Plate1_1",
+            "value": "Q Exactive HF-X"
+          },
+          {
+            "source_id": "rawipf",
+            "locator": "instrument method header, IPF10",
+            "value": "Q Exactive HF-X"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Mass spectrometry",
+            "value": "Q Exactive HF"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "Q Exactive HF"
+          }
+        ],
+        "chosen": "NT=Q Exactive HF-X;AC=MS:1002877",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Q Exactive HF"
+          },
+          {
+            "source_id": "pride",
+            "value": "Q Exactive HF"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "location": "comment[collision energy] all rows",
+      "value": "25 NCE;27.5 NCE;30 NCE",
+      "source_ids": [
+        "raw",
+        "rawipf"
+      ],
+      "evidence": "Method: stepped nce 25, 27.5, 30"
+    },
+    {
+      "location": "comment[dissociation method] all rows",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Q Exactive HF-X HCD with stepped NCE"
+    },
+    {
+      "location": "comment[ms1 scan range] all rows",
+      "value": "350m/z-1650m/z",
+      "source_ids": [
+        "raw",
+        "rawipf"
+      ],
+      "evidence": "Method: full MS scan range 350 to 1650 m/z"
+    },
+    {
+      "location": "comment[cleavage agent details] all rows",
+      "value": "Trypsin and Lys-C",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Trypsin and LysC added at 1:100"
+    },
+    {
+      "location": "comment[modification parameters] all rows",
+      "value": "Carbamidomethyl C fixed; Oxidation M and Acetyl protein N-term variable",
+      "source_ids": [
+        "paper",
+        "report"
+      ],
+      "evidence": "Methods: Spectronaut 12 default settings; report precursor ids carry Oxidation (M) and Acetyl (Protein N-term). Fixed Carbamidomethyl is the Spectronaut default with cysteine alkylation in the PreOmics lysis buffer; the report ids do not mark it"
+    },
+    {
+      "location": "comment[sdrf version] all rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification version"
+    },
+    {
+      "location": "comment[sdrf template] all rows",
+      "value": "ms-proteomics, human, dia-acquisition",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Human DIA MS study"
+    },
+    {
+      "location": "comment[sdrf annotation tool] all rows",
+      "value": "sdrf-skills v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Annotation tool"
+    },
+    {
+      "location": "factor value[disease] all rows",
+      "value": "mirrors characteristics[disease]",
+      "source_ids": [
+        "ev11"
+      ],
+      "evidence": "Study compares ILD diagnoses"
+    },
+    {
+      "location": "factor value[diagnosis] all rows",
+      "value": "mirrors characteristics[diagnosis]",
+      "source_ids": [
+        "ev11"
+      ],
+      "evidence": "ILD subtype groups"
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[modification parameters]",
+      "reason": "Spectronaut settings file not deposited; fixed Carbamidomethyl rests on default settings",
+      "candidate_sources": [
+        "paper",
+        "report"
+      ]
+    }
+  ],
+  "limitations": [
+    "58 of 169 runs (11 JoMu Herbert runs, Plate1_82-96, Plate2_1-30) have no per-run annotation: the paper reports 30 healthy controls but no source says which runs they are, so disease, diagnosis and individual are 'not available' and no control is asserted. Some of these runs may not be study samples.",
+    "Plate2_31 and Plate2_32 are not deposited; the report xls covers only the 30 Munich ILD runs.",
+    "Age and sex are given only as cohort summaries for plasma, so they are not available.",
+    "Munich run names say LTD where the supplement says CTD; linked by identical protein values.",
+    "Precursor and fragment tolerances are not reported (Spectronaut defaults); parse_sdrf convert-openms therefore cannot read the file.",
+    "DIA isolation windows are variable and differ between the plate method and the other runs; isolation window width left out.",
+    "The paper's analysis code repository on GitHub (theislab/2020_Mayr) was not read (access restricted to bigbio/sdrf-skills).",
+    "Whether any run repeats a patient sample (e.g. Herbert-153new) is unknown; each run is one source."
+  ],
+  "unavailable": [
+    {
+      "location": "https://github.com/theislab/2020_Mayr",
+      "reason": "other",
+      "note": "campaign rule: no GitHub repositories other than bigbio/sdrf-skills"
+    }
+  ]
+}
