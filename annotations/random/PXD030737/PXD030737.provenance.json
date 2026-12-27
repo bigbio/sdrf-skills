@@ -1163,6 +1163,154 @@
         "report_sha256": "f3da5f8f683ba3c329acbefa3e07ba82447d944949fa6b5f910c32d00a716af4",
         "evidence_sha256": "84fb2566e6cc3fb016cbc1f7e37cf45da3b90728d1cbcd6d6ec13d34ff2f0b25"
       }
+    },
+    {
+      "index": 9,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T21:20:26Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g42eedb9",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "0658e27937ec3935b3c735f521506a7011b44feeed71ea96b16e7d70b5f25be7",
+      "sha256_after": "aac03c59c1188d584502f1c01edf55e62b1226a173ed6026a2f481c4053dc471",
+      "evidence_sha256": "cc3a40181e46d2f29740270fdc553d0e446557aaef14a4728cfb284b82f172d7",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]"
+        ],
+        "cells_changed": 11,
+        "runs": [
+          "2021-12-17-KB-SY76-1.raw",
+          "2021-12-17-KB-SY76-2.raw",
+          "2021-12-17-KB-SY76-3.raw",
+          "2021-12-17-KB7-SY76-4.raw",
+          "2021-12-17-KB-SY76-6.raw",
+          "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+          "2021-12-17-KB-SY76-6-unenrich.raw",
+          "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-7-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-8-narrowiso.raw",
+          "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+        ],
+        "reason": {
+          "note": "PR review P1: nothing in the paper, SI or deposit shows SY76-7/8/9 are independent preparations (replicate type unstated), so the recommended biological replicate column is left out for all rows, as spec 2.0.0 prescribes for unknown structure; no numbers are asserted"
+        },
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "header": true,
+            "from": "characteristics[biological replicate]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "1",
+            "to": null,
+            "cells": 9,
+            "runs": [
+              "2021-12-17-KB-SY76-1.raw",
+              "2021-12-17-KB-SY76-2.raw",
+              "2021-12-17-KB-SY76-3.raw",
+              "2021-12-17-KB7-SY76-4.raw",
+              "2021-12-17-KB-SY76-6.raw",
+              "2021-12-15-KB-faims-SY76-6-narrowiso.raw",
+              "2021-12-17-KB-SY76-6-unenrich.raw",
+              "2021-12-15-KB-faims-SY76-6-unenriched-narrowiso.raw",
+              "2021-12-15-KB-faims-SY76-7-narrowiso.raw"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "2",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "2021-12-15-KB-faims-SY76-8-narrowiso.raw"
+            ]
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": null,
+            "cells": 1,
+            "runs": [
+              "2021-12-15-KB-faims-SY76-9-narrowiso.raw"
+            ]
+          }
+        ]
+      },
+      "note": "remove characteristics[biological replicate] after PR review"
+    },
+    {
+      "index": 10,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T21:27:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g42eedb9",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "aac03c59c1188d584502f1c01edf55e62b1226a173ed6026a2f481c4053dc471",
+      "sha256_after": "aac03c59c1188d584502f1c01edf55e62b1226a173ed6026a2f481c4053dc471",
+      "evidence_sha256": "cc3a40181e46d2f29740270fdc553d0e446557aaef14a4728cfb284b82f172d7",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "dd31dbed93ab876fbf9b1ae4ff011e9efe1197cc9d9fddda7b72ffc4da53928a",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "sample_identity",
+            "location": "source name SY76-6 vs SY76-6_unenriched; SY76-7/8/9 (column characteristics[biological replicate] absent)",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "enrichment_process",
+            "location": "characteristics[enrichment process] 'no enrichment', rows SY76-6_unenriched",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition_date",
+            "location": "comment[acquisition date], 2021-12-17-KB-SY76-3.raw; claim c26",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "ancestry_category",
+            "location": "characteristics[ancestry category], all rows; claim c15",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_preparation",
+            "location": "comment[reduction reagent] and comment[alkylation reagent], columns absent",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "manifest claim c24",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
     }
   ]
 }

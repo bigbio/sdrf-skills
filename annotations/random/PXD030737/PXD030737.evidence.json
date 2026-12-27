@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "0658e27937ec3935b3c735f521506a7011b44feeed71ea96b16e7d70b5f25be7",
+  "artifact_sha256": "aac03c59c1188d584502f1c01edf55e62b1226a173ed6026a2f481c4053dc471",
   "schema_version": 1,
   "artifact": "PXD030737.sdrf.tsv",
   "dataset": "PXD030737",
@@ -43,6 +43,11 @@
       "id": "spec",
       "kind": "specification",
       "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    },
+    {
+      "id": "si_data",
+      "kind": "supplementary",
+      "location": "https://doi.org/10.1021/acs.analchem.1c04402.s004"
     }
   ],
   "claims": [
@@ -318,17 +323,6 @@
         "pride"
       ],
       "evidence": "Variable of the study"
-    },
-    {
-      "id": "c23",
-      "location": "characteristics[biological replicate] all rows",
-      "value": "1, or 1-3 for SY76-7/8/9",
-      "source_ids": [
-        "si",
-        "paper",
-        "pride"
-      ],
-      "evidence": "Three separately numbered runs of reagent combination F; the paper states experiments were performed in triplicate"
     },
     {
       "id": "c24",
@@ -638,9 +632,12 @@
   "uncertainties": [
     {
       "column": "characteristics[biological replicate]",
-      "reason": "SY76-7/8/9 are a triplicate; the paper does not say whether biological or technical",
+      "reason": "Column left out (spec 2.0.0: leave it out when the structure is unknown). SI data table sheets F-rep1..3 and F-Faims-rep1..3 number SY76-7/8/9 as replicates and the paper says triplicate, but neither the paper, the SI methods nor those sheets says whether they are independent preparations, repeat preparations of one lysate or repeat injections. Without the column the specification reads each distinct source name as a distinct biological sample; that default is not supported evidence here (SY76-7/8/9, and SY76-6 versus SY76-6_unenriched, which share a sample code). The source names are the sample codes in the file names",
       "candidate_sources": [
-        "paper"
+        "paper",
+        "si",
+        "si_data",
+        "author correspondence"
       ]
     },
     {
