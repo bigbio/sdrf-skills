@@ -1,0 +1,769 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD045886",
+  "artifact": "PXD045886.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T13:41:11Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "12c7ac48c128efa3b126cfe761f1cd353f1c2874056539e8d885c3b783dff872",
+      "evidence_sha256": "b0a19315f8793a89209a113a5bf3a8114f7f642daa249bd4434a1e8590c5c19e"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T16:03:47Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gccdc1cd",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "12c7ac48c128efa3b126cfe761f1cd353f1c2874056539e8d885c3b783dff872",
+      "sha256_after": "12c7ac48c128efa3b126cfe761f1cd353f1c2874056539e8d885c3b783dff872",
+      "evidence_sha256": "b0a19315f8793a89209a113a5bf3a8114f7f642daa249bd4434a1e8590c5c19e",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "87def8569312c00966388cc7279aa664b4fe67787b6ebd248153a2dc5317715c",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "sample_design",
+            "location": "characteristics[biological replicate] and factor values; sources HCA2_expression_KGG_noMG132 and HCA2_expression_KGG_MG132_6h (Meadow_1_22-239, Meadow_2_22-239)",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "sample_design",
+            "location": "biological replicate of LysC (1-2) and trypsin lysate (3-5) birthdating sources; no labeling-scheme column",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "label",
+            "location": "comment[label], Meadow_1_22-239 and Meadow_2_22-239",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "evidence.json, comment[modification parameters] claim (dSILAC acetyl)",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "Meadow_9_22-266.raw to Meadow_16_22-266.raw",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      },
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "12c7ac48c128efa3b126cfe761f1cd353f1c2874056539e8d885c3b783dff872",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.75,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.6167,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8462,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8611,
+          "reserved.not_available": 0.0625
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "be23dc7e4e97946a35c66f0fd11a9df282454836095826b9abc721ad6c914e62",
+        "evidence_sha256": "b0a19315f8793a89209a113a5bf3a8114f7f642daa249bd4434a1e8590c5c19e"
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T16:18:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb1f6215",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "12c7ac48c128efa3b126cfe761f1cd353f1c2874056539e8d885c3b783dff872",
+      "sha256_after": "b42936f4c4e9abeccb508fe9e92017f0fb74e52de4a25bc3e5d8bdfc73187d0c",
+      "evidence_sha256": "b0be4adab514de21d87cdc244e9d524dab8cb4414152a63961cb9fa08ef90c40",
+      "changes": {
+        "columns": [
+          "characteristics[biological replicate]",
+          "characteristics[metabolic labeling scheme]",
+          "factor value[metabolic labeling scheme]"
+        ],
+        "cells_changed": 388,
+        "runs": [
+          "Meadow_1-Light_22-126.raw",
+          "Meadow_6-1D_22-126.raw",
+          "Meadow_5-3D_22-126.raw",
+          "Meadow_4-5D_22-126.raw",
+          "Meadow_3-7D_22-126.raw",
+          "Meadow_2-Heavy_22-126.raw",
+          "Meadow_Rep1-E1_22-172.raw",
+          "Meadow_Rep1-E2_22-172.raw",
+          "Meadow_Rep1-E3_22-172.raw",
+          "Meadow_Rep1-E4_22-172.raw",
+          "Meadow_Rep1-E5_22-172.raw",
+          "Meadow_Rep1-E6_22-172.raw",
+          "Meadow_Rep1-E7_22-172.raw",
+          "Meadow_Rep1-E8_22-172.raw",
+          "Meadow_Rep2-E1_22-172.raw",
+          "Meadow_Rep2-E2_22-172.raw",
+          "Meadow_Rep2-E3_22-172.raw",
+          "Meadow_Rep2-E4_22-172.raw",
+          "Meadow_Rep2-E5_22-172.raw",
+          "Meadow_Rep2-E6_22-172.raw",
+          "Meadow_Rep2-E7_22-172.raw",
+          "Meadow_Rep2-E8_22-172.raw",
+          "Meadow_1_22-266.raw",
+          "Meadow_2_22-266.raw",
+          "Meadow_3_22-266.raw",
+          "Meadow_4_22-266.raw",
+          "Meadow_5_22-266.raw",
+          "Meadow_6_22-266.raw",
+          "Meadow_7_22-266.raw",
+          "Meadow_8_22-266.raw",
+          "Meadow_N1-1_24-039.raw",
+          "Meadow_N1-2_24-039.raw",
+          "Meadow_N1-3_24-039.raw",
+          "Meadow_N1-4_24-039.raw",
+          "Meadow_N1-5_24-039.raw",
+          "Meadow_N1-6_24-039.raw",
+          "Meadow_N1-7_24-039.raw",
+          "Meadow_N1-8_24-039.raw",
+          "Meadow_N2-1_24-039.raw",
+          "Meadow_N2-2_24-039.raw",
+          "Meadow_N2-3_24-039.raw",
+          "Meadow_N2-4_24-039.raw",
+          "Meadow_N2-5_24-039.raw",
+          "Meadow_N2-6_24-039.raw",
+          "Meadow_N2-7_24-039.raw",
+          "Meadow_N2-8_24-039.raw",
+          "Meadow_3_22-239.raw",
+          "Meadow_WT-MG-Neucode_23-233.raw",
+          "Meadow_6hMG132-1_24-034.raw",
+          "Meadow_6hMG132-2_24-034.raw",
+          "Meadow_DMSO-1_24-034.raw",
+          "Meadow_DMSO-2_24-034.raw",
+          "Meadow_2hMG132-1_24-034.raw",
+          "Meadow_2hMG132-2_24-034.raw",
+          "Meadow_1_22-239.raw",
+          "Meadow_2_22-239.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "3",
+            "to": "1",
+            "cells": 25,
+            "runs": [
+              "Meadow_1_22-266.raw",
+              "Meadow_2_22-266.raw",
+              "Meadow_3_22-266.raw",
+              "Meadow_4_22-266.raw",
+              "Meadow_5_22-266.raw",
+              "Meadow_6_22-266.raw",
+              "Meadow_7_22-266.raw",
+              "Meadow_8_22-266.raw",
+              "Meadow_1_22-239.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "biorep-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "4",
+            "to": "2",
+            "cells": 24,
+            "runs": [
+              "Meadow_N1-1_24-039.raw",
+              "Meadow_N1-2_24-039.raw",
+              "Meadow_N1-3_24-039.raw",
+              "Meadow_N1-4_24-039.raw",
+              "Meadow_N1-5_24-039.raw",
+              "Meadow_N1-6_24-039.raw",
+              "Meadow_N1-7_24-039.raw",
+              "Meadow_N1-8_24-039.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "biorep-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "5",
+            "to": "3",
+            "cells": 24,
+            "runs": [
+              "Meadow_N2-1_24-039.raw",
+              "Meadow_N2-2_24-039.raw",
+              "Meadow_N2-3_24-039.raw",
+              "Meadow_N2-4_24-039.raw",
+              "Meadow_N2-5_24-039.raw",
+              "Meadow_N2-6_24-039.raw",
+              "Meadow_N2-7_24-039.raw",
+              "Meadow_N2-8_24-039.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "biorep-1"
+            }
+          },
+          {
+            "column": "characteristics[biological replicate]",
+            "from": "5",
+            "to": "1",
+            "cells": 1,
+            "runs": [
+              "Meadow_2_22-239.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "biorep-1"
+            }
+          },
+          {
+            "column": "characteristics[metabolic labeling scheme]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[metabolic labeling scheme]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "label-scheme-1"
+            }
+          },
+          {
+            "column": "characteristics[metabolic labeling scheme]",
+            "from": null,
+            "to": "sequential Lys birthdating, 5 d K202, 3 d K040, 1 d K602, 6 h K080",
+            "cells": 96,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "label-scheme-1"
+            }
+          },
+          {
+            "column": "characteristics[metabolic labeling scheme]",
+            "from": null,
+            "to": "sequential Lys birthdating, 4 d K202, 2 d K040, 1 d K602, 6 h K080",
+            "cells": 48,
+            "runs": [
+              "Meadow_Rep1-E1_22-172.raw",
+              "Meadow_Rep1-E2_22-172.raw",
+              "Meadow_Rep1-E3_22-172.raw",
+              "Meadow_Rep1-E4_22-172.raw",
+              "Meadow_Rep1-E5_22-172.raw",
+              "Meadow_Rep1-E6_22-172.raw",
+              "Meadow_Rep1-E7_22-172.raw",
+              "Meadow_Rep1-E8_22-172.raw",
+              "Meadow_Rep2-E1_22-172.raw",
+              "Meadow_Rep2-E2_22-172.raw",
+              "Meadow_Rep2-E3_22-172.raw",
+              "Meadow_Rep2-E4_22-172.raw",
+              "Meadow_Rep2-E5_22-172.raw",
+              "Meadow_Rep2-E6_22-172.raw",
+              "Meadow_Rep2-E7_22-172.raw",
+              "Meadow_Rep2-E8_22-172.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "label-scheme-1"
+            }
+          },
+          {
+            "column": "characteristics[metabolic labeling scheme]",
+            "from": null,
+            "to": "continuous 13C6 Lys/Arg dynamic SILAC",
+            "cells": 11,
+            "runs": [
+              "Meadow_1-Light_22-126.raw",
+              "Meadow_6-1D_22-126.raw",
+              "Meadow_5-3D_22-126.raw",
+              "Meadow_4-5D_22-126.raw",
+              "Meadow_3-7D_22-126.raw",
+              "Meadow_2-Heavy_22-126.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "label-scheme-1"
+            }
+          },
+          {
+            "column": "characteristics[metabolic labeling scheme]",
+            "from": null,
+            "to": "unlabeled culture",
+            "cells": 2,
+            "runs": [
+              "Meadow_1_22-239.raw",
+              "Meadow_2_22-239.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "label-scheme-1"
+            }
+          },
+          {
+            "column": "factor value[metabolic labeling scheme]",
+            "header": true,
+            "from": null,
+            "to": "factor value[metabolic labeling scheme]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "label-scheme-2"
+            }
+          },
+          {
+            "column": "factor value[metabolic labeling scheme]",
+            "from": null,
+            "to": "sequential Lys birthdating, 5 d K202, 3 d K040, 1 d K602, 6 h K080",
+            "cells": 96,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "label-scheme-2"
+            }
+          },
+          {
+            "column": "factor value[metabolic labeling scheme]",
+            "from": null,
+            "to": "sequential Lys birthdating, 4 d K202, 2 d K040, 1 d K602, 6 h K080",
+            "cells": 48,
+            "runs": [
+              "Meadow_Rep1-E1_22-172.raw",
+              "Meadow_Rep1-E2_22-172.raw",
+              "Meadow_Rep1-E3_22-172.raw",
+              "Meadow_Rep1-E4_22-172.raw",
+              "Meadow_Rep1-E5_22-172.raw",
+              "Meadow_Rep1-E6_22-172.raw",
+              "Meadow_Rep1-E7_22-172.raw",
+              "Meadow_Rep1-E8_22-172.raw",
+              "Meadow_Rep2-E1_22-172.raw",
+              "Meadow_Rep2-E2_22-172.raw",
+              "Meadow_Rep2-E3_22-172.raw",
+              "Meadow_Rep2-E4_22-172.raw",
+              "Meadow_Rep2-E5_22-172.raw",
+              "Meadow_Rep2-E6_22-172.raw",
+              "Meadow_Rep2-E7_22-172.raw",
+              "Meadow_Rep2-E8_22-172.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "label-scheme-2"
+            }
+          },
+          {
+            "column": "factor value[metabolic labeling scheme]",
+            "from": null,
+            "to": "continuous 13C6 Lys/Arg dynamic SILAC",
+            "cells": 11,
+            "runs": [
+              "Meadow_1-Light_22-126.raw",
+              "Meadow_6-1D_22-126.raw",
+              "Meadow_5-3D_22-126.raw",
+              "Meadow_4-5D_22-126.raw",
+              "Meadow_3-7D_22-126.raw",
+              "Meadow_2-Heavy_22-126.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "label-scheme-2"
+            }
+          },
+          {
+            "column": "factor value[metabolic labeling scheme]",
+            "from": null,
+            "to": "unlabeled culture",
+            "cells": 2,
+            "runs": [
+              "Meadow_1_22-239.raw",
+              "Meadow_2_22-239.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "label-scheme-2"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "deferred"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "b42936f4c4e9abeccb508fe9e92017f0fb74e52de4a25bc3e5d8bdfc73187d0c",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.75,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.6167,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8462,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8718,
+          "reserved.not_available": 0.06
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "f8fea6487b574d3869b8d799057f463385a01f72653a6c371bca4ba3504a22b9",
+        "evidence_sha256": "b0be4adab514de21d87cdc244e9d524dab8cb4414152a63961cb9fa08ef90c40"
+      },
+      "note": "Repair after review round 1: labeling-scheme column separates non-birthdated and the two birthdating schemes; replicates renumbered per DataGuide; dSILAC acetyl conflict added to manifest."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:07:14Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+geb12624",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "b42936f4c4e9abeccb508fe9e92017f0fb74e52de4a25bc3e5d8bdfc73187d0c",
+      "sha256_after": "b42936f4c4e9abeccb508fe9e92017f0fb74e52de4a25bc3e5d8bdfc73187d0c",
+      "evidence_sha256": "b0be4adab514de21d87cdc244e9d524dab8cb4414152a63961cb9fa08ef90c40",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "0e21c4a2c0a882d12591ce57df8d993680a940846c0a76578215eab1a3ddda1f",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[fragment mass tolerance], all non-dSILAC rows (146), foremost the Lumos ion-trap birthdating runs Meadow_Rep1/2-E*_22-172, Meadow_1..8_22-266, Meadow_3_22-239, Meadow_WT-MG-Neucode_23-233; manifest claim on the column",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "labeling_scheme",
+            "location": "evidence.json claims label-scheme-1/2 and last limitations entry",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[proteasome inhibitor treatment], Meadow_DMSO-1/2_24-034",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "Meadow_9_22-266.raw to Meadow_16_22-266.raw",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T17:34:42Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gae0cb62",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "b42936f4c4e9abeccb508fe9e92017f0fb74e52de4a25bc3e5d8bdfc73187d0c",
+      "sha256_after": "edb9cb4f52613fa385d1a4eb9d0175489bb1636f550a315854d2e39af9743c4d",
+      "evidence_sha256": "e5f501575091d90e7828e380307b1c9270b3e21ce87419fedd3d1478f8671e7b",
+      "changes": {
+        "columns": [
+          "comment[fragment mass tolerance]"
+        ],
+        "cells_changed": 11,
+        "runs": [
+          "Meadow_1-Light_22-126.raw",
+          "Meadow_6-1D_22-126.raw",
+          "Meadow_5-3D_22-126.raw",
+          "Meadow_4-5D_22-126.raw",
+          "Meadow_3-7D_22-126.raw",
+          "Meadow_2-Heavy_22-126.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": "400 ppm",
+            "to": "20 ppm",
+            "cells": 11,
+            "runs": [
+              "Meadow_1-Light_22-126.raw",
+              "Meadow_6-1D_22-126.raw",
+              "Meadow_5-3D_22-126.raw",
+              "Meadow_4-5D_22-126.raw",
+              "Meadow_3-7D_22-126.raw",
+              "Meadow_2-Heavy_22-126.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 3,
+                "finding": 0
+              },
+              "claim": "frag-dsilac-1"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 3,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 3,
+          "finding": 2,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 3,
+          "finding": 3,
+          "resolution": "deferred"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "edb9cb4f52613fa385d1a4eb9d0175489bb1636f550a315854d2e39af9743c4d",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.75,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.6167,
+          "reanalysis.identification": 1.0,
+          "reanalysis.quantification": 0.0,
+          "validation": true,
+          "ontology.valid": 0.8462,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.875,
+          "reserved.not_available": 0.06
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "2e121594e181186d26deae6504fa862ce7aac60f025eee24cca3292d8d0a274a",
+        "evidence_sha256": "e5f501575091d90e7828e380307b1c9270b3e21ce87419fedd3d1478f8671e7b"
+      },
+      "note": "Fragment mass tolerance: one convention (configured search input) on all rows; dSILAC 400 ppm (optimized pepXML value) to 20 ppm (paper). Manifest: conflicts recorded, labeling-scheme sources cited, stale limitation removed, DMSO vehicle noted."
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T18:32:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gde0da31",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "edb9cb4f52613fa385d1a4eb9d0175489bb1636f550a315854d2e39af9743c4d",
+      "sha256_after": "edb9cb4f52613fa385d1a4eb9d0175489bb1636f550a315854d2e39af9743c4d",
+      "evidence_sha256": "e5f501575091d90e7828e380307b1c9270b3e21ce87419fedd3d1478f8671e7b",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "baf897a72367f811d0676c62623c33a981ff740c582993e87643a93c12b3677c",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "evidence.json, last limitations entry and frag-dsilac-1",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "label",
+            "location": "comment[label], HCA2_expression_KGG_noMG132 and HCA2_expression_KGG_MG132_6h",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[proteasome inhibitor treatment], HCA2_birthdating_noMG132_KGG_rep1/2",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "Meadow_9_22-266.raw to Meadow_16_22-266.raw",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
