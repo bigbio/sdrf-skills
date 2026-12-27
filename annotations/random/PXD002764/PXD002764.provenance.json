@@ -1,0 +1,229 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD002764",
+  "artifact": "PXD002764.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T17:40:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gae0cb62",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "927682d33b39127a95d722b0fc0cc44725d117209d4946eae3cc5f31f38c87eb",
+      "evidence_sha256": "c571efba45e7ff894380d1af708847b36d322ccbb495d669b64590766860a5d7"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T19:13:37Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gee4e55a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "927682d33b39127a95d722b0fc0cc44725d117209d4946eae3cc5f31f38c87eb",
+      "sha256_after": "927682d33b39127a95d722b0fc0cc44725d117209d4946eae3cc5f31f38c87eb",
+      "evidence_sha256": "c571efba45e7ff894380d1af708847b36d322ccbb495d669b64590766860a5d7",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "95b235e49d12319b24a70c1a2c0a3f8540bc2bf68058cb9c20506e57df18f48a",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance] and comment[fragment mass tolerance], F031282HD.d",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "comment[instrument], F031282HD.d and F031361HD.d",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T19:35:55Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gaf50f64",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "927682d33b39127a95d722b0fc0cc44725d117209d4946eae3cc5f31f38c87eb",
+      "sha256_after": "bc43e857f09436c018191bda1a5adf9e55c597421e03401c207230db65a573f7",
+      "evidence_sha256": "aeb926d6bb1cef80596897d403f3ea87e38b6249c75d24ed2a1de33cd05440da",
+      "changes": {
+        "columns": [
+          "comment[instrument]",
+          "comment[precursor mass tolerance]",
+          "comment[fragment mass tolerance]"
+        ],
+        "cells_changed": 6,
+        "runs": [
+          "F031282HD.d",
+          "F031361HD.d",
+          "W37456HD.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[instrument]",
+            "from": "NT=Bruker Daltonics HCT Series;AC=MS:1000697",
+            "to": "NT=Bruker Daltonics instrument model;AC=MS:1000122",
+            "cells": 2,
+            "runs": [
+              "F031282HD.d",
+              "F031361HD.d"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c20"
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": "0.3 Da",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "F031282HD.d"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c23"
+            }
+          },
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": "15 ppm",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "W37456HD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c23"
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": "0.05 Da",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "W37456HD.raw"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c24"
+            }
+          },
+          {
+            "column": "comment[fragment mass tolerance]",
+            "from": "0.3 Da",
+            "to": "not available",
+            "cells": 1,
+            "runs": [
+              "F031282HD.d"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c24"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "F031282HD and W37456HD tolerances set to not available (no search result names them); Bruker runs use the parent instrument term"
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T20:09:54Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g1df622d",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "bc43e857f09436c018191bda1a5adf9e55c597421e03401c207230db65a573f7",
+      "sha256_after": "bc43e857f09436c018191bda1a5adf9e55c597421e03401c207230db65a573f7",
+      "evidence_sha256": "aeb926d6bb1cef80596897d403f3ea87e38b6249c75d24ed2a1de33cd05440da",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "3ae39e868b911af11913df9a7feb60b32ee97c697046c19dd3a98d48e42dfa19",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "conflict_record",
+            "location": "manifest claims c23/c24 and c6/c7",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_name",
+            "location": "source name and characteristics[biological replicate], all 66 rows",
+            "error_class": "design-structure",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "associated_data_file",
+            "location": "comment[data file], all rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
