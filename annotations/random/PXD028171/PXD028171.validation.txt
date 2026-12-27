@@ -1,0 +1,40 @@
+$ parse_sdrf validate-sdrf -s PXD028171.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: phorbol 12-myristate 13-acetate and ionomycin in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+
+exit code: 0
+
+$ sdrf-tools structure PXD028171.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ cp PXD028171.sdrf.tsv /home/user/sdrf-skills/annotations/random/PXD028171/work/tmp6cl35r02/ && cd /home/user/sdrf-skills/annotations/random/PXD028171/work/tmp6cl35r02 && parse_sdrf convert-openms -s PXD028171.sdrf.tsv -t2
+PROCESSING: PXD028171.sdrf.tsv
+Factor columns: ['factor value[rna bait]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[sample material]']
+Conditions (13): dict_keys(['189nt|not available', 'empty 4xS1m RNA aptamer control|not available', "4xS1m IFNG 3' UTR RNA aptamer|not available", "4xS1m IL2 3' UTR RNA aptamer|not available", "4xS1m TNF 3' UTR RNA aptamer|not available", 'empty 4xS1m RNA aptamer control|untreated', 'empty 4xS1m RNA aptamer control|phorbol 12-myristate 13-acetate and ionomycin', "4xS1m IL2 3' UTR RNA aptamer|untreated", "4xS1m TNF 3' UTR RNA aptamer|untreated", "4xS1m IFNG 3' UTR RNA aptamer|untreated", "4xS1m IFNG 3' UTR RNA aptamer|phorbol 12-myristate 13-acetate and ionomycin", "4xS1m IL2 3' UTR RNA aptamer|phorbol 12-myristate 13-acetate and ionomycin", "4xS1m TNF 3' UTR RNA aptamer|phorbol 12-myristate 13-acetate and ionomycin"])
+Files per condition: dict_values([6, 6, 6, 3, 3, 3, 6, 3, 3, 6, 6, 6, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 63 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 63 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 63 times.
+SUCCESS (WARNINGS=3): PXD028171.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools rules PXD028171.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD028171.sdrf.tsv --record evidence/pride.json --accession PXD028171
+PXD028171: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+
+exit code: 0
