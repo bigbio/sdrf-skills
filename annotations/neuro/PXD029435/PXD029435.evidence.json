@@ -1,0 +1,372 @@
+{
+  "artifact_sha256": "eb87f957d551918801b5bf5588d69cd5a5a6022df21212bc79225ceeab8cb471",
+  "schema_version": 1,
+  "artifact": "PXD029435.sdrf.tsv",
+  "dataset": "PXD029435",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD029435"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://europepmc.org/articles/PMC9670194"
+    },
+    {
+      "id": "ev1",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9670194.1/EMBJ-41-e110963-s008.xlsx"
+    },
+    {
+      "id": "ev2",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9670194.1/EMBJ-41-e110963-s007.xlsx"
+    },
+    {
+      "id": "design",
+      "kind": "data-repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD029435/experimentalDesign.xlsx"
+    },
+    {
+      "id": "mq",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD029435/MQ_parameter_file.xml"
+    },
+    {
+      "id": "arch",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD029435/Raw_files.7z"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-metadata-standard"
+    }
+  ],
+  "claims": [
+    {
+      "id": "src",
+      "location": "source name (all rows)",
+      "value": "<genotype>_<mouse>_<Prot|Phos> / reference",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "Experiment names Prot_/Phos_<code>_<mouse>_<KO|Ctr> in the deposited experimentalDesign; one source per mouse and preparation; reference rows one source per mix (same heavy brain material)"
+    },
+    {
+      "id": "files",
+      "location": "comment[data file] (all rows); assay name (all rows)",
+      "value": "40 .raw files",
+      "source_ids": [
+        "arch",
+        "design"
+      ],
+      "evidence": "File list read from the 7z header of Raw_files.7z (40 .raw); design file maps each to experiment; assay name is the file stem"
+    },
+    {
+      "id": "org",
+      "location": "characteristics[organism] (all rows)",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE organism and Methods: mouse brain lysates, SILAC-labeled mice"
+    },
+    {
+      "id": "tis",
+      "location": "characteristics[organism part] (all rows)",
+      "value": "BCZ = CamKIIalpha-Cre (cortex); BEQ = VGAT/Slc32a1-Cre (striatum); reference = brain",
+      "source_ids": [
+        "paper",
+        "ev1",
+        "ev2",
+        "design"
+      ],
+      "evidence": "Paper: cortical lysates of CamKIIalpha-Cre and striatal lysates of Slc32a1-Cre mice; reference is heavy SILAC brain lysate. Code-to-line mapping: supplementary columns, see conflict",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "design",
+            "locator": "remarks sheet",
+            "value": "BCZ = ATG5flox:VGAT-Cre; BEQ = ATG5flox:CamKIIalpha-Cre"
+          },
+          {
+            "source_id": "ev1",
+            "locator": "Fig. 2A header 'CamKII-Cre cortex' with Prot_BCZ columns, n=3; Fig. 2B 'VGAT-Cre striatal' with Prot_BEQ columns, n=5",
+            "value": "BCZ = CamKIIalpha-Cre; BEQ = VGAT(Slc32a1)-Cre"
+          },
+          {
+            "source_id": "ev2",
+            "locator": "Fig. 6F sample names WT_BCZ 845 under Atg5flox:CamKIIalpha-Cre",
+            "value": "BCZ = CamKIIalpha-Cre; BEQ = VGAT(Slc32a1)-Cre"
+          }
+        ],
+        "chosen": "BCZ = CamKIIalpha-Cre (cortex); BEQ = VGAT/Slc32a1-Cre (striatum); reference = brain",
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "The paper's supplementary columns and its n (3 CamKII, 5 VGAT) match the design file only with this assignment: the design file marks 2+2 BCZ mice as excluded, leaving 3 per genotype for BCZ and 5 for BEQ. The legend in the design file appears swapped; a submitter should confirm."
+      }
+    },
+    {
+      "id": "gen",
+      "location": "characteristics[genotype] (sample rows); factor value[genotype] (sample rows)",
+      "value": "Atg5 flox/flox or wt/wt with Cre driver",
+      "source_ids": [
+        "design",
+        "paper",
+        "ev1"
+      ],
+      "evidence": "Design remarks: KO = fl/fl:cre+, Ctr = wt/wt:cre+; sample suffix KO/Ctr. Driver from the code mapping (see organism part conflict)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "design",
+            "locator": "remarks sheet, Ctr",
+            "value": "wt/wt:cre+"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Animals",
+            "value": "controls: several genotypes (Atg5 wt/wt or flox/wt, with or without Cre; flox/flox without Cre); also 'control (Cre negative)'"
+          }
+        ],
+        "chosen": "Atg5 flox/flox or wt/wt with Cre driver",
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "The dataset-specific design file is followed for the control genotype; the paper's general Methods text lists several control genotypes and does not say which the deposited controls had"
+      }
+    },
+    {
+      "id": "ind",
+      "location": "characteristics[individual] (sample rows); characteristics[biological replicate] (all rows)",
+      "value": "mouse number; 1..n per genotype and line",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "Mouse numbers in experiment names; proteome and phosphoproteome of one mouse share number; reference rows 'pooled' (lysates of isotope-labeled mice, plural)"
+    },
+    {
+      "id": "pool",
+      "location": "characteristics[pooled sample] (all rows)",
+      "value": "not pooled / pooled",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Each sample lysate from one mouse; reference is brain lysates of isotope-labeled mice"
+    },
+    {
+      "id": "dis",
+      "location": "characteristics[disease] (control rows)",
+      "value": "normal",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "Ctr = wt/wt:cre+ littermate controls"
+    },
+    {
+      "id": "mat",
+      "location": "characteristics[material type] (all rows)",
+      "value": "tissue",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Brain tissue lysates"
+    },
+    {
+      "id": "enr",
+      "location": "characteristics[enrichment process] (all rows)",
+      "value": "enrichment of phosphorylated protein (Phos) / not applicable",
+      "source_ids": [
+        "design",
+        "paper"
+      ],
+      "evidence": "Design remarks: Phos = phosphopeptide enrichment; Methods: TiO2 enrichment"
+    },
+    {
+      "id": "dev",
+      "location": "characteristics[developmental stage] (sample rows)",
+      "value": "adult",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "12-14-week-old mice"
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] (sample rows)",
+      "value": "12W-14W",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: experiments performed with 12-14-week-old brain tissue (Results says 12-13 weeks; the Methods range includes it)"
+    },
+    {
+      "id": "lab",
+      "location": "comment[label] (all rows)",
+      "value": "SILAC light = mouse sample, SILAC heavy = Lys6 reference",
+      "source_ids": [
+        "paper",
+        "mq"
+      ],
+      "evidence": "Methods: lysates mixed 1:1 with isotope-labeled mouse brain lysate; MaxQuant multiplicity 2, Lys6 heavy"
+    },
+    {
+      "id": "frac",
+      "location": "comment[fraction identifier] (all rows)",
+      "value": "1",
+      "source_ids": [
+        "arch",
+        "paper"
+      ],
+      "evidence": "One raw file per preparation; two FAIMS CVs within one run, no fractionation"
+    },
+    {
+      "id": "trep",
+      "location": "comment[technical replicate] (all rows)",
+      "value": "1",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "One injection per preparation"
+    },
+    {
+      "id": "acq",
+      "location": "comment[proteomics data acquisition method] (all rows)",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "arch",
+        "mq"
+      ],
+      "evidence": "File names contain DDA; MaxQuant DDA search"
+    },
+    {
+      "id": "ins",
+      "location": "comment[instrument] (all rows)",
+      "value": "Orbitrap Eclipse",
+      "source_ids": [
+        "arch",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Raw headers name Orbitrap Eclipse (first file of 10 of the 11 solid blocks of Raw_files.7z, read by range); same in Methods and PRIDE"
+    },
+    {
+      "id": "diss",
+      "location": "comment[dissociation method] (all rows)",
+      "value": "beam-type collision-induced dissociation (HCD)",
+      "source_ids": [
+        "arch"
+      ],
+      "evidence": "'ActivationType = HCD'. Embedded instrument method of the first file in 10 of the 11 solid blocks of Raw_files.7z (Phos S01, S06, S11, S16; Prot S01, S04, S07, S10, S13, S19), read by range and LZMA2 decompression; the other 30 files were not read"
+    },
+    {
+      "id": "ce",
+      "location": "comment[collision energy] (all rows)",
+      "value": "32 NCE",
+      "source_ids": [
+        "arch"
+      ],
+      "evidence": "'Collision Energy (%) = 32'. Embedded instrument method of the first file in 10 of the 11 solid blocks of Raw_files.7z (Phos S01, S06, S11, S16; Prot S01, S04, S07, S10, S13, S19), read by range and LZMA2 decompression; the other 30 files were not read"
+    },
+    {
+      "id": "ms2",
+      "location": "comment[ms2 mass analyzer] (all rows)",
+      "value": "orbitrap",
+      "source_ids": [
+        "arch"
+      ],
+      "evidence": "ddMSn scan 'Detector Type = Orbitrap' (resolution 30K Phos, 15K Prot). Embedded instrument method of the first file in 10 of the 11 solid blocks of Raw_files.7z (Phos S01, S06, S11, S16; Prot S01, S04, S07, S10, S13, S19), read by range and LZMA2 decompression; the other 30 files were not read"
+    },
+    {
+      "id": "ftol",
+      "location": "comment[fragment mass tolerance] (all rows)",
+      "value": "20 ppm",
+      "source_ids": [
+        "mq",
+        "arch"
+      ],
+      "evidence": "MaxQuant msmsParams FTMS MatchTolerance 20 ppm; FTMS applies because the raw methods record Orbitrap MS2"
+    },
+    {
+      "id": "clv",
+      "location": "comment[cleavage agent details] (all rows)",
+      "value": "Lys-C",
+      "source_ids": [
+        "paper",
+        "pride",
+        "mq"
+      ],
+      "evidence": "Two-step LysC digestion; MaxQuant specificity LysC/P"
+    },
+    {
+      "id": "ptol",
+      "location": "comment[precursor mass tolerance] (all rows)",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "mq"
+      ],
+      "evidence": "MaxQuant main search peptide tolerance"
+    },
+    {
+      "id": "red",
+      "location": "comment[reduction reagent] (all rows)",
+      "value": "DTT",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "10 mM DTT"
+    },
+    {
+      "id": "alk",
+      "location": "comment[alkylation reagent] (all rows)",
+      "value": "IAA",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "55 mM IAA"
+    },
+    {
+      "id": "mods",
+      "location": "comment[modification parameters] (all rows)",
+      "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl protein N-term, Label:13C(6) K variable; Phospho STY variable for Phos runs",
+      "source_ids": [
+        "mq"
+      ],
+      "evidence": "MaxQuant parameter groups: group 0 (Prot files) without phospho, group 1 (Phos files) with Phospho (STY); Lys6 label"
+    },
+    {
+      "id": "sdrf",
+      "location": "comment[sdrf version] (all rows); comment[sdrf template] (all rows); comment[sdrf annotation tool] (all rows); technology type (all rows)",
+      "value": "v2.0.0 / templates / sdrf-skills",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Set by the build from the specification templates"
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[organism part]",
+      "reason": "design file legend contradicts supplementary column headers and group sizes; submitter confirmation needed",
+      "candidate_sources": [
+        "design",
+        "ev1",
+        "ev2"
+      ]
+    }
+  ],
+  "limitations": [
+    "characteristics[organism part], characteristics[genotype]: line/tissue assignment of codes BCZ/BEQ contradicts the deposited design file legend; taken from the paper's supplementary tables and group sizes",
+    "Sex and strain background not stated per mouse",
+    "KO animals carry disease 'not available' (no disease term asserted)",
+    "Acquisition settings were read from the raw headers of 10 of 40 files (first file of 10 of the 11 solid blocks of Raw_files.7z) and applied to all; MQ_output not downloaded",
+    "characteristics[genotype], factor value[genotype] (control rows): wt/wt:cre+ follows the deposited design file; the paper Methods list several control genotypes",
+    "BCZ mice 365, 366, 625, 627 were excluded from the authors' downstream analysis",
+    "Reference rows use one source name per mix although they are the same heavy brain material (required by the one-technical-replicate-per-file rule)"
+  ]
+}
