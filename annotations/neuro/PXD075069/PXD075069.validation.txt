@@ -1,0 +1,28 @@
+$ parse_sdrf validate-sdrf -s PXD075069.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure PXD075069.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools reconcile PXD075069.sdrf.tsv --record evidence/pride.json --accession PXD075069
+PXD075069: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools rules PXD075069.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/neuro/PXD075069/PXD075069.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/neuro/PXD075069/PXD075069.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (2): dict_keys(['wild type genotype', 'homozygous Usp15 p.Met978Val knock-in'])
+Files per condition: dict_values([5, 5])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 10 times.
+SUCCESS (WARNINGS=1): /home/user/sdrf-skills/annotations/neuro/PXD075069/PXD075069.sdrf.tsv
+exit code: 0
+

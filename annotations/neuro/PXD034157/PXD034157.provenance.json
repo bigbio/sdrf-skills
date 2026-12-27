@@ -1,0 +1,96 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD034157",
+  "artifact": "PXD034157.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-26T23:10:18Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gf368df3",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "e1fee9361606a689e20601db755e715cf5a365ff2b8d2108cb6d36e4f677b605",
+      "evidence_sha256": "9d5c205ee8ebddc46c0d5f23721e514fd016712bd04810b37b22937f2d2b9462",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "e1fee9361606a689e20601db755e715cf5a365ff2b8d2108cb6d36e4f677b605",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "vertebrates",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.9,
+          "completeness.acquisition": 1.0,
+          "completeness.phenotype": 0.6667,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": null,
+          "ontology.valid": 0.9231,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8947,
+          "reserved.not_available": 0.05
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "error"
+          }
+        },
+        "report_sha256": "fb9f6d55fcd04ffb40670d13dc15eddf6681e6fb1b5aa9ae5f6ad456bcedf60f",
+        "evidence_sha256": "9d5c205ee8ebddc46c0d5f23721e514fd016712bd04810b37b22937f2d2b9462"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T00:45:51Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g65ef1df",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e1fee9361606a689e20601db755e715cf5a365ff2b8d2108cb6d36e4f677b605",
+      "sha256_after": "e1fee9361606a689e20601db755e715cf5a365ff2b8d2108cb6d36e4f677b605",
+      "evidence_sha256": "9d5c205ee8ebddc46c0d5f23721e514fd016712bd04810b37b22937f2d2b9462",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "8f1f1437f9845d8f0ad89a7bb398cb51509eb64481d85b492f007f2627999c17",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "evidence.json limitations; comment[*] Nuc rows",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "source_conflict",
+            "location": "evidence.json claim c29, comment[ms2 mass analyzer]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

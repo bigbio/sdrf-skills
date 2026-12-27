@@ -1,0 +1,364 @@
+{
+  "artifact_sha256": "c9e8612158269203eba388993bf2369199cdf200dcd4a08e5e73768c1c01da2a",
+  "schema_version": 1,
+  "artifact": "PXD075069.sdrf.tsv",
+  "dataset": "PXD075069",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD075069 (evidence/pride.json, evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC13819693, evidence/manuscript.txt"
+    },
+    {
+      "id": "supp",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13819693.1/jci-136-196452-s197.pdf (evidence/supp/s197.pdf)"
+    },
+    {
+      "id": "search",
+      "kind": "search-output",
+      "location": "PRIDE Guang_USP15_Ran_MaxQuant_Search_results.zip: mqpar.xml, parameters.txt, summary.txt (evidence/search/)"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "first 4 MB of each of the 10 PRIDE raw files (evidence/search/raw_header_summary.tsv; creation time and method from the Thermo file header)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics templates ms-proteomics 2.0.0, vertebrates 1.1.0"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "source name all rows",
+      "value": "WT_1, WT_2, WT_6_9, WT_7_10, WT_8_11, MV_2, MV_3, MV_4, MV_9_12, MV_10_11",
+      "source_ids": [
+        "pride",
+        "search",
+        "supp"
+      ],
+      "evidence": "One source per deposited raw file, named from the genotype and animal label in the file name; MaxQuant experiments 1-10 map one to one to the files. Five embryos per genotype as in the supplementary methods."
+    },
+    {
+      "id": "c2",
+      "location": "characteristics[organism] all rows",
+      "value": "Mus musculus",
+      "source_ids": [
+        "supp",
+        "search",
+        "pride"
+      ],
+      "evidence": "E13.5 mouse WT and knock-in cortices; searched against uniprotkb_Mouse_2024_03_20.fasta. The PRIDE record lists Homo sapiens.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "supp",
+            "value": "Mus musculus"
+          },
+          {
+            "source_id": "search",
+            "value": "Mus musculus"
+          },
+          {
+            "source_id": "pride",
+            "value": "Homo sapiens"
+          }
+        ],
+        "chosen": "Mus musculus",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Homo sapiens"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c3",
+      "location": "characteristics[organism part] all rows",
+      "value": "cerebral cortex",
+      "source_ids": [
+        "supp",
+        "paper"
+      ],
+      "evidence": "Cortices from E13.5 embryos."
+    },
+    {
+      "id": "c4",
+      "location": "characteristics[developmental stage] all rows",
+      "value": "embryonic day 13.5",
+      "source_ids": [
+        "supp",
+        "paper"
+      ],
+      "evidence": "E13.5 WT and MV embryos."
+    },
+    {
+      "id": "c5",
+      "location": "characteristics[disease] WT rows",
+      "value": "normal",
+      "source_ids": [
+        "supp"
+      ],
+      "evidence": "Wild-type littermate-type controls, no disease."
+    },
+    {
+      "id": "c6",
+      "location": "characteristics[genotype] all rows",
+      "value": "wild type genotype; homozygous Usp15 p.Met978Val knock-in",
+      "source_ids": [
+        "supp",
+        "paper",
+        "pride"
+      ],
+      "evidence": "WT versus MV (knock-in p.Met978Val) embryos; the deposited file names label the knock-in samples Homo."
+    },
+    {
+      "id": "c7",
+      "location": "factor value[genotype] all rows",
+      "value": "same as characteristics[genotype]",
+      "source_ids": [
+        "supp",
+        "paper"
+      ],
+      "evidence": "The compared variable of the proteomics experiment."
+    },
+    {
+      "id": "c8",
+      "location": "characteristics[biological replicate] all rows",
+      "value": "1-5 per genotype",
+      "source_ids": [
+        "supp",
+        "search"
+      ],
+      "evidence": "n = 5 embryos each from two separate litters; numbered in file order within genotype."
+    },
+    {
+      "id": "c9",
+      "location": "assay name all rows",
+      "value": "raw file stem",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "One run per deposited file."
+    },
+    {
+      "id": "c10",
+      "location": "technology type all rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "MS experiment."
+    },
+    {
+      "id": "c11",
+      "location": "comment[technical replicate] all rows",
+      "value": "1",
+      "source_ids": [
+        "search",
+        "pride"
+      ],
+      "evidence": "One injection per sample."
+    },
+    {
+      "id": "c12",
+      "location": "comment[fraction identifier] all rows",
+      "value": "1",
+      "source_ids": [
+        "search"
+      ],
+      "evidence": "MaxQuant fraction 1 for every file; no fractionation."
+    },
+    {
+      "id": "c13",
+      "location": "comment[data file] all rows",
+      "value": "deposited raw files",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "10 raw files in PRIDE."
+    },
+    {
+      "id": "c14",
+      "location": "comment[label] all rows",
+      "value": "label free sample",
+      "source_ids": [
+        "supp",
+        "search"
+      ],
+      "evidence": "Label-free quantification."
+    },
+    {
+      "id": "c15",
+      "location": "comment[proteomics data acquisition method] all rows",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "supp",
+        "raw"
+      ],
+      "evidence": "Top-speed data-dependent method."
+    },
+    {
+      "id": "c16",
+      "location": "comment[instrument] all rows",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "raw",
+        "supp",
+        "pride"
+      ],
+      "evidence": "All raw headers name Orbitrap Fusion Lumos."
+    },
+    {
+      "id": "c17",
+      "location": "comment[cleavage agent details] all rows",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride",
+        "search"
+      ],
+      "evidence": "Trypsin digestion; MaxQuant searched Trypsin/P with 2 missed cleavages (search rule)."
+    },
+    {
+      "id": "c18",
+      "location": "comment[modification parameters] all rows",
+      "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl any N-term, Deamidated N,Q variable",
+      "source_ids": [
+        "search",
+        "supp"
+      ],
+      "evidence": "mqpar.xml and summary.txt."
+    },
+    {
+      "id": "c19",
+      "location": "comment[precursor mass tolerance] all rows",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "search"
+      ],
+      "evidence": "MaxQuant main search default in the deposited mqpar.xml; the supplement states a first search tolerance of 10 ppm."
+    },
+    {
+      "id": "c20",
+      "location": "comment[fragment mass tolerance] all rows",
+      "value": "0.5 Da",
+      "source_ids": [
+        "search",
+        "raw"
+      ],
+      "evidence": "MS/MS tol. (ITMS) 0.5 Da; MS2 in the ion trap."
+    },
+    {
+      "id": "c21",
+      "location": "comment[dissociation method] all rows",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw",
+        "supp"
+      ],
+      "evidence": "HCD."
+    },
+    {
+      "id": "c22",
+      "location": "comment[ms2 mass analyzer] all rows",
+      "value": "NT=ion trap;AC=MS:1000264",
+      "source_ids": [
+        "raw",
+        "supp"
+      ],
+      "evidence": "Ion trap, rapid scan."
+    },
+    {
+      "id": "c23",
+      "location": "comment[collision energy] all rows",
+      "value": "30 NCE",
+      "source_ids": [
+        "raw",
+        "supp"
+      ],
+      "evidence": "HCD 30 % normalized, fixed."
+    },
+    {
+      "id": "c24",
+      "location": "comment[ms1 scan range] all rows",
+      "value": "375m/z-1575m/z",
+      "source_ids": [
+        "raw",
+        "supp"
+      ],
+      "evidence": "Orbitrap MS1 scan range."
+    },
+    {
+      "id": "c25",
+      "location": "comment[acquisition date] all rows",
+      "value": "2024-04-10 to 2024-04-11, 2024-06-19 to 2024-06-20",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "Creation time in the Thermo file header."
+    },
+    {
+      "id": "c26",
+      "location": "comment[reduction reagent] all rows",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "pride",
+        "supp"
+      ],
+      "evidence": "DTT reduction."
+    },
+    {
+      "id": "c27",
+      "location": "comment[alkylation reagent] all rows",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "50 mM iodoacetamide in the PRIDE sample processing protocol."
+    },
+    {
+      "id": "c28",
+      "location": "comment[sdrf version] all rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification version."
+    },
+    {
+      "id": "c29",
+      "location": "comment[sdrf template] all rows",
+      "value": "ms-proteomics v2.0.0; vertebrates v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Templates used."
+    },
+    {
+      "id": "c30",
+      "location": "comment[sdrf annotation tool] all rows",
+      "value": "NT=sdrf-skills;VV=v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Annotation tool version of the bundle."
+    }
+  ],
+  "limitations": [
+    "PRIDE lists Homo sapiens; the samples are mouse embryonic cortex (supplementary methods, mouse FASTA).",
+    "Sex, strain background of the knock-in line and cell type are not stated; disease of the knock-in embryos is left not available.",
+    "Names such as WT_6_9 are read as animal labels; the supplement states n = 5 embryos per genotype and no pooling. Litter of each sample is not stated.",
+    "PRIDE describes filter-aided digestion in 8 M urea; the supplement describes TCA precipitation. No SDRF column depends on the difference."
+  ]
+}
