@@ -1,5 +1,6 @@
 $ parse_sdrf validate-sdrf -s PXD056515.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
 WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
 Most seems to be fine. There were only warnings.
 exit 0
 $ sdrf-tools structure PXD056515.sdrf.tsv
@@ -8,7 +9,7 @@ exit 0
 $ parse_sdrf convert-openms -t2 (in scratch directory)
 PROCESSING: ../../PXD056515.sdrf.tsv
 Factor columns: ['factor value[bait]']
-Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[sample material]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[sample material]']
 Conditions (5): dict_keys(['pull-down control', 'VHL exon 2 P138L variant RNA', 'VHL exon 2 P138P variant RNA', 'VHL exon 2 P138R variant RNA', 'VHL exon 2 wild-type RNA'])
 Files per condition: dict_values([5, 5, 5, 5, 5])
 WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 25 times.
@@ -29,5 +30,5 @@ PXD056515.evidence.json: valid evidence-manifest
 conflicts: 0 (0 unresolved); uncertainties: 0
 exit 0
 $ sdrf-tools manifest-coverage PXD056515.sdrf.tsv PXD056515.evidence.json
-Manifest covers every column with a value (27 column(s)).
+Manifest covers every column with a value (26 column(s)).
 exit 0
