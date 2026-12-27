@@ -1,0 +1,434 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD036017",
+  "artifact": "PXD036017.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T13:07:32Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g0b193f3",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "a23b4719b9b4c8a90d5d54541953c97547f368bd1a4d23ae216c289bcbe2eda9",
+      "evidence_sha256": "2d496da25bea1269ebc5bb658135d14ca9f8d094a934ed9a61b10baeeacc4edd",
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "a23b4719b9b4c8a90d5d54541953c97547f368bd1a4d23ae216c289bcbe2eda9",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7747,
+          "completeness.acquisition": 0.6667,
+          "completeness.phenotype": 0.6429,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8462,
+          "reserved.not_available": 0.0794
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "739787534a7dfb728e2ee65fa7a82324192d798beabde5e72401e24eba29981a",
+        "evidence_sha256": "2d496da25bea1269ebc5bb658135d14ca9f8d094a934ed9a61b10baeeacc4edd"
+      }
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:19:21Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gdd7ced0",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "a23b4719b9b4c8a90d5d54541953c97547f368bd1a4d23ae216c289bcbe2eda9",
+      "sha256_after": "a23b4719b9b4c8a90d5d54541953c97547f368bd1a4d23ae216c289bcbe2eda9",
+      "evidence_sha256": "2d496da25bea1269ebc5bb658135d14ca9f8d094a934ed9a61b10baeeacc4edd",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "a91a3d6a6d9341f179af4ed46abc94a469ac60d3d6a0973f5629e19533c2e39a",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "age",
+            "location": "characteristics[age] rows of MRC-5 and WI-38 (12 rows); missing characteristics[developmental stage]",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "factor_value",
+            "location": "factor value columns",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "file_mapping",
+            "location": "21-Prot-1636_RC6..1638_RC8 (6 files)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "evidence claim c18",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T15:37:13Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gbd21153",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "a23b4719b9b4c8a90d5d54541953c97547f368bd1a4d23ae216c289bcbe2eda9",
+      "sha256_after": "d581a08f851d9131e66ba90feac58e6022669dec08c71f4d92fd443f829d5858",
+      "evidence_sha256": "626897e975ffd27f0f2be44af9e3e73760857cf9fc13e1b3e15d64cf8f7b42a2",
+      "changes": {
+        "columns": [
+          "characteristics[age]",
+          "characteristics[developmental stage]",
+          "factor value[disease]"
+        ],
+        "cells_changed": 96,
+        "runs": [
+          "21-Prot-1615_RA1_1_5937.d.rar",
+          "21-Prot-1615_RA1_1_5970.d.rar",
+          "21-Prot-1616_RA2_1_5938.d.rar",
+          "21-Prot-1616_RA2_1_5971.d.rar",
+          "21-Prot-1617_RA3_1_5939.d.rar",
+          "21-Prot-1617_RA3_1_5972.d.rar",
+          "21-Prot-1618_RA4_1_5941.d.rar",
+          "21-Prot-1618_RA4_1_5974.d.rar",
+          "21-Prot-1619_RA5_1_5942.d.rar",
+          "21-Prot-1619_RA5_1_5975.d.rar",
+          "21-Prot-1620_RA6_1_5943.d.rar",
+          "21-Prot-1620_RA6_1_5976.d.rar",
+          "21-Prot-1621_RA7_1_5945.d.rar",
+          "21-Prot-1621_RA7_1_5978.d.rar",
+          "21-Prot-1622_RA8_1_5946.d.rar",
+          "21-Prot-1622_RA8_1_5979.d.rar",
+          "21-Prot-1623_RB1_1_5947.d.rar",
+          "21-Prot-1623_RB1_1_5980.d.rar",
+          "21-Prot-1624_RB2_1_5950.d.rar",
+          "21-Prot-1624_RB2_1_5982.d.rar",
+          "21-Prot-1625_RB3_1_5951.d.rar",
+          "21-Prot-1625_RB3_1_5983.d.rar",
+          "21-Prot-1626_RB4_1_5952.d.rar",
+          "21-Prot-1626_RB4_1_5984.d.rar",
+          "21-Prot-1627_RB5_1_5954.d.rar",
+          "21-Prot-1627_RB5_1_5986.d.rar",
+          "21-Prot-1628_RB6_1_5955.d.rar",
+          "21-Prot-1628_RB6_1_5987.d.rar",
+          "21-Prot-1629_RB7_1_5956.d.rar",
+          "21-Prot-1629_RB7_1_5988.d.rar",
+          "21-Prot-1630_RB8_1_5958.d.rar",
+          "21-Prot-1630_RB8_1_5990.d.rar",
+          "21-Prot-1631_RC1_1_5959.d.rar",
+          "21-Prot-1631_RC1_1_5991.d.rar",
+          "21-Prot-1632_RC2_1_5960.d.rar",
+          "21-Prot-1632_RC2_1_5992.d.rar",
+          "21-Prot-1633_RC3_1_5962.d.rar",
+          "21-Prot-1633_RC3_1_5994.d.rar",
+          "21-Prot-1634_RC4_1_5963.d.rar",
+          "21-Prot-1634_RC4_1_5995.d.rar",
+          "21-Prot-1635_RC5_1_5964.d.rar",
+          "21-Prot-1635_RC5_1_5996.d.rar"
+        ],
+        "values": [
+          {
+            "column": "characteristics[age]",
+            "from": "14W",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "21-Prot-1624_RB2_1_5950.d.rar",
+              "21-Prot-1624_RB2_1_5982.d.rar",
+              "21-Prot-1625_RB3_1_5951.d.rar",
+              "21-Prot-1625_RB3_1_5983.d.rar",
+              "21-Prot-1626_RB4_1_5952.d.rar",
+              "21-Prot-1626_RB4_1_5984.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c9"
+            }
+          },
+          {
+            "column": "characteristics[age]",
+            "from": "16W",
+            "to": "not available",
+            "cells": 6,
+            "runs": [
+              "21-Prot-1615_RA1_1_5937.d.rar",
+              "21-Prot-1615_RA1_1_5970.d.rar",
+              "21-Prot-1616_RA2_1_5938.d.rar",
+              "21-Prot-1616_RA2_1_5971.d.rar",
+              "21-Prot-1617_RA3_1_5939.d.rar",
+              "21-Prot-1617_RA3_1_5972.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c9"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[developmental stage]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c27"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": null,
+            "to": "not available",
+            "cells": 30,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c27"
+            }
+          },
+          {
+            "column": "characteristics[developmental stage]",
+            "from": null,
+            "to": "fetal stage",
+            "cells": 12,
+            "runs": [
+              "21-Prot-1615_RA1_1_5937.d.rar",
+              "21-Prot-1615_RA1_1_5970.d.rar",
+              "21-Prot-1616_RA2_1_5938.d.rar",
+              "21-Prot-1616_RA2_1_5971.d.rar",
+              "21-Prot-1617_RA3_1_5939.d.rar",
+              "21-Prot-1617_RA3_1_5972.d.rar",
+              "21-Prot-1624_RB2_1_5950.d.rar",
+              "21-Prot-1624_RB2_1_5982.d.rar",
+              "21-Prot-1625_RB3_1_5951.d.rar",
+              "21-Prot-1625_RB3_1_5983.d.rar",
+              "21-Prot-1626_RB4_1_5952.d.rar",
+              "21-Prot-1626_RB4_1_5984.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "c27"
+            }
+          },
+          {
+            "column": "factor value[disease]",
+            "header": true,
+            "from": null,
+            "to": "factor value[disease]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c28"
+            }
+          },
+          {
+            "column": "factor value[disease]",
+            "from": null,
+            "to": "malignant pleural mesothelioma",
+            "cells": 30,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c28"
+            }
+          },
+          {
+            "column": "factor value[disease]",
+            "from": null,
+            "to": "normal",
+            "cells": 12,
+            "runs": [
+              "21-Prot-1615_RA1_1_5937.d.rar",
+              "21-Prot-1615_RA1_1_5970.d.rar",
+              "21-Prot-1616_RA2_1_5938.d.rar",
+              "21-Prot-1616_RA2_1_5971.d.rar",
+              "21-Prot-1617_RA3_1_5939.d.rar",
+              "21-Prot-1617_RA3_1_5972.d.rar",
+              "21-Prot-1624_RB2_1_5950.d.rar",
+              "21-Prot-1624_RB2_1_5982.d.rar",
+              "21-Prot-1625_RB3_1_5951.d.rar",
+              "21-Prot-1625_RB3_1_5983.d.rar",
+              "21-Prot-1626_RB4_1_5952.d.rar",
+              "21-Prot-1626_RB4_1_5984.d.rar"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "c28"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "fixed"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "d581a08f851d9131e66ba90feac58e6022669dec08c71f4d92fd443f829d5858",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          },
+          {
+            "name": "cell-lines",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.7628,
+          "completeness.acquisition": 0.6667,
+          "completeness.phenotype": 0.6286,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 1.0,
+          "validation": true,
+          "ontology.valid": 0.9,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.8214,
+          "reserved.not_available": 0.1015
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "669cbfeed066dfeacacbef683dc091b865bcb7297474b6409d51c5e6fb09e220",
+        "evidence_sha256": "626897e975ffd27f0f2be44af9e3e73760857cf9fc13e1b3e15d64cf8f7b42a2"
+      },
+      "note": "Fetal donors: developmental stage added and gestational weeks removed from age; factor value[disease] added; claim c18 reworded to what MOESM1 and summary.txt state; the six unassigned runs stay listed under limitations."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:53:29Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+ga0cdc5a",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "d581a08f851d9131e66ba90feac58e6022669dec08c71f4d92fd443f829d5858",
+      "sha256_after": "d581a08f851d9131e66ba90feac58e6022669dec08c71f4d92fd443f829d5858",
+      "evidence_sha256": "626897e975ffd27f0f2be44af9e3e73760857cf9fc13e1b3e15d64cf8f7b42a2",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "80f13ca4fab709b51a0cb2dff3e5a8f169194c466cefcb764e2671da4b43879a",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "collision_energy",
+            "location": "comment[collision energy] and comment[dissociation method] (missing columns)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "annotation_tool",
+            "location": "comment[sdrf annotation tool] all rows",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
