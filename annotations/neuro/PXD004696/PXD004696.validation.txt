@@ -1,0 +1,35 @@
+$ parse_sdrf validate-sdrf -s PXD004696.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition --use_ols_cache_only
+WARNING: Term: DMEM with 10% fetal bovine serum in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: DMEM without fetal bovine serum in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Accession 'pride:0000450' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD004696.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s ../../PXD004696.sdrf.tsv -t2
+PROCESSING: ../../PXD004696.sdrf.tsv
+Factor columns: ['factor value[culture medium]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[compound concentration]']
+Conditions (2): dict_keys(['DMEM with 10% fetal bovine serum|not applicable', 'DMEM without fetal bovine serum|phorbol 13-acetate 12-myristate'])
+Files per condition: dict_values([30, 30])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 60 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 60 times.
+SUCCESS (WARNINGS=2): ../../PXD004696.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD004696.sdrf.tsv --record evidence/pride.json --files work/files_raw.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD004696.sdrf.tsv --record evidence/pride.json --accession PXD004696
+PXD004696: every annotated value agrees with the deposit record.
+exit 0
+$ sdrf-tools provenance check PXD004696.sdrf.tsv --require-reasons
+PXD004696.provenance.json: 3 entries for PXD004696.sdrf.tsv: OK
+  note: values of 1 entry not verified (entries 2): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
+exit 0
+$ sdrf-tools provenance check PXD004696.sdrf.tsv --diff-from <copy before revision>
+PXD004696.provenance.json: 3 entries for PXD004696.sdrf.tsv: OK
+  note: changed values match the diff for entries 2
+exit 0
