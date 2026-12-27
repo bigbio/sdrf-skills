@@ -1,0 +1,405 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD043409",
+  "artifact": "PXD043409.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T13:55:26Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "f468a0716ee8b112873c497a2b43d314214c9015bf540f2a60421fd30f5fd4a6",
+      "evidence_sha256": "362e9518372984e225d12b99b0d2a401c6a1c4dadd6168bc4360dc8bf6017ad2"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T16:36:04Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gb1f6215",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "f468a0716ee8b112873c497a2b43d314214c9015bf540f2a60421fd30f5fd4a6",
+      "sha256_after": "f468a0716ee8b112873c497a2b43d314214c9015bf540f2a60421fd30f5fd4a6",
+      "evidence_sha256": "362e9518372984e225d12b99b0d2a401c6a1c4dadd6168bc4360dc8bf6017ad2",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "f85151a497a2d924476aae013787a652fa20b64301a3ee65e3fa03b17246e55d",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters] on ASHDX4 rows with FAM126A (F_ and CF_ runs)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[modification parameters] on SSHDX1 rows with protein state calcineurin alone (12 rows)",
+            "error_class": "unsupported-value",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] on 62 MS1-only rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance] / comment[fragment mass tolerance] (absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "organism_part",
+            "location": "characteristics[organism part] rows 1-65 (sdrf-tools rules blocker)",
+            "error_class": "other",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "age",
+            "location": "characteristics[age] rows 1-65",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-27T16:45:23Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g40141da",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "f468a0716ee8b112873c497a2b43d314214c9015bf540f2a60421fd30f5fd4a6",
+      "sha256_after": "e24c6bc56f8400517834830012be24f73e1d71d7b2652f2c52662b59511c2b3e",
+      "evidence_sha256": "b351dea6d04173a05ec79ba92e88bf5c8bf4b1b3d5746ae5c9030d5a781e9b9a",
+      "changes": {
+        "columns": [
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 100,
+        "runs": [
+          "03_02_22_SSHDX1_C_3s_1_0_01_18986.d.zip",
+          "03_02_22_SSHDX1_C_MSMS_0_01_18976.d.zip",
+          "03_02_22_SSHDX1_C_ND_0_01_18980.d.zip",
+          "03_02_22_SSHDX1_PC_3s_1_0_01_18984.d.zip",
+          "03_02_22_SSHDX1_PI4K_MSMS_0_01_18974.d.zip",
+          "03_02_22_SSHDX1_P_3s_1_0_01_18982.d.zip",
+          "03_02_22_SSHDX1_P_ND_0_01_18978.d.zip",
+          "03_03_22_SSHDX1_C_3000s_1_0_01_19007.d.zip",
+          "03_03_22_SSHDX1_C_300s_1_0_01_19001.d.zip",
+          "03_03_22_SSHDX1_C_30s_1_0_01_18995.d.zip",
+          "03_03_22_SSHDX1_PC_3000s_1_0_01_19005.d.zip",
+          "03_03_22_SSHDX1_PC_300s_1_0_01_18999.d.zip",
+          "03_03_22_SSHDX1_PC_30s_1_0_01_18992.d.zip",
+          "03_03_22_SSHDX1_P_3000s_1_0_01_19003.d.zip",
+          "03_03_22_SSHDX1_P_300s_1_0_01_18997.d.zip",
+          "03_03_22_SSHDX1_P_30s_1_0_01_18990.d.zip",
+          "03_04_22_SSHDX1_C_30s_2_0_01_19027.d.zip",
+          "03_04_22_SSHDX1_C_3s_2_0_01_19015.d.zip",
+          "03_04_22_SSHDX1_C_3s_3_0_01_19021.d.zip",
+          "03_04_22_SSHDX1_PC_30s_2_0_01_19025.d.zip",
+          "03_04_22_SSHDX1_PC_3s_2_0_01_19013.d.zip",
+          "03_04_22_SSHDX1_PC_3s_3_0_01_19019.d.zip",
+          "03_04_22_SSHDX1_P_30s_2_0_01_19023.d.zip",
+          "03_04_22_SSHDX1_P_3s_2_0_01_19011.d.zip",
+          "03_04_22_SSHDX1_P_3s_3_0_01_19017.d.zip",
+          "03_07_22_SSHDX1_C_300s_2_0_01_19037.d.zip",
+          "03_07_22_SSHDX1_C_30s_3_0_01_19043.d.zip",
+          "03_07_22_SSHDX1_PC_300s_2_0_01_19035.d.zip",
+          "03_07_22_SSHDX1_PC_30s_3_0_01_19041.d.zip",
+          "03_07_22_SSHDX1_P_300s_2_0_01_19033.d.zip",
+          "03_07_22_SSHDX1_P_300s_3_0_01_19045.d.zip",
+          "03_07_22_SSHDX1_P_30s_3_0_01_19039.d.zip",
+          "03_08_22_SSHDX1_C_300s_3_0_01_19055.d.zip",
+          "03_08_22_SSHDX1_PC_300s_3_0_01_19053.d.zip",
+          "06_16_23_AS_Calcin_MSMS_40pmol_0_01_22357.d.zip",
+          "06_19_23_ASHDX4_CF_30s_1_0_01_22376.d.zip",
+          "06_19_23_ASHDX4_CF_3s_1_0_01_22373.d.zip",
+          "06_19_23_ASHDX4_CF_3s_2_0_01_22379.d.zip",
+          "06_19_23_ASHDX4_CF_COTest_1_0_01_22380.d.zip",
+          "06_19_23_ASHDX4_C_30s_1_0_01_22377.d.zip",
+          "06_19_23_ASHDX4_C_3s_1_0_01_22374.d.zip",
+          "06_19_23_ASHDX4_F_30s_1_0_01_22375.d.zip",
+          "06_19_23_ASHDX4_F_3s_1_0_01_22372.d.zip",
+          "06_19_23_ASHDX4_F_3s_2_0_01_22378.d.zip",
+          "06_19_23_ASHDX4_F_COTest_1_0_01_22371.d.zip",
+          "06_19_23_ASHDX4_F_ND_1_0_01_22370.d.zip",
+          "06_20_23_ASHDX4_CF_30s_2_0_01_22385.d.zip",
+          "06_20_23_ASHDX4_CF_30s_3_0_01_22391.d.zip",
+          "06_20_23_ASHDX4_CF_3s_3_0_01_22388.d.zip",
+          "06_20_23_ASHDX4_C_30s_2_0_01_22386.d.zip",
+          "06_20_23_ASHDX4_C_30s_3_0_01_22392.d.zip",
+          "06_20_23_ASHDX4_C_3s_2_0_01_22383.d.zip",
+          "06_20_23_ASHDX4_C_3s_3_0_01_22389.d.zip",
+          "06_20_23_ASHDX4_C_ND_1_0_01_22393.d.zip",
+          "06_20_23_ASHDX4_F_30s_2_0_01_22384.d.zip",
+          "06_20_23_ASHDX4_F_30s_3_0_01_22390.d.zip",
+          "06_20_23_ASHDX4_F_3s_3_0_01_22387.d.zip",
+          "06_20_23_ASHDX4_F_FD_1_0_01_22394.d.zip",
+          "06_21_23_ASHDX4_CF_300s_1_0_01_22398.d.zip",
+          "06_21_23_ASHDX4_CF_300s_2_0_01_22400.d.zip",
+          "06_21_23_ASHDX4_CF_300s_3_0_01_22402.d.zip",
+          "06_21_23_ASHDX4_F_300s_1_0_01_22397.d.zip",
+          "06_21_23_ASHDX4_F_300s_2_0_01_22399.d.zip",
+          "06_21_23_ASHDX4_F_300s_3_0_01_22401.d.zip",
+          "06_21_23_ASHDX4_F_FDH_0_01_22403.d.zip"
+        ],
+        "values": [
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": "not available",
+            "to": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+            "cells": 23,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mod-fam"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 0,
+            "from": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+            "to": "not available",
+            "cells": 12,
+            "runs": [
+              "03_02_22_SSHDX1_C_3s_1_0_01_18986.d.zip",
+              "03_02_22_SSHDX1_C_MSMS_0_01_18976.d.zip",
+              "03_02_22_SSHDX1_C_ND_0_01_18980.d.zip",
+              "03_03_22_SSHDX1_C_3000s_1_0_01_19007.d.zip",
+              "03_03_22_SSHDX1_C_300s_1_0_01_19001.d.zip",
+              "03_03_22_SSHDX1_C_30s_1_0_01_18995.d.zip",
+              "03_04_22_SSHDX1_C_30s_2_0_01_19027.d.zip",
+              "03_04_22_SSHDX1_C_3s_2_0_01_19015.d.zip",
+              "03_04_22_SSHDX1_C_3s_3_0_01_19021.d.zip",
+              "03_07_22_SSHDX1_C_300s_2_0_01_19037.d.zip",
+              "03_07_22_SSHDX1_C_30s_3_0_01_19043.d.zip",
+              "03_08_22_SSHDX1_C_300s_3_0_01_19055.d.zip"
+            ],
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              },
+              "claim": "mod-can"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "header": true,
+            "from": null,
+            "to": "comment[modification parameters]",
+            "cells": 0,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mod-fam"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": null,
+            "to": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+            "cells": 23,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              },
+              "claim": "mod-fam"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": null,
+            "to": "not applicable",
+            "cells": 22,
+            "reason": {
+              "note": "padding of the second modification column: the row lists a single modification (SSHDX1 PI4KA-trimer and complex rows)"
+            }
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 1,
+            "from": null,
+            "to": "not available",
+            "cells": 20,
+            "runs": [
+              "03_02_22_SSHDX1_C_3s_1_0_01_18986.d.zip",
+              "03_02_22_SSHDX1_C_MSMS_0_01_18976.d.zip",
+              "03_02_22_SSHDX1_C_ND_0_01_18980.d.zip",
+              "03_03_22_SSHDX1_C_3000s_1_0_01_19007.d.zip",
+              "03_03_22_SSHDX1_C_300s_1_0_01_19001.d.zip",
+              "03_03_22_SSHDX1_C_30s_1_0_01_18995.d.zip",
+              "03_04_22_SSHDX1_C_30s_2_0_01_19027.d.zip",
+              "03_04_22_SSHDX1_C_3s_2_0_01_19015.d.zip",
+              "03_04_22_SSHDX1_C_3s_3_0_01_19021.d.zip",
+              "03_07_22_SSHDX1_C_300s_2_0_01_19037.d.zip",
+              "03_07_22_SSHDX1_C_30s_3_0_01_19043.d.zip",
+              "03_08_22_SSHDX1_C_300s_3_0_01_19055.d.zip",
+              "06_16_23_AS_Calcin_MSMS_40pmol_0_01_22357.d.zip",
+              "06_19_23_ASHDX4_C_30s_1_0_01_22377.d.zip",
+              "06_19_23_ASHDX4_C_3s_1_0_01_22374.d.zip",
+              "06_20_23_ASHDX4_C_30s_2_0_01_22386.d.zip",
+              "06_20_23_ASHDX4_C_30s_3_0_01_22392.d.zip",
+              "06_20_23_ASHDX4_C_3s_2_0_01_22383.d.zip",
+              "06_20_23_ASHDX4_C_3s_3_0_01_22389.d.zip",
+              "06_20_23_ASHDX4_C_ND_1_0_01_22393.d.zip"
+            ],
+            "reason": {
+              "note": "padding of the second modification column on rows without known search settings (claims mod-can, mod-c)"
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "set-not-available"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 3,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 4,
+          "resolution": "deferred"
+        },
+        {
+          "entry": 1,
+          "finding": 5,
+          "resolution": "rejected"
+        }
+      ],
+      "qc": {
+        "metric_version": "qc/1",
+        "artifact_sha256": "e24c6bc56f8400517834830012be24f73e1d71d7b2652f2c52662b59511c2b3e",
+        "templates": [
+          {
+            "name": "ms-proteomics",
+            "version": "2.0.0"
+          },
+          {
+            "name": "human",
+            "version": "1.1.0"
+          }
+        ],
+        "values": {
+          "completeness": 0.8088,
+          "completeness.acquisition": 0.7778,
+          "completeness.phenotype": 0.5833,
+          "reanalysis.identification": 0.0,
+          "reanalysis.quantification": 0.9538,
+          "validation": true,
+          "ontology.valid": 0.875,
+          "design.checks": true,
+          "evidence.coverage": 1.0,
+          "evidence.primary": 0.9118,
+          "reserved.not_available": 0.0534
+        },
+        "context": {
+          "ontology_mode": "structural",
+          "validators": {
+            "check": "pass",
+            "parse_sdrf": "pass"
+          }
+        },
+        "report_sha256": "cf97171f42c0a63d33521742625d519c246725a069bfe276fe3cf51bcf6935d4",
+        "evidence_sha256": "b351dea6d04173a05ec79ba92e88bf5c8bf4b1b3d5746ae5c9030d5a781e9b9a"
+      },
+      "note": "Round 1 repair. 1:5 rejected: parse_sdrf errors on age not applicable and sdrf-tools structure reports reserved-word-not-allowed. 1:2, 1:3 and 1:4 are listed under the manifest limitations."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T17:11:07Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+geb12624",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e24c6bc56f8400517834830012be24f73e1d71d7b2652f2c52662b59511c2b3e",
+      "sha256_after": "e24c6bc56f8400517834830012be24f73e1d71d7b2652f2c52662b59511c2b3e",
+      "evidence_sha256": "b351dea6d04173a05ec79ba92e88bf5c8bf4b1b3d5746ae5c9030d5a781e9b9a",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "9dc7e585509c7b4eca0b4a781d4327521916af659782d99eccae638bc6c5f6fa",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[ms1 scan range] rows of the 3 MS/MS runs; evidence manifest",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[proteomics data acquisition method] on 62 MS1-only rows",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance] / comment[fragment mass tolerance] (absent)",
+            "error_class": "omission",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
