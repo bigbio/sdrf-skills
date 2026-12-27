@@ -1,0 +1,75 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD005527",
+  "artifact": "PXD005527.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T08:29:35Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+gb2b0b32",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "e648771eae139da10542ee1af2ffdbe98636d34af0b945e367a06ba2596e6e58",
+      "evidence_sha256": "3793431898de37f7cc746d9a2d14522369c4c1a2333860be5850b7e85b9fdecd",
+      "note": "SDRF is two sdrf-tools build outputs concatenated (identical headers), because build does not accept DIMETHYL channel labels on a shared file."
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T09:24:44Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+gaeff592",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "e648771eae139da10542ee1af2ffdbe98636d34af0b945e367a06ba2596e6e58",
+      "sha256_after": "e648771eae139da10542ee1af2ffdbe98636d34af0b945e367a06ba2596e6e58",
+      "evidence_sha256": "3793431898de37f7cc746d9a2d14522369c4c1a2333860be5850b7e85b9fdecd",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "be1f9d5c9d957b6eb543fdff86958c5aa1f120ada06c2da0932ff3bc93bac1ce",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "evidence claim comment[precursor mass tolerance]",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "acquisition",
+            "location": "comment[collision energy] all rows",
+            "error_class": "record",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "modification_parameters",
+            "location": "comment[modification parameters] dimethyl rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "biological_replicate",
+            "location": "characteristics[biological replicate] dimethyl rows",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
