@@ -1,0 +1,26 @@
+# repair round; sdrf digest 1ea906ac69fd7bc66265a5f2d22d4da3e2b8317be9559542ab24f30b1d643e57
+$ sdrf-tools structure PXD004537.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+$ sdrf-tools rules PXD004537.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+$ sdrf-tools check PXD004537.sdrf.tsv
+Hallucination Report: PXD004537.sdrf.tsv
+  Terms checked:     16
+  Verified:          16
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit=0
+$ parse_sdrf validate-sdrf -s PXD004537.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Label 'hcd' / accession 'ms:1000422' in column 'comment[dissociation method]': agreement could not be verified (no live ontology lookup)
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
