@@ -1,0 +1,27 @@
+# round-2 runs after the round-1 review. parse_sdrf with --use_ols_cache_only (online ontology lookups hung; unverified checks are listed as warnings)
+$ parse_sdrf validate-sdrf -s PXD063809.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only
+WARNING: Term: lysosome enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD063809.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD063809.sdrf.tsv -t2   (run from work/r2)
+PROCESSING: ../../PXD063809.sdrf.tsv
+Factor columns: ['factor value[age]', 'factor value[hemisphere]', 'factor value[injury]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[sample material]']
+Conditions (6): dict_keys(['24M|contralateral|sham surgery', '24M|contralateral|traumatic brain injury', '3M|contralateral|not available', '24M|ipsilateral|sham surgery', '24M|ipsilateral|traumatic brain injury', '3M|ipsilateral|not available'])
+Files per condition: dict_values([8, 8, 8, 8, 8, 8])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 48 times.
+SUCCESS (WARNINGS=1): ../../PXD063809.sdrf.tsv
+exit 0
+$ sdrf-tools rules PXD063809.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD063809.sdrf.tsv --record evidence/pride.json --accession PXD063809
+PXD063809: every annotated value agrees with the deposit record.
+exit 0

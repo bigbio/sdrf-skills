@@ -1,0 +1,527 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD063809.sdrf.tsv",
+ "artifact_sha256": "465ff309c4097844a56a78f29f202caae71edc312b7aee367005423a5fb98483",
+ "dataset": "PXD063809",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json (RAW names)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (Cell Rep 2026, 10.1016/j.celrep.2026.118065)"
+  },
+  {
+   "id": "msf",
+   "kind": "search-output",
+   "location": "Workflows table of the two deposited .msf files (read by range requests, work/rsql*.py; output work/msf5.txt, work/msf6.txt)"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "Method text in the headers of 20221121_2mo_CONT_Young_113, 20221214_2mo_IPSI_Young_Pool_142 and 20221129_24mo_CONT_TBI_109"
+  },
+  {
+   "id": "dates",
+   "kind": "raw-file",
+   "location": "evidence/raw_header_dates.json (header creation time of all 48 RAW files)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/"
+  },
+  {
+   "id": "pdresult",
+   "kind": "search-output",
+   "location": "StudyInformation table of the deposited set5 (CTL) and set6 (IPSI) .pdResult files, read by range requests (work/r2/study.py; output work/r2/*.StudyInformation.txt)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "<age>_<CONT|IPSI>_<group>_<number>; CONT_Young_Pool; IPSI_Young_Pool",
+   "source_ids": [
+    "files",
+    "paper",
+    "pdresult"
+   ],
+   "evidence": "RAW names. StudyInformation puts CONT_Young_118-120 in SampleGroup Young-pool-CTL-24m and IPSI Young_Pool_142-144 in Young-pool-IPSI-24m: each hemisphere has one pooled young sample.",
+   "id": "source-1"
+  },
+  {
+   "location": "technical replicate column comment[technical replicate] all rows",
+   "value": "1 (1-3 for each of the two pooled young samples)",
+   "source_ids": [
+    "files",
+    "paper",
+    "pdresult"
+   ],
+   "evidence": "One run per individual sample. The three runs of each pool group (CONT_Young_118-120, IPSI_Young_Pool_142-144) are read as repeat runs of the identical pooled young sample (article: identical pooled 3-month samples, n=3).",
+   "id": "techrep-1"
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Mouse."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "cerebral cortex",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Lysosome-enriched fractions of cortical tissue."
+  },
+  {
+   "location": "characteristics[sample material] all rows",
+   "value": "lysosome-enriched fraction",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Lysosomal purification kit (Thermo 89839)."
+  },
+  {
+   "location": "characteristics[enrichment process] all rows",
+   "value": "lysosome enrichment",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Lysosomal purification kit."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "traumatic brain injury (TBI rows); normal (SHAM and Young rows)",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Record: brain aging perturbed by early-life traumatic brain injury; TBI/SHAM/Young in the file name. The paper text does not describe the injury cohort."
+  },
+  {
+   "location": "characteristics[injury] all rows",
+   "value": "traumatic brain injury; sham surgery; not available (Young)",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "TBI and SHAM tokens in the file names. Sham is read as sham surgery."
+  },
+  {
+   "location": "characteristics[hemisphere] all rows",
+   "value": "contralateral (CONT); ipsilateral (IPSI)",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Inferred: CONT/IPSI file tokens read as contralateral/ipsilateral; paper: each hemisphere processed separately, protein batches by hemisphere."
+  },
+  {
+   "location": "characteristics[age] 24-month rows",
+   "value": "24M (24mo rows)",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "24mo in file names; paper aged groups include 24 months."
+  },
+  {
+   "location": "characteristics[age] Young rows",
+   "value": "3M",
+   "source_ids": [
+    "paper",
+    "pride",
+    "files"
+   ],
+   "evidence": "Young controls are 3 months old in the paper and record; file names say 2mo.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "3M"
+     },
+     {
+      "source_id": "pride",
+      "value": "3M"
+     },
+     {
+      "source_id": "files",
+      "value": "2M"
+     }
+    ],
+    "chosen": "3M",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "2M"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The paper does not describe the TBI cohort and reports 5-6 young per age group, so this should be checked with the authors."
+   }
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "adult",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "3 and 24 month mice."
+  },
+  {
+   "location": "characteristics[sex] all rows",
+   "value": "male",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "All animals were males."
+  },
+  {
+   "location": "characteristics[strain or breed] all rows",
+   "value": "C57BL/6J",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "C57Bl6/J background, JAX 000664."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1..n within age, hemisphere and group; pooled",
+   "source_ids": [
+    "files",
+    "paper",
+    "pdresult"
+   ],
+   "evidence": "One file per individual hemisphere sample, numbered in file-number order; young contralateral 1-5 (113-117) and young ipsilateral 1-5 (137-141); pooled for CONT_Young_118-120 and IPSI_Young_Pool_142-144. Pairing of hemispheres to animals is not stated.",
+   "id": "biorep-1"
+  },
+  {
+   "location": "characteristics[pooled sample] all rows",
+   "value": "not pooled; pooled",
+   "source_ids": [
+    "paper",
+    "files",
+    "pdresult"
+   ],
+   "evidence": "StudyInformation SampleGroup Young-pool-CTL-24m (CONT_Young_118-120) and Young-pool-IPSI-24m (142-144), against Young-CTL-24m (113-117) and Young-IPSI-24m (137-141). Article: identical pooled 3-month samples (n=3) with each age group.",
+   "id": "pooled-1"
+  },
+  {
+   "location": "factor value[age] all rows",
+   "value": "as characteristics[age]",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "factor value[injury] all rows",
+   "value": "as characteristics[injury]",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "factor value[hemisphere] all rows",
+   "value": "as characteristics[hemisphere]",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "assay name all rows",
+   "value": "file stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "RAW name."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS deposit."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": "RAW file",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One per sample run."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "raw"
+   ],
+   "evidence": "Unfractionated 205 min runs."
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "paper",
+    "msf"
+   ],
+   "evidence": "Minora label-free quantification."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-Dependent Acquisition",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Cycle-time data-dependent method."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "Orbitrap Fusion Lumos",
+   "source_ids": [
+    "raw",
+    "pride",
+    "paper"
+   ],
+   "evidence": "Header method summary."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "msf"
+   ],
+   "evidence": "Trypsinized; Enzyme Trypsin (Full)."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Method summary of three files: ActivationType = CID, ion trap.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "collision-induced dissociation"
+     },
+     {
+      "source_id": "paper",
+      "value": "higher-energy collisional dissociation"
+     }
+    ],
+    "chosen": "collision-induced dissociation",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "higher-energy collisional dissociation"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "35% NCE",
+   "source_ids": [
+    "raw",
+    "paper"
+   ],
+   "evidence": "Collision Energy (%) = 35, fixed."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "ion trap",
+   "source_ids": [
+    "raw"
+   ],
+   "evidence": "Detector Type = IonTrap."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "10 ppm",
+   "source_ids": [
+    "msf",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Sequest HT node (IseNode) of both msf workflows. 20 ppm / 0.5 Da are the settings of the Spectrum Files RC recalibration node.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "msf",
+      "value": "10 ppm"
+     },
+     {
+      "source_id": "paper",
+      "value": "20 ppm"
+     },
+     {
+      "source_id": "pride",
+      "value": "20 ppm"
+     }
+    ],
+    "chosen": "10 ppm",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "20 ppm"
+     },
+     {
+      "source_id": "pride",
+      "value": "20 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "0.6 Da",
+   "source_ids": [
+    "msf",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Sequest HT node.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "msf",
+      "value": "0.6 Da"
+     },
+     {
+      "source_id": "paper",
+      "value": "0.5 Da"
+     },
+     {
+      "source_id": "pride",
+      "value": "0.5 Da"
+     }
+    ],
+    "chosen": "0.6 Da",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "0.5 Da"
+     },
+     {
+      "source_id": "pride",
+      "value": "0.5 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Oxidation M and Acetyl protein N-term variable",
+   "source_ids": [
+    "msf",
+    "paper"
+   ],
+   "evidence": "StaticModification1, DynamicModification1, DynamicModificationNProtein of the Sequest HT node; all other modification slots None."
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "identifiedPTMStrings: iodoacetamide derivatized residue."
+  },
+  {
+   "location": "comment[acquisition date] all rows",
+   "value": "2022-11-21 to 2022-12-20",
+   "source_ids": [
+    "dates"
+   ],
+   "evidence": "Header creation time per file (UTC)."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "ols"
+   ],
+   "evidence": "Specification version."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics 2.0.0; vertebrates 1.1.0",
+   "source_ids": [
+    "ols"
+   ],
+   "evidence": "Templates passed to build."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "ols"
+   ],
+   "evidence": "Annotating tool."
+  }
+ ],
+ "limitations": [
+  "The paper describes an ageing study and does not mention the TBI and sham cohorts; group meaning rests on RAW file names and the PRIDE description.",
+  "Which two hemisphere samples come from the same animal is not stated; no individual column.",
+  "Age at injury is not stated.",
+  "The supplement of the Cell Reports article was not read.",
+  "Method text was read from 3 of 48 RAW headers.",
+  "The first parse_sdrf run exceeded its 400 s limit; see the validation log.",
+  "The animals that make up each pooled young sample are not stated."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[age]",
+   "reason": "young mice: 3 months (paper, record) versus 2mo (file names)"
+  },
+  {
+   "column": "characteristics[hemisphere]",
+   "reason": "CONT/IPSI read as contralateral/ipsilateral"
+  },
+  {
+   "column": "characteristics[sex]",
+   "reason": "male comes from the article, which describes the ageing study and not the TBI/sham cohorts in the 24-month rows; the PRIDE record states no sex"
+  },
+  {
+   "column": "characteristics[strain or breed]",
+   "reason": "C57BL/6J comes from the article, which does not describe the TBI/sham cohorts in the 24-month rows; the PRIDE record states no strain"
+  },
+  {
+   "column": "characteristics[injury]",
+   "reason": "Young mice: not available. The sibling deposit PXD063810 names its young control files 2moSHAM (PRIDE file list), so the young mice here may have been sham-operated at 2 months, which could also explain the 2mo token against the stated 3 months; no source states it for this dataset."
+  }
+ ]
+}

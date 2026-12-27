@@ -1,0 +1,400 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD006907.sdrf.tsv",
+ "artifact_sha256": "15677674c42ac283dd14c7e355694de81d8f6c3fe269d0ecb977fccf55ed3ccc",
+ "dataset": "PXD006907",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt"
+  },
+  {
+   "id": "zips",
+   "kind": "raw-file",
+   "location": "Central directory entry names of the 16 .d.zip archives under https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD006907/"
+  },
+  {
+   "id": "acq",
+   "kind": "raw-file",
+   "location": "evidence/acq/"
+  },
+  {
+   "id": "csv",
+   "kind": "search-output",
+   "location": "evidence/4m_cor_KO.csv and the seven sibling csv files (Spectrum Mill protein tables)"
+  },
+  {
+   "id": "cov",
+   "kind": "search-output",
+   "location": "work/enz.py: coverage_map boundaries of evidence/4m_*.csv against UniProt sequences"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name all rows",
+   "value": "<age>_<region>_<genotype>_<set>",
+   "source_ids": [
+    "zips",
+    "files"
+   ],
+   "evidence": "Archive names encode age (4m/6w), region (Cor/Str), genotype (WT/KO) and set (1st/2nd)."
+  },
+  {
+   "location": "characteristics[organism] all rows",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Record organism; mouse model."
+  },
+  {
+   "location": "characteristics[organism part] all rows",
+   "value": "cerebral cortex; striatum",
+   "source_ids": [
+    "paper",
+    "pride",
+    "files"
+   ],
+   "evidence": "Protocol: whole cortex and whole striatum were dissected; Cor/Str in the archive name gives the region per row."
+  },
+  {
+   "location": "characteristics[disease] all rows",
+   "value": "autism spectrum disorder (KO); normal (WT)",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Paper: InsG3680(+/+) mice are an ASD mouse model; WT are the controls. Genotype per row from the archive name."
+  },
+  {
+   "location": "characteristics[genotype] all rows",
+   "value": "Shank3 InsG3680(+/+); wild type genotype",
+   "source_ids": [
+    "paper",
+    "pride",
+    "files"
+   ],
+   "evidence": "Protocol names WT and InsG3680(+/+) groups; KO/WT in the archive name."
+  },
+  {
+   "location": "characteristics[age] all rows",
+   "value": "6W; 4M",
+   "source_ids": [
+    "pride",
+    "paper",
+    "files"
+   ],
+   "evidence": "6 week-old and 4 month-old mice; 6w/4m in the archive name."
+  },
+  {
+   "location": "characteristics[developmental stage] all rows",
+   "value": "juvenile stage (6 weeks); adult (4 months)",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Record calls the 4 month groups adult; paper calls 6 week mice young and 4 month mice adult. 'juvenile stage' is the annotator's term for young."
+  },
+  {
+   "location": "characteristics[sex] all rows",
+   "value": "male (KO rows)",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods, Animal models: 'The male InsG3680(+/+) mice (KO)'. WT sex is not stated, so WT rows are not available."
+  },
+  {
+   "location": "characteristics[biological replicate] all rows",
+   "value": "1; 2",
+   "source_ids": [
+    "zips",
+    "files",
+    "csv"
+   ],
+   "evidence": "Inferred: each group has two archives, 1st and 2nd, each with its own injection series (e.g. D1-r001..3 and D2-r001..3); 6w csv columns are D1a-c and D2a-c. No source states that the sets are distinct animals or pools."
+  },
+  {
+   "location": "characteristics[material type] all rows",
+   "value": "tissue",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Dissected brain regions."
+  },
+  {
+   "location": "characteristics[enrichment process] all rows",
+   "value": "S-nitrosylated protein enrichment",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "SNOTRAP capture of S-nitrosylated proteins."
+  },
+  {
+   "location": "assay name all rows",
+   "value": "archive stem",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Deposited archive name."
+  },
+  {
+   "location": "technology type all rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS deposit."
+  },
+  {
+   "location": "comment[data file] all rows",
+   "value": ".d.zip archive",
+   "source_ids": [
+    "files",
+    "zips"
+   ],
+   "evidence": "One archive per row; each holds 3 (or 6 for the 4m 2nd set) Agilent .d runs."
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "zips"
+   ],
+   "evidence": "Set to 1: the SDRF has one row per deposited archive, which holds several runs. The REP runs are read as replicate injections. No read source defines the FT_1-3 runs of the four 4m 2nd-set archives, so whether they are a separate fraction is unknown.",
+   "id": "fraction-1"
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Spectral counting; no isotopic label in the record or paper."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "Data-Dependent Acquisition",
+   "source_ids": [
+    "acq"
+   ],
+   "evidence": "AcqMethod.xml auto MS/MS, MaxPrecursorPerCycle 20."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "6550 iFunnel Q-TOF LC/MS",
+   "source_ids": [
+    "acq",
+    "pride"
+   ],
+   "evidence": "Devices.xml ModelNumber G6550A in runs from CA (2016-04), D2 (2016-08), AKO2 REP1 and FT_1 (2017-03).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "acq",
+      "value": "6550 iFunnel Q-TOF LC/MS",
+      "locator": "AcqData/Devices.xml ModelNumber G6550A"
+     },
+     {
+      "source_id": "pride",
+      "value": "6520A Quadrupole Time-of-Flight LC/MS",
+      "locator": "instruments"
+     }
+    ],
+    "chosen": "6550 iFunnel Q-TOF LC/MS",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "6520A Quadrupole Time-of-Flight LC/MS"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The instrument's own device record outranks the submitter's dropdown."
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "cov"
+   ],
+   "evidence": "Inferred: in the top 25 proteins of each 4m table, 193/198 peptide N-side and 192/195 C-side boundaries follow K or R (both residues occur), as expected for trypsin. PRIDE and the main text do not name the enzyme; the SI was not readable."
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "beam-type collision-induced dissociation",
+   "source_ids": [
+    "acq"
+   ],
+   "evidence": "Q-TOF collision cell with charge-dependent collision energy ramp."
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "time-of-flight",
+   "source_ids": [
+    "acq"
+   ],
+   "evidence": "Q-TOF."
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "20 ppm",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Data processing protocol."
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "50 ppm",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Data processing protocol."
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "Iodoacetamide (IAA)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "identifiedPTMStrings: iodoacetamide derivatized residue; fixed cysteine carbamidomethylation in the search."
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl protein N-term, Deamidated N variable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Data processing protocol search settings."
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "ols"
+   ],
+   "evidence": "Specification version in use."
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "ms-proteomics 2.0.0; vertebrates 1.1.0",
+   "source_ids": [
+    "ols"
+   ],
+   "evidence": "Templates passed to build."
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "sdrf-skills v0.3.0",
+   "source_ids": [
+    "ols"
+   ],
+   "evidence": "Annotating tool."
+  },
+  {
+   "location": "factor value[genotype] all rows",
+   "value": "as characteristics[genotype]",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "factor value[organism part] all rows",
+   "value": "as characteristics[organism part]",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Compared variable."
+  },
+  {
+   "location": "factor value[age] all rows",
+   "value": "as characteristics[age]",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Compared variable."
+  }
+ ],
+ "limitations": [
+  "Supplementary information (NIHMS1017564 SI.pdf and tables) not read: PMC served a bot check, the open-access bucket lists no supplements. Digestion, pooling and LC details come from it.",
+  "Trypsin is inferred from peptide boundaries in the deposited protein tables, not stated by a read source.",
+  "Number of mice per sample is unknown (record: n=8 per 6 week group, n=6 per adult group; two sets per group), so pooling is not encoded and biological replicate 1/2 rests on the 1st/2nd archive names.",
+  "One row per archive; the technical replicate injections inside an archive cannot be listed as separate rows because comment[data file] is the deposited archive.",
+  "4m 2nd-set archives (AWT2, AKO2, ASWT2, ASKO2) hold REP1-3 and FT_1-3 runs; no read source says what FT is. If FT is a flow-through fraction, those runs are not enriched.",
+  "The deposited 4m protein tables list only 1st-set runs (CA, DA, SCA, SDA).",
+  "WT sex and mouse strain background are not stated.",
+  "Collision energy is a charge-dependent ramp and is not encoded. MS/MS isolation width differs (1.3 amu in CA and AKO2 runs, about 4 amu in D2); only one run per period was inspected.",
+  "sdrf-tools reconcile reports disease_on_control_runs although WT rows carry 'normal' and only KO rows carry autism spectrum disorder; treated as a false positive.",
+  "Run D2-r003 in 6w_Cor_KO_2nd.d.zip is empty (MSScan.bin 228 bytes, no MSPeak.bin; acquisition clock reads 2005), although 6w_cor_KO.csv has a D2c column."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "1st/2nd set read as two biological replicates",
+   "candidate_sources": [
+    "SI.pdf"
+   ]
+  },
+  {
+   "column": "comment[cleavage agent details]",
+   "reason": "inferred from peptide boundaries",
+   "candidate_sources": [
+    "SI.pdf"
+   ]
+  },
+  {
+   "column": "comment[fraction identifier]",
+   "reason": "FT_1-3 runs in the four 4m 2nd-set archives are undefined; they may be a different fraction from the REP runs",
+   "candidate_sources": [
+    "SI.pdf",
+    "authors"
+   ]
+  },
+  {
+   "column": "characteristics[enrichment process]",
+   "reason": "if FT means flow-through, the FT runs in the four 4m 2nd-set archives are not enriched for S-nitrosylated proteins",
+   "candidate_sources": [
+    "SI.pdf",
+    "authors"
+   ]
+  }
+ ],
+ "unavailable": [
+  {
+   "location": "https://pmc.ncbi.nlm.nih.gov/articles/instance/6614015/bin/NIHMS1017564-supplement-SI.pdf",
+   "reason": "captcha",
+   "http_status": 200,
+   "note": "bot check page instead of the PDF"
+  },
+  {
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6614015/supplementaryFiles",
+   "reason": "server-error",
+   "note": "error body: connection refused"
+  }
+ ]
+}
