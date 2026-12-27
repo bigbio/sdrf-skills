@@ -357,7 +357,8 @@ against the deposit record. A change is retained only when all four hold:
    result, and a wrong specific value is worse for reuse than an honest blank.
 
 Demographics stay conservative: `characteristics[developmental stage]` may follow an unambiguous
-cohort description; per-sample `age`, `sex` and `ethnicity` need an individual-level mapping.
+cohort description; per-sample `age`, `sex` and `ethnicity` need an individual-level mapping. For cell lines both are those of the
+line's donor ([cellline.md](../sdrf-annotate/references/cellline.md) 4.3 to 4.7).
 
 ## 5.2 Run the loop per dataset
 
@@ -406,7 +407,8 @@ manuscript Methods and Results; figure and table captions; then the repository s
 (the order of Weighing the sources in sdrf-annotate's gather-context.md).
 A cell line, disease or tissue must be **named in the evidence** before it is
 looked up in an ontology: a correct Cellosaurus lookup attached to a deposit
-whose record never mentions that line is still a fabrication.
+whose record never mentions that line is still a fabrication. Once the line itself is named, its disease and
+tissue come from Cellosaurus.
 
 **Technical metadata.** Follow the [field-specific evidence guidance](../sdrf-annotate/references/technical-values.md). Compare related accessions against their shared methods for specimen names, preparation steps and units. Keep documented differences and check that each protocol applies before copying a setting.
 

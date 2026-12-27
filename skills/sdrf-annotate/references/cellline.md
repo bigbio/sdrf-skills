@@ -200,9 +200,11 @@ Translation steps:
 3. If no cross-reference exists, search the NCIt label text in MONDO:
    `searchClasses(query="<label>", ontologyId="mondo")`. Choose the closest
    match by exact label, then by synonym.
-4. If the donor was healthy (Cellosaurus `DI` absent or "Normal tissue"), set
-   `characteristics[disease]` to `normal` (per the `cell-lines` template
-   guidance), not "not applicable".
+4. If Cellosaurus has no `DI` line or says "Normal tissue", look at the cell bank and the paper that describes
+   the line. If one of them names a disease of the donor tissue, that is the value (MCF-10A: `breast
+   fibrocystic disease`). Otherwise set `characteristics[disease]` to `normal` (per the `cell-lines` template guidance), not
+   "not applicable". What a study is about, or the disease field of the archive, says nothing about the donor:
+   HEK293 stays `normal` in a breast cancer study.
 5. Multiple `DI` lines → the disease of the cells that were sampled: the tumour or leukemia, not the
    disease that preceded it (MOLM-13 and SKM-1 list an acute myeloid leukemia and the earlier
    myelodysplastic syndrome), a predisposition (TM-31: astrocytoma, not neurofibromatosis type 1) or
@@ -220,7 +222,8 @@ Translation steps:
    specific term for the same disease is not a disagreement and stays.
 7. What was done to the line is not its disease. A549 infected with influenza virus stays
    `lung adenocarcinoma`, HepG2 loaded with fatty acids stays `hepatoblastoma`, and the mock-infected control is
-   not `normal`. The infection or treatment goes into `characteristics[treatment]` and the factor value.
+   not `normal`. The infection or treatment goes into `characteristics[treatment]`, and into a factor value when
+   the study compares it.
 
 ### 4.4 Organism part and sampling site
 
@@ -314,8 +317,9 @@ When the input is a `.sdrf.tsv` file:
    The columns on the origin of the line (disease, organism part, sampling
    site, age, sex, ancestry) are different: once the accession is confirmed as
    the line the authors used, correct a value that disagrees with Cellosaurus
-   and record a `conflict` with the rule `sample` (4.3, item 6). While the
-   accession is in doubt, change neither.
+   and record a `conflict` with the rule `sample` (4.3, item 6). A missing `DI`
+   line alone does not turn a stated disease into `normal`: decide by 4.3,
+   item 4. While the accession is in doubt, change none of these columns.
 5. If the SDRF lacks a needed column entirely (e.g.
    `characteristics[cellosaurus accession]`), insert it adjacent to
    `characteristics[cell line]` and re-emit the full TSV.

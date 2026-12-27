@@ -464,7 +464,7 @@ Read the paper and its supplement systematically and extract:
 - Modifications searched — the paper is a cross-check here, not the source;
   the deposited search files decide (§5.2.1)
 
-Demographic evidence rules:
+Demographic evidence rules (not for cell lines, whose donor data come from Cellosaurus: [cellline.md](cellline.md) 4.5 to 4.7):
 - `characteristics[developmental stage]` can be added from cohort-level evidence when the whole analyzed cohort is clearly in one stage, for example all subjects are adults or the study is explicitly pediatric.
 - `characteristics[age]`, `characteristics[sex]`, and `characteristics[ethnicity]` should be added only when they can be mapped to individual source samples or a per-sample supplementary table.
 - If the paper reports only group summaries such as median age, percent male, or ethnicity distribution, keep those fields out of per-sample SDRF rows and mention the limitation in the notes.

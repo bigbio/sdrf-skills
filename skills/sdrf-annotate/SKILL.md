@@ -329,7 +329,8 @@ If only some files have evidence for a field, leave it out of `technical.tsv` an
 evidence, `developmental stage` may come from an unambiguous cohort description; when only a
 cohort summary exists, leave the per-sample field out rather than guess. Verify every term in
 the ontology the contract names for its column; use `not available` only where the contract
-allows it. Cell lines: `sdrf-tools cellline lookup <name>`; the translation rules are in
+allows it. Cell lines: `sdrf-tools cellline lookup <name>`; disease, tissue, age, sex and ancestry
+are those of the line's donor, from Cellosaurus and not from the study. The translation rules are in
 [references/cellline.md](references/cellline.md).
 Read [references/sample-values.md](references/sample-values.md) for the OLS procedure,
 embeddings/ZOOMA fallbacks, and the specificity and reserved-word rules.

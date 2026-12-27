@@ -12,7 +12,7 @@ Before filling demographic fields, decide whether the paper supports:
 - cohort-level demographic context only
 - or true sample-level demographic assignment
 
-Use this rule:
+Use this rule (for cell lines, `age`, `sex`, `ethnicity` and `developmental stage` are those of the line's donor, from Cellosaurus: [cellline.md](cellline.md) 4.5 to 4.7):
 - `developmental stage` may come from cohort-level manuscript evidence if the full analyzed cohort is unambiguously adult, pediatric, fetal, juvenile, and so on
 - `age`, `sex`, and `ethnicity` require source-sample or individual-level mapping
 - if only cohort summaries exist, leave per-sample demographic fields as `not available` (where permitted) or omitted rather than guessing
