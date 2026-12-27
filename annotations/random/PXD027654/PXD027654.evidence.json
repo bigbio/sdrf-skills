@@ -1,0 +1,320 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD027654.sdrf.tsv",
+ "dataset": "PXD027654",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD027654"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD027654/files"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.3389/fphys.2021.753291"
+  },
+  {
+   "id": "mzid",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD027654/peptides_1_1_0.mzid.gz"
+  },
+  {
+   "id": "rar",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD027654/DBS_immersion_MS_files.rar"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "location": "characteristics[organism], characteristics[organism part], characteristics[sample material], characteristics[sample storage temperature] all rows",
+   "value": "Homo sapiens; blood; dried blood spot; -20 C",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Capillary blood dried on filter paper, stored at -20 C."
+  },
+  {
+   "id": "c2",
+   "location": "characteristics[sex], characteristics[disease], characteristics[developmental stage] all rows",
+   "value": "female; normal; adult",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Six healthy young women."
+  },
+  {
+   "id": "c3",
+   "location": "characteristics[individual], characteristics[biological replicate] all rows",
+   "value": "subject1-6",
+   "source_ids": [
+    "rar",
+    "paper"
+   ],
+   "evidence": "Inferred: first index after the series name in the .d names runs 1-6, matching six subjects."
+  },
+  {
+   "id": "c4",
+   "location": "characteristics[sampling time point], factor value[sampling time point] all rows",
+   "value": "dry immersion study time point 1-5",
+   "source_ids": [
+    "rar",
+    "paper"
+   ],
+   "evidence": "The paper is a study of six women in 3-day dry immersion; it reports a background point 2 days before immersion, immersion days 1-3 and a point after immersion. The second index of the .d names runs 1-5, matching five points (inferred). No source maps an index to a day, so the index is kept and the value only names the study."
+  },
+  {
+   "id": "c6",
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Label-free."
+  },
+  {
+   "id": "c7",
+   "location": "comment[proteomics data acquisition method], comment[instrument], comment[ms1 scan range] all rows",
+   "value": "DDA; timsTOF Pro; 100-1700",
+   "source_ids": [
+    "rar",
+    "paper"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata of DBS_immersion_6_3_2 and _1_1_1 and direct 1_2 and 6_5: timsTOF Pro, 'DDA PASEF-standard_1.1sec_cycletime.m', m/z 100-1700."
+  },
+  {
+   "id": "c8",
+   "location": "comment[dissociation method] all rows",
+   "value": "collision-induced dissociation",
+   "source_ids": [
+    "rar"
+   ],
+   "evidence": "PASEF method with per-frame collision energies (about 21-58 eV)."
+  },
+  {
+   "id": "c9",
+   "location": "comment[cleavage agent details] all rows",
+   "value": "Trypsin",
+   "source_ids": [
+    "mzid",
+    "paper"
+   ],
+   "evidence": "mzid enzyme Trypsin, 3 missed cleavages."
+  },
+  {
+   "id": "c10",
+   "location": "comment[modification parameters] rows whose data file starts DBS_immersion_ (14 rows)",
+   "value": "Carbamidomethyl C variable; Oxidation M variable",
+   "source_ids": [
+    "mzid",
+    "paper"
+   ],
+   "evidence": "mzid lists both with fixedMod=false and many unmodified cysteines; paper says carbamidomethyl fixed and also lists N-terminal acetylation, which the mzid does not search. The mzid SpectraData list (67 MGF names) includes the 14 DBS_immersion runs and none of the direct runs.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzid",
+      "value": "Carbamidomethyl C variable; Oxidation M variable"
+     },
+     {
+      "source_id": "paper",
+      "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl N-term variable"
+     }
+    ],
+    "chosen": "Carbamidomethyl C variable; Oxidation M variable",
+    "status": "resolved",
+    "rule": "search",
+    "note": "Deposited search output outranks protocol prose.",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl N-term variable"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c11",
+   "location": "comment[precursor mass tolerance] rows whose data file starts DBS_immersion_ (14 rows)",
+   "value": "35 ppm",
+   "source_ids": [
+    "mzid",
+    "paper"
+   ],
+   "evidence": "mzid ParentTolerance 35 ppm; text says 20 ppm.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzid",
+      "value": "35 ppm"
+     },
+     {
+      "source_id": "paper",
+      "value": "20 ppm"
+     }
+    ],
+    "chosen": "35 ppm",
+    "status": "resolved",
+    "rule": "search",
+    "note": "Deposited search output outranks prose.",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "20 ppm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c12",
+   "location": "comment[fragment mass tolerance] rows whose data file starts DBS_immersion_ (14 rows)",
+   "value": "0.05 Da",
+   "source_ids": [
+    "mzid",
+    "paper"
+   ],
+   "evidence": "mzid FragmentTolerance 0.05 Da; text says 0.03 Da.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzid",
+      "value": "0.05 Da"
+     },
+     {
+      "source_id": "paper",
+      "value": "0.03 Da"
+     }
+    ],
+    "chosen": "0.05 Da",
+    "status": "resolved",
+    "rule": "search",
+    "note": "Deposited search output outranks prose.",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "0.03 Da"
+     }
+    ]
+   }
+  },
+  {
+   "id": "meta",
+   "location": "source name, assay name, technology type, comment[data file], comment[file uri], comment[fraction identifier], comment[technical replicate], comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+   "value": "structural",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "File names from the PRIDE file list; source and assay names derive from them; version, template and tool stamps follow the specification."
+  },
+  {
+   "id": "c13",
+   "location": "comment[modification parameters] rows whose data file starts '2310 immersion_DBS_direct' (23 rows)",
+   "value": "not available",
+   "source_ids": [
+    "mzid",
+    "paper"
+   ],
+   "evidence": "No deposited search covers these runs: the mzid SpectraData list holds no immersion_DBS_direct MGF. The paper states search parameters without saying whether these runs were searched, and they differ from the mzid of the other runs.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzid",
+      "value": "Carbamidomethyl C variable; Oxidation M variable"
+     },
+     {
+      "source_id": "paper",
+      "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl N-term variable"
+     }
+    ],
+    "chosen": "not available",
+    "status": "unresolved",
+    "rule": "search",
+    "note": "The mzid did not search these runs and nothing shows the paper text applies to them; a search file or a statement by the submitter for these runs would settle it."
+   }
+  },
+  {
+   "id": "c14",
+   "location": "comment[precursor mass tolerance] rows whose data file starts '2310 immersion_DBS_direct' (23 rows)",
+   "value": "not available",
+   "source_ids": [
+    "mzid",
+    "paper"
+   ],
+   "evidence": "No deposited search covers these runs: the mzid SpectraData list holds no immersion_DBS_direct MGF. The paper states search parameters without saying whether these runs were searched, and they differ from the mzid of the other runs.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzid",
+      "value": "35 ppm"
+     },
+     {
+      "source_id": "paper",
+      "value": "20 ppm"
+     }
+    ],
+    "chosen": "not available",
+    "status": "unresolved",
+    "rule": "search",
+    "note": "The mzid did not search these runs and nothing shows the paper text applies to them; a search file or a statement by the submitter for these runs would settle it."
+   }
+  },
+  {
+   "id": "c15",
+   "location": "comment[fragment mass tolerance] rows whose data file starts '2310 immersion_DBS_direct' (23 rows)",
+   "value": "not available",
+   "source_ids": [
+    "mzid",
+    "paper"
+   ],
+   "evidence": "No deposited search covers these runs: the mzid SpectraData list holds no immersion_DBS_direct MGF. The paper states search parameters without saying whether these runs were searched, and they differ from the mzid of the other runs.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzid",
+      "value": "0.05 Da"
+     },
+     {
+      "source_id": "paper",
+      "value": "0.03 Da"
+     }
+    ],
+    "chosen": "not available",
+    "status": "unresolved",
+    "rule": "search",
+    "note": "The mzid did not search these runs and nothing shows the paper text applies to them; a search file or a statement by the submitter for these runs would settle it."
+   }
+  }
+ ],
+ "limitations": [
+  "Only 37 of the runs are deposited as raw data (.d inside the RAR); the deposited MGF set includes runs (RB, RC, RD, BC, BD vials) that are not in the RAR.",
+  "Subject age is only given as a cohort mean.",
+  "The .d names were read from the RAR file headers; the archive itself was not downloaded.",
+  "The 23 runs whose data file starts '2310 immersion_DBS_direct' are not explained by any source; they may be a different preparation from the one the paper analysed (the other 14 start 'DBS_immersion_'), and this difference is confounded with time point. They are in no deposited search, so their modifications and tolerances are not available.",
+  "Which experimental day each time point index is (background, dry immersion days 1-3, after immersion) is not stated; an in-order mapping would be an inference and is not encoded."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[individual]",
+   "reason": "inferred from file name index"
+  },
+  {
+   "column": "characteristics[sampling time point]",
+   "reason": "inferred from file name index; day unknown"
+  }
+ ],
+ "artifact_sha256": "27fc817c2430376837deed865c9967aeda2fe0f2464d632c2a6aafd0e6ad2535"
+}
