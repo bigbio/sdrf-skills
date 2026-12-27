@@ -1,0 +1,23 @@
+$ parse_sdrf validate-sdrf -s PXD069118.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+$ sdrf-tools structure PXD069118.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD069118.sdrf.tsv -t2
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 22 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 22 times.
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 22 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 22 times.
+SUCCESS (WARNINGS=4): PXD069118.sdrf.tsv
+exit code: 0
+$ sdrf-tools rules PXD069118.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+$ sdrf-tools reconcile PXD069118.sdrf.tsv --record evidence/pride.json --accession PXD069118
+PXD069118: every annotated value agrees with the deposit record.
+exit code: 0
