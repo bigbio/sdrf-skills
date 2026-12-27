@@ -1,0 +1,542 @@
+{
+  "artifact_sha256": "ddead157fdf565d498bb6c15d053de6e107fbbfee4e69214834472c3c3270aa8",
+  "schema_version": 1,
+  "artifact": "PXD022217.sdrf.tsv",
+  "dataset": "PXD022217",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD022217"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD022217/files/all"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1038/s41467-021-21859-0"
+    },
+    {
+      "id": "supp1",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7954855.1/41467_2021_21859_MOESM1_ESM.pdf"
+    },
+    {
+      "id": "suppdata",
+      "kind": "supplementary",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7954855.1/41467_2021_21859_MOESM3_ESM.docx"
+    },
+    {
+      "id": "summary",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD022217/MQ_search_txt.zip"
+    },
+    {
+      "id": "apar",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD022217/MQ_peak_andromeda.zip"
+    },
+    {
+      "id": "cello6",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_9891"
+    },
+    {
+      "id": "cello10",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_9885"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "location": "source name rows 1-72",
+      "value": "<cell line>_<time>_<replicate A-C>_<proteome|phospho>",
+      "source_ids": [
+        "summary"
+      ],
+      "evidence": "MQ_result_txt/summary.txt Experiment column gives STA-NB-<line>_<time>_<A|B|C> per raw file; -Phos- raw names are the phospho search group, -Prot- the global proteome; suffix added so enriched and global preparations stay separate sources"
+    },
+    {
+      "id": "c2",
+      "location": "comment[data file] rows 1-72",
+      "value": "<deposited .tdf_bin name>",
+      "source_ids": [
+        "files",
+        "summary"
+      ],
+      "evidence": "PRIDE lists 72 .tdf_bin files; names match summary.txt Raw file"
+    },
+    {
+      "id": "c3",
+      "location": "comment[technical replicate] rows 1-72",
+      "value": "1, 2 (proteome injections); 1 (phospho)",
+      "source_ids": [
+        "summary",
+        "paper"
+      ],
+      "evidence": "summary.txt lists two raw files per proteome experiment (injection numbers in the name) and one per phospho experiment; replicate order follows injection number"
+    },
+    {
+      "id": "c4",
+      "location": "assay name rows 1-72",
+      "value": "<raw file stem>",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "one run per data file"
+    },
+    {
+      "id": "c5",
+      "location": "technology type rows 1-72",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "LC-MS/MS on timsTOF Pro"
+    },
+    {
+      "id": "c6",
+      "location": "characteristics[organism] rows 1-72",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "cello6",
+        "cello10"
+      ],
+      "evidence": "PRIDE organism; Cellosaurus NCBI taxid 9606"
+    },
+    {
+      "id": "c7",
+      "location": "characteristics[organism part] rows 1-72",
+      "value": "sympathetic nervous system",
+      "source_ids": [
+        "paper",
+        "cello6",
+        "ols"
+      ],
+      "evidence": "Neither paper nor Cellosaurus states the site these two lines were taken from; the paper says the NB lines come from biopsies or surgical resections of high-risk metastatic neuroblastoma, a tumour of the sympathetic nervous system (UBERON:0000013), used as tissue of origin"
+    },
+    {
+      "id": "c8",
+      "location": "characteristics[disease] rows 1-72",
+      "value": "neuroblastoma",
+      "source_ids": [
+        "pride",
+        "cello6",
+        "cello10"
+      ],
+      "evidence": "PRIDE disease; Cellosaurus DI Neuroblastoma (MONDO:0005072)"
+    },
+    {
+      "id": "c9",
+      "location": "characteristics[cell line] rows with cell line STA-NB-6",
+      "value": "STA-NB-6",
+      "source_ids": [
+        "summary",
+        "paper",
+        "cello6"
+      ],
+      "evidence": "summary.txt Experiment; paper Methods name the short-term NB culture"
+    },
+    {
+      "id": "c10",
+      "location": "characteristics[cellosaurus accession] rows with cell line STA-NB-6",
+      "value": "CVCL_9891",
+      "source_ids": [
+        "cello6"
+      ],
+      "evidence": "Cellosaurus AC; From: Children's Cancer Research Institute Vienna, the institute of the paper"
+    },
+    {
+      "id": "c11",
+      "location": "characteristics[cellosaurus name] rows with cell line STA-NB-6",
+      "value": "STA-NB-6",
+      "source_ids": [
+        "cello6"
+      ],
+      "evidence": "Cellosaurus ID"
+    },
+    {
+      "id": "c12",
+      "location": "characteristics[age] rows with cell line STA-NB-6",
+      "value": "2Y1M",
+      "source_ids": [
+        "cello6"
+      ],
+      "evidence": "Cellosaurus AG of the donor"
+    },
+    {
+      "id": "c13",
+      "location": "characteristics[sex] rows with cell line STA-NB-6",
+      "value": "male",
+      "source_ids": [
+        "cello6"
+      ],
+      "evidence": "Cellosaurus SX Male"
+    },
+    {
+      "id": "c14",
+      "location": "characteristics[cell line] rows with cell line STA-NB-10",
+      "value": "STA-NB-10",
+      "source_ids": [
+        "summary",
+        "paper",
+        "cello10"
+      ],
+      "evidence": "summary.txt Experiment; paper Methods name the short-term NB culture"
+    },
+    {
+      "id": "c15",
+      "location": "characteristics[cellosaurus accession] rows with cell line STA-NB-10",
+      "value": "CVCL_9885",
+      "source_ids": [
+        "cello10"
+      ],
+      "evidence": "Cellosaurus AC; From: Children's Cancer Research Institute Vienna, the institute of the paper"
+    },
+    {
+      "id": "c16",
+      "location": "characteristics[cellosaurus name] rows with cell line STA-NB-10",
+      "value": "STA-NB-10",
+      "source_ids": [
+        "cello10"
+      ],
+      "evidence": "Cellosaurus ID"
+    },
+    {
+      "id": "c17",
+      "location": "characteristics[age] rows with cell line STA-NB-10",
+      "value": "1Y6M",
+      "source_ids": [
+        "cello10"
+      ],
+      "evidence": "Cellosaurus AG of the donor"
+    },
+    {
+      "id": "c18",
+      "location": "characteristics[sex] rows with cell line STA-NB-10",
+      "value": "male",
+      "source_ids": [
+        "cello10"
+      ],
+      "evidence": "Cellosaurus SX Male"
+    },
+    {
+      "id": "c19",
+      "location": "characteristics[material type] rows 1-72",
+      "value": "cell line",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "in-house established short-term neuroblastoma cultures"
+    },
+    {
+      "id": "c20",
+      "location": "characteristics[biological replicate] rows 1-72",
+      "value": "1-3",
+      "source_ids": [
+        "summary",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Experiment suffix A/B/C per cell line and time point; three biological replicates per cell line. Whether the phospho and proteome replicate of one letter came from the same culture is not stated"
+    },
+    {
+      "id": "c21",
+      "location": "characteristics[treatment] rows 1-72",
+      "value": "EGFL8 treatment / untreated",
+      "source_ids": [
+        "pride",
+        "paper",
+        "suppdata"
+      ],
+      "evidence": "EGFL8 100 ng/mL for 15, 30, 60 min; untreated control labelled 0 min (supplementary data description)"
+    },
+    {
+      "id": "c22",
+      "location": "characteristics[sampling time] rows 1-72",
+      "value": "0, 15, 30, 60 minute",
+      "source_ids": [
+        "summary",
+        "pride"
+      ],
+      "evidence": "summary.txt Experiment 0min/15min/30min/60min; incubation times in the PRIDE sample protocol"
+    },
+    {
+      "id": "c23",
+      "location": "characteristics[enrichment process] rows 1-72",
+      "value": "enrichment of phosphorylated protein / not applicable",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "TiO2 (EasyPhos) phosphopeptide enrichment for the Phos runs; none for global proteome. EFO:0010806 is the nearest term (labelled protein, the enrichment is of phosphopeptides)"
+    },
+    {
+      "id": "c24",
+      "location": "comment[label] rows 1-72",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "summary"
+      ],
+      "evidence": "MS1 label-free; Multiplicity 1"
+    },
+    {
+      "id": "c25",
+      "location": "comment[fraction identifier] rows 1-72",
+      "value": "1",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "No fractionation described. summary.txt Fraction 1 (proteome) and 10 (phospho) separate MaxQuant matching groups, not fractions"
+    },
+    {
+      "id": "c26",
+      "location": "comment[instrument] rows 1-72",
+      "value": "NT=timsTOF Pro;AC=MS:1003005",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "timsTOF pro (Bruker) for both preparations; no .tdf deposited so no raw header check"
+    },
+    {
+      "id": "c27",
+      "location": "comment[cleavage agent details] rows 1-72",
+      "value": "Trypsin and Lys-C",
+      "source_ids": [
+        "pride",
+        "paper",
+        "summary"
+      ],
+      "evidence": "Trypsin/Lys-C mixture in both protocols; the MaxQuant search rule was Trypsin/P, recorded here only"
+    },
+    {
+      "id": "c28",
+      "location": "comment[proteomics data acquisition method] rows 1-72",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "apar",
+        "summary",
+        "paper"
+      ],
+      "evidence": "MaxQuant DDA search of PASEF MS/MS (pasefMsmsScans.txt written)"
+    },
+    {
+      "id": "c29",
+      "location": "comment[precursor mass tolerance] rows 1-72",
+      "value": "10 ppm",
+      "source_ids": [
+        "apar",
+        "paper",
+        "pride"
+      ],
+      "evidence": "andromeda .apar peptide mass tolerance=10 ppm (both search groups); paper and PRIDE state 20 ppm",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "apar",
+            "value": "10 ppm"
+          },
+          {
+            "source_id": "paper",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "pride",
+            "value": "20 ppm"
+          }
+        ],
+        "chosen": "10 ppm",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "pride",
+            "value": "20 ppm"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "20 ppm is probably the first-search tolerance"
+      }
+    },
+    {
+      "id": "c30",
+      "location": "comment[fragment mass tolerance] rows 1-72",
+      "value": "40 ppm",
+      "source_ids": [
+        "apar",
+        "paper"
+      ],
+      "evidence": ".apar fragment mass tolerance=40 ppm; paper 40 ppm; parameters.txt MS/MS tol. (TOF) 40 ppm"
+    },
+    {
+      "id": "c31",
+      "location": "comment[ms2 mass analyzer] rows 1-72",
+      "value": "NT=time-of-flight;AC=MS:1000084",
+      "source_ids": [
+        "apar"
+      ],
+      "evidence": ".apar mass analyzer=TOF"
+    },
+    {
+      "id": "c32",
+      "location": "comment[reduction reagent] rows of -Phos- files",
+      "value": "TCEP",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "100 mM TCEP in the phosphopeptide workflow"
+    },
+    {
+      "id": "c33",
+      "location": "comment[reduction reagent] rows of -Prot- files",
+      "value": "DTT",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "64 mM DTT in the S-trap global proteome workflow"
+    },
+    {
+      "id": "c34",
+      "location": "comment[alkylation reagent] rows of -Phos- files",
+      "value": "Chloroacetamide",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "400 mM 2-CAM in the phosphopeptide workflow"
+    },
+    {
+      "id": "c35",
+      "location": "comment[alkylation reagent] rows of -Prot- files",
+      "value": "Iodoacetamide",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "48 mM IAA in the global workflow"
+    },
+    {
+      "id": "c36",
+      "location": "comment[modification parameters] rows 1-72",
+      "value": "Carbamidomethyl C fixed; Oxidation M and Acetyl protein N-term variable",
+      "source_ids": [
+        "summary",
+        "apar"
+      ],
+      "evidence": "summary.txt and .apar Fixed/Variable modifications of both search groups"
+    },
+    {
+      "id": "c37",
+      "location": "comment[modification parameters] rows 1-72",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable on phospho runs; not applicable on proteome runs",
+      "source_ids": [
+        "summary",
+        "apar"
+      ],
+      "evidence": "Phospho (STY) variable only in the -Phos- search group"
+    },
+    {
+      "id": "c38",
+      "location": "comment[sdrf version] rows 1-72",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "specification version"
+    },
+    {
+      "id": "c39",
+      "location": "comment[sdrf template] rows 1-72",
+      "value": "ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates applied"
+    },
+    {
+      "id": "c40",
+      "location": "comment[sdrf annotation tool] rows 1-72",
+      "value": "NT=sdrf-skills;VV=v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "plugin version"
+    },
+    {
+      "id": "c41",
+      "location": "factor value[cell line] rows 1-72",
+      "value": "mirrors characteristics[cell line]",
+      "source_ids": [
+        "paper",
+        "summary"
+      ],
+      "evidence": "study compares EGFL8 response over time between the responsive STA-NB-6 and non-responsive STA-NB-10"
+    },
+    {
+      "id": "c42",
+      "location": "factor value[treatment] rows 1-72",
+      "value": "mirrors characteristics[treatment]",
+      "source_ids": [
+        "paper",
+        "summary"
+      ],
+      "evidence": "study compares EGFL8 response over time between the responsive STA-NB-6 and non-responsive STA-NB-10"
+    },
+    {
+      "id": "c43",
+      "location": "factor value[sampling time] rows 1-72",
+      "value": "mirrors characteristics[sampling time]",
+      "source_ids": [
+        "paper",
+        "summary"
+      ],
+      "evidence": "study compares EGFL8 response over time between the responsive STA-NB-6 and non-responsive STA-NB-10"
+    }
+  ],
+  "limitations": [
+    "Only the Bruker .tdf_bin binaries are deposited (no analysis.tdf, not a complete .d folder): the runs may not be readable or reprocessable without it, and no header check of instrument, acquisition method, collision energy or date was possible.",
+    "Dissociation method and collision energy are not stated in paper, record or search files and are left out (the converter assumes HCD; timsTOF PASEF is normally CID).",
+    "The tissue the two cultures were taken from is not stated; organism part is the tissue of origin of neuroblastoma.",
+    "The search used Trypsin/P while the preparation used Trypsin/Lys-C.",
+    "Factor values do not separate phospho-enriched from global proteome runs, so a converter groups both under one condition; select by characteristics[enrichment process]."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[organism part]",
+      "reason": "derived from the disease, not from a per-line record",
+      "candidate_sources": [
+        "paper reference 6 and 7 (Ambros 1997, Stock 2008)"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "pairing of phospho and proteome replicate letters to one culture is not stated",
+      "candidate_sources": [
+        "authors"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+$ parse_sdrf validate-sdrf -s PXD022217.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: EGFL8 treatment in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: STA-NB-6 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: STA-NB-10 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 5 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit 0
+$ sdrf-tools structure PXD022217.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+$ parse_sdrf convert-openms -s PXD022217.sdrf.tsv -t2
+PROCESSING: PXD022217.sdrf.tsv
+Factor columns: ['factor value[cell line]', 'factor value[sampling time]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cellosaurus accession]']
+Conditions (8): dict_keys(['STA-NB-6|0 minute|untreated', 'STA-NB-6|15 minute|EGFL8 treatment', 'STA-NB-6|30 minute|EGFL8 treatment', 'STA-NB-6|60 minute|EGFL8 treatment', 'STA-NB-10|0 minute|untreated', 'STA-NB-10|15 minute|EGFL8 treatment', 'STA-NB-10|30 minute|EGFL8 treatment', 'STA-NB-10|60 minute|EGFL8 treatment'])
+Files per condition: dict_values([9, 9, 9, 9, 9, 9, 9, 9])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 72 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 72 times.
+SUCCESS (WARNINGS=2): PXD022217.sdrf.tsv
+exit 0
+Fraction_Group	Fraction	Spectra_Filepath	Label	Sample
+1	1	20-Phos-1179_BA1_1_1908.tdf_bin	1	1
+2	1	20-Phos-1180_BA2_1_1907.tdf_bin	1	2
+3	1	20-Phos-1181_BA3_1_1909.tdf_bin	1	3
+4	1	20-Phos-1182_BA4_1_1911.tdf_bin	1	4
+122
+24
+$ sdrf-tools rules PXD022217.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+$ sdrf-tools reconcile PXD022217.sdrf.tsv --record evidence/pride.json --accession PXD022217
+PXD022217: every annotated value agrees with the deposit record.
+exit 0
