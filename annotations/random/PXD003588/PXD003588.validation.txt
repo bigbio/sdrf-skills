@@ -1,0 +1,30 @@
+$ parse_sdrf validate-sdrf -s PXD003588.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines --use_ols_cache_only
+WARNING: Term: doxycycline and nocodazole in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+$ sdrf-tools structure PXD003588.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/random/PXD003588/PXD003588.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/random/PXD003588/PXD003588.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sample material]']
+Conditions (5): dict_keys(['CAP-H conditional knockout', 'wild type', 'Scc1 conditional knockout', 'SMC2 conditional knockout', 'SMC5 conditional knockout'])
+Files per condition: dict_values([20, 97, 34, 23, 20])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 194 times.
+SUCCESS (WARNINGS=1): /home/user/sdrf-skills/annotations/random/PXD003588/PXD003588.sdrf.tsv
+exit=0
+
+$ sdrf-tools rules PXD003588.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools reconcile PXD003588.sdrf.tsv --record evidence/pride.json --accession PXD003588
+PXD003588: every annotated value agrees with the deposit record.
+exit=0
+
