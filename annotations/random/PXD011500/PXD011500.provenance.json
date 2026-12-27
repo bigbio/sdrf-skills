@@ -1,0 +1,74 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD011500",
+  "artifact": "PXD011500.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T14:41:45Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+ga96ed15",
+        "model": "claude-sonnet-5-6",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "206468b8ed30d327fcf95c156347e9bb46734c7eaa7c1eb59737b23c3e59165d",
+      "evidence_sha256": "68bc26676a228e9a184ebc8ac70b856f9a9e668bf0908500ff7f6db3c0c31f81"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T15:40:19Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g11bbad0",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "206468b8ed30d327fcf95c156347e9bb46734c7eaa7c1eb59737b23c3e59165d",
+      "sha256_after": "206468b8ed30d327fcf95c156347e9bb46734c7eaa7c1eb59737b23c3e59165d",
+      "evidence_sha256": "68bc26676a228e9a184ebc8ac70b856f9a9e668bf0908500ff7f6db3c0c31f81",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "db760c4abfcd8f1d977f36cc9d4a02ff2e84335b5ae570b6bfc841cb07e8cbf4",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "sample_preparation",
+            "location": "characteristics[sample preparation] rows IP2017_N2, RNaseIP_N2*, IP2018_N2, Y23IP_*",
+            "error_class": "term-granularity",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "treatment",
+            "location": "characteristics[treatment] and factor value[treatment], 64 rows 'not applicable' against 24 'no RNase'",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance] all rows",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "instrument",
+            "location": "manifest claim for comment[instrument]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}
