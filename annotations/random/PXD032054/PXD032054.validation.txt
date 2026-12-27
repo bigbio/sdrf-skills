@@ -1,0 +1,37 @@
+$ parse_sdrf validate-sdrf -s PXD032054.sdrf.tsv -t ms-proteomics --use_ols_cache_only
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+
+exit code: 0
+
+$ sdrf-tools structure PXD032054.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+
+exit code: 0
+
+$ rm -rf work/openms && mkdir -p work/openms && cd work/openms && parse_sdrf convert-openms -s ../../PXD032054.sdrf.tsv -t2
+PROCESSING: ../../PXD032054.sdrf.tsv
+Factor columns: ['factor value[incubation time]', 'factor value[mutation]', 'factor value[peptide precursor]', 'factor value[proteasome]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[synthetic peptide]']
+Conditions (42): dict_keys(['0 min|Q7K|NP1-24|constitutive 20S proteasome', '15 min|Q7K|NP1-24|constitutive 20S proteasome', '180 min|Q7K|NP1-24|constitutive 20S proteasome', '60 min|Q7K|NP1-24|constitutive 20S proteasome', '0 min|wild type|NP1-24|constitutive 20S proteasome', '15 min|wild type|NP1-24|constitutive 20S proteasome', '180 min|wild type|NP1-24|constitutive 20S proteasome', '60 min|wild type|NP1-24|constitutive 20S proteasome', '15 min|Q7K|NP1-24|20S immunoproteasome', '180 min|Q7K|NP1-24|20S immunoproteasome', '60 min|Q7K|NP1-24|20S immunoproteasome', '15 min|wild type|NP1-24|20S immunoproteasome', '180 min|wild type|NP1-24|20S immunoproteasome', '60 min|wild type|NP1-24|20S immunoproteasome', '0 min|D103N|NP99-126|constitutive 20S proteasome', '15 min|D103N|NP99-126|constitutive 20S proteasome', '180 min|D103N|NP99-126|constitutive 20S proteasome', '60 min|D103N|NP99-126|constitutive 20S proteasome', '15 min|D103N|NP99-126|20S immunoproteasome', '180 min|D103N|NP99-126|20S immunoproteasome', '60 min|D103N|NP99-126|20S immunoproteasome', '0 min|D103Y|NP99-126|constitutive 20S proteasome', '15 min|D103Y|NP99-126|constitutive 20S proteasome', '180 min|D103Y|NP99-126|constitutive 20S proteasome', '60 min|D103Y|NP99-126|constitutive 20S proteasome', '60 min|D103Y|NP99-126|20S immunoproteasome', '180 min|D103Y|NP99-126|20S immunoproteasome', '15 min|D103Y|NP99-126|20S immunoproteasome', '0 min|wild type|NP99-126|constitutive 20S proteasome', '15 min|wild type|NP99-126|constitutive 20S proteasome', '180 min|wild type|NP99-126|constitutive 20S proteasome', '60 min|wild type|NP99-126|constitutive 20S proteasome', '15 min|wild type|NP99-126|20S immunoproteasome', '180 min|wild type|NP99-126|20S immunoproteasome', '60 min|wild type|NP99-126|20S immunoproteasome', '0 min|P6L|NP1-24|constitutive 20S proteasome', '15 min|P6L|NP1-24|constitutive 20S proteasome', '180 min|P6L|NP1-24|constitutive 20S proteasome', '60 min|P6L|NP1-24|constitutive 20S proteasome', '15 min|P6L|NP1-24|20S immunoproteasome', '180 min|P6L|NP1-24|20S immunoproteasome', '60 min|P6L|NP1-24|20S immunoproteasome'])
+Files per condition: dict_values([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 42 times.
+SUCCESS (WARNINGS=1): ../../PXD032054.sdrf.tsv
+
+exit code: 0
+
+$ sdrf-tools reconcile PXD032054.sdrf.tsv --record evidence/pride.json --accession PXD032054
+PXD032054: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names unspecific cleavage as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+
+exit code: 0
+
+$ sdrf-tools rules PXD032054.sdrf.tsv --record evidence/pride.json --files work/files-d.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+exit code: 0
+
