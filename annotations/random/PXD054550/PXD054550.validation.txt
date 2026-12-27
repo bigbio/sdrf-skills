@@ -1,0 +1,31 @@
+$ parse_sdrf validate-sdrf -s PXD054550.sdrf.tsv -t ms-proteomics --use_ols_cache_only
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+$ sdrf-tools structure PXD054550.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+$ parse_sdrf convert-openms -s /home/user/sdrf-skills/annotations/random/PXD054550/PXD054550.sdrf.tsv -t2
+PROCESSING: /home/user/sdrf-skills/annotations/random/PXD054550/PXD054550.sdrf.tsv
+Factor columns: ['factor value[deuteration time]', 'factor value[ligand]', 'factor value[protein]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[protease column]', 'characteristics[run type]', 'characteristics[sample material]', 'characteristics[temperature]']
+Conditions (75): dict_keys(['not applicable|DNA operator|LacI', '30 second|DNA operator|LacI', '120 second|DNA operator|LacI', '480 second|DNA operator|LacI', '960 second|DNA operator|LacI', '1920 second|DNA operator|LacI', '3840 second|DNA operator|LacI', '7680 second|DNA operator|LacI', 'not applicable|DNA operator and IPTG|LacI', 'not applicable|IPTG|LacI', '30 second|IPTG|LacI', '120 second|IPTG|LacI', '480 second|IPTG|LacI', '960 second|IPTG|LacI', '1920 second|IPTG|LacI', 'not applicable|apo|LacI', '30 second|apo|LacI', '120 second|apo|LacI', '480 second|apo|LacI', '960 second|apo|LacI', '1920 second|apo|LacI', '3840 second|apo|LacI', 'not applicable|not available|LacI', '3840 second|IPTG|LacI', '15360 second|DNA operator|LacI', '7680 second|IPTG|LacI', '15360 second|IPTG|LacI', '7680 second|apo|LacI', '15360 second|apo|LacI', 'not applicable|apo|ecDHFR', '30 second|apo|ecDHFR', '120 second|apo|ecDHFR', '480 second|apo|ecDHFR', '1920 second|apo|ecDHFR', '7680 second|apo|ecDHFR', '30720 second|apo|ecDHFR', '43200 second|apo|ecDHFR', 'not applicable|not available|ecDHFR', 'not applicable|trimethoprim|ecDHFR', '30 second|trimethoprim|ecDHFR', '120 second|trimethoprim|ecDHFR', '480 second|trimethoprim|ecDHFR', '1920 second|trimethoprim|ecDHFR', '7680 second|trimethoprim|ecDHFR', '30720 second|trimethoprim|ecDHFR', '43200 second|trimethoprim|ecDHFR', '28800 second|apo|ecDHFR', '28800 second|trimethoprim|ecDHFR', '100 second|apo|ecDHFR', '1000 second|apo|ecDHFR', '10000 second|apo|ecDHFR', '40000 second|apo|ecDHFR', 'not applicable|methotrexate|ecDHFR', '30 second|methotrexate|ecDHFR', '100 second|methotrexate|ecDHFR', '1000 second|methotrexate|ecDHFR', '10000 second|methotrexate|ecDHFR', '40000 second|methotrexate|ecDHFR', '5000 second|apo|ecDHFR', '54000 second|apo|ecDHFR', '10 second|methotrexate|ecDHFR', '500 second|methotrexate|ecDHFR', '5000 second|methotrexate|ecDHFR', '11000 second|methotrexate|ecDHFR', '54000 second|methotrexate|ecDHFR', '17 second|methotrexate|ecDHFR', '170 second|methotrexate|ecDHFR', '1700 second|methotrexate|ecDHFR', '17000 second|methotrexate|ecDHFR', 'not applicable|apo|hDHFR', '30 second|apo|hDHFR', '100 second|apo|hDHFR', '1000 second|apo|hDHFR', '10000 second|apo|hDHFR', '40000 second|apo|hDHFR'])
+Files per condition: dict_values([4, 3, 3, 3, 3, 3, 3, 2, 2, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 6, 2, 1, 1, 1, 1, 1, 14, 5, 4, 4, 4, 4, 2, 2, 9, 4, 4, 4, 4, 4, 4, 2, 2, 2, 2, 2, 1, 1, 1, 3, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 6, 2, 2, 2, 2, 2])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 129 times.
+SUCCESS (WARNINGS=1): /home/user/sdrf-skills/annotations/random/PXD054550/PXD054550.sdrf.tsv
+exit=0
+
+$ sdrf-tools rules PXD054550.sdrf.tsv --record evidence/pride.json --files work/files_members.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit=0
+
+$ sdrf-tools reconcile PXD054550.sdrf.tsv --record evidence/pride.json --accession PXD054550
+PXD054550: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names PepsinA as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit=0
+
