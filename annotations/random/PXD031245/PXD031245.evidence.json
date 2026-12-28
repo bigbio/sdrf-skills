@@ -1,406 +1,480 @@
 {
-  "artifact_sha256": "355aebb037bc1c570505fe3906c633a7d55275949a572ceca7758279149e8282",
-  "schema_version": 1,
-  "artifact": "PXD031245.sdrf.tsv",
-  "dataset": "PXD031245",
-  "sources": [
-    {
-      "id": "pride",
-      "kind": "repository",
-      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD031245"
-    },
-    {
-      "id": "paper",
-      "kind": "publication",
-      "location": "https://doi.org/10.1016/j.jbc.2022.102726"
-    },
-    {
-      "id": "raw",
-      "kind": "raw-file",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/BioID_PCF_MEX67_1.raw"
-    },
-    {
-      "id": "rawf",
-      "kind": "raw-file",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_NUP158_1.raw"
-    },
-    {
-      "id": "rawf2",
-      "kind": "raw-file",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_NUP158_2.raw"
-    },
-    {
-      "id": "rawf3",
-      "kind": "raw-file",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_NUP158_3.raw"
-    },
-    {
-      "id": "rawv",
-      "kind": "raw-file",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_MEX67_1.raw"
-    },
-    {
-      "id": "mqb",
-      "kind": "search-output",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/BioID_BSF_PabP1PabP2_txt.rar"
-    },
-    {
-      "id": "mqm",
-      "kind": "search-output",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_MEX67_txt.rar"
-    },
-    {
-      "id": "mqn",
-      "kind": "search-output",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_NUP158_txt.rar"
-    },
-    {
-      "id": "spec",
-      "kind": "specification",
-      "location": "https://github.com/bigbio/proteomics-sample-metadata"
-    }
-  ],
-  "claims": [
-    {
-      "location": "source name rows 1-35",
-      "value": "BioID/Pulldown sample names",
-      "source_ids": [
-        "pride",
-        "mqn"
-      ],
-      "evidence": "PRIDE data protocol sample layout lists every raw file by bait, stage and replicate"
-    },
-    {
-      "location": "characteristics[sample type] rows 1-35",
-      "value": "study sample / negative control",
-      "source_ids": [
-        "pride",
-        "paper"
-      ],
-      "evidence": "Untagged wild type and GFP controls"
-    },
-    {
-      "location": "characteristics[organism] rows 1-35",
-      "value": "Trypanosoma brucei",
-      "source_ids": [
-        "pride",
-        "paper"
-      ],
-      "evidence": "T. brucei"
-    },
-    {
-      "location": "characteristics[strain or breed] rows 1-35",
-      "value": "Lister 427 (procyclic); bloodstream not available",
-      "source_ids": [
-        "paper"
-      ],
-      "evidence": "Methods: T. brucei Lister 427 procyclic cells; the bloodstream strain is not stated"
-    },
-    {
-      "location": "characteristics[organism part] rows 1-35",
-      "value": "not applicable",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "Unicellular parasite in culture"
-    },
-    {
-      "location": "characteristics[developmental stage] rows 1-35",
-      "value": "procyclic / bloodstream trypomastigote stage",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "PCF and BSF forms"
-    },
-    {
-      "location": "characteristics[disease] rows 1-35",
-      "value": "not applicable",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "Cultured parasites; PRIDE disease Trypanosomiasis refers to the organism, not to a patient sample"
-    },
-    {
-      "location": "characteristics[cell type] rows 1-35",
-      "value": "not applicable",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "Unicellular organism"
-    },
-    {
-      "location": "characteristics[biological replicate] rows 1-28, 32",
-      "value": "1-3",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "Numbered triplicates in the sample layout"
-    },
-    {
-      "id": "nup158-pulldown-replicate",
-      "location": "characteristics[biological replicate] rows 29-31, 33-35",
-      "value": "1-3",
-      "source_ids": [
-        "pride",
-        "paper",
-        "rawf",
-        "rawf2",
-        "rawf3",
-        "mqn"
-      ],
-      "evidence": "PRIDE sample protocol: 'subjecting the entire elution to LC-MSMS -analysis and triplicates were used'; the paper says 'subjecting the entire elution to triplicate LC-MS/MS analysis'. Raw headers give the three bait runs and three untagged controls six different autosampler positions. In the deposited MaxQuant proteinGroups the LFQ protein counts are 306, 286, 523 (bait) and 821, 534, 304 (control).",
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "paper",
-            "locator": "Experimental procedures, Cryomill affinity capture",
-            "value": "entire elution, triplicate LC-MS/MS analysis (number of pulldowns not stated)"
-          },
-          {
-            "source_id": "pride",
-            "locator": "sampleProcessingProtocol",
-            "value": "entire elution, 'triplicates were used'; bait and control runs numbered 1-3"
-          },
-          {
-            "source_id": "rawf",
-            "locator": "sequence row of NUP158_1-3 and wtcontrol_NUP158_1-3",
-            "value": "six autosampler positions rc5, rc6, rc7, rc8, rd1, rd2, one per run"
-          }
-        ],
-        "chosen": "1-3",
-        "rule": "design",
-        "status": "unresolved",
-        "note": "Read literally, the paper could mean one elution analysed three times, which would make runs 1-3 technical replicates of one source. No source says an elution was re-injected or split. Separate vials and the spread in protein counts point to separate preparations but do not prove it. The authors' confirmation would settle it."
-      }
-    },
-    {
-      "location": "characteristics[genetic modification] rows 1-35",
-      "value": "bait fusion per sample",
-      "source_ids": [
-        "pride",
-        "paper"
-      ],
-      "evidence": "BioID baits are TurboID-HA fusions; eYFP-TurboID-HA is the GFP control; cryomill baits MEX67-GFP and NUP158-eYFP, control untagged"
-    },
-    {
-      "location": "characteristics[enrichment process] rows 1-35",
-      "value": "sample enrichment",
-      "source_ids": [
-        "paper",
-        "pride"
-      ],
-      "evidence": "Streptavidin capture or anti-GFP capture"
-    },
-    {
-      "location": "characteristics[sample material] rows 1-35",
-      "value": "streptavidin capture / cryomill anti-GFP affinity capture",
-      "source_ids": [
-        "paper",
-        "pride"
-      ],
-      "evidence": "The two methods compared"
-    },
-    {
-      "location": "factor value[genetic modification] rows 1-35",
-      "value": "as characteristics",
-      "source_ids": [
-        "paper"
-      ],
-      "evidence": "Compared variable"
-    },
-    {
-      "location": "factor value[developmental stage] rows 1-35",
-      "value": "as characteristics",
-      "source_ids": [
-        "paper"
-      ],
-      "evidence": "Compared variable"
-    },
-    {
-      "location": "factor value[sample material] rows 1-35",
-      "value": "as characteristics",
-      "source_ids": [
-        "paper"
-      ],
-      "evidence": "Compared methods"
-    },
-    {
-      "location": "assay name rows 1-35",
-      "value": "file stem",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "Raw file names"
-    },
-    {
-      "location": "comment[data file] rows 1-35",
-      "value": "35 raw files",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "mzXML files are excluded"
-    },
-    {
-      "location": "comment[fraction identifier] rows 1-35",
-      "value": "1",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "One run per sample"
-    },
-    {
-      "location": "comment[label] rows 1-35",
-      "value": "label free sample",
-      "source_ids": [
-        "pride",
-        "paper"
-      ],
-      "evidence": "MaxQuant LFQ"
-    },
-    {
-      "location": "comment[proteomics data acquisition method] rows 1-35",
-      "value": "DDA",
-      "source_ids": [
-        "raw",
-        "rawf"
-      ],
-      "evidence": "Data-dependent methods in raw headers"
-    },
-    {
-      "location": "comment[instrument] rows 1-35",
-      "value": "Q Exactive Plus (BioID); Orbitrap Fusion (NUP158); Orbitrap Velos Pro (MEX67)",
-      "source_ids": [
-        "raw",
-        "rawf",
-        "rawv",
-        "paper",
-        "pride"
-      ],
-      "evidence": "Raw headers; the paper names LTQ Q-exactive for BioID and Orbitrap Fusion for the cryomill captures; MEX67 files are the earlier study data re-analysed",
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "raw",
-            "value": "Q Exactive Plus (BioID); Orbitrap Fusion (NUP158); Orbitrap Velos Pro (MEX67)"
-          },
-          {
-            "source_id": "paper",
-            "locator": "Methods",
-            "value": "LTQ Q-exactive; Orbitrap Fusion"
-          }
-        ],
-        "chosen": "Q Exactive Plus (BioID); Orbitrap Fusion (NUP158); Orbitrap Velos Pro (MEX67)",
-        "rejected": [
-          {
-            "source_id": "paper",
-            "value": "LTQ Q-exactive; Orbitrap Fusion"
-          }
-        ],
-        "rule": "acquisition",
-        "status": "resolved"
-      }
-    },
-    {
-      "location": "comment[dissociation method] rows 1-35",
-      "value": "HCD (BioID); CID (pulldown)",
-      "source_ids": [
-        "raw",
-        "rawf",
-        "rawv"
-      ],
-      "evidence": "Q Exactive Plus HCD; Velos scan filters ITMS dependent scans; NUP158 Fusion method uses CID below and HCD above an intensity threshold, so the parent CID term is used for it"
-    },
-    {
-      "location": "comment[collision energy] rows 1-35",
-      "value": "27 NCE; 35% NCE;30% NCE; not available",
-      "source_ids": [
-        "raw",
-        "rawf"
-      ],
-      "evidence": "BioID method summaries: NCE 27 (all 27 files); NUP158 method: CID 35 for intensity 5000-30000, HCD 30 above; MEX67 energy not stored as text"
-    },
-    {
-      "location": "comment[ms2 mass analyzer] rows 1-35",
-      "value": "orbitrap (BioID); ion trap (pulldown)",
-      "source_ids": [
-        "raw",
-        "rawf",
-        "rawv"
-      ],
-      "evidence": "BioID MS2 resolution 17,500; Fusion Detector Type IonTrap; Velos ITMS scans"
-    },
-    {
-      "location": "comment[cleavage agent details] rows 1-35",
-      "value": "Trypsin",
-      "source_ids": [
-        "paper",
-        "pride",
-        "mqn"
-      ],
-      "evidence": "Trypsin digestion; MaxQuant searched Trypsin/P"
-    },
-    {
-      "location": "comment[modification parameters] rows 1-35",
-      "value": "Carbamidomethyl fixed; Oxidation M, Acetyl N-term variable; Biotin K variable (BioID only)",
-      "source_ids": [
-        "mqb",
-        "mqm",
-        "mqn",
-        "paper"
-      ],
-      "evidence": "MaxQuant parameters and summaries; the paper says TurboID data were additionally searched for biotinylated lysine (+226.078 Da)"
-    },
-    {
-      "location": "comment[fragment mass tolerance] rows 1-35",
-      "value": "20 ppm (BioID, FTMS); 0.5 Da (pulldown, ITMS)",
-      "source_ids": [
-        "mqb",
-        "mqm",
-        "mqn"
-      ],
-      "evidence": "MaxQuant MS/MS tol. FTMS 20 ppm, ITMS 0.5 Da"
-    },
-    {
-      "location": "technology type rows 1-35",
-      "value": "proteomic profiling by mass spectrometry",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "Mass spectrometry dataset"
-    },
-    {
-      "location": "comment[sdrf version] rows 1-35",
-      "value": "v2.0.0",
-      "source_ids": [
-        "spec"
-      ],
-      "evidence": "Specification version of new files"
-    },
-    {
-      "location": "comment[sdrf template] rows 1-35",
-      "value": "templates applied",
-      "source_ids": [
-        "spec"
-      ],
-      "evidence": "Templates passed to build"
-    },
-    {
-      "location": "comment[sdrf annotation tool] rows 1-35",
-      "value": "NT=sdrf-skills;VV=v0.3.0",
-      "source_ids": [
-        "spec"
-      ],
-      "evidence": "Tool that produced the file"
-    }
-  ],
-  "limitations": [
-    "Precursor tolerance is not listed in the MaxQuant parameter files; the column is left out.",
-    "The biotinylation search the paper describes is not in the deposited BioID parameter file that was read (BSF); Biotin K follows the paper.",
-    "Only the BSF BioID archive of the three BioID archives was read; the PCF ones are assumed to use the same settings.",
-    "MEX67 pulldown: the raw path suggests a Tween-citrate extraction buffer from the earlier study (PMID 26891179); which of buffers 2A/2B is not identified. Its control file is from a different date (2014).",
-    "MEX67_2 and MEX67_3 are only deposited as mzXML and are not annotated. PABP pulldown data are in PXD008839.",
-    "NUP158 runs use both CID and HCD (intensity decision); the single dissociation column carries the parent CID term.",
-    "Bloodstream strain is not stated. Fragment tolerance for the BioID PCF runs follows the BSF parameters.",
-    "characteristics[biological replicate], NUP158 cryomill capture (bait and untagged control, 6 runs): kept as biological replicates 1-3. The paper's wording 'triplicate LC-MS/MS analysis' of the entire elution can also be read as technical triplicates; the PRIDE protocol ('triplicates were used'), six separate autosampler positions and unequal protein counts favour separate preparations, but no source states it explicitly."
-  ]
+ "artifact_sha256": "39643f5c5133c30b3bc76035a0fa4ab0c5d9447707022b46b4829b63448c879c",
+ "schema_version": 1,
+ "artifact": "PXD031245.sdrf.tsv",
+ "dataset": "PXD031245",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD031245"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1016/j.jbc.2022.102726"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/BioID_PCF_MEX67_1.raw"
+  },
+  {
+   "id": "rawf",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_NUP158_1.raw"
+  },
+  {
+   "id": "rawf2",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_NUP158_2.raw"
+  },
+  {
+   "id": "rawf3",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_NUP158_3.raw"
+  },
+  {
+   "id": "rawv",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_MEX67_1.raw"
+  },
+  {
+   "id": "mqb",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/BioID_BSF_PabP1PabP2_txt.rar"
+  },
+  {
+   "id": "mqm",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_MEX67_txt.rar"
+  },
+  {
+   "id": "mqn",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_NUP158_txt.rar"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  },
+  {
+   "id": "mz2",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_MEX67_2.mzXML"
+  },
+  {
+   "id": "mz3",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD031245/Pulldown_PCF_MEX67_3.mzXML"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-37",
+   "value": "BioID/Pulldown sample names",
+   "source_ids": [
+    "pride",
+    "mqn"
+   ],
+   "evidence": "PRIDE data protocol sample layout lists every raw file by bait, stage and replicate"
+  },
+  {
+   "location": "characteristics[sample type] rows 1-37",
+   "value": "study sample / negative control",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Untagged wild type and GFP controls"
+  },
+  {
+   "location": "characteristics[organism] rows 1-37",
+   "value": "Trypanosoma brucei",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "T. brucei"
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-37",
+   "value": "Lister 427 (procyclic); bloodstream not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: T. brucei Lister 427 procyclic cells; the bloodstream strain is not stated"
+  },
+  {
+   "location": "characteristics[organism part] rows 1-37",
+   "value": "not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Unicellular parasite in culture"
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-37",
+   "value": "procyclic / bloodstream trypomastigote stage",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PCF and BSF forms"
+  },
+  {
+   "location": "characteristics[disease] rows 1-37",
+   "value": "not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Cultured parasites; PRIDE disease Trypanosomiasis refers to the organism, not to a patient sample"
+  },
+  {
+   "location": "characteristics[cell type] rows 1-37",
+   "value": "not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Unicellular organism"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-28, 34",
+   "value": "1-3",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Numbered triplicates in the sample layout"
+  },
+  {
+   "id": "nup158-pulldown-replicate",
+   "location": "characteristics[biological replicate] rows 31-33, 35-37",
+   "value": "1-3",
+   "source_ids": [
+    "pride",
+    "paper",
+    "rawf",
+    "rawf2",
+    "rawf3",
+    "mqn"
+   ],
+   "evidence": "PRIDE sample protocol: 'subjecting the entire elution to LC-MSMS -analysis and triplicates were used'; the paper says 'subjecting the entire elution to triplicate LC-MS/MS analysis'. Raw headers give the three bait runs and three untagged controls six different autosampler positions. In the deposited MaxQuant proteinGroups the LFQ protein counts are 306, 286, 523 (bait) and 821, 534, 304 (control).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Experimental procedures, Cryomill affinity capture",
+      "value": "entire elution, triplicate LC-MS/MS analysis (number of pulldowns not stated)"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sampleProcessingProtocol",
+      "value": "entire elution, 'triplicates were used'; bait and control runs numbered 1-3"
+     },
+     {
+      "source_id": "rawf",
+      "locator": "sequence row of NUP158_1-3 and wtcontrol_NUP158_1-3",
+      "value": "six autosampler positions rc5, rc6, rc7, rc8, rd1, rd2, one per run"
+     }
+    ],
+    "chosen": "1-3",
+    "rule": "design",
+    "status": "unresolved",
+    "note": "Read literally, the paper could mean one elution analysed three times, which would make runs 1-3 technical replicates of one source. No source says an elution was re-injected or split. Separate vials and the spread in protein counts point to separate preparations but do not prove it. The authors' confirmation would settle it."
+   }
+  },
+  {
+   "location": "characteristics[genetic modification] rows 1-37",
+   "value": "bait fusion per sample",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "BioID baits are TurboID-HA fusions; eYFP-TurboID-HA is the GFP control; cryomill baits MEX67-GFP and NUP158-eYFP, control untagged"
+  },
+  {
+   "location": "characteristics[enrichment process] rows 1-37",
+   "value": "sample enrichment",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Streptavidin capture or anti-GFP capture"
+  },
+  {
+   "location": "characteristics[sample material] rows 1-37",
+   "value": "streptavidin capture / cryomill anti-GFP affinity capture",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "The two methods compared"
+  },
+  {
+   "location": "factor value[genetic modification] rows 1-37",
+   "value": "as characteristics",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Compared variable"
+  },
+  {
+   "location": "factor value[developmental stage] rows 1-37",
+   "value": "as characteristics",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Compared variable"
+  },
+  {
+   "location": "factor value[sample material] rows 1-37",
+   "value": "as characteristics",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Compared methods"
+  },
+  {
+   "location": "assay name rows 1-37",
+   "value": "file stem",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Raw file names"
+  },
+  {
+   "location": "comment[data file] rows 1-37",
+   "value": "35 raw files and 2 mzXML peak lists",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE file list; MEX67_2 and MEX67_3 are deposited as mzXML only and are named as such"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-37",
+   "value": "1",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "One run per sample"
+  },
+  {
+   "location": "comment[label] rows 1-37",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "MaxQuant LFQ"
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-37",
+   "value": "DDA",
+   "source_ids": [
+    "raw",
+    "rawf"
+   ],
+   "evidence": "Data-dependent methods in raw headers"
+  },
+  {
+   "location": "comment[instrument] rows 1-37",
+   "value": "Q Exactive Plus (BioID); Orbitrap Fusion (NUP158); Orbitrap Velos Pro (MEX67)",
+   "source_ids": [
+    "raw",
+    "rawf",
+    "rawv",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Raw headers; the paper names LTQ Q-exactive for BioID and Orbitrap Fusion for the cryomill captures; MEX67 files are the earlier study data re-analysed",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "value": "Q Exactive Plus (BioID); Orbitrap Fusion (NUP158); Orbitrap Velos Pro (MEX67)"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods",
+      "value": "LTQ Q-exactive; Orbitrap Fusion"
+     }
+    ],
+    "chosen": "Q Exactive Plus (BioID); Orbitrap Fusion (NUP158); Orbitrap Velos Pro (MEX67)",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "LTQ Q-exactive; Orbitrap Fusion"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
+  },
+  {
+   "location": "comment[dissociation method] rows 1-37",
+   "value": "HCD (BioID); CID (pulldown)",
+   "source_ids": [
+    "raw",
+    "rawf",
+    "rawv"
+   ],
+   "evidence": "Q Exactive Plus HCD; Velos scan filters ITMS dependent scans; NUP158 Fusion method uses CID below and HCD above an intensity threshold, so the parent CID term is used for it"
+  },
+  {
+   "location": "comment[collision energy] rows 1-37",
+   "value": "27 NCE (BioID); 35% NCE;30% NCE (NUP158); 35% NCE (MEX67)",
+   "source_ids": [
+    "raw",
+    "rawf"
+   ],
+   "evidence": "BioID method summaries: NCE 27. NUP158 method: CID 35 or HCD 30 chosen by precursor intensity, not stepped. MEX67: collision energy 35 in msmsScans.txt and cid35.00 in the mzXML headers",
+   "id": "collision-energy"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-37",
+   "value": "orbitrap (BioID); ion trap (pulldown)",
+   "source_ids": [
+    "raw",
+    "rawf",
+    "rawv"
+   ],
+   "evidence": "BioID MS2 resolution 17,500; Fusion Detector Type IonTrap; Velos ITMS scans"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-37",
+   "value": "Trypsin",
+   "source_ids": [
+    "paper",
+    "pride",
+    "mqn"
+   ],
+   "evidence": "Trypsin digestion; MaxQuant searched Trypsin/P"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-37",
+   "value": "Carbamidomethyl fixed; Oxidation M, Acetyl N-term variable; Biotin K variable (BioID only)",
+   "source_ids": [
+    "mqb",
+    "mqm",
+    "mqn",
+    "paper"
+   ],
+   "evidence": "MaxQuant parameters and summaries; the paper says TurboID data were additionally searched for biotinylated lysine (+226.078 Da)"
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-37",
+   "value": "20 ppm (BioID, FTMS); 0.5 Da (pulldown, ITMS)",
+   "source_ids": [
+    "mqb",
+    "mqm",
+    "mqn"
+   ],
+   "evidence": "MaxQuant MS/MS tol. FTMS 20 ppm, ITMS 0.5 Da"
+  },
+  {
+   "location": "technology type rows 1-37",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Mass spectrometry dataset"
+  },
+  {
+   "location": "comment[sdrf version] rows 1-37",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Specification version of new files"
+  },
+  {
+   "location": "comment[sdrf template] rows 1-37",
+   "value": "templates applied",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates passed to build"
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-37",
+   "value": "NT=sdrf-skills;VV=v0.3.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Tool that produced the file"
+  },
+  {
+   "id": "mex67-mzxml-instrument",
+   "location": "comment[instrument] rows Pulldown_PCF_MEX67_2, Pulldown_PCF_MEX67_3",
+   "value": "Thermo Fisher Scientific instrument model",
+   "source_ids": [
+    "mz2",
+    "mz3"
+   ],
+   "evidence": "mzXML header: msManufacturer Thermo Finnigan, msModel unknown; parentFile Sam-1-20150130.raw / Sam-2-20150130.raw. The model is not recorded"
+  },
+  {
+   "id": "mex67-mzxml-fragmentation",
+   "location": "comment[dissociation method], comment[collision energy], comment[ms2 mass analyzer] rows Pulldown_PCF_MEX67_2, Pulldown_PCF_MEX67_3",
+   "value": "CID; 35% NCE; ion trap",
+   "source_ids": [
+    "mz2",
+    "mz3"
+   ],
+   "evidence": "Scan headers: ITMS + c NSI d Full ms2 ...@cid35.00"
+  },
+  {
+   "id": "mex67-mzxml-settings",
+   "location": "comment[modification parameters], comment[fragment mass tolerance] rows Pulldown_PCF_MEX67_2, Pulldown_PCF_MEX67_3",
+   "value": "as Pulldown_PCF_MEX67_1",
+   "source_ids": [
+    "mqm"
+   ],
+   "evidence": "The same MaxQuant run: summary.txt lists wtcontrol_MEX67_1 and MEX67_1-3"
+  },
+  {
+   "id": "mex67-conditions",
+   "location": "characteristics[biological replicate] rows Pulldown_PCF_MEX67_2, Pulldown_PCF_MEX67_3",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "The three MEX67 captures are the three extraction conditions, not replicates of one another; each is the single sample of its condition"
+  },
+  {
+   "id": "extraction-buffer",
+   "location": "characteristics[extraction buffer], factor value[extraction buffer] rows Pulldown_PCF_MEX67_1-3, Pulldown_PCF_wtcontrol_MEX67_1",
+   "value": "Tween-citrate, high salt, low salt, high salt (control)",
+   "source_ids": [
+    "mqm",
+    "paper",
+    "pride"
+   ],
+   "evidence": "Raw file names in msmsScans.txt: Mex67-Tween-Citrate-2-21-12 (MEX67_1), Sam-HS-20150130 (MEX67_2), Sam-LS-20150130 (MEX67_3), Experiment4_wtControl_highsalt (control). HS and LS are read as high salt and low salt"
+  },
+  {
+   "id": "lysis-buffers",
+   "location": "characteristics[extraction buffer], factor value[extraction buffer] rows BioID and NUP158",
+   "value": "PIPES-IGEPAL (BioID); HEPES-NaCl-CHAPS (NUP158 bait and controls)",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "BioID pellets lysed in 0.5% IGEPAL, 0.1 M PIPES-NaOH pH 6.9, EGTA, MgSO4, EDTA; NUP158 extracted in buffer 3: 20 mM HEPES pH 7.4, 250 mM NaCl, 0.5% CHAPS. Controls are taken to be processed like the baits"
+  }
+ ],
+ "limitations": [
+  "Precursor tolerance is not listed in the MaxQuant parameter files; the column is left out.",
+  "The biotinylation search the paper describes is not in the deposited BioID parameter file that was read (BSF); Biotin K follows the paper.",
+  "NUP158 runs use both CID and HCD (intensity decision); the single dissociation column carries the parent CID term.",
+  "Bloodstream strain is not stated. Fragment tolerance for the BioID PCF runs follows the BSF parameters.",
+  "characteristics[biological replicate], NUP158 cryomill capture (bait and untagged control, 6 runs): kept as biological replicates 1-3. The paper's wording 'triplicate LC-MS/MS analysis' of the entire elution can also be read as technical triplicates; the PRIDE protocol ('triplicates were used'), six separate autosampler positions and unequal protein counts favour separate preparations, but no source states it explicitly.",
+  "The instrument model of MEX67_2 and MEX67_3 is not recorded in the mzXML.",
+  "MEX67_2 and MEX67_3 are only deposited as mzXML (peak lists); comment[data file] names the mzXML. PABP pulldown data are in PXD008839.",
+  "The extraction conditions are the labels in the search output's raw file names; which of the paper's buffers 1, 2A and 2B each corresponds to is not stated and is not encoded. The three MEX67 captures are not replicates of one another.",
+  "Biotin K on the BioID rows rests on the paper; none of the three deposited BioID parameter files includes it (the two PCF archives were read by the reviewer).",
+  "The paper states that all experiments used procyclic cells, but PRIDE lists bloodstream-form BioID files; the SDRF follows the files.",
+  "The producer read only the BSF BioID parameter archive; the reviewer read the two PCF archives, whose other settings match."
+ ]
 }
