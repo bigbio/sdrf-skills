@@ -11,7 +11,8 @@ For agents that have network access but no MCP server. Writes:
 
 A dataset that PRIDE does not have but jPOST hosts is read from its jPOST record (tools/jpost_record.py):
 ``pride.json`` then holds that record in the PRIDE shape (``repository: jPOST``) and ``jpost_profiles.tsv``
-the submitter's sample and MS profile of every file and channel.
+the submitter's sample and MS profile of every file and channel. One hosted at MassIVE is read from its MassIVE
+record and file list (tools/massive_record.py, ``repository: MassIVE``); an MSV accession works as well.
 
 Nothing is written unless every lookup succeeded, so a failed fetch never leaves an
 ``evidence/`` directory that looks complete. An existing non-empty output directory is
@@ -35,7 +36,7 @@ from types import ModuleType
 
 import requests
 
-from tools import jpost_record
+from tools import jpost_record, massive_record
 from tools.massive_raw_files import VENDOR_RAW_SUFFIXES
 from tools.services import PRIDEClient
 
@@ -180,24 +181,41 @@ def _jpost_dataset(accession: str, client: jpost_record.JPOSTClient) -> tuple[di
             {"jpost_profiles.tsv": jpost_record.profiles_tsv(root)})
 
 
+def _massive_dataset(accession: str, client: massive_record.MassIVEClient,
+                     paper: bool) -> tuple[dict, list[dict], dict[str, str]] | None:
+    """Record and file list of a MassIVE dataset; None when MassIVE does not host it."""
+    try:
+        record = client.get_dataset(accession)
+        if record is None:
+            return None
+        papers = massive_record.references(record) or (client.find_papers(record) if paper else [])
+        files = massive_record.file_list(record["msv"], client.get_files(record["msv"]))
+    except (requests.RequestException, ValueError, massive_record.MassIVEError) as exc:
+        raise FetchError(f"PRIDE has no project {accession} and the MassIVE lookup failed: {exc}. {_RETRY_HINT}") from exc
+    return massive_record.project_record(record, papers), files, {}
+
+
 def fetch(accession: str, pride: PRIDEClient | None = None, paper: bool = True,
-          jpost: jpost_record.JPOSTClient | None = None) -> dict[str, str]:
+          jpost: jpost_record.JPOSTClient | None = None,
+          massive: massive_record.MassIVEClient | None = None) -> dict[str, str]:
     """Gather the evidence files' contents; raises FetchError on any failed lookup.
 
     paper=False skips Europe PMC: only pride.json and files.json, for run-coverage checks that do not read the paper."""
     pride = pride or PRIDEClient()
-    hosted = None
+    massive = massive or massive_record.MassIVEClient()
+    hosted = _massive_dataset(accession, massive, paper) if accession.startswith("MSV") else None
     try:
-        project = pride.get_project_record(accession)
+        project = {} if hosted else pride.get_project_record(accession)
     except requests.HTTPError as exc:
         status = exc.response.status_code if exc.response is not None else None
         if status != 404:
             raise FetchError(f"PRIDE project lookup failed: {exc}. {_RETRY_HINT}") from exc
-        hosted = _jpost_dataset(accession, jpost or jpost_record.JPOSTClient())
+        hosted = (_jpost_dataset(accession, jpost or jpost_record.JPOSTClient())
+                  or _massive_dataset(accession, massive, paper))
         if hosted is None:
             raise FetchError(
-                f"PRIDE has no project {accession} (HTTP 404). MassIVE- and iProX-hosted datasets "
-                f"404 in PRIDE: try `sdrf-tools massive-files {accession}` or `sdrf-tools iprox-files {accession}`"
+                f"PRIDE has no project {accession} (HTTP 404), and neither jPOST nor MassIVE hosts it. "
+                f"iProX-hosted datasets 404 in PRIDE: try `sdrf-tools iprox-files {accession}`"
             ) from exc
     except (requests.RequestException, ValueError) as exc:
         raise FetchError(f"PRIDE project lookup failed: {exc}. {_RETRY_HINT}") from exc
@@ -249,14 +267,15 @@ def write_evidence(out_dir: Path, contents: dict[str, str]) -> None:
 
 
 def run(accession: str, out_dir: str | Path, pride: PRIDEClient | None = None, force: bool = False,
-        paper: bool = True, jpost: jpost_record.JPOSTClient | None = None) -> int:
+        paper: bool = True, jpost: jpost_record.JPOSTClient | None = None,
+        massive: massive_record.MassIVEClient | None = None) -> int:
     accession = accession.strip().upper()
     out = Path(out_dir)
     if out.exists() and (not out.is_dir() or any(out.iterdir())) and not force:
         print(f"fetch refused: {out} already exists; remove it or pass --force", file=sys.stderr)
         return 2
     try:
-        contents = fetch(accession, pride, paper, jpost)
+        contents = fetch(accession, pride, paper, jpost, massive)
         write_evidence(out, contents)
     except FetchError as exc:
         print(f"fetch failed: {exc}\nNothing was written to {out}; do not treat it as offline evidence.",

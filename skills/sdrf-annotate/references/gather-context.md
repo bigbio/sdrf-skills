@@ -207,8 +207,16 @@ to map runs and channels to samples, but treat it as archive structured fields: 
 runs, so it does not separate conditions or replicates, and its tissue is often `cell culture`. The search
 settings of the result files (tolerances, modifications, missed cleavages) are in `dataProcessingProtocol`.
 
-For MassIVE-backed datasets, use the helper in this repo to recover raw
-file names from ProteomeCentral + MassIVE JSON + MassIVE FTP:
+For MassIVE-hosted datasets, `sdrf-tools fetch` (PXD or MSV accession) reads the MassIVE record when PRIDE has
+none: `evidence/pride.json` holds it in the PRIDE shape (`repository: MassIVE`) and `files.json` the deposited
+files, with other files under their path in the dataset. The record has no protocols and often names no paper;
+a reference marked `found by search` is a lead, so check that the paper describes this deposit before you use it.
+The run or channel map is usually a table under `metadata/`, `other/`, `methods/` or `search/`: open it first.
+The MassIVE download server ignores byte ranges and sends the whole file. Read a head with
+`curl -s "<url>" | head -c 100000`, never with `curl -r`, and do not fetch an archive to list its content.
+
+When you need only the raw file names, the helper in this repo recovers them from
+ProteomeCentral + MassIVE JSON + MassIVE FTP:
 ```bash
 sdrf-tools massive-files PXD016117 --mode raw
 sdrf-tools massive-files PXD016117 --mode acquisition --format tsv

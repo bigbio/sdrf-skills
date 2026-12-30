@@ -83,9 +83,10 @@ def epmc(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def _not_at_jpost(monkeypatch):
-    """A PRIDE 404 asks jPOST next; here no dataset is hosted there (the jPOST path: test_jpost_record.py)."""
+def _only_at_pride(monkeypatch):
+    """A PRIDE 404 asks jPOST and MassIVE next; here neither hosts the dataset (test_jpost_record.py, test_massive_record.py)."""
     monkeypatch.setattr(fetch_record.jpost_record.JPOSTClient, "get_dataset", lambda self, accession: None)
+    monkeypatch.setattr(fetch_record.massive_record.MassIVEClient, "get_dataset", lambda self, accession: None)
 
 
 def _http_404():
@@ -190,7 +191,7 @@ def test_pride_404_names_the_other_repositories(tmp_path, capsys):
     assert run(ACC, out, pride) == 2
     assert not out.exists()
     err = capsys.readouterr().err
-    assert "HTTP 404" in err and "massive-files" in err and "Nothing was written" in err
+    assert "HTTP 404" in err and "iprox-files" in err and "Nothing was written" in err
 
 
 @pytest.mark.parametrize("stage", ["files", "europepmc_search", "europepmc_fulltext"])
