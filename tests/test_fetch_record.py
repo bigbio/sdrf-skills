@@ -122,6 +122,21 @@ def test_no_open_full_text_falls_back_to_abstract(tmp_path, epmc):
     assert "Aim We eluted HLA peptides." in manuscript
 
 
+def test_a_500_for_a_closed_article_falls_back_to_abstract(tmp_path, epmc):
+    epmc["record"]["isOpenAccess"] = "N"
+    epmc["fulltext"] = urllib.error.HTTPError("u", 500, "Internal Server Error", None, None)
+    assert run(ACC, tmp_path / "ev", _pride()) == 0
+    assert "ABSTRACT ONLY" in (tmp_path / "ev" / "manuscript.txt").read_text()
+
+
+@pytest.mark.parametrize(("open_access", "code"), [("Y", 500), ("N", 503)])
+def test_other_full_text_errors_are_still_failures(tmp_path, epmc, open_access, code):
+    epmc["record"]["isOpenAccess"] = open_access
+    epmc["fulltext"] = urllib.error.HTTPError("u", code, "error", None, None)
+    assert run(ACC, tmp_path / "ev", _pride()) == 2
+    assert not (tmp_path / "ev").exists()
+
+
 def test_paper_missing_from_europepmc_is_said_not_dropped(tmp_path, epmc):
     epmc["record"] = None
     assert run(ACC, tmp_path, _pride()) == 0
