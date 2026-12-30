@@ -17,6 +17,7 @@ articles that mention its accessions; ``note`` says how each one was found.
 from __future__ import annotations
 
 import re
+import time
 import urllib.parse
 from collections.abc import Callable, Iterable
 
@@ -31,8 +32,10 @@ DOWNLOAD_URL = "https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.{p
 EUROPE_PMC_URL = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 USER_AGENT = "sdrf-skills/massive-record"
 PAGE = 1000  # the most rows the file list serves per query
+RESOLVE_TRIES = 4
 MAX_MENTIONS = 3  # articles that mention the accession; more than that are mostly reuse
 _MSV = re.compile(r"MSV\d{9}")
+_ARCHIVES = (".zip", ".tar", ".tar.gz", ".tgz", ".7z", ".rar")
 _PEAKS = (".mzml", ".mzxml", ".mgf", ".mzml.gz", ".mzxml.gz", ".mgf.gz")
 _PUBMED, _DOI, _REFERENCE = "MS:1000879", "MS:1001922", "MS:1002866"
 
@@ -74,12 +77,22 @@ class MassIVEClient:
         """The MSV id of an accession, from ProteomeCentral; None when MassIVE does not host the dataset."""
         if _MSV.fullmatch(accession):
             return accession
-        record = self._json(PROTEOMECENTRAL_URL.format(accession=accession)) or {}
-        for term in _flat(record.get("identifiers")):
-            found = _MSV.search(str(term.get("value") or ""))
-            if found and "massive" in str(term.get("name") or "").lower():
-                return found.group(0)
-        return None
+        # ProteomeCentral has answered with the record of another dataset, so an answer counts only when it names
+        # the accession, and "not found" only when it is given twice.
+        not_found = 0
+        for attempt in range(RESOLVE_TRIES):
+            if attempt:
+                time.sleep(2 * attempt)
+            record = self._json(PROTEOMECENTRAL_URL.format(accession=accession))
+            if record is None:
+                not_found += 1
+                if not_found == 2:
+                    return None
+                continue
+            identifiers = {str(term.get("value")) for term in _flat(record.get("identifiers"))}
+            if accession in identifiers:
+                return next((i for i in sorted(identifiers) if _MSV.fullmatch(i)), None)
+        raise MassIVEError(f"ProteomeCentral answered for another dataset than {accession}")
 
     def get_dataset(self, accession: str) -> dict | None:
         """The PROXI record; None when MassIVE does not host the dataset.
@@ -199,7 +212,9 @@ def file_list(msv: str, files: list[tuple[str, int]]) -> list[dict]:
     for path, size in files:
         folder = re.match(r"(?i)(.*?[^/]\.(?:d|raw))/", path)
         run = folder.group(1) if folder else path
-        vendor = run.lower().endswith(VENDOR_RAW_SUFFIXES)
+        # runs deposited as an archive, one or many per file, are in the raw collection
+        vendor = run.lower().endswith(VENDOR_RAW_SUFFIXES) or (
+            run.lower().startswith("raw/") and run.lower().endswith(_ARCHIVES))
         name = run.rsplit("/", 1)[-1] if vendor or run.lower().endswith(_PEAKS) else run
         item = out.setdefault(name, {
             "fileName": name, "fileCategory": {"value": "RAW" if vendor else "PEAK" if run.lower().endswith(_PEAKS) else "OTHER"},

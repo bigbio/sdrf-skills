@@ -60,7 +60,7 @@ def _get(record=RECORD, files=FILES, hits=None, identifiers=None, page=massive_r
         get.calls.append((url, params))
         if "proteomecentral" in url:
             ids = identifiers if identifiers is not None else [_term("MS:1002487", "MassIVE dataset identifier", MSV)]
-            return _reply(200, {"identifiers": ids})
+            return _reply(200, {"identifiers": [_term("MS:1001919", "ProteomeXchange accession number", ACC), *ids]})
         if "proxi" in url:
             return _reply(200, record) if record else _reply(404)
         if "datasetcache" in url:
@@ -91,6 +91,16 @@ def test_resolve_needs_a_massive_identifier():
     assert MassIVEClient(get=_get()).resolve(MSV) == MSV
     other = [_term("MS:1002872", "Panorama Public dataset identifier", "x")]
     assert MassIVEClient(get=_get(identifiers=other)).get_dataset(ACC) is None
+
+
+def test_resolve_asks_again_when_the_answer_is_for_another_dataset(monkeypatch):
+    monkeypatch.setattr(massive_record.time, "sleep", lambda s: None)
+    foreign = _reply(200, {"identifiers": [_term("", "", "PXD999999"), _term("", "", "MSV999999999")]})
+    right = _reply(200, {"identifiers": [_term("", "", ACC), _term("", "", MSV)]})
+    assert MassIVEClient(get=MagicMock(side_effect=[foreign, _reply(404), right])).resolve(ACC) == MSV
+    assert MassIVEClient(get=MagicMock(side_effect=[_reply(404), foreign, _reply(404)])).resolve(ACC) is None
+    with pytest.raises(MassIVEError, match="another dataset"):
+        MassIVEClient(get=MagicMock(return_value=foreign)).resolve(ACC)
 
 
 def test_a_missing_or_foreign_record_is_an_error():
@@ -136,6 +146,11 @@ def test_file_list_names_runs_once_and_keeps_paths_of_other_files():
     assert (items["b.d"]["fileCategory"]["value"], items["b.d"]["fileSizeBytes"]) == ("RAW", 10)
     assert items["b.d"]["publicFileLocations"] == []  # a folder has no single address
     assert items["a 1.mzML"]["fileCategory"]["value"] == "PEAK"
+
+
+def test_an_archive_in_the_raw_collection_holds_runs():
+    items = {f["fileName"]: f["fileCategory"]["value"] for f in file_list(MSV, [("raw/c.d.zip", 1), ("other/tables.zip", 1)])}
+    assert items == {"c.d.zip": "RAW", "other/tables.zip": "OTHER"}
 
 
 def test_references_come_from_the_record():
