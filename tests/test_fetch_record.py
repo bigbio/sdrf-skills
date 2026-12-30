@@ -83,9 +83,10 @@ def epmc(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def _not_at_jpost(monkeypatch):
-    """A PRIDE 404 asks jPOST next; here no dataset is hosted there (the jPOST path: test_jpost_record.py)."""
+def _only_at_pride(monkeypatch):
+    """A PRIDE 404 asks jPOST and MassIVE next; here neither hosts the dataset (test_jpost_record.py, test_massive_record.py)."""
     monkeypatch.setattr(fetch_record.jpost_record.JPOSTClient, "get_dataset", lambda self, accession: None)
+    monkeypatch.setattr(fetch_record.massive_record.MassIVEClient, "get_dataset", lambda self, accession: None)
 
 
 def _http_404():
@@ -111,6 +112,12 @@ def test_happy_path_writes_the_offline_layout(tmp_path, epmc, capsys):
     assert "full text" in capsys.readouterr().out
 
 
+def test_a_letter_without_sections_keeps_its_text(tmp_path, epmc):
+    epmc["fulltext"] = JATS[:JATS.index("<body>")] + "<body><p>Cells were sorted into wells.</p></body></article>"
+    assert run(ACC, tmp_path, _pride()) == 0
+    assert "Cells were sorted into wells." in (tmp_path / "manuscript.txt").read_text()
+
+
 def test_files_json_is_accepted_by_build(tmp_path, epmc):
     from tools.build import Sample, check_files
     out = tmp_path / "evidence"
@@ -126,6 +133,36 @@ def test_no_open_full_text_falls_back_to_abstract(tmp_path, epmc):
     manuscript = (tmp_path / "manuscript.txt").read_text()
     assert "ABSTRACT ONLY" in manuscript
     assert "Aim We eluted HLA peptides." in manuscript
+
+
+def _manuscript(epmc, monkeypatch, ncbi):
+    """Europe PMC answers 500 for the full text of PMC111; NCBI answers `ncbi`."""
+    epmc["record"]["isOpenAccess"] = "N"
+
+    def fetch_text(url):
+        if "ncbi.nlm.nih.gov" not in url:
+            raise urllib.error.HTTPError(url, 500, "", None, None)
+        assert "id=111&" in url
+        if isinstance(ncbi, Exception):
+            raise ncbi
+        return ncbi
+
+    monkeypatch.setattr(fetch_record.europepmc(), "fetch_text", fetch_text)
+
+
+def test_an_author_manuscript_is_read_from_ncbi(tmp_path, epmc, monkeypatch):
+    _manuscript(epmc, monkeypatch, f"<pmc-articleset>{JATS}</pmc-articleset>")
+    assert run(ACC, tmp_path, _pride()) == 0
+    manuscript = (tmp_path / "manuscript.txt").read_text()
+    assert "FULL TEXT: NCBI PMC XML (PMC111)" in manuscript and "CHAPS buffer" in manuscript
+
+
+@pytest.mark.parametrize("ncbi", [JATS.replace("PMC111", "PMC222"), "<article><front/></article>", "API rate limit exceeded",
+                                  urllib.error.URLError("down")])
+def test_an_unusable_ncbi_answer_falls_back_to_the_abstract(tmp_path, epmc, monkeypatch, ncbi):
+    _manuscript(epmc, monkeypatch, ncbi)
+    assert run(ACC, tmp_path, _pride()) == 0
+    assert "ABSTRACT ONLY" in (tmp_path / "manuscript.txt").read_text()
 
 
 def test_a_500_for_a_closed_article_falls_back_to_abstract(tmp_path, epmc):
@@ -205,7 +242,7 @@ def test_pride_404_names_the_other_repositories(tmp_path, capsys):
     assert run(ACC, out, pride) == 2
     assert not out.exists()
     err = capsys.readouterr().err
-    assert "HTTP 404" in err and "massive-files" in err and "Nothing was written" in err
+    assert "HTTP 404" in err and "iprox-files" in err and "Nothing was written" in err
 
 
 @pytest.mark.parametrize("stage", ["files", "europepmc_search", "europepmc_fulltext"])

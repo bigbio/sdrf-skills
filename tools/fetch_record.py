@@ -7,7 +7,12 @@ For agents that have network access but no MCP server. Writes:
                       ``sdrf-tools build --files`` reads its ``files`` key. When a deposit holds no
                       vendor raw file, ``files`` lists its mzML/mzXML files and ``note`` says so.
 - ``manuscript.txt``  one section per linked publication: Europe PMC open-access full text
-                      when there is one, else the abstract. Absent when PRIDE links no paper.
+                      when there is one, else the text at NCBI PMC (author manuscripts), else the abstract. Absent when PRIDE links no paper.
+
+A dataset that PRIDE does not have but jPOST hosts is read from its jPOST record (tools/jpost_record.py):
+``pride.json`` then holds that record in the PRIDE shape (``repository: jPOST``) and ``jpost_profiles.tsv``
+the submitter's sample and MS profile of every file and channel. One hosted at MassIVE is read from its MassIVE
+record and file list (tools/massive_record.py, ``repository: MassIVE``); an MSV accession works as well.
 
 A dataset that PRIDE does not have but jPOST hosts is read from its jPOST record (tools/jpost_record.py):
 ``pride.json`` then holds that record in the PRIDE shape (``repository: jPOST``) and ``jpost_profiles.tsv``
@@ -35,11 +40,12 @@ from types import ModuleType
 
 import requests
 
-from tools import jpost_record
+from tools import jpost_record, massive_record
 from tools.massive_raw_files import VENDOR_RAW_SUFFIXES
 from tools.services import PRIDEClient
 
 EUROPEPMC_SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "europepmc_fulltext.py"
+NCBI_PMC_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={number}&rettype=xml"
 _ARCHIVE_SUFFIXES = (".zip", ".gz", ".tar", ".rar", ".7z", ".bz2")
 _PEAK_LIST_SUFFIXES = (".mzml", ".mzxml")
 _RETRY_HINT = ("Retry once; if it fails again, gather the record per "
@@ -128,6 +134,18 @@ def _epmc_record(epmc: ModuleType, identifier: str, id_type: str) -> dict | None
     return results[0] if results else None
 
 
+def _manuscript_xml(epmc: ModuleType, pmcid: str) -> str | None:
+    """The article from NCBI's PMC, which also serves author manuscripts; None unless it is this article with its text."""
+    try:
+        xml_text = epmc.fetch_text(NCBI_PMC_URL.format(number=pmcid.removeprefix("PMC")))
+        root = epmc._safe_fromstring(xml_text)
+    except (OSError, ValueError, SyntaxError):
+        return None
+    ids = {(i.text or "").strip().removeprefix("PMC") for i in root.iter("article-id")
+           if i.get("pub-id-type") in ("pmc", "pmcid")}
+    return xml_text if pmcid.removeprefix("PMC") in ids and root.find(".//body") is not None else None
+
+
 def publication_text(reference: dict) -> str:
     """One manuscript.txt section for a PRIDE reference: full text, else abstract, else the citation."""
     epmc = europepmc()
@@ -146,17 +164,19 @@ def publication_text(reference: dict) -> str:
 
     pmcid = epmc.normalize_pmcid(str(record.get("pmcid") or record.get("fullTextId") or ""))
     if pmcid:
+        source = "Europe PMC open-access XML"
         try:
             xml_text = epmc.fetch_text(f"{epmc.EUROPE_PMC_BASE}/{pmcid}/fullTextXML")
         except urllib.error.HTTPError as exc:
-            # Europe PMC answers 500 as well as 404 for the full text of an article that is not open access
+            # Europe PMC answers 404, or 500 every time, for an article it holds but may not serve as XML
             if exc.code != 404 and not (exc.code == 500 and record.get("isOpenAccess") == "N"):
                 raise
-        else:
+            source, xml_text = "NCBI PMC XML", _manuscript_xml(epmc, pmcid)
+        if xml_text:
             record["resolvedPmcid"] = pmcid
             payload = epmc.build_payload(epmc._safe_fromstring(xml_text), record)
             text = epmc.render_text(payload, None, True)
-            return f"{head}\nFULL TEXT: Europe PMC open-access XML ({pmcid})\n\n{text}\n"
+            return f"{head}\nFULL TEXT: {source} ({pmcid})\n\n{text}\n"
 
     meta = [
         f"title: {record.get('title', '')}",
@@ -181,24 +201,41 @@ def _jpost_dataset(accession: str, client: jpost_record.JPOSTClient) -> tuple[di
             {"jpost_profiles.tsv": jpost_record.profiles_tsv(root)})
 
 
+def _massive_dataset(accession: str, client: massive_record.MassIVEClient,
+                     paper: bool) -> tuple[dict, list[dict], dict[str, str]] | None:
+    """Record and file list of a MassIVE dataset; None when MassIVE does not host it."""
+    try:
+        record = client.get_dataset(accession)
+        if record is None:
+            return None
+        papers = massive_record.references(record) or (client.find_papers(record) if paper else [])
+        files = massive_record.file_list(record["msv"], client.get_files(record["msv"]))
+    except (requests.RequestException, ValueError, massive_record.MassIVEError) as exc:
+        raise FetchError(f"PRIDE has no project {accession} and the MassIVE lookup failed: {exc}. {_RETRY_HINT}") from exc
+    return massive_record.project_record(record, papers), files, {}
+
+
 def fetch(accession: str, pride: PRIDEClient | None = None, paper: bool = True,
-          jpost: jpost_record.JPOSTClient | None = None) -> dict[str, str]:
+          jpost: jpost_record.JPOSTClient | None = None,
+          massive: massive_record.MassIVEClient | None = None) -> dict[str, str]:
     """Gather the evidence files' contents; raises FetchError on any failed lookup.
 
     paper=False skips Europe PMC: only pride.json and files.json, for run-coverage checks that do not read the paper."""
     pride = pride or PRIDEClient()
-    hosted = None
+    massive = massive or massive_record.MassIVEClient()
+    hosted = _massive_dataset(accession, massive, paper) if accession.startswith("MSV") else None
     try:
-        project = pride.get_project_record(accession)
+        project = {} if hosted else pride.get_project_record(accession)
     except requests.HTTPError as exc:
         status = exc.response.status_code if exc.response is not None else None
         if status != 404:
             raise FetchError(f"PRIDE project lookup failed: {exc}. {_RETRY_HINT}") from exc
-        hosted = _jpost_dataset(accession, jpost or jpost_record.JPOSTClient())
+        hosted = (_jpost_dataset(accession, jpost or jpost_record.JPOSTClient())
+                  or _massive_dataset(accession, massive, paper))
         if hosted is None:
             raise FetchError(
-                f"PRIDE has no project {accession} (HTTP 404). MassIVE- and iProX-hosted datasets "
-                f"404 in PRIDE: try `sdrf-tools massive-files {accession}` or `sdrf-tools iprox-files {accession}`"
+                f"PRIDE has no project {accession} (HTTP 404), and neither jPOST nor MassIVE hosts it. "
+                f"iProX-hosted datasets 404 in PRIDE: try `sdrf-tools iprox-files {accession}`"
             ) from exc
     except (requests.RequestException, ValueError) as exc:
         raise FetchError(f"PRIDE project lookup failed: {exc}. {_RETRY_HINT}") from exc
@@ -250,14 +287,15 @@ def write_evidence(out_dir: Path, contents: dict[str, str]) -> None:
 
 
 def run(accession: str, out_dir: str | Path, pride: PRIDEClient | None = None, force: bool = False,
-        paper: bool = True, jpost: jpost_record.JPOSTClient | None = None) -> int:
+        paper: bool = True, jpost: jpost_record.JPOSTClient | None = None,
+        massive: massive_record.MassIVEClient | None = None) -> int:
     accession = accession.strip().upper()
     out = Path(out_dir)
     if out.exists() and (not out.is_dir() or any(out.iterdir())) and not force:
         print(f"fetch refused: {out} already exists; remove it or pass --force", file=sys.stderr)
         return 2
     try:
-        contents = fetch(accession, pride, paper, jpost)
+        contents = fetch(accession, pride, paper, jpost, massive)
         write_evidence(out, contents)
     except FetchError as exc:
         print(f"fetch failed: {exc}\nNothing was written to {out}; do not treat it as offline evidence.",
