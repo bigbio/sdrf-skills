@@ -14,6 +14,10 @@ A dataset that PRIDE does not have but jPOST hosts is read from its jPOST record
 the submitter's sample and MS profile of every file and channel. One hosted at MassIVE is read from its MassIVE
 record and file list (tools/massive_record.py, ``repository: MassIVE``); an MSV accession works as well.
 
+A dataset that PRIDE does not have but jPOST hosts is read from its jPOST record (tools/jpost_record.py):
+``pride.json`` then holds that record in the PRIDE shape (``repository: jPOST``) and ``jpost_profiles.tsv``
+the submitter's sample and MS profile of every file and channel.
+
 Nothing is written unless every lookup succeeded, so a failed fetch never leaves an
 ``evidence/`` directory that looks complete. An existing non-empty output directory is
 refused unless ``force`` is set, and then replaced as a whole.
