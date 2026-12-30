@@ -186,6 +186,23 @@ def test_files_are_classified_and_downloadable(root):
     assert ev["sizes"]["a 1.raw"] == 100
 
 
+def _raw_files(*names):
+    files = "".join(f"<File><Name>{n}</Name><Type>raw</Type><Size>1</Size><Profile/></File>" for n in names)
+    xml = XML[:XML.index("<FileList>")] + f"<FileList>{files}</FileList></jPostDataset>"
+    return file_list(JPOSTClient(get=_get(xml=xml)).get_dataset(ACC))
+
+
+def test_an_index_beside_a_raw_file_is_no_run():  # as in PXD047181
+    ev = fetch_record.file_evidence(ACC, _raw_files("a.raw", "a.index"))
+    assert (ev["files"], ev["other_files"]) == (["a.raw"], ["a.index"])
+
+
+@pytest.mark.parametrize("name", ["Raw Data.xlsx", "rawfiles.txt"])  # as in PXD054403 and JPST001703
+def test_a_document_as_the_only_raw_file_is_no_run(name):
+    with pytest.raises(fetch_record.FetchError, match="no vendor raw"):
+        fetch_record.file_evidence(ACC, _raw_files(name))
+
+
 def test_profiles_table_has_one_row_per_file_and_channel(root):
     rows = list(csv.DictReader(io.StringIO(profiles_tsv(root)), delimiter="\t"))
     assert [(r["file"], r["channel"], r["label"], r["tissue"], r["enzyme"]) for r in rows] == [

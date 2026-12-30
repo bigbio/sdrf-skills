@@ -33,8 +33,9 @@ RESOLVE_TRIES = 4
 MAX_BLOCKS = 40  # distinct profiles written into a protocol field; jpost_profiles.tsv has them all
 _JPST = re.compile(r"JPST\d{6}")
 _PLACEHOLDERS = {"", "(none)", "tissue not applicable to dataset"}
-# Files deposited as "raw" that are no run: a companion of the run file, or a search result
-_NOT_RUNS = (".wiff.scan", ".tdf_bin", ".msf", ".pdresult")
+# Files deposited as "raw" that are no run: a companion of the run file, a search result or a document
+_NOT_RUNS = (".wiff.scan", ".tdf_bin", ".index", ".msf", ".pdresult",
+             ".txt", ".csv", ".tsv", ".xls", ".xlsx", ".doc", ".docx", ".pdf", ".xml")
 
 PROFILE_COLUMNS = {
     "sample_id": "Sample@id", "sample": "Sample/title", "species": "Sample/species", "tissue": "Sample/tissue",
