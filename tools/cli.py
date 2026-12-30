@@ -995,10 +995,10 @@ def main() -> None:
     # fetch
     p = subparsers.add_parser(
         "fetch",
-        help="Fetch a PRIDE project record, raw file list and linked paper into evidence/ "
+        help="Fetch a PRIDE (or jPOST) project record, raw file list and linked paper into evidence/ "
              "(exit 2 = refused or a lookup failed; nothing was written)",
     )
-    p.add_argument("accession", help="PXD accession")
+    p.add_argument("accession", help="PXD accession (or JPST for a jPOST dataset)")
     p.add_argument("--out", default="evidence", help="Output directory (default: evidence)")
     p.add_argument("--force", action="store_true", help="Replace an existing non-empty output directory")
     p.add_argument("--no-paper", action="store_true",

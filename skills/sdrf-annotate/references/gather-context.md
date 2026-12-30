@@ -199,6 +199,14 @@ building `comment[data file]` values during annotation.
 If this endpoint returns `0` files for a valid PXD hosted through
 `PanoramaPublic`, `MassIVE`, `iProX`, or `jPOST`, treat that as
 `archive endpoint empty for external repository` rather than `no data`.
+For jPOST-hosted datasets, `sdrf-tools fetch PXD######` reads the jPOST record when PRIDE has none:
+`evidence/pride.json` then holds it in the PRIDE shape (`repository: jPOST`), `files.json` the deposited
+files with https urls that serve byte ranges, and `jpost_profiles.tsv` the submitter's profile of every file
+and channel (sample, tissue, disease, fractionation, enzyme, modifications, instrument, label). Use that table
+to map runs and channels to samples, but treat it as archive structured fields: one profile often covers many
+runs, so it does not separate conditions or replicates, and its tissue is often `cell culture`. The search
+settings of the result files (tolerances, modifications, missed cleavages) are in `dataProcessingProtocol`.
+
 For MassIVE-backed datasets, use the helper in this repo to recover raw
 file names from ProteomeCentral + MassIVE JSON + MassIVE FTP:
 ```bash
