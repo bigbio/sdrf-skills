@@ -144,7 +144,8 @@ def publication_text(reference: dict) -> str:
         try:
             xml_text = epmc.fetch_text(f"{epmc.EUROPE_PMC_BASE}/{pmcid}/fullTextXML")
         except urllib.error.HTTPError as exc:
-            if exc.code != 404:
+            # Europe PMC answers 500 as well as 404 for the full text of an article that is not open access
+            if exc.code != 404 and not (exc.code == 500 and record.get("isOpenAccess") == "N"):
                 raise
         else:
             record["resolvedPmcid"] = pmcid
