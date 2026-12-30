@@ -64,18 +64,28 @@ def _response(status, text="", payload=None):
     return r
 
 
-def _get(revision=2, links=None, xml=XML):
-    """requests.get of a jPOST dataset whose only live record is `revision`."""
-    links = [{"name": "jPOST dataset URI", "value": f"https://repository.jpostdb.org/entry/{JPST}"}] if links is None else links
+def _px(accession=ACC, jpst=JPST):
+    ids = [{"name": "ProteomeXchange accession number", "value": accession}]
+    return _response(200, payload={"identifiers": ids + ([{"name": "jPOST dataset identifier", "value": jpst}] if jpst else [])})
+
+
+def _get(revision=2, px=None, xml=XML):
+    """requests.get of a jPOST dataset whose only live record is `revision`; `px` are the ProteomeCentral answers."""
+    answers = list(px or [])
     calls = []
 
     def get(url, params=None, timeout=None):
         calls.append(url)
         if "GetDataset" in url:
-            return _response(200, payload={"fullDatasetLinks": links})
+            return (answers.pop(0) if len(answers) > 1 else answers[0]) if answers else _px()
         return _response(200, xml) if url.endswith(f"/{JPST}.{revision}.xml") else _response(404, "<html>")
     get.calls = calls
     return get
+
+
+@pytest.fixture
+def no_wait(monkeypatch):
+    monkeypatch.setattr(jpost_record.time, "sleep", lambda seconds: None)
 
 
 @pytest.fixture
@@ -102,12 +112,26 @@ def test_a_jpst_accession_needs_no_proteomecentral_lookup():
 
 
 def test_a_dataset_of_another_repository_is_none():
-    links = [{"name": "MassIVE dataset URI", "value": "https://massive.ucsd.edu/MSV000000001"}]
-    assert JPOSTClient(get=_get(links=links)).get_dataset(ACC) is None
+    assert JPOSTClient(get=_get(px=[_px(jpst=None)])).get_dataset(ACC) is None
 
 
-def test_an_accession_unknown_to_proteomecentral_is_none():
+def test_an_accession_unknown_to_proteomecentral_is_none(no_wait):
     assert JPOSTClient(get=lambda *a, **k: _response(404, "{}")).get_dataset(ACC) is None
+
+
+def test_an_answer_for_another_dataset_is_asked_again(no_wait):
+    get = _get(px=[_px("PXD999999", "JPST999999"), _px("PXD888888", None), _px()])
+    assert JPOSTClient(get=get).get_dataset(ACC).get("id") == JPST
+
+
+def test_answers_for_another_dataset_only_are_an_error(no_wait):
+    with pytest.raises(JPOSTError, match="another dataset"):
+        JPOSTClient(get=_get(px=[_px("PXD999999", None)])).get_dataset(ACC)
+
+
+def test_a_single_not_found_is_asked_again(no_wait):
+    get = _get(px=[_response(404, "{}"), _px()])
+    assert JPOSTClient(get=get).get_dataset(ACC).get("id") == JPST
 
 
 def test_a_jpost_dataset_without_a_record_is_an_error():
