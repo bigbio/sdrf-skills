@@ -7,7 +7,7 @@ For agents that have network access but no MCP server. Writes:
                       ``sdrf-tools build --files`` reads its ``files`` key. When a deposit holds no
                       vendor raw file, ``files`` lists its mzML/mzXML files and ``note`` says so.
 - ``manuscript.txt``  one section per linked publication: Europe PMC open-access full text
-                      when there is one, else the abstract. Absent when PRIDE links no paper.
+                      when there is one, else the text at NCBI PMC (author manuscripts), else the abstract. Absent when PRIDE links no paper.
 
 A dataset that PRIDE does not have but jPOST hosts is read from its jPOST record (tools/jpost_record.py):
 ``pride.json`` then holds that record in the PRIDE shape (``repository: jPOST``) and ``jpost_profiles.tsv``
@@ -41,6 +41,7 @@ from tools.massive_raw_files import VENDOR_RAW_SUFFIXES
 from tools.services import PRIDEClient
 
 EUROPEPMC_SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "europepmc_fulltext.py"
+NCBI_PMC_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={number}&rettype=xml"
 _ARCHIVE_SUFFIXES = (".zip", ".gz", ".tar", ".rar", ".7z", ".bz2")
 _PEAK_LIST_SUFFIXES = (".mzml", ".mzxml")
 _RETRY_HINT = ("Retry once; if it fails again, gather the record per "
@@ -129,6 +130,18 @@ def _epmc_record(epmc: ModuleType, identifier: str, id_type: str) -> dict | None
     return results[0] if results else None
 
 
+def _manuscript_xml(epmc: ModuleType, pmcid: str) -> str | None:
+    """The article from NCBI's PMC, which also serves author manuscripts; None unless it is this article with its text."""
+    try:
+        xml_text = epmc.fetch_text(NCBI_PMC_URL.format(number=pmcid.removeprefix("PMC")))
+        root = epmc._safe_fromstring(xml_text)
+    except (OSError, ValueError, SyntaxError):
+        return None
+    ids = {(i.text or "").strip().removeprefix("PMC") for i in root.iter("article-id")
+           if i.get("pub-id-type") in ("pmc", "pmcid")}
+    return xml_text if pmcid.removeprefix("PMC") in ids and root.find(".//body") is not None else None
+
+
 def publication_text(reference: dict) -> str:
     """One manuscript.txt section for a PRIDE reference: full text, else abstract, else the citation."""
     epmc = europepmc()
@@ -147,16 +160,19 @@ def publication_text(reference: dict) -> str:
 
     pmcid = epmc.normalize_pmcid(str(record.get("pmcid") or record.get("fullTextId") or ""))
     if pmcid:
+        source = "Europe PMC open-access XML"
         try:
             xml_text = epmc.fetch_text(f"{epmc.EUROPE_PMC_BASE}/{pmcid}/fullTextXML")
         except urllib.error.HTTPError as exc:
-            if exc.code != 404:
+            # Europe PMC answers 404, or 500 every time, for an article it holds but may not serve as XML
+            if exc.code != 404 and not (exc.code == 500 and record.get("isOpenAccess") == "N"):
                 raise
-        else:
+            source, xml_text = "NCBI PMC XML", _manuscript_xml(epmc, pmcid)
+        if xml_text:
             record["resolvedPmcid"] = pmcid
             payload = epmc.build_payload(epmc._safe_fromstring(xml_text), record)
             text = epmc.render_text(payload, None, True)
-            return f"{head}\nFULL TEXT: Europe PMC open-access XML ({pmcid})\n\n{text}\n"
+            return f"{head}\nFULL TEXT: {source} ({pmcid})\n\n{text}\n"
 
     meta = [
         f"title: {record.get('title', '')}",

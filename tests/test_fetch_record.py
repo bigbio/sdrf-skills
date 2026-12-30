@@ -112,6 +112,12 @@ def test_happy_path_writes_the_offline_layout(tmp_path, epmc, capsys):
     assert "full text" in capsys.readouterr().out
 
 
+def test_a_letter_without_sections_keeps_its_text(tmp_path, epmc):
+    epmc["fulltext"] = JATS[:JATS.index("<body>")] + "<body><p>Cells were sorted into wells.</p></body></article>"
+    assert run(ACC, tmp_path, _pride()) == 0
+    assert "Cells were sorted into wells." in (tmp_path / "manuscript.txt").read_text()
+
+
 def test_files_json_is_accepted_by_build(tmp_path, epmc):
     from tools.build import Sample, check_files
     out = tmp_path / "evidence"
@@ -127,6 +133,42 @@ def test_no_open_full_text_falls_back_to_abstract(tmp_path, epmc):
     manuscript = (tmp_path / "manuscript.txt").read_text()
     assert "ABSTRACT ONLY" in manuscript
     assert "Aim We eluted HLA peptides." in manuscript
+
+
+def _manuscript(epmc, monkeypatch, ncbi, open_access="N"):
+    """Europe PMC answers 500 for the full text of PMC111; NCBI answers `ncbi`."""
+    epmc["record"]["isOpenAccess"] = open_access
+
+    def fetch_text(url):
+        if "ncbi.nlm.nih.gov" not in url:
+            raise urllib.error.HTTPError(url, 500, "", None, None)
+        assert "id=111&" in url
+        if isinstance(ncbi, Exception):
+            raise ncbi
+        return ncbi
+
+    monkeypatch.setattr(fetch_record.europepmc(), "fetch_text", fetch_text)
+
+
+def test_an_author_manuscript_is_read_from_ncbi(tmp_path, epmc, monkeypatch):
+    _manuscript(epmc, monkeypatch, f"<pmc-articleset>{JATS}</pmc-articleset>")
+    assert run(ACC, tmp_path, _pride()) == 0
+    manuscript = (tmp_path / "manuscript.txt").read_text()
+    assert "FULL TEXT: NCBI PMC XML (PMC111)" in manuscript and "CHAPS buffer" in manuscript
+
+
+@pytest.mark.parametrize("ncbi", [JATS.replace("PMC111", "PMC222"), "<article><front/></article>", "API rate limit exceeded",
+                                  urllib.error.URLError("down")])
+def test_an_unusable_ncbi_answer_falls_back_to_the_abstract(tmp_path, epmc, monkeypatch, ncbi):
+    _manuscript(epmc, monkeypatch, ncbi)
+    assert run(ACC, tmp_path, _pride()) == 0
+    assert "ABSTRACT ONLY" in (tmp_path / "manuscript.txt").read_text()
+
+
+def test_a_server_error_for_an_open_access_article_still_fails(tmp_path, epmc, monkeypatch):
+    _manuscript(epmc, monkeypatch, JATS, open_access="Y")
+    assert run(ACC, tmp_path / "e", _pride()) == 2
+    assert not (tmp_path / "e").exists()
 
 
 def test_paper_missing_from_europepmc_is_said_not_dropped(tmp_path, epmc):

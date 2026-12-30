@@ -521,6 +521,13 @@ def collect_section_entries(
 ) -> list[SectionEntry]:
     parent_titles = parent_titles or []
     entries: list[SectionEntry] = []
+    if local_name(node.tag) == "body":
+        # a letter has its text, methods included, directly in the body without section titles
+        blocks = extract_blocks(node)
+        text = collapse_blocks(blocks)
+        if text:
+            entries.append(SectionEntry(title="Main text", category="other", path="Main text", text=text,
+                                        block_count=len([b for b in blocks if b.strip()]), char_count=len(text)))
     for index, sec in enumerate(direct_children(node, "sec"), start=1):
         title = normalize_section_title(sec, f"Untitled section {index}")
         path_titles = parent_titles + [title]
