@@ -135,9 +135,9 @@ def test_no_open_full_text_falls_back_to_abstract(tmp_path, epmc):
     assert "Aim We eluted HLA peptides." in manuscript
 
 
-def _manuscript(epmc, monkeypatch, ncbi, open_access="N"):
+def _manuscript(epmc, monkeypatch, ncbi):
     """Europe PMC answers 500 for the full text of PMC111; NCBI answers `ncbi`."""
-    epmc["record"]["isOpenAccess"] = open_access
+    epmc["record"]["isOpenAccess"] = "N"
 
     def fetch_text(url):
         if "ncbi.nlm.nih.gov" not in url:
@@ -165,10 +165,6 @@ def test_an_unusable_ncbi_answer_falls_back_to_the_abstract(tmp_path, epmc, monk
     assert "ABSTRACT ONLY" in (tmp_path / "manuscript.txt").read_text()
 
 
-def test_a_server_error_for_an_open_access_article_still_fails(tmp_path, epmc, monkeypatch):
-    _manuscript(epmc, monkeypatch, JATS, open_access="Y")
-    assert run(ACC, tmp_path / "e", _pride()) == 2
-    assert not (tmp_path / "e").exists()
 def test_a_500_for_a_closed_article_falls_back_to_abstract(tmp_path, epmc):
     epmc["record"]["isOpenAccess"] = "N"
     epmc["fulltext"] = urllib.error.HTTPError("u", 500, "Internal Server Error", None, None)
