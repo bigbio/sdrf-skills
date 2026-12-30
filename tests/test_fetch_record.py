@@ -82,6 +82,12 @@ def epmc(monkeypatch):
     return state
 
 
+@pytest.fixture(autouse=True)
+def _not_at_jpost(monkeypatch):
+    """A PRIDE 404 asks jPOST next; here no dataset is hosted there (the jPOST path: test_jpost_record.py)."""
+    monkeypatch.setattr(fetch_record.jpost_record.JPOSTClient, "get_dataset", lambda self, accession: None)
+
+
 def _http_404():
     resp = requests.Response()
     resp.status_code = 404

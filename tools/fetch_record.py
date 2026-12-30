@@ -9,6 +9,10 @@ For agents that have network access but no MCP server. Writes:
 - ``manuscript.txt``  one section per linked publication: Europe PMC open-access full text
                       when there is one, else the abstract. Absent when PRIDE links no paper.
 
+A dataset that PRIDE does not have but jPOST hosts is read from its jPOST record (tools/jpost_record.py):
+``pride.json`` then holds that record in the PRIDE shape (``repository: jPOST``) and ``jpost_profiles.tsv``
+the submitter's sample and MS profile of every file and channel.
+
 Nothing is written unless every lookup succeeded, so a failed fetch never leaves an
 ``evidence/`` directory that looks complete. An existing non-empty output directory is
 refused unless ``force`` is set, and then replaced as a whole.
@@ -31,6 +35,7 @@ from types import ModuleType
 
 import requests
 
+from tools import jpost_record
 from tools.massive_raw_files import VENDOR_RAW_SUFFIXES
 from tools.services import PRIDEClient
 
@@ -163,33 +168,54 @@ def publication_text(reference: dict) -> str:
             + "\n".join(meta) + f"\n\nABSTRACT\n{_plain(record.get('abstractText', ''))}\n")
 
 
-def fetch(accession: str, pride: PRIDEClient | None = None, paper: bool = True) -> dict[str, str]:
+def _jpost_dataset(accession: str, client: jpost_record.JPOSTClient) -> tuple[dict, list[dict], dict[str, str]] | None:
+    """Record, file list and extra evidence files of a jPOST dataset; None when jPOST does not host it."""
+    try:
+        root = client.get_dataset(accession)
+    except (requests.RequestException, ValueError, jpost_record.JPOSTError) as exc:
+        raise FetchError(f"PRIDE has no project {accession} and the jPOST lookup failed: {exc}. {_RETRY_HINT}") from exc
+    if root is None:
+        return None
+    return (jpost_record.project_record(root), jpost_record.file_list(root),
+            {"jpost_profiles.tsv": jpost_record.profiles_tsv(root)})
+
+
+def fetch(accession: str, pride: PRIDEClient | None = None, paper: bool = True,
+          jpost: jpost_record.JPOSTClient | None = None) -> dict[str, str]:
     """Gather the evidence files' contents; raises FetchError on any failed lookup.
 
     paper=False skips Europe PMC: only pride.json and files.json, for run-coverage checks that do not read the paper."""
     pride = pride or PRIDEClient()
+    hosted = None
     try:
         project = pride.get_project_record(accession)
     except requests.HTTPError as exc:
         status = exc.response.status_code if exc.response is not None else None
-        if status == 404:
+        if status != 404:
+            raise FetchError(f"PRIDE project lookup failed: {exc}. {_RETRY_HINT}") from exc
+        hosted = _jpost_dataset(accession, jpost or jpost_record.JPOSTClient())
+        if hosted is None:
             raise FetchError(
                 f"PRIDE has no project {accession} (HTTP 404). MassIVE- and iProX-hosted datasets "
                 f"404 in PRIDE: try `sdrf-tools massive-files {accession}` or `sdrf-tools iprox-files {accession}`"
             ) from exc
-        raise FetchError(f"PRIDE project lookup failed: {exc}. {_RETRY_HINT}") from exc
     except (requests.RequestException, ValueError) as exc:
         raise FetchError(f"PRIDE project lookup failed: {exc}. {_RETRY_HINT}") from exc
 
-    try:
-        listed = pride.get_all_files(accession)
-    except (requests.RequestException, ValueError) as exc:
-        raise FetchError(f"PRIDE file list lookup failed: {exc}. {_RETRY_HINT}") from exc
+    extra: dict[str, str] = {}
+    if hosted:
+        project, listed, extra = hosted
+    else:
+        try:
+            listed = pride.get_all_files(accession)
+        except (requests.RequestException, ValueError) as exc:
+            raise FetchError(f"PRIDE file list lookup failed: {exc}. {_RETRY_HINT}") from exc
     files = file_evidence(accession, listed)
 
     out = {
         "pride.json": json.dumps(project, indent=2, ensure_ascii=False) + "\n",
         "files.json": json.dumps(files, indent=2, ensure_ascii=False) + "\n",
+        **extra,
     }
     references = (project.get("references") or []) if paper else []
     if references:
@@ -223,14 +249,14 @@ def write_evidence(out_dir: Path, contents: dict[str, str]) -> None:
 
 
 def run(accession: str, out_dir: str | Path, pride: PRIDEClient | None = None, force: bool = False,
-        paper: bool = True) -> int:
+        paper: bool = True, jpost: jpost_record.JPOSTClient | None = None) -> int:
     accession = accession.strip().upper()
     out = Path(out_dir)
     if out.exists() and (not out.is_dir() or any(out.iterdir())) and not force:
         print(f"fetch refused: {out} already exists; remove it or pass --force", file=sys.stderr)
         return 2
     try:
-        contents = fetch(accession, pride, paper)
+        contents = fetch(accession, pride, paper, jpost)
         write_evidence(out, contents)
     except FetchError as exc:
         print(f"fetch failed: {exc}\nNothing was written to {out}; do not treat it as offline evidence.",
@@ -243,6 +269,8 @@ def run(accession: str, out_dir: str | Path, pride: PRIDEClient | None = None, f
     files = json.loads(contents["files.json"])
     print(f"wrote {out / 'pride.json'}")
     print(f"wrote {out / 'files.json'}: {len(files['files'])} run files, {len(files['other_files'])} other files")
+    if "jpost_profiles.tsv" in contents:
+        print(f"wrote {out / 'jpost_profiles.tsv'}: the jPOST sample and MS profile of every file (not a PRIDE dataset)")
     if "note" in files:
         print(f"warning: {files['note']}")
     if "manuscript.txt" in contents:
@@ -251,5 +279,5 @@ def run(accession: str, out_dir: str | Path, pride: PRIDEClient | None = None, f
     elif not paper:
         print("manuscript.txt not written (--no-paper)")
     else:
-        print("no publication linked in PRIDE: manuscript.txt not written")
+        print("no publication linked in the record: manuscript.txt not written")
     return 0
