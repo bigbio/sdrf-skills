@@ -18,6 +18,7 @@ import csv
 import html
 import io
 import re
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterable
@@ -28,11 +29,13 @@ PROTEOMECENTRAL_URL = "https://proteomecentral.proteomexchange.org/cgi/GetDatase
 RECORD_URL = "https://repository.jpostdb.org/xml/{jpst}.{revision}.xml"
 STORAGE_URL = "https://storage.jpostdb.org/{jpst}/{name}"
 MAX_REVISION = 15
+RESOLVE_TRIES = 4
 MAX_BLOCKS = 40  # distinct profiles written into a protocol field; jpost_profiles.tsv has them all
 _JPST = re.compile(r"JPST\d{6}")
 _PLACEHOLDERS = {"", "(none)", "tissue not applicable to dataset"}
-# Files deposited as "raw" that are no run: a companion of the run file, or a search result
-_NOT_RUNS = (".wiff.scan", ".tdf_bin", ".msf", ".pdresult")
+# Files deposited as "raw" that are no run: a companion of the run file, a search result or a document
+_NOT_RUNS = (".wiff.scan", ".tdf_bin", ".index", ".msf", ".pdresult",
+             ".txt", ".csv", ".tsv", ".xls", ".xlsx", ".doc", ".docx", ".pdf", ".xml")
 
 PROFILE_COLUMNS = {
     "sample_id": "Sample@id", "sample": "Sample/title", "species": "Sample/species", "tissue": "Sample/tissue",
@@ -71,15 +74,23 @@ class JPOSTClient:
         """The JPST id of a PXD accession, from ProteomeCentral; None when jPOST does not host the dataset."""
         if _JPST.fullmatch(accession):
             return accession
-        response = self._get(PROTEOMECENTRAL_URL, params={"ID": accession, "outputMode": "json"}, timeout=self.timeout)
-        if response.status_code == 404:
-            return None
-        response.raise_for_status()
-        for link in response.json().get("fullDatasetLinks") or []:
-            found = _JPST.search(str(link.get("value") or ""))
-            if found and "jpostdb.org" in str(link.get("value")):
-                return found.group(0)
-        return None
+        # ProteomeCentral has answered with the record of another dataset, so an answer counts only when it names
+        # the accession, and "not found" only when it is given twice.
+        not_found = 0
+        for attempt in range(RESOLVE_TRIES):
+            if attempt:
+                time.sleep(2 * attempt)
+            response = self._get(PROTEOMECENTRAL_URL, params={"ID": accession, "outputMode": "json"}, timeout=self.timeout)
+            if response.status_code == 404:
+                not_found += 1
+                if not_found == 2:
+                    return None
+                continue
+            response.raise_for_status()
+            identifiers = {str(i.get("value")) for i in response.json().get("identifiers") or []}
+            if accession in identifiers:
+                return next((i for i in identifiers if _JPST.fullmatch(i)), None)
+        raise JPOSTError(f"ProteomeCentral answered for another dataset than {accession}")
 
     def get_dataset(self, accession: str) -> ET.Element | None:
         """The current record of a dataset; None when jPOST does not host it.
