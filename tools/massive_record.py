@@ -10,12 +10,16 @@ module turns them into:
 MassIVE's own conversions (``ccms_*`` folders) are left out. A Bruker ``.d`` or Waters ``.raw`` folder is one run.
 The download server ignores byte ranges: a reader must stop reading, not ask for a range.
 
+MassIVE refuses requests (429) from an address that many people share, so a refused request is sent again after a
+growing wait. When the record stays unreachable, ProteomeCentral's copy of it is used.
+
 Most records name no paper. Then Europe PMC is searched for an article with the title of the dataset, and for
 articles that mention its accessions; ``note`` says how each one was found.
 """
 
 from __future__ import annotations
 
+import random
 import re
 import time
 import urllib.parse
@@ -33,6 +37,8 @@ EUROPE_PMC_URL = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 USER_AGENT = "sdrf-skills/massive-record"
 PAGE = 1000  # the most rows the file list serves per query
 RESOLVE_TRIES = 4
+BUSY = (429, 500, 502, 503, 504)
+WAITS = (5, 10, 20, 40, 60)  # seconds before a request is sent again
 MAX_MENTIONS = 3  # articles that mention the accession; more than that are mostly reuse
 _MSV = re.compile(r"MSV\d{9}")
 _ARCHIVES = (".zip", ".tar", ".tar.gz", ".tgz", ".7z", ".rar")
@@ -54,7 +60,9 @@ def _letters(text: str | None) -> str:
 
 def _flat(items: object) -> Iterable[dict]:
     """PROXI terms, whether a record nests them in lists or not."""
-    if isinstance(items, dict):
+    if isinstance(items, dict) and "terms" in items:
+        yield from _flat(items["terms"])
+    elif isinstance(items, dict):
         yield items
     elif isinstance(items, list):
         for item in items:
@@ -64,10 +72,16 @@ def _flat(items: object) -> Iterable[dict]:
 class MassIVEClient:
     def __init__(self, timeout: int = 90, get: Callable | None = None):
         self.timeout = timeout
+        self.central: dict | None = None
         self._get = get or requests.get
 
     def _json(self, url: str, params: dict | None = None) -> dict | None:
-        response = self._get(url, params=params, timeout=self.timeout, headers={"User-Agent": USER_AGENT})
+        for wait in (*WAITS, None):
+            response = self._get(url, params=params, timeout=self.timeout, headers={"User-Agent": USER_AGENT})
+            if response.status_code not in BUSY or wait is None:
+                break
+            asked = response.headers.get("Retry-After") or ""
+            time.sleep(min(int(asked), 120) if asked.isdigit() else wait + random.uniform(0, wait / 2))
         if response.status_code == 404:
             return None
         response.raise_for_status()
@@ -75,6 +89,7 @@ class MassIVEClient:
 
     def resolve(self, accession: str) -> str | None:
         """The MSV id of an accession, from ProteomeCentral; None when MassIVE does not host the dataset."""
+        self.central = None
         if _MSV.fullmatch(accession):
             return accession
         # ProteomeCentral has answered with the record of another dataset, so an answer counts only when it names
@@ -91,6 +106,7 @@ class MassIVEClient:
                 continue
             identifiers = {str(term.get("value")) for term in _flat(record.get("identifiers"))}
             if accession in identifiers:
+                self.central = record
                 return next((i for i in sorted(identifiers) if _MSV.fullmatch(i)), None)
         raise MassIVEError(f"ProteomeCentral answered for another dataset than {accession}")
 
@@ -101,7 +117,12 @@ class MassIVEClient:
         msv = self.resolve(accession)
         if msv is None:
             return None
-        record = self._json(RECORD_URL.format(msv=msv))
+        try:
+            record = self._json(RECORD_URL.format(msv=msv))
+        except requests.RequestException:
+            if self.central is None:
+                raise
+            record = {**self.central, "accession": self.central.get("identifiers"), "summary": self.central.get("description")}
         if not record or not record.get("title"):
             raise MassIVEError(f"MassIVE has no public record of {msv}")
         ids = {str(t.get("value")) for t in _flat(record.get("accession")) if t.get("value")}
@@ -156,6 +177,8 @@ def _named(items: object) -> list[dict]:
     seen: dict[str, dict] = {}
     for term in _flat(items):
         name = _clean(term.get("name"))
+        if term.get("accession") == "MS:1000031":  # "instrument model": the submitter's own name is the value
+            term, name = {}, _clean(str(term.get("value") or ""))
         if name and term.get("accession") != "MS:1002864":  # "No PTMs are included in the dataset"
             seen.setdefault(name, {"name": name, "accession": term.get("accession") or ""})
     return list(seen.values())
@@ -165,7 +188,7 @@ def references(record: dict) -> list[dict]:
     """The publications that the record itself names."""
     out = []
     groups = record.get("publications") or []
-    for group in groups if any(isinstance(g, list) for g in groups) else [groups]:
+    for group in groups if any(isinstance(g, list) or "terms" in g for g in groups) else [groups]:
         values = {t.get("accession"): _clean(str(t.get("value") or "")) for t in _flat(group)}
         pmid = re.sub(r"\D", "", values.get(_PUBMED, ""))
         doi = re.search(r"10\.\d{4,9}/\S+", values.get(_DOI, ""))

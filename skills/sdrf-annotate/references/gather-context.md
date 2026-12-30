@@ -213,7 +213,8 @@ files, with other files under their path in the dataset. The record has no proto
 a reference marked `found by search` is a lead, so check that the paper describes this deposit before you use it.
 The run or channel map is usually a table under `metadata/`, `other/`, `methods/` or `search/`: open it first.
 The MassIVE download server ignores byte ranges and sends the whole file. Read a head with
-`curl -s "<url>" | head -c 100000`, never with `curl -r`, and do not fetch an archive to list its content.
+`curl -s "<url>" | head -c 100000`, never with `curl -r`, and do not fetch an archive to list its content. It often
+answers 429 (too many requests): use `curl -sf --retry 8 --retry-delay 15` and fetch one file at a time.
 
 When you need only the raw file names, the helper in this repo recovers them from
 ProteomeCentral + MassIVE JSON + MassIVE FTP:

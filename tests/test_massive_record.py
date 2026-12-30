@@ -111,6 +111,40 @@ def test_a_missing_or_foreign_record_is_an_error():
         MassIVEClient(get=_get(record=foreign)).get_dataset(ACC)
 
 
+def test_a_refused_request_is_sent_again(monkeypatch):
+    waits = []
+    monkeypatch.setattr(massive_record.time, "sleep", waits.append)
+    asked = _reply(429)
+    asked.headers["Retry-After"] = "7"
+    get = MagicMock(side_effect=[_reply(429), asked, _reply(200, {"title": "t"})])
+    assert MassIVEClient(get=get)._json("u") == {"title": "t"}
+    assert len(waits) == 2 and 5 <= waits[0] <= 7.5 and waits[1] == 7
+
+
+def test_the_proteomecentral_copy_is_used_when_massive_keeps_refusing(monkeypatch):
+    monkeypatch.setattr(massive_record.time, "sleep", lambda s: None)
+    central = {"identifiers": [_term("MS:1002487", "MassIVE dataset identifier", MSV), _term("MS:1001919", "PXD", ACC)],
+               "title": "Kinase inhibitors", "description": "Dose series.", "instruments": RECORD["instruments"],
+               "species": [{"terms": RECORD["species"][0]}], "publications": [{"terms": PAPER[0]}]}
+
+    def get(url, **kwargs):
+        return _reply(200, central) if "proteomecentral" in url else _reply(429)
+
+    record = MassIVEClient(get=get).get_dataset(ACC)
+    project = project_record(record, references(record))
+    assert (project["repositoryAccession"], project["projectDescription"]) == (MSV, "Dose series.")
+    assert project["organisms"] == [{"name": "Homo sapiens", "accession": "NEWT:9606"}]
+    assert project["references"][0]["pubmedID"] == 12345678
+    with pytest.raises(requests.HTTPError):
+        MassIVEClient(get=get).get_dataset(MSV)  # no copy to fall back on
+
+
+def test_an_instrument_without_a_term_keeps_the_submitters_name():
+    record = {**RECORD, "msv": MSV, "pxd": ACC, "instruments": [_term("MS:1000031", "instrument model", "SF-100"),
+                                                              _term("MS:1000031", "instrument model")]}
+    assert project_record(record, [])["instruments"] == [{"name": "SF-100", "accession": ""}]
+
+
 def test_project_record_has_the_pride_shape_and_no_contacts():
     record = MassIVEClient(get=_get()).get_dataset(ACC)
     project = project_record(record, [])
