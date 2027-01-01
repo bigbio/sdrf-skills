@@ -26,10 +26,21 @@ column's class, unless a fact about this dataset speaks against it (1.6); record
 | Preparation | cleavage agent (the enzymes used to digest, [technical-values.md](technical-values.md) §5.3) | paper Methods > archive sample protocol > deposited parameter file (as a check: a different search rule is recorded separately, not written into the column) > archive structured fields |
 | Design and run mapping | label channels, source name, replicates, fractions, factor values, data file links | the authors' design or sample sheet or channel table > paper > archive protocols > reconstruction from result tables > file names (last; record it under `uncertainties`) |
 
+**The origin of a cell line has its own order.** On a cell-line row the authors decide which line was used (name,
+accession, catalogue number) and what was done to it; there the order above holds. Where the line comes from -
+disease, organism part, sampling site, age, sex, ancestry - is no fact of the study. The order is: Cellosaurus >
+cell bank > the paper that describes the line > the authors of the dataset, who repeat what they were told: many
+papers call HepG2 a hepatocellular carcinoma line, although it comes from a hepatoblastoma (PubMed 19751877).
+The cell-lines template defines `characteristics[disease]` the same way: "disease state of the donor tissue from
+which the cell line was established". Record any disagreement between these sources, also one between Cellosaurus
+and the cell bank, as a `conflict` with the rule `sample`. A more specific term for the same disease is no
+disagreement: keep it. Details: [cellline.md](cellline.md) 4.3.
+
 The label column spans two classes: which reagent and plex were used is a search setting; which channel
 belongs to which sample is design. Age, sex and ethnicity come only from per-sample evidence: a per-sample table, or paper text that gives the value
 for a named individual sample (1.4). Ontology lookups and the template
-specification normalise a value; they are never its evidence. A `*_community_annotated.sdrf.tsv` on
+specification normalise a value; they are never its evidence. The origin of a cell line is the exception to both:
+Cellosaurus is the evidence for it. A `*_community_annotated.sdrf.tsv` on
 PRIDE, or any other existing SDRF, is never evidence: compare against it at most.
 
 ### Source kinds in the evidence manifest
@@ -461,7 +472,7 @@ Read the paper and its supplement systematically and extract:
 - Modifications searched — the paper is a cross-check here, not the source;
   the deposited search files decide (§5.2.1)
 
-Demographic evidence rules:
+Demographic evidence rules (not for cell lines, whose donor data come from Cellosaurus: [cellline.md](cellline.md) 4.5 to 4.7):
 - `characteristics[developmental stage]` can be added from cohort-level evidence when the whole analyzed cohort is clearly in one stage, for example all subjects are adults or the study is explicitly pediatric.
 - `characteristics[age]`, `characteristics[sex]`, and `characteristics[ethnicity]` should be added only when they can be mapped to individual source samples or a per-sample supplementary table.
 - If the paper reports only group summaries such as median age, percent male, or ethnicity distribution, keep those fields out of per-sample SDRF rows and mention the limitation in the notes.
@@ -546,7 +557,7 @@ decides the value; the last two override the sources.
 
 | rule | for |
 |---|---|
-| `sample` | the Sample metadata class |
+| `sample` | the Sample metadata class, including the origin of a cell line, where Cellosaurus comes first |
 | `acquisition` | the Acquisition class |
 | `search` | the Search settings class, including label reagent and plex |
 | `preparation` | the Preparation class: the cleavage agent used to digest, where a different search rule is recorded separately |

@@ -295,6 +295,17 @@ class TestBundledDatabase:
         ("CVCL_3088", "disease", "Colon carcinoma"),  # OUMS-23, was "...; Familial adenomatous polyposis"
         ("CVCL_0069", "age", "60Y"),  # SK-MEL-2, was 6Y
         ("CVCL_1463", "organism_part", "Cervix"),  # NCI-H1341, was lung
+        # Ewing sarcomas outside the bone, were bone
+        ("CVCL_0080", "organism_part", "Muscle"),  # A-673
+        ("CVCL_6583", "organism_part", "Thorax"),  # CHLA-10, the primary tumour, as for CHLA-9 of the same patient
+        ("CVCL_M150", "organism_part", "Thorax"),  # CHLA-9
+        ("CVCL_0530", "organism_part", "Thorax"),  # SK-N-MC, an Askin tumor
+        ("CVCL_0530", "age", "12Y"),  # was 14Y
+        ("CVCL_1398", "organism_part", "Thorax"),  # SK-N-MC-IXC, a clone of SK-N-MC
+        ("CVCL_1398", "age", "12Y"),
+        # EoL-1: Cellosaurus adds "not otherwise specified", but the line carries the FIP1L1-PDGFRA fusion
+        ("CVCL_0258", "disease", "Chronic eosinophilic leukemia"),
+        ("CVCL_0027", "disease", "Hepatoblastoma"),  # Hep-G2, not hepatocellular carcinoma
         ("CVCL_1056", "sex", "Male"),  # A-498, was female
         ("CVCL_0360", "sex", "Male"),  # JAR comes from the male fetus, not from the mother
     ])
@@ -420,6 +431,8 @@ class TestTissueOfOrigin:
         ("Soft Tissue", ("connective tissue", "UBERON:0002384")),
         ("mouth", ("mouth", "UBERON:0000165")),
         ("Kidney", ("kidney", "UBERON:0002113")),
+        ("Muscle", ("muscle organ", "UBERON:0001630")),
+        ("Thorax", ("thoracic segment of trunk", "UBERON:0000915")),
     ])
     def test_table_values_map_to_uberon(self, value, term):
         assert uberon_organism_part(value) == term

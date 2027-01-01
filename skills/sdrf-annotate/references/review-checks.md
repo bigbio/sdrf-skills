@@ -31,7 +31,7 @@ When SDRF and paper/PRIDE disagree:
 - **Sample count mismatch**: Check if some samples were excluded (QC failure, outliers). Paper may report enrolled patients while SDRF has analyzable samples. Check supplementary tables.
 - **Instrument mismatch.** Compare native acquisition records, the installed instrument described in Methods and the PRIDE label. A hybrid's controller may identify only its front end.
 - **Tissue specificity**: If paper says "hippocampus" but SDRF says "brain", update SDRF to the more specific term from the paper.
-- **Demographic mismatch**: If paper has a demographics table, prioritize it. SDRF might have been filled from incomplete metadata.
+- **Demographic mismatch**: If paper has a demographics table, prioritize it. SDRF might have been filled from incomplete metadata. Exception: on a cell-line row the columns on the origin of the line (disease, organism part, sampling site, age, sex, ancestry) follow Cellosaurus ([gather-context.md](gather-context.md), Weighing the sources).
 - **Cohort-only demographics**: If the paper reports only cohort summaries, `developmental stage` may still be supportable, but do not force per-sample `age`, `sex`, or `ethnicity` without an individual-level mapping table.
 - **File count mismatch**: Some files in PRIDE may be non-raw (search results, FASTA, etc.). Compare only raw files.
 

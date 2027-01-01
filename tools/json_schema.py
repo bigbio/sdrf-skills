@@ -291,7 +291,8 @@ def _scope_errors(manifest: dict[str, Any]) -> list[str]:
 
 
 CONFLICT_RULES = {
-    "sample": "sample metadata: the authors' per-sample table > paper text > archive sample protocol > archive structured fields",
+    "sample": "sample metadata: the authors' per-sample table > paper text > archive sample protocol > archive structured fields; "
+              "for the origin of a cell line: Cellosaurus > cell bank > paper that describes the line > the authors",
     "acquisition": "acquisition: raw-file header > paper Methods > archive protocols > archive structured fields",
     "search": "search settings, label reagent and plex: deposited parameter file > paper Methods > archive data-processing protocol > archive structured fields",
     "preparation": "preparation (cleavage agent): paper Methods > archive sample protocol > deposited parameter file (a check only; a different search rule is recorded separately) > archive structured fields",
