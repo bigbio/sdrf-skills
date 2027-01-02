@@ -659,6 +659,16 @@ def test_rule_ids_are_documented_in_the_skill():
         assert f"`{rule}`" in text, rule
 
 
+def test_acquisition_ranks_paper_and_protocol_equally():
+    # Measured on comment[instrument]: the table, the rule text and the PRIDE note must state one order.
+    order = "raw-file header > paper Methods = archive protocols"
+    text = (REPO / "skills" / "sdrf-annotate" / "references" / "gather-context.md").read_text(encoding="utf-8")
+    [row] = [line for line in text.splitlines() if line.startswith("| Acquisition |")]
+    assert order in row
+    assert order in json_schema.CONFLICT_RULES["acquisition"]
+    assert "raw-file header > paper Methods = PRIDE protocols > PRIDE fields" in text
+
+
 def _unresolved(manifest: dict, value: str) -> dict:
     manifest["claims"][-1]["value"] = value
     conflict = _conflict(manifest)

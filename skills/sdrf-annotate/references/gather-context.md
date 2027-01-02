@@ -21,16 +21,47 @@ column's class, unless a fact about this dataset speaks against it (1.6); record
 | Column class | Columns | Order, highest first |
 |---|---|---|
 | Sample metadata | organism, organism part, cell type, cell line, disease, sex, age, developmental stage, ethnicity, individual | a per-sample table of the authors (supplement, repository, design file) > paper text > archive sample protocol > archive structured fields |
-| Acquisition | instrument, collision energy, dissociation method, acquisition method, MS2 mass analyzer | raw-file header > paper Methods > archive protocols > archive structured fields |
+| Acquisition | instrument, collision energy, dissociation method, acquisition method, MS2 mass analyzer | raw-file header > paper Methods = archive protocols > archive structured fields |
 | Search settings | modification parameters, mass tolerances, label reagent and plex | deposited parameter file > paper Methods > archive data-processing protocol > archive structured fields |
 | Preparation | cleavage agent (the enzymes used to digest, [technical-values.md](technical-values.md) §5.3) | paper Methods > archive sample protocol > deposited parameter file (as a check: a different search rule is recorded separately, not written into the column) > archive structured fields |
 | Design and run mapping | label channels, source name, replicates, fractions, factor values, data file links | the authors' design or sample sheet or channel table > paper > archive protocols > reconstruction from result tables > file names (last; record it under `uncertainties`) |
+
+`=` puts two sources on one rank. When they disagree, the order does not settle the value
+([Instrument and the other acquisition columns](#instrument-and-the-other-acquisition-columns)).
 
 The label column spans two classes: which reagent and plex were used is a search setting; which channel
 belongs to which sample is design. Age, sex and ethnicity come only from per-sample evidence: a per-sample table, or paper text that gives the value
 for a named individual sample (1.4). Ontology lookups and the template
 specification normalise a value; they are never its evidence. A `*_community_annotated.sdrf.tsv` on
 PRIDE, or any other existing SDRF, is never evidence: compare against it at most.
+
+### Instrument and the other acquisition columns
+
+The Acquisition order rests on a measurement of `comment[instrument]` against the raw-file header (January 2027;
+5,076 Thermo datasets in PRIDE with one instrument model and an open-access paper):
+
+| Source | names a model | right when it does |
+|---|---|---|
+| archive protocol text | 77 % | 91 % |
+| paper | 85 % | 89 % |
+| archive structured field | 100 % | 67 % |
+
+- **Paper and protocol text are one vote, not two.** Where each names exactly one model, it is the same one in 97 % of
+  2,587 datasets. Cite both, but do not count their agreement as confirmation.
+- **A structured field is as good as the name in it.** Over 8,946 datasets a specific name was right in 91-99 %
+  (Orbitrap Exploris 480, Eclipse, Fusion Lumos, Q Exactive Plus, Q Exactive HF-X, LTQ Orbitrap XL). A family or older
+  name often stands for another model: `Q Exactive` was right in 41 %, `Q Exactive HF` in 58 %, `LTQ Orbitrap Velos` in
+  56 %, `LTQ Orbitrap` in 18 %. When only the field names the instrument, read a raw-file header (1.3d).
+- **Paper and protocol text name different models:** read a raw-file header. If none can be read, write the value the
+  structured field also names (right in 47 of 65 datasets), with `status: unresolved`.
+- **Paper or protocol text and the structured field name different instrument families** (an Orbitrap Exploris against
+  a Q Exactive): read a raw-file header. If none can be read, keep the value of the text with `status: unresolved`: the
+  paper was right in only 63 % of 261 such datasets, the field in 20 %, neither in 17 %.
+
+The other acquisition columns were compared only where a manifest records a conflict that a raw-file header settled
+(30 cases in which one of the two was wrong: 14 times the protocol text, 16 times the paper), so there the equal rank
+rests on few data. For modifications and mass tolerances, a deposited parameter file that contradicted the protocol text
+or the paper contradicted both in 297 of 390 recorded conflicts: their agreement does not replace the parameter file.
 
 ### Source kinds in the evidence manifest
 
@@ -154,7 +185,7 @@ and instrument acquisition — read them BEFORE the publication.
 
 > **PRIDE's structured fields are NOT ground truth — trust them last.**
 > Precedence for a disputed value depends on the column class (Weighing the sources, above); for
-> acquisition settings it is **raw-file header > paper Methods > PRIDE fields**.
+> acquisition settings it is **raw-file header > paper Methods = PRIDE protocols > PRIDE fields**.
 > Across a 26-dataset audit, `get_project_details` was wrong repeatedly:
 > - `instruments` off by model/variant (HF vs **HF-X**; LTQ Orbitrap Velos vs
 >   **Velos Pro**; LTQ Orbitrap Elite vs **Fusion Lumos**; Q Exactive vs
@@ -417,7 +448,7 @@ in the claim or in `uncertainties`.
 
 | Read | Trigger | How |
 |---|---|---|
-| a raw-file header | instrument, collision energy (value, unit, type), dissociation, acquisition method or MS2 analyzer is missing, ambiguous or contradicted between paper and archive. Papers rarely state the collision energy type, so this fires often | one raw file per instrument or method group, by a bounded range read (1.1); every file's header only to check that the runs share a method |
+| a raw-file header | instrument, collision energy (value, unit, type), dissociation, acquisition method or MS2 analyzer is missing, ambiguous, contradicted between paper, protocol text and structured fields, or named only by a structured field. Papers rarely state the collision energy type, so this fires often | one raw file per instrument or method group, by a bounded range read (1.1); every file's header only to check that the runs share a method |
 | parameters inside an archive or a binary result file | modifications or tolerances come only from prose, a modification position (protein vs any N-term) or the label is unclear, or paper and archive disagree | by bounded range reads at any size: the archive's central directory (at its end) and one small member (`summary.txt`, `parameters.txt`, `experimentalDesign*.txt`, `*.apar`); a PD `.msf` by its `Workflows` table (§5.2.1). Download a file whole only up to about 500 MB |
 | a large result table (protein, peptide or PSM table, quantification matrix, mzTab) | the design, the label type, the channel map or the replicate or source grouping is still open, or the run-to-sample link would otherwise come from file names | only the header or the columns you need (sample, experiment or reporter columns) |
 | a whole raw file, as a last resort | in a hard case only: a value a required column needs is still open after everything above, the header does not hold it, and the raw file is likely to settle it (its method block or scan headers) | one file, only with the free disk space validation.md asks for (at least about 10-20 GB beyond the file); say in the claim why nothing else settled it |
@@ -608,8 +639,9 @@ decides the value; the last two override the sources.
     ]
   }
   ```
-- `status: unresolved` when the rule's order does not settle it (two sources of the same rank disagree, or the
-  higher one is ambiguous); `rule` still names the column class: write a reserved word where the column allows one, or list the column in `limitations` or
+- `status: unresolved` when the rule's order does not settle it (two sources of the same rank disagree, the
+  higher one is ambiguous, or no raw-file header could be read and the text and the structured field name different
+  [instrument families](#instrument-and-the-other-acquisition-columns)); `rule` still names the column class: write a reserved word where the column allows one, or list the column in `limitations` or
   `uncertainties` (`{"column", "reason", "candidate_sources"}`), so a person can settle it. `schema-check`
   warns otherwise.
 - The order decides between sources; it does not prove which one is right. Write the lower-ranked value only when a

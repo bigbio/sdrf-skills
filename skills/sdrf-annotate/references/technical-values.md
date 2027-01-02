@@ -23,6 +23,9 @@ accession: MS:1001910's official label is `Orbitrap Elite`, so
 `NT=LTQ Orbitrap Elite;AC=MS:1001910` warns even though the accession is real.
 Write the OLS label of the accession you mean (check it in OLS, not from memory).
 
+Do not take `Q Exactive`, `Q Exactive HF`, `LTQ Orbitrap` or `LTQ Orbitrap Velos` from PRIDE's `instruments` field alone:
+each often stands for another model ([gather-context.md](gather-context.md#instrument-and-the-other-acquisition-columns)).
+
 For hybrid instruments, verify the installed system separately from the controller label and the analyzer used at each MS level. Check the reference m/z when comparing resolving powers.
 
 ### 5.2 Modifications — CRITICAL

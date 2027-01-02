@@ -117,8 +117,10 @@ could not run.
      reliable") is no such fact, and none holds against a source that settles the value for its column class: a
      raw header of that run (acquisition; but a hybrid's header may name only its front end), the deposited
      parameter file of that search (search settings).
-   - The order does not settle it (sources of one rank disagree, or the higher one is ambiguous) and no
-     `unresolved` conflict records it: `important`.
+   - The order does not settle it (sources of one rank disagree, such as the paper and the archive protocol on an
+     acquisition column; the higher one is ambiguous; or the text and the structured field name different
+     [instrument families](../sdrf-annotate/references/gather-context.md#instrument-and-the-other-acquisition-columns)
+     and no raw header was read) and no `unresolved` conflict records it: `important`.
    - A `conflict` under the wrong rule for its column, or an `unresolved` one whose value is neither a reserved word
      nor flagged in `limitations` or `uncertainties`: `important`.
 4. **File mapping** — compare every `comment[data file]` with repository files;
